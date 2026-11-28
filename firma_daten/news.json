@@ -1,19 +1,50 @@
 {
- "erzeugt": "2026-11-28T17:45:19Z",
+ "erzeugt": "2026-11-28T23:55:34Z",
  "anzahl": 60,
- "bestaetigt": 12,
+ "bestaetigt": 11,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
+   "titel": "Moderne Kunst auf 50.000 Quadratmetern: Eröffnung des Kanal-Museums in Brüssel",
+   "kurz": "Moderne Kunst auf 50.000 Quadratmetern: Eröffnung des Kanal-Museums in Brüssel",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1691756.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T20:18:02+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Moderne Kunst auf 50.000 Quadratmetern: Eröffnung des Kanal-Museums in Brüssel",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1691756.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Citroën-Fabrik wird zum Kunstmuseum: In Brüssel eröffnet das mit Spannung erwartete \"Kanal-Centre Pompidou\".",
+     "link": "https://www.dw.com/de/citroën-fabrik-wird-zum-kunstmuseum-in-brüssel-eröffnet-das-mit-spannung-erwartete-kanal-centre-pompidou/a-80075866?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Argentina's bid to stop Falklands oil drilling rejected",
    "kurz": "A joint venture between UK-Israeli companies is set to start exploring for oil and gas, but Argentina sought to block it as part of its claim to sovereignty.",
    "link": "https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-11-28T17:28:00Z",
+   "zeit": "2026-11-28T18:01:05Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -39,6 +70,68 @@
    ]
   },
   {
+   "titel": "After historic Macy's Parade postponement, marching bands fundraise to stay in New York",
+   "kurz": "After a stormy weather forecast forced city officials to delay the Thanksgiving Day parade, donors big and small stepped in to help student musicians afford to…",
+   "link": "https://www.npr.org/2026/11/28/nx-s1-6056401/macys-parade-marching-bands-fundraise-new-york",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-11-28T17:30:32-05:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "After historic Macy's Parade postponement, marching bands fundraise to stay in New York",
+     "link": "https://www.npr.org/2026/11/28/nx-s1-6056401/macys-parade-marching-bands-fundraise-new-york",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Axios",
+     "titel": "The 100th Macy's Thanksgiving Day Parade in New York City , New York , United States , is postponed to November 28 due to a severe coastal…",
+     "link": "https://www.axios.com/2026/11/25/macys-thanksgiving-parade-2026-balloons-weather",
+     "eigentuemer": "gehört Cox Enterprises",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Albania: Clashes erupt at anti-government protest in Tirana",
+   "kurz": "Thousands of people have protested in Albania's capital, Tirana, demanding Prime Minister Edi Rama's resignation. Clashes broke out as police used tear gas and…",
+   "link": "https://www.dw.com/en/albania-clashes-erupt-at-anti-government-protest-in-tirana/a-80086581?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-11-28T16:34:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Albania: Clashes erupt at anti-government protest in Tirana",
+     "link": "https://www.dw.com/en/albania-clashes-erupt-at-anti-government-protest-in-tirana/a-80086581?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AFP",
+     "titel": "Thousands of protesters demanding Albanian prime minister Edi Rama 's resignation clash with police in Tirana , where officers use tear gas…",
+     "link": "https://www.afp.com/en/albanian-police-clash-anti-govt-protesters-tirana",
+     "eigentuemer": "gehört Agence France-Presse",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Afghanistan explosion kills 10 students and injures more than 100, official says",
    "kurz": "A spokesman for Afghanistan's interior ministry says the blast was caused by carelessness at an explosives depot nearby.",
    "link": "https://www.bbc.co.uk/news/articles/ckp80jyz6dl8o?at_medium=RSS&at_campaign=rss",
@@ -53,7 +146,7 @@
    "quellen": [
     {
      "quelle": "Wikipedia · BBC News",
-     "titel": "Explosives belonging to mining companies explode at a depot in Asadabad , Afghanistan , killing ten students and wounding 110 more people…",
+     "titel": "Explosives belonging to mining companies explode at a depot in Asadabad , Kunar Province , Afghanistan , killing ten students and wounding…",
      "link": "https://www.bbc.com/news/articles/ckp80jyz6dl8o",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
@@ -64,37 +157,6 @@
      "titel": "An explosion at a school in eastern Afghanistan kills 10, wounds 110",
      "link": "https://www.npr.org/2026/11/28/nx-s1-6056284/explosion-school-eastern-afghanistan",
      "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "EPA says initial tests show no toxic lead contamination in Iowa following detonation",
-   "kurz": "U.S. Army officials called the controlled detonation of roughly five tons of explosive lead azide on Wednesday a success. But some have criticized the Army for…",
-   "link": "https://www.npr.org/2026/11/28/nx-s1-6056359/epa-results-iowa-lead-testing",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-11-28T12:32:26-05:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "EPA says initial tests show no toxic lead contamination in Iowa following detonation",
-     "link": "https://www.npr.org/2026/11/28/nx-s1-6056359/epa-results-iowa-lead-testing",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "The United States Army detonates nearly 5 tons of degrading lead azide at the Iowa Army Ammunition Plant in Middletown , Iowa , citing…",
-     "link": "https://www.afp.com/en/us-army-detonates-toxic-explosives-iowa-despite-contamination-fears",
-     "eigentuemer": "gehört Agence France-Presse",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -225,37 +287,6 @@
    ]
   },
   {
-   "titel": "Two Italian technicians working for Rheinmetall are killed and two other people are injured in a drone strike against a location in Kuwait…",
-   "kurz": "Two Italian technicians working for Rheinmetall are killed and two other people are injured in a drone strike against a location in Kuwait . Iran has been…",
-   "link": "https://www.bbc.com/news/articles/c39w9y5dx4k5o",
-   "quelle": "Wikipedia · BBC News",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · BBC News",
-     "titel": "Two Italian technicians working for Rheinmetall are killed and two other people are injured in a drone strike against a location in Kuwait…",
-     "link": "https://www.bbc.com/news/articles/c39w9y5dx4k5o",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "At least four people are killed, 14 people are injured, and 17 others remain trapped under rubble when a six-story building collapses in…",
-     "link": "https://apnews.com/article/pakistan-construction-building-collapse-karachi-3b1555a055cfee2e3299edde37c821b9",
-     "eigentuemer": "gehört The Associated Press",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Saudi Arabia says it has destroyed 50 Houthi military targets, including weapons depots, ballistic missile and drone launch sites, and…",
    "kurz": "Saudi Arabia says it has destroyed 50 Houthi military targets, including weapons depots, ballistic missile and drone launch sites, and command centres, in…",
    "link": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-50-houthi-military-targets-across-yemen/4139651",
@@ -281,68 +312,6 @@
      "titel": "The Ras Tanura oil refinery in Saudi Arabia 's Eastern Province is damaged in an attack by the Houthis .",
      "link": "https://www.nbcnews.com/world/saudi-arabia/yemen-houthi-rebels-attack-saudi-arabia-largest-oil-refinery-rcna611319",
      "eigentuemer": "gehört NBCUniversal und NBCUniversal Television Group",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "The Cambridge Crown Court in the United Kingdom finds 32-year-old Anthony Williams guilty of the attempted murders of 14 people in three…",
-   "kurz": "The Cambridge Crown Court in the United Kingdom finds 32-year-old Anthony Williams guilty of the attempted murders of 14 people in three separate incidents…",
-   "link": "https://apnews.com/article/britain-train-stabbings-williams-guilty-attempted-murder-4d8ae19ba73ed8b556417abd910812cf",
-   "quelle": "Wikipedia · AP",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "The Cambridge Crown Court in the United Kingdom finds 32-year-old Anthony Williams guilty of the attempted murders of 14 people in three…",
-     "link": "https://apnews.com/article/britain-train-stabbings-williams-guilty-attempted-murder-4d8ae19ba73ed8b556417abd910812cf",
-     "eigentuemer": "gehört The Associated Press",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "A federal jury in Brooklyn , New York , United States , finds Huawei and three of its subsidiaries guilty on 10 of 12 counts, including…",
-     "link": "https://www.reuters.com/legal/litigation/chinas-huawei-convicted-us-criminal-trial-stemming-iran-business-2026-11-24/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Egyptian prosecutors arrest a driver whose speeding car allegedly collided with a tank truck on Cairo 's Ring Road yesterday, causing a…",
-   "kurz": "Egyptian prosecutors arrest a driver whose speeding car allegedly collided with a tank truck on Cairo 's Ring Road yesterday, causing a fire that killed 31…",
-   "link": "https://www.afp.com/en/egypt-prosecutors-announce-arrest-man-over-deadly-truck-disaster",
-   "quelle": "Wikipedia · AFP",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "Egyptian prosecutors arrest a driver whose speeding car allegedly collided with a tank truck on Cairo 's Ring Road yesterday, causing a…",
-     "link": "https://www.afp.com/en/egypt-prosecutors-announce-arrest-man-over-deadly-truck-disaster",
-     "eigentuemer": "gehört Agence France-Presse",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "Thirty-one people are killed and 21 more injured after the overturn and explosion of a fuel tanker on Ring Road in Cairo , Egypt .",
-     "link": "https://apnews.com/article/cairo-highway-fire-ring-road-89e4cd3d3d53016c9c35440b57c5ea1e",
-     "eigentuemer": "gehört The Associated Press",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -380,12 +349,357 @@
    ]
   },
   {
+   "titel": "1.000 Polizisten bei Razzia gegen Dynamo-Ultras in Dresden – vier Haftbefehle vollstreckt",
+   "kurz": "Angehörige der Fangruppierung \"Ultras Dynamo\" sind ins Visier der Justiz geraten. Ihnen wird die Bildung einer kriminellen Vereinigung vorgeworfen. Die Polizei…",
+   "link": "https://www.mdr.de/nachrichten/sachsen/dresden/dresden-radebeul/polizei-straftaten-kriminelle-vereinigung,razzia-ultras-dynamo-dresden-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T00:32:08+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "1.000 Polizisten bei Razzia gegen Dynamo-Ultras in Dresden – vier Haftbefehle vollstreckt",
+     "link": "https://www.mdr.de/nachrichten/sachsen/dresden/dresden-radebeul/polizei-straftaten-kriminelle-vereinigung,razzia-ultras-dynamo-dresden-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "AfD und Grüne kritisieren BSW für Parteitagsbeschluss",
+   "kurz": "Das BSW sucht die Nähe zur AfD - doch dort reagiert man wenig euphorisch. Niemand wisse, wofür das BSW stehe, sagt AfD-Politiker Brandner. Die Partei sei…",
+   "link": "https://www.tagesschau.de/inland/bsw-afd-gruene-kritik-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T00:07:43+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Parteitag stimmt gegen stärkere Abgrenzung des BSW von der AfD - prominente Parteiaustritte",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1691828.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Jusos sprechen sich auf Bundeskongress für Frau an der Spitze der SPD aus",
+   "kurz": "Jusos sprechen sich auf Bundeskongress für Frau an der Spitze der SPD aus",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1691830.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T00:07:01+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Jusos wollen Frau ohne Regierungsamt an SPD-Spitze",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/spd-jusos-tuermer-klingbeil-bundeskongress-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Union trennt sich von Trainer Lustrinelli",
+   "kurz": "Die Ära Mauro Lustrinelli beim 1. FC Union ist nach knapp fünf Monaten vorbei. Der Fußball-Bundesligist trennt sich mit sofortiger Wirkung von seinem Schweizer…",
+   "link": "https://www.sportschau.de/regional/rbb/rbb-union-trennt-sich-von-trainer-lustrinelli-heldt-muss-zum-saisonende-gehen-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T23:16:23+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Union trennt sich von Trainer Lustrinelli",
+     "link": "https://www.sportschau.de/regional/rbb/rbb-union-trennt-sich-von-trainer-lustrinelli-heldt-muss-zum-saisonende-gehen-102.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Amid Russian strikes, Ukraine restricts reporting on their impact",
+   "kurz": "As Russian strikes continue, the Ukrainian authorities have announced restrictions on media outlets reporting on damage to critical infrastructure.",
+   "link": "https://www.dw.com/en/amid-russian-strikes-ukraine-restricts-reporting-on-their-impact/a-80088461?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-11-28T22:44:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Amid Russian strikes, Ukraine restricts reporting on their impact",
+     "link": "https://www.dw.com/en/amid-russian-strikes-ukraine-restricts-reporting-on-their-impact/a-80088461?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1691794.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T21:50:28+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1691794.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "New York feiert 100. Thanksgiving-Parade nach",
+   "kurz": "Die Thanksgiving-Parade in New York gehört zum US-Fest wie der Truthahn. Doch ausgerechnet beim 100-Jahr-Jubiläum konnten die berühmten Ballonfiguren wegen…",
+   "link": "https://www.tagesschau.de/ausland/thanksgiving-parade-new-york-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T21:48:28+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "New York feiert 100. Thanksgiving-Parade nach",
+     "link": "https://www.tagesschau.de/ausland/thanksgiving-parade-new-york-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Analyse: Wagenknecht setzt sich durch und spaltet das BSW",
+   "kurz": "Pfiffe, Buhrufe und Parteiaustritte teils via Saalmikrofon: Beim BSW-Bundesparteitag prallte Wagenknechts Idee vom \"Magdeburger Weg\" auf den Wunsch nach klarer…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/analyse-bsw-bundesparteitag-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T21:06:42+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Analyse: Wagenknecht setzt sich durch und spaltet das BSW",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/analyse-bsw-bundesparteitag-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau 20:00 Uhr",
+   "kurz": "BSW will keine stärkere Abgrenzung zur AfD, Gemischte Reaktionen auf Gesetzesentwurf zur Rentenreform, Bundeskongress der Jusos tagt in Bochum, Deutsche…",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1691760.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T20:50:04+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau 20:00 Uhr",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1691760.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Israel: Netanyahu, Eisenkot to meet for coalition talks after rotating premiership offer",
+   "kurz": "Gadi Eisenkot, an Israeli prime minister hopeful, invited Benjamin Netanyahu to coalition talks after Netanyahu offered him a deal for a rotating premiership.",
+   "link": "https://www.dw.com/en/israel-netanyahu-eisenkot-to-meet-for-coalition-talks-after-rotating-premiership-offer/a-80088422?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-11-28T20:39:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Israel: Netanyahu, Eisenkot to meet for coalition talks after rotating premiership offer",
+     "link": "https://www.dw.com/en/israel-netanyahu-eisenkot-to-meet-for-coalition-talks-after-rotating-premiership-offer/a-80088422?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Jan-Peter Bartels, ARD Berlin, zur Diskussion über den Entwurf für die Rentenreform",
+   "kurz": "Jan-Peter Bartels, ARD Berlin, zur Diskussion über den Entwurf für die Rentenreform",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1691746.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T20:18:09+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Jan-Peter Bartels, ARD Berlin, zur Diskussion über den Entwurf für die Rentenreform",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1691746.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Tag der Krebsvorsorge: HPV-Impfung gegen Gebärmutterhalskrebs",
+   "kurz": "Tag der Krebsvorsorge: HPV-Impfung gegen Gebärmutterhalskrebs",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1691754.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T20:18:07+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Tag der Krebsvorsorge: HPV-Impfung gegen Gebärmutterhalskrebs",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1691754.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"No-Name\" Jana Fritz sorgt für Furore",
+   "kurz": "Riesenüberraschung beim Weltcup-Riesenslalom in Killington/USA: Die bisher kaum in Erscheinung getretene Jana Fritz belegt einen starken sechsten Platz und…",
+   "link": "https://www.sportschau.de/regional/br/br-no-name-jana-fritz-sorgt-bei-alice-robinsons-sieg-fuer-furore-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T19:42:29+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "\"No-Name\" Jana Fritz sorgt für Furore",
+     "link": "https://www.sportschau.de/regional/br/br-no-name-jana-fritz-sorgt-bei-alice-robinsons-sieg-fuer-furore-102.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "UK pensions department confirms cyberattack",
+   "kurz": "The UK has confirmed a cyberattack on its welfare and pension systems, forcing several online services offline. Payments continue as normal, with no evidence…",
+   "link": "https://www.dw.com/en/uk-pensions-department-confirms-cyberattack/a-80087224?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-11-28T19:16:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "UK pensions department confirms cyberattack",
+     "link": "https://www.dw.com/en/uk-pensions-department-confirms-cyberattack/a-80087224?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Datenleak zeigt Ausmaß russischer Verluste im Krieg gegen die Ukraine",
+   "kurz": "Russland hält die offiziellen Zahlen zu seinen Verlusten im Ukraine-Krieg unter Verschluss. Nun liefert ein Hackerangriff auf die Statistikbehörde Einblicke -…",
+   "link": "https://www.tagesschau.de/ausland/europa/russland-rosstat-datenleak-hacker-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T19:08:12+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Krieg gegen die Ukraine: Mehrere Tote bei russischen Angriffen",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-krieg-angriffe-110.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Kimmich verliert die Nerven, Bayern wichtige Punkte - 0:0 beim Hamburger SV",
    "kurz": "Joshua Kimmich verliert die Nerven und sieht die Rote Karte, der FC Bayern verliert im Spiel beim Hamburger SV wichtige Punkte im Meisterkampf der…",
    "link": "https://www.sportschau.de/fussball/bundesliga/kimmich-verliert-die-nerven-bayern-wichtige-punkte,spielbericht-hamburger-sv-bayern-muenchen-102.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-28T18:41:03+01:00",
+   "zeit": "2026-11-28T18:59:49+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -403,8 +717,31 @@
    ]
   },
   {
-   "titel": "Bundeskongress der Jusos: Heil wirbt auf der Bühne um Unterstützung",
-   "kurz": "Die Jusos wollen eine Frau an der Spitze der SPD. Bislang kandidiert aber nur ein Mann für das Amt: Hubertus Heil. Auf dem Bundeskongress warb er bei den Jusos…",
+   "titel": "Warum die Preise wieder stärker steigen könnten",
+   "kurz": "Zwar steigen die Preise aktuell nicht mehr so rasant wie 2022 und 2023. Doch Preiserwartungen der Unternehmen und höhere Erzeugerpreise geben Anlass zur Sorge…",
+   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/inflation-preisanstieg-ausblick-2027-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-28T18:46:10+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Warum die Preise wieder stärker steigen könnten",
+     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/inflation-preisanstieg-ausblick-2027-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bundeskongress der Jusos: Heil wirbt um Unterstützung",
+   "kurz": "Die Jusos wollen eine Frau an der Spitze der SPD. Bislang kandidiert aber nur ein Mann: Hubertus Heil. Auf dem Juso-Bundeskongress warb er um Unterstützung…",
    "link": "https://www.tagesschau.de/inland/spd-jusos-heil-schwesig-tuermer-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
@@ -417,7 +754,7 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Bundeskongress der Jusos: Heil wirbt auf der Bühne um Unterstützung",
+     "titel": "Bundeskongress der Jusos: Heil wirbt um Unterstützung",
      "link": "https://www.tagesschau.de/inland/spd-jusos-heil-schwesig-tuermer-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
@@ -426,7 +763,7 @@
    ]
   },
   {
-   "titel": "Bundesliga: Köln feiert Tor-Party gegen Elversberg",
+   "titel": "Entfesselte Kölner feiern Tor-Party gegen Elversberg",
    "kurz": "Der 1. FC Köln wie im Rausch: Dank einer furiosen Offensivleistung haben die Kölner am Samstagnachmittag klar gegen Aufsteiger SV Elversberg gewonnen und sich…",
    "link": "https://www.sportschau.de/fussball/bundesliga/entfesselte-koelner-feiern-tor-party-gegen-elversberg,spielbericht-koeln-sv-elversberg-100.html",
    "quelle": "Tagesschau",
@@ -440,7 +777,7 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Bundesliga: Köln feiert Tor-Party gegen Elversberg",
+     "titel": "Entfesselte Kölner feiern Tor-Party gegen Elversberg",
      "link": "https://www.sportschau.de/fussball/bundesliga/entfesselte-koelner-feiern-tor-party-gegen-elversberg,spielbericht-koeln-sv-elversberg-100.html",
      "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
@@ -518,12 +855,12 @@
    ]
   },
   {
-   "titel": "Polizei geht in Dresden mit großer Razzia gegen Dynamo-Ultras vor",
-   "kurz": "Angehörige der Fangruppierung \"Ultras Dynamo\" sind ins Visier der Justiz geraten. Ihnen wird die Bildung einer kriminellen Vereinigung vorgeworfen. Die Polizei…",
-   "link": "https://www.mdr.de/nachrichten/sachsen/dresden/dresden-radebeul/polizei-straftaten-kriminelle-vereinigung,razzia-ultras-dynamo-dresden-100.html",
-   "quelle": "Tagesschau",
+   "titel": "BSW: Hat Sahra Wagenknechts Partei noch eine Zukunft? BSW: Hat Sahra Wagenknechts Partei noch eine Zukunft?",
+   "kurz": "Verhilft das BSW der teilweise rechtsextremen AfD in Sachsen-Anhalt zur Macht? Diese Frage dominiert den turbulenten Bundesparteitag. Aus Dresden DW-Reporter…",
+   "link": "https://www.dw.com/de/bsw-hat-sahra-wagenknechts-partei-noch-eine-zukunft-bsw-hat-sahra-wagenknechts-partei-noch-eine-zukunft/a-80084272?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
    "sprache": "de",
-   "zeit": "2026-11-28T17:45:24+01:00",
+   "zeit": "2026-11-28T17:45:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -531,33 +868,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Polizei geht in Dresden mit großer Razzia gegen Dynamo-Ultras vor",
-     "link": "https://www.mdr.de/nachrichten/sachsen/dresden/dresden-radebeul/polizei-straftaten-kriminelle-vereinigung,razzia-ultras-dynamo-dresden-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Gegenseitige Drohnenangriffe im russischen Krieg gegen die Ukraine",
-   "kurz": "Gegenseitige Drohnenangriffe im russischen Krieg gegen die Ukraine",
-   "link": "https://www.tagesschau.de/video/video-1691598.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T17:37:06+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Datenleak zeigt Ausmaß russischer Verluste im Krieg gegen die Ukraine",
-     "link": "https://www.tagesschau.de/ausland/europa/russland-rosstat-datenleak-hacker-100.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "Deutsche Welle",
+     "titel": "BSW: Hat Sahra Wagenknechts Partei noch eine Zukunft? BSW: Hat Sahra Wagenknechts Partei noch eine Zukunft?",
+     "link": "https://www.dw.com/de/bsw-hat-sahra-wagenknechts-partei-noch-eine-zukunft-bsw-hat-sahra-wagenknechts-partei-noch-eine-zukunft/a-80084272?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -587,9 +901,9 @@
    ]
   },
   {
-   "titel": "Kristin Schwietzer, ARD Berlin, zzt. Dresden, zum BSW-Bundesparteitag und den Plänen zur Zusammenarbeit mit der AfD",
-   "kurz": "Kristin Schwietzer, ARD Berlin, zzt. Dresden, zum BSW-Bundesparteitag und den Plänen zur Zusammenarbeit mit der AfD",
-   "link": "https://www.tagesschau.de/video/video-1691530.html",
+   "titel": "Bundesparteitag: BSW gegen Abgrenzung von AfD - mehrere Austritte",
+   "kurz": "Das BSW will mit der AfD zusammenarbeiten. Ein Antrag, sich stärker abzugrenzen, fand auf dem Bundesparteitag keine Mehrheit. Daraufhin traten 30 Mitglieder…",
+   "link": "https://www.tagesschau.de/inland/bsw-zusammenarbeit-afd-de-masi-102.html",
    "quelle": "Tagesschau",
    "sprache": "de",
    "zeit": "2026-11-28T17:10:05+01:00",
@@ -696,75 +1010,6 @@
      "titel": "Flugverkehr am Airport Köln/Bonn nach Drohnensichtung zeitweise gestoppt",
      "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/drohnensichtung-flugverkehr-am-airport-koelnbonn-gestoppt-100.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1691572.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T16:34:57+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1691572.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Albania: Clashes erupt at anti-government protest in Tirana",
-   "kurz": "Thousands of people have protested in Albania's capital, Tirana, demanding Prime Minister Edi Rama's resignation. Clashes broke out as police used tear gas and…",
-   "link": "https://www.dw.com/en/albania-clashes-erupt-at-anti-government-protest-in-tirana/a-80086581?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-28T16:34:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Albania: Clashes erupt at anti-government protest in Tirana",
-     "link": "https://www.dw.com/en/albania-clashes-erupt-at-anti-government-protest-in-tirana/a-80086581?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Deutsche Mixed-Staffel nach Aufholjagd auf Podest",
-   "kurz": "Zwei Strafrunden, eine starke Aufholjagd und ein Happy End: Die deutsche Mixed-Staffel hat beim Weltcup-Auftakt im finnischen Kontiolahti ein Wechselbad der…",
-   "link": "https://www.sportschau.de/wintersport/biathlon/deutsche-mixed-staffel-nach-aufholjagd-auf-dem-podest,biathlon-mixed-staffel-126.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T16:28:24+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Deutsche Mixed-Staffel nach Aufholjagd auf Podest",
-     "link": "https://www.sportschau.de/wintersport/biathlon/deutsche-mixed-staffel-nach-aufholjagd-auf-dem-podest,biathlon-mixed-staffel-126.html",
-     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -932,52 +1177,6 @@
    ]
   },
   {
-   "titel": "Jusos wollen Frau ohne Regierungsamt an SPD-Spitze",
-   "kurz": "Regieren und gleichzeitig die Partei führen: Das passt für die Jusos nicht mehr zusammen. Auf seinem Bundeskongress fordert der SPD-Nachwuchs eine klare…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/spd-jusos-tuermer-klingbeil-bundeskongress-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T14:05:47+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Jusos wollen Frau ohne Regierungsamt an SPD-Spitze",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/spd-jusos-tuermer-klingbeil-bundeskongress-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Biathlon: Furioser Strelow führt Single-Mixed-Staffel auf Platz zwei",
-   "kurz": "Marlene Fichtner und Justus Strelow haben in der Single-Mixed-Staffel von Kontiolahti Rang zwei belegt und damit den guten Weltcupauftakt der deutschen…",
-   "link": "https://www.sportschau.de/wintersport/biathlon/furioser-strelow-fuehrt-single-mixed-staffel-auf-platz-zwei,biathlon-single-mixed-staffel-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T13:50:56+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Biathlon: Furioser Strelow führt Single-Mixed-Staffel auf Platz zwei",
-     "link": "https://www.sportschau.de/wintersport/biathlon/furioser-strelow-fuehrt-single-mixed-staffel-auf-platz-zwei,biathlon-single-mixed-staffel-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Deutschland: Beginn der Ski-Saison - mit Neuschnee und höheren Preisen",
    "kurz": "Es ist ausreichend Schnee gefallen, es ist kalt genug und das Wetter spielt auch mit: In Deutschland hat Ski-Saison begonnen - in Bayern, im Sauerland und im…",
    "link": "https://www.tagesschau.de/inland/gesellschaft/ski-saison-deutschland-100.html",
@@ -1047,6 +1246,29 @@
    ]
   },
   {
+   "titel": "EPA says initial tests show no toxic lead contamination in Iowa following detonation",
+   "kurz": "U.S. Army officials called the controlled detonation of roughly five tons of explosive lead azide on Wednesday a success. But some have criticized the Army for…",
+   "link": "https://www.npr.org/2026/11/28/nx-s1-6056359/epa-results-iowa-lead-testing",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-11-28T12:32:26-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "EPA says initial tests show no toxic lead contamination in Iowa following detonation",
+     "link": "https://www.npr.org/2026/11/28/nx-s1-6056359/epa-results-iowa-lead-testing",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "14 tote Migranten bei Bootsunglück vor den Kanaren",
    "kurz": "Auf den Kanarischen Inseln kommen immer mehr afrikanische Migranten an. Nun erlitt ein Boot vor der Küste von El Hierro offenbar einen Motorschaden. Mindestens…",
    "link": "https://www.dw.com/de/14-tote-migranten-bei-bootsunglück-vor-den-kanaren/a-80084267?maca=de-rss-de-all-1119-xml-mrss",
@@ -1087,29 +1309,6 @@
      "titel": "AI data centers in space: Millions of satellites and so many unknowns",
      "link": "https://www.dw.com/en/ai-data-centers-in-space-millions-of-satellites-and-so-many-unknowns/a-80080166?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Silas Schwab, SWR, zum Start der Skisaison im Schwarzwald",
-   "kurz": "Silas Schwab, SWR, zum Start der Skisaison im Schwarzwald",
-   "link": "https://www.tagesschau.de/video/video-1691470.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T12:00:49+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Silas Schwab, SWR, zum Start der Skisaison im Schwarzwald",
-     "link": "https://www.tagesschau.de/video/video-1691470.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1271,213 +1470,6 @@
      "titel": "Weihnachtsbeleuchtung in Kolumbien, Motorroller in Marokko, hohe Wellen in Kalifornien",
      "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10594.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Pentagon beschwichtigt nach Bericht über Cyberangriff auf US-Luftwaffe",
-   "kurz": "Laut Medienberichten haben Cyberkriminelle eine Plattform der US-Luftwaffe gehackt. Das Verteidigungsministerium in Washington bezeichnete die IT-Systeme…",
-   "link": "https://www.dw.com/de/pentagon-beschwichtigt-nach-bericht-über-cyberangriff-auf-us-luftwaffe/a-80083610?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-11-28T09:57:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Pentagon beschwichtigt nach Bericht über Cyberangriff auf US-Luftwaffe",
-     "link": "https://www.dw.com/de/pentagon-beschwichtigt-nach-bericht-über-cyberangriff-auf-us-luftwaffe/a-80083610?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "COP31 climate talks fail to reach an agreement on fossil fuel language",
-   "kurz": "U.N. climate talks collapsed over whether to mention fossil fuels that cause global warning. Several countries and the E.U. would not accept a final proposal…",
-   "link": "https://www.npr.org/2026/11/28/nx-s1-6050187/cop31-talks-fall-apart",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-11-28T09:28:45-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "COP31 climate talks fail to reach an agreement on fossil fuel language",
-     "link": "https://www.npr.org/2026/11/28/nx-s1-6050187/cop31-talks-fall-apart",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Spritpreisdeckel-Entwurf an Ministerien geschickt",
-   "kurz": "Spritpreisdeckel-Entwurf an Ministerien geschickt",
-   "link": "https://www.tagesschau.de/video/video-1691422.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T09:18:25+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Spritpreisdeckel-Entwurf an Ministerien geschickt",
-     "link": "https://www.tagesschau.de/video/video-1691422.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "News kompakt: Tödlicher Angriff auf Gaza-Helfer",
-   "kurz": "Zwei Männer wurden bei einem israelischen Luftangriff auf eine Klinik im Gazastreifen getötet. Deutschlands Umweltminister plädiert für Umbau des Rheins. Der…",
-   "link": "https://www.dw.com/de/news-kompakt-tödlicher-angriff-auf-gaza-helfer/a-80083580?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-11-28T08:32:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "News kompakt: Tödlicher Angriff auf Gaza-Helfer",
-     "link": "https://www.dw.com/de/news-kompakt-tödlicher-angriff-auf-gaza-helfer/a-80083580?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Was beim Wechsel der Kfz-Versicherung zu beachten ist",
-   "kurz": "Um mehr als 60 Prozent sind die Preise für Kfz-Versicherungen in den vergangenen fünf Jahren gestiegen. Wer allerdings seinen Vertrag wechseln will, sollte…",
-   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/auto-kfz-versicherung-wechsel-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T08:21:53+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Was beim Wechsel der Kfz-Versicherung zu beachten ist",
-     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/auto-kfz-versicherung-wechsel-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "So einfach kann man schlüssellose Autos mit Keyless Go knacken",
-   "kurz": "Autos, die ohne Schlüssel starten, haben eine Sicherheitslücke. Für Halter stellt sich die Frage: Wenn das Auto geklaut wird, zahlt jemand für den Schaden? Von…",
-   "link": "https://www.tagesschau.de/wirtschaft/digitales/keyless-cars-sicherheitsluecke-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T08:21:53+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "So einfach kann man schlüssellose Autos mit Keyless Go knacken",
-     "link": "https://www.tagesschau.de/wirtschaft/digitales/keyless-cars-sicherheitsluecke-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "India: Hindu lamp lighting at disputed Thiruparankundram pillar today",
-   "kurz": "The Supreme Court has directed that the Tamil Hindu ceremonial Karthigai Deepam lamp be lit today at the disputed Deepathoon pillar. DW has the latest.",
-   "link": "https://www.dw.com/en/india-hindu-lamp-lighting-at-disputed-thiruparankundram-pillar-today/live-80083375?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-28T08:19:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "India: Hindu lamp lighting at disputed Thiruparankundram pillar today",
-     "link": "https://www.dw.com/en/india-hindu-lamp-lighting-at-disputed-thiruparankundram-pillar-today/live-80083375?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nach niedrigen Pegelständen im Sommer: Umweltminister will Rhein umbauen",
-   "kurz": "Niedrige Pegelstände an deutschen Flüssen führten im Sommer zu erheblichen Wirtschaftsschäden. Umweltminister Schneider fordert nun massive Investitionen in…",
-   "link": "https://www.tagesschau.de/inland/umweltminister-schneider-rhein-umbau-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T08:16:29+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nach niedrigen Pegelständen im Sommer: Umweltminister will Rhein umbauen",
-     "link": "https://www.tagesschau.de/inland/umweltminister-schneider-rhein-umbau-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Paarlauf-Duo Hase/Volodin siegt auch in Japan",
-   "kurz": "Die Eiskunstlauf-Weltmeister Minerva Hase und Nikita Volodin haben ihre Erfolgsserie mit einem souveränen Sieg beim Grand Prix in Japan verlängert. Die beiden…",
-   "link": "https://www.sportschau.de/wintersport/eiskunstlauf/hase-volodin-auch-in-japan-nicht-zu-schlagen,hase-volodin-tokio-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T08:13:12+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Paarlauf-Duo Hase/Volodin siegt auch in Japan",
-     "link": "https://www.sportschau.de/wintersport/eiskunstlauf/hase-volodin-auch-in-japan-nicht-zu-schlagen,hase-volodin-tokio-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
