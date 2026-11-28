@@ -1,10 +1,424 @@
 {
- "erzeugt": "2026-11-27T15:13:28Z",
+ "erzeugt": "2026-11-28T14:19:55Z",
  "modus": "llm",
  "hinweise": [],
  "anzahl": 73,
- "neu": 21,
+ "neu": 15,
  "ideen": [
+  {
+   "id": "idee-dcf32d9f",
+   "bereich": "ranking",
+   "titel": "Indiens Kassenschlager: Die erfolgreichsten Filme",
+   "thema": "Eine Liste der indischen Filme mit den höchsten Einnahmen.",
+   "begruendung": "Der Trend 'List of highest-grossing Indian films' ist Platz 7 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-27 mit 116.885 Aufrufen.",
+   "quelle": {
+    "name": "List of highest-grossing Indian films",
+    "typ": "trend",
+    "score": 76.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Thema nicht als Ranking darstellbar: The topic 'highest-grossing Indian films' cannot be expressed using the allowed numeric proper",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Eine Liste der indischen Filme mit den höchsten Einnahmen."
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-e3dc5c7f",
+   "bereich": "fakten",
+   "titel": "Marc Márquez: Der Motorrad-Superstar",
+   "thema": "Wissenswertes über den Motorradrennfahrer Marc Márquez.",
+   "begruendung": "Der Trend 'Marc Márquez' ist Platz 5 der meistgelesenen Wikipedia-Seiten (de) und Platz 13 (en) am 2026-11-27.",
+   "quelle": {
+    "name": "Marc Márquez",
+    "typ": "trend",
+    "score": 93.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes über den Motorradrennfahrer Marc Márquez.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z",
+   "recherche": [
+    {
+     "text": "Motorrad-König Marquez dankt nach Triumph überraschend ab",
+     "status": "einzeln",
+     "datum": "2026-11-27",
+     "quellen": [
+      {
+       "quelle": "n-tv.de",
+       "url": "https://www.n-tv.de/sport/Motorrad-Koenig-Marquez-dankt-nach-Triumph-ueberraschend-ab-id31585185.html",
+       "datum": "2026-11-27"
+      }
+     ]
+    },
+    {
+     "text": "Marc Márquez saß in der Box, atmete tief durch, dann ließ der Spanier die Bombe platzen.",
+     "status": "einzeln",
+     "datum": "2026-11-27",
+     "quellen": [
+      {
+       "quelle": "n-tv.de",
+       "url": "https://www.n-tv.de/sport/Motorrad-Koenig-Marquez-dankt-nach-Triumph-ueberraschend-ab-id31585185.html",
+       "datum": "2026-11-27"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-ae908c3d",
+   "bereich": "fakten",
+   "titel": "Joe Milton: Fakten zum Football-Talent",
+   "thema": "Wissenswertes über den American-Football-Spieler Joe Milton.",
+   "begruendung": "Der Trend 'Joe Milton' ist Platz 1 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-27 mit 385.182 Aufrufen.",
+   "quelle": {
+    "name": "Joe Milton",
+    "typ": "trend",
+    "score": 90.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes über den American-Football-Spieler Joe Milton.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z"
+  },
+  {
+   "id": "idee-51efcefc",
+   "bereich": "fakten",
+   "titel": "Inez Bjørg David: Die deutsche Schauspielerin",
+   "thema": "Wissenswertes über die Schauspielerin Inez Bjørg David.",
+   "begruendung": "Der Trend 'Inez Bjørg David' ist Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-27 mit 19.686 Aufrufen.",
+   "quelle": {
+    "name": "Inez Bjørg David",
+    "typ": "trend",
+    "score": 85.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes über die Schauspielerin Inez Bjørg David.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z"
+  },
+  {
+   "id": "idee-e71ec3e6",
+   "bereich": "fakten",
+   "titel": "Grand Theft Auto VI: Was wir wissen",
+   "thema": "Wissenswertes über das kommende Videospiel Grand Theft Auto VI.",
+   "begruendung": "Der Trend 'Grand Theft Auto VI' ist Platz 10 der meistgelesenen Wikipedia-Seiten (en) und wird auf Reddit r/technology diskutiert.",
+   "quelle": {
+    "name": "Grand Theft Auto VI",
+    "typ": "trend",
+    "score": 85.4,
+    "quellen": [
+     "reddit",
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes über das kommende Videospiel Grand Theft Auto VI.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z"
+  },
+  {
+   "id": "idee-bb7383c6",
+   "bereich": "fakten",
+   "titel": "Ansel Adams: Meister der Landschaftsfotografie",
+   "thema": "Wissenswertes über den Fotografen Ansel Adams.",
+   "begruendung": "Der Trend 'Ansel Adams' ist Platz 8 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-27 mit 111.201 Aufrufen.",
+   "quelle": {
+    "name": "Ansel Adams",
+    "typ": "trend",
+    "score": 74.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes über den Fotografen Ansel Adams.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z"
+  },
+  {
+   "id": "idee-7b3c69e8",
+   "bereich": "story",
+   "titel": "24 Türchen zu dir: Eine Weihnachtsgeschichte",
+   "thema": "Eine vorweihnachtliche Geschichte über persönliche Verbindungen und Erwartungen.",
+   "begruendung": "Der Trend '24 Türchen zu dir' ist Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-27 mit 22.727 Aufrufen.",
+   "quelle": {
+    "name": "24 Türchen zu dir",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Eine vorweihnachtliche Geschichte über persönliche Verbindungen und Erwartungen.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z"
+  },
+  {
+   "id": "idee-ddb25ba1",
+   "bereich": "erklaer",
+   "titel": ".xxx: Die Domain erklärt",
+   "thema": "Ein Erklärvideo zur Bedeutung und Funktion der Top-Level-Domain .xxx.",
+   "begruendung": "Der Trend '.xxx' ist Platz 2 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-27 mit 249.819 Aufrufen.",
+   "quelle": {
+    "name": ".xxx",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Ein Erklärvideo zur Bedeutung und Funktion der Top-Level-Domain .xxx."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-11-28T14:18:12Z"
+  },
+  {
+   "id": "idee-81c22580",
+   "bereich": "erklaer",
+   "titel": "Die Riemannsche Vermutung einfach erklärt",
+   "thema": "Ein Erklärvideo über die Grundlagen der Riemannschen Vermutung.",
+   "begruendung": "Der Trend 'Riemannsche Vermutung' ist Platz 4 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-27 mit 18.000 Aufrufen.",
+   "quelle": {
+    "name": "Riemannsche Vermutung",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Ein Erklärvideo über die Grundlagen der Riemannschen Vermutung."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-11-28T14:18:12Z"
+  },
+  {
+   "id": "idee-4ae051d3",
+   "bereich": "erklaer",
+   "titel": "NBA Cup Standings: So funktioniert's",
+   "thema": "Ein Erklärvideo zur Funktionsweise der NBA Cup Standings.",
+   "begruendung": "Der Trend 'nba cup standings' ist Platz 1 der Google-Trends (US) mit über 5.000 Suchen; Meldung: „NBA Cup Nov. 27: Live Scores, Standings & Clinching Scenarios“ (NBA.com).",
+   "quelle": {
+    "name": "nba cup standings",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Ein Erklärvideo zur Funktionsweise der NBA Cup Standings."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-11-28T14:18:12Z"
+  },
+  {
+   "id": "idee-569b8f42",
+   "bereich": "reportage",
+   "titel": "Libyen: Russischer Konvoi dreht ab",
+   "thema": "Eine Reportage über die aktuelle Meldung zu einem russischen Militärkonvoi im Mittelmeer mit Kurs Libyen.",
+   "begruendung": "Der Trend 'libyen' ist Platz 1 der Google-Trends (DE) mit über 1.000 Suchen; Meldung: „Nach Kiews Bengasi-Angriff: Russischer Militärkonvoi mit Kurs Libyen dreht im Mittelmeer ab“ (n-tv.de).",
+   "quelle": {
+    "name": "libyen",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine Reportage über die aktuelle Meldung zu einem russischen Militärkonvoi im Mittelmeer mit Kurs Libyen.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-b9855dd8",
+   "bereich": "reportage",
+   "titel": "US-Schiff im Golf von Oman deaktiviert",
+   "thema": "Eine Reportage über die Deaktivierung eines Schiffes im Golf von Oman durch die USA.",
+   "begruendung": "Die Meldung 'US disables ship in Gulf of Oman under Iran blockade' ist von 2 Quellen (Deutsche Welle (en)) bestätigt.",
+   "quelle": {
+    "name": "US disables ship in Gulf of Oman under Iran blockade",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Deutsche Welle (en)",
+     "Wikipedia · Al Jazeera"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine Reportage über die Deaktivierung eines Schiffes im Golf von Oman durch die USA.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-879953d8",
+   "bereich": "reportage",
+   "titel": "Norse Atlantic: Airline meldet Insolvenz an",
+   "thema": "Eine Reportage über den Insolvenzantrag der Airline Norse Atlantic aufgrund von Treibstoffkosten.",
+   "begruendung": "Die Meldung 'Airline Norse Atlantic files for bankruptcy, succumbing to aviation fuel costs' ist von 2 Quellen (Deutsche Welle (en)) bestätigt.",
+   "quelle": {
+    "name": "Airline Norse Atlantic files for bankruptcy, succumbing to aviation fuel costs",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Deutsche Welle (en)",
+     "Wikipedia · CNBC"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine Reportage über den Insolvenzantrag der Airline Norse Atlantic aufgrund von Treibstoffkosten.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-7ab1e95c",
+   "bereich": "reportage",
+   "titel": "Saudi-Arabien zerstört Houthi-Ziele",
+   "thema": "Eine Reportage über die Zerstörung von Houthi-Militärzielen in Saudi-Arabien.",
+   "begruendung": "Die Meldung 'Saudi Arabia says it has destroyed 50 Houthi military targets, including weapons depots, ballistic missile and drone launch sites, and…' ist von 2 Quellen (Wikipedia · AFP via AA) bestätigt.",
+   "quelle": {
+    "name": "Saudi Arabia says it has destroyed 50 Houthi military targets, including weapons depots, ballistic missile and drone launch sites, and…",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · AFP via AA",
+     "Wikipedia · NBC News"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine Reportage über die Zerstörung von Houthi-Militärzielen in Saudi-Arabien.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-49860430",
+   "bereich": "reportage",
+   "titel": "Serbien: Präsidentschaftswahl terminiert",
+   "thema": "Eine Reportage über die Ansetzung der Präsidentschaftswahl in Serbien nach dem Rücktritt des ehemaligen Präsidenten.",
+   "begruendung": "Die Meldung 'The Serbian parliament schedules the upcoming presidential election for December 27 after former president Aleksandar Vučić resigned in…' ist von 2 Quellen (Wikipedia · AP) bestätigt.",
+   "quelle": {
+    "name": "The Serbian parliament schedules the upcoming presidential election for December 27 after former president Aleksandar Vučić resigned in…",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · AP",
+     "Wikipedia · Reuters"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine Reportage über die Ansetzung der Präsidentschaftswahl in Serbien nach dem Rücktritt des ehemaligen Präsidenten.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-28T14:18:12Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-1c4b2ec2",
    "bereich": "ranking",
@@ -1196,142 +1610,6 @@
    "recherche": []
   },
   {
-   "id": "idee-e17c34f5",
-   "bereich": "fakten",
-   "titel": "Wer ist Jensen Huang?",
-   "thema": "Wissenswertes über Jensen Huang.",
-   "begruendung": "Der Trend 'Jensen Huang' ist Platz 8 der meistgelesenen Wikipedia-Seiten (de), Platz 2 der meistgelesenen Wikipedia-Seiten (en) und Platz 11 auf Reddit r/technology.",
-   "quelle": {
-    "name": "Jensen Huang",
-    "typ": "trend",
-    "score": 99.1,
-    "quellen": [
-     "reddit",
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissenswertes über Jensen Huang.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z"
-  },
-  {
-   "id": "idee-3b2d558a",
-   "bereich": "fakten",
-   "titel": "GTA VI: Das wissen wir bisher",
-   "thema": "Wissenswerte Fakten über das Spiel Grand Theft Auto VI.",
-   "begruendung": "Der Trend 'Grand Theft Auto VI' ist Platz 19 der meistgelesenen Wikipedia-Seiten (de) und Platz 3 der meistgelesenen Wikipedia-Seiten (en).",
-   "quelle": {
-    "name": "Grand Theft Auto VI",
-    "typ": "trend",
-    "score": 92.7,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissenswerte Fakten über das Spiel Grand Theft Auto VI.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z"
-  },
-  {
-   "id": "idee-b894b825",
-   "bereich": "fakten",
-   "titel": "Melanie Thornton: Ihr Leben",
-   "thema": "Wissenswerte Fakten über die Person Melanie Thornton.",
-   "begruendung": "Der Trend 'Melanie Thornton' ist Platz 3 der meistgelesenen Wikipedia-Seiten (de).",
-   "quelle": {
-    "name": "Melanie Thornton",
-    "typ": "trend",
-    "score": 85.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissenswerte Fakten über die Person Melanie Thornton.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z"
-  },
-  {
-   "id": "idee-b0a337ab",
-   "bereich": "fakten",
-   "titel": "Freddie Mercury: Ein Porträt",
-   "thema": "Wissenswerte Fakten über die Person Freddie Mercury.",
-   "begruendung": "Der Trend 'Freddie Mercury' ist Platz 7 der meistgelesenen Wikipedia-Seiten (de).",
-   "quelle": {
-    "name": "Freddie Mercury",
-    "typ": "trend",
-    "score": 76.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissenswerte Fakten über die Person Freddie Mercury.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z"
-  },
-  {
-   "id": "idee-e14f5626",
-   "bereich": "fakten",
-   "titel": "Ramayana: Teil 1 – Das Epos",
-   "thema": "Wissenswerte Fakten über das Thema Ramayana: Part 1.",
-   "begruendung": "Der Trend 'Ramayana: Part 1' ist Platz 1 der meistgelesenen Wikipedia-Seiten (en).",
-   "quelle": {
-    "name": "Ramayana: Part 1",
-    "typ": "trend",
-    "score": 90.0,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissenswerte Fakten über das Thema Ramayana: Part 1.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z"
-  },
-  {
    "id": "idee-b806e397",
    "bereich": "story",
    "titel": "Wenn der Pendleralltag nervt",
@@ -1410,31 +1688,6 @@
    "erstellt": "2026-11-25T15:44:40Z"
   },
   {
-   "id": "idee-5faaec74",
-   "bereich": "reportage",
-   "titel": "Was ist ein Tailstrike?",
-   "thema": "Erklärung des Luftfahrtbegriffs 'Tailstrike' und seiner Ursachen.",
-   "begruendung": "Der Trend 'tailstrike' ist Platz 3 der Google-Trends (DE) und eine Meldung beschreibt einen 'tail strike on go around'.",
-   "quelle": {
-    "name": "tailstrike",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Erklärung des Luftfahrtbegriffs 'Tailstrike' und seiner Ursachen.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-4c314707",
    "bereich": "erklaer",
    "titel": "Die Riemann-Hypothese erklärt",
@@ -1479,132 +1732,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-11-25T15:44:40Z"
-  },
-  {
-   "id": "idee-9f7eff2b",
-   "bereich": "erklaer",
-   "titel": "GTA 6: Tresore knacken erklärt",
-   "thema": "Erklärung, wie man Tresore im Spiel GTA 6 öffnet.",
-   "begruendung": "Der Trend 'how to open vaults in gta 6' ist Platz 2 der Google-Trends (US) und eine Meldung beschreibt 'The Cartel Heist Walkthrough'.",
-   "quelle": {
-    "name": "how to open vaults in gta 6",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Erklärung, wie man Tresore im Spiel GTA 6 öffnet."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-25T15:44:40Z"
-  },
-  {
-   "id": "idee-5a581dbe",
-   "bereich": "reportage",
-   "titel": "S-Bahn-Frust in Zehlendorf",
-   "thema": "Eine Reportage über die aktuelle Verkehrssituation in Zehlendorf.",
-   "begruendung": "Der Trend 'zehlendorf' ist Platz 1 der Google-Trends (DE) mit der Meldung 'S-Bahnfahrer in Zehlendorf entnervt – Jetzt kommt auch noch die Vollsperrung'.",
-   "quelle": {
-    "name": "zehlendorf",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine Reportage über die aktuelle Verkehrssituation in Zehlendorf.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-4b6706f9",
-   "bereich": "reportage",
-   "titel": "Huawei: Urteil zu US-Geheimnissen",
-   "thema": "Eine Reportage über das Gerichtsurteil gegen Huawei wegen Diebstahls von US-Handelsgeheimnissen.",
-   "begruendung": "Die Nachricht 'Huawei found guilty of stealing US trade secrets but acquitted of racketeering' ist von 2 Quellen bestätigt.",
-   "quelle": {
-    "name": "Huawei found guilty of stealing US trade secrets but acquitted of racketeering",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine Reportage über das Gerichtsurteil gegen Huawei wegen Diebstahls von US-Handelsgeheimnissen.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-67dac33d",
-   "bereich": "reportage",
-   "titel": "Afrika-Cup: Senegal bekommt Titel",
-   "thema": "Eine Reportage über die Rückgabe des Afrika-Cup-Titels an Senegal nach einem CAS-Urteil.",
-   "begruendung": "Die Nachricht 'CAS-Urteil: Senegal erhält Afrika-Cup-Titel zurück' ist von 2 Quellen bestätigt.",
-   "quelle": {
-    "name": "CAS-Urteil: Senegal erhält Afrika-Cup-Titel zurück",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine Reportage über die Rückgabe des Afrika-Cup-Titels an Senegal nach einem CAS-Urteil.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-3c4c8aad",
-   "bereich": "reportage",
-   "titel": "EU reguliert China-Importe",
-   "thema": "Eine Reportage über die EU-Regulierung des Imports von Hybridautos aus China.",
-   "begruendung": "Die Nachricht 'Weniger Hybridautos aus China - EU reguliert den Import' ist von 2 Quellen bestätigt.",
-   "quelle": {
-    "name": "Weniger Hybridautos aus China - EU reguliert den Import",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine Reportage über die EU-Regulierung des Imports von Hybridautos aus China.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-c098a7d1",
@@ -1738,52 +1865,6 @@
    "erstellt": "2026-11-24T15:57:53Z"
   },
   {
-   "id": "idee-86f43224",
-   "bereich": "erklaer",
-   "titel": "Die Riemann-Hypothese erklärt",
-   "thema": "Eine Erklärung, wie die Riemann-Hypothese funktioniert und warum sie wichtig ist.",
-   "begruendung": "Der Trend 'Riemann hypothesis' ist auf Platz 8 der meistgelesenen Wikipedia-Seiten (en) mit 157.845 Aufrufen.",
-   "quelle": {
-    "name": "Riemann hypothesis",
-    "typ": "trend",
-    "score": 74.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Eine Erklärung, wie die Riemann-Hypothese funktioniert und warum sie wichtig ist."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-24T15:57:53Z"
-  },
-  {
-   "id": "idee-d205c1cf",
-   "bereich": "erklaer",
-   "titel": "Tesla Autonomie: Wie funktioniert das?",
-   "thema": "Eine Erklärung der Ambitionen von Tesla im Bereich autonomes Fahren.",
-   "begruendung": "Der Trend 'electrek' ist auf Platz 3 der Google-Trends (US) mit über 5.000 Suchen; Meldung: „Tesla's autonomy ambitions just got a Wall Street vote of confidence“ (Yahoo Finance).",
-   "quelle": {
-    "name": "electrek",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Eine Erklärung der Ambitionen von Tesla im Bereich autonomes Fahren."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-24T15:57:53Z"
-  },
-  {
    "id": "idee-d3fe0ff4",
    "bereich": "satire",
    "titel": "Überzeugungskraft à la Trump",
@@ -1893,32 +1974,6 @@
    "erstellt": "2026-11-23T16:06:45Z"
   },
   {
-   "id": "idee-244dc156",
-   "bereich": "story",
-   "titel": "Heimat fern der Heimat",
-   "thema": "Eine Geschichte über die emotionalen Aspekte einer erzwungenen Trennung von der Heimat",
-   "begruendung": "Der Trend 'deportación' war Platz 2 der Google-Trends (US) mit über 1.000 Suchen; die Meldung dazu thematisiert eine Person, die abgeschoben werden wollte.",
-   "quelle": {
-    "name": "deportación",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Eine Geschichte über die emotionalen Aspekte einer erzwungenen Trennung von der Heimat",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-23T16:06:45Z"
-  },
-  {
    "id": "idee-83f3b29f",
    "bereich": "satire",
    "titel": "Klimagipfel: Nichts entschieden",
@@ -1970,59 +2025,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-11-23T16:06:45Z"
-  },
-  {
-   "id": "idee-a5c28478",
-   "bereich": "ranking",
-   "titel": "Die größten Auslegerbrücken der Welt",
-   "thema": "Eine Rangliste der längsten Auslegerbrücken weltweit.",
-   "begruendung": "Der Trend \"Liste der größten Auslegerbrücken\" ist Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-20 mit 32.993 Aufrufen.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 85.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q184663 heißt 'Chinese philosophy', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Eine Rangliste der längsten Auslegerbrücken weltweit."
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-21T13:32:11Z",
-   "recherche": [
-    {
-     "text": "Wie groß die fünf größten Brücken der Welt sind und was sie so besonders macht, erfährst Du bei TAG24.",
-     "status": "einzeln",
-     "datum": "2026-11-21",
-     "quellen": [
-      {
-       "quelle": "tag24.de",
-       "url": "https://www.tag24.de/ratgeber/rekorde/menschliche-rekorde/laengste-bruecke-der-welt-3324941",
-       "datum": "2026-11-21"
-      }
-     ]
-    },
-    {
-     "text": "Diese Brücken sind größer, als man es sich vorstellen kann: TAG24 stellt Dir die Top 5 der längsten Brücken der Welt vor.",
-     "status": "einzeln",
-     "datum": "2026-11-21",
-     "quellen": [
-      {
-       "quelle": "tag24.de",
-       "url": "https://www.tag24.de/ratgeber/rekorde/menschliche-rekorde/laengste-bruecke-der-welt-3324941",
-       "datum": "2026-11-21"
-      }
-     ]
-    }
-   ]
   }
  ]
 }
