@@ -1,121 +1,115 @@
-# CUDI-Briefing 2026-11-28
+# CUDI-Briefing 2026-11-29
 
-Die 100. Macy's Thanksgiving Day Parade findet mit neuen Ballons statt. Die USA setzten ein Schiff im Golf von Oman außer Gefecht. Kanadas oberstes Gericht bestätigte weitgehend das Verbot religiöser Symbole für Beamte in Quebec. Die Fluggesellschaft Norse Atlantic meldete Insolvenz an. Zwei italienische Techniker von Rheinmetall wurden bei einem Drohnenangriff in Kuwait getötet. Saudi-Arabien zerstörte 50 Houthi-Militärziele. Offene Frage: Warum berichten ausländische Medien über einen EU-Haushaltsdeal zwischen Frankreich und Deutschland, deutsche Medien jedoch nicht?
+Eine Explosion in Afghanistan tötete 10 Studenten und verletzte über 100. Mike Love, Mitbegründer der Beach Boys, starb mit 85 Jahren. US-Regulierungsbehörden schlossen United Fidelity, größte Bankschließung seit 2024. Die Macy's Thanksgiving Day Parade kehrte zum 100. Mal zurück. Argentiniens Antrag gegen Ölbohrungen auf den Falklandinseln wurde abgelehnt. Zusammenstöße in Tirana, Albanien. Deutschland: Sinkende Gasspeicherstände, Trainerwechsel bei Union Berlin. Friedrich Merz: MdB, CDU, Arbeitgeber BlackRock und Mayer Brown. Offene Frage: Bestätigung für „Israeli leadership rivals to hold critical talks to break election deadlock“.
 
 ## 0. Die wichtigsten Meldungen (je höchstens 5 Zeilen)
 
-- New balloons will fly in the postponed 100th Macy's Thanksgiving Day Parade – bestätigt von 2 unabhängigen Quellgruppen.
-    · NPR – gehört NPR: New balloons will fly in the postponed 100th Macy's Thanksgiving Day Parade
-    · Wikipedia · Axios – gehört Cox Enterprises: The 100th Macy's Thanksgiving Day Parade in New York City , New York , United States , is postponed to November 28 due to a severe coastal…
-  Quellen: [NPR](https://www.npr.org/2026/11/27/nx-s1-6043796/new-balloons-will-fly-in-the-postponed-100th-macys-thanksgiving-day-parade) [Wikipedia · Axios](https://www.axios.com/2026/11/25/macys-thanksgiving-parade-2026-balloons-weather)
-- US disables ship in Gulf of Oman under Iran blockade – bestätigt von 2 unabhängigen Quellgruppen.
-    · Deutsche Welle (en) – staatlich (Deutschland): US disables ship in Gulf of Oman under Iran blockade
-    · Wikipedia · Al Jazeera – staatlich (Katar): United States Central Command forces fire at and disable the Palau - flagged merchant vessel Pacific Archer in the Gulf of Oman for…
-  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/us-disables-ship-in-gulf-of-oman-under-iran-blockade/a-80082950?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · Al Jazeera](https://www.aljazeera.com/news/2026/11/27/us-military-says-it-disabled-merchant-ship-trying-to-breach-iran-blockade)
-- Canada's top court largely upholds Quebec ban on religious symbols for public servants – bestätigt von 2 unabhängigen Quellgruppen.
-    · BBC World – gehört BBC: Canada's top court largely upholds Quebec ban on religious symbols for public servants
-    · Deutsche Welle (en) – staatlich (Deutschland): Canada: Supreme Court largely upholds Quebec secularism bill
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cq3dgpy9lem3o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/canada-supreme-court-largely-upholds-quebec-secularism-bill/a-80082571?maca=en-rss-en-all-1573-xml-mrss)
-- Airline Norse Atlantic files for bankruptcy, succumbing to aviation fuel costs – bestätigt von 2 unabhängigen Quellgruppen.
-    · Deutsche Welle (en) – staatlich (Deutschland): Airline Norse Atlantic files for bankruptcy, succumbing to aviation fuel costs
-    · Wikipedia · CNBC – gehört NBCUniversal und Versant Media Group: Norwegian low-cost carrier Norse Atlantic Airways announces that its Norwegian operating subsidiary filed for bankruptcy after failing to…
-  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/airline-norse-atlantic-files-for-bankruptcy-succumbing-to-aviation-fuel-costs/a-80076728?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · CNBC](https://www.cnbc.com/2026/11/27/norse-atlantic-bankruptcy-fuel-costs.html)
-- Two Italian technicians working for Rheinmetall are killed and two other people are injured in a drone strike against a location in Kuwait… – bestätigt von 2 unabhängigen Quellgruppen.
-    · Wikipedia · BBC News – gehört BBC: Two Italian technicians working for Rheinmetall are killed and two other people are injured in a drone strike against a location in Kuwait…
-    · Wikipedia · AP – gehört The Associated Press: At least four people are killed, 14 people are injured, and 17 others remain trapped under rubble when a six-story building collapses in…
-  Quellen: [Wikipedia · BBC News](https://www.bbc.com/news/articles/c39w9y5dx4k5o) [Wikipedia · AP](https://apnews.com/article/pakistan-construction-building-collapse-karachi-3b1555a055cfee2e3299edde37c821b9)
-- Frühere Meldung vom 2026-11-26: „Macy's postpones Thanksgiving parade due to weather“ – zu „New balloons will fly in the postponed 100th Macy's Thanksgiving Day Parade“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+- Afghanistan explosion kills 10 students and injures more than 100, official says – bestätigt von 3 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: Afghanistan explosion kills 10 students and injures more than 100, official says
+    · NPR – gehört NPR: An explosion at a school in eastern Afghanistan kills 10, wounds 110
+    · Wikipedia · AP – gehört The Associated Press: Explosives belonging to mining companies explode at a depot in Asadabad , Kunar Province , Afghanistan , killing ten students and wounding…
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/ckp80jyz6dl8o?at_medium=RSS&at_campaign=rss) [NPR](https://www.npr.org/2026/11/28/nx-s1-6056284/explosion-school-eastern-afghanistan) [Wikipedia · AP](https://apnews.com/article/afghanistan-school-explosion-843fe51fe82d739eab076b2fbd4d8eb0)
+- Mike Love, Beach Boys co-founder, has died aged 85 – bestätigt von 2 unabhängigen Quellgruppen.
+    · Deutsche Welle (en) – staatlich (Deutschland): Mike Love, Beach Boys co-founder, has died aged 85
+    · NPR – gehört NPR: Beach Boys co-founder Mike Love dies aged 85
+  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/mike-love-beach-boys-co-founder-has-died-aged-85/a-80089029?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/11/29/nx-s1-6057076/beach-boys-co-founder-mike-love-dies-obit)
+- Federal regulators close United Fidelity in biggest U.S. bank closure since 2024 – bestätigt von 2 unabhängigen Quellgruppen.
+    · NPR – gehört NPR: Federal regulators close United Fidelity in biggest U.S. bank closure since 2024
+    · Wikipedia · CNN – gehört Warner Bros. Discovery: United Fidelity Bank of Indiana , United States , is shut down by the Office of the Comptroller of the Currency , after regulators found…
+  Quellen: [NPR](https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens) [Wikipedia · CNN](https://www.cnn.com/2026/11/27/business/united-fidelity-bank-fdic)
+- Macy's Thanksgiving Day Parade returns for 100th year after historic postponement – bestätigt von 2 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: Macy's Thanksgiving Day Parade returns for 100th year after historic postponement
+    · NPR – gehört NPR: After historic Macy's Parade postponement, marching bands fundraise to stay in New York
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm62pnnv5q4po?at_medium=RSS&at_campaign=rss) [NPR](https://www.npr.org/2026/11/28/nx-s1-6056401/macys-parade-marching-bands-fundraise-new-york)
+- Argentina's bid to stop Falklands oil drilling rejected – bestätigt von 2 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: Argentina's bid to stop Falklands oil drilling rejected
+    · Deutsche Welle (en) – staatlich (Deutschland): Argentina loses bid to stop Falklands oil project, vows to continue
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/argentina-loses-bid-to-stop-falklands-oil-project-vows-to-continue/a-80086936?maca=en-rss-en-all-1573-xml-mrss)
+- Frühere Meldung vom 2026-11-26: „Macy's postpones Thanksgiving parade due to weather“ – zu „Macy's Thanksgiving Day Parade returns for 100th year after historic postponement“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
   Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/cwkgr38l2g9yo?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-11-08: „Six people are killed and 15 more injured in a drive-by mass shooting in the center of Kraków , Poland . The perpetrator, who…“ – zu „Two Italian technicians working for Rheinmetall are killed and two other people are injured in a…“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.reuters.com/world/europe/two-kiled-least-10-injured-shooting-polish-city-krakow-tvn24-reports-2026-11-07/)
+- Frühere Meldung vom 2026-11-12: „Israeli strike on Gaza hospital kills six Palestinians, health ministry says“ – zu „Two staff killed in Israeli strike on Gaza medical clinic, MSF says“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/ckzd9p7e4eqeo?at_medium=RSS&at_campaign=rss)
 - Frühere Meldung vom 2026-11-09: „Aramco Tower hit in heart of Saudi capital as Houthis launch fresh strikes“ – zu „Saudi Arabia says it has destroyed 50 Houthi military targets, including weapons depots, ballistic…“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
   Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/c6ly3mjx958eo?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-11-27: „Egyptian prosecutors arrest a driver whose speeding car allegedly collided with a tank truck on Cairo 's Ring Road yesterday,…“ – zu „Egyptian prosecutors arrest a driver whose speeding car allegedly collided with a tank truck on…“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.afp.com/en/egypt-prosecutors-announce-arrest-man-over-deadly-truck-disaster)
 - Frühere Meldung vom 2026-11-17: „The Gambian election commission approves President Adama Barrow 's candidacy for a third term in the December 5 presidential…“ – zu „The Serbian parliament schedules the upcoming presidential election for December 27 after former…“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
   Quellen: [frühere Meldung](https://www.reuters.com/world/africa/gambia-clears-barrow-run-third-presidential-term-approves-eight-other-candidates-2026-11-16/)
 
 ## 1. Firma – was lief
 
 - bildlehrer: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-18T13:56:48Z) – ist der Zeitplan aktiv?
-- clipautopilot: 0 Clips geschnitten und veröffentlicht, 1 fehlgeschlagen (Lauf 2026-11-25T22:00:15Z).
-- Clip-Scout: 13 Creator entdeckt, 14 geprüft: 1 erlaubt, 0 geduldet, 13 unklar, 0 gesperrt; 52 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen (Lauf 2026-11-28T07:58:49Z).
+- clipautopilot: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-25T22:00:15Z) – ist der Zeitplan aktiv?
+- Clip-Scout: 13 Creator entdeckt, 14 geprüft: 1 erlaubt, 0 geduldet, 13 unklar, 0 gesperrt; 18 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen (Lauf 2026-11-29T07:38:54Z).
 - Hinweis von Clip-Scout: Entdeckung Aufruf-Suche: nicht erreichbar (RuntimeError: YouTube-Suche nicht lesbar)
 - Hinweis von Clip-Scout: Entdeckung YouTube-Trends: keine Daten erhalten
-- Ideen-Entwickler: 21 neue Ideen (llm) (Lauf 2026-11-27T15:13:28Z).
+- Ideen-Entwickler: 15 neue Ideen (llm) (Lauf 2026-11-28T14:19:55Z).
 - Lern-Analyst: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-10T15:13:17Z) – ist der Zeitplan aktiv?
 - Hinweis von Lern-Analyst: Noch keine Uploads in firma_daten/uploads.json – es gibt nichts auszuwerten (Erkundung).
 - Messung: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-09T14:43:23Z) – ist der Zeitplan aktiv?
 - Hinweis von Messung: Noch keine Post-Links (uploads.json / clip_radar.json clip_posts) – nichts zu messen.
-- News-Reporter: 60 Meldungen, davon 8 bestätigt (Lauf 2026-11-28T08:21:30Z).
+- News-Reporter: 60 Meldungen, davon 9 bestätigt (Lauf 2026-11-29T07:54:38Z).
 - Hinweis von News-Reporter: GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)
-- Putzmann: 2 entfernt (Lauf 2026-11-28T12:16:20Z).
-- recherche: 3 Themen, 11 Seiten gelesen, 2 bestätigte Aussagen (Lauf 2026-11-27T16:50:24Z).
+- Putzmann: 1 entfernt (Lauf 2026-11-29T12:31:26Z).
+- recherche: 3 Themen, 12 Seiten gelesen, 1 bestätigte Aussagen (Lauf 2026-11-28T15:41:54Z).
 - Trend-Scout: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-27T01:40:46Z) – ist der Zeitplan aktiv?
 - Hinweis von Trend-Scout: YouTube DE: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { "error": "invalid_grant", "error_description":…
 - Hinweis von Trend-Scout: YouTube US: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { "error": "invalid_grant", "error_description":…
-- vorrecherche: 35 Einträge (2 neu, 24 aktuell, 10 aufgeschoben) (Lauf 2026-11-28T11:10:31Z).
+- vorrecherche: 35 Einträge (0 neu, 26 aktuell, 6 aufgeschoben) (Lauf 2026-11-29T11:22:01Z).
 - Hinweis von vorrecherche: meiste-einwohner (10, de+en): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut
-- Hinweis von vorrecherche: groesste-laender (5, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut
-- Welt-Blick: 14 Themen, 1 nur im Ausland, 2 Verbindungen (Lauf 2026-11-28T08:10:33Z).
-- Hinweis von Welt-Blick: GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)
+- Hinweis von vorrecherche: groesste-laender (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt
+- Welt-Blick: 14 Themen, 0 nur im Ausland, 1 Verbindungen (Lauf 2026-11-29T07:45:42Z).
 - Wissens-Sammler: 31 Quellen gelesen, 10 neue Regeln, 30 gesamt (Lauf 2026-11-23T15:17:26Z).
-- 21 neue Video-Ideen in den letzten 24 Stunden, z. B. „Die längsten Auslegerbrücken der Welt“ und „Rosbergs Formel-1-Titel 2016“.
+- 15 neue Video-Ideen in den letzten 24 Stunden, z. B. „Indiens Kassenschlager: Die erfolgreichsten Filme“ und „Marc Márquez: Der Motorrad-Superstar“.
 - Wissens-Sammler: 10 neue Regeln gelernt.
 
 ## 2. Bestätigte Meldungen (≥ 2 unabhängige Betreiber)
 
-- New balloons will fly in the postponed 100th Macy's Thanksgiving Day Parade – bestätigt von 2 unabhängigen Quellgruppen (NPR – gehört NPR; Wikipedia · Axios – gehört Cox Enterprises).
-  Quellen: [NPR](https://www.npr.org/2026/11/27/nx-s1-6043796/new-balloons-will-fly-in-the-postponed-100th-macys-thanksgiving-day-parade) [Wikipedia · Axios](https://www.axios.com/2026/11/25/macys-thanksgiving-parade-2026-balloons-weather)
-- US disables ship in Gulf of Oman under Iran blockade – bestätigt von 2 unabhängigen Quellgruppen (Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · Al Jazeera – staatlich (Katar)).
-  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/us-disables-ship-in-gulf-of-oman-under-iran-blockade/a-80082950?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · Al Jazeera](https://www.aljazeera.com/news/2026/11/27/us-military-says-it-disabled-merchant-ship-trying-to-breach-iran-blockade)
-- Canada's top court largely upholds Quebec ban on religious symbols for public servants – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cq3dgpy9lem3o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/canada-supreme-court-largely-upholds-quebec-secularism-bill/a-80082571?maca=en-rss-en-all-1573-xml-mrss)
-- Airline Norse Atlantic files for bankruptcy, succumbing to aviation fuel costs – bestätigt von 2 unabhängigen Quellgruppen (Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · CNBC – gehört NBCUniversal und Versant Media Group).
-  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/airline-norse-atlantic-files-for-bankruptcy-succumbing-to-aviation-fuel-costs/a-80076728?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · CNBC](https://www.cnbc.com/2026/11/27/norse-atlantic-bankruptcy-fuel-costs.html)
-- Two Italian technicians working for Rheinmetall are killed and two other people are injured in a drone strike against a location in Kuwait… – bestätigt von 2 unabhängigen Quellgruppen (Wikipedia · BBC News – gehört BBC; Wikipedia · AP – gehört The Associated Press).
-  Quellen: [Wikipedia · BBC News](https://www.bbc.com/news/articles/c39w9y5dx4k5o) [Wikipedia · AP](https://apnews.com/article/pakistan-construction-building-collapse-karachi-3b1555a055cfee2e3299edde37c821b9)
-- Saudi Arabia says it has destroyed 50 Houthi military targets, including weapons depots, ballistic missile and drone launch sites, and… – bestätigt von 2 unabhängigen Quellgruppen (Wikipedia · AFP via AA – staatlich (Türkei); Wikipedia · NBC News – gehört NBCUniversal und NBCUniversal Television Group).
-  Quellen: [Wikipedia · AFP via AA](https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-50-houthi-military-targets-across-yemen/4139651) [Wikipedia · NBC News](https://www.nbcnews.com/world/saudi-arabia/yemen-houthi-rebels-attack-saudi-arabia-largest-oil-refinery-rcna611319)
+- Afghanistan explosion kills 10 students and injures more than 100, official says – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; NPR – gehört NPR; Wikipedia · AP – gehört The Associated Press).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/ckp80jyz6dl8o?at_medium=RSS&at_campaign=rss) [NPR](https://www.npr.org/2026/11/28/nx-s1-6056284/explosion-school-eastern-afghanistan) [Wikipedia · AP](https://apnews.com/article/afghanistan-school-explosion-843fe51fe82d739eab076b2fbd4d8eb0)
+- Mike Love, Beach Boys co-founder, has died aged 85 – bestätigt von 2 unabhängigen Quellgruppen (Deutsche Welle (en) – staatlich (Deutschland); NPR – gehört NPR).
+  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/mike-love-beach-boys-co-founder-has-died-aged-85/a-80089029?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/11/29/nx-s1-6057076/beach-boys-co-founder-mike-love-dies-obit)
+- Federal regulators close United Fidelity in biggest U.S. bank closure since 2024 – bestätigt von 2 unabhängigen Quellgruppen (NPR – gehört NPR; Wikipedia · CNN – gehört Warner Bros. Discovery).
+  Quellen: [NPR](https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens) [Wikipedia · CNN](https://www.cnn.com/2026/11/27/business/united-fidelity-bank-fdic)
+- Macy's Thanksgiving Day Parade returns for 100th year after historic postponement – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; NPR – gehört NPR).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm62pnnv5q4po?at_medium=RSS&at_campaign=rss) [NPR](https://www.npr.org/2026/11/28/nx-s1-6056401/macys-parade-marching-bands-fundraise-new-york)
+- Argentina's bid to stop Falklands oil drilling rejected – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/argentina-loses-bid-to-stop-falklands-oil-project-vows-to-continue/a-80086936?maca=en-rss-en-all-1573-xml-mrss)
+- Albania: Clashes erupt at anti-government protest in Tirana – bestätigt von 2 unabhängigen Quellgruppen (Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · AFP – gehört Agence France-Presse).
+  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/albania-clashes-erupt-at-anti-government-protest-in-tirana/a-80086581?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · AFP](https://www.afp.com/en/albanian-police-clash-anti-govt-protesters-tirana)
 
 ## 3. Deutschland von außen
 
-- Nur im Ausland gefunden (2 Betreiber: Frankreich, Südafrika): France and Germany push for EU budget deal by year-end as far-right rise threatens Ukraine aid – in den ausgewerteten deutschen Medien keine passende Meldung. Beteiligte Länder (für die Übereinstimmung nicht gezählt): Frankreich. Hinweis: France 24 ist staatsnah getragen. Quellen: France 24 – staatlich (Frankreich); Daily Maverick – gehört Daily Maverick.
-  Quellen: [France 24 (Frankreich)](https://www.france24.com/en/europe/20261127-france-and-germany-push-for-eu-budget-deal-by-year-end-as-far-right-rise-threatens-ukraine-aid) [Daily Maverick (Südafrika)](https://www.dailymaverick.co.za/article/2026-11-27-france-and-germany-want-deal-by-year-end-to-le-pen-proof-next-eu-budget-and/)
-- Ausland (Spanien): Sandra Hüller: “Soy una mujer de mediana edad, claro que he cambiado. De más joven me sentía más obligada a cumplir” Quellen: El País – gehört PRISA.
-  Quellen: [El País (Spanien)](https://elpais.com/smoda/2026-11-28/sandra-huller-soy-una-mujer-de-mediana-edad-claro-que-he-cambiado-de-mas-joven-me-sentia-mas-obligada-a-cumplir.html)
-- Ausland (Schweiz): Im Bundeshaus beginnt eine Wintersession mit Seifenopern und Mammutdebatten Quellen: NZZ – gehört NZZ-Mediengruppe.
-  Quellen: [NZZ (Schweiz)](https://www.nzz.ch/schweiz/im-bundeshaus-beginnt-eine-wintersession-mit-seifenopern-und-mammut-debatten-ld.10076242)
-- Ausland (Schweiz): Deutschland und Österreich wollen China die Kontrolle über Tiktok entziehen Quellen: NZZ – gehört NZZ-Mediengruppe.
-  Quellen: [NZZ (Schweiz)](https://www.nzz.ch/international/deutschland-und-oesterreich-wollen-china-die-kontrolle-ueber-tiktok-entziehen-ld.10075429)
-- Ausland (Argentinien): En Francia, los extremos buscan un culpable alemán Quellen: La Nación – Eigentümer unbekannt.
-  Quellen: [La Nación (Argentinien)](https://www.lanacion.com.ar/ideas/en-francia-los-extremos-buscan-un-culpable-aleman-nid28112026/)
-- Ausland (Argentinien): Agit Kabayel, el kurdo admirado en Alemania: de la prisión al Mundial pesado Quellen: La Nación – Eigentümer unbekannt.
-  Quellen: [La Nación (Argentinien)](https://www.lanacion.com.ar/deportes/boxeo/agit-kabayel-el-kurdo-admirado-en-alemania-de-la-prision-al-mundial-pesado-nid27112026/)
-- Ausland (Spanien): La tensión entre Francia y Alemania dificulta el acuerdo presupuestario en la UE Quellen: El País – gehört PRISA.
-  Quellen: [El País (Spanien)](https://elpais.com/internacional/2026-11-27/la-tension-entre-francia-y-alemania-dificulta-el-acuerdo-presupuestario-en-la-ue.html)
-- Ausland (Österreich): HPV-Impfung: Weniger Fälle von Gebärmutterhalskrebs bei jungen Frauen in Deutschland Quellen: Der Standard – gehört Oscar Bronner.
-  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000351413/hpv-impfung-weniger-f228lle-von-geb228rmutterhalskrebs-bei-jungen-frauen?ref=rss)
+- Ausland (Spain): El compositor Eligio Vila estrena su « Sonata para clarinete y piano » en Berlín Quellen: lavozdegalicia.es – Eigentümer unbekannt.
+  Quellen: [lavozdegalicia.es (Spain)](https://www.lavozdegalicia.es/noticia/arousa/vilagarcia-de-arousa/2026/11/28/compositor-arousano-eligio-vila-estrena-sonata-clarinete-piano-berlin/00031795862700077826838.htm)
+- Ausland (Turkey): Türk Çoraplarýna En Fazla Talep Almanya Ve Belçikadan Quellen: memurlar.net – Eigentümer unbekannt.
+  Quellen: [memurlar.net (Turkey)](https://www.memurlar.net/haber/1185493/turk-coraplarina-en-fazla-talep-almanya-ve-belcika-dan.html)
+- Ausland (Azerbaijan): Germany gas storage levels drop to 54 . 5 % Quellen: en.apa.az – Eigentümer unbekannt.
+  Quellen: [en.apa.az (Azerbaijan)](https://en.apa.az/europe/germanys-gas-storage-levels-drop-to-545-539172)
+- Ausland (Schweiz): „Nach nächster Abreibung: Union Berlin trennt sich von Trainer Lustrinelli“ – Deutschland (Tagesschau): „Union trennt sich von Trainer Lustrinelli“. Beides ist nur nebeneinandergestellt, nicht bewertet. Quellen: NZZ – gehört NZZ-Mediengruppe.
+  Quellen: [NZZ (Schweiz)](https://www.nzz.ch/sport/nach-naechster-abreibung-union-berlin-trennt-sich-von-trainer-lustrinelli-ld.10077646) [Tagesschau](https://www.sportschau.de/regional/rbb/rbb-union-trennt-sich-von-trainer-lustrinelli-heldt-muss-zum-saisonende-gehen-102.html)
+- Ausland (Ireland): Europeans need to think hard about what Germany is becoming – The Irish Times Quellen: irishtimes.com – gehört The Irish Times.
+  Quellen: [irishtimes.com (Ireland)](https://www.irishtimes.com/opinion/2026/11/28/worldview-europeans-need-to-think-hard-about-what-germany-is-becoming/)
+- Ausland (Spanien): Alemania descubre la vida del ‘señor Merkel’ Quellen: El País – gehört PRISA.
+  Quellen: [El País (Spanien)](https://elpais.com/internacional/2026-11-29/alemania-descubre-la-vida-del-senor-merkel.html)
+- Ausland (Spanien): La visión exterior: cuatro corresponsales de medios internacionales analizan el clima electoral del 29-N Quellen: El País – gehört PRISA.
+  Quellen: [El País (Spanien)](https://elpais.com/espana/elecciones-generales/2026-11-29/la-vision-exterior-cuatro-corresponsales-de-medios-internacionales-analizan-el-clima-electoral-del-29-n.html)
+- Ausland (Österreich): „HPV-Impfung: Weniger Fälle von Gebärmutterhalskrebs bei jungen Frauen in Deutschland“ – Deutschland (Tagesschau): „Tag der Krebsvorsorge: HPV-Impfung gegen Gebärmutterhalskrebs“. Beides ist nur nebeneinandergestellt, nicht bewertet. Quellen: Der Standard – gehört Oscar Bronner.
+  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000351413/hpv-impfung-weniger-f228lle-von-geb228rmutterhalskrebs-bei-jungen-frauen?ref=rss) [Tagesschau](https://www.tagesschau.de/tagesschau_20_uhr/video-1691754.html)
 
 ## 4. Belegte Verbindungen (Wikidata)
 
-- Sandra Hüller – laut Wikidata Mitglied von: Akademie der Künste Berlin (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „Sandra Hüller: “Soy una mujer de mediana edad, claro que he cambiado. De más joven me sentía más obligada a…“.
-  Quellen: [Sandra Hüller (Wikidata)](https://www.wikidata.org/wiki/Q70003) [Akademie der Künste Berlin](https://www.wikidata.org/wiki/Q414110)
 - Friedrich Merz – laut Wikidata Amt: Mitglied des Deutschen Bundestages (kein Enddatum eingetragen – ob noch aktuell, ist offen); Partei: Christlich Demokratische Union Deutschlands (kein Enddatum eingetragen – ob noch aktuell, ist offen); Arbeitgeber: BlackRock (kein Enddatum eingetragen – ob noch aktuell, ist offen); Arbeitgeber: Mayer Brown (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „At critical juncture, Friedrich Merz finds Germans’ support for Ukraine wavering“.
   Quellen: [Friedrich Merz (Wikidata)](https://www.wikidata.org/wiki/Q566257) [Mitglied des Deutschen Bundestages](https://www.wikidata.org/wiki/Q1939555) [Christlich Demokratische Union…](https://www.wikidata.org/wiki/Q49762) [BlackRock](https://www.wikidata.org/wiki/Q219635) [Mayer Brown](https://www.wikidata.org/wiki/Q6797057)
 
 ## 5. Offene Fragen (nicht belegt, nur Fragen)
 
-- OFFENE FRAGE (unbelegt): Warum berichten 2 ausländische Betreiber über „France and Germany push for EU budget deal by year-end as far-right rise threatens Ukraine aid“, während in den ausgewerteten deutschen Medien keine passende Meldung auftaucht? Eine Erklärung ist nicht belegt.
-  Quellen: [France 24](https://www.france24.com/en/europe/20261127-france-and-germany-push-for-eu-budget-deal-by-year-end-as-far-right-rise-threatens-ukraine-aid) [Daily Maverick](https://www.dailymaverick.co.za/article/2026-11-27-france-and-germany-want-deal-by-year-end-to-le-pen-proof-next-eu-budget-and/)
-- OFFENE FRAGE (unbelegt): Wird „Was beim Wechsel der Kfz-Versicherung zu beachten ist“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
-  Quellen: [Tagesschau](https://www.tagesschau.de/wirtschaft/verbraucher/auto-kfz-versicherung-wechsel-100.html)
-- OFFENE FRAGE (unbelegt): Wird „So einfach kann man schlüssellose Autos mit Keyless Go knacken“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
-  Quellen: [Tagesschau](https://www.tagesschau.de/wirtschaft/digitales/keyless-cars-sicherheitsluecke-100.html)
+- OFFENE FRAGE (unbelegt): Wird „Beach-Boys-Mitgründer Mike Love ist tot“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
+  Quellen: [Tagesschau](https://www.tagesschau.de/kultur/beach-boys-mike-love-gestorben-100.html)
+- OFFENE FRAGE (unbelegt): Wird „Israeli leadership rivals to hold critical talks to break election deadlock“ (bisher nur BBC World) von einer zweiten unabhängigen Quelle bestätigt?
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cmd7122nrnygo?at_medium=RSS&at_campaign=rss)
 
 ## 6. Clip-Team (nur Belegtes)
 
-- Im Hype (Top 10 von 13 entdeckten Creatorn): 1. MontanaBlack (twitch, 85 Aufrufe/Stunde, Erlaubnis offen) · 2. Trymacs (twitch, Erlaubnis offen) · 3. Papaplatte (twitch, 5 Aufrufe/Stunde, Erlaubnis offen) · 4. Knossi (twitch, Erlaubnis offen) · 5. HandOfBlood (twitch, 28 Aufrufe/Stunde, Erlaubnis offen) · 6. Reved (twitch, Erlaubnis offen) · 7. Gronkh (twitch, Erlaubnis offen) · 8. EliasN97 (twitch, 16 Aufrufe/Stunde, Erlaubnis offen) · 9. Stegi (twitch, Erlaubnis offen) · 10. Rewinside (twitch, Erlaubnis offen)
+- Im Hype (Top 10 von 13 entdeckten Creatorn): 1. MontanaBlack (twitch, 0 Aufrufe/Stunde, Erlaubnis offen) · 2. Trymacs (twitch, Erlaubnis offen) · 3. Papaplatte (twitch, 1 Aufrufe/Stunde, Erlaubnis offen) · 4. Knossi (twitch, Erlaubnis offen) · 5. HandOfBlood (twitch, 0 Aufrufe/Stunde, Erlaubnis offen) · 6. Reved (twitch, Erlaubnis offen) · 7. Gronkh (twitch, Erlaubnis offen) · 8. EliasN97 (twitch, Erlaubnis offen) · 9. Stegi (twitch, 6 Aufrufe/Stunde, Erlaubnis offen) · 10. Rewinside (twitch, Erlaubnis offen)
   Quellen: [MontanaBlack](https://www.twitch.tv/montanablack88) [Trymacs](https://www.twitch.tv/trymacs) [Papaplatte](https://www.twitch.tv/papaplatte) [Knossi](https://www.twitch.tv/knossi) [HandOfBlood](https://www.twitch.tv/handofblood)
 - Im Hype, Erlaubnis offen: MontanaBlack – Bekannter deutschsprachiger Creator (Grundliste).
   Quellen: [Quelle](https://www.twitch.tv/montanablack88)
