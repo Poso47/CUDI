@@ -1,72 +1,207 @@
 {
- "erzeugt": "2026-11-28T20:24:03Z",
- "anzahl": 13,
- "nur_ausland": 1,
- "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
- ],
+ "erzeugt": "2026-11-29T07:45:42Z",
+ "anzahl": 14,
+ "nur_ausland": 0,
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "France and Germany push for EU budget deal by year-end as far-right rise threatens Ukraine aid",
-   "kurz": "As Europe braces itself for a slew of tense elections in 2027, Paris and Berlin are pushing for the European Union to strike a budget deal by December 31 to…",
-   "link": "https://www.france24.com/en/europe/20261127-france-and-germany-push-for-eu-budget-deal-by-year-end-as-far-right-rise-threatens-ukraine-aid",
-   "sprache": "en",
-   "zeit": "2026-11-27T08:17:02Z",
-   "ausland_quellen": 2,
+   "titel": "El compositor Eligio Vila estrena su « Sonata para clarinete y piano » en Berlín",
+   "kurz": "",
+   "link": "https://www.lavozdegalicia.es/noticia/arousa/vilagarcia-de-arousa/2026/11/28/compositor-arousano-eligio-vila-estrena-sonata-clarinete-piano-berlin/00031795862700077826838.htm",
+   "sprache": "es",
+   "zeit": "2026-11-29T07:15:00Z",
+   "ausland_quellen": 1,
    "laender": [
-    "Frankreich",
-    "Südafrika"
+    "Spain"
    ],
    "laender_einig": [
-    "Südafrika"
+    "Spain"
    ],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Frankreich",
-    "Ukraine"
-   ],
+   "beteiligte_laender": [],
    "zusammenfassung": [
-    "France 24 (Frankreich): France and Germany push for EU budget deal by year-end as far-right rise threatens Ukraine aid",
-    "Daily Maverick (Südafrika): France and Germany want deal by year-end to ‘Le Pen-proof’ next EU budget, Ukraine"
+    "lavozdegalicia.es (Spain): El compositor Eligio Vila estrena su « Sonata para clarinete y piano » en Berlín"
    ],
-   "staatsnah": [
-    "France 24"
-   ],
+   "staatsnah": [],
    "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 2,
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "France 24",
-     "land": "Frankreich",
-     "art": "staatsnah",
-     "beteiligt": true,
-     "titel": "France and Germany push for EU budget deal by year-end as far-right rise threatens Ukraine aid",
-     "link": "https://www.france24.com/en/europe/20261127-france-and-germany-push-for-eu-budget-deal-by-year-end-as-far-right-rise-threatens-ukraine-aid",
-     "eigentuemer": "staatlich (Frankreich)",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Daily Maverick",
-     "land": "Südafrika",
-     "art": "privat",
+     "quelle": "lavozdegalicia.es",
+     "land": "Spain",
+     "art": "unbekannt",
      "beteiligt": false,
-     "titel": "France and Germany want deal by year-end to ‘Le Pen-proof’ next EU budget, Ukraine",
-     "link": "https://www.dailymaverick.co.za/article/2026-11-27-france-and-germany-want-deal-by-year-end-to-le-pen-proof-next-eu-budget-and/",
-     "eigentuemer": "gehört Daily Maverick",
+     "titel": "El compositor Eligio Vila estrena su « Sonata para clarinete y piano » en Berlín",
+     "link": "https://www.lavozdegalicia.es/noticia/arousa/vilagarcia-de-arousa/2026/11/28/compositor-arousano-eligio-vila-estrena-sonata-clarinete-piano-berlin/00031795862700077826838.htm",
+     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Sandra Hüller: “Soy una mujer de mediana edad, claro que he cambiado. De más joven me sentía más obligada a cumplir”",
-   "kurz": "La quieren en Europa, la reclaman en Hollywood. Después de trabajar con Ryan Gosling y Tom Cruise, la actriz alemana estrena ‘Fatherland’",
-   "link": "https://elpais.com/smoda/2026-11-28/sandra-huller-soy-una-mujer-de-mediana-edad-claro-que-he-cambiado-de-mas-joven-me-sentia-mas-obligada-a-cumplir.html",
+   "titel": "Türk Çoraplarýna En Fazla Talep Almanya Ve Belçikadan",
+   "kurz": "",
+   "link": "https://www.memurlar.net/haber/1185493/turk-coraplarina-en-fazla-talep-almanya-ve-belcika-dan.html",
+   "sprache": "tr",
+   "zeit": "2026-11-29T07:15:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Turkey"
+   ],
+   "laender_einig": [
+    "Turkey"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "memurlar.net (Turkey): Türk Çoraplarýna En Fazla Talep Almanya Ve Belçikadan"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "memurlar.net",
+     "land": "Turkey",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Türk Çoraplarýna En Fazla Talep Almanya Ve Belçikadan",
+     "link": "https://www.memurlar.net/haber/1185493/turk-coraplarina-en-fazla-talep-almanya-ve-belcika-dan.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany gas storage levels drop to 54 . 5 %",
+   "kurz": "",
+   "link": "https://en.apa.az/europe/germanys-gas-storage-levels-drop-to-545-539172",
+   "sprache": "en",
+   "zeit": "2026-11-29T07:15:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Azerbaijan"
+   ],
+   "laender_einig": [
+    "Azerbaijan"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "en.apa.az (Azerbaijan): Germany gas storage levels drop to 54 . 5 %"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "en.apa.az",
+     "land": "Azerbaijan",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Germany gas storage levels drop to 54 . 5 %",
+     "link": "https://en.apa.az/europe/germanys-gas-storage-levels-drop-to-545-539172",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nach nächster Abreibung: Union Berlin trennt sich von Trainer Lustrinelli",
+   "kurz": "Mauro Lustrinelli sollte die Berliner mit neuem Fussball zum Erfolg führen. Nach nur 13 Pflichtspielen muss er gehen. Auch für Geschäftsführer Heldt läuft die…",
+   "link": "https://www.nzz.ch/sport/nach-naechster-abreibung-union-berlin-trennt-sich-von-trainer-lustrinelli-ld.10077646",
+   "sprache": "de",
+   "zeit": "2026-11-29T07:11:11Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Nach nächster Abreibung: Union Berlin trennt sich von Trainer Lustrinelli"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Union trennt sich von Trainer Lustrinelli",
+     "link": "https://www.sportschau.de/regional/rbb/rbb-union-trennt-sich-von-trainer-lustrinelli-heldt-muss-zum-saisonende-gehen-102.html"
+    }
+   ],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Nach nächster Abreibung: Union Berlin trennt sich von Trainer Lustrinelli",
+     "link": "https://www.nzz.ch/sport/nach-naechster-abreibung-union-berlin-trennt-sich-von-trainer-lustrinelli-ld.10077646",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Europeans need to think hard about what Germany is becoming – The Irish Times",
+   "kurz": "",
+   "link": "https://www.irishtimes.com/opinion/2026/11/28/worldview-europeans-need-to-think-hard-about-what-germany-is-becoming/",
+   "sprache": "en",
+   "zeit": "2026-11-29T06:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Ireland"
+   ],
+   "laender_einig": [
+    "Ireland"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "irishtimes.com (Ireland): Europeans need to think hard about what Germany is becoming – The Irish Times"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "irishtimes.com",
+     "land": "Ireland",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Europeans need to think hard about what Germany is becoming – The Irish Times",
+     "link": "https://www.irishtimes.com/opinion/2026/11/28/worldview-europeans-need-to-think-hard-about-what-germany-is-becoming/",
+     "eigentuemer": "gehört The Irish Times",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Alemania descubre la vida del ‘señor Merkel’",
+   "kurz": "Joachim Sauer, marido de la excanciller democristiana, triunfa con una biografía en la que expone por primera vez su personalidad y la influencia que tuvo en…",
+   "link": "https://elpais.com/internacional/2026-11-29/alemania-descubre-la-vida-del-senor-merkel.html",
    "sprache": "es",
-   "zeit": "2026-11-28T04:30:01Z",
+   "zeit": "2026-11-29T04:40:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Spanien"
@@ -77,7 +212,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "El País (Spanien): Sandra Hüller: “Soy una mujer de mediana edad, claro que he cambiado. De más joven me sentía más obligada a cumplir”"
+    "El País (Spanien): Alemania descubre la vida del ‘señor Merkel’"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -91,97 +226,19 @@
      "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Sandra Hüller: “Soy una mujer de mediana edad, claro que he cambiado. De más joven me sentía más obligada a cumplir”",
-     "link": "https://elpais.com/smoda/2026-11-28/sandra-huller-soy-una-mujer-de-mediana-edad-claro-que-he-cambiado-de-mas-joven-me-sentia-mas-obligada-a-cumplir.html",
+     "titel": "Alemania descubre la vida del ‘señor Merkel’",
+     "link": "https://elpais.com/internacional/2026-11-29/alemania-descubre-la-vida-del-senor-merkel.html",
      "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Im Bundeshaus beginnt eine Wintersession mit Seifenopern und Mammutdebatten",
-   "kurz": "National- und Ständerat stehen vor stürmischen Wochen: Das Parlament muss einen neuen Bundesrat wählen, eine Budgetkrise abwenden und über Reizthemen wie die…",
-   "link": "https://www.nzz.ch/schweiz/im-bundeshaus-beginnt-eine-wintersession-mit-seifenopern-und-mammut-debatten-ld.10076242",
-   "sprache": "de",
-   "zeit": "2026-11-28T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Im Bundeshaus beginnt eine Wintersession mit Seifenopern und Mammutdebatten"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Im Bundeshaus beginnt eine Wintersession mit Seifenopern und Mammutdebatten",
-     "link": "https://www.nzz.ch/schweiz/im-bundeshaus-beginnt-eine-wintersession-mit-seifenopern-und-mammut-debatten-ld.10076242",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Deutschland und Österreich wollen China die Kontrolle über Tiktok entziehen",
-   "kurz": "Berlin und Wien streben eine mehrheitlich europäische Eigentümerschaft für die Plattform an – nach dem Vorbild der USA. Das sei «Unsinn ohne Grundlage», sagen…",
-   "link": "https://www.nzz.ch/international/deutschland-und-oesterreich-wollen-china-die-kontrolle-ueber-tiktok-entziehen-ld.10075429",
-   "sprache": "de",
-   "zeit": "2026-11-28T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Hongkong/China",
-    "USA",
-    "Österreich"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Deutschland und Österreich wollen China die Kontrolle über Tiktok entziehen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Deutschland und Österreich wollen China die Kontrolle über Tiktok entziehen",
-     "link": "https://www.nzz.ch/international/deutschland-und-oesterreich-wollen-china-die-kontrolle-ueber-tiktok-entziehen-ld.10075429",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "La tensión entre Francia y Alemania dificulta el acuerdo presupuestario en la UE",
-   "kurz": "Macron y Merz muestran de nuevo falta de sintonía en el Consejo Europeo. El presidente, António Costa, confía en que la negociación fructifique en la próxima…",
-   "link": "https://elpais.com/internacional/2026-11-27/la-tension-entre-francia-y-alemania-dificulta-el-acuerdo-presupuestario-en-la-ue.html",
+   "titel": "La visión exterior: cuatro corresponsales de medios internacionales analizan el clima electoral del 29-N",
+   "kurz": "La alemana Kristina Böker, el italiano Filippo Ricci, el francés Henry de Laguérie y la argentina Marina Artusa explican las diferencias con sus países tras…",
+   "link": "https://elpais.com/espana/elecciones-generales/2026-11-29/la-vision-exterior-cuatro-corresponsales-de-medios-internacionales-analizan-el-clima-electoral-del-29-n.html",
    "sprache": "es",
-   "zeit": "2026-11-27T18:30:53Z",
+   "zeit": "2026-11-29T04:30:01Z",
    "ausland_quellen": 1,
    "laender": [
     "Spanien"
@@ -191,10 +248,11 @@
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
+    "Argentinien",
     "Frankreich"
    ],
    "zusammenfassung": [
-    "El País (Spanien): La tensión entre Francia y Alemania dificulta el acuerdo presupuestario en la UE"
+    "El País (Spanien): La visión exterior: cuatro corresponsales de medios internacionales analizan el clima electoral del 29-N"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -208,8 +266,8 @@
      "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "La tensión entre Francia y Alemania dificulta el acuerdo presupuestario en la UE",
-     "link": "https://elpais.com/internacional/2026-11-27/la-tension-entre-francia-y-alemania-dificulta-el-acuerdo-presupuestario-en-la-ue.html",
+     "titel": "La visión exterior: cuatro corresponsales de medios internacionales analizan el clima electoral del 29-N",
+     "link": "https://elpais.com/espana/elecciones-generales/2026-11-29/la-vision-exterior-cuatro-corresponsales-de-medios-internacionales-analizan-el-clima-electoral-del-29-n.html",
      "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
@@ -234,7 +292,13 @@
     "Der Standard (Österreich): HPV-Impfung: Weniger Fälle von Gebärmutterhalskrebs bei jungen Frauen in Deutschland"
    ],
    "staatsnah": [],
-   "deutsch_quellen": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Tag der Krebsvorsorge: HPV-Impfung gegen Gebärmutterhalskrebs",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1691754.html"
+    }
+   ],
    "nur_ausland": false,
    "unabhaengig_n": 1,
    "abhaengig": [],
@@ -324,43 +388,6 @@
      "titel": "At critical juncture, Friedrich Merz finds Germans’ support for Ukraine wavering",
      "link": "https://www.theguardian.com/world/2026/nov/27/at-critical-juncture-friedrich-merz-finds-germans-support-for-ukraine-wavering",
      "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Volkswagen actualizó al Tera más barato que vende en la Argentina: los cambios",
-   "kurz": "El crossover de la marca alemana estrena novedades para el modelo 2027; qué cambia en la gama, cuál es su desempeño comercial y cuánto cuesta en la Argentina",
-   "link": "https://www.lanacion.com.ar/autos/volkswagen-actualizo-al-tera-mas-barato-que-vende-en-la-argentina-los-cambios-nid28112026/",
-   "sprache": "es",
-   "zeit": "2026-11-28T15:28:44Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Argentinien"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Argentinien"
-   ],
-   "zusammenfassung": [
-    "La Nación (Argentinien): Volkswagen actualizó al Tera más barato que vende en la Argentina: los cambios"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "La Nación",
-     "land": "Argentinien",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Volkswagen actualizó al Tera más barato que vende en la Argentina: los cambios",
-     "link": "https://www.lanacion.com.ar/autos/volkswagen-actualizo-al-tera-mas-barato-que-vende-en-la-argentina-los-cambios-nid28112026/",
-     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
@@ -478,11 +505,11 @@
    ]
   },
   {
-   "titel": "Why Germany's youth did not protest more",
-   "kurz": "Germany's education system faces material challenges similar to those in France, but the country's economy helps ease social tensions by integrating students…",
-   "link": "https://www.lemonde.fr/en/opinion/article/2026/11/27/why-germany-s-youth-did-not-protest-more_6789862_23.html",
+   "titel": "France and Germany push for EU budget deal by year-end as far-right rise threatens Ukraine aid",
+   "kurz": "As Europe braces itself for a slew of tense elections in 2027, Paris and Berlin are pushing for the European Union to strike a budget deal by December 31 to…",
+   "link": "https://www.france24.com/en/europe/20261127-france-and-germany-push-for-eu-budget-deal-by-year-end-as-far-right-rise-threatens-ukraine-aid",
    "sprache": "en",
-   "zeit": "2026-11-27T14:00:09+01:00",
+   "zeit": "2026-11-27T08:17:02Z",
    "ausland_quellen": 1,
    "laender": [
     "Frankreich"
@@ -490,12 +517,15 @@
    "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Frankreich"
+    "Frankreich",
+    "Ukraine"
    ],
    "zusammenfassung": [
-    "Le Monde (en) (Frankreich): Why Germany's youth did not protest more"
+    "France 24 (Frankreich): France and Germany push for EU budget deal by year-end as far-right rise threatens Ukraine aid"
    ],
-   "staatsnah": [],
+   "staatsnah": [
+    "France 24"
+   ],
    "deutsch_quellen": [],
    "nur_ausland": false,
    "unabhaengig_n": 1,
@@ -503,35 +533,19 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Le Monde (en)",
+     "quelle": "France 24",
      "land": "Frankreich",
-     "art": "privat",
+     "art": "staatsnah",
      "beteiligt": true,
-     "titel": "Why Germany's youth did not protest more",
-     "link": "https://www.lemonde.fr/en/opinion/article/2026/11/27/why-germany-s-youth-did-not-protest-more_6789862_23.html",
-     "eigentuemer": "gehört Groupe Le Monde",
+     "titel": "France and Germany push for EU budget deal by year-end as far-right rise threatens Ukraine aid",
+     "link": "https://www.france24.com/en/europe/20261127-france-and-germany-push-for-eu-budget-deal-by-year-end-as-far-right-rise-threatens-ukraine-aid",
+     "eigentuemer": "staatlich (Frankreich)",
      "zaehlt_nicht": ""
     }
    ]
   }
  ],
  "verbindungen": [
-  {
-   "name": "Sandra Hüller",
-   "wikidata": "https://www.wikidata.org/wiki/Q70003",
-   "beschreibung": "German actress (born 1978)",
-   "verbindungen": [
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Akademie der Künste Berlin",
-     "link": "https://www.wikidata.org/wiki/Q414110",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "Sandra Hüller: “Soy una mujer de mediana edad, claro que he cambiado. De más joven me sentía más obligada a cumplir”"
-   ]
-  },
   {
    "name": "Friedrich Merz",
    "wikidata": "https://www.wikidata.org/wiki/Q566257",
@@ -1491,6 +1505,18 @@
    "wikidata": "https://www.wikidata.org/wiki/Q28864444",
    "beschreibung": "German Boxer Kurdish Origin",
    "verbindungen": []
+  },
+  "Eligio Vila": {
+   "keine_treffer": true
+  },
+  "Fazla Talep": {
+   "keine_treffer": true
+  },
+  "Trainer Lustrinelli": {
+   "keine_treffer": true
+  },
+  "Irish Times": {
+   "keine_treffer": true
   }
  }
 }
