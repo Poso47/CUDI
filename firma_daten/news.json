@@ -1,97 +1,68 @@
 {
- "erzeugt": "2026-11-30T00:42:02Z",
+ "erzeugt": "2026-11-30T14:18:37Z",
  "anzahl": 60,
- "bestaetigt": 13,
+ "bestaetigt": 8,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
-   "titel": "Spain's conservatives and far-right win general election",
-   "kurz": "Spain's mainstream conservative People's Party and the far-right Vox have secured a combined majority in the country's general election. The results mark an…",
-   "link": "https://www.dw.com/en/spain-s-conservatives-and-far-right-win-general-election/live-80088854?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-29T23:16:00Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Spain's conservatives and far-right win general election",
-     "link": "https://www.dw.com/en/spain-s-conservatives-and-far-right-win-general-election/live-80088854?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Spaniards vote in contentious election that could see far-right gains",
-     "link": "https://www.npr.org/2026/11/29/nx-s1-6054116/spain-vote-election-far-right-gains-sanchez",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "Spaniards vote to elect the new members of the Congress of Deputies and the Senate in a snap election. Amid an historic turnout…",
-     "link": "https://apnews.com/article/spain-election-sanchez-abascal-feijoo-vox-pp-d441ffe5114eb065d18a2a90a4b3a19c",
-     "eigentuemer": "gehört The Associated Press",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Pakistan confirms Saudi Arabia troop deployment under defense pact",
-   "kurz": "The operation comes as part of the mutual \"Mecca Defense Alliance\" agreement between Saudi Arabia, Pakistan and Turkey amid ongoing Houthi attacks. It is…",
-   "link": "https://www.dw.com/en/pakistan-confirms-saudi-arabia-troop-deployment-under-defense-pact/a-80091629?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-29T17:06:00Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Pakistan confirms Saudi Arabia troop deployment under defense pact",
-     "link": "https://www.dw.com/en/pakistan-confirms-saudi-arabia-troop-deployment-under-defense-pact/a-80091629?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
-     "link": "https://www.npr.org/2026/11/29/nx-s1-6057111/pakistan-to-send-troops-to-saudi-arabia-to-bolster-defenses-following-houthi-attacks",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP via AA",
-     "titel": "Saudi Arabia says it has destroyed 50 Houthi military targets, including weapons depots, ballistic missile and drone launch sites, and…",
-     "link": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-50-houthi-military-targets-across-yemen/4139651",
-     "eigentuemer": "staatlich (Türkei)",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "The Beach Boys co-founder Mike Love dies aged 85",
-   "kurz": "He was known for the American band's hits including California Girls, Good Vibrations and I Get Around.",
-   "link": "https://www.bbc.co.uk/news/articles/cw0k6n23453jo?at_medium=RSS&at_campaign=rss",
+   "titel": "What you need to know about Rodrigo Duterte’s historic ICC trial",
+   "kurz": "The BBC's Jonathan Head explains why the former Philippine president is on trial for alleged crimes against humanity before the International Criminal Court.",
+   "link": "https://www.bbc.co.uk/news/videos/ckz74pv3q38no?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-11-29T10:50:34Z",
+   "zeit": "2026-11-30T08:47:00Z",
+   "status": "bestätigt",
+   "n_quellen": 4,
+   "unabhaengig_n": 4,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "abs-cbn.com"
+   ],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "What you need to know about Rodrigo Duterte’s historic ICC trial",
+     "link": "https://www.bbc.co.uk/news/videos/ckz74pv3q38no?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Former Philippine President Duterte pleads not guilty at his ICC trial over killings during his war on drugs",
+     "link": "https://www.dw.com/en/former-philippine-president-duterte-pleads-not-guilty-at-his-icc-trial-over-killings-during-his-war-on-drugs/a-80094935?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Can Duterte's 'drug war' trial restore faith in international justice?",
+     "link": "https://www.npr.org/2026/11/30/nx-s1-6051040/duterte-drug-war-trial-international-justice",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AFP via ABS-CBN News",
+     "titel": "The International Criminal Court begins the trial of Rodrigo Duterte , the first former Asian leader to stand trial, who is facing three…",
+     "link": "https://www.abs-cbn.com/news/nation/2026/11/30/duterte-pleads-not-guilty-at-start-of-icc-trial-1719",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Spain's far right eyeing role in power for first time in 51 years",
+   "kurz": "Spain's People's Party and the far-right Vox party are on track to hold a majority of seats if they agree to a coalition.",
+   "link": "https://www.bbc.co.uk/news/videos/c65y190jx9gqo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-11-30T11:38:00Z",
    "status": "bestätigt",
    "n_quellen": 3,
    "unabhaengig_n": 3,
@@ -100,24 +71,63 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "The Beach Boys co-founder Mike Love dies aged 85",
-     "link": "https://www.bbc.co.uk/news/articles/cw0k6n23453jo?at_medium=RSS&at_campaign=rss",
+     "titel": "Spain's far right eyeing role in power for first time in 51 years",
+     "link": "https://www.bbc.co.uk/news/videos/c65y190jx9gqo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Mike Love, Beach Boys co-founder, has died aged 85",
-     "link": "https://www.dw.com/en/mike-love-beach-boys-co-founder-has-died-aged-85/a-80089029?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Spain's far-right Vox sees path into government with the conservative People's Party",
+     "link": "https://www.dw.com/en/spain-s-far-right-vox-sees-path-into-government-with-the-conservative-people-s-party/a-80096730?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "Amid a high turnout, the conservative People's Party , led by opposition leader Alberto Núñez Feijóo , wins a plurality of seats in the…",
+     "link": "https://apnews.com/article/spain-election-sanchez-abascal-feijoo-vox-pp-d441ffe5114eb065d18a2a90a4b3a19c",
+     "eigentuemer": "gehört The Associated Press",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kim Jong Un to visit China, says state media",
+   "kurz": "This trip would mark Kim's second meeting with Xi this year, following Xi's visit to Pyongyang in June.",
+   "link": "https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-11-30T09:54:00Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Will Kim Jong Un's visit to China set up Trump meeting?",
+     "link": "https://www.bbc.co.uk/news/videos/cqy0eywzln33o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Kim Jong Un to make first state visit to China's Xi Jinping in bid to strengthen ties",
+     "link": "https://www.dw.com/en/kim-jong-un-to-make-first-state-visit-to-china-s-xi-jinping-in-bid-to-strengthen-ties/a-80095243?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "NPR",
-     "titel": "Beach Boys co-founder Mike Love dies",
-     "link": "https://www.npr.org/2026/11/29/nx-s1-6057076/beach-boys-co-founder-mike-love-dies-obit",
+     "titel": "China's Xi Jinping to host North Korea's Kim Jong Un in state visit",
+     "link": "https://www.npr.org/2026/11/30/g-s1-156162/china-north-korea-state-visit",
      "eigentuemer": "gehört NPR",
      "gruppe": 2,
      "zaehlt_nicht": ""
@@ -164,12 +174,12 @@
    ]
   },
   {
-   "titel": "Regierungsbildung in Israel: Keine Einigung zwischen Netanjahu und Eisenkot",
-   "kurz": "Regierungsbildung in Israel: Keine Einigung zwischen Netanjahu und Eisenkot",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692212.html",
+   "titel": "Rechtes Lager gewinnt bei vorgezogener Parlamentswahl in Spanien",
+   "kurz": "Rechtes Lager gewinnt bei vorgezogener Parlamentswahl in Spanien",
+   "link": "https://www.tagesschau.de/video/video-1692508.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T20:19:56+01:00",
+   "zeit": "2026-11-30T14:12:00+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -178,16 +188,16 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Keine Einigung zwischen Netanjahu und Eisenkot über Regierungsbildung",
-     "link": "https://www.tagesschau.de/ausland/asien/nahost-israel-regierungsbildung-102.html",
+     "titel": "Rechtes Lager gewinnt bei Parlamentswahl in Spanien",
+     "link": "https://www.tagesschau.de/ausland/europa/eilmeldung-sanchez-wahlniederlage-parlamentswahl-spanien-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Deutsche Welle",
-     "titel": "Ringen um Regierungsbildung in Israel: Netanjahu macht Angebot",
-     "link": "https://www.dw.com/de/ringen-um-regierungsbildung-in-israel-netanjahu-macht-angebot/a-80089649?maca=de-rss-de-all-1119-xml-mrss",
+     "titel": "Rechtes Lager gewinnt bei Parlamentswahl in Spanien absolute Mehrheit - News kompakt: Das Wichtigste kurz gefasst",
+     "link": "https://www.dw.com/de/rechtes-lager-gewinnt-bei-parlamentswahl-in-spanien-absolute-mehrheit-news-kompakt-das-wichtigste-kurz-gefasst/a-80094083?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -195,12 +205,43 @@
    ]
   },
   {
-   "titel": "Schweizer stimmen für Böllerverbot und Lockerung der Waffenexporte",
-   "kurz": "Schweizer stimmen für Böllerverbot und Lockerung der Waffenexporte",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692210.html",
+   "titel": "Israel billigt Entsendung einer Friedenstruppe nach Gaza",
+   "kurz": "US-Präsident Trump und sein \"Friedensrat\" wollen mithilfe internationaler Truppen die Waffenruhe im Gazastreifen absichern. Nun hat Israel erstmals der…",
+   "link": "https://www.tagesschau.de/ausland/asien/israel-billigt-friedenstruppe-gazastreifen-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T20:18:19+01:00",
+   "zeit": "2026-11-30T11:27:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Israel billigt Entsendung einer Friedenstruppe nach Gaza",
+     "link": "https://www.tagesschau.de/ausland/asien/israel-billigt-friedenstruppe-gazastreifen-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Israel billigt internationale Friedenstruppe im Gazastreifen",
+     "link": "https://www.dw.com/de/israel-billigt-internationale-friedenstruppe-im-gazastreifen/a-80096120?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Schweizer stimmen für Lockerung der Waffenexporte",
+   "kurz": "Das Schweizer Recht erlaubte den Export von Rüstungsgütern bislang nur unter engen Vorgaben. Das wird sich jetzt ändern. Die Rüstungsindustrie ist erleichtert…",
+   "link": "https://www.tagesschau.de/ausland/europa/schweiz-waffenexporte-volksabstimmung-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T19:19:36+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -226,12 +267,12 @@
    ]
   },
   {
-   "titel": "Israel: Eisenkot, Netanyahu hold 'unity government' talks",
-   "kurz": "The political rivals met for inconclusive talks after incumbent PM Netanyahu offered a power-sharing agreement. It was quickly met with skepticism by…",
-   "link": "https://www.dw.com/en/israel-eisenkot-netanyahu-hold-unity-government-talks/a-80090741?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "Pakistan confirms Saudi Arabia troop deployment under defense pact",
+   "kurz": "The operation comes as part of the mutual \"Mecca Defense Alliance\" agreement between Saudi Arabia, Pakistan and Turkey amid ongoing Houthi attacks. It is…",
+   "link": "https://www.dw.com/en/pakistan-confirms-saudi-arabia-troop-deployment-under-defense-pact/a-80091629?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-11-29T15:39:00Z",
+   "zeit": "2026-11-29T17:06:00Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -240,388 +281,18 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Israel: Netanyahu, Eisenkot to meet for coalition talks after rotating premiership offer",
-     "link": "https://www.dw.com/en/israel-netanyahu-eisenkot-to-meet-for-coalition-talks-after-rotating-premiership-offer/a-80088422?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Pakistan confirms Saudi Arabia troop deployment under defense pact",
+     "link": "https://www.dw.com/en/pakistan-confirms-saudi-arabia-troop-deployment-under-defense-pact/a-80091629?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "NPR",
-     "titel": "Israel's Netanyahu and Eisenkot met to discuss forming 'national unity government'",
-     "link": "https://www.npr.org/2026/11/29/nx-s1-6057115/israels-netanyahu-and-eisenkot-meet-to-discuss-forming-unity-government",
-     "eigentuemer": "gehört NPR",
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "Pakistan announces that it is deploying 100 troops from the Pakistan Army 's Lahore Corps to Saudi Arabia under existing agreements amid…",
+     "link": "https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis",
+     "eigentuemer": "staatlich (Katar)",
      "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Switzerland votes to ease strict arms export rules",
-   "kurz": "The move will allow arms sales to 36 Western countries even if they are at war, but opponents warn it threatens the country's neutrality.",
-   "link": "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-11-29T14:09:46Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Switzerland votes to ease strict arms export rules",
-     "link": "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Neutral Switzerland narrowly votes to ease weapons export rules",
-     "link": "https://www.dw.com/en/neutral-switzerland-narrowly-votes-to-ease-weapons-export-rules/a-80089598?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bondi Beach shooting hero awarded top bravery honour in Australia",
-   "kurz": "Ahmed al Ahmed tackled and disarmed one of the gunmen during the Bondi Beach shooting in Sydney last December.",
-   "link": "https://www.bbc.co.uk/news/articles/cmge320wven1o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-11-29T05:44:25Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Bondi Beach shooting hero awarded top bravery honour in Australia",
-     "link": "https://www.bbc.co.uk/news/articles/cmge320wven1o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Bondi beach attack hero receives Australia's civilian bravery award",
-     "link": "https://www.dw.com/en/bondi-beach-attack-hero-receives-australia-s-civilian-bravery-award/a-80088957?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "AfD und Grüne kritisieren BSW für Parteitagsbeschluss",
-   "kurz": "Das BSW sucht die Nähe zur AfD - doch dort reagiert man wenig euphorisch. Niemand wisse, wofür das BSW stehe, sagt AfD-Politiker Brandner. Die Partei sei…",
-   "link": "https://www.tagesschau.de/inland/bsw-afd-gruene-kritik-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-28T20:10:23+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "AfD und Grüne kritisieren BSW für Parteitagsbeschluss",
-     "link": "https://www.tagesschau.de/inland/bsw-afd-gruene-kritik-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "BSW-Parteitag: Keine Abgrenzung von der AfD",
-     "link": "https://www.dw.com/de/bsw-parteitag-keine-abgrenzung-von-der-afd/a-80084272?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Argentina's bid to stop Falklands oil drilling rejected",
-   "kurz": "A joint venture between UK-Israeli companies is set to start exploring for oil and gas, but Argentina sought to block it as part of its claim to sovereignty.",
-   "link": "https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-11-28T18:01:05Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Argentina's bid to stop Falklands oil drilling rejected",
-     "link": "https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Argentina loses bid to stop Falklands oil project, vows to continue",
-     "link": "https://www.dw.com/en/argentina-loses-bid-to-stop-falklands-oil-project-vows-to-continue/a-80086936?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Afghanistan explosion kills 10 students and injures more than 100, official says",
-   "kurz": "A spokesman for Afghanistan's interior ministry says the blast was caused by carelessness at an explosives depot nearby.",
-   "link": "https://www.bbc.co.uk/news/articles/ckp80jyz6dl8o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-11-28T14:10:01Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Afghanistan explosion kills 10 students and injures more than 100, official says",
-     "link": "https://www.bbc.co.uk/news/articles/ckp80jyz6dl8o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "Explosives belonging to mining companies explode at a depot in Asadabad , Kunar Province , Afghanistan , killing ten students and wounding…",
-     "link": "https://apnews.com/article/afghanistan-school-explosion-843fe51fe82d739eab076b2fbd4d8eb0",
-     "eigentuemer": "gehört The Associated Press",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "The Serbian parliament schedules the upcoming presidential election for December 27 after former president Aleksandar Vučić resigned in…",
-   "kurz": "The Serbian parliament schedules the upcoming presidential election for December 27 after former president Aleksandar Vučić resigned in September.",
-   "link": "https://apnews.com/article/serbia-presidential-election-students-vucic-b069d30d098006f9d4ed21e6b82731c4",
-   "quelle": "Wikipedia · AP",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "The Serbian parliament schedules the upcoming presidential election for December 27 after former president Aleksandar Vučić resigned in…",
-     "link": "https://apnews.com/article/serbia-presidential-election-students-vucic-b069d30d098006f9d4ed21e6b82731c4",
-     "eigentuemer": "gehört The Associated Press",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "The Bissau-Guinean military government postpones presidential and legislative elections from December 2026 to November 2028, citing…",
-     "link": "https://www.reuters.com/world/africa/guinea-bissau-delays-elections-extending-military-led-transition-year-after-coup-2026-11-26/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Rechtes Lager gewinnt bei Parlamentswahl in Spanien",
-   "kurz": "Nach Auszählung fast aller Stimmen liegt die konservative Volkspartei bei der vorgezogenen Parlamentswahl in Spanien klar vorne. Ministerpräsident Sánchez von…",
-   "link": "https://www.tagesschau.de/ausland/europa/eilmeldung-sanchez-wahlniederlage-parlamentswahl-spanien-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-30T01:04:18+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Rechtes Lager gewinnt bei Parlamentswahl in Spanien",
-     "link": "https://www.tagesschau.de/ausland/europa/eilmeldung-sanchez-wahlniederlage-parlamentswahl-spanien-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Leipzigs Baumgartner schießt Freiburg von der Spitze",
-   "kurz": "Beinahe hätte der SC Freiburg Platz eins in der Bundesliga erobert - doch dann kam Christoph Baumgartner, der RB Leipzig einen Zähler bescherte und Borussia…",
-   "link": "https://www.sportschau.de/fussball/bundesliga/903-baumgartner-schiesst-freiburg-von-der-spitze,spielbericht-sc-freiburg-rb-leipzig-114.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-30T00:00:37+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Leipzigs Baumgartner schießt Freiburg von der Spitze",
-     "link": "https://www.sportschau.de/fussball/bundesliga/903-baumgartner-schiesst-freiburg-von-der-spitze,spielbericht-sc-freiburg-rb-leipzig-114.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Fußball-Bundesliga: 1899 Hoffenheim erlebt schwarzen Tag gegen Augsburg",
-   "kurz": "1899 Hoffenheim vergibt in den ersten Minuten gegen Augsburg zwei Großchancen - und geht dann in Unterzahl baden. Der FCA ist jetzt in zwei Statistiken…",
-   "link": "https://www.sportschau.de/fussball/bundesliga/hoffenheim-erlebt-schwarzen-tag-gegen-augsburg,spielbericht-tsg-hoffenheim-fc-augsburg-106.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-30T00:00:18+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Fußball-Bundesliga: 1899 Hoffenheim erlebt schwarzen Tag gegen Augsburg",
-     "link": "https://www.sportschau.de/fussball/bundesliga/hoffenheim-erlebt-schwarzen-tag-gegen-augsburg,spielbericht-tsg-hoffenheim-fc-augsburg-106.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "BVB verliert gegen Leverkusen",
-   "kurz": "Mit einem beherzten Auftritt hat Bayer Leverkusen nach frühem Rückstand Borussia Dortmund die erste Niederlage in der Fußball-Bundesliga zugefügt. Dortmund…",
-   "link": "https://www.sportschau.de/regional/wdr/wdr-beherztes-leverkusen-zieht-dem-bvb-den-stecker-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-30T00:00:10+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "BVB verliert gegen Leverkusen",
-     "link": "https://www.sportschau.de/regional/wdr/wdr-beherztes-leverkusen-zieht-dem-bvb-den-stecker-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Tennis: Italien triumphiert gegen Spanien erneut im Davis Cup",
-   "kurz": "Auch ohne Jannik Sinner und trotz Carlos Alcaraz hat sich Italien im Finale gegen Spanien erneut den Titel im Davis Cup gesichert. Die italienischen…",
-   "link": "https://www.sportschau.de/tennis/davis-cup/italien-holt-vierten-davis-cup-titel-in-folge,italien-verteidigt-davis-cup-titel-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T23:26:34+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Tennis: Italien triumphiert gegen Spanien erneut im Davis Cup",
-     "link": "https://www.sportschau.de/tennis/davis-cup/italien-holt-vierten-davis-cup-titel-in-folge,italien-verteidigt-davis-cup-titel-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Weltweite Umweltbewegung \"Trash Heroes\": Freiwillige gegen Vermüllung",
-   "kurz": "Weltweite Umweltbewegung \"Trash Heroes\": Freiwillige gegen Vermüllung",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1692252.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T23:00:18+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Weltweite Umweltbewegung \"Trash Heroes\": Freiwillige gegen Vermüllung",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1692252.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Diskussion über Rentenreform nach Gesetzentwurf von Arbeitsminister Schweitzer",
-   "kurz": "Diskussion über Rentenreform nach Gesetzentwurf von Arbeitsminister Schweitzer",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1692250.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T22:57:22+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Diskussion über Rentenreform nach Gesetzentwurf von Arbeitsminister Schweitzer",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1692250.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Vorgezogene Parlamentswahlen in Spanien: Konservative Volkspartei liegt vorne",
-   "kurz": "Vorgezogene Parlamentswahlen in Spanien: Konservative Volkspartei liegt vorne",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1692248.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T22:56:11+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Vorgezogene Parlamentswahlen in Spanien: Konservative Volkspartei liegt vorne",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1692248.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
@@ -629,10 +300,10 @@
   {
    "titel": "tagesschau in 100 Sekunden",
    "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1692240.html",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1692560.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T21:35:15+01:00",
+   "zeit": "2026-11-30T15:06:19+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -642,7 +313,7 @@
     {
      "quelle": "Tagesschau",
      "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1692240.html",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1692560.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -650,12 +321,12 @@
    ]
   },
   {
-   "titel": "Wahl in Spanien: Umfragen deuten auf Sieg der Opposition hin",
-   "kurz": "Die Wahllokale in Spanien sind geschlossen. Verlässliche Prognosen wie in Deutschland gibt es dort nicht. Umfragen deuten aber auf einen Machtwechsel hin. Die…",
-   "link": "https://www.tagesschau.de/ausland/europa/spanien-wahl-150.html",
+   "titel": "Ansgar Zender, SWR, zur Gefahrenlage um den Weihnachtsmarkt in Trier",
+   "kurz": "Ansgar Zender, SWR, zur Gefahrenlage um den Weihnachtsmarkt in Trier",
+   "link": "https://www.tagesschau.de/video/video-1692542.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T21:29:30+01:00",
+   "zeit": "2026-11-30T14:56:01+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -664,8 +335,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Wahl in Spanien: Umfragen deuten auf Sieg der Opposition hin",
-     "link": "https://www.tagesschau.de/ausland/europa/spanien-wahl-150.html",
+     "titel": "Ansgar Zender, SWR, zur Gefahrenlage um den Weihnachtsmarkt in Trier",
+     "link": "https://www.tagesschau.de/video/video-1692542.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -673,35 +344,12 @@
    ]
   },
   {
-   "titel": "Houthis say they targeted Saudi gas facilities and port of Jeddah",
-   "kurz": "The attack comes as Saudi-led coalition forces say they targeted the Yemeni port of Ras Isa, controlled by the Houthis.",
-   "link": "https://www.bbc.co.uk/news/articles/cmx2rd4glgy0o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-11-29T21:25:49Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Houthis say they targeted Saudi gas facilities and port of Jeddah",
-     "link": "https://www.bbc.co.uk/news/articles/cmx2rd4glgy0o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Aicher furios, Shiffrin enttäuscht erneut",
-   "kurz": "Mikaela Shiffrin muss beim Slalom in Killington erneut anderen den Vortritt lassen. Emma Aicher überzeugt mit einer Aufholjagd im zweiten Lauf, während Lena…",
-   "link": "https://www.sportschau.de/regional/br/br-slalom-killington-aicher-furios-shiffrin-enttaeuscht-erneut-104.html",
+   "titel": "Kristina Böker, ARD Madrid, zur Stimmung und den Reaktionen im Land nach Wahlergebnis in Spanien",
+   "kurz": "Kristina Böker, ARD Madrid, zur Stimmung und den Reaktionen im Land nach Wahlergebnis in Spanien",
+   "link": "https://www.tagesschau.de/video/video-1692530.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T21:21:54+01:00",
+   "zeit": "2026-11-30T14:53:04+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -710,44 +358,21 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Aicher furios, Shiffrin enttäuscht erneut",
-     "link": "https://www.sportschau.de/regional/br/br-slalom-killington-aicher-furios-shiffrin-enttaeuscht-erneut-104.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Kristina Böker, ARD Madrid, zur Stimmung und den Reaktionen im Land nach Wahlergebnis in Spanien",
+     "link": "https://www.tagesschau.de/video/video-1692530.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Harry Styles fan injured after falling from balcony at concert",
-   "kurz": "Audience members watched on in horror as the woman lost her balance while posing for a photo after the show in Melbourne.",
-   "link": "https://www.bbc.co.uk/news/articles/c6174pld80rko?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-11-29T21:00:57Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Harry Styles fan injured after falling from balcony at concert",
-     "link": "https://www.bbc.co.uk/news/articles/c6174pld80rko?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau 20:00 Uhr",
-   "kurz": "Weiterhin keine Annäherung in der Regierungskoalition bei Diskussion um Rentenreform, Hohe Wahlbeteilung bei Parlamentswahl in Spanien, Gegenseitige Angriffe…",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692222.html",
+   "titel": "ICE von Berlin nach Paris fährt ab Mitte Dezember wieder",
+   "kurz": "Die direkte Zugverbindung zwischen Berlin und Paris kommt zurück. Ab dem 13. Dezember fährt wieder täglich ein ICE ohne Umstieg von Berlin in die französische…",
+   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/ice-berlin-paris-direktverbindung-faehrt-wieder-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T20:54:04+01:00",
+   "zeit": "2026-11-30T14:43:37+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -756,8 +381,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "tagesschau 20:00 Uhr",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692222.html",
+     "titel": "ICE von Berlin nach Paris fährt ab Mitte Dezember wieder",
+     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/ice-berlin-paris-direktverbindung-faehrt-wieder-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -765,12 +390,12 @@
    ]
   },
   {
-   "titel": "Medienbericht: Nutzte Iran Starlink bei Angriffen auf US-Truppen?",
-   "kurz": "Der Satellitendienst Starlink von SpaceEx-Chef Musk wird auch von Kriegsparteien genutzt. Nun berichtet die Washington Post, dass ausgerechnet Iran das Netz…",
-   "link": "https://www.tagesschau.de/ausland/amerika/musk-iran-starlink-102.html",
+   "titel": "Kurskapriolen im November: Von Höhenflügen und Abstürzen",
+   "kurz": "Mit dem November geht heute ein besonders wilder Börsenmonat zuende. Die Anleger erlebten eine wahre Achterbahnfahrt mit Kursrekorden und tiefen Abstürzen. Von…",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktbericht-rueckblick-november-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T20:34:37+01:00",
+   "zeit": "2026-11-30T14:38:25+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -779,8 +404,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Medienbericht: Nutzte Iran Starlink bei Angriffen auf US-Truppen?",
-     "link": "https://www.tagesschau.de/ausland/amerika/musk-iran-starlink-102.html",
+     "titel": "Kurskapriolen im November: Von Höhenflügen und Abstürzen",
+     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktbericht-rueckblick-november-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -788,12 +413,150 @@
    ]
   },
   {
-   "titel": "Musk's SpaceX denies report Iran used Starlink against US forces",
-   "kurz": "The Washington Post had reported that the Iranian military had used Starlink to coordinate attacks on US forces. Elon Musk and his SpaceX deny the reports.",
-   "link": "https://www.dw.com/en/musk-s-spacex-denies-report-iran-used-starlink-against-us-forces/a-80093027?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "Lehrkräftepreis: Diese Projekte und Lehrkräfte wurden ausgezeichnet",
+   "kurz": "Lehrkräfte, die ihre Schülerinnen und Schüler stärken, Schulleitungen, die ihr Kollegium mit Weitblick motivieren. Mit dem Deutschen Lehrkräftepreis sind heute…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/lehrkraeftepreis-ehrung-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T14:26:40+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Lehrkräftepreis: Diese Projekte und Lehrkräfte wurden ausgezeichnet",
+     "link": "https://www.tagesschau.de/inland/gesellschaft/lehrkraeftepreis-ehrung-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Hinweis auf Gefährdungslage: Polizei schließt Weihnachtsmarkt in Trier",
+   "kurz": "Der Weihnachtsmarkt in Trier ist geräumt worden. Die Polizei empfiehlt, die Innenstadt und größere Menschenansammlungen vorerst zu meiden. Es gebe Hinweise auf…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/polizeieinsatz-trier-weihnachtsmarkt-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T14:25:05+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Hinweis auf Gefährdungslage: Polizei schließt Weihnachtsmarkt in Trier",
+     "link": "https://www.tagesschau.de/inland/gesellschaft/polizeieinsatz-trier-weihnachtsmarkt-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "USA melden Zerstörung von iranischer Seedrohne",
+   "kurz": "Die Straße von Hormus ist im Iran-Krieg zum zentralen Konfliktpunkt zwischen Iran und den USA geworden. Jetzt meldet das US-Militär einen Erfolg im Kampf gegen…",
+   "link": "https://www.tagesschau.de/ausland/asien/hormus-seeminen-drohne-zerstoert-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T14:22:46+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "USA melden Zerstörung von iranischer Seedrohne",
+     "link": "https://www.tagesschau.de/ausland/asien/hormus-seeminen-drohne-zerstoert-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Beschwerden auf Instagram und Facebook sollen einfacher werden",
+   "kurz": "Auf Instagram und Facebook soll es künftig leichter werden, Beiträge wie Morddrohungen oder Fälschungen zu melden. Statt zwanzig Klicks sollen bald nur noch…",
+   "link": "https://www.tagesschau.de/wirtschaft/digitales/instagram-facebook-aenderungen-strafe-eu-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T14:03:31+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Beschwerden auf Instagram und Facebook sollen einfacher werden",
+     "link": "https://www.tagesschau.de/wirtschaft/digitales/instagram-facebook-aenderungen-strafe-eu-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Israelische Siedler greifen Journalisten im Westjordanland an",
+   "kurz": "Erneut sind Journalisten im Westjordanland angegriffen worden. Zwei von ihnen arbeiten für deutsche Medien. Die Polizei hat Ermittlungen aufgenommen, doch der…",
+   "link": "https://www.tagesschau.de/ausland/asien/angriffe-journalisten-westjordanland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T14:03:20+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Israelische Siedler greifen Journalisten im Westjordanland an",
+     "link": "https://www.tagesschau.de/ausland/asien/angriffe-journalisten-westjordanland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "HIV in Afrika: Machen US-Kürzungen Jahrzehnte des Fortschritts zunichte?",
+   "kurz": "Zum Welt-Aids-Tag am 1. Dezember wächst die Sorge um Afrikas HIV-Versorgung: US-Kürzungen lassen Präventionsangebote und Tests einbrechen. Können afrikanische…",
+   "link": "https://www.dw.com/de/hiv-in-afrika-machen-us-kürzungen-jahrzehnte-des-fortschritts-zunichte/a-80074366?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-11-30T14:01:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "HIV in Afrika: Machen US-Kürzungen Jahrzehnte des Fortschritts zunichte?",
+     "link": "https://www.dw.com/de/hiv-in-afrika-machen-us-kürzungen-jahrzehnte-des-fortschritts-zunichte/a-80074366?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Erdogan's jailed rival gets degree from Belgium to run for president",
+   "kurz": "Istanbul mayor Ekrem Imamoglu has obtained a university degree from Belgium while in prison, a move that could help him challenge Recep Tayyip Erdogan in the…",
+   "link": "https://www.dw.com/en/erdogan-s-jailed-rival-gets-degree-from-belgium-to-run-for-president/a-80097505?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-11-29T20:33:00Z",
+   "zeit": "2026-11-30T14:00:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -802,8 +565,8 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Musk's SpaceX denies report Iran used Starlink against US forces",
-     "link": "https://www.dw.com/en/musk-s-spacex-denies-report-iran-used-starlink-against-us-forces/a-80093027?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Erdogan's jailed rival gets degree from Belgium to run for president",
+     "link": "https://www.dw.com/en/erdogan-s-jailed-rival-gets-degree-from-belgium-to-run-for-president/a-80097505?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -811,12 +574,12 @@
    ]
   },
   {
-   "titel": "tagesschau mit Gebärdensprache",
-   "kurz": "tagesschau mit Gebärdensprache",
-   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12400.html",
+   "titel": "Prozess in Den Haag: Duterte plädiert auf nicht schuldig",
+   "kurz": "Der philippinische Ex-Präsident Duterte muss sich in Den Haag wegen seines \"Kriegs gegen Drogen\" verantworten. Ihm werden Verbrechen gegen die Menschlichkeit…",
+   "link": "https://www.tagesschau.de/ausland/asien/istgh-duterte-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T20:32:28+01:00",
+   "zeit": "2026-11-30T13:51:07+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -825,8 +588,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "tagesschau mit Gebärdensprache",
-     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12400.html",
+     "titel": "Prozess in Den Haag: Duterte plädiert auf nicht schuldig",
+     "link": "https://www.tagesschau.de/ausland/asien/istgh-duterte-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -834,12 +597,12 @@
    ]
   },
   {
-   "titel": "Schuster bleibt Präsident des Zentralrats der Juden",
-   "kurz": "Schuster bleibt Präsident des Zentralrats der Juden",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692216.html",
+   "titel": "Ökonomen kritisieren Schweitzers Rentenkonzept",
+   "kurz": "In der vergangenen Woche hat Bundesarbeitsminister Alexander Schweitzer ein Rentenkonzept vorgestellt. In der Bewertung dessen sind sich viele Ökonomen einig…",
+   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/rente-rentenkonzept-schweitzer-kritik-oekonomen-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T20:22:20+01:00",
+   "zeit": "2026-11-30T13:49:24+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -848,8 +611,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Schuster bleibt Präsident des Zentralrats der Juden",
-     "link": "https://www.tagesschau.de/inland/gesellschaft/schuster-zentralrat-juden-100.html",
+     "titel": "Ökonomen kritisieren Schweitzers Rentenkonzept",
+     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/rente-rentenkonzept-schweitzer-kritik-oekonomen-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -857,12 +620,12 @@
    ]
   },
   {
-   "titel": "Russischer Angriffskrieg fordert Todesopfer auf beiden Seiten",
-   "kurz": "Russischer Angriffskrieg fordert Todesopfer auf beiden Seiten",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692208.html",
+   "titel": "Flucht über das Meer: Migranten steuern wieder vermehrt die Kanaren an",
+   "kurz": "Der Seeweg von Afrika auf die Kanaren ist gefährlich. Trotzdem wagen ihn wieder mehr Migranten, oft in nicht hochseetauglichen Booten. Nicht alle erreichen ihr…",
+   "link": "https://www.tagesschau.de/ausland/afrika/migranten-afrika-europa-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T20:17:06+01:00",
+   "zeit": "2026-11-30T13:48:06+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -871,8 +634,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Russischer Angriffskrieg fordert Todesopfer auf beiden Seiten",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-russland-146.html",
+     "titel": "Flucht über das Meer: Migranten steuern wieder vermehrt die Kanaren an",
+     "link": "https://www.tagesschau.de/ausland/afrika/migranten-afrika-europa-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -880,12 +643,35 @@
    ]
   },
   {
-   "titel": "Unionsfraktionschef Frei kritisiert Rentenentwurf des Arbeitsministeriums",
-   "kurz": "Arbeitsminister Schweitzer ist mit einem Rentenentwurf vorgeprescht - zum Unmut der Union. Um das Konzept gerecht für alle Generationen zu machen, fehlten im…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/frei-rente-100.html",
+   "titel": "Why North Korea expelled Switzerland's diplomats",
+   "kurz": "Switzerland reopened its mission in Pyongyang only last month. So why did North Korea suddenly order its diplomats out? The answer lies in sanctions, Ukrainian…",
+   "link": "https://www.dw.com/en/why-north-korea-expelled-switzerland-s-diplomats/a-80097522?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-11-30T13:39:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Why North Korea expelled Switzerland's diplomats",
+     "link": "https://www.dw.com/en/why-north-korea-expelled-switzerland-s-diplomats/a-80097522?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nach Wahlniederlage in Spanien: Sánchez tritt als Parteichef zurück",
+   "kurz": "Der abgewählte spanische Ministerpräsident Sánchez zieht Konsequenzen aus der Wahlniederlage: Er tritt als Vorsitzender der Sozialistischen Partei zurück und…",
+   "link": "https://www.tagesschau.de/ausland/europa/spanien-sanchez-ruecktritt-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T19:44:09+01:00",
+   "zeit": "2026-11-30T13:28:48+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -894,8 +680,123 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Unionsfraktionschef Frei kritisiert Rentenentwurf des Arbeitsministeriums",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/frei-rente-100.html",
+     "titel": "Nach Wahlniederlage in Spanien: Sánchez tritt als Parteichef zurück",
+     "link": "https://www.tagesschau.de/ausland/europa/spanien-sanchez-ruecktritt-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Agit Kabayel: Box-Weltmeister für Deutschland und Kurdistan",
+   "kurz": "Kabayel gewinnt seinen WM-Kampf im Schwergewicht und tritt in die Fußstapfen von Box-Legende Max Schmeling. Außerhalb des Rings kämpft der \"Bochumer Junge\" für…",
+   "link": "https://www.dw.com/de/agit-kabayel-box-weltmeister-für-deutschland-und-kurdistan/a-80096797?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-11-30T13:27:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Agit Kabayel: Box-Weltmeister für Deutschland und Kurdistan",
+     "link": "https://www.dw.com/de/agit-kabayel-box-weltmeister-für-deutschland-und-kurdistan/a-80096797?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Taiwan: Rückenwind für Präsident Lai, ein Dämpfer für Peking?",
+   "kurz": "Die Kommunalwahlen in Taiwan waren ein doppelter Stimmungstest: für die Regierungspartei DPP mit Blick auf die Präsidentschaftswahl 2028, aber auch für China…",
+   "link": "https://www.tagesschau.de/ausland/asien/taiwan-kommunalwahlen-verhaeltnis-peking-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T13:13:37+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Taiwan: Rückenwind für Präsident Lai, ein Dämpfer für Peking?",
+     "link": "https://www.tagesschau.de/ausland/asien/taiwan-kommunalwahlen-verhaeltnis-peking-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Frankreich: Tränengas-Einsatz offenbar mit schweren Folgen für Frauen",
+   "kurz": "Bei den Protesten in Frankreich wurde massiv Tränengas eingesetzt - offenbar mit schweren Folgen insbesondere für Frauen. Zahlreiche Französinnen berichten von…",
+   "link": "https://www.tagesschau.de/ausland/europa/frankreich-traenengas-frauen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T13:11:26+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Frankreich: Tränengas-Einsatz offenbar mit schweren Folgen für Frauen",
+     "link": "https://www.tagesschau.de/ausland/europa/frankreich-traenengas-frauen-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Hannover: Brand in Studentenwohnheim - jetzt ermittelt die Polizei",
+   "kurz": "Bei einem Brand in einem Studentenwohnheim in Hannover sind zwölf Menschen verletzt worden. Die Polizei ermittelt gegen einen Bewohner.",
+   "link": "https://www.tagesschau.de/inland/regional/niedersachsen/brand-in-studentenwohnheim-polizei-ermittelt-gegen-bewohner,wohnheim-104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T13:08:51+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Hannover: Brand in Studentenwohnheim - jetzt ermittelt die Polizei",
+     "link": "https://www.tagesschau.de/inland/regional/niedersachsen/brand-in-studentenwohnheim-polizei-ermittelt-gegen-bewohner,wohnheim-104.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kanzler Merz in Rom: Audienz beim Papst und Treffen mit Meloni",
+   "kurz": "Kanzler Merz in Rom: Audienz beim Papst und Treffen mit Meloni",
+   "link": "https://www.tagesschau.de/video/video-1692382.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T12:59:28+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Kanzler Merz zu Papstaudienz und politischen Gesprächen in Rom",
+     "link": "https://www.tagesschau.de/ausland/europa/merz-papst-leo-audienz-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -904,11 +805,11 @@
   },
   {
    "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Am Montag überwiegend bedeckt oder neblig-trüb, nur regional Sonnenschein. Bevorzugt im Südosten noch etwas Schnee oder Regen, zum Teil mit Glättegefahr. -1…",
+   "kurz": "Am Dienstag ist es in den Niederungen des Südens und der Mitte oft trüb, in den Hochlagen scheint mancherorts die Sonne. Im Norden kommt neben Wolken und…",
    "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T19:34:42+01:00",
+   "zeit": "2026-11-30T12:58:04+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -926,58 +827,12 @@
    ]
   },
   {
-   "titel": "Informer TV owner Vucicevic arrested: Has the reckoning with Serbia's pro-Vucic media machine begun?",
-   "kurz": "The arrest of media owner Dragan J. Vucicevic raises questions about whether Serbia is holding the people behind the country's pro-Vucic media accountable — or…",
-   "link": "https://www.dw.com/en/informer-tv-owner-vucicevic-arrested-has-the-reckoning-with-serbia-s-pro-vucic-media-machine-begun/a-80074650?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-29T19:14:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Informer TV owner Vucicevic arrested: Has the reckoning with Serbia's pro-Vucic media machine begun?",
-     "link": "https://www.dw.com/en/informer-tv-owner-vucicevic-arrested-has-the-reckoning-with-serbia-s-pro-vucic-media-machine-begun/a-80074650?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Schweizer beschließen per Volksabstimmung Böllerverbot",
-   "kurz": "Privatpersonen dürfen in der Schweiz künftig keine Böller oder laute Feuerwerke mehr zünden. In einer Volksabstimmung sprach sich eine deutliche Mehrheit für…",
-   "link": "https://www.tagesschau.de/ausland/europa/schweiz-volkabstimmung-feuerwerk-boeller-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T17:41:03+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Schweizer beschließen per Volksabstimmung Böllerverbot",
-     "link": "https://www.tagesschau.de/ausland/europa/schweiz-volkabstimmung-feuerwerk-boeller-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "About 2,000 migrants arrive in Crete by boat since Friday, Greek officials say",
-   "kurz": "The large influx of migrants over the weekend has been the most difficult of the year, Greece's migration minister says.",
-   "link": "https://www.bbc.co.uk/news/articles/c60rk0kgxklzo?at_medium=RSS&at_campaign=rss",
+   "titel": "Ghana limits bank withdrawals over cyber-attack targeting financial system",
+   "kurz": "The move follows days of disruption to digital payments through banks and payment platforms.",
+   "link": "https://www.bbc.co.uk/news/articles/ckj05e7gzq6go?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-11-29T17:36:28Z",
+   "zeit": "2026-11-30T12:45:13Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -986,8 +841,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "About 2,000 migrants arrive in Crete by boat since Friday, Greek officials say",
-     "link": "https://www.bbc.co.uk/news/articles/c60rk0kgxklzo?at_medium=RSS&at_campaign=rss",
+     "titel": "Ghana limits bank withdrawals over cyber-attack targeting financial system",
+     "link": "https://www.bbc.co.uk/news/articles/ckj05e7gzq6go?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -995,12 +850,12 @@
    ]
   },
   {
-   "titel": "Voters in Spain cast ballots in hotly contested elections",
-   "kurz": "A far-right party is poised to play a key role in deciding who controls Spain's government following what many see as the most contentious election in recent…",
-   "link": "https://www.npr.org/2026/11/29/nx-s1-6054932/spain-elections",
-   "quelle": "NPR",
+   "titel": "Africa's HIV fight crumbles as US funding cuts bite",
+   "kurz": "As people mark World AIDS Day on December 1, concerns about Africa's response to HIV are growing. US aid cuts are causing prevention services and testing to…",
+   "link": "https://www.dw.com/en/africa-s-hiv-fight-crumbles-as-us-funding-cuts-bite/a-80095832?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-11-29T17:23:49-05:00",
+   "zeit": "2026-11-30T12:45:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1008,55 +863,9 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NPR",
-     "titel": "Voters in Spain cast ballots in hotly contested elections",
-     "link": "https://www.npr.org/2026/11/29/nx-s1-6054932/spain-elections",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Experten kritisieren vorzeitige Rente",
-   "kurz": "Dass viele Menschen Regelungen für einen Vorruhestand nutzen, verschärft den Fachkräftemangel. Doch gerade die Autoindustrie versucht, auf diesem Weg Stellen…",
-   "link": "https://www.tagesschau.de/wirtschaft/arbeitsmarkt/rente-babyboomer-krise-autoindustrie-reformbedarf-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T17:11:15+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Experten kritisieren vorzeitige Rente",
-     "link": "https://www.tagesschau.de/wirtschaft/arbeitsmarkt/rente-babyboomer-krise-autoindustrie-reformbedarf-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Überfüllte europäische Gefängnisse - Warum europäische Staaten Häftlinge vorzeitig freilassen",
-   "kurz": "Marode Haftanstalten und fehlende Kapazitäten zwingen immer mehr europäische Länder zum Handeln. Großbritannien, Belgien und andere Staaten setzen auf…",
-   "link": "https://www.dw.com/de/überfüllte-europäische-gefängnisse-warum-europäische-staaten-häftlinge-vorzeitig-freilassen/a-80077346?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-11-29T16:13:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Überfüllte europäische Gefängnisse - Warum europäische Staaten Häftlinge vorzeitig freilassen",
-     "link": "https://www.dw.com/de/überfüllte-europäische-gefängnisse-warum-europäische-staaten-häftlinge-vorzeitig-freilassen/a-80077346?maca=de-rss-de-all-1119-xml-mrss",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Africa's HIV fight crumbles as US funding cuts bite",
+     "link": "https://www.dw.com/en/africa-s-hiv-fight-crumbles-as-us-funding-cuts-bite/a-80095832?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1064,12 +873,12 @@
    ]
   },
   {
-   "titel": "Weihnachtskerze in Hessen, Überschwemmung in Peru, Holodomor-Gedenktag in der Ukraine",
-   "kurz": "Weihnachtskerze in Hessen, Überschwemmung in Peru, Holodomor-Gedenktag in der Ukraine",
-   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10596.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T15:04:14+01:00",
+   "titel": "The amber squeeze: Poland, Kaliningrad and the search for new supplies",
+   "kurz": "EU sanctions have cut Polish manufacturers off from Russian amber, forcing producers to find new supplies while proving the origin of a stone that carries few…",
+   "link": "https://www.dw.com/en/the-amber-squeeze-poland-kaliningrad-and-the-search-for-new-supplies/a-80001352?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-11-30T12:35:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1077,22 +886,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Weihnachtskerze in Hessen, Überschwemmung in Peru, Holodomor-Gedenktag in der Ukraine",
-     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10596.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "The amber squeeze: Poland, Kaliningrad and the search for new supplies",
+     "link": "https://www.dw.com/en/the-amber-squeeze-poland-kaliningrad-and-the-search-for-new-supplies/a-80001352?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Israeli leadership rivals discuss differences but no more talks planned, reports say",
-   "kurz": "Caretaker PM Benjamin Netanyahu and opposition leader Gadi Eisenkot had sought to bridge the \"substantial differences\" between them.",
-   "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
+   "titel": "Pregnant inmate who took police vehicle recaptured in New Mexico",
+   "kurz": "Rebecca Taylor made her escape last week while being taken back to prison from a prenatal appointment.",
+   "link": "https://www.bbc.co.uk/news/articles/c6wy9prq22jgo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-11-29T14:47:03Z",
+   "zeit": "2026-11-30T12:15:33Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1101,8 +910,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Israeli leadership rivals discuss differences but no more talks planned, reports say",
-     "link": "https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&at_campaign=rss",
+     "titel": "Pregnant inmate who took police vehicle recaptured in New Mexico",
+     "link": "https://www.bbc.co.uk/news/articles/c6wy9prq22jgo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1110,58 +919,12 @@
    ]
   },
   {
-   "titel": "Kurds in the Middle East: Does 2026 mark the end of all political hopes?",
-   "kurz": "2026 has been a year of political setbacks for the Kurds in their traditional areas of residence. Even in Iraq, they are now facing increasing pressure.",
-   "link": "https://www.dw.com/en/kurds-in-the-middle-east-does-2026-mark-the-end-of-all-political-hopes/a-80073867?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-29T14:33:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Kurds in the Middle East: Does 2026 mark the end of all political hopes?",
-     "link": "https://www.dw.com/en/kurds-in-the-middle-east-does-2026-mark-the-end-of-all-political-hopes/a-80073867?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Why are there so many systems for tracking inequality and deprivation?",
-   "kurz": "President Donald Trump says US poverty is at a record low. Senator Bernie Sanders says it's a global disgrace. Statistics say they're both right. DW looks at…",
-   "link": "https://www.dw.com/en/why-are-there-so-many-systems-for-tracking-inequality-and-deprivation/a-80027986?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-29T13:51:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Why are there so many systems for tracking inequality and deprivation?",
-     "link": "https://www.dw.com/en/why-are-there-so-many-systems-for-tracking-inequality-and-deprivation/a-80027986?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Im Iran werden Medikamente immer knapper",
-   "kurz": "Dem Iran gehen die Medikamente aus. Apotheken schließen und auch Krankenhäuser leiden unter Versorgungsengpässen. Patienten rationieren ihre Medikamente oder…",
-   "link": "https://www.dw.com/de/im-iran-werden-medikamente-immer-knapper/a-80080781?maca=de-rss-de-all-1119-xml-mrss",
+   "titel": "Ulay: Vom Kunstraub zur Körperkunst",
+   "kurz": "Die Entführung des Gemäldes \"Der arme Poet\" von Spitzweg machte den Künstler Ulay einst berühmt. Die Neue Nationalgalerie Berlin erinnert nun an sein…",
+   "link": "https://www.dw.com/de/ulay-vom-kunstraub-zur-körperkunst/a-80094698?maca=de-rss-de-all-1119-xml-mrss",
    "quelle": "Deutsche Welle",
    "sprache": "de",
-   "zeit": "2026-11-29T13:42:00Z",
+   "zeit": "2026-11-30T12:13:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1170,8 +933,8 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle",
-     "titel": "Im Iran werden Medikamente immer knapper",
-     "link": "https://www.dw.com/de/im-iran-werden-medikamente-immer-knapper/a-80080781?maca=de-rss-de-all-1119-xml-mrss",
+     "titel": "Ulay: Vom Kunstraub zur Körperkunst",
+     "link": "https://www.dw.com/de/ulay-vom-kunstraub-zur-körperkunst/a-80094698?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1179,12 +942,12 @@
    ]
   },
   {
-   "titel": "Kirchliche Hilfswerke starten mit Weihnachtsaktionen",
-   "kurz": "Zum ersten Advent haben \"Brot für die Welt\" und \"Adveniat\" ihre Weihnachtsaktionen gestartet. Im Mittelpunkt der Spendenaufrufe stehen in diesem Jahr die…",
-   "link": "https://www.tagesschau.de/inland/gesellschaft/kirchen-adventszeit-spenden-100.html",
+   "titel": "Internationaler Strafgerichtshof: Recht sprechen unter Sanktionsdruck",
+   "kurz": "Die USA lassen keinen Zweifel daran - sie wollen den Internationalen Strafgerichtshof \"zerlegen\". Eines ihrer Mittel sind Sanktionen gegen das Gericht und…",
+   "link": "https://www.tagesschau.de/ausland/europa/internationaler-strafgerichtshof-umgang-sanktionen-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T13:41:44+01:00",
+   "zeit": "2026-11-30T12:05:38+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1193,8 +956,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Kirchliche Hilfswerke starten mit Weihnachtsaktionen",
-     "link": "https://www.tagesschau.de/inland/gesellschaft/kirchen-adventszeit-spenden-100.html",
+     "titel": "Internationaler Strafgerichtshof: Recht sprechen unter Sanktionsdruck",
+     "link": "https://www.tagesschau.de/ausland/europa/internationaler-strafgerichtshof-umgang-sanktionen-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1202,12 +965,12 @@
    ]
   },
   {
-   "titel": "Wie der geplante Spritpreisdeckel aussehen soll",
-   "kurz": "Zu Silvester endet der \"Tankrabatt\". Er soll ab dem 4. Januar durch einen Spritpreisdeckel ersetzt werden, also eine Preis-Obergrenze an den Zapfsäulen…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/faq-spritpreisdeckel-100.html",
+   "titel": "Jess Thorup wird neuer Trainer von Union Berlin",
+   "kurz": "Nach der Trennung von Mauro Lustrinelli hat der 1. FC Union einen neuen Trainer gefunden: Der Däne Jess Thorup übernimmt das Amt und soll die Köpenicker zum…",
+   "link": "https://www.sportschau.de/regional/rbb/rbb-jess-thorup-wird-neuer-trainer-von-union-berlin-102.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T13:27:10+01:00",
+   "zeit": "2026-11-30T11:50:38+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1216,44 +979,21 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Wie der geplante Spritpreisdeckel aussehen soll",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/faq-spritpreisdeckel-100.html",
-     "eigentuemer": "gehört ARD",
+     "titel": "Jess Thorup wird neuer Trainer von Union Berlin",
+     "link": "https://www.sportschau.de/regional/rbb/rbb-jess-thorup-wird-neuer-trainer-von-union-berlin-102.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Storms expected to affect travel for some as millions head home after Thanksgiving",
-   "kurz": "Stormy weather is forecast for one of the busiest periods of the year for travel, with the TSA saying it will screen three million people at U.S. airports on…",
-   "link": "https://www.npr.org/2026/11/29/nx-s1-6057169/storms-post-thanksgiving-holiday-travel-weather",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-11-29T13:18:29-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Storms expected to affect travel for some as millions head home after Thanksgiving",
-     "link": "https://www.npr.org/2026/11/29/nx-s1-6057169/storms-post-thanksgiving-holiday-travel-weather",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"Kluger Kompromiss\": Klingbeil verteidigt Rentenkonzept gegen Kritik",
-   "kurz": "Arbeitsminister Schweitzer ist mit seinem Vorschlag zur Rentenreform bei der Union auf viel Kritik gestoßen. Sein Vizekanzler und Parteikollege Klingbeil…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/rentenreform-entwurf-schweitzer-klingbeil-100.html",
+   "titel": "80. Geburtstag: Marina Abramović - Ikone der Performancekunst",
+   "kurz": "Marina Abramović verletzt bewusst Tabus. Auch mit jetzt 80 Jahren schreckt sie nicht zurück vor Themen wie Selbstverletzung und Entblößung. Jahrzehntelang…",
+   "link": "https://www.tagesschau.de/kultur/marina-abramovic-110.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T12:49:46+01:00",
+   "zeit": "2026-11-30T11:47:15+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1262,8 +1002,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "\"Kluger Kompromiss\": Klingbeil verteidigt Rentenkonzept gegen Kritik",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/rentenreform-entwurf-schweitzer-klingbeil-100.html",
+     "titel": "80. Geburtstag: Marina Abramović - Ikone der Performancekunst",
+     "link": "https://www.tagesschau.de/kultur/marina-abramovic-110.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1271,150 +1011,12 @@
    ]
   },
   {
-   "titel": "Guatemala: Ex-Oberst wegen Ermordung von Indigenen festgenommen",
-   "kurz": "Viele Verbrechen des jahrzehntelangen Bürgerkriegs in Guatemala sind noch nicht gesühnt. Nun wurde ein mutmaßlicher Drahtzieher festgenommen.",
-   "link": "https://www.dw.com/de/guatemala-ex-oberst-wegen-ermordung-von-indigenen-festgenommen/a-80089965?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-11-29T12:14:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Guatemala: Ex-Oberst wegen Ermordung von Indigenen festgenommen",
-     "link": "https://www.dw.com/de/guatemala-ex-oberst-wegen-ermordung-von-indigenen-festgenommen/a-80089965?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zehntausende demonstrieren in Georgien für EU-Beitritt",
-   "kurz": "Seit über zwei Jahren geht die georgische Regierung mit harter Hand gegen die Opposition vor. Trotzdem protestierten an diesem Wochenende zahlreiche Menschen…",
-   "link": "https://www.dw.com/de/zehntausende-demonstrieren-in-georgien-für-eu-beitritt/a-80089839?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-11-29T12:13:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Zehntausende demonstrieren in Georgien für EU-Beitritt",
-     "link": "https://www.dw.com/de/zehntausende-demonstrieren-in-georgien-für-eu-beitritt/a-80089839?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "College Board says hackers likely used AI to access student accounts",
-   "kurz": "The SAT administrator said hackers likely used AI tools to get into systems students use to open accounts and apply for financial aid, accessing names and…",
-   "link": "https://www.npr.org/2026/11/29/nx-s1-6057155/college-board-hackers-ai-access-student-accounts",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-11-29T11:32:50-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "College Board says hackers likely used AI to access student accounts",
-     "link": "https://www.npr.org/2026/11/29/nx-s1-6057155/college-board-hackers-ai-access-student-accounts",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Fehler bei Heizkosten - Wenn Mieter zu viel zahlen müssen",
-   "kurz": "Hat es sich gelohnt, im vergangenen Winter die Heizung herunterzudrehen? Das erfahren viele Mieter mit der Heizkostenabrechnung. Falls trotzdem eine…",
-   "link": "https://www.tagesschau.de/inland/gesellschaft/heizkosten-abrechnung-mieter-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T11:17:27+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Fehler bei Heizkosten - Wenn Mieter zu viel zahlen müssen",
-     "link": "https://www.tagesschau.de/inland/gesellschaft/heizkosten-abrechnung-mieter-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mehr als tausend Flüchtlinge vor Kreta aufgegriffen",
-   "kurz": "Vor der Insel Kreta haben die griechische Küstenwache und die Grenzschutzagentur Frontex innerhalb von zwei Tagen rund 1.200 Migranten aufgegriffen und…",
-   "link": "https://www.tagesschau.de/ausland/europa/griechenland-kreta-fluechtlinge-migration-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T11:00:15+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Mehr als tausend Flüchtlinge vor Kreta aufgegriffen",
-     "link": "https://www.tagesschau.de/ausland/europa/griechenland-kreta-fluechtlinge-migration-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zehntausende protestieren in Georgien gegen Annäherung an Russland",
-   "kurz": "In Georgien sind Zehntausende gegen die Regierung auf die Straße gegangen. Die Menschen befürchten, dass sich das Land nach der umstrittenen Wahl vor zwei…",
-   "link": "https://www.tagesschau.de/ausland/europa/georgien-proteste-172.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T10:14:56+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Zehntausende protestieren in Georgien gegen Annäherung an Russland",
-     "link": "https://www.tagesschau.de/ausland/europa/georgien-proteste-172.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Why Spain's election is so important",
-   "kurz": "Millions of Spaniards have voted in an election that could see the far-right return to power.",
-   "link": "https://www.bbc.co.uk/news/videos/cke8905v712no?at_medium=RSS&at_campaign=rss",
+   "titel": "Why Senegal's president is threatening to dissolve parliament",
+   "kurz": "Senegal's proposed $2.2bn IMF loan remains pending amid disputes over its budget and debt plans",
+   "link": "https://www.bbc.co.uk/news/articles/ckge3rzjv0wvo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-11-29T08:41:47Z",
+   "zeit": "2026-11-30T11:35:34Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1423,8 +1025,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Why Spain's election is so important",
-     "link": "https://www.bbc.co.uk/news/videos/cke8905v712no?at_medium=RSS&at_campaign=rss",
+     "titel": "Why Senegal's president is threatening to dissolve parliament",
+     "link": "https://www.bbc.co.uk/news/articles/ckge3rzjv0wvo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1432,58 +1034,12 @@
    ]
   },
   {
-   "titel": "Germany news: Christmas tree fires prompt safety warning",
-   "kurz": "German insurers and firefighters are warning of Christmas tree and candle fire risks after a rise in festive season incidents. Meanwhile, pension reform is…",
-   "link": "https://www.dw.com/en/germany-news-christmas-tree-fires-prompt-safety-warning/live-80084280?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-29T08:34:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Germany news: Christmas tree fires prompt safety warning",
-     "link": "https://www.dw.com/en/germany-news-christmas-tree-fires-prompt-safety-warning/live-80084280?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Thriftmas: Holiday shoppers are choosing second-hand stores to save money this year",
-   "kurz": "Many shoppers are bucking high prices this holiday season by shopping at thrift stores. NPR's Emily Feng visits Fia Thomas's thrift store in Washington, D.C…",
-   "link": "https://www.npr.org/2026/11/29/nx-s1-6054130/thriftmas-holiday-shoppers-are-choosing-second-hand-stores-to-save-money-this-year",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-11-29T08:31:15-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Thriftmas: Holiday shoppers are choosing second-hand stores to save money this year",
-     "link": "https://www.npr.org/2026/11/29/nx-s1-6054130/thriftmas-holiday-shoppers-are-choosing-second-hand-stores-to-save-money-this-year",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Beach-Boys-Mitgründer Mike Love ist tot",
-   "kurz": "Mit dem Sound von Sommer, Strand und guter Laune sind die Beach Boys von der US-Westküste in den 1960er-Jahren berühmt geworden. Nun ist der Mitgründer der…",
-   "link": "https://www.tagesschau.de/kultur/beach-boys-mike-love-gestorben-100.html",
+   "titel": "Nordkoreas Machthaber Kim vor Besuch in China",
+   "kurz": "Zum zweiten Mal in diesem Jahr trifft sich Nordkoreas Machthaber Kim mit Chinas Staatschefs Xi. Dieses Mal sogar zu einem offiziellen Staatsbesuch - eine…",
+   "link": "https://www.tagesschau.de/ausland/asien/kim-china-nordkorea-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T08:16:03+01:00",
+   "zeit": "2026-11-30T10:47:52+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1492,8 +1048,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Beach-Boys-Mitgründer Mike Love ist tot",
-     "link": "https://www.tagesschau.de/kultur/beach-boys-mike-love-gestorben-100.html",
+     "titel": "Nordkoreas Machthaber Kim vor Besuch in China",
+     "link": "https://www.tagesschau.de/ausland/asien/kim-china-nordkorea-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1501,12 +1057,334 @@
    ]
   },
   {
-   "titel": "Gov. Gavin Newsom took on homelessness. As he exits, California's crisis remains",
-   "kurz": "The Democratic governor of California — and likely White House hopeful — tried to tackle homelessness. His ambitious agenda moved thousands of people indoors…",
-   "link": "https://www.npr.org/2026/11/29/nx-s1-6053126/gov-gavin-newsom-homelessness-californias-crisis",
+   "titel": "Sachsen-Anhalt: SPD, Linke und Grüne planen Protest gegen Siegmund-Wahl",
+   "kurz": "Am 8. Dezember könnte in Sachsen-Anhalt der erste AfD-Ministerpräsident gewählt werden. Die Bundestagsfraktionen von SPD, Linke und Grünen wollen vor Ort…",
+   "link": "https://www.tagesschau.de/inland/protest-gegen-siegmund-wahl-in-sachsen-anhalt-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T10:45:51+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Sachsen-Anhalt: SPD, Linke und Grüne planen Protest gegen Siegmund-Wahl",
+     "link": "https://www.tagesschau.de/inland/protest-gegen-siegmund-wahl-in-sachsen-anhalt-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "More than 100 aftershocks so far recorded after Los Angeles earthquake",
+   "kurz": "Expert suggest the follow-up quakes after Saturday's tremors could last a week or two, while weakening over time.",
+   "link": "https://www.bbc.co.uk/news/articles/cwp835zjx5d8o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-11-30T10:37:42Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "More than 100 aftershocks so far recorded after Los Angeles earthquake",
+     "link": "https://www.bbc.co.uk/news/articles/cwp835zjx5d8o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Three questions facing Nvidia's Jensen Huang as he appears before Congress",
+   "kurz": "The reinstated boss of the AI chipmaking company will be grilled by US lawmakers behind closed doors.",
+   "link": "https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-11-30T10:17:10Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Three questions facing Nvidia's Jensen Huang as he appears before Congress",
+     "link": "https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Alberto Núñez Feijóo: Der Anti-Sánchez",
+   "kurz": "Bereits zum zweiten Mal ist Alberto Núñez Feijóo mit der PP Spaniens stärkste Kraft geworden - und dieses Mal reichen die Stimmen für eine Regierungsbildung…",
+   "link": "https://www.tagesschau.de/ausland/europa/spanien-portraet-feijoo-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T10:16:27+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Alberto Núñez Feijóo: Der Anti-Sánchez",
+     "link": "https://www.tagesschau.de/ausland/europa/spanien-portraet-feijoo-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Modi revives bill to dramatically redraw India's political map",
+   "kurz": "The government has tabled a revised bill to increase the number of seats in parliament and redraw India's electoral map.",
+   "link": "https://www.bbc.co.uk/news/articles/c3y0xk5488v9o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-11-30T10:07:27Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Modi revives bill to dramatically redraw India's political map",
+     "link": "https://www.bbc.co.uk/news/articles/c3y0xk5488v9o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Rechtsruck in Spanien: Wie die rechte VOX-Partei die Politik prägen will",
+   "kurz": "Rechtsruck in Spanien: Wie die rechte VOX-Partei die Politik prägen will",
+   "link": "https://www.tagesschau.de/video/video-1692368.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T10:05:37+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Rechtsruck in Spanien: Wie die rechte VOX-Partei die Politik prägen will",
+     "link": "https://www.tagesschau.de/video/video-1692368.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Anklage gegen mutmaßlichen Drahtzieher von \"Pedo-Hunter\"-Netzwerk",
+   "kurz": "Mitglieder eines bundesweiten \"Pedo-Hunter\"-Netzwerks sollen angebliche Pädokriminelle in die Falle gelockt und angegriffen haben. Einen mutmaßlichen…",
+   "link": "https://www.tagesschau.de/investigativ/swr/pedo-hunter-germany-anklage-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T10:00:03+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Anklage gegen mutmaßlichen Drahtzieher von \"Pedo-Hunter\"-Netzwerk",
+     "link": "https://www.tagesschau.de/investigativ/swr/pedo-hunter-germany-anklage-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Powerful Alaska earthquake prompts brief tsunami warning",
+   "kurz": "The Bering Sea quake triggered a warning for the Aleutian Islands chain, where several thousand people live.",
+   "link": "https://www.bbc.co.uk/news/articles/cq39g7dxl293o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-11-30T09:52:09Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Powerful Alaska earthquake prompts brief tsunami warning",
+     "link": "https://www.bbc.co.uk/news/articles/cq39g7dxl293o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Konservative und Ultrarechte gewinnen Wahl in Spanien",
+   "kurz": "In Spanien hat das rechte Lager aus der konservativen PP und der ultrarechten Vox-Partei die vorgezogene Parlamentswahl klar gewonnen. Die Ära des…",
+   "link": "https://www.dw.com/de/konservative-und-ultrarechte-gewinnen-wahl-in-spanien/a-80094844?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-11-30T09:44:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Konservative und Ultrarechte gewinnen Wahl in Spanien",
+     "link": "https://www.dw.com/de/konservative-und-ultrarechte-gewinnen-wahl-in-spanien/a-80094844?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Schlimmste Ebola-Epidemie in der DR Kongo fordert 6000 Tote",
+   "kurz": "Die Zahl der Ebola-Toten in der Demokratischen Republik Kongo ist auf über 6000 gestiegen. Experten befürchten eine hohe Dunkelziffer. Jetzt sollen neue…",
+   "link": "https://www.dw.com/de/schlimmste-ebola-epidemie-in-der-dr-kongo-fordert-6000-tote/a-80095242?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-11-30T09:42:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Schlimmste Ebola-Epidemie in der DR Kongo fordert 6000 Tote",
+     "link": "https://www.dw.com/de/schlimmste-ebola-epidemie-in-der-dr-kongo-fordert-6000-tote/a-80095242?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Myanmars Militär fliegt Luftangriffe auf zivile Ziele - viele Tote",
+   "kurz": "Das Militär in Myanmar greift im Konflikt mit Rebellen immer wieder auch zivile Ziele an. In den vergangenen Tagen sollen unter anderem eine Hochzeit und ein…",
+   "link": "https://www.tagesschau.de/ausland/asien/myanmar-luftangriffe-tote-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T09:23:44+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Myanmars Militär fliegt Luftangriffe auf zivile Ziele - viele Tote",
+     "link": "https://www.tagesschau.de/ausland/asien/myanmar-luftangriffe-tote-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "World leaders congratulate conservatives on Spain election victory",
+   "kurz": "Italian PM Meloni and French far-right leader Le Pen celebrated the right-wing win in Spain's snap election, with German Chancellor Friedrich Merz looking…",
+   "link": "https://www.dw.com/en/world-leaders-congratulate-conservatives-on-spain-election-victory/live-80088854?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-11-30T09:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "World leaders congratulate conservatives on Spain election victory",
+     "link": "https://www.dw.com/en/world-leaders-congratulate-conservatives-on-spain-election-victory/live-80088854?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "BVB verliert gegen Leverkusen",
+   "kurz": "Mit einem beherzten Auftritt hat Bayer Leverkusen nach frühem Rückstand Borussia Dortmund die erste Niederlage in der Fußball-Bundesliga zugefügt. Dortmund…",
+   "link": "https://www.sportschau.de/regional/wdr/wdr-beherzte-leverkusener-ziehen-dem-bvb-den-stecker-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T09:00:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "BVB verliert gegen Leverkusen",
+     "link": "https://www.sportschau.de/regional/wdr/wdr-beherzte-leverkusener-ziehen-dem-bvb-den-stecker-102.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "DFB-Frauen verlieren überraschend in Argentinien",
+   "kurz": "Die Südamerika-Reise beginnt mit einem Dämpfer: Gegen kämpferische und disziplinierte Gastgeberinnen fand die Elf von Bundestrainer Wück im Testspiel kaum ein…",
+   "link": "https://www.ndr.de/sport/fussball/12-dfb-frauen-verlieren-ueberraschend-in-argentinien,dfb-frauen-362.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T08:53:29+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "DFB-Frauen verlieren überraschend in Argentinien",
+     "link": "https://www.ndr.de/sport/fussball/12-dfb-frauen-verlieren-ueberraschend-in-argentinien,dfb-frauen-362.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The Supreme Court case that could change America's gun laws",
+   "kurz": "The Supreme Court this week is hearing arguments testing what — if any — power states have to make their own judgments about semi-automatic weapons.",
+   "link": "https://www.npr.org/2026/11/30/g-s1-155272/supreme-court-gun-laws",
    "quelle": "NPR",
    "sprache": "en",
-   "zeit": "2026-11-29T07:00:00-05:00",
+   "zeit": "2026-11-30T08:38:52-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1515,9 +1393,101 @@
    "quellen": [
     {
      "quelle": "NPR",
-     "titel": "Gov. Gavin Newsom took on homelessness. As he exits, California's crisis remains",
-     "link": "https://www.npr.org/2026/11/29/nx-s1-6053126/gov-gavin-newsom-homelessness-californias-crisis",
+     "titel": "The Supreme Court case that could change America's gun laws",
+     "link": "https://www.npr.org/2026/11/30/g-s1-155272/supreme-court-gun-laws",
      "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bauchgefühl statt Beweis: Warum Populismus die Wissenschaft bedroht",
+   "kurz": "Die Angriffe der Trump-Regierung auf Hochschulen in den USA gefallen vielen AfD-Politikern in Deutschland. Das zeigt: Wissenschaft und Populismus sind nicht…",
+   "link": "https://www.dw.com/de/bauchgefühl-statt-beweis-warum-populismus-die-wissenschaft-bedroht/a-80033377?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-11-30T08:31:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Bauchgefühl statt Beweis: Warum Populismus die Wissenschaft bedroht",
+     "link": "https://www.dw.com/de/bauchgefühl-statt-beweis-warum-populismus-die-wissenschaft-bedroht/a-80033377?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Podcast 15 Minuten: Dynamo-Ultras, Lichterfahrten der Landwirte, High-Protein-Boom",
+   "kurz": "Mit einem Großeinsatz geht die Polizei gegen die Ultras von Dynamo Dresden vor. Was steckt hinter den Lichterfahrten der Landwirte im Advent? Wie sinnvoll…",
+   "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/ultras-lichterfahrten-protein-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T08:08:58+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Podcast 15 Minuten: Dynamo-Ultras, Lichterfahrten der Landwirte, High-Protein-Boom",
+     "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/ultras-lichterfahrten-protein-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Brazil legend Neymar passes 500 career goals",
+   "kurz": "Neymar says \"500 goals for a winger or a midfielder is no easy feat\" after scoring twice in a 3-2 win for Santos.",
+   "link": "https://www.bbc.co.uk/sport/football/articles/ckge35g3945yo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-11-30T08:07:46Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Brazil legend Neymar passes 500 career goals",
+     "link": "https://www.bbc.co.uk/sport/football/articles/ckge35g3945yo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "11KM-Podcast: Kräftemessen um neue Weltordnung",
+   "kurz": "Noch gelten die USA als Weltmacht Nummer eins. Aber China holt auf - wirtschaftlich, technologisch und militärisch. Und was macht Russland? Der Podcast 11KM…",
+   "link": "https://www.tagesschau.de/multimedia/podcast/11km/podcast-11km-neue-weltordnung-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T08:06:25+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "11KM-Podcast: Kräftemessen um neue Weltordnung",
+     "link": "https://www.tagesschau.de/multimedia/podcast/11km/podcast-11km-neue-weltordnung-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
