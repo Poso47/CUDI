@@ -1,40 +1,74 @@
 {
- "erzeugt": "2026-11-29T15:43:19Z",
+ "erzeugt": "2026-11-30T19:29:37Z",
  "hinweise": [],
  "anzahl": 3,
- "bestaetigte_aussagen": 0,
- "seiten_gelesen": 12,
+ "bestaetigte_aussagen": 3,
+ "seiten_gelesen": 10,
  "ergebnisse": [
   {
-   "thema": "Afghanistan explosion kills 10 students and injures more than 100, official says",
-   "stand": "2026-11-29",
-   "seiten_gelesen": 4,
+   "thema": "Rechtes Lager gewinnt bei vorgezogener Parlamentswahl in Spanien",
+   "stand": "2026-11-30",
+   "seiten_gelesen": 3,
    "hinweise": [],
    "aussagen": [
     {
-     "text": "10 students killed, over 100 injured in explosion near Afghan school",
-     "status": "einzeln",
-     "n_gruppen": 1,
-     "datum": "2026-11-29",
+     "text": "Ministerpräsident Sánchez abgewählt Rechtes Lager gewinnt bei Parlamentswahl in Spanien",
+     "status": "bestaetigt",
+     "n_gruppen": 2,
+     "datum": "2026-11-30",
      "belege": [
       {
-       "url": "https://www.dawn.com/news/2047817/10-students-killed-over-100-injured-in-explosion-near-afghan-school",
-       "quelle": "Dawn",
-       "datum": "2026-11-29",
-       "eigentuemer": "gehört Dawn Media Group"
+       "url": "https://www.tagesschau.de/ausland/europa/eilmeldung-sanchez-wahlniederlage-parlamentswahl-spanien-100.html",
+       "quelle": "Tagesschau (ARD)",
+       "datum": "2026-11-30",
+       "eigentuemer": "gehört ARD"
+      },
+      {
+       "url": "https://www.n-tv.de/politik/Rechtes-Lager-triumphiert-bei-Wahl-in-Spanien-id31591696.html",
+       "quelle": "n-tv.de",
+       "datum": "2026-11-30",
+       "eigentuemer": "gehört n-tv und RTL Deutschland"
       }
      ]
     },
     {
-     "text": "Explosion kills 10 students and injures more than 100 in Afghanistan",
+     "text": "Vorgezogene Parlamentswahl Was die Wahl in Spanien entscheiden könnte",
      "status": "einzeln",
      "n_gruppen": 1,
-     "datum": "2026-11-28",
+     "datum": "2026-11-30",
      "belege": [
       {
-       "url": "https://www.tehrantimes.com/news/532633/Explosion-kills-10-students-and-injures-more-than-100-in-Afghanistan",
-       "quelle": "tehrantimes.com",
-       "datum": "2026-11-28",
+       "url": "https://www.tagesschau.de/ausland/europa/eilmeldung-sanchez-wahlniederlage-parlamentswahl-spanien-100.html",
+       "quelle": "Tagesschau (ARD)",
+       "datum": "2026-11-30",
+       "eigentuemer": "gehört ARD"
+      }
+     ]
+    },
+    {
+     "text": "Nach der Parlamentswahl Spaniens Konservative scheuen rechten Rand nicht",
+     "status": "einzeln",
+     "n_gruppen": 1,
+     "datum": "2026-11-30",
+     "belege": [
+      {
+       "url": "https://www.tagesschau.de/ausland/europa/eilmeldung-sanchez-wahlniederlage-parlamentswahl-spanien-100.html",
+       "quelle": "Tagesschau (ARD)",
+       "datum": "2026-11-30",
+       "eigentuemer": "gehört ARD"
+      }
+     ]
+    },
+    {
+     "text": "Zäsur in Spanien: Bei der vorgezogenen Parlamentswahl hat das rechte Lager klar gewonnen.",
+     "status": "einzeln",
+     "n_gruppen": 1,
+     "datum": "2026-11-30",
+     "belege": [
+      {
+       "url": "https://www.zdfheute.de/politik/ausland/spanien-parlamentswahl-richtungs-wahl-rekord-beteiligung-100.html",
+       "quelle": "zdfheute.de",
+       "datum": "2026-11-30",
        "eigentuemer": "Eigentümer unbekannt"
       }
      ]
@@ -42,142 +76,188 @@
    ],
    "widersprueche": 0,
    "schritte": [
-    "Frage: „Afghanistan explosion kills 10 students and injures more than 100, official says“ (Bereich news, Stand 2026-11-29)",
-    "Zerlegt in Stichwörter: Afghanistan, explosion, kills, students, injures, more, than, 100, official, says",
-    "Suchanfragen: Afghanistan explosion kills 10 students and injures more than 100, official says | Afghanistan explosion kills students injures more than 100 official says aktuell 2026",
-    "Brave Search: 15 Treffer für „Afghanistan explosion kills 10 students and injures more than 100, official says“ …",
+    "Frage: „Rechtes Lager gewinnt bei vorgezogener Parlamentswahl in Spanien“ (Bereich news, Stand 2026-11-30)",
+    "Zerlegt in Stichwörter: Rechtes, Lager, gewinnt, vorgezogener, Parlamentswahl, Spanien",
+    "Suchanfragen: Rechtes Lager gewinnt bei vorgezogener Parlamentswahl in Spanien | Rechtes Lager gewinnt vorgezogener Parlamentswahl Spanien aktuell 2026 | Spain latest 2026",
+    "Brave Search: 14 Treffer für „Rechtes Lager gewinnt bei vorgezogener Parlamentswahl in Spanien“ …",
     "GDELT (aktuelle Nachrichten): nicht verfügbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2)",
-    "Gelesen: Dawn (Medium, gehört Dawn Media Group) – 10 students killed, over 100 injured in explosion near Afghan school; Datum 2026-11-29 (meta)",
-    "Gelesen: thursdaytimes.com (Unbekannt, Eigentümer unbekannt) – Blast near Kunar school kills 10 and wounds 110, Taliban say; Datum 2026-11-29 (meta)",
-    "Nicht lesbar: bbc.co.uk – RuntimeError",
-    "Gelesen: tehrantimes.com (Unbekannt, Eigentümer unbekannt) – Explosion kills 10 students and injures more than 100 in Afghanistan; Datum 2026-11-28 (meta)",
-    "Abgleich: 2 Aussagen, davon 0 bestätigt (≥ 2 unabhängige Betreiber), 0 veraltet, 0 Widersprüche"
+    "Gelesen: Tagesschau (ARD) (Medium, gehört ARD) – Rechtes Lager gewinnt bei Parlamentswahl in Spanien; Datum 2026-11-30 (meta)",
+    "Gelesen: zdfheute.de (Unbekannt, Eigentümer unbekannt) – Parlamentswahl in Spanien: Rechtes Bündnis gewinnt Parlamentswahl; Datum 2026-11-30 (json-ld)",
+    "Gelesen: n-tv.de (Medium, gehört n-tv und RTL Deutschland) – Rechtes Lager triumphiert bei Wahl in Spanien; Datum 2026-11-30 (meta)",
+    "Genug unabhängige, aktuelle Bestätigung – weitere Seiten werden nicht gelesen",
+    "Abgleich: 8 Aussagen, davon 1 bestätigt (≥ 2 unabhängige Betreiber), 0 veraltet, 0 Widersprüche"
    ]
   },
   {
-   "thema": "Mike Love, Beach Boys co-founder, has died aged 85",
-   "stand": "2026-11-29",
+   "thema": "Israel billigt Entsendung einer Friedenstruppe nach Gaza",
+   "stand": "2026-11-30",
+   "seiten_gelesen": 3,
+   "hinweise": [],
+   "aussagen": [
+    {
+     "text": "Das israelische Kabinett hat einer ersten Entsendung einer internationalen Stabilisierungstruppe in den Gazastreifen zugestimmt.",
+     "status": "bestaetigt",
+     "n_gruppen": 3,
+     "datum": "2026-11-30",
+     "belege": [
+      {
+       "url": "https://www.tagesschau.de/ausland/asien/israel-billigt-friedenstruppe-gazastreifen-100.html",
+       "quelle": "Tagesschau (ARD)",
+       "datum": "2026-11-30",
+       "eigentuemer": "gehört ARD"
+      },
+      {
+       "url": "https://www.sueddeutsche.de/politik/gaza-krieg-israel-billigt-entsendung-einer-friedenstruppe-nach-gaza-dpa.urn-newsml-dpa-com-20090101-261130-930-71083",
+       "quelle": "Süddeutsche Zeitung",
+       "datum": "2026-11-30",
+       "eigentuemer": "gehört Südwestdeutsche Medienholding"
+      },
+      {
+       "url": "https://www.spiegel.de/ausland/gaza-israel-stimmt-entsendung-von-friedenstruppe-zu-a-b6e2e9ac-7c33-4046-b239-7fd4ec11f8f8",
+       "quelle": "spiegel.de",
+       "datum": "2026-11-30",
+       "eigentuemer": "Eigentümer unbekannt"
+      }
+     ]
+    },
+    {
+     "text": "Der Beschluss fiel nach wochenlangem Druck seitens des Weißen Hauses und des von US-Präsident Donald Trump ins Leben gerufenen Friedensrats („Board of Peace“) auf Israel , die zur Umsetzung des Gaza-Fahrplans gemachten Zusagen einzuhalten.",
+     "status": "bestaetigt",
+     "n_gruppen": 2,
+     "datum": "2026-11-30",
+     "belege": [
+      {
+       "url": "https://www.sueddeutsche.de/politik/gaza-krieg-israel-billigt-entsendung-einer-friedenstruppe-nach-gaza-dpa.urn-newsml-dpa-com-20090101-261130-930-71083",
+       "quelle": "Süddeutsche Zeitung",
+       "datum": "2026-11-30",
+       "eigentuemer": "gehört Südwestdeutsche Medienholding"
+      },
+      {
+       "url": "https://www.spiegel.de/ausland/gaza-israel-stimmt-entsendung-von-friedenstruppe-zu-a-b6e2e9ac-7c33-4046-b239-7fd4ec11f8f8",
+       "quelle": "spiegel.de",
+       "datum": "2026-11-30",
+       "eigentuemer": "Eigentümer unbekannt"
+      }
+     ]
+    },
+    {
+     "text": "Initiative von Trumps \"Friedensrat\" Israel billigt Entsendung von Gaza-Friedenstruppe",
+     "status": "einzeln",
+     "n_gruppen": 1,
+     "datum": "2026-11-30",
+     "belege": [
+      {
+       "url": "https://www.tagesschau.de/ausland/asien/israel-billigt-friedenstruppe-gazastreifen-100.html",
+       "quelle": "Tagesschau (ARD)",
+       "datum": "2026-11-30",
+       "eigentuemer": "gehört ARD"
+      }
+     ]
+    },
+    {
+     "text": "tagesschau.de | Israel lenkt ein - Weg frei für Gaza-Friedenstruppe | 30.11.2026 | 05:58 Uhr",
+     "status": "einzeln",
+     "n_gruppen": 1,
+     "datum": "2026-11-30",
+     "belege": [
+      {
+       "url": "https://www.tagesschau.de/ausland/asien/israel-billigt-friedenstruppe-gazastreifen-100.html",
+       "quelle": "Tagesschau (ARD)",
+       "datum": "2026-11-30",
+       "eigentuemer": "gehört ARD"
+      }
+     ]
+    }
+   ],
+   "widersprueche": 0,
+   "schritte": [
+    "Frage: „Israel billigt Entsendung einer Friedenstruppe nach Gaza“ (Bereich news, Stand 2026-11-30)",
+    "Zerlegt in Stichwörter: Israel, billigt, Entsendung, Friedenstruppe, Gaza",
+    "Suchanfragen: Israel billigt Entsendung einer Friedenstruppe nach Gaza | Israel billigt Entsendung Friedenstruppe Gaza aktuell 2026",
+    "Brave Search: 14 Treffer für „Israel billigt Entsendung einer Friedenstruppe nach Gaza“ …",
+    "GDELT (aktuelle Nachrichten): nicht verfügbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2)",
+    "Gelesen: Tagesschau (ARD) (Medium, gehört ARD) – Israel billigt Entsendung einer Friedenstruppe nach Gaza; Datum 2026-11-30 (meta)",
+    "Gelesen: spiegel.de (Unbekannt, Eigentümer unbekannt) – Gaza: Israel stimmt Entsendung von Friedenstruppe zu; Datum 2026-11-30 (meta)",
+    "Gelesen: Süddeutsche Zeitung (Medium, gehört Südwestdeutsche Medienholding) – Israel billigt Entsendung einer Friedenstruppe nach Gaza; Datum 2026-11-30 (meta)",
+    "Genug unabhängige, aktuelle Bestätigung – weitere Seiten werden nicht gelesen",
+    "Abgleich: 6 Aussagen, davon 2 bestätigt (≥ 2 unabhängige Betreiber), 0 veraltet, 0 Widersprüche"
+   ]
+  },
+  {
+   "thema": "Schweizer stimmen für Lockerung der Waffenexporte",
+   "stand": "2026-11-30",
    "seiten_gelesen": 4,
    "hinweise": [],
    "aussagen": [
     {
-     "text": "Mike Love, the co-founder of the Beach Boys who later led the group as its sole original member, has died aged 85.",
+     "text": "Zürich/Genf, 29. ⁠Nov (Reuters) - Die Schweizer haben sich in einer Volksabstimmung für eine Lockerung der Waffenexporte ausgesprochen.",
      "status": "einzeln",
      "n_gruppen": 1,
-     "datum": "2026-11-29",
+     "datum": "2026-11-30",
      "belege": [
       {
-       "url": "https://www.theguardian.com/culture/2026/nov/29/beach-boys-co-founder-and-singer-mike-love-dies-aged-85",
-       "quelle": "The Guardian",
-       "datum": "2026-11-29",
-       "eigentuemer": "gehört Guardian Media Group"
+       "url": "https://www.onvista.de/news/2026/11-30-schweizer-stimmen-fuer-lockerung-der-waffenexporte-0-20-26582830",
+       "quelle": "onvista.de",
+       "datum": "2026-11-30",
+       "eigentuemer": "Eigentümer unbekannt"
       }
      ]
     },
     {
-     "text": "Beach Boys co-founder and singer Mike Love dies aged 85",
+     "text": "Die Schweiz lag Daten des Friedensforschungsinstituts Sipri zufolge in den vergangenen zehn Jahren weltweit auf Rang 17 der größten Waffenexporteure.",
      "status": "einzeln",
      "n_gruppen": 1,
-     "datum": "2026-11-29",
+     "datum": "2026-11-30",
      "belege": [
       {
-       "url": "https://www.theguardian.com/culture/2026/nov/29/beach-boys-co-founder-and-singer-mike-love-dies-aged-85",
-       "quelle": "The Guardian",
-       "datum": "2026-11-29",
-       "eigentuemer": "gehört Guardian Media Group"
+       "url": "https://www.onvista.de/news/2026/11-30-schweizer-stimmen-fuer-lockerung-der-waffenexporte-0-20-26582830",
+       "quelle": "onvista.de",
+       "datum": "2026-11-30",
+       "eigentuemer": "Eigentümer unbekannt"
       }
      ]
     },
     {
-     "text": "Mike Love of the Beach Boys – a life in pictures",
+     "text": "Hersteller mit Standorten in der Schweiz wie der deutsche Konzern Rheinmetall oder der Kleinwaffenproduzent SIG Sauer hatten ohne die Neuregelung eine Abwanderung ‌der Produktion ins Ausland befürchtet.",
      "status": "einzeln",
      "n_gruppen": 1,
-     "datum": "2026-11-29",
+     "datum": "2026-11-30",
      "belege": [
       {
-       "url": "https://www.theguardian.com/culture/2026/nov/29/beach-boys-co-founder-and-singer-mike-love-dies-aged-85",
-       "quelle": "The Guardian",
-       "datum": "2026-11-29",
-       "eigentuemer": "gehört Guardian Media Group"
+       "url": "https://www.onvista.de/news/2026/11-30-schweizer-stimmen-fuer-lockerung-der-waffenexporte-0-20-26582830",
+       "quelle": "onvista.de",
+       "datum": "2026-11-30",
+       "eigentuemer": "Eigentümer unbekannt"
       }
      ]
     },
     {
-     "text": "Mike Love —a co-founding member and lead singer of The Beach Boys —has died, his rep confirmed to People Nov.",
+     "text": "Die bisherige Verpflichtung, in jedem Fall eine Zustimmung der Schweiz einzuholen, soll gelockert werden.",
      "status": "einzeln",
      "n_gruppen": 1,
-     "datum": "2026-11-29",
+     "datum": "2026-11-30",
      "belege": [
       {
-       "url": "https://www.eonline.com/news/1438471/mike-love-beach-boys-singer-and-co-founder-dead-at-85",
-       "quelle": "eonline.com",
-       "datum": "2026-11-29",
+       "url": "https://imticker.ch/schweiz-stimmt-lockerung-der-regeln-fuer-waffenexporte-zu/",
+       "quelle": "imticker.ch",
+       "datum": "2026-11-30",
        "eigentuemer": "Eigentümer unbekannt"
       }
      ]
     }
    ],
-   "widersprueche": 0,
+   "widersprueche": 1,
    "schritte": [
-    "Frage: „Mike Love, Beach Boys co-founder, has died aged 85“ (Bereich news, Stand 2026-11-29)",
-    "Zerlegt in Stichwörter: Mike, Love, Beach, Boys, co-founder, died, aged",
-    "Suchanfragen: Mike Love, Beach Boys co-founder, has died aged 85 | Mike Love Beach Boys co-founder died aged aktuell 2026",
-    "Brave Search: 14 Treffer für „Mike Love, Beach Boys co-founder, has died aged 85“ …",
+    "Frage: „Schweizer stimmen für Lockerung der Waffenexporte“ (Bereich news, Stand 2026-11-30)",
+    "Zerlegt in Stichwörter: Schweizer, stimmen, Lockerung, Waffenexporte",
+    "Suchanfragen: Schweizer stimmen für Lockerung der Waffenexporte | Schweizer stimmen Lockerung Waffenexporte aktuell 2026",
+    "Brave Search: 13 Treffer für „Schweizer stimmen für Lockerung der Waffenexporte“ …",
     "GDELT (aktuelle Nachrichten): nicht verfügbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2)",
-    "Gelesen: The Guardian (Medium, gehört Guardian Media Group) – Beach Boys co-founder and singer Mike Love dies aged 85; Datum 2026-11-29 (meta)",
-    "Nicht lesbar: bbc.co.uk – RuntimeError",
-    "Nicht lesbar: apnews.com – Zugang verlangt oder verweigert (HTTP 403)",
-    "Gelesen: eonline.com (Unbekannt, Eigentümer unbekannt) – Mike Love, Beach Boys Frontman and Co-Founder, Dead at 85; Datum 2026-11-29 (meta)",
-    "Abgleich: 4 Aussagen, davon 0 bestätigt (≥ 2 unabhängige Betreiber), 0 veraltet, 0 Widersprüche"
-   ]
-  },
-  {
-   "thema": "Federal regulators close United Fidelity in biggest U.S. bank closure since 2024",
-   "stand": "2026-11-29",
-   "seiten_gelesen": 4,
-   "hinweise": [],
-   "aussagen": [
-    {
-     "text": "Federal regulators close United Fidelity in biggest U.S. bank closure since 2024",
-     "status": "einzeln",
-     "n_gruppen": 1,
-     "datum": "2026-11-28",
-     "belege": [
-      {
-       "url": "https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens",
-       "quelle": "NPR",
-       "datum": "2026-11-28",
-       "eigentuemer": "gehört NPR"
-      }
-     ]
-    },
-    {
-     "text": "Federal regulators have seized and closed United Fidelity Bank, after finding the Evansville, Ind.-based institution can no longer sustain operations, marking the largest U.S. bank failure in more than two years.",
-     "status": "einzeln",
-     "n_gruppen": 1,
-     "datum": "2026-11-28",
-     "belege": [
-      {
-       "url": "https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens",
-       "quelle": "NPR",
-       "datum": "2026-11-28",
-       "eigentuemer": "gehört NPR"
-      }
-     ]
-    }
-   ],
-   "widersprueche": 0,
-   "schritte": [
-    "Frage: „Federal regulators close United Fidelity in biggest U.S. bank closure since 2024“ (Bereich news, Stand 2026-11-29)",
-    "Zerlegt in Stichwörter: Federal, regulators, close, United, Fidelity, biggest, bank, closure, since, 2024",
-    "Suchanfragen: Federal regulators close United Fidelity in biggest U.S. bank closure since 2024 | Federal regulators close United Fidelity biggest bank closure since 2024 aktuell 2026",
-    "Brave Search: 13 Treffer für „Federal regulators close United Fidelity in biggest U.S. bank closure since 2024“ …",
-    "GDELT (aktuelle Nachrichten): nicht verfügbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2)",
-    "Gelesen: NPR (Medium, gehört NPR) – Federal regulators close United Fidelity in biggest U.S. bank closure ; Datum 2026-11-28 (meta)",
-    "Nicht lesbar: washingtonpost.com – ReadTimeout",
-    "Nicht lesbar: wfla.com – Zugang verlangt oder verweigert (HTTP 403)",
-    "Nicht lesbar: apnews.com – Zugang verlangt oder verweigert (HTTP 403)",
-    "Abgleich: 2 Aussagen, davon 0 bestätigt (≥ 2 unabhängige Betreiber), 0 veraltet, 0 Widersprüche"
+    "Gelesen: onvista.de (Unbekannt, Eigentümer unbekannt) – Schweizer stimmen für Lockerung der Waffenexporte; Datum 2026-11-30 (json-ld)",
+    "Gelesen: imticker.ch (Unbekannt, Eigentümer unbekannt) – Schweiz stimmt Lockerung der Regeln für Waffenexporte zu; Datum 2026-11-30 (meta)",
+    "Gelesen: Tagesschau (ARD) (Medium, gehört ARD) – Schweizer stimmen für Lockerung der Waffenexporte; Datum 2026-11-29 (meta)",
+    "Gelesen: Welt (Medium, gehört Axel Springer SE) – Volksabstimmung: Schweizer stimmen für ein „Böllerverbot“ und Waffenex; Datum 2026-11-29 (meta)",
+    "Abgleich: 12 Aussagen, davon 0 bestätigt (≥ 2 unabhängige Betreiber), 0 veraltet, 1 Widersprüche"
    ]
   }
  ]
