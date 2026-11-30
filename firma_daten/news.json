@@ -1,12 +1,51 @@
 {
- "erzeugt": "2026-11-29T18:12:03Z",
+ "erzeugt": "2026-11-30T00:42:02Z",
  "anzahl": 60,
- "bestaetigt": 14,
+ "bestaetigt": 13,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
+  {
+   "titel": "Spain's conservatives and far-right win general election",
+   "kurz": "Spain's mainstream conservative People's Party and the far-right Vox have secured a combined majority in the country's general election. The results mark an…",
+   "link": "https://www.dw.com/en/spain-s-conservatives-and-far-right-win-general-election/live-80088854?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-11-29T23:16:00Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Spain's conservatives and far-right win general election",
+     "link": "https://www.dw.com/en/spain-s-conservatives-and-far-right-win-general-election/live-80088854?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Spaniards vote in contentious election that could see far-right gains",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6054116/spain-vote-election-far-right-gains-sanchez",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "Spaniards vote to elect the new members of the Congress of Deputies and the Senate in a snap election. Amid an historic turnout…",
+     "link": "https://apnews.com/article/spain-election-sanchez-abascal-feijoo-vox-pp-d441ffe5114eb065d18a2a90a4b3a19c",
+     "eigentuemer": "gehört The Associated Press",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Pakistan confirms Saudi Arabia troop deployment under defense pact",
    "kurz": "The operation comes as part of the mutual \"Mecca Defense Alliance\" agreement between Saudi Arabia, Pakistan and Turkey amid ongoing Houthi attacks. It is…",
@@ -15,8 +54,8 @@
    "sprache": "en",
    "zeit": "2026-11-29T17:06:00Z",
    "status": "bestätigt",
-   "n_quellen": 4,
-   "unabhaengig_n": 4,
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -42,14 +81,6 @@
      "link": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-50-houthi-military-targets-across-yemen/4139651",
      "eigentuemer": "staatlich (Türkei)",
      "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · NBC News",
-     "titel": "The Ras Tanura oil refinery in Saudi Arabia 's Eastern Province is damaged in an attack by the Houthis .",
-     "link": "https://www.nbcnews.com/world/saudi-arabia/yemen-houthi-rebels-attack-saudi-arabia-largest-oil-refinery-rcna611319",
-     "eigentuemer": "gehört NBCUniversal und NBCUniversal Television Group",
-     "gruppe": 3,
      "zaehlt_nicht": ""
     }
    ]
@@ -128,6 +159,68 @@
      "link": "https://www.aljazeera.com/news/2026/11/27/at-least-13-niger-soldiers-killed-in-sanam-armed-attack",
      "eigentuemer": "staatlich (Katar)",
      "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Regierungsbildung in Israel: Keine Einigung zwischen Netanjahu und Eisenkot",
+   "kurz": "Regierungsbildung in Israel: Keine Einigung zwischen Netanjahu und Eisenkot",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692212.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T20:19:56+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Keine Einigung zwischen Netanjahu und Eisenkot über Regierungsbildung",
+     "link": "https://www.tagesschau.de/ausland/asien/nahost-israel-regierungsbildung-102.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Ringen um Regierungsbildung in Israel: Netanjahu macht Angebot",
+     "link": "https://www.dw.com/de/ringen-um-regierungsbildung-in-israel-netanjahu-macht-angebot/a-80089649?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Schweizer stimmen für Böllerverbot und Lockerung der Waffenexporte",
+   "kurz": "Schweizer stimmen für Böllerverbot und Lockerung der Waffenexporte",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692210.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T20:18:19+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Schweizer stimmen für Lockerung der Waffenexporte",
+     "link": "https://www.tagesschau.de/ausland/europa/schweiz-waffenexporte-volksabstimmung-102.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Schweizer stimmen für mehr Waffenexporte und Böllerverbot",
+     "link": "https://www.dw.com/de/schweizer-stimmen-für-mehr-waffenexporte-und-böllerverbot/a-80090147?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
@@ -226,68 +319,6 @@
    ]
   },
   {
-   "titel": "Spaniards vote in contentious election that could see far-right gains",
-   "kurz": "Embattled left-wing Prime Minister Pedro Sánchez is fighting for his political survival.",
-   "link": "https://www.npr.org/2026/11/29/nx-s1-6054116/spain-vote-election-far-right-gains-sanchez",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-11-29T04:38:16-05:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Spaniards vote in contentious election that could see far-right gains",
-     "link": "https://www.npr.org/2026/11/29/nx-s1-6054116/spain-vote-election-far-right-gains-sanchez",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · BBC",
-     "titel": "Spaniards vote to elect the new members of the Congress of Deputies and the Senate in a snap election.",
-     "link": "https://www.bbc.com/news/articles/cxvg29m9393do",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Federal regulators close United Fidelity in biggest U.S. bank closure since 2024",
-   "kurz": "United Fidelity Bank is the seventh U.S. bank to fail this year, according to the FDIC.",
-   "link": "https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-11-28T21:03:19-05:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Federal regulators close United Fidelity in biggest U.S. bank closure since 2024",
-     "link": "https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · CNN",
-     "titel": "United Fidelity Bank of Indiana , United States , is shut down by the Office of the Comptroller of the Currency , after regulators found…",
-     "link": "https://www.cnn.com/2026/11/27/business/united-fidelity-bank-fdic",
-     "eigentuemer": "gehört Warner Bros. Discovery",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "AfD und Grüne kritisieren BSW für Parteitagsbeschluss",
    "kurz": "Das BSW sucht die Nähe zur AfD - doch dort reagiert man wenig euphorisch. Niemand wisse, wofür das BSW stehe, sagt AfD-Politiker Brandner. Die Partei sei…",
    "link": "https://www.tagesschau.de/inland/bsw-afd-gruene-kritik-100.html",
@@ -319,37 +350,6 @@
    ]
   },
   {
-   "titel": "Macy's Thanksgiving Day Parade returns for 100th year after historic postponement",
-   "kurz": "After being delayed because of the weather, the parade made its way through New York City with giant balloons, marching bands and celebrity performers.",
-   "link": "https://www.bbc.co.uk/news/articles/cm62pnnv5q4po?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-11-28T19:54:16Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Macy's Thanksgiving Day Parade returns for 100th year after historic postponement",
-     "link": "https://www.bbc.co.uk/news/articles/cm62pnnv5q4po?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "After historic Macy's Parade postponement, marching bands fundraise to stay in New York",
-     "link": "https://www.npr.org/2026/11/28/nx-s1-6056401/macys-parade-marching-bands-fundraise-new-york",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Argentina's bid to stop Falklands oil drilling rejected",
    "kurz": "A joint venture between UK-Israeli companies is set to start exploring for oil and gas, but Argentina sought to block it as part of its claim to sovereignty.",
    "link": "https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&at_campaign=rss",
@@ -375,37 +375,6 @@
      "titel": "Argentina loses bid to stop Falklands oil project, vows to continue",
      "link": "https://www.dw.com/en/argentina-loses-bid-to-stop-falklands-oil-project-vows-to-continue/a-80086936?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Albania: Clashes erupt at anti-government protest in Tirana",
-   "kurz": "Thousands of people have protested in Albania's capital, Tirana, demanding Prime Minister Edi Rama's resignation. Clashes broke out as police used tear gas and…",
-   "link": "https://www.dw.com/en/albania-clashes-erupt-at-anti-government-protest-in-tirana/a-80086581?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-28T16:34:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Albania: Clashes erupt at anti-government protest in Tirana",
-     "link": "https://www.dw.com/en/albania-clashes-erupt-at-anti-government-protest-in-tirana/a-80086581?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "Thousands of protesters demanding Albanian prime minister Edi Rama 's resignation clash with police in Tirana , where officers use tear gas…",
-     "link": "https://www.afp.com/en/albanian-police-clash-anti-govt-protesters-tirana",
-     "eigentuemer": "gehört Agence France-Presse",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -474,12 +443,403 @@
    ]
   },
   {
-   "titel": "Schuster bleibt Präsident des Zentralrats der Juden",
-   "kurz": "Schuster bleibt Präsident des Zentralrats der Juden",
-   "link": "https://www.tagesschau.de/video/video-1692042.html",
+   "titel": "Rechtes Lager gewinnt bei Parlamentswahl in Spanien",
+   "kurz": "Nach Auszählung fast aller Stimmen liegt die konservative Volkspartei bei der vorgezogenen Parlamentswahl in Spanien klar vorne. Ministerpräsident Sánchez von…",
+   "link": "https://www.tagesschau.de/ausland/europa/eilmeldung-sanchez-wahlniederlage-parlamentswahl-spanien-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T17:56:34+01:00",
+   "zeit": "2026-11-30T01:04:18+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Rechtes Lager gewinnt bei Parlamentswahl in Spanien",
+     "link": "https://www.tagesschau.de/ausland/europa/eilmeldung-sanchez-wahlniederlage-parlamentswahl-spanien-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Leipzigs Baumgartner schießt Freiburg von der Spitze",
+   "kurz": "Beinahe hätte der SC Freiburg Platz eins in der Bundesliga erobert - doch dann kam Christoph Baumgartner, der RB Leipzig einen Zähler bescherte und Borussia…",
+   "link": "https://www.sportschau.de/fussball/bundesliga/903-baumgartner-schiesst-freiburg-von-der-spitze,spielbericht-sc-freiburg-rb-leipzig-114.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T00:00:37+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Leipzigs Baumgartner schießt Freiburg von der Spitze",
+     "link": "https://www.sportschau.de/fussball/bundesliga/903-baumgartner-schiesst-freiburg-von-der-spitze,spielbericht-sc-freiburg-rb-leipzig-114.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Fußball-Bundesliga: 1899 Hoffenheim erlebt schwarzen Tag gegen Augsburg",
+   "kurz": "1899 Hoffenheim vergibt in den ersten Minuten gegen Augsburg zwei Großchancen - und geht dann in Unterzahl baden. Der FCA ist jetzt in zwei Statistiken…",
+   "link": "https://www.sportschau.de/fussball/bundesliga/hoffenheim-erlebt-schwarzen-tag-gegen-augsburg,spielbericht-tsg-hoffenheim-fc-augsburg-106.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T00:00:18+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Fußball-Bundesliga: 1899 Hoffenheim erlebt schwarzen Tag gegen Augsburg",
+     "link": "https://www.sportschau.de/fussball/bundesliga/hoffenheim-erlebt-schwarzen-tag-gegen-augsburg,spielbericht-tsg-hoffenheim-fc-augsburg-106.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "BVB verliert gegen Leverkusen",
+   "kurz": "Mit einem beherzten Auftritt hat Bayer Leverkusen nach frühem Rückstand Borussia Dortmund die erste Niederlage in der Fußball-Bundesliga zugefügt. Dortmund…",
+   "link": "https://www.sportschau.de/regional/wdr/wdr-beherztes-leverkusen-zieht-dem-bvb-den-stecker-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-30T00:00:10+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "BVB verliert gegen Leverkusen",
+     "link": "https://www.sportschau.de/regional/wdr/wdr-beherztes-leverkusen-zieht-dem-bvb-den-stecker-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Tennis: Italien triumphiert gegen Spanien erneut im Davis Cup",
+   "kurz": "Auch ohne Jannik Sinner und trotz Carlos Alcaraz hat sich Italien im Finale gegen Spanien erneut den Titel im Davis Cup gesichert. Die italienischen…",
+   "link": "https://www.sportschau.de/tennis/davis-cup/italien-holt-vierten-davis-cup-titel-in-folge,italien-verteidigt-davis-cup-titel-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T23:26:34+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Tennis: Italien triumphiert gegen Spanien erneut im Davis Cup",
+     "link": "https://www.sportschau.de/tennis/davis-cup/italien-holt-vierten-davis-cup-titel-in-folge,italien-verteidigt-davis-cup-titel-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Weltweite Umweltbewegung \"Trash Heroes\": Freiwillige gegen Vermüllung",
+   "kurz": "Weltweite Umweltbewegung \"Trash Heroes\": Freiwillige gegen Vermüllung",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1692252.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T23:00:18+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Weltweite Umweltbewegung \"Trash Heroes\": Freiwillige gegen Vermüllung",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1692252.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Diskussion über Rentenreform nach Gesetzentwurf von Arbeitsminister Schweitzer",
+   "kurz": "Diskussion über Rentenreform nach Gesetzentwurf von Arbeitsminister Schweitzer",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1692250.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T22:57:22+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Diskussion über Rentenreform nach Gesetzentwurf von Arbeitsminister Schweitzer",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1692250.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Vorgezogene Parlamentswahlen in Spanien: Konservative Volkspartei liegt vorne",
+   "kurz": "Vorgezogene Parlamentswahlen in Spanien: Konservative Volkspartei liegt vorne",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1692248.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T22:56:11+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Vorgezogene Parlamentswahlen in Spanien: Konservative Volkspartei liegt vorne",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1692248.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1692240.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T21:35:15+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1692240.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wahl in Spanien: Umfragen deuten auf Sieg der Opposition hin",
+   "kurz": "Die Wahllokale in Spanien sind geschlossen. Verlässliche Prognosen wie in Deutschland gibt es dort nicht. Umfragen deuten aber auf einen Machtwechsel hin. Die…",
+   "link": "https://www.tagesschau.de/ausland/europa/spanien-wahl-150.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T21:29:30+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wahl in Spanien: Umfragen deuten auf Sieg der Opposition hin",
+     "link": "https://www.tagesschau.de/ausland/europa/spanien-wahl-150.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Houthis say they targeted Saudi gas facilities and port of Jeddah",
+   "kurz": "The attack comes as Saudi-led coalition forces say they targeted the Yemeni port of Ras Isa, controlled by the Houthis.",
+   "link": "https://www.bbc.co.uk/news/articles/cmx2rd4glgy0o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-11-29T21:25:49Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Houthis say they targeted Saudi gas facilities and port of Jeddah",
+     "link": "https://www.bbc.co.uk/news/articles/cmx2rd4glgy0o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Aicher furios, Shiffrin enttäuscht erneut",
+   "kurz": "Mikaela Shiffrin muss beim Slalom in Killington erneut anderen den Vortritt lassen. Emma Aicher überzeugt mit einer Aufholjagd im zweiten Lauf, während Lena…",
+   "link": "https://www.sportschau.de/regional/br/br-slalom-killington-aicher-furios-shiffrin-enttaeuscht-erneut-104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T21:21:54+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Aicher furios, Shiffrin enttäuscht erneut",
+     "link": "https://www.sportschau.de/regional/br/br-slalom-killington-aicher-furios-shiffrin-enttaeuscht-erneut-104.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Harry Styles fan injured after falling from balcony at concert",
+   "kurz": "Audience members watched on in horror as the woman lost her balance while posing for a photo after the show in Melbourne.",
+   "link": "https://www.bbc.co.uk/news/articles/c6174pld80rko?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-11-29T21:00:57Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Harry Styles fan injured after falling from balcony at concert",
+     "link": "https://www.bbc.co.uk/news/articles/c6174pld80rko?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau 20:00 Uhr",
+   "kurz": "Weiterhin keine Annäherung in der Regierungskoalition bei Diskussion um Rentenreform, Hohe Wahlbeteilung bei Parlamentswahl in Spanien, Gegenseitige Angriffe…",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692222.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T20:54:04+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau 20:00 Uhr",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692222.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Medienbericht: Nutzte Iran Starlink bei Angriffen auf US-Truppen?",
+   "kurz": "Der Satellitendienst Starlink von SpaceEx-Chef Musk wird auch von Kriegsparteien genutzt. Nun berichtet die Washington Post, dass ausgerechnet Iran das Netz…",
+   "link": "https://www.tagesschau.de/ausland/amerika/musk-iran-starlink-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T20:34:37+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Medienbericht: Nutzte Iran Starlink bei Angriffen auf US-Truppen?",
+     "link": "https://www.tagesschau.de/ausland/amerika/musk-iran-starlink-102.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Musk's SpaceX denies report Iran used Starlink against US forces",
+   "kurz": "The Washington Post had reported that the Iranian military had used Starlink to coordinate attacks on US forces. Elon Musk and his SpaceX deny the reports.",
+   "link": "https://www.dw.com/en/musk-s-spacex-denies-report-iran-used-starlink-against-us-forces/a-80093027?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-11-29T20:33:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Musk's SpaceX denies report Iran used Starlink against US forces",
+     "link": "https://www.dw.com/en/musk-s-spacex-denies-report-iran-used-starlink-against-us-forces/a-80093027?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau mit Gebärdensprache",
+   "kurz": "tagesschau mit Gebärdensprache",
+   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12400.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T20:32:28+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau mit Gebärdensprache",
+     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12400.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Schuster bleibt Präsident des Zentralrats der Juden",
+   "kurz": "Schuster bleibt Präsident des Zentralrats der Juden",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692216.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T20:22:20+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -497,12 +857,12 @@
    ]
   },
   {
-   "titel": "Christoph Baumgartner schießt SC Freiburg von der Bundesliga-Spitze",
-   "kurz": "Beinahe hätte der SC Freiburg Platz eins in der Bundesliga erobert - doch dann kam Christoph Baumgartner, der RB Leipzig einen Zähler bescherte und Borussia…",
-   "link": "https://www.sportschau.de/fussball/bundesliga/903-baumgartner-schiesst-freiburg-von-der-spitze,spielbericht-sc-freiburg-rb-leipzig-114.html",
+   "titel": "Russischer Angriffskrieg fordert Todesopfer auf beiden Seiten",
+   "kurz": "Russischer Angriffskrieg fordert Todesopfer auf beiden Seiten",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1692208.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-11-29T17:53:46+01:00",
+   "zeit": "2026-11-29T20:17:06+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -511,9 +871,78 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Christoph Baumgartner schießt SC Freiburg von der Bundesliga-Spitze",
-     "link": "https://www.sportschau.de/fussball/bundesliga/903-baumgartner-schiesst-freiburg-von-der-spitze,spielbericht-sc-freiburg-rb-leipzig-114.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Russischer Angriffskrieg fordert Todesopfer auf beiden Seiten",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-russland-146.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Unionsfraktionschef Frei kritisiert Rentenentwurf des Arbeitsministeriums",
+   "kurz": "Arbeitsminister Schweitzer ist mit einem Rentenentwurf vorgeprescht - zum Unmut der Union. Um das Konzept gerecht für alle Generationen zu machen, fehlten im…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/frei-rente-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T19:44:09+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Unionsfraktionschef Frei kritisiert Rentenentwurf des Arbeitsministeriums",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/frei-rente-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+   "kurz": "Am Montag überwiegend bedeckt oder neblig-trüb, nur regional Sonnenschein. Bevorzugt im Südosten noch etwas Schnee oder Regen, zum Teil mit Glättegefahr. -1…",
+   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-11-29T19:34:42+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Informer TV owner Vucicevic arrested: Has the reckoning with Serbia's pro-Vucic media machine begun?",
+   "kurz": "The arrest of media owner Dragan J. Vucicevic raises questions about whether Serbia is holding the people behind the country's pro-Vucic media accountable — or…",
+   "link": "https://www.dw.com/en/informer-tv-owner-vucicevic-arrested-has-the-reckoning-with-serbia-s-pro-vucic-media-machine-begun/a-80074650?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-11-29T19:14:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Informer TV owner Vucicevic arrested: Has the reckoning with Serbia's pro-Vucic media machine begun?",
+     "link": "https://www.dw.com/en/informer-tv-owner-vucicevic-arrested-has-the-reckoning-with-serbia-s-pro-vucic-media-machine-begun/a-80074650?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -566,12 +995,12 @@
    ]
   },
   {
-   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Am Montag überwiegend bedeckt oder neblig-trüb, nur regional Sonnenschein. Im Süden noch etwas Schnee oder Regen, zum Teil mit Glättegefahr. -1 bis +8 Grad.",
-   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T17:15:21+01:00",
+   "titel": "Voters in Spain cast ballots in hotly contested elections",
+   "kurz": "A far-right party is poised to play a key role in deciding who controls Spain's government following what many see as the most contentious election in recent…",
+   "link": "https://www.npr.org/2026/11/29/nx-s1-6054932/spain-elections",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-11-29T17:23:49-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -579,10 +1008,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "NPR",
+     "titel": "Voters in Spain cast ballots in hotly contested elections",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6054932/spain-elections",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -612,75 +1041,6 @@
    ]
   },
   {
-   "titel": "Volksabstimmung: Schweizer votieren für einfachere Waffenexporte",
-   "kurz": "Als Deutschland Schweizer Munition an die Ukraine weitergeben wollte, verweigerte die Schweiz dies mit Hinweis auf die Neutralität. Eine Mehrheit der Schweizer…",
-   "link": "https://www.tagesschau.de/ausland/europa/schweiz-waffenexporte-volksabstimmung-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T17:08:50+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Volksabstimmung: Schweizer votieren für einfachere Waffenexporte",
-     "link": "https://www.tagesschau.de/ausland/europa/schweiz-waffenexporte-volksabstimmung-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Keine Einigung zwischen Netanjahu und Eisenkot über Regierungsbildung",
-   "kurz": "In Israel stocken die Bemühungen um eine Einheitsregierung: Oppositionsführer Eisenkot und der geschäftsführenden Premier Netanjahu haben ihre Gespräche ohne…",
-   "link": "https://www.tagesschau.de/ausland/asien/nahost-israel-regierungsbildung-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T16:44:41+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Keine Einigung zwischen Netanjahu und Eisenkot über Regierungsbildung",
-     "link": "https://www.tagesschau.de/ausland/asien/nahost-israel-regierungsbildung-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1692024.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T16:19:43+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1692024.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Überfüllte europäische Gefängnisse - Warum europäische Staaten Häftlinge vorzeitig freilassen",
    "kurz": "Marode Haftanstalten und fehlende Kapazitäten zwingen immer mehr europäische Länder zum Handeln. Großbritannien, Belgien und andere Staaten setzen auf…",
    "link": "https://www.dw.com/de/überfüllte-europäische-gefängnisse-warum-europäische-staaten-häftlinge-vorzeitig-freilassen/a-80077346?maca=de-rss-de-all-1119-xml-mrss",
@@ -698,75 +1058,6 @@
      "titel": "Überfüllte europäische Gefängnisse - Warum europäische Staaten Häftlinge vorzeitig freilassen",
      "link": "https://www.dw.com/de/überfüllte-europäische-gefängnisse-warum-europäische-staaten-häftlinge-vorzeitig-freilassen/a-80077346?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Kristina Böker, ARD Madrid, zur vorgezogene Parlamentswahl in Spanien",
-   "kurz": "Kristina Böker, ARD Madrid, zur vorgezogene Parlamentswahl in Spanien",
-   "link": "https://www.tagesschau.de/video/video-1692006.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T15:24:16+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Kristina Böker, ARD Madrid, zur vorgezogene Parlamentswahl in Spanien",
-     "link": "https://www.tagesschau.de/video/video-1692006.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Russischer Angriffskrieg fordert Todesopfer auf beiden Seiten",
-   "kurz": "Russland hat erneut mehrere Regionen in der Ukraine angegriffen, mindestens drei Zivilisten wurden getötet. Die Ukraine griff laut Kreml mehrere Regionen in…",
-   "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-russland-146.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T15:22:26+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Russischer Angriffskrieg fordert Todesopfer auf beiden Seiten",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-russland-146.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Erneut russische Angriffe auf Ukraine",
-   "kurz": "Erneut russische Angriffe auf Ukraine",
-   "link": "https://www.tagesschau.de/video/video-1692008.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T15:18:30+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Krieg gegen die Ukraine: Mehrere Tote bei russischen Angriffen",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-krieg-angriffe-110.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -842,52 +1133,6 @@
    ]
   },
   {
-   "titel": "Schweizer stimmen für mehr Waffenexporte und Böllerverbot",
-   "kurz": "Bei einer Volksabstimmung in der Schweiz hat sich eine knappe Mehrheit für die Lockerung von Waffenexporten ausgesprochen. In einem weiteren Referendum gab es…",
-   "link": "https://www.dw.com/de/schweizer-stimmen-für-mehr-waffenexporte-und-böllerverbot/a-80090147?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-11-29T14:13:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Schweizer stimmen für mehr Waffenexporte und Böllerverbot",
-     "link": "https://www.dw.com/de/schweizer-stimmen-für-mehr-waffenexporte-und-böllerverbot/a-80090147?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Biathlon: Nawrath und Strelow glänzen zum Abschluss",
-   "kurz": "Deutschlands Biathleten haben sich im frostigen Kontiolahti auch im abschließenden Sprint über zehn Kilometer stark präsentiert. Philipp Nawrath und Justus…",
-   "link": "https://www.sportschau.de/wintersport/biathlon/nawrath-und-strelow-glaenzen-zum-abschluss,biathlon-sprint-maenner-108.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T14:12:44+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Biathlon: Nawrath und Strelow glänzen zum Abschluss",
-     "link": "https://www.sportschau.de/wintersport/biathlon/nawrath-und-strelow-glaenzen-zum-abschluss,biathlon-sprint-maenner-108.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Why are there so many systems for tracking inequality and deprivation?",
    "kurz": "President Donald Trump says US poverty is at a record low. Senator Bernie Sanders says it's a global disgrace. Statistics say they're both right. DW looks at…",
    "link": "https://www.dw.com/en/why-are-there-so-many-systems-for-tracking-inequality-and-deprivation/a-80027986?maca=en-rss-en-all-1573-xml-mrss",
@@ -934,9 +1179,9 @@
    ]
   },
   {
-   "titel": "Spendenaktion der kirchlichen Hilfswerke",
-   "kurz": "Spendenaktion der kirchlichen Hilfswerke",
-   "link": "https://www.tagesschau.de/video/video-1691962.html",
+   "titel": "Kirchliche Hilfswerke starten mit Weihnachtsaktionen",
+   "kurz": "Zum ersten Advent haben \"Brot für die Welt\" und \"Adveniat\" ihre Weihnachtsaktionen gestartet. Im Mittelpunkt der Spendenaufrufe stehen in diesem Jahr die…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/kirchen-adventszeit-spenden-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
    "zeit": "2026-11-29T13:41:44+01:00",
@@ -980,12 +1225,12 @@
    ]
   },
   {
-   "titel": "Ringen um Regierungsbildung in Israel: Netanjahu macht Angebot",
-   "kurz": "Ex-Militärchef Gadi Eisenkot versucht weiter, eine neue Regierung in Israel zu bilden. Eine arabische Partei geht jetzt einen Schritt auf ihn zu. Auch…",
-   "link": "https://www.dw.com/de/ringen-um-regierungsbildung-in-israel-netanjahu-macht-angebot/a-80089649?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-11-29T12:59:00Z",
+   "titel": "Storms expected to affect travel for some as millions head home after Thanksgiving",
+   "kurz": "Stormy weather is forecast for one of the busiest periods of the year for travel, with the TSA saying it will screen three million people at U.S. airports on…",
+   "link": "https://www.npr.org/2026/11/29/nx-s1-6057169/storms-post-thanksgiving-holiday-travel-weather",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-11-29T13:18:29-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -993,19 +1238,19 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle",
-     "titel": "Ringen um Regierungsbildung in Israel: Netanjahu macht Angebot",
-     "link": "https://www.dw.com/de/ringen-um-regierungsbildung-in-israel-netanjahu-macht-angebot/a-80089649?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "NPR",
+     "titel": "Storms expected to affect travel for some as millions head home after Thanksgiving",
+     "link": "https://www.npr.org/2026/11/29/nx-s1-6057169/storms-post-thanksgiving-holiday-travel-weather",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Bundesfinanzminister Klingbeil verteidigt Gesetzentwurf zur Rentenreform",
-   "kurz": "Bundesfinanzminister Klingbeil verteidigt Gesetzentwurf zur Rentenreform",
-   "link": "https://www.tagesschau.de/video/video-1691904.html",
+   "titel": "\"Kluger Kompromiss\": Klingbeil verteidigt Rentenkonzept gegen Kritik",
+   "kurz": "Arbeitsminister Schweitzer ist mit seinem Vorschlag zur Rentenreform bei der Union auf viel Kritik gestoßen. Sein Vizekanzler und Parteikollege Klingbeil…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/rentenreform-entwurf-schweitzer-klingbeil-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
    "zeit": "2026-11-29T12:49:46+01:00",
@@ -1072,29 +1317,6 @@
    ]
   },
   {
-   "titel": "Iran soll bei Angriffen auf US-Streitkräfte Satelliten-Internetdienst Starlink benutzt haben",
-   "kurz": "Iran soll bei Angriffen auf US-Streitkräfte Satelliten-Internetdienst Starlink benutzt haben",
-   "link": "https://www.tagesschau.de/video/video-1691944.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T11:36:45+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Medienbericht: Nutzte Iran Starlink bei Angriffen auf US-Truppen?",
-     "link": "https://www.tagesschau.de/ausland/amerika/musk-iran-starlink-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "College Board says hackers likely used AI to access student accounts",
    "kurz": "The SAT administrator said hackers likely used AI tools to get into systems students use to open accounts and apply for financial aid, accessing names and…",
    "link": "https://www.npr.org/2026/11/29/nx-s1-6057155/college-board-hackers-ai-access-student-accounts",
@@ -1141,29 +1363,6 @@
    ]
   },
   {
-   "titel": "1.000 Polizisten bei Razzia gegen Dynamo-Ultras in Dresden – vier Haftbefehle vollstreckt",
-   "kurz": "Bei der Großrazzia am Samstag gegen Mitglieder der Dynamo-Ultras sind vier Männer festgenommen worden. Die Behörden ermitteln wegen des Verdachts der Bildung…",
-   "link": "https://www.mdr.de/nachrichten/sachsen/dresden/dresden-radebeul/polizei-straftaten-kriminelle-vereinigung,razzia-ultras-dynamo-dresden-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T11:16:50+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "1.000 Polizisten bei Razzia gegen Dynamo-Ultras in Dresden – vier Haftbefehle vollstreckt",
-     "link": "https://www.mdr.de/nachrichten/sachsen/dresden/dresden-radebeul/polizei-straftaten-kriminelle-vereinigung,razzia-ultras-dynamo-dresden-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Mehr als tausend Flüchtlinge vor Kreta aufgegriffen",
    "kurz": "Vor der Insel Kreta haben die griechische Küstenwache und die Grenzschutzagentur Frontex innerhalb von zwei Tagen rund 1.200 Migranten aufgegriffen und…",
    "link": "https://www.tagesschau.de/ausland/europa/griechenland-kreta-fluechtlinge-migration-100.html",
@@ -1187,9 +1386,9 @@
    ]
   },
   {
-   "titel": "Proteste gegen Regierung in Georgien",
-   "kurz": "Proteste gegen Regierung in Georgien",
-   "link": "https://www.tagesschau.de/video/video-1691906.html",
+   "titel": "Zehntausende protestieren in Georgien gegen Annäherung an Russland",
+   "kurz": "In Georgien sind Zehntausende gegen die Regierung auf die Straße gegangen. Die Menschen befürchten, dass sich das Land nach der umstrittenen Wahl vor zwei…",
+   "link": "https://www.tagesschau.de/ausland/europa/georgien-proteste-172.html",
    "quelle": "Tagesschau",
    "sprache": "de",
    "zeit": "2026-11-29T10:14:56+01:00",
@@ -1210,54 +1409,8 @@
    ]
   },
   {
-   "titel": "Union trennt sich von Trainer Lustrinelli",
-   "kurz": "Die Ära Mauro Lustrinelli beim 1. FC Union ist nach knapp fünf Monaten vorbei. Der Fußball-Bundesligist trennt sich mit sofortiger Wirkung von seinem Schweizer…",
-   "link": "https://www.sportschau.de/regional/rbb/rbb-1-fc-union-berlin-trennt-sich-von-trainer-mauro-lustrinelli-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T09:45:47+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Union trennt sich von Trainer Lustrinelli",
-     "link": "https://www.sportschau.de/regional/rbb/rbb-1-fc-union-berlin-trennt-sich-von-trainer-mauro-lustrinelli-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Israel: Netanjahu verhandelt mit Eisenkot über Koalition",
-   "kurz": "In Israel wird um eine Regierung gerungen. Nun hat Ministerpräsident Netanjahu seinem Rivalen Eisenkot angeboten, dass dieser bei einer Rotation als Erster das…",
-   "link": "https://www.tagesschau.de/ausland/asien/nahost-israel-regierungsbildung-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T09:45:10+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Israel: Netanjahu verhandelt mit Eisenkot über Koalition",
-     "link": "https://www.tagesschau.de/ausland/asien/nahost-israel-regierungsbildung-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Why Spain's election is so important",
-   "kurz": "Millions of Spaniards are heading to the polls in an election that could see the far-right return to power.",
+   "kurz": "Millions of Spaniards have voted in an election that could see the far-right return to power.",
    "link": "https://www.bbc.co.uk/news/videos/cke8905v712no?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
@@ -1348,75 +1501,6 @@
    ]
   },
   {
-   "titel": "Spain elections: Voters come out in historic numbers, as right-wing bloc eyes victory",
-   "kurz": "Voter turnout shortly before polls closed reached 68%, surpassing the total turnout of the last election. The results could bring an end to Pedro Sanchez's…",
-   "link": "https://www.dw.com/en/spain-elections-voters-come-out-in-historic-numbers-as-right-wing-bloc-eyes-victory/live-80088854?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-29T07:59:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Spain elections: Voters come out in historic numbers, as right-wing bloc eyes victory",
-     "link": "https://www.dw.com/en/spain-elections-voters-come-out-in-historic-numbers-as-right-wing-bloc-eyes-victory/live-80088854?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Kommunalwahlen in Taiwan: Regierungspartei gewinnt dazu - scheitert aber in Taipeh",
-   "kurz": "Zugewinne für die Regierungspartei - doch der größte Erfolg blieb ihr verwehrt. Bei den Kommunalwahlen in Taiwan konnte sie den Bürgermeisterposten in Taipeh…",
-   "link": "https://www.tagesschau.de/ausland/asien/taiwan-wahlen-122.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T07:12:08+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Kommunalwahlen in Taiwan: Regierungspartei gewinnt dazu - scheitert aber in Taipeh",
-     "link": "https://www.tagesschau.de/ausland/asien/taiwan-wahlen-122.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Was die Wahl in Spanien entscheiden könnte",
-   "kurz": "Die Parlamentswahl in Spanien scheint ein knappes Rennen zu werden. Wirtschaftswachstum, Wohnungsnot, Zugunglücke und Migration: Vier Themen, die die Wahl…",
-   "link": "https://www.tagesschau.de/ausland/europa/spanien-parlamentswahl-116.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T07:04:05+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Was die Wahl in Spanien entscheiden könnte",
-     "link": "https://www.tagesschau.de/ausland/europa/spanien-parlamentswahl-116.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Gov. Gavin Newsom took on homelessness. As he exits, California's crisis remains",
    "kurz": "The Democratic governor of California — and likely White House hopeful — tried to tackle homelessness. His ambitious agenda moved thousands of people indoors…",
    "link": "https://www.npr.org/2026/11/29/nx-s1-6053126/gov-gavin-newsom-homelessness-californias-crisis",
@@ -1434,98 +1518,6 @@
      "titel": "Gov. Gavin Newsom took on homelessness. As he exits, California's crisis remains",
      "link": "https://www.npr.org/2026/11/29/nx-s1-6053126/gov-gavin-newsom-homelessness-californias-crisis",
      "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "India, Denmark adopt five-year action plan to boost ties",
-   "kurz": "India and Denmark have hailed the Green Strategic Partnership between them and are looking to elevate it. DW has the latest.",
-   "link": "https://www.dw.com/en/india-denmark-adopt-five-year-action-plan-to-boost-ties/live-80083375?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-29T06:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "India, Denmark adopt five-year action plan to boost ties",
-     "link": "https://www.dw.com/en/india-denmark-adopt-five-year-action-plan-to-boost-ties/live-80083375?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Colonia Dignidad - ein Sekten-Straftäter in der CSU?",
-   "kurz": "Der Arzt der Sekte Colonia Dignidad war Mitglied der CSU. Unklar ist, ob der in Chile rechtskräftig verurteilte Straftäter es auch heute noch ist. Sein Fall…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/colonia-dignidad-csu-bayern-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-11-29T05:30:53+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Colonia Dignidad - ein Sekten-Straftäter in der CSU?",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/colonia-dignidad-csu-bayern-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "How East Germany boosted Vietnam's coffee industry",
-   "kurz": "When East Germany could no longer afford to import coffee, it introduced a substitute blend containing rye and chicory in 1977. A public outcry ensued. The…",
-   "link": "https://www.dw.com/en/how-east-germany-boosted-vietnam-s-coffee-industry/a-80029974?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-29T05:16:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "How East Germany boosted Vietnam's coffee industry",
-     "link": "https://www.dw.com/en/how-east-germany-boosted-vietnam-s-coffee-industry/a-80029974?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "How permanent crisis fuels an appetite for radical change",
-   "kurz": "The crises themselves might not threaten democracy, but feelings of powerlessness and longing for easy solutions certainly do. But new research has identified…",
-   "link": "https://www.dw.com/en/how-permanent-crisis-fuels-an-appetite-for-radical-change/a-80076740?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-11-29T05:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "How permanent crisis fuels an appetite for radical change",
-     "link": "https://www.dw.com/en/how-permanent-crisis-fuels-an-appetite-for-radical-change/a-80076740?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
