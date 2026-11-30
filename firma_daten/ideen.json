@@ -1,10 +1,254 @@
 {
- "erzeugt": "2026-11-29T14:22:26Z",
- "modus": "llm",
- "hinweise": [],
- "anzahl": 74,
- "neu": 20,
+ "erzeugt": "2026-11-30T17:04:55Z",
+ "modus": "regeln",
+ "hinweise": [
+  "Sprachmodell nicht nutzbar, regelbasiert: HTTPError: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+ ],
+ "anzahl": 70,
+ "neu": 8,
  "ideen": [
+  {
+   "id": "idee-016dea9e",
+   "bereich": "fakten",
+   "titel": "alsfeld: die wichtigsten Fakten",
+   "thema": "Fakten über alsfeld",
+   "begruendung": "Platz 1 der Google-Trends (DE) mit über 1.000 Suchen; Meldung: „Hessen am Morgen: Die Nachrichten im Ticker vom 30.11.2026“ (hessenschau.de)",
+   "quelle": {
+    "name": "alsfeld",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über alsfeld",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-30T17:02:27Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-a0633468",
+   "bereich": "reportage",
+   "titel": "Was wir über allison saul boulder city wissen",
+   "thema": "Sachliche Reportage: allison saul boulder city",
+   "begruendung": "Platz 1 der Google-Trends (US) mit über 200 Suchen; Meldung: „Missing woman found dead in AZ after officer-involved shooting in Boulder City“ (KSNV)",
+   "quelle": {
+    "name": "allison saul boulder city",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "allison saul boulder city",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-30T17:02:27Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "recherche": [
+    {
+     "text": "Missing Woman Allison Saul Found Dead in Arizona After Boulder City Police Shootout",
+     "status": "bestaetigt",
+     "datum": "2026-11-30",
+     "quellen": [
+      {
+       "quelle": "heyday.news",
+       "url": "https://heyday.news/de/articles/allison-saul-found-dead-arizona-boulder-city-suspect-79929f25",
+       "datum": "2026-11-30"
+      },
+      {
+       "quelle": "ibtimes.sg",
+       "url": "https://www.ibtimes.sg/allison-saul-homicide-police-reveal-suspect-dead-after-dramatic-boulder-city-shootout-96842",
+       "datum": "2026-11-30"
+      }
+     ]
+    },
+    {
+     "text": "Die Person, auf die die Ermittler von Boulder City bei ihrer Suche nach Allison Saul stießen, zog ein Gewehr, teilte die Polizei mit.",
+     "status": "einzeln",
+     "datum": "2026-11-30",
+     "quellen": [
+      {
+       "quelle": "heyday.news",
+       "url": "https://heyday.news/de/articles/allison-saul-found-dead-arizona-boulder-city-suspect-79929f25",
+       "datum": "2026-11-30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-0ccb384d",
+   "bereich": "story",
+   "titel": "Mike Love",
+   "thema": "Geschichte rund um: Mike Love",
+   "begruendung": "Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-29: 36.609 Aufrufe · Platz 1 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-29: 428.230 Aufrufe · Reddit r/news (archiv), Platz 18. 5.087 Punkte",
+   "quelle": {
+    "name": "Mike Love",
+    "typ": "trend",
+    "score": 99.3,
+    "quellen": [
+     "reddit",
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Geschichte rund um: Mike Love",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-30T17:02:27Z"
+  },
+  {
+   "id": "idee-c2e4b4e0",
+   "bereich": "fakten",
+   "titel": "The Beach Boys: die wichtigsten Fakten",
+   "thema": "Fakten über The Beach Boys",
+   "begruendung": "Platz 10 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-29: 26.390 Aufrufe · Platz 6 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-29: 216.312 Aufrufe",
+   "quelle": {
+    "name": "The Beach Boys",
+    "typ": "trend",
+    "score": 93.6,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über The Beach Boys",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-30T17:02:27Z"
+  },
+  {
+   "id": "idee-24727147",
+   "bereich": "fakten",
+   "titel": "sarah thonig: die wichtigsten Fakten",
+   "thema": "Fakten über sarah thonig",
+   "begruendung": "Platz 2 der Google-Trends (DE) mit über 200 Suchen; Meldung: „Thonig feiert neuen Job ihrer Rolle – und äußert sich zu Stockl“ (WEB.DE)",
+   "quelle": {
+    "name": "sarah thonig",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über sarah thonig",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-30T17:02:27Z"
+  },
+  {
+   "id": "idee-373e241d",
+   "bereich": "fakten",
+   "titel": "boss: die wichtigsten Fakten",
+   "thema": "Fakten über boss",
+   "begruendung": "Platz 2 der Google-Trends (US) mit über 100 Suchen; Meldung: „Bigg Boss 20: Love Gill gets evicted from the reality show; host Salman Khan says, 'You should leave the“ (The Times of India)",
+   "quelle": {
+    "name": "boss",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über boss",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-30T17:02:27Z"
+  },
+  {
+   "id": "idee-d6a3df07",
+   "bereich": "fakten",
+   "titel": "Juan Amador: die wichtigsten Fakten",
+   "thema": "Fakten über Juan Amador",
+   "begruendung": "Platz 1 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-29: 65.508 Aufrufe",
+   "quelle": {
+    "name": "Juan Amador",
+    "typ": "trend",
+    "score": 90.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über Juan Amador",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-11-30T17:02:27Z"
+  },
+  {
+   "id": "idee-c4225ca9",
+   "bereich": "erklaer",
+   "titel": "Was steckt hinter 2026 Spanish general election?",
+   "thema": "Hintergrund erklärt: 2026 Spanish general election",
+   "begruendung": "Platz 3 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-29: 275.039 Aufrufe",
+   "quelle": {
+    "name": "2026 Spanish general election",
+    "typ": "trend",
+    "score": 85.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Hintergrund erklärt: 2026 Spanish general election"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-11-30T17:02:27Z"
+  },
   {
    "id": "idee-18174997",
    "bereich": "fakten",
@@ -1023,167 +1267,6 @@
    ]
   },
   {
-   "id": "idee-032a5bb2",
-   "bereich": "fakten",
-   "titel": "Rosbergs Formel-1-Titel 2016",
-   "thema": "Wissens-Fakten über Nico Rosbergs Formel-1-Weltmeistertitel 2016",
-   "begruendung": "Der Trend 'nico rosberg' ist Platz 1 der Google-Trends (DE) mit über 500 Suchen und einer Meldung über die Kosten seines Formel-1-WM-Titels 2016.",
-   "quelle": {
-    "name": "nico rosberg",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissens-Fakten über Nico Rosbergs Formel-1-Weltmeistertitel 2016",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-27T15:12:41Z",
-   "recherche": [
-    {
-     "text": "Nico Rosberg: Was ihn der Formel-1-WM-Titel 2016 wirklich gekostet hat",
-     "status": "einzeln",
-     "datum": "2026-11-27",
-     "quellen": [
-      {
-       "quelle": "motorsport-total.com",
-       "url": "https://www.motorsport-total.com/formel-1/news/nico-rosberg-was-ihn-der-formel-1-wm-titel-2016-wirklich-gekostet-hat-26112701",
-       "datum": "2026-11-27"
-      }
-     ]
-    },
-    {
-     "text": "Lewis Hamilton vor Nico Rosberg und Sebastian Vettel beim Formel-1-Rennen in Abu Dhabi 2016 Zoom",
-     "status": "einzeln",
-     "datum": "2026-11-27",
-     "quellen": [
-      {
-       "quelle": "motorsport-total.com",
-       "url": "https://www.motorsport-total.com/formel-1/news/nico-rosberg-was-ihn-der-formel-1-wm-titel-2016-wirklich-gekostet-hat-26112701",
-       "datum": "2026-11-27"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-2e260fe8",
-   "bereich": "fakten",
-   "titel": "Die Band Duran Duran",
-   "thema": "Wissens-Fakten über die Musikgruppe Duran Duran",
-   "begruendung": "Der Trend 'Duran Duran' ist Platz 7 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-26 mit 21.344 Aufrufen.",
-   "quelle": {
-    "name": "Duran Duran",
-    "typ": "trend",
-    "score": 95.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissens-Fakten über die Musikgruppe Duran Duran",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-27T15:12:41Z"
-  },
-  {
-   "id": "idee-ae2ccc78",
-   "bereich": "fakten",
-   "titel": "Wer ist Andy Taylor?",
-   "thema": "Wissens-Fakten über den Musiker Andy Taylor",
-   "begruendung": "Der Trend 'Andy Taylor (Musiker)' ist Platz 1 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-26 mit 51.533 Aufrufen.",
-   "quelle": {
-    "name": "Andy Taylor (Musiker)",
-    "typ": "trend",
-    "score": 90.0,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissens-Fakten über den Musiker Andy Taylor",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-27T15:12:41Z"
-  },
-  {
-   "id": "idee-f63512a0",
-   "bereich": "fakten",
-   "titel": "Thanksgiving: Ursprung & Bräuche",
-   "thema": "Wissens-Fakten über die Ursprünge und Bräuche des Thanksgiving-Festes",
-   "begruendung": "Der Trend 'Thanksgiving' ist Platz 8 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-26 mit 19.831 Aufrufen.",
-   "quelle": {
-    "name": "Thanksgiving",
-    "typ": "trend",
-    "score": 90.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissens-Fakten über die Ursprünge und Bräuche des Thanksgiving-Festes",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-27T15:12:41Z"
-  },
-  {
-   "id": "idee-421ba4ed",
-   "bereich": "fakten",
-   "titel": "Was ist der Steirerstich?",
-   "thema": "Wissens-Fakten zum Begriff Steirerstich",
-   "begruendung": "Der Trend 'Steirerstich' ist Platz 4 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-26 mit 32.197 Aufrufen.",
-   "quelle": {
-    "name": "Steirerstich",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissens-Fakten zum Begriff Steirerstich",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-27T15:12:41Z"
-  },
-  {
    "id": "idee-4b41178a",
    "bereich": "story",
    "titel": "Das Gefühl von Thanksgiving",
@@ -1510,32 +1593,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-0dfdc1e1",
-   "bereich": "reportage",
-   "titel": "BSW-Parteitag in Dresden",
-   "thema": "Sachliche Reportage über den Parteitag des BSW in Dresden und dessen Haltung zur AfD",
-   "begruendung": "Die Nachricht 'Parteitag in Dresden: Wie hält es das BSW mit der AfD?' ist von 2 Quellen bestätigt (Tagesschau).",
-   "quelle": {
-    "name": "Parteitag in Dresden: Wie hält es das BSW mit der AfD?",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Sachliche Reportage über den Parteitag des BSW in Dresden und dessen Haltung zur AfD",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-27T15:12:41Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-ee081266",
    "bereich": "satire",
    "titel": "BSW: Der Drahtseilakt",
@@ -1743,29 +1800,6 @@
    "erstellt": "2026-11-26T15:25:14Z"
   },
   {
-   "id": "idee-cd20dcae",
-   "bereich": "erklaer",
-   "titel": "Die Riemannsche Vermutung einfach erklärt",
-   "thema": "Ein Erklärvideo zur komplexen Riemannschen Vermutung und ihrer Bedeutung",
-   "begruendung": "Der Trend 'Riemannsche Vermutung' ist auf Wikipedia (de) Platz 8 der meistgelesenen Seiten.",
-   "quelle": {
-    "name": "Riemannsche Vermutung",
-    "typ": "trend",
-    "score": 74.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Ein Erklärvideo zur komplexen Riemannschen Vermutung und ihrer Bedeutung"
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-26T15:25:14Z"
-  },
-  {
    "id": "idee-b9eb1790",
    "bereich": "ranking",
    "titel": "Die längsten Auslegerbrücken der Welt",
@@ -1887,32 +1921,6 @@
    "erstellt": "2026-11-25T15:44:40Z"
   },
   {
-   "id": "idee-a6f64033",
-   "bereich": "story",
-   "titel": "Der Nervenkitzel des Heists",
-   "thema": "Die Stimmung und Herausforderung beim Planen und Ausführen eines virtuellen Raubzugs.",
-   "begruendung": "Der Trend 'how to open vaults in gta 6' und die Meldung 'The Cartel Heist Walkthrough' beschreiben das Thema von Raubzügen im Spiel, was eine spannende Gamer-Stimmung darstellt.",
-   "quelle": {
-    "name": "how to open vaults in gta 6",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Die Stimmung und Herausforderung beim Planen und Ausführen eines virtuellen Raubzugs.",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z"
-  },
-  {
    "id": "idee-c098a7d1",
    "bereich": "ranking",
    "titel": "Die größten Auslegerbrücken",
@@ -1991,115 +1999,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-11-24T15:57:53Z"
-  },
-  {
-   "id": "idee-aa6ccdb8",
-   "bereich": "ranking",
-   "titel": "Die größten Auslegerbrücken",
-   "thema": "Eine Liste der größten Auslegerbrücken der Welt",
-   "begruendung": "Der Trend 'Liste der größten Auslegerbrücken' war Platz 5 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-22 mit 31.876 Aufrufen.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 81.0,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "vorlage",
-   "hinweis": "passende Vorlage „groesste-inseln“",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "vorlage": "groesste-inseln"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-23T16:06:42Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-c95446fc",
-   "bereich": "ranking",
-   "titel": "Erfolgreichste indische Filme",
-   "thema": "Die erfolgreichsten indischen Filme nach Einspielergebnis",
-   "begruendung": "Der Trend 'List of highest-grossing Indian films' war Platz 7 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-22 mit 137.636 Aufrufen.",
-   "quelle": {
-    "name": "List of highest-grossing Indian films",
-    "typ": "trend",
-    "score": 76.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Thema nicht als Ranking darstellbar: The topic 'Die erfolgreichsten indischen Filme nach Einspielergebnis' requires the property P2",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Die erfolgreichsten indischen Filme nach Einspielergebnis"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-23T16:06:45Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-83f3b29f",
-   "bereich": "satire",
-   "titel": "Klimagipfel: Nichts entschieden",
-   "thema": "Die Kunst, bei Klimaverhandlungen nichts zu entscheiden",
-   "begruendung": "Die Nachricht 'Longest-ever UN climate talks end with no deal as deep divisions exposed' ist von 3 Quellen bestätigt (BBC World) und betrifft Regierungen/Behörden.",
-   "quelle": {
-    "name": "Longest-ever UN climate talks end with no deal as deep divisions exposed",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "Wikipedia · AFP"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
-   "auftrag": {
-    "art": "satire",
-    "thema": "Die Kunst, bei Klimaverhandlungen nichts zu entscheiden",
-    "sprache": "de",
-    "meldung": "Longest-ever UN climate talks end with no deal as deep divisions exposed"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-23T16:06:45Z"
-  },
-  {
-   "id": "idee-f32ff090",
-   "bereich": "satire",
-   "titel": "Haiti/El Salvador: Knast-Deal",
-   "thema": "Innovative Lösungen für internationale Sicherheitsprobleme",
-   "begruendung": "Die Nachricht 'The governments of Haiti and El Salvador agree to build three new prisons to incarcerate Haitian gang members.' ist von 2 Quellen bestätigt (Wikipedia · AP) und betrifft Regierungen/Behörden.",
-   "quelle": {
-    "name": "The governments of Haiti and El Salvador agree to build three new prisons to incarcerate Haitian gang members.",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · AP",
-     "Wikipedia · Reuters"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
-   "auftrag": {
-    "art": "satire",
-    "thema": "Innovative Lösungen für internationale Sicherheitsprobleme",
-    "sprache": "de",
-    "meldung": "The governments of Haiti and El Salvador agree to build three new prisons to incarcerate Haitian gang members."
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-23T16:06:45Z"
   }
  ]
 }
