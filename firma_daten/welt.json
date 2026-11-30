@@ -1,27 +1,31 @@
 {
- "erzeugt": "2026-11-29T20:44:33Z",
- "anzahl": 6,
+ "erzeugt": "2026-11-30T08:46:22Z",
+ "anzahl": 7,
  "nur_ausland": 0,
- "hinweise": [],
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Rússia intensifica sabotagem na Europa , com Alemanha e Polónia na mira",
-   "kurz": "",
-   "link": "https://pt.euronews.com/2026/11/29/russia-intensifica-sabotagem-na-europa-com-alemanha-e-polonia-na-mira",
-   "sprache": "pt",
-   "zeit": "2026-11-29T19:30:00Z",
+   "titel": "Israel probes alleged attacks on foreign journalists in West Bank",
+   "kurz": "The Foreign Press Association said German journalists were beaten and had a camera stolen in the Jordan Valley, as police opened two investigations",
+   "link": "https://www.thehindu.com/news/international/israel-probes-alleged-attacks-on-foreign-journalists-in-west-bank/article71759906.ece",
+   "sprache": "en",
+   "zeit": "2026-11-30T12:45:18+05:30",
    "ausland_quellen": 1,
    "laender": [
-    "United States"
+    "Indien"
    ],
    "laender_einig": [
-    "United States"
+    "Indien"
    ],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [],
+   "beteiligte_laender": [
+    "Israel"
+   ],
    "zusammenfassung": [
-    "pt.euronews.com (United States): Rússia intensifica sabotagem na Europa , com Alemanha e Polónia na mira"
+    "The Hindu (Indien): Israel probes alleged attacks on foreign journalists in West Bank"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -31,34 +35,34 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "pt.euronews.com",
-     "land": "United States",
-     "art": "unbekannt",
+     "quelle": "The Hindu",
+     "land": "Indien",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "Rússia intensifica sabotagem na Europa , com Alemanha e Polónia na mira",
-     "link": "https://pt.euronews.com/2026/11/29/russia-intensifica-sabotagem-na-europa-com-alemanha-e-polonia-na-mira",
-     "eigentuemer": "gehört Euronews SA und Alpac Capital",
+     "titel": "Israel probes alleged attacks on foreign journalists in West Bank",
+     "link": "https://www.thehindu.com/news/international/israel-probes-alleged-attacks-on-foreign-journalists-in-west-bank/article71759906.ece",
+     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Eccidio di SantAnna di Stazzema Germania condannata a risarcire il figlio di un sopravvissuto",
-   "kurz": "",
-   "link": "https://www.zazoom.it/2026-11-29/eccidio-di-santanna-di-stazzema-germania-condannata-a-risarcire-il-figlio-di-un-sopravvissuto/19992586/",
-   "sprache": "it",
-   "zeit": "2026-11-29T19:30:00Z",
+   "titel": "INTERVIEW - «Deutschlands Sonderrolle in Europa ist vorbei», sagt die Sicherheitsexpertin",
+   "kurz": "Was, wenn die AfD in Berlin regiert? Für Jana Puglierin ist die Frage zweitrangig. Schon seit der Ampelregierung denke Deutschland zunehmend an sich. Jetzt…",
+   "link": "https://www.nzz.ch/pro/jana-puglierin-was-der-aufstieg-der-afd-fuer-europa-bedeutet-ld.10065414",
+   "sprache": "de",
+   "zeit": "2026-11-30T08:14:39Z",
    "ausland_quellen": 1,
    "laender": [
-    "Italy"
+    "Schweiz"
    ],
    "laender_einig": [
-    "Italy"
+    "Schweiz"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "zazoom.it (Italy): Eccidio di SantAnna di Stazzema Germania condannata a risarcire il figlio di un sopravvissuto"
+    "NZZ (Schweiz): INTERVIEW - «Deutschlands Sonderrolle in Europa ist vorbei», sagt die Sicherheitsexpertin"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -68,23 +72,97 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "zazoom.it",
-     "land": "Italy",
-     "art": "unbekannt",
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "Eccidio di SantAnna di Stazzema Germania condannata a risarcire il figlio di un sopravvissuto",
-     "link": "https://www.zazoom.it/2026-11-29/eccidio-di-santanna-di-stazzema-germania-condannata-a-risarcire-il-figlio-di-un-sopravvissuto/19992586/",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "INTERVIEW - «Deutschlands Sonderrolle in Europa ist vorbei», sagt die Sicherheitsexpertin",
+     "link": "https://www.nzz.ch/pro/jana-puglierin-was-der-aufstieg-der-afd-fuer-europa-bedeutet-ld.10065414",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Cuánto cuesta el Volkswagen Tera en noviembre 2026",
-   "kurz": "Se trata de uno de los modelos más accesibles de la marca alemana y que recibió una actualización en una de sus versiones",
-   "link": "https://www.lanacion.com.ar/autos/cuanto-cuesta-el-volkswagen-tera-en-noviembre-2026-nid29112026/",
+   "titel": "Se buscan soldados: Alemania intenta captar a nuevos militares a través de ‘influencers’, ferias de videojuegos y redes sociales",
+   "kurz": "El gasto en defensa será en 2027 el más alto desde el fin de la Guerra Fría, y el Gobierno busca aumentar el número de efectivos de los 190.600 actuales a…",
+   "link": "https://elpais.com/internacional/2026-11-30/se-buscan-soldados-alemania-intenta-captar-a-nuevos-militares-a-traves-de-influencers-ferias-de-videojuegos-y-redes-sociales.html",
    "sprache": "es",
-   "zeit": "2026-11-29T14:29:13Z",
+   "zeit": "2026-11-30T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Se buscan soldados: Alemania intenta captar a nuevos militares a través de ‘influencers’, ferias de videojuegos y redes sociales"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Se buscan soldados: Alemania intenta captar a nuevos militares a través de ‘influencers’, ferias de videojuegos y redes sociales",
+     "link": "https://elpais.com/internacional/2026-11-30/se-buscan-soldados-alemania-intenta-captar-a-nuevos-militares-a-traves-de-influencers-ferias-de-videojuegos-y-redes-sociales.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Teure Massenware: wieso Schokoladenhersteller wie Lindt ein Deutschland-Problem haben",
+   "kurz": "Es waren einmal ihre Lieblingsmarken, jetzt lassen deutsche Konsumenten Schoko-Weihnachtsmänner oder Goldhasen im Regal zurück. Bekannte Hersteller ringen um…",
+   "link": "https://www.nzz.ch/wirtschaft/teure-massenware-wieso-schokoladenhersteller-wie-lindt-ein-deutschland-problem-haben-ld.10072128",
+   "sprache": "de",
+   "zeit": "2026-11-30T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Teure Massenware: wieso Schokoladenhersteller wie Lindt ein Deutschland-Problem haben"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Teure Massenware: wieso Schokoladenhersteller wie Lindt ein Deutschland-Problem haben",
+     "link": "https://www.nzz.ch/wirtschaft/teure-massenware-wieso-schokoladenhersteller-wie-lindt-ein-deutschland-problem-haben-ld.10072128",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "En el reestreno del estadio Único, una victoria histórica de la selección femenina frente a Alemania",
+   "kurz": "El triunfo 2 a 1, el broche para una jornada inolvidable; la AFA usufructúa el predio por cinco años y con un canon de 1000 millones de pesos",
+   "link": "https://www.lanacion.com.ar/deportes/futbol/en-el-reestreno-del-estadio-unico-una-victoria-historica-de-la-seleccion-femenina-frente-a-alemania-nid29112026/",
+   "sprache": "es",
+   "zeit": "2026-11-30T02:16:45Z",
    "ausland_quellen": 1,
    "laender": [
     "Argentinien"
@@ -95,7 +173,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "La Nación (Argentinien): Cuánto cuesta el Volkswagen Tera en noviembre 2026"
+    "La Nación (Argentinien): En el reestreno del estadio Único, una victoria histórica de la selección femenina frente a Alemania"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -109,46 +187,9 @@
      "land": "Argentinien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Cuánto cuesta el Volkswagen Tera en noviembre 2026",
-     "link": "https://www.lanacion.com.ar/autos/cuanto-cuesta-el-volkswagen-tera-en-noviembre-2026-nid29112026/",
+     "titel": "En el reestreno del estadio Único, una victoria histórica de la selección femenina frente a Alemania",
+     "link": "https://www.lanacion.com.ar/deportes/futbol/en-el-reestreno-del-estadio-unico-una-victoria-historica-de-la-seleccion-femenina-frente-a-alemania-nid29112026/",
      "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Händler mit Start ins Weihnachtsgeschäft zufrieden",
-   "kurz": "Hohe Nachfrage nach Spielzeug, Kosmetik, Bekleidung und Elektro. Einkaufsstraßen und Shopping-Center gut besucht. In Deutschland beklagen Händler einen…",
-   "link": "https://www.derstandard.at/story/3000000351572/deutscher-einzelhandel-mit-schwachem-start-des-weihnachtsgesch228fts?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-11-29T12:41:52Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Händler mit Start ins Weihnachtsgeschäft zufrieden"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Händler mit Start ins Weihnachtsgeschäft zufrieden",
-     "link": "https://www.derstandard.at/story/3000000351572/deutscher-einzelhandel-mit-schwachem-start-des-weihnachtsgesch228fts?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -191,11 +232,11 @@
    ]
   },
   {
-   "titel": "LIVE-TICKER - Die Schweiz hat abgestimmt: Das ist der Live-Ticker zum Nachlesen",
-   "kurz": "Die Stimmbevölkerung hat sich bei der Abschaffung der Heiratsstrafe und beim Kriegsmaterialgesetz hinter den Bundesrat gestellt. Doch das Nein zur…",
-   "link": "https://www.nzz.ch/schweiz/die-spannung-am-abstimmungssonntag-steigt-erhaelt-die-mehrwertsteuererhoehung-fuer-die-ahv-eine-mehrheit-in-letzter-minute-ld.10076407",
+   "titel": "Noch kämpft er in einer riesigen Arena im Vorprogramm – doch der Schweizer Boxer Arbnor Jashari träumt schon vom WM-Titel",
+   "kurz": "Beim grössten Box-Event des Jahres in Deutschland kämpft auch der 26-jährige Superfedergewichtsboxer aus Basel. Wie hat er es als einziger Schweizer dorthin…",
+   "link": "https://www.nzz.ch/sport/weitere-sportarten/noch-kaempft-er-in-einer-riesigen-arena-im-vorprogramm-doch-der-schweizer-boxer-arbnor-jashari-traeumt-vom-wm-titel-ld.10074300",
    "sprache": "de",
-   "zeit": "2026-11-29T16:45:00Z",
+   "zeit": "2026-11-30T04:30:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Schweiz"
@@ -206,7 +247,7 @@
     "Schweiz"
    ],
    "zusammenfassung": [
-    "NZZ (Schweiz): LIVE-TICKER - Die Schweiz hat abgestimmt: Das ist der Live-Ticker zum Nachlesen"
+    "NZZ (Schweiz): Noch kämpft er in einer riesigen Arena im Vorprogramm – doch der Schweizer Boxer Arbnor Jashari träumt schon vom WM-Titel"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -220,8 +261,8 @@
      "land": "Schweiz",
      "art": "privat",
      "beteiligt": true,
-     "titel": "LIVE-TICKER - Die Schweiz hat abgestimmt: Das ist der Live-Ticker zum Nachlesen",
-     "link": "https://www.nzz.ch/schweiz/die-spannung-am-abstimmungssonntag-steigt-erhaelt-die-mehrwertsteuererhoehung-fuer-die-ahv-eine-mehrheit-in-letzter-minute-ld.10076407",
+     "titel": "Noch kämpft er in einer riesigen Arena im Vorprogramm – doch der Schweizer Boxer Arbnor Jashari träumt schon vom WM-Titel",
+     "link": "https://www.nzz.ch/sport/weitere-sportarten/noch-kaempft-er-in-einer-riesigen-arena-im-vorprogramm-doch-der-schweizer-boxer-arbnor-jashari-traeumt-vom-wm-titel-ld.10074300",
      "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
@@ -1119,6 +1160,21 @@
    "keine_treffer": true
   },
   "Volkswagen Tera": {
+   "keine_treffer": true
+  },
+  "Deutschlands Sonderrolle": {
+   "keine_treffer": true
+  },
+  "Teure Massenware": {
+   "keine_treffer": true
+  },
+  "Schweizer Boxer": {
+   "keine_treffer": true
+  },
+  "Boxer Arbnor": {
+   "keine_treffer": true
+  },
+  "Arbnor Jashari": {
    "keine_treffer": true
   }
  }
