@@ -1,18 +1,166 @@
 {
- "erzeugt": "2026-11-30T08:46:22Z",
- "anzahl": 7,
- "nur_ausland": 0,
+ "erzeugt": "2026-12-01T02:46:03Z",
+ "anzahl": 8,
+ "nur_ausland": 1,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Israel probes alleged attacks on foreign journalists in West Bank",
-   "kurz": "The Foreign Press Association said German journalists were beaten and had a camera stolen in the Jordan Valley, as police opened two investigations",
-   "link": "https://www.thehindu.com/news/international/israel-probes-alleged-attacks-on-foreign-journalists-in-west-bank/article71759906.ece",
+   "titel": "Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
+   "kurz": "European states reiterate support for Kyiv but say they fear broader escalation of conflict with Russia.",
+   "link": "https://www.aljazeera.com/news/2026/11/30/germany-italy-caution-ukraine-on-widening-war-after-libya-baltic-strikes?traffic_source=rss",
    "sprache": "en",
-   "zeit": "2026-11-30T12:45:18+05:30",
+   "zeit": "2026-11-30T21:39:44Z",
+   "ausland_quellen": 3,
+   "laender": [
+    "Frankreich",
+    "Katar",
+    "Türkei"
+   ],
+   "laender_einig": [
+    "Frankreich",
+    "Katar",
+    "Türkei"
+   ],
+   "bestaetigt_laender": true,
+   "beteiligte_laender": [
+    "Russland",
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "Al Jazeera (Katar): Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
+    "France 24 (Frankreich): German Chancellor Merz warns Ukraine against expanding the war with Russia",
+    "Anadolu (Türkei): Germany’s Merz meets Pope Leo, discusses Ukraine peace efforts"
+   ],
+   "staatsnah": [
+    "Al Jazeera",
+    "Anadolu",
+    "France 24"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
+     "link": "https://www.aljazeera.com/news/2026/11/30/germany-italy-caution-ukraine-on-widening-war-after-libya-baltic-strikes?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "France 24",
+     "land": "Frankreich",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "German Chancellor Merz warns Ukraine against expanding the war with Russia",
+     "link": "https://www.france24.com/en/europe/20261130-german-chancellor-merz-warns-ukraine-against-expanding-the-war-with-russia",
+     "eigentuemer": "staatlich (Frankreich)",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Germany’s Merz meets Pope Leo, discusses Ukraine peace efforts",
+     "link": "https://www.aa.com.tr/en/europe/germany-s-merz-meets-pope-leo-discusses-ukraine-peace-efforts/4142765",
+     "eigentuemer": "staatlich (Türkei)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "ICJ Myanmar Judgment: the question of genocidal intent and what it means for Israel",
+   "kurz": "Four cases currently before the ICJ concern allegations under the Genocide Convention: Ukraine v Russia; Nicaragua v Germany; Democratic Republic of Congo v…",
+   "link": "https://www.thehindu.com/news/international/icj-myanmar-judgment-the-question-of-genocidal-intent-and-what-it-means-for-israel/article71761506.ece",
+   "sprache": "en",
+   "zeit": "2026-12-01T00:09:19+05:30",
+   "ausland_quellen": 1,
+   "laender": [
+    "Indien"
+   ],
+   "laender_einig": [
+    "Indien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Israel",
+    "Russland",
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "The Hindu (Indien): ICJ Myanmar Judgment: the question of genocidal intent and what it means for Israel"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "The Hindu",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "ICJ Myanmar Judgment: the question of genocidal intent and what it means for Israel",
+     "link": "https://www.thehindu.com/news/international/icj-myanmar-judgment-the-question-of-genocidal-intent-and-what-it-means-for-israel/article71761506.ece",
+     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Man held after security scare shuts German Christmas market",
+   "kurz": "German police in the western city of Trier said on Monday that they had arrested a man after a security threat prompted the closure of the city’s Christmas…",
+   "link": "https://www.dawn.com/news/2048153/man-held-after-security-scare-shuts-german-christmas-market",
+   "sprache": "en",
+   "zeit": "2026-11-30T23:27:54+05:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Pakistan"
+   ],
+   "laender_einig": [
+    "Pakistan"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Dawn (Pakistan): Man held after security scare shuts German Christmas market"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Dawn",
+     "land": "Pakistan",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Man held after security scare shuts German Christmas market",
+     "link": "https://www.dawn.com/news/2048153/man-held-after-security-scare-shuts-german-christmas-market",
+     "eigentuemer": "gehört Dawn Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany, Luxembourg condemn attack on journalists in West Bank",
+   "kurz": "The incident took attack place as the journalists visited a school northwest of Jericho, Der Spiegel reported",
+   "link": "https://www.thehindu.com/news/international/germany-luxembourg-condemn-attack-on-journalists-in-west-bank/article71762289.ece",
+   "sprache": "en",
+   "zeit": "2026-11-30T23:23:03+05:30",
    "ausland_quellen": 1,
    "laender": [
     "Indien"
@@ -47,122 +195,11 @@
    ]
   },
   {
-   "titel": "INTERVIEW - «Deutschlands Sonderrolle in Europa ist vorbei», sagt die Sicherheitsexpertin",
-   "kurz": "Was, wenn die AfD in Berlin regiert? Für Jana Puglierin ist die Frage zweitrangig. Schon seit der Ampelregierung denke Deutschland zunehmend an sich. Jetzt…",
-   "link": "https://www.nzz.ch/pro/jana-puglierin-was-der-aufstieg-der-afd-fuer-europa-bedeutet-ld.10065414",
-   "sprache": "de",
-   "zeit": "2026-11-30T08:14:39Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): INTERVIEW - «Deutschlands Sonderrolle in Europa ist vorbei», sagt die Sicherheitsexpertin"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "INTERVIEW - «Deutschlands Sonderrolle in Europa ist vorbei», sagt die Sicherheitsexpertin",
-     "link": "https://www.nzz.ch/pro/jana-puglierin-was-der-aufstieg-der-afd-fuer-europa-bedeutet-ld.10065414",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Se buscan soldados: Alemania intenta captar a nuevos militares a través de ‘influencers’, ferias de videojuegos y redes sociales",
-   "kurz": "El gasto en defensa será en 2027 el más alto desde el fin de la Guerra Fría, y el Gobierno busca aumentar el número de efectivos de los 190.600 actuales a…",
-   "link": "https://elpais.com/internacional/2026-11-30/se-buscan-soldados-alemania-intenta-captar-a-nuevos-militares-a-traves-de-influencers-ferias-de-videojuegos-y-redes-sociales.html",
+   "titel": "La agenda de la TV y streaming del martes: Premier League, Copa Italia, Copa Alemania, Mundial Sub 17 y Mundial de natación",
+   "kurz": "La actividad deportiva disponible a través de las pantallas",
+   "link": "https://www.lanacion.com.ar/deportes/futbol/la-agenda-de-la-tv-y-streaming-del-martes-premier-league-copa-italia-copa-alemania-mundial-sub-17-y-nid30112026/",
    "sprache": "es",
-   "zeit": "2026-11-30T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Se buscan soldados: Alemania intenta captar a nuevos militares a través de ‘influencers’, ferias de videojuegos y redes sociales"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Se buscan soldados: Alemania intenta captar a nuevos militares a través de ‘influencers’, ferias de videojuegos y redes sociales",
-     "link": "https://elpais.com/internacional/2026-11-30/se-buscan-soldados-alemania-intenta-captar-a-nuevos-militares-a-traves-de-influencers-ferias-de-videojuegos-y-redes-sociales.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Teure Massenware: wieso Schokoladenhersteller wie Lindt ein Deutschland-Problem haben",
-   "kurz": "Es waren einmal ihre Lieblingsmarken, jetzt lassen deutsche Konsumenten Schoko-Weihnachtsmänner oder Goldhasen im Regal zurück. Bekannte Hersteller ringen um…",
-   "link": "https://www.nzz.ch/wirtschaft/teure-massenware-wieso-schokoladenhersteller-wie-lindt-ein-deutschland-problem-haben-ld.10072128",
-   "sprache": "de",
-   "zeit": "2026-11-30T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Teure Massenware: wieso Schokoladenhersteller wie Lindt ein Deutschland-Problem haben"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Teure Massenware: wieso Schokoladenhersteller wie Lindt ein Deutschland-Problem haben",
-     "link": "https://www.nzz.ch/wirtschaft/teure-massenware-wieso-schokoladenhersteller-wie-lindt-ein-deutschland-problem-haben-ld.10072128",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "En el reestreno del estadio Único, una victoria histórica de la selección femenina frente a Alemania",
-   "kurz": "El triunfo 2 a 1, el broche para una jornada inolvidable; la AFA usufructúa el predio por cinco años y con un canon de 1000 millones de pesos",
-   "link": "https://www.lanacion.com.ar/deportes/futbol/en-el-reestreno-del-estadio-unico-una-victoria-historica-de-la-seleccion-femenina-frente-a-alemania-nid29112026/",
-   "sprache": "es",
-   "zeit": "2026-11-30T02:16:45Z",
+   "zeit": "2026-11-30T23:20:36Z",
    "ausland_quellen": 1,
    "laender": [
     "Argentinien"
@@ -173,7 +210,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "La Nación (Argentinien): En el reestreno del estadio Único, una victoria histórica de la selección femenina frente a Alemania"
+    "La Nación (Argentinien): La agenda de la TV y streaming del martes: Premier League, Copa Italia, Copa Alemania, Mundial Sub 17 y Mundial de natación"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -187,67 +224,73 @@
      "land": "Argentinien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "En el reestreno del estadio Único, una victoria histórica de la selección femenina frente a Alemania",
-     "link": "https://www.lanacion.com.ar/deportes/futbol/en-el-reestreno-del-estadio-unico-una-victoria-historica-de-la-seleccion-femenina-frente-a-alemania-nid29112026/",
+     "titel": "La agenda de la TV y streaming del martes: Premier League, Copa Italia, Copa Alemania, Mundial Sub 17 y Mundial de natación",
+     "link": "https://www.lanacion.com.ar/deportes/futbol/la-agenda-de-la-tv-y-streaming-del-martes-premier-league-copa-italia-copa-alemania-mundial-sub-17-y-nid30112026/",
      "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Alemania descubre la vida del ‘señor Merkel’",
-   "kurz": "Joachim Sauer, marido de la excanciller democristiana, triunfa con una biografía en la que expone por primera vez su personalidad y la influencia que tuvo en…",
-   "link": "https://elpais.com/internacional/2026-11-29/alemania-descubre-la-vida-del-senor-merkel.html",
-   "sprache": "es",
-   "zeit": "2026-11-29T04:40:00Z",
+   "titel": "Däne Thorup neuer Trainer von Union Berlin",
+   "kurz": "Der Klassenerhalt ist das große Ziel von Trimmel, Querfeld und Co.",
+   "link": "https://www.derstandard.at/story/3000000351797/fu223ball-d228ne-thorup-neuer-trainer-von-union-berlin?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-11-30T12:01:31Z",
    "ausland_quellen": 1,
    "laender": [
-    "Spanien"
+    "Österreich"
    ],
    "laender_einig": [
-    "Spanien"
+    "Österreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "El País (Spanien): Alemania descubre la vida del ‘señor Merkel’"
+    "Der Standard (Österreich): Däne Thorup neuer Trainer von Union Berlin"
    ],
    "staatsnah": [],
-   "deutsch_quellen": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Jess Thorup wird neuer Trainer von Union Berlin",
+     "link": "https://www.sportschau.de/regional/rbb/rbb-jess-thorup-wird-neuer-trainer-von-union-berlin-102.html"
+    }
+   ],
    "nur_ausland": false,
    "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "El País",
-     "land": "Spanien",
+     "quelle": "Der Standard",
+     "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Alemania descubre la vida del ‘señor Merkel’",
-     "link": "https://elpais.com/internacional/2026-11-29/alemania-descubre-la-vida-del-senor-merkel.html",
-     "eigentuemer": "gehört PRISA",
+     "titel": "Däne Thorup neuer Trainer von Union Berlin",
+     "link": "https://www.derstandard.at/story/3000000351797/fu223ball-d228ne-thorup-neuer-trainer-von-union-berlin?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Noch kämpft er in einer riesigen Arena im Vorprogramm – doch der Schweizer Boxer Arbnor Jashari träumt schon vom WM-Titel",
-   "kurz": "Beim grössten Box-Event des Jahres in Deutschland kämpft auch der 26-jährige Superfedergewichtsboxer aus Basel. Wie hat er es als einziger Schweizer dorthin…",
-   "link": "https://www.nzz.ch/sport/weitere-sportarten/noch-kaempft-er-in-einer-riesigen-arena-im-vorprogramm-doch-der-schweizer-boxer-arbnor-jashari-traeumt-vom-wm-titel-ld.10074300",
+   "titel": "„Ungeskriptet“ und unkritisch: Das Geschäftsmodell von YouTube-Phänomen Ben Berndt",
+   "kurz": "Der ehemalige Kampfsportler bietet regelmäßig Rechts-außen-Figuren ohne Einordnung oder kritische Nachfrage eine Bühne. Zuletzt war auch Ex-Bundeskanzler…",
+   "link": "https://www.derstandard.at/story/3000000350905/von-hoecke-bis-kurz-von-einem-journalisten-der-keiner-sein-will?ref=rss",
    "sprache": "de",
-   "zeit": "2026-11-30T04:30:00Z",
+   "zeit": "2026-11-30T04:00:00Z",
    "ausland_quellen": 1,
    "laender": [
-    "Schweiz"
+    "Österreich"
    ],
-   "laender_einig": [],
+   "laender_einig": [
+    "Österreich"
+   ],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
+   "beteiligte_laender": [],
    "zusammenfassung": [
-    "NZZ (Schweiz): Noch kämpft er in einer riesigen Arena im Vorprogramm – doch der Schweizer Boxer Arbnor Jashari träumt schon vom WM-Titel"
+    "Der Standard (Österreich): „Ungeskriptet“ und unkritisch: Das Geschäftsmodell von YouTube-Phänomen Ben Berndt"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -257,13 +300,53 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NZZ",
-     "land": "Schweiz",
+     "quelle": "Der Standard",
+     "land": "Österreich",
      "art": "privat",
+     "beteiligt": false,
+     "titel": "„Ungeskriptet“ und unkritisch: Das Geschäftsmodell von YouTube-Phänomen Ben Berndt",
+     "link": "https://www.derstandard.at/story/3000000350905/von-hoecke-bis-kurz-von-einem-journalisten-der-keiner-sein-will?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Implementation of Le Pen's Ukraine retreat could create 'domino effect' in Europe, analyst says",
+   "kurz": "FRANCE 24's Jennie Shin speaks with Tara Varma, Managing Director of the Strategic Foresight Programme at the German Marshall Fund, about the main French…",
+   "link": "https://www.france24.com/en/implementation-of-le-pen-s-ukraine-retreat-could-create-domino-effect-in-europe-analyst-says",
+   "sprache": "en",
+   "zeit": "2026-11-30T21:40:37Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Frankreich"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Frankreich",
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "France 24 (Frankreich): Implementation of Le Pen's Ukraine retreat could create 'domino effect' in Europe, analyst says"
+   ],
+   "staatsnah": [
+    "France 24"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "France 24",
+     "land": "Frankreich",
+     "art": "staatsnah",
      "beteiligt": true,
-     "titel": "Noch kämpft er in einer riesigen Arena im Vorprogramm – doch der Schweizer Boxer Arbnor Jashari träumt schon vom WM-Titel",
-     "link": "https://www.nzz.ch/sport/weitere-sportarten/noch-kaempft-er-in-einer-riesigen-arena-im-vorprogramm-doch-der-schweizer-boxer-arbnor-jashari-traeumt-vom-wm-titel-ld.10074300",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "titel": "Implementation of Le Pen's Ukraine retreat could create 'domino effect' in Europe, analyst says",
+     "link": "https://www.france24.com/en/implementation-of-le-pen-s-ukraine-retreat-could-create-domino-effect-in-europe-analyst-says",
+     "eigentuemer": "staatlich (Frankreich)",
      "zaehlt_nicht": ""
     }
    ]
@@ -1175,6 +1258,21 @@
    "keine_treffer": true
   },
   "Arbnor Jashari": {
+   "keine_treffer": true
+  },
+  "Myanmar Judgment": {
+   "keine_treffer": true
+  },
+  "Premier League": {
+   "keine_treffer": true
+  },
+  "Copa Italia": {
+   "keine_treffer": true
+  },
+  "Mundial Sub": {
+   "keine_treffer": true
+  },
+  "Däne Thorup": {
    "keine_treffer": true
   }
  }
