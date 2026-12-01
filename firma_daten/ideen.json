@@ -4,7 +4,7 @@
  "hinweise": [
   "Sprachmodell nicht nutzbar, regelbasiert: HTTPError: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
  ],
- "anzahl": 70,
+ "anzahl": 68,
  "neu": 8,
  "ideen": [
   {
@@ -1919,86 +1919,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-11-25T15:44:40Z"
-  },
-  {
-   "id": "idee-c098a7d1",
-   "bereich": "ranking",
-   "titel": "Die größten Auslegerbrücken",
-   "thema": "Eine Liste der größten Auslegerbrücken weltweit.",
-   "begruendung": "Der Trend 'Liste der größten Auslegerbrücken' ist auf Platz 4 der meistgelesenen Wikipedia-Seiten (de) mit 32.664 Aufrufen.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q184460 heißt '', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Eine Liste der größten Auslegerbrücken weltweit."
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-24T15:57:53Z",
-   "recherche": [
-    {
-     "text": "Die Brücken von solch einer Größe wurden teilweise in wenigen Jahren gebaut.",
-     "status": "einzeln",
-     "datum": "2026-11-24",
-     "quellen": [
-      {
-       "quelle": "tag24.de",
-       "url": "https://www.tag24.de/ratgeber/rekorde/menschliche-rekorde/laengste-bruecke-der-welt-3324941",
-       "datum": "2026-11-24"
-      }
-     ]
-    },
-    {
-     "text": "Wie groß die fünf größten Brücken der Welt sind und was sie so besonders macht, erfährst Du bei TAG24.",
-     "status": "einzeln",
-     "datum": "2026-11-24",
-     "quellen": [
-      {
-       "quelle": "tag24.de",
-       "url": "https://www.tag24.de/ratgeber/rekorde/menschliche-rekorde/laengste-bruecke-der-welt-3324941",
-       "datum": "2026-11-24"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-d3fe0ff4",
-   "bereich": "satire",
-   "titel": "Überzeugungskraft à la Trump",
-   "thema": "Eine satirische Betrachtung der Behauptung, einen CEO überzeugt zu haben.",
-   "begruendung": "Die Nachricht 'Trump faces backlash after saying he 'convinced' Nvidia to reinstate CEO Jensen Huang' ist von 4 Quellen bestätigt und betrifft einen Politiker und eine mächtige Figur aus der Wirtschaft.",
-   "quelle": {
-    "name": "Trump faces backlash after saying he 'convinced' Nvidia to reinstate CEO Jensen Huang",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "NPR"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
-   "auftrag": {
-    "art": "satire",
-    "thema": "Eine satirische Betrachtung der Behauptung, einen CEO überzeugt zu haben.",
-    "sprache": "de",
-    "meldung": "Trump faces backlash after saying he 'convinced' Nvidia to reinstate CEO Jensen Huang"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-24T15:57:53Z"
   }
  ]
 }
