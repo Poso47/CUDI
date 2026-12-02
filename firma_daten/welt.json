@@ -1,6 +1,6 @@
 {
- "erzeugt": "2026-12-01T02:46:03Z",
- "anzahl": 8,
+ "erzeugt": "2026-12-02T03:11:24Z",
+ "anzahl": 10,
  "nur_ausland": 1,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
@@ -8,40 +8,81 @@
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
-   "kurz": "European states reiterate support for Kyiv but say they fear broader escalation of conflict with Russia.",
-   "link": "https://www.aljazeera.com/news/2026/11/30/germany-italy-caution-ukraine-on-widening-war-after-libya-baltic-strikes?traffic_source=rss",
+   "titel": "Ford to end car production in Germany after nearly a century",
+   "kurz": "US carmaker to shut Cologne plant with loss of 2,300 jobs amid Chinese competition and slowing EV transition Ford is to end a 100-year history of producing…",
+   "link": "https://www.theguardian.com/business/2026/dec/01/ford-end-german-car-production-cologne-plant-jobs",
    "sprache": "en",
-   "zeit": "2026-11-30T21:39:44Z",
-   "ausland_quellen": 3,
+   "zeit": "2026-12-01T16:00:11+01:00",
+   "ausland_quellen": 2,
    "laender": [
     "Frankreich",
-    "Katar",
-    "Türkei"
+    "Großbritannien"
    ],
    "laender_einig": [
     "Frankreich",
-    "Katar",
-    "Türkei"
+    "Großbritannien"
    ],
-   "bestaetigt_laender": true,
+   "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Russland",
-    "Ukraine"
+    "Hongkong/China"
    ],
    "zusammenfassung": [
-    "Al Jazeera (Katar): Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
-    "France 24 (Frankreich): German Chancellor Merz warns Ukraine against expanding the war with Russia",
-    "Anadolu (Türkei): Germany’s Merz meets Pope Leo, discusses Ukraine peace efforts"
+    "Guardian Germany (Großbritannien): Ford to end car production in Germany after nearly a century",
+    "Le Monde (en) (Frankreich): Ford to end auto production in Germany in mid-2028"
    ],
-   "staatsnah": [
-    "Al Jazeera",
-    "Anadolu",
-    "France 24"
-   ],
+   "staatsnah": [],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 3,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Ford to end car production in Germany after nearly a century",
+     "link": "https://www.theguardian.com/business/2026/dec/01/ford-end-german-car-production-cologne-plant-jobs",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Ford to end auto production in Germany in mid-2028",
+     "link": "https://www.lemonde.fr/en/economy/article/2026/12/01/ford-to-end-auto-production-in-germany-in-mid-2028_6793030_19.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Can Germany’s skills programme offer Namibia’s young people a way forward?",
+   "kurz": "A German training initiative offers Namibian youth jobs abroad but raises brain drain concerns.",
+   "link": "https://www.aljazeera.com/news/2026/12/2/can-germanys-skills-programme-offer-namibias-young-people-a-way-forward?traffic_source=rss",
+   "sprache": "en",
+   "zeit": "2026-12-02T00:03:10Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Katar"
+   ],
+   "laender_einig": [
+    "Katar"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Al Jazeera (Katar): Can Germany’s skills programme offer Namibia’s young people a way forward?"
+   ],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -50,29 +91,157 @@
      "land": "Katar",
      "art": "staatsnah",
      "beteiligt": false,
-     "titel": "Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
-     "link": "https://www.aljazeera.com/news/2026/11/30/germany-italy-caution-ukraine-on-widening-war-after-libya-baltic-strikes?traffic_source=rss",
+     "titel": "Can Germany’s skills programme offer Namibia’s young people a way forward?",
+     "link": "https://www.aljazeera.com/news/2026/12/2/can-germanys-skills-programme-offer-namibias-young-people-a-way-forward?traffic_source=rss",
      "eigentuemer": "staatlich (Katar)",
      "zaehlt_nicht": ""
-    },
+    }
+   ]
+  },
+  {
+   "titel": "Deutsche Bundesregierung einigt sich über Spritpreisdeckel",
+   "kurz": "Nach bisherigen Plänen sollen ab dem 4. Jänner von Montag bis Freitag bundesweite Höchstpreise je Liter Super E5, Super E10 und Diesel ermittelt werden",
+   "link": "https://www.derstandard.at/story/3000000352089/deutsche-bundesregierung-einigt-sich-252ber-spritpreisdeckel?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-01T19:29:35Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Deutsche Bundesregierung einigt sich über Spritpreisdeckel"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
     {
-     "quelle": "France 24",
-     "land": "Frankreich",
-     "art": "staatsnah",
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "German Chancellor Merz warns Ukraine against expanding the war with Russia",
-     "link": "https://www.france24.com/en/europe/20261130-german-chancellor-merz-warns-ukraine-against-expanding-the-war-with-russia",
-     "eigentuemer": "staatlich (Frankreich)",
+     "titel": "Deutsche Bundesregierung einigt sich über Spritpreisdeckel",
+     "link": "https://www.derstandard.at/story/3000000352089/deutsche-bundesregierung-einigt-sich-252ber-spritpreisdeckel?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
-    },
+    }
+   ]
+  },
+  {
+   "titel": "DER ANDERE BLICK - Die Union braucht eine Strategie für die Zeit nach Schwarz-Rot",
+   "kurz": "Spaniens Machtwechsel zeigt dem deutschen Kanzler Friedrich Merz, wie sehr seine Abhängigkeit vom linken Lager das Ergebnis eigener Entscheidungen ist. Damit…",
+   "link": "https://www.nzz.ch/der-andere-blick/die-union-braucht-eine-strategie-fuer-die-zeit-nach-schwarz-rot-ld.10079916",
+   "sprache": "de",
+   "zeit": "2026-12-01T16:45:17Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): DER ANDERE BLICK - Die Union braucht eine Strategie für die Zeit nach Schwarz-Rot"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
     {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "Germany’s Merz meets Pope Leo, discusses Ukraine peace efforts",
-     "link": "https://www.aa.com.tr/en/europe/germany-s-merz-meets-pope-leo-discusses-ukraine-peace-efforts/4142765",
-     "eigentuemer": "staatlich (Türkei)",
+     "titel": "DER ANDERE BLICK - Die Union braucht eine Strategie für die Zeit nach Schwarz-Rot",
+     "link": "https://www.nzz.ch/der-andere-blick/die-union-braucht-eine-strategie-fuer-die-zeit-nach-schwarz-rot-ld.10079916",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ford pone fin a la producción de coches en Alemania con el cierre de su fábrica en Colonia tras casi 100 años de historia",
+   "kurz": "El fabricante de automóviles estadounidense concluye en un exhaustivo análisis que no hay perspectivas rentables",
+   "link": "https://elpais.com/economia/2026-12-01/ford-pone-fin-a-la-produccion-de-coches-en-alemania-con-el-cierre-de-su-fabrica-en-colonia-tras-casi-100-anos-de-historia.html",
+   "sprache": "es",
+   "zeit": "2026-12-01T12:08:57Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Ford pone fin a la producción de coches en Alemania con el cierre de su fábrica en Colonia tras casi 100 años de historia"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Ford pone fin a la producción de coches en Alemania con el cierre de su fábrica en Colonia tras casi 100 años de historia",
+     "link": "https://elpais.com/economia/2026-12-01/ford-pone-fin-a-la-produccion-de-coches-en-alemania-con-el-cierre-de-su-fabrica-en-colonia-tras-casi-100-anos-de-historia.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Das Volksgruppengesetz ist eine Mogelpackung",
+   "kurz": "Wider die Selbstbeweihräucherung der österreichischen Bundesregierung rund um das Volksgruppengesetz 1976. Auch die aktuelle Novelle bringt keine Verbesserung",
+   "link": "https://www.derstandard.at/story/3000000351729/das-volksgruppengesetz-ist-eine-mogelpackung?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-01T06:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Das Volksgruppengesetz ist eine Mogelpackung"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Das Volksgruppengesetz ist eine Mogelpackung",
+     "link": "https://www.derstandard.at/story/3000000351729/das-volksgruppengesetz-ist-eine-mogelpackung?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -119,63 +288,29 @@
    ]
   },
   {
-   "titel": "Man held after security scare shuts German Christmas market",
-   "kurz": "German police in the western city of Trier said on Monday that they had arrested a man after a security threat prompted the closure of the city’s Christmas…",
-   "link": "https://www.dawn.com/news/2048153/man-held-after-security-scare-shuts-german-christmas-market",
+   "titel": "German Chancellor Merz warns Ukraine against expanding the war with Russia",
+   "kurz": "German Chancellor Friedrich Merz on Monday urged Kyiv not to widen the conflict geographically following recent Ukrainian strikes on Russian vessels in the…",
+   "link": "https://www.france24.com/en/europe/20261130-german-chancellor-merz-warns-ukraine-against-expanding-the-war-with-russia",
    "sprache": "en",
-   "zeit": "2026-11-30T23:27:54+05:00",
+   "zeit": "2026-11-30T21:39:44Z",
    "ausland_quellen": 1,
    "laender": [
-    "Pakistan"
+    "Frankreich"
    ],
    "laender_einig": [
-    "Pakistan"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Dawn (Pakistan): Man held after security scare shuts German Christmas market"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Dawn",
-     "land": "Pakistan",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Man held after security scare shuts German Christmas market",
-     "link": "https://www.dawn.com/news/2048153/man-held-after-security-scare-shuts-german-christmas-market",
-     "eigentuemer": "gehört Dawn Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany, Luxembourg condemn attack on journalists in West Bank",
-   "kurz": "The incident took attack place as the journalists visited a school northwest of Jericho, Der Spiegel reported",
-   "link": "https://www.thehindu.com/news/international/germany-luxembourg-condemn-attack-on-journalists-in-west-bank/article71762289.ece",
-   "sprache": "en",
-   "zeit": "2026-11-30T23:23:03+05:30",
-   "ausland_quellen": 1,
-   "laender": [
-    "Indien"
-   ],
-   "laender_einig": [
-    "Indien"
+    "Frankreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Israel"
+    "Russland",
+    "Ukraine"
    ],
    "zusammenfassung": [
-    "The Hindu (Indien): Israel probes alleged attacks on foreign journalists in West Bank"
+    "France 24 (Frankreich): German Chancellor Merz warns Ukraine against expanding the war with Russia"
    ],
-   "staatsnah": [],
+   "staatsnah": [
+    "France 24"
+   ],
    "deutsch_quellen": [],
    "nur_ausland": false,
    "unabhaengig_n": 1,
@@ -183,34 +318,34 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "The Hindu",
-     "land": "Indien",
-     "art": "privat",
+     "quelle": "France 24",
+     "land": "Frankreich",
+     "art": "staatsnah",
      "beteiligt": false,
-     "titel": "Israel probes alleged attacks on foreign journalists in West Bank",
-     "link": "https://www.thehindu.com/news/international/israel-probes-alleged-attacks-on-foreign-journalists-in-west-bank/article71759906.ece",
-     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "titel": "German Chancellor Merz warns Ukraine against expanding the war with Russia",
+     "link": "https://www.france24.com/en/europe/20261130-german-chancellor-merz-warns-ukraine-against-expanding-the-war-with-russia",
+     "eigentuemer": "staatlich (Frankreich)",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "La agenda de la TV y streaming del martes: Premier League, Copa Italia, Copa Alemania, Mundial Sub 17 y Mundial de natación",
-   "kurz": "La actividad deportiva disponible a través de las pantallas",
-   "link": "https://www.lanacion.com.ar/deportes/futbol/la-agenda-de-la-tv-y-streaming-del-martes-premier-league-copa-italia-copa-alemania-mundial-sub-17-y-nid30112026/",
+   "titel": "Agenda de TV y streaming del miércoles: la final de Copa Argentina Boca - Platense y Barcelona - Atlético",
+   "kurz": "La definición en Santiago del Estero, liga española, Premier League, Copa Italia, Copa de Alemania, Brasileirão y Mundial de natación",
+   "link": "https://www.lanacion.com.ar/deportes/la-agenda-de-la-tv-y-streaming-del-miercoles-boca-vs-platense-en-la-final-de-la-copa-argentina-nid01122026/",
    "sprache": "es",
-   "zeit": "2026-11-30T23:20:36Z",
+   "zeit": "2026-12-01T23:40:42Z",
    "ausland_quellen": 1,
    "laender": [
     "Argentinien"
    ],
-   "laender_einig": [
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
     "Argentinien"
    ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
    "zusammenfassung": [
-    "La Nación (Argentinien): La agenda de la TV y streaming del martes: Premier League, Copa Italia, Copa Alemania, Mundial Sub 17 y Mundial de natación"
+    "La Nación (Argentinien): Agenda de TV y streaming del miércoles: la final de Copa Argentina Boca - Platense y Barcelona - Atlético"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -223,90 +358,10 @@
      "quelle": "La Nación",
      "land": "Argentinien",
      "art": "privat",
-     "beteiligt": false,
-     "titel": "La agenda de la TV y streaming del martes: Premier League, Copa Italia, Copa Alemania, Mundial Sub 17 y Mundial de natación",
-     "link": "https://www.lanacion.com.ar/deportes/futbol/la-agenda-de-la-tv-y-streaming-del-martes-premier-league-copa-italia-copa-alemania-mundial-sub-17-y-nid30112026/",
+     "beteiligt": true,
+     "titel": "Agenda de TV y streaming del miércoles: la final de Copa Argentina Boca - Platense y Barcelona - Atlético",
+     "link": "https://www.lanacion.com.ar/deportes/la-agenda-de-la-tv-y-streaming-del-miercoles-boca-vs-platense-en-la-final-de-la-copa-argentina-nid01122026/",
      "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Däne Thorup neuer Trainer von Union Berlin",
-   "kurz": "Der Klassenerhalt ist das große Ziel von Trimmel, Querfeld und Co.",
-   "link": "https://www.derstandard.at/story/3000000351797/fu223ball-d228ne-thorup-neuer-trainer-von-union-berlin?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-11-30T12:01:31Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Däne Thorup neuer Trainer von Union Berlin"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Jess Thorup wird neuer Trainer von Union Berlin",
-     "link": "https://www.sportschau.de/regional/rbb/rbb-jess-thorup-wird-neuer-trainer-von-union-berlin-102.html"
-    }
-   ],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Däne Thorup neuer Trainer von Union Berlin",
-     "link": "https://www.derstandard.at/story/3000000351797/fu223ball-d228ne-thorup-neuer-trainer-von-union-berlin?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "„Ungeskriptet“ und unkritisch: Das Geschäftsmodell von YouTube-Phänomen Ben Berndt",
-   "kurz": "Der ehemalige Kampfsportler bietet regelmäßig Rechts-außen-Figuren ohne Einordnung oder kritische Nachfrage eine Bühne. Zuletzt war auch Ex-Bundeskanzler…",
-   "link": "https://www.derstandard.at/story/3000000350905/von-hoecke-bis-kurz-von-einem-journalisten-der-keiner-sein-will?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-11-30T04:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): „Ungeskriptet“ und unkritisch: Das Geschäftsmodell von YouTube-Phänomen Ben Berndt"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "„Ungeskriptet“ und unkritisch: Das Geschäftsmodell von YouTube-Phänomen Ben Berndt",
-     "link": "https://www.derstandard.at/story/3000000350905/von-hoecke-bis-kurz-von-einem-journalisten-der-keiner-sein-will?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -1273,6 +1328,15 @@
    "keine_treffer": true
   },
   "Däne Thorup": {
+   "keine_treffer": true
+  },
+  "Deutsche Bundesregierung": {
+   "keine_treffer": true
+  },
+  "Copa Argentina": {
+   "keine_treffer": true
+  },
+  "Argentina Boca": {
    "keine_treffer": true
   }
  }
