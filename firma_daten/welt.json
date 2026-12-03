@@ -1,6 +1,6 @@
 {
- "erzeugt": "2026-12-02T03:11:24Z",
- "anzahl": 10,
+ "erzeugt": "2026-12-03T07:56:15Z",
+ "anzahl": 9,
  "nur_ausland": 1,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
@@ -8,18 +8,307 @@
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
+   "titel": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
+   "kurz": "Ukraine's President Volodymyr Zelensky describes drone strikes as \"absolutely deliberate, brazen and vile Russian terror\".",
+   "link": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss",
+   "sprache": "en",
+   "zeit": "2026-12-03T09:45:36+05:30",
+   "ausland_quellen": 5,
+   "laender": [
+    "Frankreich",
+    "Großbritannien",
+    "Indien"
+   ],
+   "laender_einig": [
+    "Frankreich",
+    "Großbritannien",
+    "Indien"
+   ],
+   "bestaetigt_laender": true,
+   "beteiligte_laender": [
+    "Russland",
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "BBC Europe (Großbritannien): German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
+    "Guardian Germany (Großbritannien): German embassy and Ukrainian opera house damaged in Russian attacks on Kyiv",
+    "France 24 (Frankreich): Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
+    "Le Monde (en) (Frankreich): Russian strikes on Ukraine leave 24 dead, German embassy hit",
+    "Times of India (Indien): Russian drone strikes kill 17 across Ukraine, damage German embassy in Kyiv"
+   ],
+   "staatsnah": [
+    "France 24"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 5,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC Europe",
+     "land": "Großbritannien",
+     "art": "öffentlich-rechtlich",
+     "beteiligt": false,
+     "titel": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
+     "link": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "German embassy and Ukrainian opera house damaged in Russian attacks on Kyiv",
+     "link": "https://www.theguardian.com/world/2026/dec/02/germany-rejects-call-nato-shoot-down-russian-missiles-over-ukraine",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "France 24",
+     "land": "Frankreich",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
+     "link": "https://www.france24.com/en/europe/20261202-russia-unleashes-deadly-drone-attack-on-central-kyiv",
+     "eigentuemer": "staatlich (Frankreich)",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Russian strikes on Ukraine leave 24 dead, German embassy hit",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/02/russian-attack-near-german-embassy-in-kyiv-kills-8_6793869_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Times of India",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Russian drone strikes kill 17 across Ukraine, damage German embassy in Kyiv",
+     "link": "https://timesofindia.indiatimes.com/world/europe/russian-drone-strikes-kill-17-across-ukraine-damage-german-embassy-in-kyiv/articleshow/136396348.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "A German couple paid 18 euros for a silver box at a flea market, expert valued it to 4,300 euros",
+   "kurz": "A couple stumbled upon a silver box at a flea market for just 18 euros, completely unaware of its hidden worth. Fast forward several years, they brought it to…",
+   "link": "https://timesofindia.indiatimes.com/world/europe/a-german-couple-paid-18-euros-for-a-silver-box-at-a-flea-market-took-it-on-the-tv-show-bares-fur-rares-and-an-expert-valued-the-1950s-piece-at-up-to-4300-euros-before-dealers-fought-over-it/articleshow/136377079.cms",
+   "sprache": "en",
+   "zeit": "2026-12-03T10:00:18+05:30",
+   "ausland_quellen": 1,
+   "laender": [
+    "Indien"
+   ],
+   "laender_einig": [
+    "Indien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Times of India (Indien): A German couple paid 18 euros for a silver box at a flea market, expert valued it to 4,300 euros"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Times of India",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "A German couple paid 18 euros for a silver box at a flea market, expert valued it to 4,300 euros",
+     "link": "https://timesofindia.indiatimes.com/world/europe/a-german-couple-paid-18-euros-for-a-silver-box-at-a-flea-market-took-it-on-the-tv-show-bares-fur-rares-and-an-expert-valued-the-1950s-piece-at-up-to-4300-euros-before-dealers-fought-over-it/articleshow/136377079.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "LIVE-TICKER - Krieg in der Ukraine: Laut Merz wurde die deutsche Botschaft in Kiew bei Angriffen beschädigt",
+   "kurz": "Seit fast fünf Jahren führt Russland Krieg gegen die Ukraine. Die wichtigsten Entwicklungen im Überblick.",
+   "link": "https://www.nzz.ch/international/krieg-in-der-ukraine-estland-schliesst-grenzuebergaenge-nach-russland-ld.10021245",
+   "sprache": "de",
+   "zeit": "2026-12-03T05:57:46Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Russland",
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): LIVE-TICKER - Krieg in der Ukraine: Laut Merz wurde die deutsche Botschaft in Kiew bei Angriffen beschädigt"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Russische Drohne schlägt vor deutscher Botschaft in Kiew ein",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-kiew-angriffe-114.html"
+    },
+    {
+     "quelle": "Tagesschau",
+     "titel": "Ukraine meldet mehrere Tote nach russischen Angriffen",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1694188.html"
+    }
+   ],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "LIVE-TICKER - Krieg in der Ukraine: Laut Merz wurde die deutsche Botschaft in Kiew bei Angriffen beschädigt",
+     "link": "https://www.nzz.ch/international/krieg-in-der-ukraine-estland-schliesst-grenzuebergaenge-nach-russland-ld.10021245",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Schlapfenradius\" ist das Wort des Jahres 2026",
+   "kurz": "\"Oaschbude\" wurde zum Jugendwort 2026 gekürt. Bundeskanzler Stockers Sager zu Care-Arbeit wurde zum Unspruch des Jahres gewählt, der \"Bist du deppert!\"-Ausruf…",
+   "link": "https://www.derstandard.at/story/3000000352312/schlapfenradius-ist-das-wort-des-jahres-2026?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-03T05:31:11Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): \"Schlapfenradius\" ist das Wort des Jahres 2026"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "\"Schlapfenradius\" ist das Wort des Jahres 2026",
+     "link": "https://www.derstandard.at/story/3000000352312/schlapfenradius-ist-das-wort-des-jahres-2026?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Young people across Europe have been let down – I am offering to put their demands to those in power | Alain Berset",
+   "kurz": "From Paris to Berlin to Madrid, the political extremes are feeding on the discontent of under-25s. People like me have to start listening Alain Berset is…",
+   "link": "https://www.theguardian.com/commentisfree/2026/dec/03/young-people-across-europe-have-been-let-down-i-am-offering-to-put-their-demands-to-those-in-power",
+   "sprache": "en",
+   "zeit": "2026-12-03T05:00:43Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Young people across Europe have been let down – I am offering to put their demands to those in power | Alain Berset"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Young people across Europe have been let down – I am offering to put their demands to those in power | Alain Berset",
+     "link": "https://www.theguardian.com/commentisfree/2026/dec/03/young-people-across-europe-have-been-let-down-i-am-offering-to-put-their-demands-to-those-in-power",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Das sind laut \"Taste Atlas\" die zehn besten Würste der Welt",
+   "kurz": "Die beste Wurst stammt laut der Online-Kulinarikplattform aus der Türkei, die Plätze sieben und acht gehen nach Deutschland – der Käsekrainer arbeitete sich…",
+   "link": "https://www.derstandard.at/story/3000000351981/das-sind-laut-taste-atlas-die-zehn-besten-wuerste-der-welt?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-02T19:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Türkei"
+   ],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Das sind laut \"Taste Atlas\" die zehn besten Würste der Welt"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Das sind laut \"Taste Atlas\" die zehn besten Würste der Welt",
+     "link": "https://www.derstandard.at/story/3000000351981/das-sind-laut-taste-atlas-die-zehn-besten-wuerste-der-welt?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Ford to end car production in Germany after nearly a century",
    "kurz": "US carmaker to shut Cologne plant with loss of 2,300 jobs amid Chinese competition and slowing EV transition Ford is to end a 100-year history of producing…",
    "link": "https://www.theguardian.com/business/2026/dec/01/ford-end-german-car-production-cologne-plant-jobs",
    "sprache": "en",
-   "zeit": "2026-12-01T16:00:11+01:00",
-   "ausland_quellen": 2,
+   "zeit": "2026-12-01T12:52:57Z",
+   "ausland_quellen": 1,
    "laender": [
-    "Frankreich",
     "Großbritannien"
    ],
    "laender_einig": [
-    "Frankreich",
     "Großbritannien"
    ],
    "bestaetigt_laender": false,
@@ -27,13 +316,12 @@
     "Hongkong/China"
    ],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Ford to end car production in Germany after nearly a century",
-    "Le Monde (en) (Frankreich): Ford to end auto production in Germany in mid-2028"
+    "Guardian Germany (Großbritannien): Ford to end car production in Germany after nearly a century"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 2,
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -46,112 +334,26 @@
      "link": "https://www.theguardian.com/business/2026/dec/01/ford-end-german-car-production-cologne-plant-jobs",
      "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Ford to end auto production in Germany in mid-2028",
-     "link": "https://www.lemonde.fr/en/economy/article/2026/12/01/ford-to-end-auto-production-in-germany-in-mid-2028_6793030_19.html",
-     "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Can Germany’s skills programme offer Namibia’s young people a way forward?",
-   "kurz": "A German training initiative offers Namibian youth jobs abroad but raises brain drain concerns.",
-   "link": "https://www.aljazeera.com/news/2026/12/2/can-germanys-skills-programme-offer-namibias-young-people-a-way-forward?traffic_source=rss",
-   "sprache": "en",
-   "zeit": "2026-12-02T00:03:10Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Katar"
-   ],
-   "laender_einig": [
-    "Katar"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Al Jazeera (Katar): Can Germany’s skills programme offer Namibia’s young people a way forward?"
-   ],
-   "staatsnah": [
-    "Al Jazeera"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Al Jazeera",
-     "land": "Katar",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Can Germany’s skills programme offer Namibia’s young people a way forward?",
-     "link": "https://www.aljazeera.com/news/2026/12/2/can-germanys-skills-programme-offer-namibias-young-people-a-way-forward?traffic_source=rss",
-     "eigentuemer": "staatlich (Katar)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Deutsche Bundesregierung einigt sich über Spritpreisdeckel",
-   "kurz": "Nach bisherigen Plänen sollen ab dem 4. Jänner von Montag bis Freitag bundesweite Höchstpreise je Liter Super E5, Super E10 und Diesel ermittelt werden",
-   "link": "https://www.derstandard.at/story/3000000352089/deutsche-bundesregierung-einigt-sich-252ber-spritpreisdeckel?ref=rss",
+   "titel": "MELDUNGEN SCHWEIZ - Fünf Jungparteien lehnen Wahl von Aeschi und Graber in den Bundesrat ab",
+   "kurz": "Die neuesten Meldungen aus der Schweiz.",
+   "link": "https://www.nzz.ch/schweiz/schweiz-die-neuesten-meldungen-ld.10054175",
    "sprache": "de",
-   "zeit": "2026-12-01T19:29:35Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Deutsche Bundesregierung einigt sich über Spritpreisdeckel"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Deutsche Bundesregierung einigt sich über Spritpreisdeckel",
-     "link": "https://www.derstandard.at/story/3000000352089/deutsche-bundesregierung-einigt-sich-252ber-spritpreisdeckel?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "DER ANDERE BLICK - Die Union braucht eine Strategie für die Zeit nach Schwarz-Rot",
-   "kurz": "Spaniens Machtwechsel zeigt dem deutschen Kanzler Friedrich Merz, wie sehr seine Abhängigkeit vom linken Lager das Ergebnis eigener Entscheidungen ist. Damit…",
-   "link": "https://www.nzz.ch/der-andere-blick/die-union-braucht-eine-strategie-fuer-die-zeit-nach-schwarz-rot-ld.10079916",
-   "sprache": "de",
-   "zeit": "2026-12-01T16:45:17Z",
+   "zeit": "2026-12-03T06:19:26Z",
    "ausland_quellen": 1,
    "laender": [
     "Schweiz"
    ],
-   "laender_einig": [
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
     "Schweiz"
    ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
    "zusammenfassung": [
-    "NZZ (Schweiz): DER ANDERE BLICK - Die Union braucht eine Strategie für die Zeit nach Schwarz-Rot"
+    "NZZ (Schweiz): MELDUNGEN SCHWEIZ - Fünf Jungparteien lehnen Wahl von Aeschi und Graber in den Bundesrat ab"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -164,68 +366,31 @@
      "quelle": "NZZ",
      "land": "Schweiz",
      "art": "privat",
-     "beteiligt": false,
-     "titel": "DER ANDERE BLICK - Die Union braucht eine Strategie für die Zeit nach Schwarz-Rot",
-     "link": "https://www.nzz.ch/der-andere-blick/die-union-braucht-eine-strategie-fuer-die-zeit-nach-schwarz-rot-ld.10079916",
+     "beteiligt": true,
+     "titel": "MELDUNGEN SCHWEIZ - Fünf Jungparteien lehnen Wahl von Aeschi und Graber in den Bundesrat ab",
+     "link": "https://www.nzz.ch/schweiz/schweiz-die-neuesten-meldungen-ld.10054175",
      "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Ford pone fin a la producción de coches en Alemania con el cierre de su fábrica en Colonia tras casi 100 años de historia",
-   "kurz": "El fabricante de automóviles estadounidense concluye en un exhaustivo análisis que no hay perspectivas rentables",
-   "link": "https://elpais.com/economia/2026-12-01/ford-pone-fin-a-la-produccion-de-coches-en-alemania-con-el-cierre-de-su-fabrica-en-colonia-tras-casi-100-anos-de-historia.html",
-   "sprache": "es",
-   "zeit": "2026-12-01T12:08:57Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Ford pone fin a la producción de coches en Alemania con el cierre de su fábrica en Colonia tras casi 100 años de historia"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Ford pone fin a la producción de coches en Alemania con el cierre de su fábrica en Colonia tras casi 100 años de historia",
-     "link": "https://elpais.com/economia/2026-12-01/ford-pone-fin-a-la-produccion-de-coches-en-alemania-con-el-cierre-de-su-fabrica-en-colonia-tras-casi-100-anos-de-historia.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Das Volksgruppengesetz ist eine Mogelpackung",
-   "kurz": "Wider die Selbstbeweihräucherung der österreichischen Bundesregierung rund um das Volksgruppengesetz 1976. Auch die aktuelle Novelle bringt keine Verbesserung",
-   "link": "https://www.derstandard.at/story/3000000351729/das-volksgruppengesetz-ist-eine-mogelpackung?ref=rss",
+   "titel": "Jobwechsel von Österreich nach Deutschland bringt mehr Einkommen",
+   "kurz": "Eine Studie der Rockwool Foundation Berlin zeigt: Wer fürs Arbeiten von Österreich nach Deutschland umzieht, verdient besser als jene, die daheim bleiben",
+   "link": "https://www.derstandard.at/story/3000000352166/jobwechsel-von-oesterreich-nach-deutschland-bringt-mehr-einkommen?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-01T06:00:00Z",
+   "zeit": "2026-12-03T06:00:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
    ],
-   "laender_einig": [
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
     "Österreich"
    ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Das Volksgruppengesetz ist eine Mogelpackung"
+    "Der Standard (Österreich): Jobwechsel von Österreich nach Deutschland bringt mehr Einkommen"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -238,170 +403,10 @@
      "quelle": "Der Standard",
      "land": "Österreich",
      "art": "privat",
-     "beteiligt": false,
-     "titel": "Das Volksgruppengesetz ist eine Mogelpackung",
-     "link": "https://www.derstandard.at/story/3000000351729/das-volksgruppengesetz-ist-eine-mogelpackung?ref=rss",
+     "beteiligt": true,
+     "titel": "Jobwechsel von Österreich nach Deutschland bringt mehr Einkommen",
+     "link": "https://www.derstandard.at/story/3000000352166/jobwechsel-von-oesterreich-nach-deutschland-bringt-mehr-einkommen?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "ICJ Myanmar Judgment: the question of genocidal intent and what it means for Israel",
-   "kurz": "Four cases currently before the ICJ concern allegations under the Genocide Convention: Ukraine v Russia; Nicaragua v Germany; Democratic Republic of Congo v…",
-   "link": "https://www.thehindu.com/news/international/icj-myanmar-judgment-the-question-of-genocidal-intent-and-what-it-means-for-israel/article71761506.ece",
-   "sprache": "en",
-   "zeit": "2026-12-01T00:09:19+05:30",
-   "ausland_quellen": 1,
-   "laender": [
-    "Indien"
-   ],
-   "laender_einig": [
-    "Indien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Israel",
-    "Russland",
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "The Hindu (Indien): ICJ Myanmar Judgment: the question of genocidal intent and what it means for Israel"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "The Hindu",
-     "land": "Indien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "ICJ Myanmar Judgment: the question of genocidal intent and what it means for Israel",
-     "link": "https://www.thehindu.com/news/international/icj-myanmar-judgment-the-question-of-genocidal-intent-and-what-it-means-for-israel/article71761506.ece",
-     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "German Chancellor Merz warns Ukraine against expanding the war with Russia",
-   "kurz": "German Chancellor Friedrich Merz on Monday urged Kyiv not to widen the conflict geographically following recent Ukrainian strikes on Russian vessels in the…",
-   "link": "https://www.france24.com/en/europe/20261130-german-chancellor-merz-warns-ukraine-against-expanding-the-war-with-russia",
-   "sprache": "en",
-   "zeit": "2026-11-30T21:39:44Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Russland",
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "France 24 (Frankreich): German Chancellor Merz warns Ukraine against expanding the war with Russia"
-   ],
-   "staatsnah": [
-    "France 24"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "France 24",
-     "land": "Frankreich",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "German Chancellor Merz warns Ukraine against expanding the war with Russia",
-     "link": "https://www.france24.com/en/europe/20261130-german-chancellor-merz-warns-ukraine-against-expanding-the-war-with-russia",
-     "eigentuemer": "staatlich (Frankreich)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Agenda de TV y streaming del miércoles: la final de Copa Argentina Boca - Platense y Barcelona - Atlético",
-   "kurz": "La definición en Santiago del Estero, liga española, Premier League, Copa Italia, Copa de Alemania, Brasileirão y Mundial de natación",
-   "link": "https://www.lanacion.com.ar/deportes/la-agenda-de-la-tv-y-streaming-del-miercoles-boca-vs-platense-en-la-final-de-la-copa-argentina-nid01122026/",
-   "sprache": "es",
-   "zeit": "2026-12-01T23:40:42Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Argentinien"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Argentinien"
-   ],
-   "zusammenfassung": [
-    "La Nación (Argentinien): Agenda de TV y streaming del miércoles: la final de Copa Argentina Boca - Platense y Barcelona - Atlético"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "La Nación",
-     "land": "Argentinien",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Agenda de TV y streaming del miércoles: la final de Copa Argentina Boca - Platense y Barcelona - Atlético",
-     "link": "https://www.lanacion.com.ar/deportes/la-agenda-de-la-tv-y-streaming-del-miercoles-boca-vs-platense-en-la-final-de-la-copa-argentina-nid01122026/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Implementation of Le Pen's Ukraine retreat could create 'domino effect' in Europe, analyst says",
-   "kurz": "FRANCE 24's Jennie Shin speaks with Tara Varma, Managing Director of the Strategic Foresight Programme at the German Marshall Fund, about the main French…",
-   "link": "https://www.france24.com/en/implementation-of-le-pen-s-ukraine-retreat-could-create-domino-effect-in-europe-analyst-says",
-   "sprache": "en",
-   "zeit": "2026-11-30T21:40:37Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Frankreich",
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "France 24 (Frankreich): Implementation of Le Pen's Ukraine retreat could create 'domino effect' in Europe, analyst says"
-   ],
-   "staatsnah": [
-    "France 24"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "France 24",
-     "land": "Frankreich",
-     "art": "staatsnah",
-     "beteiligt": true,
-     "titel": "Implementation of Le Pen's Ukraine retreat could create 'domino effect' in Europe, analyst says",
-     "link": "https://www.france24.com/en/implementation-of-le-pen-s-ukraine-retreat-could-create-domino-effect-in-europe-analyst-says",
-     "eigentuemer": "staatlich (Frankreich)",
      "zaehlt_nicht": ""
     }
    ]
@@ -1337,6 +1342,18 @@
    "keine_treffer": true
   },
   "Argentina Boca": {
+   "keine_treffer": true
+  },
+  "Laut Merz": {
+   "keine_treffer": true
+  },
+  "Alain Berset": {
+   "keine_treffer": true
+  },
+  "Taste Atlas": {
+   "keine_treffer": true
+  },
+  "Fünf Jungparteien": {
    "keine_treffer": true
   }
  }
