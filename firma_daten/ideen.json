@@ -2,7 +2,7 @@
  "erzeugt": "2026-12-01T23:59:08Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 71,
+ "anzahl": 69,
  "neu": 20,
  "ideen": [
   {
@@ -1931,75 +1931,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-11-26T15:25:14Z"
-  },
-  {
-   "id": "idee-b9eb1790",
-   "bereich": "ranking",
-   "titel": "Die längsten Auslegerbrücken der Welt",
-   "thema": "Eine Rangliste der größten Auslegerbrücken weltweit.",
-   "begruendung": "Der Trend 'Liste der größten Auslegerbrücken' ist Platz 4 der meistgelesenen Wikipedia-Seiten (de) und eignet sich für ein Ranking.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q185390 heißt 'anti-nuclear antibody', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Eine Rangliste der größten Auslegerbrücken weltweit."
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:38Z",
-   "recherche": [
-    {
-     "text": "Top 5: Das sind die längsten Brücken der Welt",
-     "status": "einzeln",
-     "datum": "2026-11-25",
-     "quellen": [
-      {
-       "quelle": "tag24.de",
-       "url": "https://www.tag24.de/ratgeber/rekorde/menschliche-rekorde/laengste-bruecke-der-welt-3324941",
-       "datum": "2026-11-25"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-03b30eb2",
-   "bereich": "ranking",
-   "titel": "Top-Filme: Indiens erfolgreichste Streifen",
-   "thema": "Eine Rangliste der umsatzstärksten indischen Filme.",
-   "begruendung": "Der Trend 'List of highest-grossing Indian films' ist Platz 6 der meistgelesenen Wikipedia-Seiten (en) und eignet sich für ein Ranking.",
-   "quelle": {
-    "name": "List of highest-grossing Indian films",
-    "typ": "trend",
-    "score": 78.8,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Thema nicht als Ranking darstellbar: The topic 'umsatzstärksten' (highest-grossing/revenue) cannot be expressed with the allowed nu",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Eine Rangliste der umsatzstärksten indischen Filme."
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-25T15:44:40Z",
-   "recherche": []
   }
  ]
 }
