@@ -1,10 +1,320 @@
 {
- "erzeugt": "2026-12-01T23:59:08Z",
+ "erzeugt": "2026-12-03T05:10:06Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 69,
- "neu": 20,
+ "anzahl": 70,
+ "neu": 11,
  "ideen": [
+  {
+   "id": "idee-52f43528",
+   "bereich": "ranking",
+   "titel": "Die größten Auslegerbrücken im Überblick",
+   "thema": "Größte Auslegerbrücken weltweit",
+   "begruendung": "Der Eintrag 'Liste der größten Auslegerbrücken' belegte Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-01 mit 32.036 Aufrufen.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12328 heißt 'Template: Location map Cyprus', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Größte Auslegerbrücken weltweit"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-03T05:09:27Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-16b0ab4e",
+   "bereich": "fakten",
+   "titel": "Wissen über Michael Caine",
+   "thema": "Fakten zu Leben und Werk von Michael Caine",
+   "begruendung": "Michael Caine erreichte Platz 1 der meistgelesenen Wikipedia-Seiten (de) und (en) am 2026-12-01 mit Hunderttausenden bzw. Millionen Aufrufen.",
+   "quelle": {
+    "name": "Michael Caine",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "reddit",
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten zu Leben und Werk von Michael Caine",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-03T05:09:27Z",
+   "recherche": [
+    {
+     "text": "„En iskall Michael Caine“ – ein eiskalter Michael Caine.",
+     "status": "einzeln",
+     "datum": "2026-12-02",
+     "quellen": [
+      {
+       "quelle": "tichyseinblick.de",
+       "url": "https://www.tichyseinblick.de/meinungen/michael-caine-nachruf",
+       "datum": "2026-12-02"
+      }
+     ]
+    },
+    {
+     "text": "Sir Michael Caine ist am 1. Dezember in London gestorben.",
+     "status": "einzeln",
+     "datum": "2026-12-02",
+     "quellen": [
+      {
+       "quelle": "tichyseinblick.de",
+       "url": "https://www.tichyseinblick.de/meinungen/michael-caine-nachruf",
+       "datum": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-ff2bb5a1",
+   "bereich": "fakten",
+   "titel": "Das Phänomen Alfa Romeo 2300",
+   "thema": "Fakten zum Automobil Alfa Romeo 2300",
+   "begruendung": "Der Eintrag 'Alfa Romeo 2300' war auf Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-01 mit 31.349 Aufrufen.",
+   "quelle": {
+    "name": "Alfa Romeo 2300",
+    "typ": "trend",
+    "score": 85.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten zum Automobil Alfa Romeo 2300",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-03T05:09:27Z"
+  },
+  {
+   "id": "idee-409cb03b",
+   "bereich": "fakten",
+   "titel": "Wer war Jaco Pastorius?",
+   "thema": "Fakten über den Musiker Jaco Pastorius",
+   "begruendung": "Der Eintrag 'Jaco Pastorius' belegte Platz 5 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-01 mit 29.725 Aufrufen.",
+   "quelle": {
+    "name": "Jaco Pastorius",
+    "typ": "trend",
+    "score": 81.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über den Musiker Jaco Pastorius",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-03T05:09:27Z"
+  },
+  {
+   "id": "idee-4e29f449",
+   "bereich": "story",
+   "titel": "Der Kampf um das beschlagnahmte Flugzeug",
+   "thema": "Die Sorge um den Verlust des eigenen Flugzeugs",
+   "begruendung": "Laut Google-Trends und CNN kämpft ein alaskischer Buschpilot, dessen Flugzeug über ein Sechserpack konfisziert wurde, weiter vor dem Supreme Court.",
+   "quelle": {
+    "name": "airplane",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Die Sorge um den Verlust des eigenen Flugzeugs",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-03T05:09:27Z"
+  },
+  {
+   "id": "idee-467b0f27",
+   "bereich": "story",
+   "titel": "Wenn der Flug im Chaos endet",
+   "thema": "Die Aufregung und Folgen von Zwischenfällen an Bord",
+   "begruendung": "Laut Google-Trends und BBC wurde eine Mutter aus Halifax zu 10 Monaten Gefängnis verurteilt, nachdem sie sich auf einem Tui-Flug entblößt hatte.",
+   "quelle": {
+    "name": "bound",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Die Aufregung und Folgen von Zwischenfällen an Bord",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-03T05:09:27Z"
+  },
+  {
+   "id": "idee-7301b590",
+   "bereich": "erklaer",
+   "titel": "Wie Anleger von Warren Buffett lernen können",
+   "thema": "Die Anlageprinzipien von Warren Buffett",
+   "begruendung": "Die Meldung 'Was Anleger von Warren Buffett lernen können' wurde von 2 Quellen (Tagesschau) bestätigt, zudem gab es enorme Abrufzahlen auf Wikipedia und Reddit.",
+   "quelle": {
+    "name": "Warren Buffett",
+    "typ": "trend",
+    "score": 99.2,
+    "quellen": [
+     "reddit",
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Anlageprinzipien von Warren Buffett"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-03T05:09:27Z"
+  },
+  {
+   "id": "idee-efef50f0",
+   "bereich": "erklaer",
+   "titel": "Wie funktioniert die J+S-Leiterausbildung?",
+   "thema": "Ablauf und Termine der J+S-Leiterausbildung Reiten",
+   "begruendung": "Das Thema 'reiten' verzeichnete Google-Trends in DE und stand in Verbindung mit der Ankündigung der J+S-Leiterausbildung Reiten 2027 laut TierWelt.",
+   "quelle": {
+    "name": "reiten",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Ablauf und Termine der J+S-Leiterausbildung Reiten"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-03T05:09:27Z"
+  },
+  {
+   "id": "idee-4b2bd2fa",
+   "bereich": "reportage",
+   "titel": "Deutsche Luftabwehr in Litauen sorgt für Spannungen",
+   "thema": "Reaktionen auf die deutsche Luftabwehr in Litauen",
+   "begruendung": "Die Meldung von DIE ZEIT besagt, dass Russland in der deutschen Luftabwehr in Litauen eine Provokation sieht, während das Thema in den Google-Trends in DE auftauchte.",
+   "quelle": {
+    "name": "panzerbrigade 45",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Reaktionen auf die deutsche Luftabwehr in Litauen",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-03T05:09:27Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-0a70df93",
+   "bereich": "reportage",
+   "titel": "Einsatzkräfte nach Explosion in Bremen alarmiert",
+   "thema": "Die nächtliche Explosion in der Bremer Neustadt",
+   "begruendung": "Laut buten un binnen riss eine Explosion Menschen in der Bremer Neustadt aus dem Schlaf, was zu Google-Trends in Deutschland führte.",
+   "quelle": {
+    "name": "explosion",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die nächtliche Explosion in der Bremer Neustadt",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-03T05:09:27Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-46c8532c",
+   "bereich": "reportage",
+   "titel": "Meldungen zu US-Anrufen an Russland",
+   "thema": "Internationale Reaktionen auf Luftangriffe in der Ukraine",
+   "begruendung": "MS NOW meldete, dass Russland US-Forderungen nach einem Stopp der Bombardements auf ukrainische Zivilisten zurückgewiesen hat, was Jared Kushner in die Trends brachte.",
+   "quelle": {
+    "name": "jared kushner",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Internationale Reaktionen auf Luftangriffe in der Ukraine",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-03T05:09:27Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-c098a7d1",
    "bereich": "ranking",
@@ -900,87 +1210,6 @@
    ]
   },
   {
-   "id": "idee-32737dee",
-   "bereich": "fakten",
-   "titel": "Fakten zum Ramayana Epos",
-   "thema": "Wissens-Fakten über das indische Epos Ramayana.",
-   "begruendung": "\"Ramayana: Part 1\" ist Platz 3 der meistgelesenen Wikipedia-Seiten (en).",
-   "quelle": {
-    "name": "Ramayana: Part 1",
-    "typ": "trend",
-    "score": 85.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissens-Fakten über das indische Epos Ramayana.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-29T14:21:27Z"
-  },
-  {
-   "id": "idee-cfe62aff",
-   "bereich": "fakten",
-   "titel": "Was ist die .xxx Domain?",
-   "thema": "Wissens-Fakten über die Internet-Top-Level-Domain .xxx.",
-   "begruendung": "\".xxx\" ist Platz 4 der meistgelesenen Wikipedia-Seiten (en).",
-   "quelle": {
-    "name": ".xxx",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissens-Fakten über die Internet-Top-Level-Domain .xxx.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-29T14:21:27Z"
-  },
-  {
-   "id": "idee-6dd07ce3",
-   "bereich": "fakten",
-   "titel": "Fakten zur Powerball Lotterie",
-   "thema": "Wissens-Fakten über die Powerball Lotterie.",
-   "begruendung": "\"powerball lottery\" ist Platz 4 der Google-Trends (US) mit über 1.000 Suchen.",
-   "quelle": {
-    "name": "powerball lottery",
-    "typ": "trend",
-    "score": 80.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissens-Fakten über die Powerball Lotterie.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-29T14:21:27Z"
-  },
-  {
    "id": "idee-05f8da51",
    "bereich": "story",
    "titel": "Die Sorge um die Rente",
@@ -1455,29 +1684,6 @@
    "erstellt": "2026-11-28T14:18:12Z"
   },
   {
-   "id": "idee-4ae051d3",
-   "bereich": "erklaer",
-   "titel": "NBA Cup Standings: So funktioniert's",
-   "thema": "Ein Erklärvideo zur Funktionsweise der NBA Cup Standings.",
-   "begruendung": "Der Trend 'nba cup standings' ist Platz 1 der Google-Trends (US) mit über 5.000 Suchen; Meldung: „NBA Cup Nov. 27: Live Scores, Standings & Clinching Scenarios“ (NBA.com).",
-   "quelle": {
-    "name": "nba cup standings",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Ein Erklärvideo zur Funktionsweise der NBA Cup Standings."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-28T14:18:12Z"
-  },
-  {
    "id": "idee-569b8f42",
    "bereich": "reportage",
    "titel": "Libyen: Russischer Konvoi dreht ab",
@@ -1496,84 +1702,6 @@
    "auftrag": {
     "art": "reportage",
     "thema": "Eine Reportage über die aktuelle Meldung zu einem russischen Militärkonvoi im Mittelmeer mit Kurs Libyen.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-28T14:18:12Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-b9855dd8",
-   "bereich": "reportage",
-   "titel": "US-Schiff im Golf von Oman deaktiviert",
-   "thema": "Eine Reportage über die Deaktivierung eines Schiffes im Golf von Oman durch die USA.",
-   "begruendung": "Die Meldung 'US disables ship in Gulf of Oman under Iran blockade' ist von 2 Quellen (Deutsche Welle (en)) bestätigt.",
-   "quelle": {
-    "name": "US disables ship in Gulf of Oman under Iran blockade",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Deutsche Welle (en)",
-     "Wikipedia · Al Jazeera"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine Reportage über die Deaktivierung eines Schiffes im Golf von Oman durch die USA.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-28T14:18:12Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-879953d8",
-   "bereich": "reportage",
-   "titel": "Norse Atlantic: Airline meldet Insolvenz an",
-   "thema": "Eine Reportage über den Insolvenzantrag der Airline Norse Atlantic aufgrund von Treibstoffkosten.",
-   "begruendung": "Die Meldung 'Airline Norse Atlantic files for bankruptcy, succumbing to aviation fuel costs' ist von 2 Quellen (Deutsche Welle (en)) bestätigt.",
-   "quelle": {
-    "name": "Airline Norse Atlantic files for bankruptcy, succumbing to aviation fuel costs",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Deutsche Welle (en)",
-     "Wikipedia · CNBC"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine Reportage über den Insolvenzantrag der Airline Norse Atlantic aufgrund von Treibstoffkosten.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-28T14:18:12Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-7ab1e95c",
-   "bereich": "reportage",
-   "titel": "Saudi-Arabien zerstört Houthi-Ziele",
-   "thema": "Eine Reportage über die Zerstörung von Houthi-Militärzielen in Saudi-Arabien.",
-   "begruendung": "Die Meldung 'Saudi Arabia says it has destroyed 50 Houthi military targets, including weapons depots, ballistic missile and drone launch sites, and…' ist von 2 Quellen (Wikipedia · AFP via AA) bestätigt.",
-   "quelle": {
-    "name": "Saudi Arabia says it has destroyed 50 Houthi military targets, including weapons depots, ballistic missile and drone launch sites, and…",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · AFP via AA",
-     "Wikipedia · NBC News"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine Reportage über die Zerstörung von Houthi-Militärzielen in Saudi-Arabien.",
     "sprache": "de"
    },
    "app_auftrag": true,
@@ -1726,29 +1854,6 @@
    "erstellt": "2026-11-27T15:12:41Z"
   },
   {
-   "id": "idee-0a5c05b0",
-   "bereich": "erklaer",
-   "titel": "Wie funktioniert ein Tankrabatt?",
-   "thema": "Erklärung der Funktionsweise eines Tankrabatts und seiner Auswirkungen auf Preise",
-   "begruendung": "Der Trend 'tankrabatt' ist Platz 2 der Google-Trends (DE) mit über 2.000 Suchen und einer Meldung über einen drohenden Preisschock für Autofahrer.",
-   "quelle": {
-    "name": "tankrabatt",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Erklärung der Funktionsweise eines Tankrabatts und seiner Auswirkungen auf Preise"
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-27T15:12:41Z"
-  },
-  {
    "id": "idee-ee081266",
    "bereich": "satire",
    "titel": "BSW: Der Drahtseilakt",
@@ -1873,58 +1978,6 @@
    "auftrag": {
     "art": "story",
     "wunsch": "Eine Alltagsgeschichte über die Herausforderung von Kalkablagerungen und mögliche Lösungen",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-26T15:25:14Z"
-  },
-  {
-   "id": "idee-86f001c4",
-   "bereich": "story",
-   "titel": "Wie es ist, sich ständig anpassen zu müssen",
-   "thema": "Eine Geschichte über die Notwendigkeit, sich immer wieder an neue Situationen anzupassen",
-   "begruendung": "Der Trend 'Chamäleon (2026)' ist auf Wikipedia (de) Platz 2 und inspiriert das Thema der Anpassungsfähigkeit.",
-   "quelle": {
-    "name": "Chamäleon (2026)",
-    "typ": "trend",
-    "score": 87.8,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Eine Geschichte über die Notwendigkeit, sich immer wieder an neue Situationen anzupassen",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-26T15:25:14Z"
-  },
-  {
-   "id": "idee-82dcecdc",
-   "bereich": "story",
-   "titel": "Die Aufregung vor einem großen Release",
-   "thema": "Eine Geschichte über die Vorfreude und Erwartungen vor der Veröffentlichung eines lang erwarteten Produkts",
-   "begruendung": "Der Trend 'Grand Theft Auto VI' ist auf Wikipedia (de) Platz 22 und (en) Platz 5, was auf große Erwartungen hindeutet.",
-   "quelle": {
-    "name": "Grand Theft Auto VI",
-    "typ": "trend",
-    "score": 89.1,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Eine Geschichte über die Vorfreude und Erwartungen vor der Veröffentlichung eines lang erwarteten Produkts",
     "stimmung": "auto",
     "sprache": "de",
     "laenge": "3min"
