@@ -2,7 +2,7 @@
  "erzeugt": "2026-12-03T05:10:06Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 70,
+ "anzahl": 67,
  "neu": 11,
  "ideen": [
   {
@@ -1878,112 +1878,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-11-27T15:12:41Z"
-  },
-  {
-   "id": "idee-dd1089db",
-   "bereich": "ranking",
-   "titel": "Die größten Auslegerbrücken der Welt",
-   "thema": "Eine Rangliste der größten Auslegerbrücken nach ihrer Spannweite",
-   "begruendung": "Der Trend 'Liste der größten Auslegerbrücken' ist auf Wikipedia (de) Platz 4 der meistgelesenen Seiten.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Thema nicht als Ranking darstellbar: The topic 'Eine Rangliste der größten Auslegerbrücken nach ihrer Spannweite' requires the prop",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Eine Rangliste der größten Auslegerbrücken nach ihrer Spannweite"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-26T15:24:59Z",
-   "recherche": [
-    {
-     "text": "Liste der größten Auslegerbrücken: 989.681 Abrufe",
-     "status": "einzeln",
-     "datum": "2026-11-16",
-     "quellen": [
-      {
-       "quelle": "severint.net",
-       "url": "https://www.severint.net/2026/11/16/auslegerbruecken-wikipedia-abrufe-raetsel-statistik/",
-       "datum": "2026-11-16"
-      }
-     ]
-    },
-    {
-     "text": "Die geheime Weltherrschaft der Auslegerbrücken wäre die vierte Möglichkeit.",
-     "status": "einzeln",
-     "datum": "2026-11-16",
-     "quellen": [
-      {
-       "quelle": "severint.net",
-       "url": "https://www.severint.net/2026/11/16/auslegerbruecken-wikipedia-abrufe-raetsel-statistik/",
-       "datum": "2026-11-16"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-6b025441",
-   "bereich": "ranking",
-   "titel": "Die größten Chamäleon-Arten der Welt",
-   "thema": "Eine Rangliste der größten bekannten Chamäleon-Arten nach ihrer Körpergröße",
-   "begruendung": "Der Trend 'Chamäleon (2026)' ist auf Wikipedia (de) Platz 2 der meistgelesenen Seiten.",
-   "quelle": {
-    "name": "Chamäleon (2026)",
-    "typ": "trend",
-    "score": 87.8,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Thema nicht als Ranking darstellbar: The topic 'chameleon species' cannot be directly represented as a single Wikidata class whose ",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Eine Rangliste der größten bekannten Chamäleon-Arten nach ihrer Körpergröße"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-26T15:25:14Z"
-  },
-  {
-   "id": "idee-83b0d2ba",
-   "bereich": "story",
-   "titel": "Der Kampf gegen Kalk im Alltag",
-   "thema": "Eine Alltagsgeschichte über die Herausforderung von Kalkablagerungen und mögliche Lösungen",
-   "begruendung": "Der Trend 'kalkbuster wasserhahn entkalker' ist auf Google-Trends (DE) Platz 5 und wird als 'Millionenidee'-Sieger erwähnt, was auf eine alltägliche Problemlösung hindeutet.",
-   "quelle": {
-    "name": "kalkbuster wasserhahn entkalker",
-    "typ": "trend",
-    "score": 73.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Eine Alltagsgeschichte über die Herausforderung von Kalkablagerungen und mögliche Lösungen",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-26T15:25:14Z"
   }
  ]
 }
