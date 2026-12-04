@@ -1,10 +1,8 @@
 {
- "erzeugt": "2026-12-04T04:45:25Z",
+ "erzeugt": "2026-12-04T15:17:33Z",
  "anzahl": 60,
- "bestaetigt": 11,
- "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
- ],
+ "bestaetigt": 12,
+ "hinweise": [],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
@@ -65,12 +63,12 @@
    ]
   },
   {
-   "titel": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
-   "kurz": "The Nvidia boss faced an intense grilling from US lawmakers over AI chip smuggling, his affair with an alleged Chinese spy and national security concerns.",
-   "link": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
+   "titel": "Five killed in explosives accident at Russian nuclear centre, officials say",
+   "kurz": "Officials say there is \"no threat to people or the environment\" after the incident at a key research facility in Sarov.",
+   "link": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-03T23:02:31Z",
+   "zeit": "2026-12-04T14:19:25Z",
    "status": "bestätigt",
    "n_quellen": 3,
    "unabhaengig_n": 3,
@@ -79,37 +77,37 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Watch: Key moments from Jensen Huang’s first public US Senate hearing",
-     "link": "https://www.bbc.co.uk/news/videos/c699ek1l3ge3o?at_medium=RSS&at_campaign=rss",
+     "titel": "What we know about deadly accident at Russian nuclear centre",
+     "link": "https://www.bbc.co.uk/news/videos/cqkgmkv87g0vo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Nvidia's Jensen Huang tells Senate of 'leakages' in chip supply chain",
-     "link": "https://www.dw.com/en/nvidia-s-jensen-huang-tells-senate-of-leakages-in-chip-supply-chain/a-80131631?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Explosion at Russian nuclear research center kills 5 employees",
+     "link": "https://www.dw.com/en/explosion-at-russian-nuclear-research-center-kills-5-employees/a-80138476?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "NPR",
-     "titel": "Nvidia CEO Jensen Huang testifies to Senate committee",
-     "link": "https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing",
-     "eigentuemer": "gehört NPR",
+     "quelle": "Wikipedia · NBC",
+     "titel": "Five people are killed in an accident at the All-Russian Scientific Research Institute of Experimental Physics nuclear facility in Sarov …",
+     "link": "https://www.nbcnews.com/world/russia/russian-nuclear-research-center-sarov-nizhny-novgorod-emergency-fire-rcna612771",
+     "eigentuemer": "gehört NBCUniversal und NBCUniversal Television Group",
      "gruppe": 2,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Exiled opposition leader Edmundo González returns to Venezuela",
-   "kurz": "He is seen by many as the rightful winner of disputed 2024 elections, which were claimed by Nicolás Maduro.",
-   "link": "https://www.bbc.co.uk/news/articles/c3702117kdj5o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-04T04:22:31Z",
+   "titel": "Chip-Schmuggel nach China: Wusste Nvidia-Chef Huang mehr?",
+   "kurz": "Chip-Schmuggel nach China: Wusste Nvidia-Chef Huang mehr?",
+   "link": "https://www.tagesschau.de/video/video-1694876.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T15:27:31+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -117,48 +115,17 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "Exiled opposition leader Edmundo González returns to Venezuela",
-     "link": "https://www.bbc.co.uk/news/articles/c3702117kdj5o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "quelle": "Tagesschau",
+     "titel": "Nvidia-Chef Huang räumt Wissen über Chip-Umleitung nach China ein",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/nvidia-chef-anhoerung-us-senat-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · The Straits Times",
-     "titel": "Venezuelan opposition leader and disputed president of Venezuela Edmundo González announces he is returning to Venezuela from exile in…",
-     "link": "https://www.straitstimes.com/world/europe/venezuelan-opposition-leader-gonzalez-returning-home-from-spain",
-     "eigentuemer": "gehört Singapore Press Holdings",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Norway ousts Nobel Peace Prize chair in rare move",
-   "kurz": "Defenders of the Nobel Peace Prize believe Jørgen Watne Frydnes's departure could call into question the committee's independence.",
-   "link": "https://www.bbc.co.uk/news/articles/cw987n7qrqnyo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-04T01:18:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Norway ousts Nobel Peace Prize chair in rare move",
-     "link": "https://www.bbc.co.uk/news/articles/cw987n7qrqnyo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Norway: Nobel Peace Prize chair set to be replaced",
-     "link": "https://www.dw.com/en/norway-nobel-peace-prize-chair-set-to-be-replaced/a-80137106?maca=en-rss-en-all-1573-xml-mrss",
+     "quelle": "Deutsche Welle",
+     "titel": "Trump rückt in Spionage-Affäre von Nvidia-Chef Huang ab",
+     "link": "https://www.dw.com/de/trump-rückt-in-spionage-affäre-von-nvidia-chef-huang-ab/a-80138043?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -166,9 +133,195 @@
    ]
   },
   {
-   "titel": "Senegal families mourn after more than 100 dead in migrant boat tragedy",
-   "kurz": "Families in Senegal tell the BBC of their grief after the overcrowded boat carrying migrants ran aground off the coast of Mauritania.",
-   "link": "https://www.bbc.co.uk/news/videos/cqx2wgrjzeejo?at_medium=RSS&at_campaign=rss",
+   "titel": "Grimm-Benne in Sachsen-Anhalt: \"AfD-Ministerpräsident ist verhinderbar\"",
+   "kurz": "Ihr Ziel: eine AfD-Regierung stoppen. Petra Grimm-Benne will Ministerpräsidentin in Sachsen-Anhalt werden. Die gemeinsame Kandidatin von SPD und Grünen wirbt…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-grimm-benne-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T14:55:14+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "11KM: Wird Ulrich Siegmund Ministerpräsident in Sachsen-Anhalt?",
+     "link": "https://www.tagesschau.de/multimedia/podcast/11km/podcast-11km-sachsen-anhalt-siegmund-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Sachsen-Anhalt: Verhelfen BSW- und CDU-Politiker der AfD zur Macht?",
+     "link": "https://www.dw.com/de/sachsen-anhalt-verhelfen-bsw-und-cdu-politiker-der-afd-zur-macht/a-80072605?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Fünf Tote bei Unfall und Feuer auf Gelände von russischer Atomanlage",
+   "kurz": "Bei einem Unfall und einem anschließenden Brand auf dem Gelände des russischen Atomforschungszentrums Sarow sind nach Behördenangaben fünf Menschen ums Leben…",
+   "link": "https://www.tagesschau.de/ausland/europa/zwischenfall-russland-atomanlage-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T13:18:49+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Fünf Tote bei Unfall und Feuer auf Gelände von russischer Atomanlage",
+     "link": "https://www.tagesschau.de/ausland/europa/zwischenfall-russland-atomanlage-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Tote bei Unfall im russischen Atom-Institut Sarow",
+     "link": "https://www.dw.com/de/tote-bei-unfall-im-russischen-atom-institut-sarow/a-80139465?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Indonesia: Over 60 killed in Papua region riots",
+   "kurz": "The death of a Papuan student and injuries to several others in an attack on a university residence in Kendari on Sulawesi island triggered riots in Papua and…",
+   "link": "https://www.dw.com/en/indonesia-over-60-killed-in-papua-region-riots/a-80138282?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:11:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Indonesia: Over 60 killed in Papua region riots",
+     "link": "https://www.dw.com/en/indonesia-over-60-killed-in-papua-region-riots/a-80138282?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "The toll from the unrest in Jayapura and Paniai Regency in Indonesia 's Papua region increases to 62 people killed and 69 more injured.",
+     "link": "https://www.aljazeera.com/news/2026/12/4/indonesian-police-report-at-least-62-people-killed-in-papua-unrest",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nach zwei Jahren Exil: Oppositionspolitiker González in Venezuela",
+   "kurz": "Mehrere Länder sahen ihn als Wahlsieger von 2024: Edmundo González Urrutia. Doch statt des Amtes als Staatspräsident Venezuelas drohte ihm Gefängnis. Nun ist…",
+   "link": "https://www.tagesschau.de/ausland/amerika/rueckkehr-gonzales-venezuela-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T10:29:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Nach zwei Jahren Exil: Oppositionspolitiker González in Venezuela",
+     "link": "https://www.tagesschau.de/ausland/amerika/rueckkehr-gonzales-venezuela-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Venezuelas Oppositioneller González kehrt aus Exil zurück",
+     "link": "https://www.dw.com/de/venezuelas-oppositioneller-gonzález-kehrt-aus-exil-zurück/a-80139133?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Watch: Key moments from Jensen Huang’s first public US Senate hearing",
+   "kurz": "The Nvidia CEO was pressed over reports of the company's chips being diverted to China and what he know about Alice Huang, the suspected Chinese spy.",
+   "link": "https://www.bbc.co.uk/news/videos/c699ek1l3ge3o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-04T06:42:37-05:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "What we learned from Jensen Huang's tense Senate hearing",
+     "link": "https://www.bbc.co.uk/news/videos/cmwy0w15jwe9o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Sen. Chris Van Hollen on Jensen Huang's Senate testimony and the lingering questions",
+     "link": "https://www.npr.org/2026/12/04/nx-s1-6063602/former-fbi-official-on-jensen-huangs-senate-testimony-and-the-lingering-questions",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Norway: Nobel Peace Prize chair set to be replaced",
+   "kurz": "A rare shake-up on the Nobel Peace Prize committee has drawn scrutiny just days before the award ceremony in Oslo. Donald Trump, who says he deserves the…",
+   "link": "https://www.dw.com/en/norway-nobel-peace-prize-chair-set-to-be-replaced/a-80137106?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-04T02:12:34-05:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Norway: Nobel Peace Prize chair set to be replaced",
+     "link": "https://www.dw.com/en/norway-nobel-peace-prize-chair-set-to-be-replaced/a-80137106?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Head of Nobel Peace Prize committee won't get second term in rare move",
+     "link": "https://www.npr.org/2026/12/04/nx-s1-6064747/head-nobel-peace-prize-ousted",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "What we know about the Senegal migrant boat tragedy",
+   "kurz": "More than 100 people are feared to have died after an overcrowded boat carrying migrants from Senegal ran aground.",
+   "link": "https://www.bbc.co.uk/news/videos/c8752xd211k3o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
    "zeit": "2026-12-03T16:26:47Z",
@@ -191,37 +344,6 @@
      "titel": "The International Organization for Migration reports that more than 100 migrants are presumed dead during a boat journey from Senegal to…",
      "link": "https://www.afp.com/en/more-100-feared-dead-migrant-boat-mauritania",
      "eigentuemer": "gehört Agence France-Presse",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "What did North Korea's Kim get out of China state visit with Xi?",
-   "kurz": "A rare state-level visit for a North Korean leader to Beijing this week came as Pyongyang is balancing its ties between China and Russia, while building up…",
-   "link": "https://www.dw.com/en/what-did-north-korea-s-kim-get-out-of-china-state-visit-with-xi/a-80129915?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-03T14:39:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "What did North Korea's Kim get out of China state visit with Xi?",
-     "link": "https://www.dw.com/en/what-did-north-korea-s-kim-get-out-of-china-state-visit-with-xi/a-80129915?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "North Korean leader Kim Jong Un arrives in Beijing by his Taeyangho armoured train in his first state visit to China . The visit will…",
-     "link": "https://apnews.com/article/north-korea-china-kim-xi-nuclear-4ec84e064fa0fd7c1f359a50ef844c95",
-     "eigentuemer": "gehört The Associated Press",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -259,37 +381,6 @@
    ]
   },
   {
-   "titel": "Botswana investigates deaths of over 40 elephants after water pump failure",
-   "kurz": "Botswana is home to the world's largest elephant population, with more than 130,000 animals.",
-   "link": "https://www.bbc.co.uk/news/articles/cmx2905gy18qo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-03T13:56:25Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Botswana investigates deaths of over 40 elephants after water pump failure",
-     "link": "https://www.bbc.co.uk/news/articles/cmx2905gy18qo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "Botswana 's government reports that at least 41 elephants have died in the Central Kalahari Game Reserve , potentially from prolonged water…",
-     "link": "https://www.afp.com/en/forty-one-elephants-die-suspected-thirst-botswana",
-     "eigentuemer": "gehört Agence France-Presse",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Nepal erklärt Tausende Vermisste nach Flutkatastrophe im August für tot",
    "kurz": "Monatelang wurde nach der verheerenden Sturzflut in Nepal nach Vermissten gesucht. Nun hat die Regierung Gesetze geändert, um Tausende von ihnen offiziell für…",
    "link": "https://www.tagesschau.de/ausland/asien/nepal-sturzflut-vermisste-fuer-tot-erklaert-100.html",
@@ -321,65 +412,231 @@
    ]
   },
   {
-   "titel": "Nepal confirms thousands more deaths from August floods",
-   "kurz": "Grieving families of around 4,000 victims previously listed as missing will no longer be stuck in legal limbo.",
-   "link": "https://www.bbc.co.uk/news/articles/crvg2xldnkk8o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-03T09:28:18Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "itv.com"
-   ],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Nepal confirms thousands more deaths from August floods",
-     "link": "https://www.bbc.co.uk/news/articles/crvg2xldnkk8o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · ITV",
-     "titel": "The government of Nepal officially declares 3,915 people who went missing during the floods in August (consisting of 3,292 Nepalis and 623…",
-     "link": "https://www.itv.com/news/2026-12-03/thousands-missing-in-nepals-august-inundation-declared-dead-by-authorities",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Pläne der Bundesregierung - Milliarden für deutsche Weltraumbewaffnung",
-   "kurz": "Die Bundesregierung will im Eiltempo Offensivwaffen für den Weltraum beschaffen. Vertrauliche Papiere zeigen, wie wichtig das Deutsche Luft- und…",
-   "link": "https://www.tagesschau.de/investigativ/ndr-wdr/weltraum-waffen-bundesregierung-100.html",
+   "titel": "EU-Kommission wirft Russland Propaganda vor",
+   "kurz": "EU-Kommission wirft Russland Propaganda vor",
+   "link": "https://www.tagesschau.de/video/video-1695154.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-03T08:54:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
+   "zeit": "2026-12-04T16:08:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Pläne der Bundesregierung - Milliarden für deutsche Weltraumbewaffnung",
-     "link": "https://www.tagesschau.de/investigativ/ndr-wdr/weltraum-waffen-bundesregierung-100.html",
+     "titel": "EU-Kommission wirft Russland Propaganda vor",
+     "link": "https://www.tagesschau.de/video/video-1695154.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
-    },
+    }
+   ]
+  },
+  {
+   "titel": "Droht dem Bitcoin jetzt der Crash?",
+   "kurz": "Der Bitcoin bleibt auch nach dem jüngsten heftigen Kursrutsch unter Druck. Risiken bei der Datenverschlüsselung sorgen für viel Verunsicherung. Sind…",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/bitcoin-absturz-verschluesselung-kryptografie-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T15:57:25+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Droht dem Bitcoin jetzt der Crash?",
+     "link": "https://www.tagesschau.de/wirtschaft/finanzen/bitcoin-absturz-verschluesselung-kryptografie-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nawrath holt erstes Saisonpodest",
+   "kurz": "Philipp Nawrath ist im Biathlon-Sprint in Hochfilzen aufs Podest gelaufen. Der Allgäuer musste sich nur dem Norweger Einar Hedegart geschlagen geben.",
+   "link": "https://www.sportschau.de/wintersport/biathlon/nawrath-holt-erstes-saisonpodest,biathlon-sprint-maenner-112.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T15:54:21+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Nawrath holt erstes Saisonpodest",
+     "link": "https://www.sportschau.de/wintersport/biathlon/nawrath-holt-erstes-saisonpodest,biathlon-sprint-maenner-112.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Innenminister fassen Beschlüsse zu Drohnenabwehr und Schutzräumen",
+   "kurz": "Bund und Länder sollen künftig bei der Drohnenabwehr zusammenarbeiten. Das beschlossen die Innenminister auf ihrer Herbsttagung. Uneinig blieben sie hingegen…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/beschluesse-innenministerkonferenz-hamburg-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T15:41:17+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Innenminister fassen Beschlüsse zu Drohnenabwehr und Schutzräumen",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/beschluesse-innenministerkonferenz-hamburg-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Michael Strempel, ARD Paris, zu den Beratungen in Paris über schärfere Maßnahmen gegen russische Schattenflotte",
+   "kurz": "Michael Strempel, ARD Paris, zu den Beratungen in Paris über schärfere Maßnahmen gegen russische Schattenflotte",
+   "link": "https://www.tagesschau.de/video/video-1695134.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T15:40:14+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Sanktionen gegen Russische Schattenflotte sollen ausgeweitet werden",
+     "link": "https://www.tagesschau.de/ausland/europa/europaeische-sanktionen-gegen-russlands-schattenflotte-ausgeweitet-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+   "kurz": "The US president called chips \"the most powerful weapon in the world\" and said Huang must be protected.",
+   "link": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-04T15:08:12Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+     "link": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "EU zahlt Ukraine weitere Hilfsgelder",
+   "kurz": "Die Ukraine kann bei der Verteidigung gegen Russland weiter auf Unterstützung aus Europa setzen. Neben Geld aus der EU kommen aus Deutschland neue…",
+   "link": "https://www.tagesschau.de/ausland/europa/ukraine-krieg-eu-hilfen-iris-t-raketen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T15:07:24+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "EU zahlt Ukraine weitere Hilfsgelder",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-krieg-eu-hilfen-iris-t-raketen-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Satelliten-Krieg? Was Weltall-Waffen können",
+   "kurz": "USA, Russland, China und jetzt auch Deutschland: Immer mehr Länder wollen im Weltraum aufrüsten. Warum Satelliten die Hauptziele sind und wie die Waffen sich…",
+   "link": "https://www.dw.com/de/satelliten-krieg-was-weltall-waffen-können/a-80142489?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-04T15:03:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
     {
      "quelle": "Deutsche Welle",
-     "titel": "Deutschland plant Milliarden für Weltraumwaffen",
-     "link": "https://www.dw.com/de/deutschland-plant-milliarden-für-weltraumwaffen/a-80125948?maca=de-rss-de-all-1119-xml-mrss",
+     "titel": "Satelliten-Krieg? Was Weltall-Waffen können",
+     "link": "https://www.dw.com/de/satelliten-krieg-was-weltall-waffen-können/a-80142489?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Surprise 6,000 fall in US jobs in November ahead of Fed rate decision",
+   "kurz": "Economists had expected the economy to add 90,000 in the month.",
+   "link": "https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-04T14:59:42Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Surprise 6,000 fall in US jobs in November ahead of Fed rate decision",
+     "link": "https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Botswana Star diamond set for world tour before it is cut up and auctioned",
+   "kurz": "The 1,098-carat diamond was formed more than 100 miles beneath the Earth's surface and is one of the world's largest.",
+   "link": "https://www.bbc.co.uk/news/articles/c6j4rlg0ln0jo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-04T14:55:25Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Botswana Star diamond set for world tour before it is cut up and auctioned",
+     "link": "https://www.bbc.co.uk/news/articles/c6j4rlg0ln0jo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
@@ -387,10 +644,10 @@
   {
    "titel": "tagesschau in 100 Sekunden",
    "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1694884.html",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1695112.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-04T05:25:55+01:00",
+   "zeit": "2026-12-04T14:48:24+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -400,7 +657,7 @@
     {
      "quelle": "Tagesschau",
      "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1694884.html",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1695112.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -408,472 +665,12 @@
    ]
   },
   {
-   "titel": "Sachsen-Anhalt: AfD übernimmt Vorsitz im Verfassungsschutz-Kontrollgremium",
-   "kurz": "Vertreter der AfD sitzen nun im Gremium, das die Arbeit der Behörde kontrolliert, die ihren eigenen Landesverband beobachtet. Die AfD wird in Sachsen-Anhalt…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/kontrollgremium-sachsenanhalt-afd-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-04T05:15:18+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Sachsen-Anhalt: AfD übernimmt Vorsitz im Verfassungsschutz-Kontrollgremium",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/kontrollgremium-sachsenanhalt-afd-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ex-husband and in-laws of HK influencer Abby Choi found guilty of murder",
-   "kurz": "The case sent shockwaves through Hong Kong due to Choi's prominence and the grisly nature of her death.",
-   "link": "https://www.bbc.co.uk/news/articles/ckm2my74gn6ro?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-04T04:38:48Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Ex-husband and in-laws of HK influencer Abby Choi found guilty of murder",
-     "link": "https://www.bbc.co.uk/news/articles/ckm2my74gn6ro?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US 'concerned' by reported plans to fund BBC with streaming service fee",
-   "kurz": "The UK government has not confirmed recent speculation around extra charges for streaming customers who do not watch live TV or use iPlayer.",
-   "link": "https://www.bbc.co.uk/news/articles/cm5y1526nr29o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-04T03:39:36Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "US 'concerned' by reported plans to fund BBC with streaming service fee",
-     "link": "https://www.bbc.co.uk/news/articles/cm5y1526nr29o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Guatemala unveils discovery of rare intact Maya royal tombs",
-   "kurz": "Two Maya royal tombs have been found intact beneath an ancient palace in Guatemala. The discovery offers a rare glimpse into the lives of rulers in a city that…",
-   "link": "https://www.dw.com/en/guatemala-unveils-discovery-of-rare-intact-maya-royal-tombs/a-80137286?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-04T03:32:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Guatemala unveils discovery of rare intact Maya royal tombs",
-     "link": "https://www.dw.com/en/guatemala-unveils-discovery-of-rare-intact-maya-royal-tombs/a-80137286?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Internationale Truppe in Gaza kurz vor erstem Einsatz",
-   "kurz": "Nach mehr als einem Jahr Vorbereitung soll die internationale Stabilisierungstruppe für den Gazastreifen nun erstmals ins Einsatzgebiet einrücken. Und…",
-   "link": "https://www.tagesschau.de/ausland/asien/gaza-internationale-friedenstruppe-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-04T03:22:35+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Internationale Truppe in Gaza kurz vor erstem Einsatz",
-     "link": "https://www.tagesschau.de/ausland/asien/gaza-internationale-friedenstruppe-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Number of billionaires hits record high, banking giant says",
-   "kurz": "The combined wealth of the world's billionaires now totals almost $20tn, according to Swiss bank UBS.",
-   "link": "https://www.bbc.co.uk/news/articles/cm742wxl49p1o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-04T01:51:56Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Number of billionaires hits record high, banking giant says",
-     "link": "https://www.bbc.co.uk/news/articles/cm742wxl49p1o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Carney abandons 2030 climate target as his major projects bill advances",
-   "kurz": "Carney says previous climate goals don't meet current challenges facing Canada, while Bill C-39, which speeds major projects approvals, clears a key House of…",
-   "link": "https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-04T01:41:18Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Carney abandons 2030 climate target as his major projects bill advances",
-     "link": "https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Australian grocery giant Woolworths misled customers with fake discounts, court rules",
-   "kurz": "Australia's supermarket duopoly have come under increasing scrutiny over alleged price gouging and anti-competitive practices.",
-   "link": "https://www.bbc.co.uk/news/articles/ckgj3wdp62glo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-04T00:22:08Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Australian grocery giant Woolworths misled customers with fake discounts, court rules",
-     "link": "https://www.bbc.co.uk/news/articles/ckgj3wdp62glo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "New York City to ban fast e-bikes after fatal crashes",
-   "kurz": "New York City voted to ban the use of the fastest e-bikes on the market, after 19 people have died in the city so far this year in accidents involving electric…",
-   "link": "https://www.bbc.co.uk/news/articles/c3rrgnj48p05o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-04T00:19:25Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "New York City to ban fast e-bikes after fatal crashes",
-     "link": "https://www.bbc.co.uk/news/articles/c3rrgnj48p05o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Grace Tame says Murdoch nephew's resignation after rape comments is 'vindication'",
-   "kurz": "Matt Handbury admitted he said Tame was \"looking to be raped again\" because of the way she was dressed.",
-   "link": "https://www.bbc.co.uk/news/articles/cr15e0g0gwggo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-03T23:15:32Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Grace Tame says Murdoch nephew's resignation after rape comments is 'vindication'",
-     "link": "https://www.bbc.co.uk/news/articles/cr15e0g0gwggo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "No, the Taliban didn't ban the use of women's names - but it's complicated",
-   "kurz": "A claim that women's names had been banned in hospitals in a northern province recently went viral.",
-   "link": "https://www.bbc.co.uk/news/articles/ckdd1g9135d3o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-03T22:59:13Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "No, the Taliban didn't ban the use of women's names - but it's complicated",
-     "link": "https://www.bbc.co.uk/news/articles/ckdd1g9135d3o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bundeskriminalamt warnt vor Gewaltbereitschaft von türkeistämmigen Mafiabanden",
-   "kurz": "Bundeskriminalamt warnt vor Gewaltbereitschaft von türkeistämmigen Mafiabanden",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1694864.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T22:47:22+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Bundeskriminalamt warnt vor Gewaltbereitschaft von türkeistämmigen Mafiabanden",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1694864.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Jörg Diehl, Leiter Recherchekooperation NDR/WDR/Süddeutsche Zeitung, zur Recherche zu türkeistämmigen Gruppierungen",
-   "kurz": "Jörg Diehl, Leiter Recherchekooperation NDR/WDR/Süddeutsche Zeitung, zur Recherche zu türkeistämmigen Gruppierungen",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1694866.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T22:47:21+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Jörg Diehl, Leiter Recherchekooperation NDR/WDR/Süddeutsche Zeitung, zur Recherche zu türkeistämmigen Gruppierungen",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1694866.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Reaktionen nach Drohnen-Einschlag unmittelbar vor der deutschen Botschaft in Kiew",
-   "kurz": "Reaktionen nach Drohnen-Einschlag unmittelbar vor der deutschen Botschaft in Kiew",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1694860.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T22:43:28+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Reaktionen nach Drohnen-Einschlag unmittelbar vor der deutschen Botschaft in Kiew",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1694860.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ellen Ehni, WDR, mit dem aktuellen DeutschlandTrend",
-   "kurz": "Ellen Ehni, WDR, mit dem aktuellen DeutschlandTrend",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1694856.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T22:41:39+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ellen Ehni, WDR, mit dem aktuellen DeutschlandTrend",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1694856.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Regierung will noch vor Weihnachten Gesetzentwurf zur Rentenreform ins Kabinett bringen",
-   "kurz": "Regierung will noch vor Weihnachten Gesetzentwurf zur Rentenreform ins Kabinett bringen",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1694848.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T22:36:54+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Regierung will noch vor Weihnachten Gesetzentwurf zur Rentenreform ins Kabinett bringen",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1694848.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sachsen-Anhalt: SPD und Grüne wollen Grimm-Benne als Ministerpräsidentin",
-   "kurz": "Kommende Woche entscheidet sich, wer Sachsen-Anhalt künftig regiert. SPD und Grüne haben sich auf eine weitere Kandidatin geeinigt. Laut ARD-Hauptstadtstudio…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-wahl-ministerpraesidenten-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T22:36:14+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "SPD und Grüne schlagen gemeinsame Kandidatin für Ministerpräsidentenwahl in Sachsen-Anhalt vor",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1694850.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Angriffe auf Kiew am Tag: \"Das hat ein Ziel: Panik auszulösen\"",
-   "kurz": "Russland attackiert Kiew zunehmend am Tag. Experten sehen darin eine neue Eskalationsstufe und den Versuch, Panik zu verbreiten. Das könnte mit ausbleibenden…",
-   "link": "https://www.tagesschau.de/ausland/europa/angriffe-ukraine-144.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T21:41:25+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Angriffe auf Kiew am Tag: \"Das hat ein Ziel: Panik auszulösen\"",
-     "link": "https://www.tagesschau.de/ausland/europa/angriffe-ukraine-144.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nvidia-Chef Huang räumt Wissen über Chip-Umleitung nach China ein",
-   "kurz": "Es klingt wie ein James-Bond-Film: Geld, Macht und eine Affäre mit einer Spionin. Vor dem US-Senat räumte Nvidia-Chef Huang ein, dass seine Chips illegal nach…",
-   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/nvidia-chef-anhoerung-us-senat-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T21:10:25+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nvidia-Chef Huang räumt Wissen über Chip-Umleitung nach China ein",
-     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/nvidia-chef-anhoerung-us-senat-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau mit Gebärdensprache",
-   "kurz": "tagesschau mit Gebärdensprache",
-   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12408.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T20:54:44+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau mit Gebärdensprache",
-     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12408.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"Streaming-Kampf\" zwischen Indien und Pakistan",
-   "kurz": "Indien und Pakistan verbieten sich gegenseitig, Filme und Serien des jeweils anderen Landes über Streaming-Dienste auszustrahlen.",
-   "link": "https://www.dw.com/de/streaming-kampf-zwischen-indien-und-pakistan/a-80125952?maca=de-rss-de-all-1119-xml-mrss",
+   "titel": "Der Traum vom ewigen Leben: Was Walt Disney damit zu tun hat",
+   "kurz": "Walt Disney wurde vor 125 Jahren geboren und starb mit 65. Bis heute hält sich die Legende, sein Körper sei nach dem Tod eingefroren worden. Warum dieser…",
+   "link": "https://www.dw.com/de/der-traum-vom-ewigen-leben-was-walt-disney-damit-zu-tun-hat/a-80132860?maca=de-rss-de-all-1119-xml-mrss",
    "quelle": "Deutsche Welle",
    "sprache": "de",
-   "zeit": "2026-12-03T20:52:00Z",
+   "zeit": "2026-12-04T14:48:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -882,8 +679,8 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle",
-     "titel": "\"Streaming-Kampf\" zwischen Indien und Pakistan",
-     "link": "https://www.dw.com/de/streaming-kampf-zwischen-indien-und-pakistan/a-80125952?maca=de-rss-de-all-1119-xml-mrss",
+     "titel": "Der Traum vom ewigen Leben: Was Walt Disney damit zu tun hat",
+     "link": "https://www.dw.com/de/der-traum-vom-ewigen-leben-was-walt-disney-damit-zu-tun-hat/a-80132860?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -891,12 +688,58 @@
    ]
   },
   {
-   "titel": "Billionaire numbers and wealth on rise, Swiss bank finds",
-   "kurz": "More than 3,000 billionaires have been recorded for the first time ever, a report found. They hold nearly $20 trillion in wealth, and global financial…",
-   "link": "https://www.dw.com/en/billionaire-numbers-and-wealth-on-rise-swiss-bank-finds/a-80136557?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "OECD warnt vor KI-Risiken für Weltwirtschaft",
+   "kurz": "Künstlichen Intelligenz berge erhebliche Risiken und könne \"realen Schaden\" anrichten, warnt die Industrieländer-Organisation OECD - auch wenn sie gleichzeitig…",
+   "link": "https://www.tagesschau.de/wirtschaft/konjunktur/oecd-konjunkturprognose-ki-gefahr-weltwirtschaft-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T14:46:29+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "OECD warnt vor KI-Risiken für Weltwirtschaft",
+     "link": "https://www.tagesschau.de/wirtschaft/konjunktur/oecd-konjunkturprognose-ki-gefahr-weltwirtschaft-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Chanukka-Leuchter in Berlin, Steingut-Ausstellung, Retrospektive Takashi Murakami",
+   "kurz": "Chanukka-Leuchter in Berlin, Steingut-Ausstellung, Retrospektive Takashi Murakami",
+   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10606.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T14:45:42+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Chanukka-Leuchter in Berlin, Steingut-Ausstellung, Retrospektive Takashi Murakami",
+     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10606.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Sweden forms new government under Prime Minister Ulf Kristersson",
+   "kurz": "Sweden's Ulf Kristersson has begun his second term as prime minister, leading a four-party minority government after months of negotiations. Supporting Ukraine…",
+   "link": "https://www.dw.com/en/sweden-forms-new-government-under-prime-minister-ulf-kristersson/a-80142310?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-03T20:28:00Z",
+   "zeit": "2026-12-04T14:43:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -905,8 +748,8 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Billionaire numbers and wealth on rise, Swiss bank finds",
-     "link": "https://www.dw.com/en/billionaire-numbers-and-wealth-on-rise-swiss-bank-finds/a-80136557?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Sweden forms new government under Prime Minister Ulf Kristersson",
+     "link": "https://www.dw.com/en/sweden-forms-new-government-under-prime-minister-ulf-kristersson/a-80142310?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -914,12 +757,35 @@
    ]
   },
   {
-   "titel": "Chipherstellung: EU alarmiert über US-\"Zwang\" zu Exportbeschränkungen",
-   "kurz": "Ein US-Gesetz könnte Europas Rolle in der globalen Chipindustrie unter Druck setzen: Washington will Export und Wartung europäischer Produkte kontrollieren…",
-   "link": "https://www.tagesschau.de/ausland/europa/eu-chiphersteller-usa-100.html",
+   "titel": "Neue Stromtrasse: \"Ultranet\" in Deutschland in Betrieb",
+   "kurz": "Wichtiger Schritt für die Energiewende: Die neue Stromleitung Ultranet soll den Transport erneuerbarer Energie zwischen Nord- und Süddeutschland verbessern…",
+   "link": "https://www.dw.com/de/neue-stromtrasse-ultranet-in-deutschland-in-betrieb/a-80142046?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-04T14:36:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Neue Stromtrasse: \"Ultranet\" in Deutschland in Betrieb",
+     "link": "https://www.dw.com/de/neue-stromtrasse-ultranet-in-deutschland-in-betrieb/a-80142046?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Marktbericht: Anthropic steigt in den Nasdaq 100 auf",
+   "kurz": "Mit Anthropic steigt nach SpaceX ein weiterer Tech-Riese in den US-Auswahlindex Nasdaq 100 auf. OpenAI ist auf dem Sprung, musste aber zuletzt Rückschläge…",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/mb-mittag-anthropic-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-03T20:26:00+01:00",
+   "zeit": "2026-12-04T14:26:01+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -928,8 +794,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Chipherstellung: EU alarmiert über US-\"Zwang\" zu Exportbeschränkungen",
-     "link": "https://www.tagesschau.de/ausland/europa/eu-chiphersteller-usa-100.html",
+     "titel": "Marktbericht: Anthropic steigt in den Nasdaq 100 auf",
+     "link": "https://www.tagesschau.de/wirtschaft/finanzen/mb-mittag-anthropic-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -937,12 +803,35 @@
    ]
   },
   {
-   "titel": "Gesundheitsminister Linnemann macht Vorstoß zu Sieben-Tage-Garantie für Facharzttermine",
-   "kurz": "Gesundheitsminister Linnemann macht Vorstoß zu Sieben-Tage-Garantie für Facharzttermine",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1694772.html",
+   "titel": "Gündogan, Götze, Özil: Fußballprofis wollen bei der FIFA mitreden",
+   "kurz": "Ein neuer Spielerrat will in der FIFA mitentscheiden und fordert zwei Sitze im FIFA-Rat, mit echtem Stimmrecht. Der Vorstoß kommt kurz vor der…",
+   "link": "https://www.dw.com/de/gündogan-götze-özil-fußballprofis-wollen-bei-der-fifa-mitreden/a-80141407?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-04T14:06:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Gündogan, Götze, Özil: Fußballprofis wollen bei der FIFA mitreden",
+     "link": "https://www.dw.com/de/gündogan-götze-özil-fußballprofis-wollen-bei-der-fifa-mitreden/a-80141407?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Koalition einigt sich auf Änderungen an Pflegereform",
+   "kurz": "Die Pflegeversicherung ist in der Krise - und die Regierung sucht nach Lösungen. Nach Protesten gegen erste Sparpläne haben die Fraktionen nachgebessert: Die…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/koalition-aenderungen-pflegereform-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-03T20:21:11+01:00",
+   "zeit": "2026-12-04T13:45:29+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -951,8 +840,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Regierung plant \"Sieben-Tage-Garantie\" für Facharzttermine",
-     "link": "https://www.tagesschau.de/inland/gesundheitsministerium-facharzt-termin-garantie-100.html",
+     "titel": "Koalition einigt sich auf Änderungen an Pflegereform",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/koalition-aenderungen-pflegereform-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -960,12 +849,12 @@
    ]
   },
   {
-   "titel": "tagesschau 20:00 Uhr",
-   "kurz": "Russischer Drohnenangriff nahe der Deutschen Botschaft in Kiew sorgt für Spannungen, Bundesgesundheitsminister Linnemann plant in dringenden Fällen eine…",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1694786.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T20:17:36+01:00",
+   "titel": "Remains of another 21 infants found at former mother-and-baby home",
+   "kurz": "A total of 130 children's bodies have now been found since the operation started in July 2025.",
+   "link": "https://www.bbc.co.uk/news/articles/c6jrezve7yw5o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-04T13:37:02Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -973,22 +862,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau 20:00 Uhr",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1694786.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "BBC World",
+     "titel": "Remains of another 21 infants found at former mother-and-baby home",
+     "link": "https://www.bbc.co.uk/news/articles/c6jrezve7yw5o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Klimaziele verfehlt: Gericht verurteilt Baden-Württemberg zu mehr Klimaschutz",
-   "kurz": "Der Verwaltungsgerichtshof Baden-Württemberg hat die grün-schwarze Landesregierung zu mehr Klimaschutz verurteilt. Das Land habe seine Klimaziele verfehlt…",
-   "link": "https://www.tagesschau.de/inland/regional/badenwuerttemberg/baden-wuerttemberg-urteil-klimaschutz-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T20:05:00+01:00",
+   "titel": "Why more Sri Lankans choose Germany for vocational training",
+   "kurz": "Germany's shortage of skilled workers is creating new opportunities for young Sri Lankans through vocational training programs that combine education with paid…",
+   "link": "https://www.dw.com/en/why-more-sri-lankans-choose-germany-for-vocational-training/a-80141340?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-04T13:14:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -996,22 +885,137 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Klimaziele verfehlt: Gericht verurteilt Baden-Württemberg zu mehr Klimaschutz",
-     "link": "https://www.tagesschau.de/inland/regional/badenwuerttemberg/baden-wuerttemberg-urteil-klimaschutz-100.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Why more Sri Lankans choose Germany for vocational training",
+     "link": "https://www.dw.com/en/why-more-sri-lankans-choose-germany-for-vocational-training/a-80141340?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Wadephul: Russland hat Beschädigung der Botschaft bewusst in Kauf genommen",
-   "kurz": "Dass eine Drohne nahe der deutschen Botschaft in Kiew abgestürzt ist, sei kein Zufall, sagt Außenminister Wadephul. Russland habe die Schäden bewusst in Kauf…",
-   "link": "https://www.tagesschau.de/ausland/europa/wadephul-angriff-botschaft-kiew-100.html",
+   "titel": "Chess reinvents itself — but at what cost?",
+   "kurz": "The 2026 World Chess Championship is held in a Geneva library — but chess has bigger ambitions. With half a million peak viewers and faster formats ahead, FIDE…",
+   "link": "https://www.dw.com/en/chess-reinvents-itself-but-at-what-cost/a-80141613?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-04T13:10:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Chess reinvents itself — but at what cost?",
+     "link": "https://www.dw.com/en/chess-reinvents-itself-but-at-what-cost/a-80141613?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Looking at Afghanistan's failed 'Bonn Agreement' 25 years later",
+   "kurz": "In 2001, an agreement envisioning a post-Taliban political order in Afghanistan led to optimism for the future. Twenty-five years later, DW looks at what went…",
+   "link": "https://www.dw.com/en/looking-at-afghanistan-s-failed-bonn-agreement-25-years-later/a-80141222?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-04T13:01:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Looking at Afghanistan's failed 'Bonn Agreement' 25 years later",
+     "link": "https://www.dw.com/en/looking-at-afghanistan-s-failed-bonn-agreement-25-years-later/a-80141222?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Frozen dreams: Walt Disney myths and the science of cryonics",
+   "kurz": "Walt Disney was born 125 years ago and died 65 years later. An urban legend claims he was cryogenically preserved. Why the myth still fascinates the public and…",
+   "link": "https://www.dw.com/en/frozen-dreams-walt-disney-myths-and-the-science-of-cryonics/a-80121374?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-04T13:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Frozen dreams: Walt Disney myths and the science of cryonics",
+     "link": "https://www.dw.com/en/frozen-dreams-walt-disney-myths-and-the-science-of-cryonics/a-80121374?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Is Germany gearing up for a space war?",
+   "kurz": "Germany is looking to spend nearly €7 billion on space weapons, following developments from Russia, China, and the US. Is this a step towards a new war…",
+   "link": "https://www.dw.com/en/is-germany-gearing-up-for-a-space-war/a-80140290?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-04T12:51:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Is Germany gearing up for a space war?",
+     "link": "https://www.dw.com/en/is-germany-gearing-up-for-a-space-war/a-80140290?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany's energy transition boosted by first electricity highway",
+   "kurz": "To reach its renewable energy goals, Germany needs to transfer green electricity from the windy north to the industrial south. The country's first electricity…",
+   "link": "https://www.dw.com/en/germany-s-energy-transition-boosted-by-first-electricity-highway/a-80138835?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-04T12:43:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Germany's energy transition boosted by first electricity highway",
+     "link": "https://www.dw.com/en/germany-s-energy-transition-boosted-by-first-electricity-highway/a-80138835?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nord-Süd-\"Stromautobahn\" Ultranet geht in Betrieb",
+   "kurz": "Der Ausbau der Stromnetze kommt voran: Die 340 Kilometer lange Ultranet-Leitung ist symbolisch in Betrieb genommen worden. Sie soll Strom von NRW nach…",
+   "link": "https://www.tagesschau.de/wirtschaft/energie/stromautobahn-ultranet-nord-sued-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-03T20:04:50+01:00",
+   "zeit": "2026-12-04T12:34:42+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1020,8 +1024,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Wadephul: Russland hat Beschädigung der Botschaft bewusst in Kauf genommen",
-     "link": "https://www.tagesschau.de/ausland/europa/wadephul-angriff-botschaft-kiew-100.html",
+     "titel": "Nord-Süd-\"Stromautobahn\" Ultranet geht in Betrieb",
+     "link": "https://www.tagesschau.de/wirtschaft/energie/stromautobahn-ultranet-nord-sued-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1030,11 +1034,11 @@
   },
   {
    "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Am Freitag ist es oft trüb durch Nebel oder Hochnebel, bis auf vereinzelten Niesel aber trocken. In den Höhenlagen ist es zum Teil sonnig, sonst gibt es nur…",
+   "kurz": "Am Samstag ist es vielfach trüb durch Nebel oder Hochnebel. Dabei bleibt es weitgehend trocken, nur stellenweise fällt etwas Niesel. Im höheren Bergland ist es…",
    "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-03T19:55:13+01:00",
+   "zeit": "2026-12-04T12:23:06+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1052,242 +1056,12 @@
    ]
   },
   {
-   "titel": "Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attack",
-   "kurz": "Syrian officials tell Reuters news agency they were killed in a strike by Yemen's Houthis, who say they attacked two Saudi bases.",
-   "link": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-03T19:10:57Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attack",
-     "link": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "China seeks to regulate relationships between humans and robots",
-   "kurz": "The proposed rules aim to stop people falling in love with robots and curb \"excessive emotional companionship\".",
-   "link": "https://www.bbc.co.uk/news/articles/ckpdwyxg0nn7o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-03T18:53:03Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "China seeks to regulate relationships between humans and robots",
-     "link": "https://www.bbc.co.uk/news/articles/ckpdwyxg0nn7o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ethiopia backs plans for Prime Minister Abiy to become president",
-   "kurz": "Under the changes, he would be sworn in next April for a six-year term and could stand for re-election once.",
-   "link": "https://www.bbc.co.uk/news/articles/cwkgrj32pmm1o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-03T18:50:25Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Ethiopia backs plans for Prime Minister Abiy to become president",
-     "link": "https://www.bbc.co.uk/news/articles/cwkgrj32pmm1o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Why is Russia making a big deal over a fake Burnham-Macron call?",
-   "kurz": "The UK and France dismissed it as fake, but the Kremlin reacts angrily to a transcript, purporting to be a conversation between UK Prime Minister Andy Burnham…",
-   "link": "https://www.bbc.co.uk/news/articles/c6kgvyl8405jo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-03T18:48:17Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Why is Russia making a big deal over a fake Burnham-Macron call?",
-     "link": "https://www.bbc.co.uk/news/articles/c6kgvyl8405jo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Marktbericht: DAX-Erholung gerät ins Stocken",
-   "kurz": "Mit Blick auf den Kursrutsch beim Bitcoin und weiter steigende Zinsen haben sich die Anlegerinnen und Anleger heute zurückgehalten. Der DAX hat seine Erholung…",
-   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-geldanlage-178.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T18:19:18+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Marktbericht: DAX-Erholung gerät ins Stocken",
-     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-geldanlage-178.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bundesgericht: Nachweis über Masernimpfung für Schulkinder verpflichtend",
-   "kurz": "Die Masernschutzpflicht für Schulkinder ist rechtens. Das hat das Bundesverwaltungsgericht entschieden. Wenn ein Kind aus medizinischen Gründen nicht geimpft…",
-   "link": "https://www.tagesschau.de/wissen/gesundheit/masern-impfnachweis-pflicht-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T18:14:48+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Bundesgericht: Nachweis über Masernimpfung für Schulkinder verpflichtend",
-     "link": "https://www.tagesschau.de/wissen/gesundheit/masern-impfnachweis-pflicht-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in Einfacher Sprache",
-   "kurz": "tagesschau in Einfacher Sprache",
-   "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1536.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T18:05:28+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in Einfacher Sprache",
-     "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1536.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "How El Niño is impacting global weather",
-   "kurz": "The climate phenomenon will bring more floods and extreme heat, according to the UN's weather and climate body.",
-   "link": "https://www.bbc.co.uk/news/videos/crz6qygx4n65o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-03T18:02:08Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "How El Niño is impacting global weather",
-     "link": "https://www.bbc.co.uk/news/videos/crz6qygx4n65o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "ARD-DeutschlandTrend: Viele befürchten, im Alter nicht gut abgesichert zu sein",
-   "kurz": "Wie viel Rente gibt es - und was ist, wenn sie nicht reicht? Vielen Deutschen macht das Sorgen, ebenso wie die Absicherung im Pflegefall. Zur Wahl eines…",
-   "link": "https://www.tagesschau.de/inland/deutschlandtrend/deutschlandtrend-dezember-104.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T18:00:07+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "ARD-DeutschlandTrend: Viele befürchten, im Alter nicht gut abgesichert zu sein",
-     "link": "https://www.tagesschau.de/inland/deutschlandtrend/deutschlandtrend-dezember-104.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zahl der Milliardäre laut Großbank UBS weltweit auf Rekordhoch",
-   "kurz": "Die Superreichen werden immer reicher - und es gibt immer mehr von ihnen. Das hat die Schweizer Großbank UBS in einer Studie errechnet. Demnach leben weltweit…",
-   "link": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/zahl-milliardaere-rekordhoch-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T17:41:49+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Zahl der Milliardäre laut Großbank UBS weltweit auf Rekordhoch",
-     "link": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/zahl-milliardaere-rekordhoch-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "AI to create and destroy millions of jobs by 2032, says WEF",
-   "kurz": "The World Economic Forum says employers expect 217 million jobs to be created and 128 million displaced by 2032, with AI driving much of the change and…",
-   "link": "https://www.dw.com/en/ai-to-create-and-destroy-millions-of-jobs-by-2032-says-wef/a-80133077?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "Ukraine: Paris conference to raise pressure on Russia's 'shadow fleet'",
+   "kurz": "Western allies are meeting in Paris to tighten the noose on Russia's war economy. The European Commission has disbursed nearly €1.8 billion to Ukraine. Follow…",
+   "link": "https://www.dw.com/en/ukraine-paris-conference-to-raise-pressure-on-russia-s-shadow-fleet/live-80140321?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-03T17:16:00Z",
+   "zeit": "2026-12-04T12:21:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1296,8 +1070,8 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "AI to create and destroy millions of jobs by 2032, says WEF",
-     "link": "https://www.dw.com/en/ai-to-create-and-destroy-millions-of-jobs-by-2032-says-wef/a-80133077?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Ukraine: Paris conference to raise pressure on Russia's 'shadow fleet'",
+     "link": "https://www.dw.com/en/ukraine-paris-conference-to-raise-pressure-on-russia-s-shadow-fleet/live-80140321?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1305,127 +1079,12 @@
    ]
   },
   {
-   "titel": "Gaza's embattled population struck by rains, winds",
-   "kurz": "The enclave's 2 million people saw many of their makeshift tents damaged and flooded as a result of winter rains. Gaza's rebuilding is yet to be agreed, with…",
-   "link": "https://www.dw.com/en/gaza-s-embattled-population-struck-by-rains-winds/a-80134616?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-03T17:06:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Gaza's embattled population struck by rains, winds",
-     "link": "https://www.dw.com/en/gaza-s-embattled-population-struck-by-rains-winds/a-80134616?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "UniCredit will Misstrauensvotum gegen ganzen Commerzbank-Vorstand",
-   "kurz": "Die UniCredit erhöht vor der außerordentlichen Hauptversammlung der Commerzbank den Druck auf deren Vorstände. Die italienische Großbank will die Aktionäre…",
-   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/commerzbank-unicredit-uebernahme-hauptversammlung-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T17:04:18+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "UniCredit will Misstrauensvotum gegen ganzen Commerzbank-Vorstand",
-     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/commerzbank-unicredit-uebernahme-hauptversammlung-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Deutschlandtrend: Finanzhilfen für die Ukraine ohne Mehrheit",
-   "kurz": "Wie andere Umfragen auch bestätigt der ARD-Deutschlandtrend: Die deutsche Unterstützung für die Ukraine sehen immer mehr Bürger skeptisch. Die Wahl eines…",
-   "link": "https://www.dw.com/de/deutschlandtrend-finanzhilfen-für-die-ukraine-ohne-mehrheit/a-80127896?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-03T17:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Deutschlandtrend: Finanzhilfen für die Ukraine ohne Mehrheit",
-     "link": "https://www.dw.com/de/deutschlandtrend-finanzhilfen-für-die-ukraine-ohne-mehrheit/a-80127896?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Supreme Court rules against parent challenging state vaccine laws on religious grounds",
-   "kurz": "The court denied a request from a Maine parent for his son to be exempted from state-mandated vaccines.",
-   "link": "https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-03T16:55:01-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Supreme Court rules against parent challenging state vaccine laws on religious grounds",
-     "link": "https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Medizinischer Dienst kritisiert fragwürdiges Geschäft mit IGeL-Leistungen",
-   "kurz": "Das Geschäft mit Selbstzahlerleistungen in Arztpraxen boomt. Gesetzlich Versicherte geben jährlich Milliarden Euro für IGeL-Leistungen aus. Doch viele sind…",
-   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/umstrittene-igel-leistungen-gesundheit-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-03T16:53:13+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Medizinischer Dienst kritisiert fragwürdiges Geschäft mit IGeL-Leistungen",
-     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/umstrittene-igel-leistungen-gesundheit-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "'Seven of my relatives secretly left on a boat from Senegal for Europe, they all died'",
-   "kurz": "A record 15,754 migrants reached Spain's Canary Islands by boat from West Africa in November, according to Spain's interior ministry.",
-   "link": "https://www.bbc.co.uk/news/articles/c63egdj4p3wqo?at_medium=RSS&at_campaign=rss",
+   "titel": "BBC boss warns of 'real jeopardy' for UK media as licence fee decision looms",
+   "kurz": "There has been a backlash against extending the TV licence to cover streaming services.",
+   "link": "https://www.bbc.co.uk/news/articles/cm5y1526nr29o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-03T16:46:35Z",
+   "zeit": "2026-12-04T12:00:42Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1434,8 +1093,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "'Seven of my relatives secretly left on a boat from Senegal for Europe, they all died'",
-     "link": "https://www.bbc.co.uk/news/articles/c63egdj4p3wqo?at_medium=RSS&at_campaign=rss",
+     "titel": "BBC boss warns of 'real jeopardy' for UK media as licence fee decision looms",
+     "link": "https://www.bbc.co.uk/news/articles/cm5y1526nr29o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1443,35 +1102,12 @@
    ]
   },
   {
-   "titel": "Faktencheck: Wie erkenne ich Fake-Accounts, Bots und Trolle?",
-   "kurz": "Kann man Nachrichten und Posts auf TikTok oder X vertrauen? Wer steckt hinter den Accounts? DW-Faktencheck hat Tipps zusammengestellt, wie man die Identität…",
-   "link": "https://www.dw.com/de/faktencheck-wie-erkenne-ich-fake-accounts-bots-und-trolle/a-60032289?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-03T16:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Faktencheck: Wie erkenne ich Fake-Accounts, Bots und Trolle?",
-     "link": "https://www.dw.com/de/faktencheck-wie-erkenne-ich-fake-accounts-bots-und-trolle/a-60032289?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Greenpeace: Verheerendes Umweltzeugnis für KI-Rechenzentren",
-   "kurz": "Immer mehr KI-Rechenzentren werden gebaut - häufig auf Kosten der Umwelt. Greenpeace hat untersucht, wie 33 Projekte in Deutschland nach ökologischen und…",
-   "link": "https://www.tagesschau.de/wirtschaft/greenpeace-kritik-rechenzentren-100.html",
+   "titel": "Beginn des Parteitags: Die Grünen wollen raus aus der Nische",
+   "kurz": "Nach schwierigen Jahren läuft es wieder besser für die Grünen. Die Partei zeigt sich offen für Koalitionen - auch mit der Union. Nur muss die Spitze um…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/gruene-parteitag-banaszak-brantner-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-03T16:09:54+01:00",
+   "zeit": "2026-12-04T11:55:15+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1480,8 +1116,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Greenpeace: Verheerendes Umweltzeugnis für KI-Rechenzentren",
-     "link": "https://www.tagesschau.de/wirtschaft/greenpeace-kritik-rechenzentren-100.html",
+     "titel": "Beginn des Parteitags: Die Grünen wollen raus aus der Nische",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/gruene-parteitag-banaszak-brantner-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1489,12 +1125,12 @@
    ]
   },
   {
-   "titel": "African leaders push to end reliance on outside money",
-   "kurz": "Ghanaian President John Mahama signed a number of memoranda of understanding to move toward a financially healthier Africa that's less reliant on foreign…",
-   "link": "https://www.dw.com/en/african-leaders-push-to-end-reliance-on-outside-money/a-80132106?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-03T16:08:00Z",
+   "titel": "Facharzttermin in sieben Tagen - was ist geplant?",
+   "kurz": "Gesundheitsminister Linnemann plant eine gesetzliche Garantie für einen dringenden Facharzttermin binnen sieben Tagen. Wie soll das Ganze funktionieren, welche…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/facharzttermine-garantie-plaene-linnemann-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T11:53:33+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1502,10 +1138,378 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "African leaders push to end reliance on outside money",
-     "link": "https://www.dw.com/en/african-leaders-push-to-end-reliance-on-outside-money/a-80132106?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "Tagesschau",
+     "titel": "Facharzttermin in sieben Tagen - was ist geplant?",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/facharzttermine-garantie-plaene-linnemann-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Deutschland schickt weitere Flugabwehrraketen in die Ukraine",
+   "kurz": "25 Tote, viele Verletzte - und ein Einschlag nahe der deutschen Botschaft in Kiew: Nach massiven russischen Angriffen stellt Deutschland weitere Iris-T-Raketen…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/iris-t-lieferung-ukraine-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T11:30:26+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Deutschland schickt weitere Flugabwehrraketen in die Ukraine",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/iris-t-lieferung-ukraine-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Strahlenwerte seien im Normalbereich\": Silke Diettrich zum Vorfall im Atomzentrum",
+   "kurz": "\"Strahlenwerte seien im Normalbereich\": Silke Diettrich zum Vorfall im Atomzentrum",
+   "link": "https://www.tagesschau.de/video/video-1695016.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-04T11:02:27+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "\"Strahlenwerte seien im Normalbereich\": Silke Diettrich zum Vorfall im Atomzentrum",
+     "link": "https://www.tagesschau.de/video/video-1695016.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Group2 _ Fubangbang _ Team Coding Standards - CSDN社区",
+   "kurz": "",
+   "link": "https://bbs.csdn.net/topics/620633611",
+   "quelle": "bbs.csdn.net",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "bbs.csdn.net",
+     "titel": "Group2 _ Fubangbang _ Team Coding Standards - CSDN社区",
+     "link": "https://bbs.csdn.net/topics/620633611",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wrexham Maelor Hospital entrance door still unrepaired three years after crash",
+   "kurz": "",
+   "link": "https://www.bbc.co.uk/news/articles/cq4gnw27k2yzo",
+   "quelle": "bbc.co.uk",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "bbc.co.uk",
+     "titel": "Wrexham Maelor Hospital entrance door still unrepaired three years after crash",
+     "link": "https://www.bbc.co.uk/news/articles/cq4gnw27k2yzo",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ancient star offers clues to the universe first generations",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/india/ancient-star-offers-clues-to-the-universes-first-generations/articleshow/136449243.cms",
+   "quelle": "timesofindia.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "timesofindia.indiatimes.com",
+     "titel": "Ancient star offers clues to the universe first generations",
+     "link": "https://timesofindia.indiatimes.com/india/ancient-star-offers-clues-to-the-universes-first-generations/articleshow/136449243.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Acerpure launches next - generation TV portfolio with JioGames integration",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/technology/tv-television/acerpure-launches-next-generation-tv-portfolio-with-jiogames-integration/articleshow/136448395.cms",
+   "quelle": "timesofindia.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "timesofindia.indiatimes.com",
+     "titel": "Acerpure launches next - generation TV portfolio with JioGames integration",
+     "link": "https://timesofindia.indiatimes.com/technology/tv-television/acerpure-launches-next-generation-tv-portfolio-with-jiogames-integration/articleshow/136448395.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "NCP ( SP ) Tapase makes U - turn after meeting Sharad Pawar ; reverses resignation , backs delimitation",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/india/ncp-sps-tapase-makes-u-turn-after-meeting-sharad-pawar-reverses-resignation-backs-delimitation/articleshow/136449246.cms",
+   "quelle": "timesofindia.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "timesofindia.indiatimes.com",
+     "titel": "NCP ( SP ) Tapase makes U - turn after meeting Sharad Pawar ; reverses resignation , backs delimitation",
+     "link": "https://timesofindia.indiatimes.com/india/ncp-sps-tapase-makes-u-turn-after-meeting-sharad-pawar-reverses-resignation-backs-delimitation/articleshow/136449246.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Vodafone restructures executive committee as B2B , Europe chiefs exit",
+   "kurz": "",
+   "link": "https://telecom.economictimes.indiatimes.com/news/industry/vodafone-restructures-executive-committee-as-b2b-europe-chiefs-exit/136444167",
+   "quelle": "telecom.economictimes.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "telecom.economictimes.indiatimes.com",
+     "titel": "Vodafone restructures executive committee as B2B , Europe chiefs exit",
+     "link": "https://telecom.economictimes.indiatimes.com/news/industry/vodafone-restructures-executive-committee-as-b2b-europe-chiefs-exit/136444167",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kajol funny revelation about her role in Fanaa ; says , I couldnt see Shah Rukh expressions",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/kajols-funny-revelation-about-her-role-in-fanaa-says-i-couldnt-see-shah-rukhs-expressions/articleshow/136448292.cms",
+   "quelle": "timesofindia.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "timesofindia.indiatimes.com",
+     "titel": "Kajol funny revelation about her role in Fanaa ; says , I couldnt see Shah Rukh expressions",
+     "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/kajols-funny-revelation-about-her-role-in-fanaa-says-i-couldnt-see-shah-rukhs-expressions/articleshow/136448292.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Shashi Kapoor recalls Asha Bhosle recording Vijeta song with 104 - degree fever despite health struggles",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/shashi-kapoor-recalls-asha-bhosle-recording-vijeta-song-with-104-degree-fever-despite-health-struggles/articleshow/136448212.cms",
+   "quelle": "timesofindia.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "timesofindia.indiatimes.com",
+     "titel": "Shashi Kapoor recalls Asha Bhosle recording Vijeta song with 104 - degree fever despite health struggles",
+     "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/shashi-kapoor-recalls-asha-bhosle-recording-vijeta-song-with-104-degree-fever-despite-health-struggles/articleshow/136448212.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "India Promising Role in Global Semiconductor Supply Chains : Insights from Dutch Envoy Marisa Gerards , ETTelecom",
+   "kurz": "",
+   "link": "https://telecom.economictimes.indiatimes.com/news/policy/very-promising-role-dutch-envoy-marisa-gerards-on-indias-growing-role-in-global-semiconductor-supply-chains/136446893",
+   "quelle": "telecom.economictimes.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "telecom.economictimes.indiatimes.com",
+     "titel": "India Promising Role in Global Semiconductor Supply Chains : Insights from Dutch Envoy Marisa Gerards , ETTelecom",
+     "link": "https://telecom.economictimes.indiatimes.com/news/policy/very-promising-role-dutch-envoy-marisa-gerards-on-indias-growing-role-in-global-semiconductor-supply-chains/136446893",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Poland Creotech Quantum Secures State Funding for Cutting - Edge Quantum - Secure Communications System , ETTelecom",
+   "kurz": "",
+   "link": "https://telecom.economictimes.indiatimes.com/news/industry/polands-creotech-quantum-gets-state-funding-for-quantum-secure-communications-system/136446750",
+   "quelle": "telecom.economictimes.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "telecom.economictimes.indiatimes.com",
+     "titel": "Poland Creotech Quantum Secures State Funding for Cutting - Edge Quantum - Secure Communications System , ETTelecom",
+     "link": "https://telecom.economictimes.indiatimes.com/news/industry/polands-creotech-quantum-gets-state-funding-for-quantum-secure-communications-system/136446750",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "ESDS Empanelled by CERT - In for Information Security Auditing : A New Era in Cybersecurity , ETTelecom",
+   "kurz": "",
+   "link": "https://telecom.economictimes.indiatimes.com/news/enterprise-services/cert-in-empanels-esds-as-information-security-auditing-organisation/136442925",
+   "quelle": "telecom.economictimes.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "telecom.economictimes.indiatimes.com",
+     "titel": "ESDS Empanelled by CERT - In for Information Security Auditing : A New Era in Cybersecurity , ETTelecom",
+     "link": "https://telecom.economictimes.indiatimes.com/news/enterprise-services/cert-in-empanels-esds-as-information-security-auditing-organisation/136442925",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Spiritual Quote of the Day , December 4 : Utpanna Ekadashi Offers a Reminder That Inner Strength Is Born Through Restraint",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/astrology/horoscope/spiritual-quote-of-the-day-december-4-utpanna-ekadashi-offers-a-reminder-that-inner-strength-is-born-through-restraint/articleshow/136371192.cms",
+   "quelle": "timesofindia.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "timesofindia.indiatimes.com",
+     "titel": "Spiritual Quote of the Day , December 4 : Utpanna Ekadashi Offers a Reminder That Inner Strength Is Born Through Restraint",
+     "link": "https://timesofindia.indiatimes.com/astrology/horoscope/spiritual-quote-of-the-day-december-4-utpanna-ekadashi-offers-a-reminder-that-inner-strength-is-born-through-restraint/articleshow/136371192.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Myntra launches 25th End of Reason Sale : 9 million styles , new brand launches and faster delivery",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/technology/tech-news/myntra-launches-25th-end-of-reason-sale-9-million-styles-new-brand-launches-and-faster-delivery/articleshow/136449045.cms",
+   "quelle": "timesofindia.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "timesofindia.indiatimes.com",
+     "titel": "Myntra launches 25th End of Reason Sale : 9 million styles , new brand launches and faster delivery",
+     "link": "https://timesofindia.indiatimes.com/technology/tech-news/myntra-launches-25th-end-of-reason-sale-9-million-styles-new-brand-launches-and-faster-delivery/articleshow/136449045.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "An AI chatbot company may sell private chats of 21 million users , including children conversations : What happened",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/technology/tech-news/an-ai-chatbot-company-may-sell-private-chats-of-21-million-users-including-childrens-conversations-what-happened/articleshow/136448253.cms",
+   "quelle": "timesofindia.indiatimes.com",
+   "sprache": "en",
+   "zeit": "2026-12-04T11:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "timesofindia.indiatimes.com",
+     "titel": "An AI chatbot company may sell private chats of 21 million users , including children conversations : What happened",
+     "link": "https://timesofindia.indiatimes.com/technology/tech-news/an-ai-chatbot-company-may-sell-private-chats-of-21-million-users-including-childrens-conversations-what-happened/articleshow/136448253.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
