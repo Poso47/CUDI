@@ -1,10 +1,373 @@
 {
- "erzeugt": "2026-12-03T05:10:06Z",
+ "erzeugt": "2026-12-04T06:02:33Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 67,
- "neu": 11,
+ "anzahl": 69,
+ "neu": 13,
  "ideen": [
+  {
+   "id": "idee-55e8f8da",
+   "bereich": "ranking",
+   "titel": "Die gigantischsten Auslegerbrücken",
+   "thema": "Die größten Auslegerbrücken weltweit im direkten Längen- und Spannweiten-Vergleich",
+   "begruendung": "Basiert auf der Wikipedia-Seite 'Liste der größten Auslegerbrücken', die am 2. Dezember 2026 den Platz 3 der meistgelesenen deutschsprachigen Wikipedia-Seiten belegte.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 85.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12282 heißt 'Template:Location map Hungary', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Die größten Auslegerbrücken weltweit im direkten Längen- und Spannweiten-Vergleich"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-04T06:01:42Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-7c441bf3",
+   "bereich": "fakten",
+   "titel": "Das Leben hinter Berkshire Hathaway",
+   "thema": "Hintergründe und Fakten rund um Warren Buffett und das Unternehmen Berkshire Hathaway",
+   "begruendung": "Stützt sich auf die hohen Aufrufzahlen und Platzierungen von 'Warren Buffett' (Platz 1 in DE und EN) sowie 'Berkshire Hathaway' (Platz 8 in DE und Platz 9 in EN) auf Wikipedia am 2. Dezember 2026.",
+   "quelle": {
+    "name": "Warren Buffett",
+    "typ": "trend",
+    "score": 99.6,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Hintergründe und Fakten rund um Warren Buffett und das Unternehmen Berkshire Hathaway",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-04T06:01:42Z",
+   "recherche": [
+    {
+     "text": "Greg Abel muss Berkshire Hathaway nun allein führen, ohne die Präsenz von Warren Buffett.",
+     "status": "einzeln",
+     "datum": "2026-12-04",
+     "quellen": [
+      {
+       "quelle": "kurier.at",
+       "url": "https://kurier.at/wirtschaft/buffett-berkshire-hathaway-abel-boerse/403210434",
+       "datum": "2026-12-04"
+      }
+     ]
+    },
+    {
+     "text": "Berkshire Hathaway: Kaufen oder verkaufen?",
+     "status": "einzeln",
+     "datum": "2026-12-04",
+     "quellen": [
+      {
+       "quelle": "ad-hoc-news.de",
+       "url": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/berkshire-hathaway-aktie-was-von-buffett-bleibt/70621872",
+       "datum": "2026-12-04"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-7494813f",
+   "bereich": "fakten",
+   "titel": "Der mysteriöse Unfall von Lia",
+   "thema": "Wissenschaftliche und historische Fakten zum radiologischen Unfall von Lia",
+   "begruendung": "Bezieht sich auf 'Radiologischer Unfall von Lia', welches am 2. Dezember 2026 auf Platz 6 der meistgelesenen deutschsprachigen Wikipedia-Seiten rangierte.",
+   "quelle": {
+    "name": "Radiologischer Unfall von Lia",
+    "typ": "trend",
+    "score": 78.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenschaftliche und historische Fakten zum radiologischen Unfall von Lia",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-04T06:01:42Z"
+  },
+  {
+   "id": "idee-adcb1b3a",
+   "bereich": "fakten",
+   "titel": "Hinter den Kulissen von Slumdog Millionär",
+   "thema": "Spannende Entstehungsfakten zum Filmhit Slumdog Millionär",
+   "begruendung": "Stützt sich auf die Daten zu 'Slumdog Millionär', das am 2. Dezember 2026 Platz 4 der meistgelesenen deutschsprachigen Wikipedia-Seiten einnahm.",
+   "quelle": {
+    "name": "Slumdog Millionär",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Spannende Entstehungsfakten zum Filmhit Slumdog Millionär",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-04T06:01:42Z"
+  },
+  {
+   "id": "idee-0c6c1dc0",
+   "bereich": "reportage",
+   "titel": "Wiedersehen nach langer Zeit",
+   "thema": "Die emotionale Stimmung einer überraschenden Heimkehr nach jahrelangem Exil",
+   "begruendung": "Basiert thematisch auf der bestätigten Meldung zur Rückkehr des exilierten Oppositionsführers Edmundo González nach Venezuela.",
+   "quelle": {
+    "name": "Exiled opposition leader Edmundo González returns to Venezuela",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Wikipedia · The Straits Times"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die emotionale Stimmung einer überraschenden Heimkehr nach jahrelangem Exil",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-04T06:01:42Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-90e82de0",
+   "bereich": "reportage",
+   "titel": "Wenn das Wasser plötzlich wegbleibt",
+   "thema": "Die Sorgen und die Panik im Alltag, wenn lebenswichtige Pumpen versagen",
+   "begruendung": "Stützt sich auf die bestätigten Berichte über die Wasserpumpen-Krise und das Massensterben von Tieren in Botswana.",
+   "quelle": {
+    "name": "Botswana investigates deaths of over 40 elephants after water pump failure",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Wikipedia · AFP"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die Sorgen und die Panik im Alltag, wenn lebenswichtige Pumpen versagen",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-04T06:01:42Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-1eb20e98",
+   "bereich": "story",
+   "titel": "Der bange Blick zum Himmel im Winter",
+   "thema": "Das Gefühl, wenn plötzlich heftiger Schneefall den gesamten Alltag lahmlegt",
+   "begruendung": "Basiert auf dem Google-Trend 'śnieżyca' in Deutschland mit über 100 Suchen.",
+   "quelle": {
+    "name": "śnieżyca",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Das Gefühl, wenn plötzlich heftiger Schneefall den gesamten Alltag lahmlegt",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-04T06:01:42Z"
+  },
+  {
+   "id": "idee-bc91bfa1",
+   "bereich": "erklaer",
+   "titel": "Warum Kredite nicht für jeden gleich viel kosten",
+   "thema": "Wie Banken Zinsunterschiede bei Krediten berechnen und warum manche mehr zahlen",
+   "begruendung": "Stützt sich auf die Google-Trend-Meldung von n-tv.de zu großen Zinsunterschieden bei Krediten.",
+   "quelle": {
+    "name": "kredit",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Wie Banken Zinsunterschiede bei Krediten berechnen und warum manche mehr zahlen"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-04T06:01:42Z"
+  },
+  {
+   "id": "idee-0492e4bb",
+   "bereich": "erklaer",
+   "titel": "Wie Oberkassel zur perfekten Krimi-Kulisse wurde",
+   "thema": "Wie Filmteams Stadtteile als Drehort auswählen am Beispiel der ARD-Serie Westend Girl",
+   "begruendung": "Basiert auf dem Google-Trend 'westend girl' und der WDR-Meldung zur ARD-Serie.",
+   "quelle": {
+    "name": "westend girl",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Wie Filmteams Stadtteile als Drehort auswählen am Beispiel der ARD-Serie Westend Girl"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-04T06:01:42Z"
+  },
+  {
+   "id": "idee-3cc6d4b3",
+   "bereich": "erklaer",
+   "titel": "Wie KI-Chips im Verborgenen geschmuggelt werden",
+   "thema": "Die Schmuggelwege und Mechanismen hinter illegalen Technologie-Lieferungen",
+   "begruendung": "Stützt sich auf die bestätigte Anhörung von Nvidia-Chef Jensen Huang und die Berichte über geschmuggelte AI-Chips.",
+   "quelle": {
+    "name": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Schmuggelwege und Mechanismen hinter illegalen Technologie-Lieferungen"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-04T06:01:42Z"
+  },
+  {
+   "id": "idee-986f6ad0",
+   "bereich": "reportage",
+   "titel": "Eskalation in der ukrainischen Hauptstadt",
+   "thema": "Aktuelle Berichterstattung über Luftangriffe und zerstörte Einkaufszentren in Kiew",
+   "begruendung": "Basiert auf der bestätigten BBC-World-Meldung 'Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv'.",
+   "quelle": {
+    "name": "Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · BBC News",
+     "Wikipedia · AP",
+     "Wikipedia · Reuters"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Aktuelle Berichterstattung über Luftangriffe und zerstörte Einkaufszentren in Kiew",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-04T06:01:42Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-26916e6a",
+   "bereich": "reportage",
+   "titel": "Milliarden-Investitionen in die Raumfahrt",
+   "thema": "Hintergründe zu den Plänen der Bundesregierung für deutsche Weltraumbewaffnung",
+   "begruendung": "Stützt sich auf die bestätigte Tagesschau-Meldung über die Pläne der Bundesregierung zu Milliarden für deutsche Weltraumbewaffnung.",
+   "quelle": {
+    "name": "Pläne der Bundesregierung - Milliarden für deutsche Weltraumbewaffnung",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Hintergründe zu den Plänen der Bundesregierung für deutsche Weltraumbewaffnung",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-04T06:01:42Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-e9930cf1",
+   "bereich": "reportage",
+   "titel": "Gefahr durch organisierte Kriminalität",
+   "thema": "Was das BKA über die Aktivitäten der türkischen Mafia in Deutschland herausgefunden hat",
+   "begruendung": "Basiert auf der bestätigten Tagesschau-Meldung zur Warnung des BKA vor der türkischen Mafia in Deutschland.",
+   "quelle": {
+    "name": "BKA warnt vor türkischer Mafia in Deutschland",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Was das BKA über die Aktivitäten der türkischen Mafia in Deutschland herausgefunden hat",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-04T06:01:42Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-52f43528",
    "bereich": "ranking",
@@ -1053,33 +1416,6 @@
    "erstellt": "2026-11-30T17:02:27Z"
   },
   {
-   "id": "idee-d6a3df07",
-   "bereich": "fakten",
-   "titel": "Juan Amador: die wichtigsten Fakten",
-   "thema": "Fakten über Juan Amador",
-   "begruendung": "Platz 1 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-29: 65.508 Aufrufe",
-   "quelle": {
-    "name": "Juan Amador",
-    "typ": "trend",
-    "score": 90.0,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Fakten über Juan Amador",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-30T17:02:27Z"
-  },
-  {
    "id": "idee-c4225ca9",
    "bereich": "erklaer",
    "titel": "Was steckt hinter 2026 Spanish general election?",
@@ -1101,113 +1437,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-11-30T17:02:27Z"
-  },
-  {
-   "id": "idee-18174997",
-   "bereich": "fakten",
-   "titel": "Wer ist Bronson Reed?",
-   "thema": "Wissens-Fakten über die Person Bronson Reed.",
-   "begruendung": "Bronson Reed ist Platz 2 der meistgelesenen Wikipedia-Seiten (de) und Platz 1 (en).",
-   "quelle": {
-    "name": "Bronson Reed",
-    "typ": "trend",
-    "score": 99.4,
-    "quellen": [
-     "reddit",
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissens-Fakten über die Person Bronson Reed.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-29T14:21:27Z",
-   "recherche": [
-    {
-     "text": "Triple H reflects on Bronson Reed’s impact inside the ring and beyond",
-     "status": "einzeln",
-     "datum": null,
-     "quellen": [
-      {
-       "quelle": "wwe.com",
-       "url": "https://www.wwe.com/superstars/bronson-reed",
-       "datum": "2026-11-29"
-      }
-     ]
-    },
-    {
-     "text": "Bronson Reed is a powerhouse from Black Forest, Australia, combining raw strength with surprising agility to overwhelm his opponents.",
-     "status": "einzeln",
-     "datum": null,
-     "quellen": [
-      {
-       "quelle": "wwe.com",
-       "url": "https://www.wwe.com/superstars/bronson-reed",
-       "datum": "2026-11-29"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-66e58577",
-   "bereich": "fakten",
-   "titel": "Das archaische Lächeln",
-   "thema": "Wissens-Fakten über das archaische Lächeln in der Kunstgeschichte.",
-   "begruendung": "\"Archaic smile\" ist Platz 2 der meistgelesenen Wikipedia-Seiten (en).",
-   "quelle": {
-    "name": "Archaic smile",
-    "typ": "trend",
-    "score": 87.8,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissens-Fakten über das archaische Lächeln in der Kunstgeschichte.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-29T14:21:27Z",
-   "recherche": [
-    {
-     "text": "Auf einer Fläche von rund einem Hektar wurden 2.132 Bestattungen freigelegt.",
-     "status": "einzeln",
-     "datum": "2026-11-29",
-     "quellen": [
-      {
-       "quelle": "de.euronews.com",
-       "url": "https://de.euronews.com/2026/11/29/gefangene-faliro-antike-skelette-dauerausstellung-griechenland",
-       "datum": "2026-11-29"
-      }
-     ]
-    },
-    {
-     "text": "„Es handelt sich um die größte archaische Nekropole Attikas, die der Forschung entscheidende Daten zur Untersuchung der Bestattungspraktiken und der politischen Entwicklungen Athens in der frühen Phas",
-     "status": "einzeln",
-     "datum": "2026-11-29",
-     "quellen": [
-      {
-       "quelle": "de.euronews.com",
-       "url": "https://de.euronews.com/2026/11/29/gefangene-faliro-antike-skelette-dauerausstellung-griechenland",
-       "datum": "2026-11-29"
-      }
-     ]
-    }
-   ]
   },
   {
    "id": "idee-05f8da51",
@@ -1406,29 +1635,6 @@
    "erstellt": "2026-11-29T14:21:27Z"
   },
   {
-   "id": "idee-8e891b20",
-   "bereich": "erklaer",
-   "titel": "Die Bedeutung von Symbolen",
-   "thema": "Wie Symbole kulturell und persönlich Bedeutung erhalten und wie sie wirken.",
-   "begruendung": "\"symbols\" ist Platz 3 der Google-Trends (US) und die Meldung betrifft religiöse Symbole.",
-   "quelle": {
-    "name": "symbols",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Wie Symbole kulturell und persönlich Bedeutung erhalten und wie sie wirken."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-29T14:21:27Z"
-  },
-  {
    "id": "idee-9440929a",
    "bereich": "reportage",
    "titel": "Bankenschließung in den USA",
@@ -1448,109 +1654,6 @@
    "auftrag": {
     "art": "reportage",
     "thema": "Eine sachliche Reportage über die Schließung der United Fidelity Bank.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-29T14:21:27Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-9f6fc9f7",
-   "bereich": "reportage",
-   "titel": "Falkland-Ölbohrungen: Argentinien scheitert",
-   "thema": "Eine sachliche Reportage über die Ablehnung von Argentiniens Antrag gegen Ölbohrungen bei den Falklandinseln.",
-   "begruendung": "Die Meldung ist \"bestätigt von 2 Quellen (BBC World)\".",
-   "quelle": {
-    "name": "Argentina's bid to stop Falklands oil drilling rejected",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine sachliche Reportage über die Ablehnung von Argentiniens Antrag gegen Ölbohrungen bei den Falklandinseln.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-29T14:21:27Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-54ff0f22",
-   "bereich": "reportage",
-   "titel": "Serbien: Präsidentschaftswahl terminiert",
-   "thema": "Eine sachliche Reportage über die Ansetzung der serbischen Präsidentschaftswahl nach dem Rücktritt des ehemaligen Präsidenten.",
-   "begruendung": "Die Meldung ist \"bestätigt von 2 Quellen (Wikipedia · AP)\".",
-   "quelle": {
-    "name": "The Serbian parliament schedules the upcoming presidential election for December 27 after former president Aleksandar Vučić resigned in…",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · AP",
-     "Wikipedia · Reuters"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine sachliche Reportage über die Ansetzung der serbischen Präsidentschaftswahl nach dem Rücktritt des ehemaligen Präsid",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-29T14:21:27Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-2742e1cf",
-   "bereich": "reportage",
-   "titel": "Starlink im Iran: Angriffe auf die USA?",
-   "thema": "Eine sachliche Reportage über den Einsatz von Starlink im Iran für Angriffe auf die USA.",
-   "begruendung": "Die Meldung ist Teil des Trends \"elon musk starlink iran\" und wurde von \"The Washington Post\" gemeldet.",
-   "quelle": {
-    "name": "elon musk starlink iran",
-    "typ": "trend",
-    "score": 97.2,
-    "quellen": [
-     "google",
-     "reddit"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine sachliche Reportage über den Einsatz von Starlink im Iran für Angriffe auf die USA.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-29T14:21:27Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-9323c0ad",
-   "bereich": "reportage",
-   "titel": "Kreml meldet Putins G20-Reise",
-   "thema": "Eine sachliche Reportage über die Meldung des Kremls zu Putins Reiseentscheidung für den G20-Gipfel.",
-   "begruendung": "Die Meldung ist Teil des Trends \"дмитрий песков\" und wurde von \"URA.RU\" gemeldet.",
-   "quelle": {
-    "name": "дмитрий песков",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine sachliche Reportage über die Meldung des Kremls zu Putins Reiseentscheidung für den G20-Gipfel.",
     "sprache": "de"
    },
    "app_auftrag": true,
@@ -1636,77 +1739,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-11-28T14:18:12Z"
-  },
-  {
-   "id": "idee-ddb25ba1",
-   "bereich": "erklaer",
-   "titel": ".xxx: Die Domain erklärt",
-   "thema": "Ein Erklärvideo zur Bedeutung und Funktion der Top-Level-Domain .xxx.",
-   "begruendung": "Der Trend '.xxx' ist Platz 2 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-27 mit 249.819 Aufrufen.",
-   "quelle": {
-    "name": ".xxx",
-    "typ": "trend",
-    "score": 87.8,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Ein Erklärvideo zur Bedeutung und Funktion der Top-Level-Domain .xxx."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-28T14:18:12Z"
-  },
-  {
-   "id": "idee-81c22580",
-   "bereich": "erklaer",
-   "titel": "Die Riemannsche Vermutung einfach erklärt",
-   "thema": "Ein Erklärvideo über die Grundlagen der Riemannschen Vermutung.",
-   "begruendung": "Der Trend 'Riemannsche Vermutung' ist Platz 4 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-27 mit 18.000 Aufrufen.",
-   "quelle": {
-    "name": "Riemannsche Vermutung",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Ein Erklärvideo über die Grundlagen der Riemannschen Vermutung."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-28T14:18:12Z"
-  },
-  {
-   "id": "idee-569b8f42",
-   "bereich": "reportage",
-   "titel": "Libyen: Russischer Konvoi dreht ab",
-   "thema": "Eine Reportage über die aktuelle Meldung zu einem russischen Militärkonvoi im Mittelmeer mit Kurs Libyen.",
-   "begruendung": "Der Trend 'libyen' ist Platz 1 der Google-Trends (DE) mit über 1.000 Suchen; Meldung: „Nach Kiews Bengasi-Angriff: Russischer Militärkonvoi mit Kurs Libyen dreht im Mittelmeer ab“ (n-tv.de).",
-   "quelle": {
-    "name": "libyen",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine Reportage über die aktuelle Meldung zu einem russischen Militärkonvoi im Mittelmeer mit Kurs Libyen.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-28T14:18:12Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-1c4b2ec2",
