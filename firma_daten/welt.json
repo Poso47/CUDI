@@ -1,119 +1,33 @@
 {
- "erzeugt": "2026-12-03T07:56:15Z",
- "anzahl": 9,
+ "erzeugt": "2026-12-04T08:05:28Z",
+ "anzahl": 13,
  "nur_ausland": 1,
  "hinweise": [
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
-   "kurz": "Ukraine's President Volodymyr Zelensky describes drone strikes as \"absolutely deliberate, brazen and vile Russian terror\".",
-   "link": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss",
-   "sprache": "en",
-   "zeit": "2026-12-03T09:45:36+05:30",
-   "ausland_quellen": 5,
+   "titel": "Alemania convocó al embajador ruso tras el “provocador” ataque de Rusia cerca de su embajada en Kiev y dijo que enviará misiles de defensa a Ucrania",
+   "kurz": "Mientras el conflicto bélico recrudece, el país teutón anunció el suministro de material militar a territorio ucraniano mientras advierte a Moscú por sus…",
+   "link": "https://www.lanacion.com.ar/el-mundo/alemania-convoco-al-embajador-ruso-tras-el-provocador-ataque-de-rusia-cerca-de-su-embajada-en-kiev-y-nid04122026/",
+   "sprache": "es",
+   "zeit": "2026-12-04T06:55:52Z",
+   "ausland_quellen": 1,
    "laender": [
-    "Frankreich",
-    "Großbritannien",
-    "Indien"
+    "Argentinien"
    ],
    "laender_einig": [
-    "Frankreich",
-    "Großbritannien",
-    "Indien"
+    "Argentinien"
    ],
-   "bestaetigt_laender": true,
+   "bestaetigt_laender": false,
    "beteiligte_laender": [
     "Russland",
     "Ukraine"
    ],
    "zusammenfassung": [
-    "BBC Europe (Großbritannien): German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
-    "Guardian Germany (Großbritannien): German embassy and Ukrainian opera house damaged in Russian attacks on Kyiv",
-    "France 24 (Frankreich): Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
-    "Le Monde (en) (Frankreich): Russian strikes on Ukraine leave 24 dead, German embassy hit",
-    "Times of India (Indien): Russian drone strikes kill 17 across Ukraine, damage German embassy in Kyiv"
-   ],
-   "staatsnah": [
-    "France 24"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 5,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
-     "beteiligt": false,
-     "titel": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
-     "link": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "German embassy and Ukrainian opera house damaged in Russian attacks on Kyiv",
-     "link": "https://www.theguardian.com/world/2026/dec/02/germany-rejects-call-nato-shoot-down-russian-missiles-over-ukraine",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "France 24",
-     "land": "Frankreich",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
-     "link": "https://www.france24.com/en/europe/20261202-russia-unleashes-deadly-drone-attack-on-central-kyiv",
-     "eigentuemer": "staatlich (Frankreich)",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Russian strikes on Ukraine leave 24 dead, German embassy hit",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/02/russian-attack-near-german-embassy-in-kyiv-kills-8_6793869_4.html",
-     "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Times of India",
-     "land": "Indien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Russian drone strikes kill 17 across Ukraine, damage German embassy in Kyiv",
-     "link": "https://timesofindia.indiatimes.com/world/europe/russian-drone-strikes-kill-17-across-ukraine-damage-german-embassy-in-kyiv/articleshow/136396348.cms",
-     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "A German couple paid 18 euros for a silver box at a flea market, expert valued it to 4,300 euros",
-   "kurz": "A couple stumbled upon a silver box at a flea market for just 18 euros, completely unaware of its hidden worth. Fast forward several years, they brought it to…",
-   "link": "https://timesofindia.indiatimes.com/world/europe/a-german-couple-paid-18-euros-for-a-silver-box-at-a-flea-market-took-it-on-the-tv-show-bares-fur-rares-and-an-expert-valued-the-1950s-piece-at-up-to-4300-euros-before-dealers-fought-over-it/articleshow/136377079.cms",
-   "sprache": "en",
-   "zeit": "2026-12-03T10:00:18+05:30",
-   "ausland_quellen": 1,
-   "laender": [
-    "Indien"
-   ],
-   "laender_einig": [
-    "Indien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Times of India (Indien): A German couple paid 18 euros for a silver box at a flea market, expert valued it to 4,300 euros"
+    "La Nación (Argentinien): Alemania convocó al embajador ruso tras el “provocador” ataque de Rusia cerca de su embajada en Kiev y dijo que enviará misiles de defensa…"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -123,74 +37,23 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Times of India",
-     "land": "Indien",
+     "quelle": "La Nación",
+     "land": "Argentinien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "A German couple paid 18 euros for a silver box at a flea market, expert valued it to 4,300 euros",
-     "link": "https://timesofindia.indiatimes.com/world/europe/a-german-couple-paid-18-euros-for-a-silver-box-at-a-flea-market-took-it-on-the-tv-show-bares-fur-rares-and-an-expert-valued-the-1950s-piece-at-up-to-4300-euros-before-dealers-fought-over-it/articleshow/136377079.cms",
-     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "titel": "Alemania convocó al embajador ruso tras el “provocador” ataque de Rusia cerca de su embajada en Kiev y dijo que enviará misiles de defensa a Ucrania",
+     "link": "https://www.lanacion.com.ar/el-mundo/alemania-convoco-al-embajador-ruso-tras-el-provocador-ataque-de-rusia-cerca-de-su-embajada-en-kiev-y-nid04122026/",
+     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "LIVE-TICKER - Krieg in der Ukraine: Laut Merz wurde die deutsche Botschaft in Kiew bei Angriffen beschädigt",
-   "kurz": "Seit fast fünf Jahren führt Russland Krieg gegen die Ukraine. Die wichtigsten Entwicklungen im Überblick.",
-   "link": "https://www.nzz.ch/international/krieg-in-der-ukraine-estland-schliesst-grenzuebergaenge-nach-russland-ld.10021245",
+   "titel": "Drei Teenager bei Verkehrsunfall in Deutschland umgekommen",
+   "kurz": "Das Auto fuhr auf ein anderes auf und wurde auf die Gegenfahrbahn geschleudert. Alle Insassen des Autos im Alter von 19, 18 und 17 Jahren starben",
+   "link": "https://www.derstandard.at/story/3000000352561/drei-teenager-bei-verkehrsunfall-in-deutschland-umgekommen?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-03T05:57:46Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Russland",
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): LIVE-TICKER - Krieg in der Ukraine: Laut Merz wurde die deutsche Botschaft in Kiew bei Angriffen beschädigt"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Russische Drohne schlägt vor deutscher Botschaft in Kiew ein",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-kiew-angriffe-114.html"
-    },
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ukraine meldet mehrere Tote nach russischen Angriffen",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1694188.html"
-    }
-   ],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "LIVE-TICKER - Krieg in der Ukraine: Laut Merz wurde die deutsche Botschaft in Kiew bei Angriffen beschädigt",
-     "link": "https://www.nzz.ch/international/krieg-in-der-ukraine-estland-schliesst-grenzuebergaenge-nach-russland-ld.10021245",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"Schlapfenradius\" ist das Wort des Jahres 2026",
-   "kurz": "\"Oaschbude\" wurde zum Jugendwort 2026 gekürt. Bundeskanzler Stockers Sager zu Care-Arbeit wurde zum Unspruch des Jahres gewählt, der \"Bist du deppert!\"-Ausruf…",
-   "link": "https://www.derstandard.at/story/3000000352312/schlapfenradius-ist-das-wort-des-jahres-2026?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-03T05:31:11Z",
+   "zeit": "2026-12-04T05:10:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
@@ -201,7 +64,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): \"Schlapfenradius\" ist das Wort des Jahres 2026"
+    "Der Standard (Österreich): Drei Teenager bei Verkehrsunfall in Deutschland umgekommen"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -215,8 +78,236 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "\"Schlapfenradius\" ist das Wort des Jahres 2026",
-     "link": "https://www.derstandard.at/story/3000000352312/schlapfenradius-ist-das-wort-des-jahres-2026?ref=rss",
+     "titel": "Drei Teenager bei Verkehrsunfall in Deutschland umgekommen",
+     "link": "https://www.derstandard.at/story/3000000352561/drei-teenager-bei-verkehrsunfall-in-deutschland-umgekommen?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Sündenbock Friedrich Merz – ist er nun zu schwach, zu dominant, zu zögerlich oder zu konfrontativ?",
+   "kurz": "Der deutsche Kanzler ist nicht fehlerfrei. Aber die Beurteilung der Regierungsleistung ist einseitig. Das schadet der Demokratie und spielt der AfD in die…",
+   "link": "https://www.nzz.ch/meinung/suendenbock-friedrich-merz-ist-er-nun-zu-schwach-zu-dominant-zu-zoegerlich-oder-zu-konfrontativ-ld.10075493",
+   "sprache": "de",
+   "zeit": "2026-12-04T04:35:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Sündenbock Friedrich Merz – ist er nun zu schwach, zu dominant, zu zögerlich oder zu konfrontativ?"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Sündenbock Friedrich Merz – ist er nun zu schwach, zu dominant, zu zögerlich oder zu konfrontativ?",
+     "link": "https://www.nzz.ch/meinung/suendenbock-friedrich-merz-ist-er-nun-zu-schwach-zu-dominant-zu-zoegerlich-oder-zu-konfrontativ-ld.10075493",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "INTERVIEW - Bundesratskandidat Michael Graber: «Ich denke, dass ich intakte Chancen habe»",
+   "kurz": "Am Mittwoch wählt das Parlament einen neuen Bundesrat. Im Gespräch kritisiert der Walliser SVP-Nationalrat, dass er sich selten für seine Positionen, aber oft…",
+   "link": "https://www.nzz.ch/schweiz/ist-der-bundesratskandidat-michael-graber-bloss-der-wahlhelfer-von-thomas-aeschi-er-verneint-und-sagt-ich-habe-intakte-chancen-ld.10081952",
+   "sprache": "de",
+   "zeit": "2026-12-04T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): INTERVIEW - Bundesratskandidat Michael Graber: «Ich denke, dass ich intakte Chancen habe»"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "INTERVIEW - Bundesratskandidat Michael Graber: «Ich denke, dass ich intakte Chancen habe»",
+     "link": "https://www.nzz.ch/schweiz/ist-der-bundesratskandidat-michael-graber-bloss-der-wahlhelfer-von-thomas-aeschi-er-verneint-und-sagt-ich-habe-intakte-chancen-ld.10081952",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Arthur Schopenhauer: “La mayor de las locuras es sacrificar la salud por cualquier otro tipo de felicidad”",
+   "kurz": "En una de sus obras más célebres sobre el arte de vivir, el filósofo alemán advirtió hace casi dos siglos el error más común de las personas al perseguir el…",
+   "link": "https://www.lanacion.com.ar/lifestyle/arthur-schopenhauer-la-mayor-de-las-locuras-es-sacrificar-la-salud-por-cualquier-otro-tipo-de-nid02122026/",
+   "sprache": "es",
+   "zeit": "2026-12-03T23:20:49Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Argentinien"
+   ],
+   "laender_einig": [
+    "Argentinien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "La Nación (Argentinien): Arthur Schopenhauer: “La mayor de las locuras es sacrificar la salud por cualquier otro tipo de felicidad”"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "La Nación",
+     "land": "Argentinien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Arthur Schopenhauer: “La mayor de las locuras es sacrificar la salud por cualquier otro tipo de felicidad”",
+     "link": "https://www.lanacion.com.ar/lifestyle/arthur-schopenhauer-la-mayor-de-las-locuras-es-sacrificar-la-salud-por-cualquier-otro-tipo-de-nid02122026/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Deutscher Verteidigungsminister Pistorius wendet sich auf Russisch an Putin",
+   "kurz": "Der Angriff in der Nähe der deutschen Botschaft in Kyjiw sei \"gefährlich, provozierend und nicht akzeptabel\" gewesen, sagte Boris Pistorius in Berlin",
+   "link": "https://www.derstandard.at/story/3000000352539/deutscher-verteidigungsminister-pistorius-wendet-sich-auf-russisch-an-putin?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-03T17:49:15Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Russland"
+   ],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Deutscher Verteidigungsminister Pistorius wendet sich auf Russisch an Putin"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Deutscher Verteidigungsminister Pistorius wendet sich auf Russisch an Putin",
+     "link": "https://www.derstandard.at/story/3000000352539/deutscher-verteidigungsminister-pistorius-wendet-sich-auf-russisch-an-putin?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "German president says Europeans remain united on Ukraine support",
+   "kurz": "Steinmeier says EU can mobilize immense military resources when freedom and security demand it, noting defense spending has risen from about $281B to more than…",
+   "link": "https://www.aa.com.tr/en/europe/german-president-says-europeans-remain-united-on-ukraine-support/4146625",
+   "sprache": "en",
+   "zeit": "2026-12-03T14:33:20+03:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Türkei"
+   ],
+   "laender_einig": [
+    "Türkei"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "Anadolu (Türkei): German president says Europeans remain united on Ukraine support"
+   ],
+   "staatsnah": [
+    "Anadolu"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "German president says Europeans remain united on Ukraine support",
+     "link": "https://www.aa.com.tr/en/europe/german-president-says-europeans-remain-united-on-ukraine-support/4146625",
+     "eigentuemer": "staatlich (Türkei)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Janis Joplin aus St. Andrä-Wördern: Maja Atzmüller geht ins Halbfinale von \"The Voice of Germany\"",
+   "kurz": "Auftritt mit \"Cry, Baby\" wurde auf Tiktok millionenfach geklickt. Nun geht es ins Publikumsvoting bei der ProSieben-Castingshow",
+   "link": "https://www.derstandard.at/story/3000000352242/janis-joplin-aus-st-andrae-woerdern-maja-atzmueller-geht-ins-halbfinale-von-the-voice-of-germany?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-03T14:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Janis Joplin aus St. Andrä-Wördern: Maja Atzmüller geht ins Halbfinale von \"The Voice of Germany\""
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Janis Joplin aus St. Andrä-Wördern: Maja Atzmüller geht ins Halbfinale von \"The Voice of Germany\"",
+     "link": "https://www.derstandard.at/story/3000000352242/janis-joplin-aus-st-andrae-woerdern-maja-atzmueller-geht-ins-halbfinale-von-the-voice-of-germany?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
@@ -260,24 +351,24 @@
    ]
   },
   {
-   "titel": "Das sind laut \"Taste Atlas\" die zehn besten Würste der Welt",
-   "kurz": "Die beste Wurst stammt laut der Online-Kulinarikplattform aus der Türkei, die Plätze sieben und acht gehen nach Deutschland – der Käsekrainer arbeitete sich…",
-   "link": "https://www.derstandard.at/story/3000000351981/das-sind-laut-taste-atlas-die-zehn-besten-wuerste-der-welt?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-02T19:00:00Z",
+   "titel": "Moscow challenges Zelensky's allies by sowing terror in Kyiv's embassy district",
+   "kurz": "A Russian strike ignited Kyiv's Opera district on Wednesday, damaging the German embassy, the third diplomatic mission hit in under two weeks. Vladimir Putin…",
+   "link": "https://www.lemonde.fr/en/international/article/2026/12/03/war-in-ukraine-by-sowing-terror-in-kyiv-s-embassy-district-moscow-challenges-zelensky-s-allies_6793879_4.html",
+   "sprache": "en",
+   "zeit": "2026-12-03T03:44:06+01:00",
    "ausland_quellen": 1,
    "laender": [
-    "Österreich"
+    "Frankreich"
    ],
    "laender_einig": [
-    "Österreich"
+    "Frankreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Türkei"
+    "Russland"
    ],
    "zusammenfassung": [
-    "Der Standard (Österreich): Das sind laut \"Taste Atlas\" die zehn besten Würste der Welt"
+    "Le Monde (en) (Frankreich): Moscow challenges Zelensky's allies by sowing terror in Kyiv's embassy district"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -287,36 +378,140 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Der Standard",
-     "land": "Österreich",
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Das sind laut \"Taste Atlas\" die zehn besten Würste der Welt",
-     "link": "https://www.derstandard.at/story/3000000351981/das-sind-laut-taste-atlas-die-zehn-besten-wuerste-der-welt?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
+     "titel": "Moscow challenges Zelensky's allies by sowing terror in Kyiv's embassy district",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/03/war-in-ukraine-by-sowing-terror-in-kyiv-s-embassy-district-moscow-challenges-zelensky-s-allies_6793879_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Ford to end car production in Germany after nearly a century",
-   "kurz": "US carmaker to shut Cologne plant with loss of 2,300 jobs amid Chinese competition and slowing EV transition Ford is to end a 100-year history of producing…",
-   "link": "https://www.theguardian.com/business/2026/dec/01/ford-end-german-car-production-cologne-plant-jobs",
+   "titel": "German embassy and Ukrainian opera house damaged in Russian attacks on Kyiv",
+   "kurz": "Orchestra member killed hours after Moscow again calls on western diplomats to leave Ukrainian capital A Russian drone damaged the German embassy in Kyiv and…",
+   "link": "https://www.theguardian.com/world/2026/dec/02/germany-rejects-call-nato-shoot-down-russian-missiles-over-ukraine",
    "sprache": "en",
-   "zeit": "2026-12-01T12:52:57Z",
+   "zeit": "2026-12-03T18:29:06+01:00",
+   "ausland_quellen": 3,
+   "laender": [
+    "Frankreich",
+    "Großbritannien"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Frankreich",
+    "Großbritannien",
+    "Russland",
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): German embassy and Ukrainian opera house damaged in Russian attacks on Kyiv",
+    "France 24 (Frankreich): Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
+    "Le Monde (en) (Frankreich): Russian attack on Kyiv shopping center kills at least four"
+   ],
+   "staatsnah": [
+    "France 24"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "German embassy and Ukrainian opera house damaged in Russian attacks on Kyiv",
+     "link": "https://www.theguardian.com/world/2026/dec/02/germany-rejects-call-nato-shoot-down-russian-missiles-over-ukraine",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "France 24",
+     "land": "Frankreich",
+     "art": "staatsnah",
+     "beteiligt": true,
+     "titel": "Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
+     "link": "https://www.france24.com/en/europe/20261202-russia-unleashes-deadly-drone-attack-on-central-kyiv",
+     "eigentuemer": "staatlich (Frankreich)",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "Russian attack on Kyiv shopping center kills at least four",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/03/russian-attack-on-kyiv-shopping-center-kills-at-least-four_6794020_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "UK, French, German security officials in US for talks on Ukraine",
+   "kurz": "European representatives due to meet Steve Witkoff, Jared Kushner and Marco Rubio in efforts to end Russia's war with Ukraine and discuss postwar security in…",
+   "link": "https://www.lemonde.fr/en/international/article/2026/12/03/uk-french-german-security-officials-in-us-for-talks-on-ukraine_6794515_4.html",
+   "sprache": "en",
+   "zeit": "2026-12-03T22:38:46+01:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Frankreich"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Frankreich",
+    "Großbritannien",
+    "Russland",
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "Le Monde (en) (Frankreich): UK, French, German security officials in US for talks on Ukraine"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "UK, French, German security officials in US for talks on Ukraine",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/03/uk-french-german-security-officials-in-us-for-talks-on-ukraine_6794515_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "‘Clear pattern of intensifying Russian malign activity across Europe,’ warns UK foreign secretary – as it happened",
+   "kurz": "Ed Miliband holds press conference with German counterpart Johann Wadephul following recent damage to their diplomatic buildings in Kyiv Elsewhere, the leaders…",
+   "link": "https://www.theguardian.com/world/live/2026/dec/03/russia-ukraine-war-germany-kyiv-europe-latest-news-updates",
+   "sprache": "en",
+   "zeit": "2026-12-03T16:57:33Z",
    "ausland_quellen": 1,
    "laender": [
     "Großbritannien"
    ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
+   "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Hongkong/China"
+    "Großbritannien",
+    "Russland"
    ],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Ford to end car production in Germany after nearly a century"
+    "Guardian Germany (Großbritannien): ‘Clear pattern of intensifying Russian malign activity across Europe,’ warns UK foreign secretary – as it happened"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -329,90 +524,121 @@
      "quelle": "Guardian Germany",
      "land": "Großbritannien",
      "art": "privat",
-     "beteiligt": false,
-     "titel": "Ford to end car production in Germany after nearly a century",
-     "link": "https://www.theguardian.com/business/2026/dec/01/ford-end-german-car-production-cologne-plant-jobs",
+     "beteiligt": true,
+     "titel": "‘Clear pattern of intensifying Russian malign activity across Europe,’ warns UK foreign secretary – as it happened",
+     "link": "https://www.theguardian.com/world/live/2026/dec/03/russia-ukraine-war-germany-kyiv-europe-latest-news-updates",
      "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "MELDUNGEN SCHWEIZ - Fünf Jungparteien lehnen Wahl von Aeschi und Graber in den Bundesrat ab",
-   "kurz": "Die neuesten Meldungen aus der Schweiz.",
-   "link": "https://www.nzz.ch/schweiz/schweiz-die-neuesten-meldungen-ld.10054175",
-   "sprache": "de",
-   "zeit": "2026-12-03T06:19:26Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): MELDUNGEN SCHWEIZ - Fünf Jungparteien lehnen Wahl von Aeschi und Graber in den Bundesrat ab"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "MELDUNGEN SCHWEIZ - Fünf Jungparteien lehnen Wahl von Aeschi und Graber in den Bundesrat ab",
-     "link": "https://www.nzz.ch/schweiz/schweiz-die-neuesten-meldungen-ld.10054175",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Jobwechsel von Österreich nach Deutschland bringt mehr Einkommen",
-   "kurz": "Eine Studie der Rockwool Foundation Berlin zeigt: Wer fürs Arbeiten von Österreich nach Deutschland umzieht, verdient besser als jene, die daheim bleiben",
-   "link": "https://www.derstandard.at/story/3000000352166/jobwechsel-von-oesterreich-nach-deutschland-bringt-mehr-einkommen?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-03T06:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Österreich"
-   ],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Jobwechsel von Österreich nach Deutschland bringt mehr Einkommen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Jobwechsel von Österreich nach Deutschland bringt mehr Einkommen",
-     "link": "https://www.derstandard.at/story/3000000352166/jobwechsel-von-oesterreich-nach-deutschland-bringt-mehr-einkommen?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
   }
  ],
- "verbindungen": [],
+ "verbindungen": [
+  {
+   "name": "Friedrich Merz",
+   "wikidata": "https://www.wikidata.org/wiki/Q566257",
+   "beschreibung": "German politician, Chancellor of the Federal Republic of Germany",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "1998"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Europäischen Parlaments",
+     "link": "https://www.wikidata.org/wiki/Q27169",
+     "beendet": "1994"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Vorsitzender der CDU/CSU-Bundestagsfraktion",
+     "link": "https://www.wikidata.org/wiki/Q58908504",
+     "beendet": "2002"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2009"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2005"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Christlich Demokratische Union Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49762",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "BlackRock",
+     "link": "https://www.wikidata.org/wiki/Q219635",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Verband der Chemischen Industrie",
+     "link": "https://www.wikidata.org/wiki/Q2513764",
+     "beendet": "1989"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Mayer Brown",
+     "link": "https://www.wikidata.org/wiki/Q6797057",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Atlantik-Brücke",
+     "link": "https://www.wikidata.org/wiki/Q756504",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Trilaterale Kommission",
+     "link": "https://www.wikidata.org/wiki/Q218868",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "Sündenbock Friedrich Merz – ist er nun zu schwach, zu dominant, zu zögerlich oder zu konfrontativ?"
+   ]
+  },
+  {
+   "name": "Arthur Schopenhauer",
+   "wikidata": "https://www.wikidata.org/wiki/Q38193",
+   "beschreibung": "German philosopher (1788-1860)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Universität Berlin",
+     "link": "https://www.wikidata.org/wiki/Q20266894",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Humboldt-Universität zu Berlin",
+     "link": "https://www.wikidata.org/wiki/Q152087",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "Arthur Schopenhauer: “La mayor de las locuras es sacrificar la salud por cualquier otro tipo de felicidad”"
+   ]
+  }
+ ],
  "wikidata_cache": {
   "Friedrich Merz": {
    "name": "Friedrich Merz",
@@ -1354,6 +1580,37 @@
    "keine_treffer": true
   },
   "Fünf Jungparteien": {
+   "keine_treffer": true
+  },
+  "Drei Teenager": {
+   "keine_treffer": true
+  },
+  "Sündenbock Friedrich": {
+   "keine_treffer": true
+  },
+  "Bundesratskandidat Michael": {
+   "keine_treffer": true
+  },
+  "Arthur Schopenhauer": {
+   "name": "Arthur Schopenhauer",
+   "wikidata": "https://www.wikidata.org/wiki/Q38193",
+   "beschreibung": "German philosopher (1788-1860)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Universität Berlin",
+     "link": "https://www.wikidata.org/wiki/Q20266894",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Humboldt-Universität zu Berlin",
+     "link": "https://www.wikidata.org/wiki/Q152087",
+     "beendet": null
+    }
+   ]
+  },
+  "Deutscher Verteidigungsminister": {
    "keine_treffer": true
   }
  }
