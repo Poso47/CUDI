@@ -1,96 +1,18 @@
 {
- "erzeugt": "2026-12-04T08:05:28Z",
- "anzahl": 13,
+ "erzeugt": "2026-12-04T21:03:16Z",
+ "anzahl": 14,
  "nur_ausland": 1,
  "hinweise": [
-  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Alemania convocó al embajador ruso tras el “provocador” ataque de Rusia cerca de su embajada en Kiev y dijo que enviará misiles de defensa a Ucrania",
-   "kurz": "Mientras el conflicto bélico recrudece, el país teutón anunció el suministro de material militar a territorio ucraniano mientras advierte a Moscú por sus…",
-   "link": "https://www.lanacion.com.ar/el-mundo/alemania-convoco-al-embajador-ruso-tras-el-provocador-ataque-de-rusia-cerca-de-su-embajada-en-kiev-y-nid04122026/",
-   "sprache": "es",
-   "zeit": "2026-12-04T06:55:52Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Argentinien"
-   ],
-   "laender_einig": [
-    "Argentinien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Russland",
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "La Nación (Argentinien): Alemania convocó al embajador ruso tras el “provocador” ataque de Rusia cerca de su embajada en Kiev y dijo que enviará misiles de defensa…"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "La Nación",
-     "land": "Argentinien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Alemania convocó al embajador ruso tras el “provocador” ataque de Rusia cerca de su embajada en Kiev y dijo que enviará misiles de defensa a Ucrania",
-     "link": "https://www.lanacion.com.ar/el-mundo/alemania-convoco-al-embajador-ruso-tras-el-provocador-ataque-de-rusia-cerca-de-su-embajada-en-kiev-y-nid04122026/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Drei Teenager bei Verkehrsunfall in Deutschland umgekommen",
-   "kurz": "Das Auto fuhr auf ein anderes auf und wurde auf die Gegenfahrbahn geschleudert. Alle Insassen des Autos im Alter von 19, 18 und 17 Jahren starben",
-   "link": "https://www.derstandard.at/story/3000000352561/drei-teenager-bei-verkehrsunfall-in-deutschland-umgekommen?ref=rss",
+   "titel": "ESC-Legende Ralph Siegel ist im Alter von 81 Jahren gestorben",
+   "kurz": "Mit «Ein bisschen Frieden» bescherte Ralph Siegel Deutschland 1982 den ersten Sieg beim Eurovision Song Contest. Doch auch abseits des Wettbewerbs schuf er…",
+   "link": "https://www.nzz.ch/feuilleton/esc-legende-ralph-siegel-ist-im-alter-von-81-jahren-gestorben-ld.10014797",
    "sprache": "de",
-   "zeit": "2026-12-04T05:10:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Drei Teenager bei Verkehrsunfall in Deutschland umgekommen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Drei Teenager bei Verkehrsunfall in Deutschland umgekommen",
-     "link": "https://www.derstandard.at/story/3000000352561/drei-teenager-bei-verkehrsunfall-in-deutschland-umgekommen?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sündenbock Friedrich Merz – ist er nun zu schwach, zu dominant, zu zögerlich oder zu konfrontativ?",
-   "kurz": "Der deutsche Kanzler ist nicht fehlerfrei. Aber die Beurteilung der Regierungsleistung ist einseitig. Das schadet der Demokratie und spielt der AfD in die…",
-   "link": "https://www.nzz.ch/meinung/suendenbock-friedrich-merz-ist-er-nun-zu-schwach-zu-dominant-zu-zoegerlich-oder-zu-konfrontativ-ld.10075493",
-   "sprache": "de",
-   "zeit": "2026-12-04T04:35:00Z",
+   "zeit": "2026-12-04T19:40:29Z",
    "ausland_quellen": 1,
    "laender": [
     "Schweiz"
@@ -101,7 +23,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "NZZ (Schweiz): Sündenbock Friedrich Merz – ist er nun zu schwach, zu dominant, zu zögerlich oder zu konfrontativ?"
+    "NZZ (Schweiz): ESC-Legende Ralph Siegel ist im Alter von 81 Jahren gestorben"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -115,56 +37,19 @@
      "land": "Schweiz",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Sündenbock Friedrich Merz – ist er nun zu schwach, zu dominant, zu zögerlich oder zu konfrontativ?",
-     "link": "https://www.nzz.ch/meinung/suendenbock-friedrich-merz-ist-er-nun-zu-schwach-zu-dominant-zu-zoegerlich-oder-zu-konfrontativ-ld.10075493",
+     "titel": "ESC-Legende Ralph Siegel ist im Alter von 81 Jahren gestorben",
+     "link": "https://www.nzz.ch/feuilleton/esc-legende-ralph-siegel-ist-im-alter-von-81-jahren-gestorben-ld.10014797",
      "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "INTERVIEW - Bundesratskandidat Michael Graber: «Ich denke, dass ich intakte Chancen habe»",
-   "kurz": "Am Mittwoch wählt das Parlament einen neuen Bundesrat. Im Gespräch kritisiert der Walliser SVP-Nationalrat, dass er sich selten für seine Positionen, aber oft…",
-   "link": "https://www.nzz.ch/schweiz/ist-der-bundesratskandidat-michael-graber-bloss-der-wahlhelfer-von-thomas-aeschi-er-verneint-und-sagt-ich-habe-intakte-chancen-ld.10081952",
-   "sprache": "de",
-   "zeit": "2026-12-04T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): INTERVIEW - Bundesratskandidat Michael Graber: «Ich denke, dass ich intakte Chancen habe»"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "INTERVIEW - Bundesratskandidat Michael Graber: «Ich denke, dass ich intakte Chancen habe»",
-     "link": "https://www.nzz.ch/schweiz/ist-der-bundesratskandidat-michael-graber-bloss-der-wahlhelfer-von-thomas-aeschi-er-verneint-und-sagt-ich-habe-intakte-chancen-ld.10081952",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Arthur Schopenhauer: “La mayor de las locuras es sacrificar la salud por cualquier otro tipo de felicidad”",
-   "kurz": "En una de sus obras más célebres sobre el arte de vivir, el filósofo alemán advirtió hace casi dos siglos el error más común de las personas al perseguir el…",
-   "link": "https://www.lanacion.com.ar/lifestyle/arthur-schopenhauer-la-mayor-de-las-locuras-es-sacrificar-la-salud-por-cualquier-otro-tipo-de-nid02122026/",
+   "titel": "Avanza por Caminito la “Nelken Line”: Pina Bausch, Buenos Aires y una historia de amor correspondido",
+   "kurz": "Este sábado, la versión local de la performance comunitaria creada por la célebre coreógrafa alemana, avanzará paso a paso por La Boca con su coreografía de…",
+   "link": "https://www.lanacion.com.ar/espectaculos/danza/avanza-por-caminito-la-nelken-line-pina-bausch-buenos-aires-y-una-historia-de-amor-correspondido-nid04122026/",
    "sprache": "es",
-   "zeit": "2026-12-03T23:20:49Z",
+   "zeit": "2026-12-04T17:52:27Z",
    "ausland_quellen": 1,
    "laender": [
     "Argentinien"
@@ -175,7 +60,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "La Nación (Argentinien): Arthur Schopenhauer: “La mayor de las locuras es sacrificar la salud por cualquier otro tipo de felicidad”"
+    "La Nación (Argentinien): Avanza por Caminito la “Nelken Line”: Pina Bausch, Buenos Aires y una historia de amor correspondido"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -189,32 +74,30 @@
      "land": "Argentinien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Arthur Schopenhauer: “La mayor de las locuras es sacrificar la salud por cualquier otro tipo de felicidad”",
-     "link": "https://www.lanacion.com.ar/lifestyle/arthur-schopenhauer-la-mayor-de-las-locuras-es-sacrificar-la-salud-por-cualquier-otro-tipo-de-nid02122026/",
+     "titel": "Avanza por Caminito la “Nelken Line”: Pina Bausch, Buenos Aires y una historia de amor correspondido",
+     "link": "https://www.lanacion.com.ar/espectaculos/danza/avanza-por-caminito-la-nelken-line-pina-bausch-buenos-aires-y-una-historia-de-amor-correspondido-nid04122026/",
      "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Deutscher Verteidigungsminister Pistorius wendet sich auf Russisch an Putin",
-   "kurz": "Der Angriff in der Nähe der deutschen Botschaft in Kyjiw sei \"gefährlich, provozierend und nicht akzeptabel\" gewesen, sagte Boris Pistorius in Berlin",
-   "link": "https://www.derstandard.at/story/3000000352539/deutscher-verteidigungsminister-pistorius-wendet-sich-auf-russisch-an-putin?ref=rss",
+   "titel": "Der Bundesrat warnt: Fliegen die alten Kampfjets länger, gefährdet das die Einführung des F-35",
+   "kurz": "Eine unheilige Allianz aus SP und SVP hatte verlangt, dass der Bundesrat den Weiterbetrieb der Kampfflugzeuge F-5 Tiger und F/A-18 prüft. Die Landesregierung…",
+   "link": "https://www.nzz.ch/schweiz/der-bundesrat-warnt-fliegen-der-fa-18-und-der-f-5-tiger-laenger-gefaehrdet-das-die-einfuehrung-des-f-35der-bundesrat-warnt-fliegen-die-alten-kampfjets-laenger-gefaehrdet-das-die-einfuehrung-des-f-35-ld.10082887",
    "sprache": "de",
-   "zeit": "2026-12-03T17:49:15Z",
+   "zeit": "2026-12-04T15:40:23Z",
    "ausland_quellen": 1,
    "laender": [
-    "Österreich"
+    "Schweiz"
    ],
    "laender_einig": [
-    "Österreich"
+    "Schweiz"
    ],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Russland"
-   ],
+   "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Deutscher Verteidigungsminister Pistorius wendet sich auf Russisch an Putin"
+    "NZZ (Schweiz): Der Bundesrat warnt: Fliegen die alten Kampfjets länger, gefährdet das die Einführung des F-35"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -224,40 +107,38 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Der Standard",
-     "land": "Österreich",
+     "quelle": "NZZ",
+     "land": "Schweiz",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Deutscher Verteidigungsminister Pistorius wendet sich auf Russisch an Putin",
-     "link": "https://www.derstandard.at/story/3000000352539/deutscher-verteidigungsminister-pistorius-wendet-sich-auf-russisch-an-putin?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
+     "titel": "Der Bundesrat warnt: Fliegen die alten Kampfjets länger, gefährdet das die Einführung des F-35",
+     "link": "https://www.nzz.ch/schweiz/der-bundesrat-warnt-fliegen-der-fa-18-und-der-f-5-tiger-laenger-gefaehrdet-das-die-einfuehrung-des-f-35der-bundesrat-warnt-fliegen-die-alten-kampfjets-laenger-gefaehrdet-das-die-einfuehrung-des-f-35-ld.10082887",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "German president says Europeans remain united on Ukraine support",
-   "kurz": "Steinmeier says EU can mobilize immense military resources when freedom and security demand it, noting defense spending has risen from about $281B to more than…",
-   "link": "https://www.aa.com.tr/en/europe/german-president-says-europeans-remain-united-on-ukraine-support/4146625",
-   "sprache": "en",
-   "zeit": "2026-12-03T14:33:20+03:00",
+   "titel": "Los turistas británicos y estadounidenses alegran las cuentas de las hoteleras en el cierre de 2026",
+   "kurz": "La devaluación del euro frente a otras divisas ayuda a compensar la debilidad de otros grandes mercados emisores como Francia o Alemania",
+   "link": "https://cincodias.elpais.com/economia/2026-12-04/los-turistas-britanicos-y-estadounidenses-alegran-las-cuentas-de-las-hoteleras-en-el-cierre-de-2026.html",
+   "sprache": "es",
+   "zeit": "2026-12-04T12:41:23Z",
    "ausland_quellen": 1,
    "laender": [
-    "Türkei"
+    "Spanien"
    ],
    "laender_einig": [
-    "Türkei"
+    "Spanien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Ukraine"
+    "Frankreich"
    ],
    "zusammenfassung": [
-    "Anadolu (Türkei): German president says Europeans remain united on Ukraine support"
+    "El País (Spanien): Los turistas británicos y estadounidenses alegran las cuentas de las hoteleras en el cierre de 2026"
    ],
-   "staatsnah": [
-    "Anadolu"
-   ],
+   "staatsnah": [],
    "deutsch_quellen": [],
    "nur_ausland": false,
    "unabhaengig_n": 1,
@@ -265,23 +146,136 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "German president says Europeans remain united on Ukraine support",
-     "link": "https://www.aa.com.tr/en/europe/german-president-says-europeans-remain-united-on-ukraine-support/4146625",
-     "eigentuemer": "staatlich (Türkei)",
+     "titel": "Los turistas británicos y estadounidenses alegran las cuentas de las hoteleras en el cierre de 2026",
+     "link": "https://cincodias.elpais.com/economia/2026-12-04/los-turistas-britanicos-y-estadounidenses-alegran-las-cuentas-de-las-hoteleras-en-el-cierre-de-2026.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Janis Joplin aus St. Andrä-Wördern: Maja Atzmüller geht ins Halbfinale von \"The Voice of Germany\"",
-   "kurz": "Auftritt mit \"Cry, Baby\" wurde auf Tiktok millionenfach geklickt. Nun geht es ins Publikumsvoting bei der ProSieben-Castingshow",
-   "link": "https://www.derstandard.at/story/3000000352242/janis-joplin-aus-st-andrae-woerdern-maja-atzmueller-geht-ins-halbfinale-von-the-voice-of-germany?ref=rss",
+   "titel": "Alemania exporta una cifra récord de armas a Israel en 2026",
+   "kurz": "Berlín ha aprobado ya la venta de armamento valorado en 900 millones de euros y espera alcanzar los 1.000 millones, el monto más alto de la última década…",
+   "link": "https://elpais.com/internacional/2026-12-04/alemania-exporta-una-cifra-record-de-armas-a-israel-en-2026.html",
+   "sprache": "es",
+   "zeit": "2026-12-04T11:27:51Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Israel"
+   ],
+   "zusammenfassung": [
+    "El País (Spanien): Alemania exporta una cifra récord de armas a Israel en 2026"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Alemania exporta una cifra récord de armas a Israel en 2026",
+     "link": "https://elpais.com/internacional/2026-12-04/alemania-exporta-una-cifra-record-de-armas-a-israel-en-2026.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nach fast 100 Jahren : Aus für Ford in Deutschland",
+   "kurz": "",
+   "link": "https://www.eurotopics.net/de/368278/nach-fast-100-jahren-aus-fuer-ford-in-deutschland?zitat=368242",
    "sprache": "de",
-   "zeit": "2026-12-03T14:00:00Z",
+   "zeit": "2026-12-04T11:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Russia"
+   ],
+   "laender_einig": [
+    "Russia"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "eurotopics.net (Russia): Nach fast 100 Jahren : Aus für Ford in Deutschland"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "eurotopics.net",
+     "land": "Russia",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Nach fast 100 Jahren : Aus für Ford in Deutschland",
+     "link": "https://www.eurotopics.net/de/368278/nach-fast-100-jahren-aus-fuer-ford-in-deutschland",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Pratique auto . Tesla Model Y dernière , MG4 avant dernière ... le contrôle technique allemand frappe fort",
+   "kurz": "",
+   "link": "https://www.bienpublic.com/magazine-automobile/2026/12/04/tesla-model-y-derniere-mg4-avant-derniere-le-controle-technique-allemand-frappe-fort",
+   "sprache": "fr",
+   "zeit": "2026-12-04T11:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "France"
+   ],
+   "laender_einig": [
+    "France"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "bienpublic.com (France): Pratique auto . Tesla Model Y dernière , MG4 avant dernière ... le contrôle technique allemand frappe fort"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "bienpublic.com",
+     "land": "France",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Pratique auto . Tesla Model Y dernière , MG4 avant dernière ... le contrôle technique allemand frappe fort",
+     "link": "https://www.bienpublic.com/magazine-automobile/2026/12/04/tesla-model-y-derniere-mg4-avant-derniere-le-controle-technique-allemand-frappe-fort",
+     "eigentuemer": "gehört EBRA Mediengruppe und Crédit Mutuel",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wiens Stadtchef Ludwig fordert Verkaufsverbot von Böllern",
+   "kurz": "Die Bundesregierung, insbesondere das Innenministerium, soll \"aktiv werden\" und das Pyrotechnikgesetz verschärfen, sagte der Bürgermeister. Die Strafen sollen…",
+   "link": "https://www.derstandard.at/story/3000000352595/wiens-stadtchef-ludwig-fordert-verkaufsverbot-von-boellern?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-04T10:17:06Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
@@ -292,7 +286,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Janis Joplin aus St. Andrä-Wördern: Maja Atzmüller geht ins Halbfinale von \"The Voice of Germany\""
+    "Der Standard (Österreich): Wiens Stadtchef Ludwig fordert Verkaufsverbot von Böllern"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -306,8 +300,8 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Janis Joplin aus St. Andrä-Wördern: Maja Atzmüller geht ins Halbfinale von \"The Voice of Germany\"",
-     "link": "https://www.derstandard.at/story/3000000352242/janis-joplin-aus-st-andrae-woerdern-maja-atzmueller-geht-ins-halbfinale-von-the-voice-of-germany?ref=rss",
+     "titel": "Wiens Stadtchef Ludwig fordert Verkaufsverbot von Böllern",
+     "link": "https://www.derstandard.at/story/3000000352595/wiens-stadtchef-ludwig-fordert-verkaufsverbot-von-boellern?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
@@ -351,45 +345,6 @@
    ]
   },
   {
-   "titel": "Moscow challenges Zelensky's allies by sowing terror in Kyiv's embassy district",
-   "kurz": "A Russian strike ignited Kyiv's Opera district on Wednesday, damaging the German embassy, the third diplomatic mission hit in under two weeks. Vladimir Putin…",
-   "link": "https://www.lemonde.fr/en/international/article/2026/12/03/war-in-ukraine-by-sowing-terror-in-kyiv-s-embassy-district-moscow-challenges-zelensky-s-allies_6793879_4.html",
-   "sprache": "en",
-   "zeit": "2026-12-03T03:44:06+01:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Russland"
-   ],
-   "zusammenfassung": [
-    "Le Monde (en) (Frankreich): Moscow challenges Zelensky's allies by sowing terror in Kyiv's embassy district"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Moscow challenges Zelensky's allies by sowing terror in Kyiv's embassy district",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/03/war-in-ukraine-by-sowing-terror-in-kyiv-s-embassy-district-moscow-challenges-zelensky-s-allies_6793879_4.html",
-     "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "German embassy and Ukrainian opera house damaged in Russian attacks on Kyiv",
    "kurz": "Orchestra member killed hours after Moscow again calls on western diplomats to leave Ukrainian capital A Russian drone damaged the German embassy in Kyiv and…",
    "link": "https://www.theguardian.com/world/2026/dec/02/germany-rejects-call-nato-shoot-down-russian-missiles-over-ukraine",
@@ -410,8 +365,8 @@
    ],
    "zusammenfassung": [
     "Guardian Germany (Großbritannien): German embassy and Ukrainian opera house damaged in Russian attacks on Kyiv",
-    "France 24 (Frankreich): Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
-    "Le Monde (en) (Frankreich): Russian attack on Kyiv shopping center kills at least four"
+    "France 24 (Frankreich): Ukraine: Projectile damages National Opera and German embassy in Kyiv",
+    "Le Monde (en) (Frankreich): New deadly Russian attacks on Kyiv as Russia summons French, British ambassadors"
    ],
    "staatsnah": [
     "France 24"
@@ -437,8 +392,8 @@
      "land": "Frankreich",
      "art": "staatsnah",
      "beteiligt": true,
-     "titel": "Russian strikes kill at least two dozen across Ukraine, damage German embassy in Kyiv",
-     "link": "https://www.france24.com/en/europe/20261202-russia-unleashes-deadly-drone-attack-on-central-kyiv",
+     "titel": "Ukraine: Projectile damages National Opera and German embassy in Kyiv",
+     "link": "https://www.france24.com/en/video/20261203-ukraine-projectile-damages-national-opera-and-german-embassy-in-kyiv",
      "eigentuemer": "staatlich (Frankreich)",
      "zaehlt_nicht": ""
     },
@@ -447,9 +402,84 @@
      "land": "Frankreich",
      "art": "privat",
      "beteiligt": true,
-     "titel": "Russian attack on Kyiv shopping center kills at least four",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/03/russian-attack-on-kyiv-shopping-center-kills-at-least-four_6794020_4.html",
+     "titel": "New deadly Russian attacks on Kyiv as Russia summons French, British ambassadors",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/03/russia-summons-french-british-ambassadors_6794417_4.html",
      "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "German foreign minister to visit Pakistan on Dec 5-6: FO",
+   "kurz": "German Foreign Minister Johann David Wadephul will arrive in Pakistan on Saturday for a two-day official visit at the invitation of Deputy Prime Minister and…",
+   "link": "https://www.dawn.com/news/2049004/german-foreign-minister-to-visit-pakistan-on-dec-5-6-fo",
+   "sprache": "en",
+   "zeit": "2026-12-04T17:19:57+05:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Pakistan"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Pakistan"
+   ],
+   "zusammenfassung": [
+    "Dawn (Pakistan): German foreign minister to visit Pakistan on Dec 5-6: FO"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Dawn",
+     "land": "Pakistan",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "German foreign minister to visit Pakistan on Dec 5-6: FO",
+     "link": "https://www.dawn.com/news/2049004/german-foreign-minister-to-visit-pakistan-on-dec-5-6-fo",
+     "eigentuemer": "gehört Dawn Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Marco Peter wird Lindt & Sprüngli-Chef für Deutschland, Schweiz und Österreich",
+   "kurz": "Die drei Länder werden zusammengefasst und gelten als strategisch wichtig. Der Schoko-Hersteller kämpft mit Umsatzrückgängen wegen hoher Kakao-Preise",
+   "link": "https://www.derstandard.at/story/3000000352691/lindt-spr252ngli-ernennt-chef-f252r-deutschland-schweiz-und-214sterreich?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-04T14:57:46Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Schweiz",
+    "Österreich"
+   ],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Marco Peter wird Lindt & Sprüngli-Chef für Deutschland, Schweiz und Österreich"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "Marco Peter wird Lindt & Sprüngli-Chef für Deutschland, Schweiz und Österreich",
+     "link": "https://www.derstandard.at/story/3000000352691/lindt-spr252ngli-ernennt-chef-f252r-deutschland-schweiz-und-214sterreich?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -535,107 +565,19 @@
  ],
  "verbindungen": [
   {
-   "name": "Friedrich Merz",
-   "wikidata": "https://www.wikidata.org/wiki/Q566257",
-   "beschreibung": "German politician, Chancellor of the Federal Republic of Germany",
+   "name": "Pina Bausch",
+   "wikidata": "https://www.wikidata.org/wiki/Q155538",
+   "beschreibung": "German dancer, choreographer, dance teacher and ballet director (1940–2009)",
    "verbindungen": [
     {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "1998"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Europäischen Parlaments",
-     "link": "https://www.wikidata.org/wiki/Q27169",
-     "beendet": "1994"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Vorsitzender der CDU/CSU-Bundestagsfraktion",
-     "link": "https://www.wikidata.org/wiki/Q58908504",
-     "beendet": "2002"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "2009"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "2005"
-    },
-    {
-     "eigenschaft": "Partei",
-     "wert": "Christlich Demokratische Union Deutschlands",
-     "link": "https://www.wikidata.org/wiki/Q49762",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "BlackRock",
-     "link": "https://www.wikidata.org/wiki/Q219635",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Verband der Chemischen Industrie",
-     "link": "https://www.wikidata.org/wiki/Q2513764",
-     "beendet": "1989"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Mayer Brown",
-     "link": "https://www.wikidata.org/wiki/Q6797057",
-     "beendet": null
-    },
-    {
      "eigenschaft": "Mitglied von",
-     "wert": "Atlantik-Brücke",
-     "link": "https://www.wikidata.org/wiki/Q756504",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Trilaterale Kommission",
-     "link": "https://www.wikidata.org/wiki/Q218868",
+     "wert": "American Academy of Arts and Sciences",
+     "link": "https://www.wikidata.org/wiki/Q463303",
      "beendet": null
     }
    ],
    "themen": [
-    "Sündenbock Friedrich Merz – ist er nun zu schwach, zu dominant, zu zögerlich oder zu konfrontativ?"
-   ]
-  },
-  {
-   "name": "Arthur Schopenhauer",
-   "wikidata": "https://www.wikidata.org/wiki/Q38193",
-   "beschreibung": "German philosopher (1788-1860)",
-   "verbindungen": [
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Universität Berlin",
-     "link": "https://www.wikidata.org/wiki/Q20266894",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Humboldt-Universität zu Berlin",
-     "link": "https://www.wikidata.org/wiki/Q152087",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "Arthur Schopenhauer: “La mayor de las locuras es sacrificar la salud por cualquier otro tipo de felicidad”"
+    "Avanza por Caminito la “Nelken Line”: Pina Bausch, Buenos Aires y una historia de amor correspondido"
    ]
   }
  ],
@@ -1611,6 +1553,34 @@
    ]
   },
   "Deutscher Verteidigungsminister": {
+   "keine_treffer": true
+  },
+  "Legende Ralph": {
+   "keine_treffer": true
+  },
+  "Ralph Siegel": {
+   "name": "Ralph Siegel",
+   "wikidata": "https://www.wikidata.org/wiki/Q665856",
+   "beschreibung": "German record producer, songwriter, musician",
+   "verbindungen": []
+  },
+  "Nelken Line": {
+   "keine_treffer": true
+  },
+  "Pina Bausch": {
+   "name": "Pina Bausch",
+   "wikidata": "https://www.wikidata.org/wiki/Q155538",
+   "beschreibung": "German dancer, choreographer, dance teacher and ballet director (1940–2009)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "American Academy of Arts and Sciences",
+     "link": "https://www.wikidata.org/wiki/Q463303",
+     "beendet": null
+    }
+   ]
+  },
+  "Buenos Aires": {
    "keine_treffer": true
   }
  }
