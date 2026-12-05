@@ -1,10 +1,371 @@
 {
- "erzeugt": "2026-12-04T06:02:33Z",
+ "erzeugt": "2026-12-05T14:28:24Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 63,
+ "anzahl": 65,
  "neu": 13,
  "ideen": [
+  {
+   "id": "idee-ccdd5dab",
+   "bereich": "ranking",
+   "titel": "Riesige Auslegerbrücken im Überblick",
+   "thema": "Eine Übersicht über große Auslegerbrücken weltweit anhand bekannter Bauwerke.",
+   "begruendung": "Der Trend 'Liste der größten Auslegerbrücken' verzeichnete am 2026-12-04 auf Wikipedia 33.279 Aufrufe.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 85.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12330 heißt 'Ribes de Freser', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Eine Übersicht über große Auslegerbrücken weltweit anhand bekannter Bauwerke."
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-e041e54a",
+   "bereich": "fakten",
+   "titel": "Die Geschichte der Dunkerque-Klasse",
+   "thema": "Fakten und historische Hintergründe zur Schiffsklasse der französischen Marine.",
+   "begruendung": "Der Trend 'Dunkerque-Klasse' war am 2026-12-04 auf Wikipedia mit 29.459 Aufrufen auf Platz 4 der deutschsprachigen Seiten.",
+   "quelle": {
+    "name": "Dunkerque-Klasse",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten und historische Hintergründe zur Schiffsklasse der französischen Marine.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z",
+   "recherche": [
+    {
+     "text": "Since then, Paris have gone unbeaten in 22 top-flight matches against Dunkerque.",
+     "status": "einzeln",
+     "datum": "2026-11-29",
+     "quellen": [
+      {
+       "quelle": "europesays.com",
+       "url": "https://www.europesays.com/france/118035/",
+       "datum": "2026-11-29"
+      }
+     ]
+    },
+    {
+     "text": "The last club to have denied Paris Saint-Germain the French league title (2014), Dunkerque are now in serious danger.",
+     "status": "einzeln",
+     "datum": "2026-11-29",
+     "quellen": [
+      {
+       "quelle": "europesays.com",
+       "url": "https://www.europesays.com/france/118035/",
+       "datum": "2026-11-29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-98ed659a",
+   "bereich": "fakten",
+   "titel": "Hintergründe zu Sarow in Russland",
+   "thema": "Wissenswertes über die Stadt Sarow und ihre Bedeutung.",
+   "begruendung": "Der Trend 'Sarow (Russland)' verzeichnete am 2026-12-04 auf Wikipedia 40.962 Aufrufe.",
+   "quelle": {
+    "name": "Sarow (Russland)",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes über die Stadt Sarow und ihre Bedeutung.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z"
+  },
+  {
+   "id": "idee-5e92ab34",
+   "bereich": "fakten",
+   "titel": "Wissenswertes über die Domainendung .xxx",
+   "thema": "Wie die spezielle Top-Level-Domain entstanden ist und wofür sie genutzt wird.",
+   "begruendung": "Der Trend '.xxx' erreichte am 2026-12-04 den 8. Platz der englischsprachigen Wikipedia-Seiten mit 100.281 Aufrufen.",
+   "quelle": {
+    "name": ".xxx",
+    "typ": "trend",
+    "score": 74.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wie die spezielle Top-Level-Domain entstanden ist und wofür sie genutzt wird.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z"
+  },
+  {
+   "id": "idee-28f1a49c",
+   "bereich": "story",
+   "titel": "Der Tag, an dem die Autosammlung kleiner wurde",
+   "thema": "Das Gefühl, sich von liebgewonnenen Dingen zu trennen, weil es gerade nötig ist.",
+   "begruendung": "Der Trend 'jean pierre kraemer' verzeichnete über 1.000 Suchen bei Google, ausgelöst durch den Verkauf von 14 Autos wegen der Firma.",
+   "quelle": {
+    "name": "jean pierre kraemer",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Das Gefühl, sich von liebgewonnenen Dingen zu trennen, weil es gerade nötig ist.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z"
+  },
+  {
+   "id": "idee-8160336e",
+   "bereich": "story",
+   "titel": "Plötzlich krank mitten im Wettkampf",
+   "thema": "Die Enttäuschung, wenn man trotz bester Vorbereitung kurzfristig aufgeben muss.",
+   "begruendung": "Der Trend 'lou jeanmonnot' zeigt über 200 Google-Suchen nach der erzwungenen Absage des Wochenendes in Hochfilzen wegen Krankheit.",
+   "quelle": {
+    "name": "lou jeanmonnot",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Die Enttäuschung, wenn man trotz bester Vorbereitung kurzfristig aufgeben muss.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z"
+  },
+  {
+   "id": "idee-ad2746f9",
+   "bereich": "story",
+   "titel": "Kälteeinbruch und Schneechaos im Alltag",
+   "thema": "Wie man sich auf plötzliches Winterwetter und eisige Stürme vorbereitet.",
+   "begruendung": "Der Trend 'snow storm weather forecast colorado' verzeichnete über 5.000 Google-Suchen in den US-Trends durch einen Sturm in den westlichen Bergen.",
+   "quelle": {
+    "name": "snow storm weather forecast colorado",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Wie man sich auf plötzliches Winterwetter und eisige Stürme vorbereitet.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z"
+  },
+  {
+   "id": "idee-47e37f22",
+   "bereich": "erklaer",
+   "titel": "Was die Grenzschließung für NATO bedeutet",
+   "thema": "Wie geopolitische Grenzentscheidungen die Sicherheitspolitik und Bündnisse beeinflussen.",
+   "begruendung": "Der Trend 'estonia' zeigt Suchen im Zusammenhang mit der Schließung der Grenze zu Russland und den Auswirkungen auf die NATO.",
+   "quelle": {
+    "name": "estonia",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Wie geopolitische Grenzentscheidungen die Sicherheitspolitik und Bündnisse beeinflussen."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-05T14:27:24Z"
+  },
+  {
+   "id": "idee-e7f7d2c1",
+   "bereich": "erklaer",
+   "titel": "Wie großflächige Stürme das Wetter beeinflussen",
+   "thema": "Die Zusammenhänge von Wetterphänomenen über Ländergrenzen hinweg.",
+   "begruendung": "Der Trend 'snow storm weather forecast colorado' steht im Kontext eines durch El Niño angefachten Sturms, der quer durch das Land zieht.",
+   "quelle": {
+    "name": "snow storm weather forecast colorado",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Zusammenhänge von Wetterphänomenen über Ländergrenzen hinweg."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-05T14:27:24Z"
+  },
+  {
+   "id": "idee-0674badf",
+   "bereich": "reportage",
+   "titel": "Vorfall im Atomforschungszentrum in Russland",
+   "thema": "Aktuelle Berichterstattung über die gemeldeten Todesfälle bei einem Vorfall in Russland.",
+   "begruendung": "Die Nachricht 'Laut russischen Angaben fünf Tote bei Vorfall in Atomforschungszentrum' ist von zwei Quellen bestätigt.",
+   "quelle": {
+    "name": "Sarow (Russland)",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Aktuelle Berichterstattung über die gemeldeten Todesfälle bei einem Vorfall in Russland.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-e151c5ec",
+   "bereich": "reportage",
+   "titel": "Ereignisse und Folgen im Hafen von Hochfilzen",
+   "thema": "Aktuelle Sportberichterstattung rund um die Wettkämpfe im Biathlon.",
+   "begruendung": "Der Trend 'julia simon' ist mit über 200 Suchen und der Meldung zum Sprint von Hochfilzen in den Google-Trends platziert.",
+   "quelle": {
+    "name": "julia simon",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Aktuelle Sportberichterstattung rund um die Wettkämpfe im Biathlon.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-7ea9da86",
+   "bereich": "reportage",
+   "titel": "Veränderungen im Weißen Haus und neue Personalien",
+   "thema": "Bericht über personelle Neubesetzungen auf Regierungsebene in Washington.",
+   "begruendung": "Die News 'US Ambassador to UN Mike Waltz named as new White House press secretary' ist von drei Quellen bestätigt.",
+   "quelle": {
+    "name": "John Kennedy (Louisiana politician)",
+    "typ": "trend",
+    "score": 76.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Bericht über personelle Neubesetzungen auf Regierungsebene in Washington.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-24a77210",
+   "bereich": "reportage",
+   "titel": "Akttenkoffer richtig schleppen für Anfänger",
+   "thema": "Satirische Ratschläge zum Umgang mit geheimen Dokumenten und sensiblen Unterlagen im Büroalltag.",
+   "begruendung": "Die bestätigte News berichtet über die Inhaftierung eines ehemaligen Trump-Beraters wegen des Umgangs mit klassifiziertem Material.",
+   "quelle": {
+    "name": "Ex-Trump adviser John Bolton jailed for mishandling classified material",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire nur über Politik und Mächtige – hier als Reportage. Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Satirische Ratschläge zum Umgang mit geheimen Dokumenten und sensiblen Unterlagen im Büroalltag.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-05T14:27:24Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-55e8f8da",
    "bereich": "ranking",
@@ -1145,32 +1506,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-e4bc34c9",
-   "bereich": "reportage",
-   "titel": "Spaniens Rechtsparteien im Aufwind",
-   "thema": "Eine Reportage über die Möglichkeit, dass Spaniens extreme Rechte erstmals seit über 50 Jahren an der Macht beteiligt sein könnte.",
-   "begruendung": "Die Nachricht \"Spain's far right eyeing role in power for first time in 51 years\" ist von 2 Quellen bestätigt (BBC World).",
-   "quelle": {
-    "name": "Spain's far right eyeing role in power for first time in 51 years",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine Reportage über die Möglichkeit, dass Spaniens extreme Rechte erstmals seit über 50 Jahren an der Macht beteiligt se",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-01T23:58:32Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-1da84bf7",
    "bereich": "satire",
    "titel": "Spaniens Politspektakel",
@@ -1196,32 +1531,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-01T23:58:32Z"
-  },
-  {
-   "id": "idee-7034e1ec",
-   "bereich": "reportage",
-   "titel": "Die Macht der Vergangenheit",
-   "thema": "Eine satirische Auseinandersetzung mit dem möglichen Aufstieg der extremen Rechten in Spanien nach langer Zeit.",
-   "begruendung": "Die Nachricht \"Spain's far right eyeing role in power for first time in 51 years\" ist von 2 Quellen bestätigt (BBC World).",
-   "quelle": {
-    "name": "Spain's far right eyeing role in power for first time in 51 years",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire nur über Politik und Mächtige – hier als Reportage. Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine satirische Auseinandersetzung mit dem möglichen Aufstieg der extremen Rechten in Spanien nach langer Zeit.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-01T23:58:32Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-016dea9e",
@@ -1252,62 +1561,6 @@
    "recherche": []
   },
   {
-   "id": "idee-a0633468",
-   "bereich": "reportage",
-   "titel": "Was wir über allison saul boulder city wissen",
-   "thema": "Sachliche Reportage: allison saul boulder city",
-   "begruendung": "Platz 1 der Google-Trends (US) mit über 200 Suchen; Meldung: „Missing woman found dead in AZ after officer-involved shooting in Boulder City“ (KSNV)",
-   "quelle": {
-    "name": "allison saul boulder city",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "allison saul boulder city",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-30T17:02:27Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "recherche": [
-    {
-     "text": "Missing Woman Allison Saul Found Dead in Arizona After Boulder City Police Shootout",
-     "status": "bestaetigt",
-     "datum": "2026-11-30",
-     "quellen": [
-      {
-       "quelle": "heyday.news",
-       "url": "https://heyday.news/de/articles/allison-saul-found-dead-arizona-boulder-city-suspect-79929f25",
-       "datum": "2026-11-30"
-      },
-      {
-       "quelle": "ibtimes.sg",
-       "url": "https://www.ibtimes.sg/allison-saul-homicide-police-reveal-suspect-dead-after-dramatic-boulder-city-shootout-96842",
-       "datum": "2026-11-30"
-      }
-     ]
-    },
-    {
-     "text": "Die Person, auf die die Ermittler von Boulder City bei ihrer Suche nach Allison Saul stießen, zog ein Gewehr, teilte die Polizei mit.",
-     "status": "einzeln",
-     "datum": "2026-11-30",
-     "quellen": [
-      {
-       "quelle": "heyday.news",
-       "url": "https://heyday.news/de/articles/allison-saul-found-dead-arizona-boulder-city-suspect-79929f25",
-       "datum": "2026-11-30"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "idee-0ccb384d",
    "bereich": "story",
    "titel": "Mike Love",
@@ -1330,87 +1583,6 @@
     "stimmung": "auto",
     "sprache": "de",
     "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-30T17:02:27Z"
-  },
-  {
-   "id": "idee-c2e4b4e0",
-   "bereich": "fakten",
-   "titel": "The Beach Boys: die wichtigsten Fakten",
-   "thema": "Fakten über The Beach Boys",
-   "begruendung": "Platz 10 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-29: 26.390 Aufrufe · Platz 6 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-29: 216.312 Aufrufe",
-   "quelle": {
-    "name": "The Beach Boys",
-    "typ": "trend",
-    "score": 93.6,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Fakten über The Beach Boys",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-30T17:02:27Z"
-  },
-  {
-   "id": "idee-24727147",
-   "bereich": "fakten",
-   "titel": "sarah thonig: die wichtigsten Fakten",
-   "thema": "Fakten über sarah thonig",
-   "begruendung": "Platz 2 der Google-Trends (DE) mit über 200 Suchen; Meldung: „Thonig feiert neuen Job ihrer Rolle – und äußert sich zu Stockl“ (WEB.DE)",
-   "quelle": {
-    "name": "sarah thonig",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Fakten über sarah thonig",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-30T17:02:27Z"
-  },
-  {
-   "id": "idee-373e241d",
-   "bereich": "fakten",
-   "titel": "boss: die wichtigsten Fakten",
-   "thema": "Fakten über boss",
-   "begruendung": "Platz 2 der Google-Trends (US) mit über 100 Suchen; Meldung: „Bigg Boss 20: Love Gill gets evicted from the reality show; host Salman Khan says, 'You should leave the“ (The Times of India)",
-   "quelle": {
-    "name": "boss",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Fakten über boss",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
    },
    "app_auftrag": true,
    "erstellt": "2026-11-30T17:02:27Z"
@@ -1589,78 +1761,6 @@
    "erstellt": "2026-11-29T14:21:27Z"
   },
   {
-   "id": "idee-27bf6872",
-   "bereich": "erklaer",
-   "titel": "So funktioniert ein Rentensystem",
-   "thema": "Wie die grundlegenden Mechanismen eines Rentensystems aufgebaut sind.",
-   "begruendung": "\"pensie\" ist Platz 4 der Google-Trends (DE) und die Meldung betrifft die Sorge um die Rente.",
-   "quelle": {
-    "name": "pensie",
-    "typ": "trend",
-    "score": 80.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Wie die grundlegenden Mechanismen eines Rentensystems aufgebaut sind."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-29T14:21:27Z"
-  },
-  {
-   "id": "idee-efb2778f",
-   "bereich": "erklaer",
-   "titel": "WarGames: Das Konzept erklärt",
-   "thema": "Wie das spezielle WarGames-Match im Wrestling funktioniert und welche Regeln gelten.",
-   "begruendung": "\"Survivor Series: WarGames (2026)\" ist Platz 7 der meistgelesenen Wikipedia-Seiten (en).",
-   "quelle": {
-    "name": "Survivor Series: WarGames (2026)",
-    "typ": "trend",
-    "score": 76.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Wie das spezielle WarGames-Match im Wrestling funktioniert und welche Regeln gelten."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-11-29T14:21:27Z"
-  },
-  {
-   "id": "idee-9440929a",
-   "bereich": "reportage",
-   "titel": "Bankenschließung in den USA",
-   "thema": "Eine sachliche Reportage über die Schließung der United Fidelity Bank.",
-   "begruendung": "Die Meldung ist \"bestätigt von 2 Quellen (NPR)\".",
-   "quelle": {
-    "name": "Federal regulators close United Fidelity in biggest U.S. bank closure since 2024",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "NPR",
-     "Wikipedia · CNN"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine sachliche Reportage über die Schließung der United Fidelity Bank.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-29T14:21:27Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-80997096",
    "bereich": "satire",
    "titel": "Serbien wählt: Ein Polit-Spektakel",
@@ -1685,60 +1785,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-11-29T14:21:27Z"
-  },
-  {
-   "id": "idee-dcf32d9f",
-   "bereich": "ranking",
-   "titel": "Indiens Kassenschlager: Die erfolgreichsten Filme",
-   "thema": "Eine Liste der indischen Filme mit den höchsten Einnahmen.",
-   "begruendung": "Der Trend 'List of highest-grossing Indian films' ist Platz 7 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-27 mit 116.885 Aufrufen.",
-   "quelle": {
-    "name": "List of highest-grossing Indian films",
-    "typ": "trend",
-    "score": 76.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Thema nicht als Ranking darstellbar: The topic 'highest-grossing Indian films' cannot be expressed using the allowed numeric proper",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Eine Liste der indischen Filme mit den höchsten Einnahmen."
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-28T14:18:12Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-7b3c69e8",
-   "bereich": "story",
-   "titel": "24 Türchen zu dir: Eine Weihnachtsgeschichte",
-   "thema": "Eine vorweihnachtliche Geschichte über persönliche Verbindungen und Erwartungen.",
-   "begruendung": "Der Trend '24 Türchen zu dir' ist Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-27 mit 22.727 Aufrufen.",
-   "quelle": {
-    "name": "24 Türchen zu dir",
-    "typ": "trend",
-    "score": 87.8,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Eine vorweihnachtliche Geschichte über persönliche Verbindungen und Erwartungen.",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-28T14:18:12Z"
   }
  ]
 }
