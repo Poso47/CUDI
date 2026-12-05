@@ -1,221 +1,27 @@
 {
- "erzeugt": "2026-12-05T08:08:27Z",
- "anzahl": 7,
+ "erzeugt": "2026-12-05T20:44:37Z",
+ "anzahl": 3,
  "nur_ausland": 0,
- "hinweise": [
-  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
- ],
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "«Wachstum auf Staatskosten»: Das steckt hinter dem Boom der Elektroautos in Deutschland",
-   "kurz": "Die Befreiung von der Kfz-Steuer könnte langfristig fallen. Sie ist nur eine von vielen staatlichen Förderungen des Batterieantriebs. Ohne Subventionen wäre er…",
-   "link": "https://www.nzz.ch/wirtschaft/wachstum-auf-staatskosten-das-steckt-hinter-dem-boom-der-elektroautos-in-deutschland-ld.10082947",
+   "titel": "Mercedes-Benz: Angestellte müssen 2,5 Stunden pro Woche mehr arbeiten – zum gleichen Lohn",
+   "kurz": "Das Unternehmen will alle Werke in Deutschland erhalten. Milliardeninvestitionen geplant",
+   "link": "https://www.derstandard.at/story/3000000352782/mercedes-benz-angestellte-muessen-25-stunden-pro-woche-mehr-arbeiten-zum-gleichen-lohn?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-05T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): «Wachstum auf Staatskosten»: Das steckt hinter dem Boom der Elektroautos in Deutschland"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "«Wachstum auf Staatskosten»: Das steckt hinter dem Boom der Elektroautos in Deutschland",
-     "link": "https://www.nzz.ch/wirtschaft/wachstum-auf-staatskosten-das-steckt-hinter-dem-boom-der-elektroautos-in-deutschland-ld.10082947",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Die Familie hinter Elbit floh vor den Nazis aus Deutschland. Jetzt sagt der israelische Rüstungskonzern eine Investition in Sachsen-Anhalt ab",
-   "kurz": "Elbit prüfte den Bau einer Fabrik im ostdeutschen Sangerhausen. Nun beendet es sein Vorhaben. Hat die Aussicht auf eine AfD-geführte Landesregierung bei der…",
-   "link": "https://www.nzz.ch/pro/elbit-absage-in-sachsen-anhalt-welche-rolle-spielt-der-afd-wahlsieg-ld.10081278",
-   "sprache": "de",
-   "zeit": "2026-12-05T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Die Familie hinter Elbit floh vor den Nazis aus Deutschland. Jetzt sagt der israelische Rüstungskonzern eine Investition in Sachsen-Anhalt…"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Die Familie hinter Elbit floh vor den Nazis aus Deutschland. Jetzt sagt der israelische Rüstungskonzern eine Investition in Sachsen-Anhalt ab",
-     "link": "https://www.nzz.ch/pro/elbit-absage-in-sachsen-anhalt-welche-rolle-spielt-der-afd-wahlsieg-ld.10081278",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "11 Osun varsity students travel to Germany",
-   "kurz": "Eleven OAU German-section students have travelled to Germany on an Erasmus+ exchange at PH-Freiburg, with the top student winning a six-month scholarship. Read…",
-   "link": "https://punchng.com/11-osun-varsity-students-travel-to-germany/?utm_source=rss.punchng.com&utm_medium=web",
-   "sprache": "en",
-   "zeit": "2026-12-05T00:53:58Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Nigeria"
-   ],
-   "laender_einig": [
-    "Nigeria"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Punch (Nigeria): 11 Osun varsity students travel to Germany"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Punch",
-     "land": "Nigeria",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "11 Osun varsity students travel to Germany",
-     "link": "https://punchng.com/11-osun-varsity-students-travel-to-germany/?utm_source=rss.punchng.com&utm_medium=web",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ukraine: Projectile damages National Opera and German embassy in Kyiv",
-   "kurz": "Russia launched a series of brazen daytime attacks on central Kyiv on Wednesday, damaging the German embassy and the Ukrainian National Opera. A member of the…",
-   "link": "https://www.france24.com/en/video/20261203-ukraine-projectile-damages-national-opera-and-german-embassy-in-kyiv",
-   "sprache": "en",
-   "zeit": "2026-12-03T11:10:13Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Russland",
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "France 24 (Frankreich): Ukraine: Projectile damages National Opera and German embassy in Kyiv"
-   ],
-   "staatsnah": [
-    "France 24"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "France 24",
-     "land": "Frankreich",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Ukraine: Projectile damages National Opera and German embassy in Kyiv",
-     "link": "https://www.france24.com/en/video/20261203-ukraine-projectile-damages-national-opera-and-german-embassy-in-kyiv",
-     "eigentuemer": "staatlich (Frankreich)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Activist seeks global action against femicide",
-   "kurz": "Ololade Ajayi of DOHS Cares Foundation urged governments to treat femicide as a public safety emergency at a Berlin summit, citing Nigeria’s lack of a law…",
-   "link": "https://punchng.com/activist-seeks-global-action-against-femicide/?utm_source=rss.punchng.com&utm_medium=web",
-   "sprache": "en",
-   "zeit": "2026-12-05T00:52:38Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Nigeria"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Nigeria"
-   ],
-   "zusammenfassung": [
-    "Punch (Nigeria): Activist seeks global action against femicide"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Punch",
-     "land": "Nigeria",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Activist seeks global action against femicide",
-     "link": "https://punchng.com/activist-seeks-global-action-against-femicide/?utm_source=rss.punchng.com&utm_medium=web",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Marco Peter wird Lindt & Sprüngli-Chef für Deutschland, Schweiz und Österreich",
-   "kurz": "Die drei Länder werden zusammengefasst und gelten als strategisch wichtig. Der Schoko-Hersteller kämpft mit Umsatzrückgängen wegen hoher Kakao-Preise",
-   "link": "https://www.derstandard.at/story/3000000352691/lindt-spr252ngli-ernennt-chef-f252r-deutschland-schweiz-und-214sterreich?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-04T14:57:46Z",
+   "zeit": "2026-12-05T17:12:59Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
    ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz",
+   "laender_einig": [
     "Österreich"
    ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Marco Peter wird Lindt & Sprüngli-Chef für Deutschland, Schweiz und Österreich"
+    "Der Standard (Österreich): Mercedes-Benz: Angestellte müssen 2,5 Stunden pro Woche mehr arbeiten – zum gleichen Lohn"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -228,32 +34,74 @@
      "quelle": "Der Standard",
      "land": "Österreich",
      "art": "privat",
-     "beteiligt": true,
-     "titel": "Marco Peter wird Lindt & Sprüngli-Chef für Deutschland, Schweiz und Österreich",
-     "link": "https://www.derstandard.at/story/3000000352691/lindt-spr252ngli-ernennt-chef-f252r-deutschland-schweiz-und-214sterreich?ref=rss",
+     "beteiligt": false,
+     "titel": "Mercedes-Benz: Angestellte müssen 2,5 Stunden pro Woche mehr arbeiten – zum gleichen Lohn",
+     "link": "https://www.derstandard.at/story/3000000352782/mercedes-benz-angestellte-muessen-25-stunden-pro-woche-mehr-arbeiten-zum-gleichen-lohn?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "‘Clear pattern of intensifying Russian malign activity across Europe,’ warns UK foreign secretary – as it happened",
-   "kurz": "Ed Miliband holds press conference with German counterpart Johann Wadephul following recent damage to their diplomatic buildings in Kyiv Elsewhere, the leaders…",
-   "link": "https://www.theguardian.com/world/live/2026/dec/03/russia-ukraine-war-germany-kyiv-europe-latest-news-updates",
+   "titel": "MELDUNGEN WIRTSCHAFT - Mercedes-Benz will alle Werke in Deutschland erhalten",
+   "kurz": "Die neuesten Meldungen aus der Wirtschaft.",
+   "link": "https://www.nzz.ch/wirtschaft/wirtschaft-die-neuesten-meldungen-ld.10075772",
+   "sprache": "de",
+   "zeit": "2026-12-05T17:00:33Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): MELDUNGEN WIRTSCHAFT - Mercedes-Benz will alle Werke in Deutschland erhalten"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Mercedes-Benz will alle deutschen Werke erhalten",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/mercedes-benz-werke-100.html"
+    }
+   ],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "MELDUNGEN WIRTSCHAFT - Mercedes-Benz will alle Werke in Deutschland erhalten",
+     "link": "https://www.nzz.ch/wirtschaft/wirtschaft-die-neuesten-meldungen-ld.10075772",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany returns ‘lost’ stone age artefacts stolen from Greece by Nazi official",
+   "kurz": "More than 8,000 objects, thought to be missing for decades, were excavated from cave near Thebes during occupation The German state of Saxony-Anhalt has…",
+   "link": "https://www.theguardian.com/science/2026/dec/05/germany-returns-lost-prehistoric-artefacts-to-greece",
    "sprache": "en",
-   "zeit": "2026-12-03T16:57:33Z",
+   "zeit": "2026-12-05T14:07:48Z",
    "ausland_quellen": 1,
    "laender": [
     "Großbritannien"
    ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Großbritannien",
-    "Russland"
+   "laender_einig": [
+    "Großbritannien"
    ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): ‘Clear pattern of intensifying Russian malign activity across Europe,’ warns UK foreign secretary – as it happened"
+    "Guardian Germany (Großbritannien): Germany returns ‘lost’ stone age artefacts stolen from Greece by Nazi official"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -266,9 +114,9 @@
      "quelle": "Guardian Germany",
      "land": "Großbritannien",
      "art": "privat",
-     "beteiligt": true,
-     "titel": "‘Clear pattern of intensifying Russian malign activity across Europe,’ warns UK foreign secretary – as it happened",
-     "link": "https://www.theguardian.com/world/live/2026/dec/03/russia-ukraine-war-germany-kyiv-europe-latest-news-updates",
+     "beteiligt": false,
+     "titel": "Germany returns ‘lost’ stone age artefacts stolen from Greece by Nazi official",
+     "link": "https://www.theguardian.com/science/2026/dec/05/germany-returns-lost-prehistoric-artefacts-to-greece",
      "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     }
