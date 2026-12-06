@@ -1,10 +1,161 @@
 {
- "erzeugt": "2026-12-05T20:44:37Z",
- "anzahl": 3,
+ "erzeugt": "2026-12-06T07:53:34Z",
+ "anzahl": 7,
  "nur_ausland": 0,
- "hinweise": [],
+ "hinweise": [
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "La extrema derecha se alimenta de las tesis marxistas de Gramsci en su camino hacia el poder en Alemania",
+   "kurz": "La teoría sobre la hegemonía cultural del filósofo comunista italiano guía la estrategia de AfD para convertirse en la mayor fuerza política alemana",
+   "link": "https://elpais.com/internacional/2026-12-06/la-extrema-derecha-se-alimenta-de-las-tesis-marxistas-de-gramsci-en-su-camino-hacia-el-poder-en-alemania.html",
+   "sprache": "es",
+   "zeit": "2026-12-06T04:45:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): La extrema derecha se alimenta de las tesis marxistas de Gramsci en su camino hacia el poder en Alemania"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "La extrema derecha se alimenta de las tesis marxistas de Gramsci en su camino hacia el poder en Alemania",
+     "link": "https://elpais.com/internacional/2026-12-06/la-extrema-derecha-se-alimenta-de-las-tesis-marxistas-de-gramsci-en-su-camino-hacia-el-poder-en-alemania.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "KOMMENTAR - Strapazierte Konkordanz: Diese Bundesratswahl wirft die Frage nach dem richtige Auswahlverfahren für Bundesräte neu auf",
+   "kurz": "Thomas Aeschi mag ein fähiger Bundesrat werden. Trotzdem sollte die angemessene Vertretung der Sprachregionen in der Landesregierung nicht von…",
+   "link": "https://www.nzz.ch/meinung/mehr-ticket-denn-auswahl-wie-finden-wir-die-passenden-bundesraete-ld.10082025",
+   "sprache": "de",
+   "zeit": "2026-12-06T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): KOMMENTAR - Strapazierte Konkordanz: Diese Bundesratswahl wirft die Frage nach dem richtige Auswahlverfahren für Bundesräte neu auf"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "KOMMENTAR - Strapazierte Konkordanz: Diese Bundesratswahl wirft die Frage nach dem richtige Auswahlverfahren für Bundesräte neu auf",
+     "link": "https://www.nzz.ch/meinung/mehr-ticket-denn-auswahl-wie-finden-wir-die-passenden-bundesraete-ld.10082025",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Locura en la segunda división de Alemania: un arquero casi no juega y convirtió el gol sobre la hora para empatar 3-3",
+   "kurz": "Leo Weinkauf, de 30 años, ataja en Hannover 96 y anotó su primer tanto; una molestia en un hombro lo había puesto en duda",
+   "link": "https://www.lanacion.com.ar/deportes/futbol/locura-en-la-segunda-division-de-alemania-un-arquero-casi-no-juega-y-convirtio-el-gol-sobre-la-hora-nid05122026/",
+   "sprache": "es",
+   "zeit": "2026-12-06T01:22:16Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Argentinien"
+   ],
+   "laender_einig": [
+    "Argentinien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "La Nación (Argentinien): Locura en la segunda división de Alemania: un arquero casi no juega y convirtió el gol sobre la hora para empatar 3-3"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "La Nación",
+     "land": "Argentinien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Locura en la segunda división de Alemania: un arquero casi no juega y convirtió el gol sobre la hora para empatar 3-3",
+     "link": "https://www.lanacion.com.ar/deportes/futbol/locura-en-la-segunda-division-de-alemania-un-arquero-casi-no-juega-y-convirtio-el-gol-sobre-la-hora-nid05122026/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Timothée Chalamet bei Amateurfußballspiel in Berlin",
+   "kurz": "Bei der Deutschlandpremiere von „Dune: Part Three“ kamen Chalamet und Zendaya",
+   "link": "https://www.derstandard.at/story/3000000352797/timoth233e-chalamet-bei-amateurfu223ballspiel-in-berlin?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-05T20:51:26Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Timothée Chalamet bei Amateurfußballspiel in Berlin"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Timothée Chalamet bei Amateurfußballspiel in Berlin",
+     "link": "https://www.derstandard.at/story/3000000352797/timoth233e-chalamet-bei-amateurfu223ballspiel-in-berlin?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Mercedes-Benz: Angestellte müssen 2,5 Stunden pro Woche mehr arbeiten – zum gleichen Lohn",
    "kurz": "Das Unternehmen will alle Werke in Deutschland erhalten. Milliardeninvestitionen geplant",
@@ -24,7 +175,13 @@
     "Der Standard (Österreich): Mercedes-Benz: Angestellte müssen 2,5 Stunden pro Woche mehr arbeiten – zum gleichen Lohn"
    ],
    "staatsnah": [],
-   "deutsch_quellen": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Mercedes-Benz-Standorte bleiben erhalten: Beschäftigte arbeiten 2,5 Wochenstunden mehr",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1695920.html"
+    }
+   ],
    "nur_ausland": false,
    "unabhaengig_n": 1,
    "abhaengig": [],
@@ -38,49 +195,6 @@
      "titel": "Mercedes-Benz: Angestellte müssen 2,5 Stunden pro Woche mehr arbeiten – zum gleichen Lohn",
      "link": "https://www.derstandard.at/story/3000000352782/mercedes-benz-angestellte-muessen-25-stunden-pro-woche-mehr-arbeiten-zum-gleichen-lohn?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "MELDUNGEN WIRTSCHAFT - Mercedes-Benz will alle Werke in Deutschland erhalten",
-   "kurz": "Die neuesten Meldungen aus der Wirtschaft.",
-   "link": "https://www.nzz.ch/wirtschaft/wirtschaft-die-neuesten-meldungen-ld.10075772",
-   "sprache": "de",
-   "zeit": "2026-12-05T17:00:33Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): MELDUNGEN WIRTSCHAFT - Mercedes-Benz will alle Werke in Deutschland erhalten"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Mercedes-Benz will alle deutschen Werke erhalten",
-     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/mercedes-benz-werke-100.html"
-    }
-   ],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "MELDUNGEN WIRTSCHAFT - Mercedes-Benz will alle Werke in Deutschland erhalten",
-     "link": "https://www.nzz.ch/wirtschaft/wirtschaft-die-neuesten-meldungen-ld.10075772",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -118,6 +232,43 @@
      "titel": "Germany returns ‘lost’ stone age artefacts stolen from Greece by Nazi official",
      "link": "https://www.theguardian.com/science/2026/dec/05/germany-returns-lost-prehistoric-artefacts-to-greece",
      "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Die Schweiz will Syrer ausschaffen – doch ein Gericht pfeift den Bund zurück",
+   "kurz": "Bundesrat Beat Jans möchte das Asylsystem verschärfen. Doch der Fall Syrien zeigt, dass manche Probleme auch mit der neuen Asylstrategie bestehen bleiben…",
+   "link": "https://www.nzz.ch/schweiz/die-schweiz-will-syrer-ausschaffen-doch-ein-gericht-pfeift-den-bund-zurueck-ld.10082174",
+   "sprache": "de",
+   "zeit": "2026-12-06T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Die Schweiz will Syrer ausschaffen – doch ein Gericht pfeift den Bund zurück"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "Die Schweiz will Syrer ausschaffen – doch ein Gericht pfeift den Bund zurück",
+     "link": "https://www.nzz.ch/schweiz/die-schweiz-will-syrer-ausschaffen-doch-ein-gericht-pfeift-den-bund-zurueck-ld.10082174",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -1130,6 +1281,15 @@
    "keine_treffer": true
   },
   "Marco Peter": {
+   "keine_treffer": true
+  },
+  "Strapazierte Konkordanz": {
+   "keine_treffer": true
+  },
+  "Diese Bundesratswahl": {
+   "keine_treffer": true
+  },
+  "Timothée Chalamet": {
    "keine_treffer": true
   }
  }
