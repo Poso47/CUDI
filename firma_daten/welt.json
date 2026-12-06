@@ -1,13 +1,133 @@
 {
- "erzeugt": "2026-12-06T07:53:34Z",
- "anzahl": 7,
+ "erzeugt": "2026-12-06T20:46:03Z",
+ "anzahl": 8,
  "nur_ausland": 0,
  "hinweise": [
-  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Julián Santero, el bicampeón de Turismo Carretera que hizo historia con la primera corona para BMW",
+   "kurz": "El mendocino se consagró en el autódromo Roberto Mouras, de La Plata, con la marca alemana, que debutaba en la categoría",
+   "link": "https://www.lanacion.com.ar/deportes/automovilismo/julian-santero-el-bicampeon-de-turismo-carretera-que-hizo-historia-con-la-primera-corona-para-bmw-nid06122026/",
+   "sprache": "es",
+   "zeit": "2026-12-06T19:20:57Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Argentinien"
+   ],
+   "laender_einig": [
+    "Argentinien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "La Nación (Argentinien): Julián Santero, el bicampeón de Turismo Carretera que hizo historia con la primera corona para BMW"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "La Nación",
+     "land": "Argentinien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Julián Santero, el bicampeón de Turismo Carretera que hizo historia con la primera corona para BMW",
+     "link": "https://www.lanacion.com.ar/deportes/automovilismo/julian-santero-el-bicampeon-de-turismo-carretera-que-hizo-historia-con-la-primera-corona-para-bmw-nid06122026/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Upcoming R4+E4 summit to focus on regional conflicts, particularly US-Iran war: Top German diplomat",
+   "kurz": "German Foreign Minister Wadephul says R4-E4 groups will meet in Berlin on Dec. 18",
+   "link": "https://www.aa.com.tr/en/world/upcoming-r4-e4-summit-to-focus-on-regional-conflicts-particularly-us-iran-war-top-german-diplomat/4149517",
+   "sprache": "en",
+   "zeit": "2026-12-06T15:05:26+03:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Türkei"
+   ],
+   "laender_einig": [
+    "Türkei"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Iran"
+   ],
+   "zusammenfassung": [
+    "Anadolu (Türkei): Upcoming R4+E4 summit to focus on regional conflicts, particularly US-Iran war: Top German diplomat"
+   ],
+   "staatsnah": [
+    "Anadolu"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Upcoming R4+E4 summit to focus on regional conflicts, particularly US-Iran war: Top German diplomat",
+     "link": "https://www.aa.com.tr/en/world/upcoming-r4-e4-summit-to-focus-on-regional-conflicts-particularly-us-iran-war-top-german-diplomat/4149517",
+     "eigentuemer": "staatlich (Türkei)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Die ESC-Legende Ralph Siegel ist im Alter von 81 Jahren gestorben",
+   "kurz": "Mit «Ein bisschen Frieden» bescherte Ralph Siegel Deutschland 1982 den ersten Sieg beim Eurovision Song Contest. Doch auch abseits des Wettbewerbs schuf er…",
+   "link": "https://www.nzz.ch/feuilleton/esc-legende-ralph-siegel-ist-im-alter-von-81-jahren-gestorben-ld.10014797",
+   "sprache": "de",
+   "zeit": "2026-12-06T13:57:52Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Die ESC-Legende Ralph Siegel ist im Alter von 81 Jahren gestorben"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Ralph Siegel: Das Leben der Schlager- und ESC-Legende in Bildern",
+     "link": "https://www.tagesschau.de/multimedia/bilder/ralph-siegel-306.html"
+    }
+   ],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Die ESC-Legende Ralph Siegel ist im Alter von 81 Jahren gestorben",
+     "link": "https://www.nzz.ch/feuilleton/esc-legende-ralph-siegel-ist-im-alter-von-81-jahren-gestorben-ld.10014797",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "La extrema derecha se alimenta de las tesis marxistas de Gramsci en su camino hacia el poder en Alemania",
    "kurz": "La teoría sobre la hegemonía cultural del filósofo comunista italiano guía la estrategia de AfD para convertirse en la mayor fuerza política alemana",
@@ -41,80 +161,6 @@
      "titel": "La extrema derecha se alimenta de las tesis marxistas de Gramsci en su camino hacia el poder en Alemania",
      "link": "https://elpais.com/internacional/2026-12-06/la-extrema-derecha-se-alimenta-de-las-tesis-marxistas-de-gramsci-en-su-camino-hacia-el-poder-en-alemania.html",
      "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "KOMMENTAR - Strapazierte Konkordanz: Diese Bundesratswahl wirft die Frage nach dem richtige Auswahlverfahren für Bundesräte neu auf",
-   "kurz": "Thomas Aeschi mag ein fähiger Bundesrat werden. Trotzdem sollte die angemessene Vertretung der Sprachregionen in der Landesregierung nicht von…",
-   "link": "https://www.nzz.ch/meinung/mehr-ticket-denn-auswahl-wie-finden-wir-die-passenden-bundesraete-ld.10082025",
-   "sprache": "de",
-   "zeit": "2026-12-06T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): KOMMENTAR - Strapazierte Konkordanz: Diese Bundesratswahl wirft die Frage nach dem richtige Auswahlverfahren für Bundesräte neu auf"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "KOMMENTAR - Strapazierte Konkordanz: Diese Bundesratswahl wirft die Frage nach dem richtige Auswahlverfahren für Bundesräte neu auf",
-     "link": "https://www.nzz.ch/meinung/mehr-ticket-denn-auswahl-wie-finden-wir-die-passenden-bundesraete-ld.10082025",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Locura en la segunda división de Alemania: un arquero casi no juega y convirtió el gol sobre la hora para empatar 3-3",
-   "kurz": "Leo Weinkauf, de 30 años, ataja en Hannover 96 y anotó su primer tanto; una molestia en un hombro lo había puesto en duda",
-   "link": "https://www.lanacion.com.ar/deportes/futbol/locura-en-la-segunda-division-de-alemania-un-arquero-casi-no-juega-y-convirtio-el-gol-sobre-la-hora-nid05122026/",
-   "sprache": "es",
-   "zeit": "2026-12-06T01:22:16Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Argentinien"
-   ],
-   "laender_einig": [
-    "Argentinien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "La Nación (Argentinien): Locura en la segunda división de Alemania: un arquero casi no juega y convirtió el gol sobre la hora para empatar 3-3"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "La Nación",
-     "land": "Argentinien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Locura en la segunda división de Alemania: un arquero casi no juega y convirtió el gol sobre la hora para empatar 3-3",
-     "link": "https://www.lanacion.com.ar/deportes/futbol/locura-en-la-segunda-division-de-alemania-un-arquero-casi-no-juega-y-convirtio-el-gol-sobre-la-hora-nid05122026/",
-     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
@@ -175,13 +221,7 @@
     "Der Standard (Österreich): Mercedes-Benz: Angestellte müssen 2,5 Stunden pro Woche mehr arbeiten – zum gleichen Lohn"
    ],
    "staatsnah": [],
-   "deutsch_quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Mercedes-Benz-Standorte bleiben erhalten: Beschäftigte arbeiten 2,5 Wochenstunden mehr",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1695920.html"
-    }
-   ],
+   "deutsch_quellen": [],
    "nur_ausland": false,
    "unabhaengig_n": 1,
    "abhaengig": [],
@@ -237,22 +277,22 @@
    ]
   },
   {
-   "titel": "Die Schweiz will Syrer ausschaffen – doch ein Gericht pfeift den Bund zurück",
-   "kurz": "Bundesrat Beat Jans möchte das Asylsystem verschärfen. Doch der Fall Syrien zeigt, dass manche Probleme auch mit der neuen Asylstrategie bestehen bleiben…",
-   "link": "https://www.nzz.ch/schweiz/die-schweiz-will-syrer-ausschaffen-doch-ein-gericht-pfeift-den-bund-zurueck-ld.10082174",
-   "sprache": "de",
-   "zeit": "2026-12-06T04:30:00Z",
+   "titel": "CDF meets German FM, pledges to strengthen bilateral cooperation in defence, security",
+   "kurz": "Chief of Defence Forces (CDF) and Chief of the Army Staff Field Marshal Asim Munir on Sunday reiterated Pakistan’s commitment to strengthening bilateral…",
+   "link": "https://www.dawn.com/news/2049420/cdf-meets-german-fm-pledges-to-strengthen-bilateral-cooperation-in-defence-security",
+   "sprache": "en",
+   "zeit": "2026-12-06T21:43:33+05:00",
    "ausland_quellen": 1,
    "laender": [
-    "Schweiz"
+    "Pakistan"
    ],
    "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Schweiz"
+    "Pakistan"
    ],
    "zusammenfassung": [
-    "NZZ (Schweiz): Die Schweiz will Syrer ausschaffen – doch ein Gericht pfeift den Bund zurück"
+    "Dawn (Pakistan): CDF meets German FM, pledges to strengthen bilateral cooperation in defence, security"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -262,13 +302,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NZZ",
-     "land": "Schweiz",
+     "quelle": "Dawn",
+     "land": "Pakistan",
      "art": "privat",
      "beteiligt": true,
-     "titel": "Die Schweiz will Syrer ausschaffen – doch ein Gericht pfeift den Bund zurück",
-     "link": "https://www.nzz.ch/schweiz/die-schweiz-will-syrer-ausschaffen-doch-ein-gericht-pfeift-den-bund-zurueck-ld.10082174",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "titel": "CDF meets German FM, pledges to strengthen bilateral cooperation in defence, security",
+     "link": "https://www.dawn.com/news/2049420/cdf-meets-german-fm-pledges-to-strengthen-bilateral-cooperation-in-defence-security",
+     "eigentuemer": "gehört Dawn Media Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -1290,6 +1330,9 @@
    "keine_treffer": true
   },
   "Timothée Chalamet": {
+   "keine_treffer": true
+  },
+  "Turismo Carretera": {
    "keine_treffer": true
   }
  }
