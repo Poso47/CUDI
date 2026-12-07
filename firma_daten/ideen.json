@@ -1,10 +1,288 @@
 {
- "erzeugt": "2026-12-06T14:29:37Z",
- "modus": "llm",
- "hinweise": [],
- "anzahl": 61,
+ "erzeugt": "2026-12-07T17:10:38Z",
+ "modus": "regeln",
+ "hinweise": [
+  "Sprachmodell nicht nutzbar, regelbasiert: HTTPError: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+ ],
+ "anzahl": 60,
  "neu": 9,
  "ideen": [
+  {
+   "id": "idee-0c509b4c",
+   "bereich": "fakten",
+   "titel": "apotheker: die wichtigsten Fakten",
+   "thema": "Fakten über apotheker",
+   "begruendung": "Platz 1 der Google-Trends (DE) mit über 200 Suchen; Meldung: „Mehr Sicherheit bei Medikamenten in Krankenhäusern in Schleswig-Holstein / ADKA begrüßt Neuregelung und wirbt für Stationsapothekerinnen und“ (Tagesspiegel)",
+   "quelle": {
+    "name": "apotheker",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über apotheker",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-07T17:09:48Z",
+   "recherche": [
+    {
+     "text": "Betäubungsmittel sollen bald per E-Rezept verordnet werden . Was das für Arztpraxen und Apothekenteams bedeutet – die wichtigsten Neuerungen im Überblick.",
+     "status": "einzeln",
+     "datum": "2026-12-02",
+     "quellen": [
+      {
+       "quelle": "draco.de",
+       "url": "https://www.draco.de/news/detail/gut-informiert-in-der-apotheke-news-oktober-2026-im-ueberblick-1",
+       "datum": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-355d3e63",
+   "bereich": "fakten",
+   "titel": "ayesha curry: die wichtigsten Fakten",
+   "thema": "Fakten über ayesha curry",
+   "begruendung": "Platz 1 der Google-Trends (US) mit über 500 Suchen; Meldung: „Stephen Curry's Entrepreneur Wife Ayesha Teases New Beauty Collection After Release of Feature Film“ (Sports Illustrated)",
+   "quelle": {
+    "name": "ayesha curry",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über ayesha curry",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-07T17:09:48Z",
+   "recherche": [
+    {
+     "text": "Ayesha Curry Will Make Her Broadway Debut as 'Roxie' in CHICAGO",
+     "status": "einzeln",
+     "datum": "2026-12-07",
+     "quellen": [
+      {
+       "quelle": "broadwayworld.com",
+       "url": "https://www.broadwayworld.com/article/Ayesha-Curry-Will-Make-Her-Broadway-Debut-as-Roxie-in-CHICAGO-20261207",
+       "datum": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "text": "Ayesha Curry (Roxie Hart) is a renowned restaurateur, chef, 2x New York Times bestselling author, actress, producer and entrepreneur.",
+     "status": "einzeln",
+     "datum": "2026-12-07",
+     "quellen": [
+      {
+       "quelle": "broadwayworld.com",
+       "url": "https://www.broadwayworld.com/article/Ayesha-Curry-Will-Make-Her-Broadway-Debut-as-Roxie-in-CHICAGO-20261207",
+       "datum": "2026-12-07"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-8bc34eb7",
+   "bereich": "reportage",
+   "titel": "Was wir über Marlyne Barrett wissen",
+   "thema": "Sachliche Reportage: Marlyne Barrett",
+   "begruendung": "Platz 3 der Google-Trends (US) mit über 5.000 Suchen; Meldung: „Chicago Med star Marlyne Barrett dies aged 48“ (BBC) · Platz 17 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-06: 22.874 Aufrufe · Platz 2 der meistgelesenen Wikipedia-Se",
+   "quelle": {
+    "name": "Marlyne Barrett",
+    "typ": "trend",
+    "score": 99.2,
+    "quellen": [
+     "google",
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Marlyne Barrett",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-07T17:09:48Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-4c5e71c9",
+   "bereich": "fakten",
+   "titel": "Nidal Hasan: die wichtigsten Fakten",
+   "thema": "Fakten über Nidal Hasan",
+   "begruendung": "Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-06: 55.037 Aufrufe · Platz 1 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-06: 454.166 Aufrufe",
+   "quelle": {
+    "name": "Nidal Hasan",
+    "typ": "trend",
+    "score": 98.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über Nidal Hasan",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-07T17:09:48Z"
+  },
+  {
+   "id": "idee-320afbc7",
+   "bereich": "fakten",
+   "titel": "geseke: die wichtigsten Fakten",
+   "thema": "Fakten über geseke",
+   "begruendung": "Platz 2 der Google-Trends (DE) mit über 200 Suchen; Meldung: „Betrunkener E-Scooter-Fahrer zweimal gestoppt – Polizei stellt Fahrzeug sicher“ (Soester Anzeiger)",
+   "quelle": {
+    "name": "geseke",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über geseke",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-07T17:09:48Z"
+  },
+  {
+   "id": "idee-ee4d5a4e",
+   "bereich": "fakten",
+   "titel": "from: die wichtigsten Fakten",
+   "thema": "Fakten über from",
+   "begruendung": "Platz 2 der Google-Trends (US) mit über 500 Suchen; Meldung: „Bernstein Slashes Micron Rating, Sees Limited Upside From New Buybacks, Pricing“ (Yahoo Finance)",
+   "quelle": {
+    "name": "from",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über from",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-07T17:09:48Z"
+  },
+  {
+   "id": "idee-7584c226",
+   "bereich": "reportage",
+   "titel": "Was wir über Maatrubhumi: May War Rest in Peace wissen",
+   "thema": "Sachliche Reportage: Maatrubhumi: May War Rest in Peace",
+   "begruendung": "Platz 3 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-06: 175.025 Aufrufe",
+   "quelle": {
+    "name": "Maatrubhumi: May War Rest in Peace",
+    "typ": "trend",
+    "score": 85.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Maatrubhumi: May War Rest in Peace",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-07T17:09:48Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-769d21a4",
+   "bereich": "reportage",
+   "titel": "Was wir über Deaths in 2026 wissen",
+   "thema": "Sachliche Reportage: Deaths in 2026",
+   "begruendung": "Platz 6 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-06: 139.218 Aufrufe",
+   "quelle": {
+    "name": "Deaths in 2026",
+    "typ": "trend",
+    "score": 78.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Deaths in 2026",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-07T17:09:48Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-455d2879",
+   "bereich": "reportage",
+   "titel": "Was wir über 2009 Fort Hood shooting wissen",
+   "thema": "Sachliche Reportage: 2009 Fort Hood shooting",
+   "begruendung": "Platz 8 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-06: 122.359 Aufrufe",
+   "quelle": {
+    "name": "2009 Fort Hood shooting",
+    "typ": "trend",
+    "score": 74.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "2009 Fort Hood shooting",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-07T17:09:48Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-8cbbeba7",
    "bereich": "reportage",
@@ -927,85 +1205,6 @@
    "erstellt": "2026-12-04T06:01:42Z"
   },
   {
-   "id": "idee-986f6ad0",
-   "bereich": "reportage",
-   "titel": "Eskalation in der ukrainischen Hauptstadt",
-   "thema": "Aktuelle Berichterstattung über Luftangriffe und zerstörte Einkaufszentren in Kiew",
-   "begruendung": "Basiert auf der bestätigten BBC-World-Meldung 'Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv'.",
-   "quelle": {
-    "name": "Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · BBC News",
-     "Wikipedia · AP",
-     "Wikipedia · Reuters"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Aktuelle Berichterstattung über Luftangriffe und zerstörte Einkaufszentren in Kiew",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-04T06:01:42Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-26916e6a",
-   "bereich": "reportage",
-   "titel": "Milliarden-Investitionen in die Raumfahrt",
-   "thema": "Hintergründe zu den Plänen der Bundesregierung für deutsche Weltraumbewaffnung",
-   "begruendung": "Stützt sich auf die bestätigte Tagesschau-Meldung über die Pläne der Bundesregierung zu Milliarden für deutsche Weltraumbewaffnung.",
-   "quelle": {
-    "name": "Pläne der Bundesregierung - Milliarden für deutsche Weltraumbewaffnung",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Hintergründe zu den Plänen der Bundesregierung für deutsche Weltraumbewaffnung",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-04T06:01:42Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-e9930cf1",
-   "bereich": "reportage",
-   "titel": "Gefahr durch organisierte Kriminalität",
-   "thema": "Was das BKA über die Aktivitäten der türkischen Mafia in Deutschland herausgefunden hat",
-   "begruendung": "Basiert auf der bestätigten Tagesschau-Meldung zur Warnung des BKA vor der türkischen Mafia in Deutschland.",
-   "quelle": {
-    "name": "BKA warnt vor türkischer Mafia in Deutschland",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Was das BKA über die Aktivitäten der türkischen Mafia in Deutschland herausgefunden hat",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-04T06:01:42Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-52f43528",
    "bereich": "ranking",
    "titel": "Die größten Auslegerbrücken im Überblick",
@@ -1241,31 +1440,6 @@
    "erstellt": "2026-12-03T05:09:27Z"
   },
   {
-   "id": "idee-4b2bd2fa",
-   "bereich": "reportage",
-   "titel": "Deutsche Luftabwehr in Litauen sorgt für Spannungen",
-   "thema": "Reaktionen auf die deutsche Luftabwehr in Litauen",
-   "begruendung": "Die Meldung von DIE ZEIT besagt, dass Russland in der deutschen Luftabwehr in Litauen eine Provokation sieht, während das Thema in den Google-Trends in DE auftauchte.",
-   "quelle": {
-    "name": "panzerbrigade 45",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Reaktionen auf die deutsche Luftabwehr in Litauen",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-03T05:09:27Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-c098a7d1",
    "bereich": "ranking",
    "titel": "Die größten Auslegerbrücken",
@@ -1365,114 +1539,6 @@
    "auftrag": {
     "art": "ranking",
     "thema": "Wissenswertes über die Kochkunst von Juan Amador.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-01T23:58:32Z"
-  },
-  {
-   "id": "idee-cfbffaca",
-   "bereich": "fakten",
-   "titel": "Fakten zum Film Chinatown",
-   "thema": "Wissenswerte Fakten über den Film \"Chinatown\".",
-   "begruendung": "Der Trend \"Chinatown (Film)\" ist Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-30 mit 39.285 Aufrufen.",
-   "quelle": {
-    "name": "Chinatown (Film)",
-    "typ": "trend",
-    "score": 87.8,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissenswerte Fakten über den Film \"Chinatown\".",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-01T23:58:32Z"
-  },
-  {
-   "id": "idee-57d82f37",
-   "bereich": "fakten",
-   "titel": "Christopher Walken: Karriere",
-   "thema": "Wissenswertes über die Schauspielkarriere von Christopher Walken.",
-   "begruendung": "Der Trend \"christopher walken\" ist Platz 4 der Google-Trends (US) mit über 200 Suchen.",
-   "quelle": {
-    "name": "christopher walken",
-    "typ": "trend",
-    "score": 80.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissenswertes über die Schauspielkarriere von Christopher Walken.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-01T23:58:32Z"
-  },
-  {
-   "id": "idee-762f4325",
-   "bereich": "fakten",
-   "titel": "Der Jupiter-Vorfall 2011",
-   "thema": "Fakten über das Jupiter-Ereignis von 2011.",
-   "begruendung": "Der Trend \"2011 Jupiter incident\" ist Platz 8 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-30 mit 115.738 Aufrufen.",
-   "quelle": {
-    "name": "2011 Jupiter incident",
-    "typ": "trend",
-    "score": 74.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Fakten über das Jupiter-Ereignis von 2011.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-01T23:58:32Z"
-  },
-  {
-   "id": "idee-14cd4bf0",
-   "bereich": "fakten",
-   "titel": "American Football: Verletzungen",
-   "thema": "Wissenswertes über häufige Verletzungen im American Football.",
-   "begruendung": "Der Trend \"cleveland browns\" ist Platz 4 der Google-Trends (DE) mit über 100 Suchen; die Meldung besagt, dass ein Spieler eine Verletzung erlitten hat.",
-   "quelle": {
-    "name": "cleveland browns",
-    "typ": "trend",
-    "score": 80.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissenswertes über häufige Verletzungen im American Football.",
     "plaetze": 7,
     "sprachen": [
      "de"
@@ -1677,61 +1743,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-01T23:58:32Z"
-  },
-  {
-   "id": "idee-016dea9e",
-   "bereich": "fakten",
-   "titel": "alsfeld: die wichtigsten Fakten",
-   "thema": "Fakten über alsfeld",
-   "begruendung": "Platz 1 der Google-Trends (DE) mit über 1.000 Suchen; Meldung: „Hessen am Morgen: Die Nachrichten im Ticker vom 30.11.2026“ (hessenschau.de)",
-   "quelle": {
-    "name": "alsfeld",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Fakten über alsfeld",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-30T17:02:27Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-0ccb384d",
-   "bereich": "story",
-   "titel": "Mike Love",
-   "thema": "Geschichte rund um: Mike Love",
-   "begruendung": "Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-29: 36.609 Aufrufe · Platz 1 der meistgelesenen Wikipedia-Seiten (en) am 2026-11-29: 428.230 Aufrufe · Reddit r/news (archiv), Platz 18. 5.087 Punkte",
-   "quelle": {
-    "name": "Mike Love",
-    "typ": "trend",
-    "score": 99.3,
-    "quellen": [
-     "reddit",
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Geschichte rund um: Mike Love",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-11-30T17:02:27Z"
   }
  ]
 }

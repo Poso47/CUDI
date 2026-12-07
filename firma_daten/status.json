@@ -30,12 +30,14 @@
    "naechste_planung": "2026-12-14T16:08:43Z"
   },
   "ideen": {
-   "letzter_lauf": "2026-12-06T14:29:37Z",
-   "dauer_s": 38.7,
+   "letzter_lauf": "2026-12-07T17:10:38Z",
+   "dauer_s": 76.8,
    "ergebnis": "ok",
-   "zusammenfassung": "9 neue Ideen (llm)",
-   "hinweise": [],
-   "naechste_planung": "2026-12-07T14:29:37Z"
+   "zusammenfassung": "9 neue Ideen (regeln)",
+   "hinweise": [
+    "Sprachmodell nicht nutzbar, regelbasiert: HTTPError: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+   ],
+   "naechste_planung": "2026-12-08T17:10:38Z"
   },
   "welt": {
    "letzter_lauf": "2026-12-07T08:40:28Z",
@@ -142,5 +144,5 @@
    "naechste_planung": "2026-11-19T13:56:48Z"
   }
  },
- "erzeugt": "2026-12-07T16:59:34Z"
+ "erzeugt": "2026-12-07T17:10:38Z"
 }
