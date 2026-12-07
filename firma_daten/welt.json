@@ -1,6 +1,6 @@
 {
- "erzeugt": "2026-12-06T20:46:03Z",
- "anzahl": 8,
+ "erzeugt": "2026-12-07T08:40:28Z",
+ "anzahl": 7,
  "nur_ausland": 0,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
@@ -8,22 +8,22 @@
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Julián Santero, el bicampeón de Turismo Carretera que hizo historia con la primera corona para BMW",
-   "kurz": "El mendocino se consagró en el autódromo Roberto Mouras, de La Plata, con la marca alemana, que debutaba en la categoría",
-   "link": "https://www.lanacion.com.ar/deportes/automovilismo/julian-santero-el-bicampeon-de-turismo-carretera-que-hizo-historia-con-la-primera-corona-para-bmw-nid06122026/",
-   "sprache": "es",
-   "zeit": "2026-12-06T19:20:57Z",
+   "titel": "Robert Habeck: \"Auch das geopolitische Klima entsteht in der Arktis\"",
+   "kurz": "Während seiner Vizekanzlerschlaft war die politische Stimmung in Deutschland frostig. Nun sucht Robert Habeck die neue Weltordnung im hohen Norden",
+   "link": "https://www.derstandard.at/story/3000000352505/robert-habeck-auch-das-geopolitische-klima-entsteht-in-der-arktis?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-07T06:57:54Z",
    "ausland_quellen": 1,
    "laender": [
-    "Argentinien"
+    "Österreich"
    ],
    "laender_einig": [
-    "Argentinien"
+    "Österreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "La Nación (Argentinien): Julián Santero, el bicampeón de Turismo Carretera que hizo historia con la primera corona para BMW"
+    "Der Standard (Österreich): Robert Habeck: \"Auch das geopolitische Klima entsteht in der Arktis\""
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -33,13 +33,91 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "La Nación",
-     "land": "Argentinien",
+     "quelle": "Der Standard",
+     "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Julián Santero, el bicampeón de Turismo Carretera que hizo historia con la primera corona para BMW",
-     "link": "https://www.lanacion.com.ar/deportes/automovilismo/julian-santero-el-bicampeon-de-turismo-carretera-que-hizo-historia-con-la-primera-corona-para-bmw-nid06122026/",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Robert Habeck: \"Auch das geopolitische Klima entsteht in der Arktis\"",
+     "link": "https://www.derstandard.at/story/3000000352505/robert-habeck-auch-das-geopolitische-klima-entsteht-in-der-arktis?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "German court to deliver verdict in ‘White Tiger’ online child abuse case",
+   "kurz": "German-Iranian man, 22, is accused of committing 204 criminal offences online, including one murder.",
+   "link": "https://www.aljazeera.com/news/2026/12/7/german-court-to-deliver-verdict-in-white-tiger-online-child-abuse-case?traffic_source=rss",
+   "sprache": "en",
+   "zeit": "2026-12-07T05:04:59Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Katar"
+   ],
+   "laender_einig": [
+    "Katar"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Iran"
+   ],
+   "zusammenfassung": [
+    "Al Jazeera (Katar): German court to deliver verdict in ‘White Tiger’ online child abuse case"
+   ],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "German court to deliver verdict in ‘White Tiger’ online child abuse case",
+     "link": "https://www.aljazeera.com/news/2026/12/7/german-court-to-deliver-verdict-in-white-tiger-online-child-abuse-case?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Übernehmen Aeschi oder Graber das Asyldossier? Vier SVP-Forderungen, die sie (fast) im Alleingang durchdrücken könnten",
+   "kurz": "Die SVP greift die Asylpolitik von Justizminister Beat Jans seit Jahren frontal an. Jetzt könnte ihr neuer Bundesrat in diesem Departement landen. Der…",
+   "link": "https://www.nzz.ch/schweiz/uebernehmen-aeschi-oder-graber-das-asyldossier-vier-svp-forderungen-die-sie-fast-im-alleingang-durchdruecken-koennten-ld.10080996",
+   "sprache": "de",
+   "zeit": "2026-12-07T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Übernehmen Aeschi oder Graber das Asyldossier? Vier SVP-Forderungen, die sie (fast) im Alleingang durchdrücken könnten"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Übernehmen Aeschi oder Graber das Asyldossier? Vier SVP-Forderungen, die sie (fast) im Alleingang durchdrücken könnten",
+     "link": "https://www.nzz.ch/schweiz/uebernehmen-aeschi-oder-graber-das-asyldossier-vier-svp-forderungen-die-sie-fast-im-alleingang-durchdruecken-koennten-ld.10080996",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -81,49 +159,6 @@
      "titel": "Upcoming R4+E4 summit to focus on regional conflicts, particularly US-Iran war: Top German diplomat",
      "link": "https://www.aa.com.tr/en/world/upcoming-r4-e4-summit-to-focus-on-regional-conflicts-particularly-us-iran-war-top-german-diplomat/4149517",
      "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Die ESC-Legende Ralph Siegel ist im Alter von 81 Jahren gestorben",
-   "kurz": "Mit «Ein bisschen Frieden» bescherte Ralph Siegel Deutschland 1982 den ersten Sieg beim Eurovision Song Contest. Doch auch abseits des Wettbewerbs schuf er…",
-   "link": "https://www.nzz.ch/feuilleton/esc-legende-ralph-siegel-ist-im-alter-von-81-jahren-gestorben-ld.10014797",
-   "sprache": "de",
-   "zeit": "2026-12-06T13:57:52Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Die ESC-Legende Ralph Siegel ist im Alter von 81 Jahren gestorben"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ralph Siegel: Das Leben der Schlager- und ESC-Legende in Bildern",
-     "link": "https://www.tagesschau.de/multimedia/bilder/ralph-siegel-306.html"
-    }
-   ],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Die ESC-Legende Ralph Siegel ist im Alter von 81 Jahren gestorben",
-     "link": "https://www.nzz.ch/feuilleton/esc-legende-ralph-siegel-ist-im-alter-von-81-jahren-gestorben-ld.10014797",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -203,43 +238,6 @@
    ]
   },
   {
-   "titel": "Mercedes-Benz: Angestellte müssen 2,5 Stunden pro Woche mehr arbeiten – zum gleichen Lohn",
-   "kurz": "Das Unternehmen will alle Werke in Deutschland erhalten. Milliardeninvestitionen geplant",
-   "link": "https://www.derstandard.at/story/3000000352782/mercedes-benz-angestellte-muessen-25-stunden-pro-woche-mehr-arbeiten-zum-gleichen-lohn?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-05T17:12:59Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Mercedes-Benz: Angestellte müssen 2,5 Stunden pro Woche mehr arbeiten – zum gleichen Lohn"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Mercedes-Benz: Angestellte müssen 2,5 Stunden pro Woche mehr arbeiten – zum gleichen Lohn",
-     "link": "https://www.derstandard.at/story/3000000352782/mercedes-benz-angestellte-muessen-25-stunden-pro-woche-mehr-arbeiten-zum-gleichen-lohn?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Germany returns ‘lost’ stone age artefacts stolen from Greece by Nazi official",
    "kurz": "More than 8,000 objects, thought to be missing for decades, were excavated from cave near Thebes during occupation The German state of Saxony-Anhalt has…",
    "link": "https://www.theguardian.com/science/2026/dec/05/germany-returns-lost-prehistoric-artefacts-to-greece",
@@ -275,46 +273,56 @@
      "zaehlt_nicht": ""
     }
    ]
-  },
+  }
+ ],
+ "verbindungen": [
   {
-   "titel": "CDF meets German FM, pledges to strengthen bilateral cooperation in defence, security",
-   "kurz": "Chief of Defence Forces (CDF) and Chief of the Army Staff Field Marshal Asim Munir on Sunday reiterated Pakistan’s commitment to strengthening bilateral…",
-   "link": "https://www.dawn.com/news/2049420/cdf-meets-german-fm-pledges-to-strengthen-bilateral-cooperation-in-defence-security",
-   "sprache": "en",
-   "zeit": "2026-12-06T21:43:33+05:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Pakistan"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Pakistan"
-   ],
-   "zusammenfassung": [
-    "Dawn (Pakistan): CDF meets German FM, pledges to strengthen bilateral cooperation in defence, security"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
+   "name": "Robert Habeck",
+   "wikidata": "https://www.wikidata.org/wiki/Q109943",
+   "beschreibung": "German politician and writer, Vice Chancellor of Germany from 2021 to 2025 (born 1969)",
+   "verbindungen": [
     {
-     "quelle": "Dawn",
-     "land": "Pakistan",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "CDF meets German FM, pledges to strengthen bilateral cooperation in defence, security",
-     "link": "https://www.dawn.com/news/2049420/cdf-meets-german-fm-pledges-to-strengthen-bilateral-cooperation-in-defence-security",
-     "eigentuemer": "gehört Dawn Media Group",
-     "zaehlt_nicht": ""
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2025"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Vizekanzler",
+     "link": "https://www.wikidata.org/wiki/Q504272",
+     "beendet": "2025"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Bundesminister für Wirtschaft und Energie",
+     "link": "https://www.wikidata.org/wiki/Q30543192",
+     "beendet": "2025"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Schleswig-Holsteinischen Landtages",
+     "link": "https://www.wikidata.org/wiki/Q18130496",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Bündnis 90/Die Grünen",
+     "link": "https://www.wikidata.org/wiki/Q49766",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Kabinett Scholz",
+     "link": "https://www.wikidata.org/wiki/Q109712556",
+     "beendet": null
     }
+   ],
+   "themen": [
+    "Robert Habeck: \"Auch das geopolitische Klima entsteht in der Arktis\""
    ]
   }
  ],
- "verbindungen": [],
  "wikidata_cache": {
   "Friedrich Merz": {
    "name": "Friedrich Merz",
@@ -1333,6 +1341,55 @@
    "keine_treffer": true
   },
   "Turismo Carretera": {
+   "keine_treffer": true
+  },
+  "Robert Habeck": {
+   "name": "Robert Habeck",
+   "wikidata": "https://www.wikidata.org/wiki/Q109943",
+   "beschreibung": "German politician and writer, Vice Chancellor of Germany from 2021 to 2025 (born 1969)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2025"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Vizekanzler",
+     "link": "https://www.wikidata.org/wiki/Q504272",
+     "beendet": "2025"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Bundesminister für Wirtschaft und Energie",
+     "link": "https://www.wikidata.org/wiki/Q30543192",
+     "beendet": "2025"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Schleswig-Holsteinischen Landtages",
+     "link": "https://www.wikidata.org/wiki/Q18130496",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Bündnis 90/Die Grünen",
+     "link": "https://www.wikidata.org/wiki/Q49766",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Kabinett Scholz",
+     "link": "https://www.wikidata.org/wiki/Q109712556",
+     "beendet": null
+    }
+   ]
+  },
+  "White Tiger": {
+   "keine_treffer": true
+  },
+  "Übernehmen Aeschi": {
    "keine_treffer": true
   }
  }
