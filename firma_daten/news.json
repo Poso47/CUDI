@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-06T18:10:00Z",
+ "erzeugt": "2026-12-07T00:34:46Z",
  "anzahl": 60,
  "bestaetigt": 14,
  "hinweise": [
@@ -8,8 +8,47 @@
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
+   "titel": "Gambian president wins third term in tight election",
+   "kurz": "Adama Barrow narrowly beats his main rival and former vice-president Ousainu Darboe, results show.",
+   "link": "https://www.bbc.co.uk/news/articles/cxq6ejrddn1vo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-06T18:53:33Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Gambian president wins third term in tight election",
+     "link": "https://www.bbc.co.uk/news/articles/cxq6ejrddn1vo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Barrow seeking third term in Gambia's presidential election",
+     "link": "https://www.dw.com/en/barrow-seeking-third-term-in-gambia-s-presidential-election/a-80147951?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "Gambians vote to elect a president amid high unemployment and a cost-of-living crisis . Incumbent president and National People's Party…",
+     "link": "https://apnews.com/article/gambia-president-election-marbles-83fafad617e61a00124e8229472a4306",
+     "eigentuemer": "gehört The Associated Press",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Democratic Senate leader Chuck Schumer will not seek re-election in 2028",
-   "kurz": "Schumer, who first won election to public office in 1974, said on Sunday that \"this is where I pass the baton\".",
+   "kurz": "The incoming Senate majority leader, who first won office in 1974, says that \"this is where I pass the baton\".",
    "link": "https://www.bbc.co.uk/news/articles/c804w3w6el56o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
@@ -41,45 +80,6 @@
      "titel": "​Democratic leader Chuck Schumer to retire at the end of 2028",
      "link": "https://www.npr.org/2026/12/06/g-s1-157724/senate-democratic-leader-chuck-schumer-says-he-will-not-seek-reelection-in-2028",
      "eigentuemer": "gehört NPR",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Three foreigners among eight killed in militant attack on Pakistan mine",
-   "kurz": "Dozens more were held hostage in the attack on the Reko Diq mining project in Balochistan.",
-   "link": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-06T03:21:21Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · BBC News",
-     "titel": "Balochistan Liberation Front gunmen open fire and take hostages at the Rikodiq Mine in Balochistan , Pakistan , killing eight people…",
-     "link": "https://www.bbc.com/news/articles/cm782xw1dw56o",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Pakistan: 3 foreign nationals among 8 killed in mine attack",
-     "link": "https://www.dw.com/en/pakistan-3-foreign-nationals-among-8-killed-in-mine-attack/a-80147501?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "A bomb explodes on a street in Bannu , Khyber Pakhtunkhwa , Pakistan , killing three children on a rickshaw and wounding 17 other people.",
-     "link": "https://www.reuters.com/world/asia-pacific/three-children-killed-blast-pakistan-authorities-say-2026-12-02/",
-     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 2,
      "zaehlt_nicht": ""
     }
@@ -125,12 +125,43 @@
    ]
   },
   {
-   "titel": "Dozens killed in attacks in Nigerian plateau, local group says",
-   "kurz": "Violence has spread across at least 11 villages, leaving houses destroyed and residents fleeing their homes.",
-   "link": "https://www.bbc.co.uk/news/articles/c6ewv711r4n0o?at_medium=RSS&at_campaign=rss",
+   "titel": "Gadi Eisenkot: A former IDF general and Israel's next prime minister",
+   "kurz": "Gadi Eisenkot looks set to take on Israel's top job. A former military chief who lost a son in the Gaza conflict, he may not be a radical departure from…",
+   "link": "https://www.dw.com/en/gadi-eisenkot-a-former-idf-general-and-israel-s-next-prime-minister/a-80119153?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-06T19:30:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Israel: Gadi Eisenkot tells president he can form government",
+     "link": "https://www.dw.com/en/israel-gadi-eisenkot-tells-president-he-can-form-government/a-80110414?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Gadi Eisenkot set to become Israel's next prime minister: Here's what to know",
+     "link": "https://www.npr.org/2026/12/06/nx-s1-6064107/israel-new-prime-minister-eisenkot",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Iran says women can ride motorcycles - but only if they wear a hijab",
+   "kurz": "Tehran has launched a programme allowing women to receive a motorcycle licence - with conditions from police.",
+   "link": "https://www.bbc.co.uk/news/articles/cm9d74128nzpo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-06T17:18:08Z",
+   "zeit": "2026-12-06T18:17:00Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -139,17 +170,48 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Dozens killed in attacks in Nigerian plateau, local group says",
-     "link": "https://www.bbc.co.uk/news/articles/c6ewv711r4n0o?at_medium=RSS&at_campaign=rss",
+     "titel": "Iran says women can ride motorcycles - but only if they wear a hijab",
+     "link": "https://www.bbc.co.uk/news/articles/cm9d74128nzpo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · AP",
-     "titel": "At least 17 people, including six children and a police officer, are killed and dozens are injured in arson attacks and clashes across…",
-     "link": "https://apnews.com/article/indonesia-papua-military-separatist-insurgent-clashes-8db42b956da9c91183cb512b4b4fabbe",
-     "eigentuemer": "gehört The Associated Press",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Iran allows women to get motorcycle licenses, with hijab mandatory",
+     "link": "https://www.dw.com/en/iran-allows-women-to-get-motorcycle-licenses-with-hijab-mandatory/a-80153641?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Three foreigners among eight killed in militant attack on Pakistan mine",
+   "kurz": "Dozens more were held hostage in the attack on the Reko Diq mining project in Balochistan.",
+   "link": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-06T13:51:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · BBC News",
+     "titel": "Balochistan Liberation Front gunmen open fire and take hostages at the Rikodiq Mine in Balochistan , Pakistan , killing eight people…",
+     "link": "https://www.bbc.com/news/articles/cm782xw1dw56o",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Pakistan: 3 foreign nationals among 8 killed in mine attack",
+     "link": "https://www.dw.com/en/pakistan-3-foreign-nationals-among-8-killed-in-mine-attack/a-80147501?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -157,7 +219,7 @@
   },
   {
    "titel": "Surfer dies in shark attack in eastern Australia",
-   "kurz": "Police identified the surfer as 22-year-old Phillip Davies, local media report.",
+   "kurz": "Police identified the surfer as 22-year-old Phillip Davies.",
    "link": "https://www.bbc.co.uk/news/articles/cqg7le3xp31eo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
@@ -232,8 +294,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Hamas military chief killed in overnight Gaza strike",
-     "link": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss",
+     "titel": "Hamas military chief killed in overnight Gaza strike, says IDF",
+     "link": "https://www.bbc.co.uk/news/videos/c9143m34epz2o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -243,37 +305,6 @@
      "titel": "Israeli strike kills Hamas military chief in Gaza",
      "link": "https://www.npr.org/2026/12/06/nx-s1-6067055/israeli-strike-kills-hamas-military-chief-in-gaza",
      "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Attentäter Nidal Hasan von Erschießungskommando des US-Militärs hingerichtet",
-   "kurz": "Attentäter Nidal Hasan von Erschießungskommando des US-Militärs hingerichtet",
-   "link": "https://www.tagesschau.de/video/video-1696030.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T09:22:48+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Attentäter Nidal Hasan von Erschießungskommando des US-Militärs hingerichtet",
-     "link": "https://www.tagesschau.de/video/video-1696030.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Erschießungskommando des US-Militärs richtet Attentäter hin",
-     "link": "https://www.dw.com/de/erschießungskommando-des-us-militärs-richtet-attentäter-hin/a-80151701?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -311,37 +342,6 @@
    ]
   },
   {
-   "titel": "Trump renames California forest after film star John Wayne",
-   "kurz": "Trump's renaming of the San Bernardino National Forest comes after the actor's name was stripped from a nearby airport.",
-   "link": "https://www.bbc.co.uk/news/articles/c67423j09vwzo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-05T19:28:49-05:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Trump renames California forest after film star John Wayne",
-     "link": "https://www.bbc.co.uk/news/articles/c67423j09vwzo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Trump renames 2 California landmarks in honor of John Wayne after airport name change",
-     "link": "https://www.npr.org/2026/12/05/nx-s1-6066541/trump-renames-2-california-landmarks-in-honor-of-john-wayne-after-airport-name-change",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Cuba condemns plane dropping leaflets over 'violation' of its airspace",
    "kurz": "President Miguel Diaz Canel said the incident in Cuba's capital Havana was \"a clear counterrevolutionary provocation\".",
    "link": "https://www.bbc.co.uk/news/articles/cm894q94xy08o?at_medium=RSS&at_campaign=rss",
@@ -373,39 +373,8 @@
    ]
   },
   {
-   "titel": "Ralph Siegel: Das Leben der Schlager- und ESC-Legende in Bildern",
-   "kurz": "Für Hits wie \"Ein bisschen Frieden\" und \"Fiesta Mexicana\" war der Komponist Ralph Siegel bekannt. Nun ist der 81-Jährige nach schwerer Krankheit gestorben. Es…",
-   "link": "https://www.tagesschau.de/multimedia/bilder/ralph-siegel-306.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-05T12:25:47+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ralph Siegel: Das Leben der Schlager- und ESC-Legende in Bildern",
-     "link": "https://www.tagesschau.de/multimedia/bilder/ralph-siegel-306.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Ein bisschen Frieden: Abschied von ESC-Legende Ralph Siegel",
-     "link": "https://www.dw.com/de/ein-bisschen-frieden-abschied-von-esc-legende-ralph-siegel/a-80147896?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Six Palestinians , including Nafez Sabih and two children, are killed and nine more injured in an Israeli airstrike against a building in…",
-   "kurz": "Six Palestinians , including Nafez Sabih and two children, are killed and nine more injured in an Israeli airstrike against a building in Gaza City , Gaza…",
+   "titel": "Six Palestinians , including Nafez Sabih and two children, are killed and 9 more are injured in an Israeli airstrike against a building in…",
+   "kurz": "Six Palestinians , including Nafez Sabih and two children, are killed and 9 more are injured in an Israeli airstrike against a building in Gaza City . Sabih is…",
    "link": "https://www.aljazeera.com/news/2026/12/6/israel-kills-fifth-hamas-chief-highlighting-gazas-ceasefire-trap-zone",
    "quelle": "Wikipedia · Al Jazeera",
    "sprache": "en",
@@ -418,7 +387,7 @@
    "quellen": [
     {
      "quelle": "Wikipedia · Al Jazeera",
-     "titel": "Six Palestinians , including Nafez Sabih and two children, are killed and nine more injured in an Israeli airstrike against a building in…",
+     "titel": "Six Palestinians , including Nafez Sabih and two children, are killed and 9 more are injured in an Israeli airstrike against a building in…",
      "link": "https://www.aljazeera.com/news/2026/12/6/israel-kills-fifth-hamas-chief-highlighting-gazas-ceasefire-trap-zone",
      "eigentuemer": "staatlich (Katar)",
      "gruppe": 0,
@@ -429,6 +398,39 @@
      "titel": "Six gunmen are killed by Israeli troops in southern Syria , after they fired at an Israeli drone . A helicopter is also hit by small-arms…",
      "link": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-armed-suspects-southern-syria-2026-12-04/",
      "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "In Formula One racing , Red Bull Racing driver Max Verstappen wins the 2026 Abu Dhabi Grand Prix for the sixth time, breaking Lewis…",
+   "kurz": "In Formula One racing , Red Bull Racing driver Max Verstappen wins the 2026 Abu Dhabi Grand Prix for the sixth time, breaking Lewis Hamilton 's world record of…",
+   "link": "https://www.espn.com/racing/f1/story/_/id/50703550/max-verstappen-abu-dhabi-f1-win",
+   "quelle": "Wikipedia · ESPN",
+   "sprache": "en",
+   "zeit": "",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "espn.com"
+   ],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · ESPN",
+     "titel": "In Formula One racing , Red Bull Racing driver Max Verstappen wins the 2026 Abu Dhabi Grand Prix for the sixth time, breaking Lewis…",
+     "link": "https://www.espn.com/racing/f1/story/_/id/50703550/max-verstappen-abu-dhabi-f1-win",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Sky Sports",
+     "titel": "The 2026 Formula One World Championship concludes, with Mercedes driver Kimi Antonelli winning the World Drivers' Championship in his…",
+     "link": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty",
+     "eigentuemer": "gehört Sky PLC und Comcast",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -466,6 +468,696 @@
    ]
   },
   {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1696430.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-07T01:29:42+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1696430.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nahost: USA offenbar für Absturz von US-Kampfjet verantwortlich",
+   "kurz": "Am Freitag war ein US-Kampfjet über der Straße von Hormus abgestürzt. Nun hat das US-Militär mitgeteilt, selbst für den Absturz verantwortlich zu sein. Das…",
+   "link": "https://www.tagesschau.de/ausland/asien/f-16-absturz-strasse-von-hormus-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-07T01:03:43+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Nahost: USA offenbar für Absturz von US-Kampfjet verantwortlich",
+     "link": "https://www.tagesschau.de/ausland/asien/f-16-absturz-strasse-von-hormus-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Will more budget airlines go bankrupt and ticket prices go up?",
+   "kurz": "Airlines are struggling with a deep and sustained rise in fuel costs triggered by the Middle East conflict.",
+   "link": "https://www.bbc.co.uk/news/articles/cklyew7pg22go?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-07T00:05:38Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Will more budget airlines go bankrupt and ticket prices go up?",
+     "link": "https://www.bbc.co.uk/news/articles/cklyew7pg22go?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "SIPRI-Bericht zur Rüstungsindustrie: Die Welt rüstet weiter auf",
+   "kurz": "Das Stockholmer Friedensforschungsinstitut SIPRI hat die Umsätze der größten Rüstungskonzerne im Jahr 2025 ausgewertet - und meldet einen neuen Rekordwert…",
+   "link": "https://www.tagesschau.de/ausland/sipri-bericht-ruestungsausgaben-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-07T00:03:13+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "SIPRI-Bericht zur Rüstungsindustrie: Die Welt rüstet weiter auf",
+     "link": "https://www.tagesschau.de/ausland/sipri-bericht-ruestungsausgaben-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Schick schießt Gladbach ab",
+   "kurz": "Bis in die Schlussphase führte Borussia Mönchengladbach in Leverkusen. Doch dann brachte Bayer-Torjäger Schick die Wende und traf drei Mal.",
+   "link": "https://www.sportschau.de/regional/wdr/wdr-gladbach-schwer-getroffen-keine-mittel-gegen-schick-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-07T00:01:04+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Schick schießt Gladbach ab",
+     "link": "https://www.sportschau.de/regional/wdr/wdr-gladbach-schwer-getroffen-keine-mittel-gegen-schick-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Glück und Guirassy: BVB gewinnt Revierderby auf Schalke",
+   "kurz": "Schalke zeigt nach dem Paderborn-Debakel eine starke Reaktion. Das Derby geht aber an den BVB, der damit wieder Spitzenreiter ist.",
+   "link": "https://www.sportschau.de/regional/wdr/wdr-bvb-gewinnt-derby-mit-glueck-und-guirassy-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-07T00:01:03+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Glück und Guirassy: BVB gewinnt Revierderby auf Schalke",
+     "link": "https://www.sportschau.de/regional/wdr/wdr-bvb-gewinnt-derby-mit-glueck-und-guirassy-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Frankfurt schlägt Bremen und schleicht sich oben ran",
+   "kurz": "Eintracht Frankfurts Aufholjagd in der Bundesliga geht weiter: Gegen Werder Bremen drehte das Team von Adi Hütter einen Rückstand und gewann 2:1.",
+   "link": "https://www.sportschau.de/fussball/bundesliga/frankfurt-dreht-spiel-gegen-bremen,spielbericht-eintracht-frankfurt-werder-bremen-108.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-07T00:01:02+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Frankfurt schlägt Bremen und schleicht sich oben ran",
+     "link": "https://www.sportschau.de/fussball/bundesliga/frankfurt-dreht-spiel-gegen-bremen,spielbericht-eintracht-frankfurt-werder-bremen-108.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Schlimme Patzer in Serie: Fünferpack! Elversberg bestraft Stuttgarter Slapstick-Abwehr",
+   "kurz": "Aufsteiger SV Elversberg hat Stuttgart regelrecht überrannt und ist in der Tabelle wieder am VfB vorbeigezogen. Der Champions-League-Klub leistete sich dabei…",
+   "link": "https://www.sportschau.de/fussball/bundesliga/elversberg-bestraft-stuttgarter-slapstick-abwehr-gnadenlos,spielbericht-sv-elversberg-vfb-stuttgart-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-07T00:01:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Schlimme Patzer in Serie: Fünferpack! Elversberg bestraft Stuttgarter Slapstick-Abwehr",
+     "link": "https://www.sportschau.de/fussball/bundesliga/elversberg-bestraft-stuttgarter-slapstick-abwehr-gnadenlos,spielbericht-sv-elversberg-vfb-stuttgart-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US says American aircraft mistakenly targeted F-16 downed near Iran",
+   "kurz": "The US military says a preliminary assessment points to \"incorrect targeting\" by another American aircraft. Meanwhile, the Pentagon says it will no longer…",
+   "link": "https://www.dw.com/en/us-says-american-aircraft-mistakenly-targeted-f-16-downed-near-iran/a-80154172?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-06T23:26:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "US says American aircraft mistakenly targeted F-16 downed near Iran",
+     "link": "https://www.dw.com/en/us-says-american-aircraft-mistakenly-targeted-f-16-downed-near-iran/a-80154172?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Schicksal von japanischstämmigen Amerikanern nach dem Angriff auf Pearl Harbor vor 85 Jahren",
+   "kurz": "Schicksal von japanischstämmigen Amerikanern nach dem Angriff auf Pearl Harbor vor 85 Jahren",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1696408.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T23:06:27+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Schicksal von japanischstämmigen Amerikanern nach dem Angriff auf Pearl Harbor vor 85 Jahren",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1696408.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Björn Dake, ARD Tel Aviv, über Eisenkots Pläne für eine Minderheitsregierung in Israel",
+   "kurz": "Björn Dake, ARD Tel Aviv, über Eisenkots Pläne für eine Minderheitsregierung in Israel",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1696404.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T23:03:48+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Björn Dake, ARD Tel Aviv, über Eisenkots Pläne für eine Minderheitsregierung in Israel",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1696404.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "CDU einigt sich auf Tamara Zieschang als Kandidatin in Sachsen-Anhalt",
+   "kurz": "Kurz vor der Ministerpräsidentenwahl in Sachsen-Anhalt hat sich die CDU offenbar auf eine Kandidatin geeinigt: Die bisherige Innenministerin Zieschang soll…",
+   "link": "https://www.tagesschau.de/inland/cdu-kandidatin-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T23:03:45+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "CDU-Landesvorstand öffnet Weg für eigenen Kandidaten in Sachsen-Anhalt",
+     "link": "https://www.tagesschau.de/inland/sachsen-anhalt-cdu-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Watch: What hurdles remain before a new Israeli government forms?",
+   "kurz": "Gadi Eisenkot told Israel's President Isaac Herzog he is ready to form a government. The BBC's Jon Donnison explains what hurdles remain.",
+   "link": "https://www.bbc.co.uk/news/videos/cmx2rveez66ko?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-06T22:51:59Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Watch: What hurdles remain before a new Israeli government forms?",
+     "link": "https://www.bbc.co.uk/news/videos/cmx2rveez66ko?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Eisenkot says he's ready to form Israeli government",
+   "kurz": "His declaration puts him a step closer to replacing Benjamin Netanyahu on a path to a minority government.",
+   "link": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-06T22:43:46Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Eisenkot says he's ready to form Israeli government",
+     "link": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Fußball-Bundesliga: Schlägerei zwischen Schalke- und BVB-Fans",
+   "kurz": "Vor dem Revierderby des FC Schalke 04 gegen Borussia Dortmund ist es zu schweren Ausschreitungen gekommen. Fans der Vereine lieferten sich auf der Haupttribüne…",
+   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-fussball-bundesliga-schalke-bvb-ausschreitungen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T21:56:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Fußball-Bundesliga: Schlägerei zwischen Schalke- und BVB-Fans",
+     "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-fussball-bundesliga-schalke-bvb-ausschreitungen-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Watch: Destruction as tornadoes hit southern US states",
+   "kurz": "Multiple tornadoes have been reported in Texas, Arkansas, Louisiana and Mississippi.",
+   "link": "https://www.bbc.co.uk/news/videos/cq8j4k87k0l2o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-06T21:27:27Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Watch: Destruction as tornadoes hit southern US states",
+     "link": "https://www.bbc.co.uk/news/videos/cq8j4k87k0l2o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Eisenkot meldet Regierungsbildung in Israel",
+   "kurz": "Israel könnte vor einem Machtwechsel stehen: Ex-Militärchef Eisenkot teilte kurz vor Ablauf einer Frist mit, er habe erfolgreich eine Koalition geschmiedet. Um…",
+   "link": "https://www.tagesschau.de/ausland/asien/eisenkot-israel-regierungsbildung-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T21:10:48+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Eisenkot meldet Regierungsbildung in Israel",
+     "link": "https://www.tagesschau.de/ausland/asien/eisenkot-israel-regierungsbildung-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Deutschland nach klarem Sieg gegen Serbien in der Hauptrunde",
+   "kurz": "Die deutschen Handballerinnen haben gegen Serbien den erhofften klaren Sieg gefeiert und vorzeitig die Hauptrunde bei der EM erreicht. In Bratislava konnte man…",
+   "link": "https://www.tagesschau.de/inland/regional/em-vorrunde-deutschland-serbien,em-deutschland-serbien-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T20:56:52+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Deutschland nach klarem Sieg gegen Serbien in der Hauptrunde",
+     "link": "https://www.tagesschau.de/inland/regional/em-vorrunde-deutschland-serbien,em-deutschland-serbien-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau mit Gebärdensprache",
+   "kurz": "tagesschau mit Gebärdensprache",
+   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12412.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T20:50:15+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau mit Gebärdensprache",
+     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12412.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Treffen in Rom: Le Pen und Meloni suchen Schulterschluss",
+   "kurz": "Freundinnen waren die französische Rechtspopulistin Le Pen und Italiens Ministerpräsidentin Meloni bisher nicht. Doch jetzt soll die Zusammenarbeit vertieft…",
+   "link": "https://www.tagesschau.de/ausland/europa/treffen-rechte-italien-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T20:40:24+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Treffen in Rom: Le Pen und Meloni suchen Schulterschluss",
+     "link": "https://www.tagesschau.de/ausland/europa/treffen-rechte-italien-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Hamburger Forschungszentrum DESY plant neue Röntgenlichtquelle PETRA IV",
+   "kurz": "Hamburger Forschungszentrum DESY plant neue Röntgenlichtquelle PETRA IV",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1696362.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T20:19:41+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Hamburger Forschungszentrum DESY plant neue Röntgenlichtquelle PETRA IV",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1696362.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Rund 20.000 Haushalte in Sofia ohne Heizung und Warmwasser",
+   "kurz": "Rund 20.000 Haushalte in Sofia ohne Heizung und Warmwasser",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1696350.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T20:17:44+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Rund 20.000 Haushalte in Sofia ohne Heizung und Warmwasser",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1696350.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau 20:00 Uhr",
+   "kurz": "CDU-Landesvorstand will nun doch eigenen Kandidaten bei Ministerpräsidentenwahl in Sachsen-Anhalt aufstellen, Ministerpräsidentin Meloni wirbt bei Kongress…",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1696360.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T20:17:34+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau 20:00 Uhr",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1696360.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Frankreichs Präsidentschaftskandidatin Le Pen zu Gast bei Festveranstaltung von Melonis Partei in Italien",
+   "kurz": "Frankreichs Präsidentschaftskandidatin Le Pen zu Gast bei Festveranstaltung von Melonis Partei in Italien",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1696338.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T20:11:53+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Verena Schälter, ARD Rom, über die Festveranstaltung von Melonis Partei",
+     "link": "https://www.tagesschau.de/video/video-1696196.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Huthi-Miliz beschießt Wolkenkratzer in Saudi-Arabiens Hauptstadt Riad",
+   "kurz": "Der Faisalijah-Wolkenkratzer - ein Wahrzeichen der saudi-arabischen Hauptstadt Riad - ist von einem Geschoss getroffen worden. Die Huthi-Miliz bekannte sich zu…",
+   "link": "https://www.tagesschau.de/ausland/asien/riad-wolkenkratzer-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T20:08:47+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Huthi-Miliz beschießt Wolkenkratzer in Saudi-Arabiens Hauptstadt Riad",
+     "link": "https://www.tagesschau.de/ausland/asien/riad-wolkenkratzer-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Klopp-Team bei EM-Quali gegen Wales oder die Türkei",
+   "kurz": "Noch steht nicht fest, in welcher Gruppe das DFB-Team in der EM-Qualifikation antreten muss. Gegner können unter anderem aber Wales oder die Türkei sein.",
+   "link": "https://www.sportschau.de/fussball/quali-zur-em-2028-wird-am-6-dezember-ausgelost,em-2028-qualifikation-auslosung-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T19:54:49+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Klopp-Team bei EM-Quali gegen Wales oder die Türkei",
+     "link": "https://www.sportschau.de/fussball/quali-zur-em-2028-wird-am-6-dezember-ausgelost,em-2028-qualifikation-auslosung-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wie ein neues Recherchetool zur NS-Familiengeschichte funktioniert",
+   "kurz": "Waren die Großeltern Mitglieder der NSDAP? Die Vergangenheit der eigenen Vorfahren treibt viele Menschen um. Das neue Online-Tool \"Spurensuche\" soll nun…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/ns-spurensuche-tool-koeln-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T19:50:52+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wie ein neues Recherchetool zur NS-Familiengeschichte funktioniert",
+     "link": "https://www.tagesschau.de/inland/gesellschaft/ns-spurensuche-tool-koeln-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mindestens 80 Tote bei Angriffen in Nigeria - Opfer überwiegend Christen",
+   "kurz": "Nigeria wird immer wieder von Gewalt erschüttert. Bei jüngsten Angriffen wurden 80 Menschen getötet. Die Hintergründe sind noch nicht geklärt - allerdings…",
+   "link": "https://www.tagesschau.de/ausland/afrika/nigeria-angriffe-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T19:46:04+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Mindestens 80 Tote bei Angriffen in Nigeria - Opfer überwiegend Christen",
+     "link": "https://www.tagesschau.de/ausland/afrika/nigeria-angriffe-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Runner hurt in Colombia crash improving, say team",
+   "kurz": "Mike Humphreys is \"battling through states of consciousness\", reports his support team.",
+   "link": "https://www.bbc.co.uk/news/articles/cwlymvmk35r3o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-06T19:42:03Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Runner hurt in Colombia crash improving, say team",
+     "link": "https://www.bbc.co.uk/news/articles/cwlymvmk35r3o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Max Verstappen gewinnt Formel-1-Saisonfinale spektakulär",
+   "kurz": "Dank eines waghalsigen Überholmanövers kurz vor Schluss hat sich Max Verstappen den Sieg beim letzten Rennen dieser langen Formel-1-Saison gesichert.",
+   "link": "https://www.sportschau.de/motorsport/formel1/max-verstappen-gewinnt-formel-1-saisonfinale,rennen-abu-dhabi-108.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-06T19:22:41+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Max Verstappen gewinnt Formel-1-Saisonfinale spektakulär",
+     "link": "https://www.sportschau.de/motorsport/formel1/max-verstappen-gewinnt-formel-1-saisonfinale,rennen-abu-dhabi-108.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
    "kurz": "Montag ist es in der Nordhälfte bedeckt und es fallen ein paar Tropfen oder Flocken. In der Südhälfte gibts Nebel und Hochnebel, in den Niederungen…",
    "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
@@ -489,29 +1181,6 @@
    ]
   },
   {
-   "titel": "Klopp-Team bei EM-Quali gegen Wales oder die Türkei",
-   "kurz": "Noch steht nicht fest, in welcher Gruppe das DFB-Team in der EM-Qualifikation antreten muss. Gegner können unter anderem aber Wales oder die Türkei sein.",
-   "link": "https://www.sportschau.de/fussball/quali-zur-em-2028-wird-am-6-dezember-ausgelost,em-2028-qualifikation-auslosung-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T18:59:40+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Klopp-Team bei EM-Quali gegen Wales oder die Türkei",
-     "link": "https://www.sportschau.de/fussball/quali-zur-em-2028-wird-am-6-dezember-ausgelost,em-2028-qualifikation-auslosung-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Nahostkonflikt: Steinmeier wirbt in Israel für Zweistaatenlösung",
    "kurz": "Steinmeier ist zum letzten Mal als Bundespräsident in Israel. Ein Treffen mit Präsident Herzog nutzt er für einen Appell im Nahost-Konflikt - und äußert Sorge…",
    "link": "https://www.tagesschau.de/ausland/asien/israel-steinmeier-herzog-besuch-100.html",
@@ -528,29 +1197,6 @@
      "quelle": "Tagesschau",
      "titel": "Nahostkonflikt: Steinmeier wirbt in Israel für Zweistaatenlösung",
      "link": "https://www.tagesschau.de/ausland/asien/israel-steinmeier-herzog-besuch-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1696200.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T17:30:07+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1696200.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -581,54 +1227,8 @@
    ]
   },
   {
-   "titel": "Verena Schälter, ARD Rom, über die Festveranstaltung von Melonis Partei",
-   "kurz": "Verena Schälter, ARD Rom, über die Festveranstaltung von Melonis Partei",
-   "link": "https://www.tagesschau.de/video/video-1696196.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T17:28:31+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Verena Schälter, ARD Rom, über die Festveranstaltung von Melonis Partei",
-     "link": "https://www.tagesschau.de/video/video-1696196.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Glück und Guirassy: BVB gewinnt Revierderby auf Schalke",
-   "kurz": "Schalke zeigt nach dem Paderborn-Debakel eine starke Reaktion. Das Revierderby geht dennoch an den BVB.",
-   "link": "https://www.sportschau.de/regional/wdr/wdr-bvb-gewinnt-derby-mit-glueck-und-guirassy-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T17:27:53+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Glück und Guirassy: BVB gewinnt Revierderby auf Schalke",
-     "link": "https://www.sportschau.de/regional/wdr/wdr-bvb-gewinnt-derby-mit-glueck-und-guirassy-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "French presidential hopeful Le Pen joins Italy's Meloni for right-wing festival",
-   "kurz": "French hard-right leader Marine Le Pen is a one-time ally of the Italian president, who introduced her at the annual political event.",
+   "kurz": "Le Pen, a one-time ally of Meloni, met privately with the Italian prime minister before the event.",
    "link": "https://www.bbc.co.uk/news/articles/c83vge4n64qyo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
@@ -650,35 +1250,12 @@
    ]
   },
   {
-   "titel": "CDU-Landesvorstand öffnet Weg für eigenen Kandidaten in Sachsen-Anhalt",
-   "kurz": "In Sachsen-Anhalt könnte die CDU nun doch noch mit einem eigenen Kandidaten versuchen, einen AfD-Ministerpräsidenten zu verhindern: Der neue Landesvorstand…",
-   "link": "https://www.tagesschau.de/inland/sachsen-anhalt-cdu-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T16:57:47+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Sachsen-Anhalt: Sepp Müller neuer CDU-Landeschef",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/cdu-sachsen-anhalt-vorsitz-mueller-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Iran says women can ride motorcycles - but only if they wear a hijab",
-   "kurz": "Tehran has launched a programme allowing women to receive a motorcycle licence - with conditions from police.",
-   "link": "https://www.bbc.co.uk/news/articles/cm9d74128nzpo?at_medium=RSS&at_campaign=rss",
+   "titel": "Dozens killed in attacks in Nigerian plateau, local group says",
+   "kurz": "Violence has spread across at least 11 villages, leaving houses destroyed and residents fleeing their homes.",
+   "link": "https://www.bbc.co.uk/news/articles/c6ewv711r4n0o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-06T16:45:42Z",
+   "zeit": "2026-12-06T17:18:08Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -687,8 +1264,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Iran says women can ride motorcycles - but only if they wear a hijab",
-     "link": "https://www.bbc.co.uk/news/articles/cm9d74128nzpo?at_medium=RSS&at_campaign=rss",
+     "titel": "Dozens killed in attacks in Nigerian plateau, local group says",
+     "link": "https://www.bbc.co.uk/news/articles/c6ewv711r4n0o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -834,29 +1411,6 @@
    ]
   },
   {
-   "titel": "Max Verstappen gewinnt Formel-1-Saisonfinale spektakulär",
-   "kurz": "Dank eines waghalsigen Überholmanövers kurz vor Schluss hat sich Max Verstappen den Sieg beim letzten Rennen dieser langen Formel-1-Saison gesichert.",
-   "link": "https://www.sportschau.de/motorsport/formel1/max-verstappen-gewinnt-formel-1-saisonfinale,rennen-abu-dhabi-108.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T15:55:31+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Max Verstappen gewinnt Formel-1-Saisonfinale spektakulär",
-     "link": "https://www.sportschau.de/motorsport/formel1/max-verstappen-gewinnt-formel-1-saisonfinale,rennen-abu-dhabi-108.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Grünen-Parteitag: Mit hochgesteckten Zielen ins nächste Jahr",
    "kurz": "Für weitere zwei Jahre stehen Banaszak und Brantner an der Grünen-Spitze. Für das kommende Jahr hat sich die Partei selbstbewusste Ziele gesetzt: die…",
    "link": "https://www.tagesschau.de/inland/innenpolitik/gruene-parteitag-290.html",
@@ -896,52 +1450,6 @@
      "quelle": "Tagesschau",
      "titel": "Streit über Umgang mit der AfD: BSW-Vize kehren Partei den Rücken",
      "link": "https://www.tagesschau.de/inland/innenpolitik/bsw-austritte-104.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Deutsche Männer-Staffel auch nur auf Rang vier",
-   "kurz": "Lange Zeit haben die deutschen Biathleten in der Staffel auf Podestkurs gelegen, mussten aber mit dem Schlussläufer abreißen lassen.",
-   "link": "https://www.sportschau.de/wintersport/biathlon/deutsche-maenner-staffel-auch-nur-auf-rang-vier,staffel-maenner-hochfilzen-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T15:46:37+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Deutsche Männer-Staffel auch nur auf Rang vier",
-     "link": "https://www.sportschau.de/wintersport/biathlon/deutsche-maenner-staffel-auch-nur-auf-rang-vier,staffel-maenner-hochfilzen-102.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Fußball-Bundesliga: Schlägerei zwischen Schalke- und BVB-Fans",
-   "kurz": "Vor dem Revierderby des FC Schalke 04 gegen Borussia Dortmund ist es zu schweren Ausschreitungen gekommen. Fans der Vereine lieferten sich auf der Haupttribüne…",
-   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-fussball-bundesliga-schalke-bvb-ausschreitungen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T15:32:00+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Fußball-Bundesliga: Schlägerei zwischen Schalke- und BVB-Fans",
-     "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-fussball-bundesliga-schalke-bvb-ausschreitungen-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1012,512 +1520,6 @@
      "titel": "Libanon: Warum sich der Machtkampf mit der Hisbollah zuspitzt",
      "link": "https://www.tagesschau.de/ausland/asien/libanon-hisbollah-ausschreitungen-100.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wo die Energiewende gerade in Fahrt kommt",
-   "kurz": "In Norddeutschland wird Wasserstoff aus Windstrom erzeugt, in ehemaligen Gaskavernen wird er eingelagert, und auf dem Gelände früherer Atomkraftwerke entstehen…",
-   "link": "https://www.tagesschau.de/wirtschaft/energie/energiewende-strom-speicher-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T14:51:20+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wo die Energiewende gerade in Fahrt kommt",
-     "link": "https://www.tagesschau.de/wirtschaft/energie/energiewende-strom-speicher-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Violence in DR Congo is worsening Ebola outbreak, warns WHO chief",
-   "kurz": "The Director-General of the World Health Organization has said armed conflict is \"derailing\" the Ebola response in the outbreak's epicentre.",
-   "link": "https://www.bbc.co.uk/news/articles/c69vw0vj8v13o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-06T14:08:35Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Violence in DR Congo is worsening Ebola outbreak, warns WHO chief",
-     "link": "https://www.bbc.co.uk/news/articles/c69vw0vj8v13o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Parteitag der Grünen: Jetzt vor allem die Demokratie verteidigen",
-   "kurz": "Die Grünen fordern auf ihrem Parteitag, mehr auf die verunsicherten Menschen zuzugehen. Die mögliche Wahl eines AfD-Kandidaten zum Regierungschef in…",
-   "link": "https://www.dw.com/de/parteitag-der-grünen-jetzt-vor-allem-die-demokratie-verteidigen/a-80149015?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-06T14:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Parteitag der Grünen: Jetzt vor allem die Demokratie verteidigen",
-     "link": "https://www.dw.com/de/parteitag-der-grünen-jetzt-vor-allem-die-demokratie-verteidigen/a-80149015?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Huge car bomb exploded near Pakistani copper mine, officials say",
-   "kurz": "Officials have given details of Saturday's militant attack on a mine in Balochistan that killed at least nine people, including an Australian and two South…",
-   "link": "https://www.dw.com/en/huge-car-bomb-exploded-near-pakistani-copper-mine-officials-say/a-80152476?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-06T13:51:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Huge car bomb exploded near Pakistani copper mine, officials say",
-     "link": "https://www.dw.com/en/huge-car-bomb-exploded-near-pakistani-copper-mine-officials-say/a-80152476?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Italiens Rechte bei Parteitreffen von Ministerpräsidentin Meloni",
-   "kurz": "Italiens Rechte bei Parteitreffen von Ministerpräsidentin Meloni",
-   "link": "https://www.tagesschau.de/video/video-1696100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T13:46:25+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Italiens Rechte bei Parteitreffen von Ministerpräsidentin Meloni",
-     "link": "https://www.tagesschau.de/video/video-1696100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Führt die Inflation im Iran zu einer Ernährungskrise?",
-   "kurz": "Für viele Iraner wird es immer schwieriger, sich und ihre Familien mit Grundnahrungsmitteln zu versorgen. Im Vergleich zum Vorjahr haben sich die Preise für…",
-   "link": "https://www.dw.com/de/führt-die-inflation-im-iran-zu-einer-ernährungskrise/a-80145559?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-06T13:44:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Führt die Inflation im Iran zu einer Ernährungskrise?",
-     "link": "https://www.dw.com/de/führt-die-inflation-im-iran-zu-einer-ernährungskrise/a-80145559?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Beim Bundesparteitag der Grünen diskutieren Delegierte auch über KI-Infrastruktur",
-   "kurz": "Beim Bundesparteitag der Grünen diskutieren Delegierte auch über KI-Infrastruktur",
-   "link": "https://www.tagesschau.de/video/video-1696096.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T13:42:45+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Beim Bundesparteitag der Grünen diskutieren Delegierte auch über KI-Infrastruktur",
-     "link": "https://www.tagesschau.de/video/video-1696096.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"We Are One - From Darkness to Light, Raureif, Dakar Fashion Week",
-   "kurz": "\"We Are One - From Darkness to Light, Raureif, Dakar Fashion Week",
-   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10610.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T13:12:10+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "\"We Are One - From Darkness to Light, Raureif, Dakar Fashion Week",
-     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10610.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Crowds gather on Bondi Beach to mark anniversary of mass shooting",
-   "kurz": "Thousands gathered in Sydney to commemorate a year since a deadly mass shooting at a Hanukkah celebration.",
-   "link": "https://www.bbc.co.uk/news/articles/cmy0e526n42jo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-06T13:04:25Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "One year on from Bondi Beach shooting, Australia remembers",
-     "link": "https://www.bbc.co.uk/news/videos/c893rw3wkpwxo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zu viele Nachlader - DSV-Frauen hoffen nur kurz",
-   "kurz": "Die deutschen Biathletinnen sind in der ersten Staffel des Winters lange hinterhergelaufen und auch die kleine Podiums-Hoffnung am Ende erfüllte sich nicht.",
-   "link": "https://www.sportschau.de/wintersport/biathlon/zu-viele-nachlader-dsv-frauen-hoffen-nur-kurz,staffel-frauen-hochfilzen-104.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T13:02:35+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Zu viele Nachlader - DSV-Frauen hoffen nur kurz",
-     "link": "https://www.sportschau.de/wintersport/biathlon/zu-viele-nachlader-dsv-frauen-hoffen-nur-kurz,staffel-frauen-hochfilzen-104.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Seeleute im Persischen Golf: Keine Aussicht auf Heimkehr",
-   "kurz": "Tausende Seeleute sitzen nach wie vor auf Schiffen im Persischen Golf fest. Ihre Versorgung ist schwierig, eine Heimreise kaum möglich - und bei vielen sind…",
-   "link": "https://www.tagesschau.de/ausland/asien/hormus-lage-seeleute-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T13:00:40+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Seeleute im Persischen Golf: Keine Aussicht auf Heimkehr",
-     "link": "https://www.tagesschau.de/ausland/asien/hormus-lage-seeleute-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "A skyscraper in Saudi Arabia's capital is hit in attack claimed by Iran-backed Houthis",
-   "kurz": "A skyscraper in Saudi Arabia's capital was hit Sunday by Iran-backed Houthis based in neighboring Yemen, in the latest high-profile attack by the rebels in the…",
-   "link": "https://www.npr.org/2026/12/06/g-s1-157736/skyscraper-saudi-arabia-capital-iran-backed-houthis",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-06T12:13:38-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "A skyscraper in Saudi Arabia's capital is hit in attack claimed by Iran-backed Houthis",
-     "link": "https://www.npr.org/2026/12/06/g-s1-157736/skyscraper-saudi-arabia-capital-iran-backed-houthis",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Chicago Med star Marlyne Barrett dies aged 48",
-   "kurz": "The TV actress, who also appeared in The Wire, died after a \"brief illness\", a representative told People magazine.",
-   "link": "https://www.bbc.co.uk/news/articles/c6vg2j2x92dno?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-06T12:09:52Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Chicago Med star Marlyne Barrett dies aged 48",
-     "link": "https://www.bbc.co.uk/news/articles/c6vg2j2x92dno?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "German car industry lags in international comparison",
-   "kurz": "Key German carmakers turned in losses in the third quarter, while international rivals have posted revenue rises, an analysis shows. The industry is facing a…",
-   "link": "https://www.dw.com/en/german-car-industry-lags-in-international-comparison/a-80152383?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-06T11:56:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "German car industry lags in international comparison",
-     "link": "https://www.dw.com/en/german-car-industry-lags-in-international-comparison/a-80152383?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Gemälde von TV-Maler Bob Ross versteigert",
-   "kurz": "Der US-Amerikaner Bob Ross begeisterte mit seinem Malkurs im Fernsehen Millionen Menschen. Nun wurde ein Bild aus der Sendung für einen guten Zweck…",
-   "link": "https://www.tagesschau.de/ausland/usa-bob-ross-bild-versteigert-tv-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T11:43:14+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Gemälde von TV-Maler Bob Ross versteigert",
-     "link": "https://www.tagesschau.de/ausland/usa-bob-ross-bild-versteigert-tv-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wadephul in China: Eine fast unbemerkte Kurskorrektur",
-   "kurz": "Nach fast einem Jahr reist Außenminister Wadephul erneut nach China. Die Beziehungen zwischen Deutschland und China sind nach wie vor schwierig - und seit…",
-   "link": "https://www.tagesschau.de/inland/wadephul-reise-china-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T11:27:41+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wadephul in China: Eine fast unbemerkte Kurskorrektur",
-     "link": "https://www.tagesschau.de/inland/wadephul-reise-china-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Erbe der Geschichte: Endlose Suche nach Vermissten in Lateinamerika",
-   "kurz": "Tausende Menschen sind in Argentinien, Kolumbien und Mexiko verschwunden. Die Täter müssen kaum mit Strafverfolgung rechnen. Die Suche nach den Vermissten…",
-   "link": "https://www.dw.com/de/erbe-der-geschichte-endlose-suche-nach-vermissten-in-lateinamerika/a-80142816?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-06T11:23:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Erbe der Geschichte: Endlose Suche nach Vermissten in Lateinamerika",
-     "link": "https://www.dw.com/de/erbe-der-geschichte-endlose-suche-nach-vermissten-in-lateinamerika/a-80142816?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Steinmeier setzt auf Vertrauensbildung im Nahen Osten",
-   "kurz": "Einst trug der KSZE-Prozess zur Entspannung im Kalten Krieg zwischen Ost und West bei. Im Nahen Osten wirbt der Bundespräsident für ein ähnliches Vorgehen.",
-   "link": "https://www.dw.com/de/steinmeier-setzt-auf-vertrauensbildung-im-nahen-osten/a-80152243?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-06T11:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Steinmeier setzt auf Vertrauensbildung im Nahen Osten",
-     "link": "https://www.dw.com/de/steinmeier-setzt-auf-vertrauensbildung-im-nahen-osten/a-80152243?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Lengede: Auto prallt gegen Baum, drei 17-Jährige tot",
-   "kurz": "Bei einem Unfall mit einem vollbesetzten Auto sind in Niedersachsen drei 17-Jährige ums Leben gekommen. Zwei weitere Insassen im Alter von 18 Jahren wurden bei…",
-   "link": "https://www.tagesschau.de/inland/regional/niedersachsen/drei-17-jaehrige-sterben-bei-unfall-auf-landstrasse,lengede-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T11:11:54+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Lengede: Auto prallt gegen Baum, drei 17-Jährige tot",
-     "link": "https://www.tagesschau.de/inland/regional/niedersachsen/drei-17-jaehrige-sterben-bei-unfall-auf-landstrasse,lengede-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"Operationsplan Deutschland\": Wenn Panzer über die Autobahn rollen",
-   "kurz": "Eine Eskalation an der NATO-Ostflanke würde einen massiven Truppenaufmarsch durch Deutschland zur Folge haben. In Niedersachsen informiert die Bundeswehr, was…",
-   "link": "https://www.tagesschau.de/inland/nato-truppen-autobahnen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-06T10:59:05+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "\"Operationsplan Deutschland\": Wenn Panzer über die Autobahn rollen",
-     "link": "https://www.tagesschau.de/inland/nato-truppen-autobahnen-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "British runner 'stable' after Colombia crash",
-   "kurz": "Humphreys' team say he is \"sedated and intubated\" and being \"well cared for in hospital\".",
-   "link": "https://www.bbc.co.uk/news/articles/cwlymvmk35r3o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-06T10:48:06Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "British runner 'stable' after Colombia crash",
-     "link": "https://www.bbc.co.uk/news/articles/cwlymvmk35r3o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Search resumes for missing MH370 plane, families say",
-   "kurz": "An undersea search effort to locate missing flight MH370 is set to resume on Sunday. The passenger jet disappeared from radar screens 12 years ago.",
-   "link": "https://www.dw.com/en/search-resumes-for-missing-mh370-plane-families-say/a-80151713?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-06T09:40:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Search resumes for missing MH370 plane, families say",
-     "link": "https://www.dw.com/en/search-resumes-for-missing-mh370-plane-families-say/a-80151713?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
