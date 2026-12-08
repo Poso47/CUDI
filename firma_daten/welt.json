@@ -1,34 +1,39 @@
 {
- "erzeugt": "2026-12-08T02:23:42Z",
- "anzahl": 13,
- "nur_ausland": 2,
+ "erzeugt": "2026-12-08T18:52:13Z",
+ "anzahl": 18,
+ "nur_ausland": 3,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Far-right AfD on verge of governing first German state as vote for premier looms",
-   "kurz": "Mainstream parties scrambling to find candidate to stop Ulrich Siegmund winning Saxony-Anhalt ballot The far-right Alternative für Deutschland is on the brink…",
-   "link": "https://www.theguardian.com/world/2026/dec/07/far-right-afd-germany-saxony-anhalt-state-premier-vote",
+   "titel": "Far right takes power in German state for first time since World War Two",
+   "kurz": "Germany's chancellor warns of a \"profound turning-point\" after the AfD's Ulrich Siegmund becomes leader of Saxony-Anhalt.",
+   "link": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
    "sprache": "en",
-   "zeit": "2026-12-08T01:27:35Z",
-   "ausland_quellen": 4,
+   "zeit": "2026-12-08T20:45:43+05:30",
+   "ausland_quellen": 7,
    "laender": [
     "Frankreich",
     "Großbritannien",
-    "Katar"
+    "Indien",
+    "Katar",
+    "Südafrika"
    ],
    "laender_einig": [
     "Frankreich",
     "Großbritannien",
-    "Katar"
+    "Indien",
+    "Katar",
+    "Südafrika"
    ],
    "bestaetigt_laender": true,
    "beteiligte_laender": [],
    "zusammenfassung": [
+    "BBC Europe (Großbritannien): Far right takes power in German state for first time since World War Two",
     "Guardian Germany (Großbritannien): Far-right AfD on verge of governing first German state as vote for premier looms",
-    "Al Jazeera (Katar): German parties back unified candidate in state vote to block far-right AfD",
+    "Al Jazeera (Katar): Germany’s far-right AfD takes power in a state, a first since WWII",
     "France 24 (Frankreich): Germany's far-right AfD party seeks to end church asylum in Saxony-Anhalt",
     "Le Monde (en) (Frankreich): Germany on the brink of historic vote that could bring first far-right regional leader to power"
    ],
@@ -38,10 +43,20 @@
    ],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 4,
+   "unabhaengig_n": 7,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
+    {
+     "quelle": "BBC Europe",
+     "land": "Großbritannien",
+     "art": "öffentlich-rechtlich",
+     "beteiligt": false,
+     "titel": "Far right takes power in German state for first time since World War Two",
+     "link": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "zaehlt_nicht": ""
+    },
     {
      "quelle": "Guardian Germany",
      "land": "Großbritannien",
@@ -57,8 +72,8 @@
      "land": "Katar",
      "art": "staatsnah",
      "beteiligt": false,
-     "titel": "German parties back unified candidate in state vote to block far-right AfD",
-     "link": "https://www.aljazeera.com/news/2026/12/8/german-parties-back-unified-candidate-in-state-vote-to-block-far-right-afd?traffic_source=rss",
+     "titel": "Germany’s far-right AfD takes power in a state, a first since WWII",
+     "link": "https://www.aljazeera.com/video/newsfeed/2026/12/8/germanys-far-right-afd-takes-power-in-a-state-a-first-since-wwii?traffic_source=rss",
      "eigentuemer": "staatlich (Katar)",
      "zaehlt_nicht": ""
     },
@@ -135,6 +150,407 @@
    ]
   },
   {
+   "titel": "La extrema derecha llega al poder en Alemania por primera vez desde 1945 al obtener AfD la presidencia de Sajonia-Anhalt",
+   "kurz": "El candidato radical Ulrich Siegmund formará Gobierno en ese ‘land’, al fallar el cordón sanitario del resto de los partidos",
+   "link": "https://elpais.com/internacional/2026-12-08/la-extrema-derecha-alemana-pierde-la-primera-votacion-en-el-parlamento-para-elegir-al-presidente-de-sajonia-anhalt.html",
+   "sprache": "es",
+   "zeit": "2026-12-08T16:20:36Z",
+   "ausland_quellen": 2,
+   "laender": [
+    "Argentinien",
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Argentinien"
+   ],
+   "zusammenfassung": [
+    "El País (Spanien): Los partidos alemanes reciben con estupor al primer Gobierno de AfD: “Es el momento de la catástrofe”",
+    "La Nación (Argentinien): Lo que Alemania no puede resolver lo hace una fábrica argentina, y ahora mira a EE.UU.: los planes de Mercedes-Benz para el país"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "La Nación (Argentinien)"
+   ],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Los partidos alemanes reciben con estupor al primer Gobierno de AfD: “Es el momento de la catástrofe”",
+     "link": "https://elpais.com/internacional/2026-12-08/los-partidos-alemanes-reciben-con-estupor-al-primer-gobierno-de-afd-es-el-momento-de-la-catastrofe.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "La Nación",
+     "land": "Argentinien",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "Lo que Alemania no puede resolver lo hace una fábrica argentina, y ahora mira a EE.UU.: los planes de Mercedes-Benz para el país",
+     "link": "https://www.lanacion.com.ar/autos/lo-que-alemania-no-puede-resolver-lo-hace-una-fabrica-argentina-y-ahora-mira-a-eeuu-los-planes-de-nid08122026/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US, Russia discuss potential prisoner exchange between Moscow, Kyiv",
+   "kurz": "Trump's envoy Kushner says military representatives from US, Ukraine, UK, France, Germany, Italy, Poland, EU and NATO would meet in Brussels in coming days",
+   "link": "https://www.aa.com.tr/en/world/us-russia-discuss-potential-prisoner-exchange-between-moscow-kyiv/4152309",
+   "sprache": "en",
+   "zeit": "2026-12-08T21:17:38+03:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Türkei"
+   ],
+   "laender_einig": [
+    "Türkei"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Frankreich",
+    "Großbritannien",
+    "Russland",
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "Anadolu (Türkei): US, Russia discuss potential prisoner exchange between Moscow, Kyiv"
+   ],
+   "staatsnah": [
+    "Anadolu"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "US, Russia discuss potential prisoner exchange between Moscow, Kyiv",
+     "link": "https://www.aa.com.tr/en/world/us-russia-discuss-potential-prisoner-exchange-between-moscow-kyiv/4152309",
+     "eigentuemer": "staatlich (Türkei)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mädchen gekauft und ausgebeutet? 41-Jährige in Berlin vor Gericht",
+   "kurz": "Das zehnjährige Kind aus Serbien soll durch schwere Arbeiten im Haushalt ausgebeutet worden sein und immer wieder sei es zu massiver Gewalt gekommen",
+   "link": "https://www.derstandard.at/story/3000000353160/m228dchen-gekauft-und-ausgebeutet-41-j228hrige-in-berlin-vor-gericht?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-08T17:32:22Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Mädchen gekauft und ausgebeutet? 41-Jährige in Berlin vor Gericht"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Mädchen gekauft und ausgebeutet? 41-Jährige in Berlin vor Gericht",
+     "link": "https://www.derstandard.at/story/3000000353160/m228dchen-gekauft-und-ausgebeutet-41-j228hrige-in-berlin-vor-gericht?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany’s Nazi past makes this AfD breakthrough a shocking moment | Katja Hoyer",
+   "kurz": "The far-right party will be in charge of a small region, but its policies will affect the whole country – and by extension all of Europe For the first time…",
+   "link": "https://www.theguardian.com/commentisfree/2026/dec/08/germany-afd-nazi-past-far-right-party-europe",
+   "sprache": "en",
+   "zeit": "2026-12-08T17:26:58Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Germany’s Nazi past makes this AfD breakthrough a shocking moment | Katja Hoyer"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Germany’s Nazi past makes this AfD breakthrough a shocking moment | Katja Hoyer",
+     "link": "https://www.theguardian.com/commentisfree/2026/dec/08/germany-afd-nazi-past-far-right-party-europe",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "VIDEO - Der symbolpolitische Kampf gegen die AfD hat sich erschöpft",
+   "kurz": "Ulrich Siegmund ist der erste Ministerpräsident der AfD in Deutschland. Die Proteste rund um seine Wahl gehen an einer entscheidenden Frage vorbei: Wie können…",
+   "link": "https://www.nzz.ch/shorts/der-symbolpolitische-kampf-gegen-die-afd-hat-sich-erschoepft-ld.10086637",
+   "sprache": "de",
+   "zeit": "2026-12-08T15:32:56Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): VIDEO - Der symbolpolitische Kampf gegen die AfD hat sich erschöpft"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "VIDEO - Der symbolpolitische Kampf gegen die AfD hat sich erschöpft",
+     "link": "https://www.nzz.ch/shorts/der-symbolpolitische-kampf-gegen-die-afd-hat-sich-erschoepft-ld.10086637",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Unprecedented AfD electoral success in Saxony-Anhalt: ‘We haven't seen anything like it since 1945’",
+   "kurz": "Eve Irvine is pleased to welcome Dr Jan Eichhorn, research director at the Berlin-based think tank DGAP and senior lecturer in social policy at the University…",
+   "link": "https://www.france24.com/en/video/20261208-afd-three-votes-shy-of-taking-power-in-saxony-anhalt-we-haven-t-seen-anything-like-it-since-1945",
+   "sprache": "en",
+   "zeit": "2026-12-08T11:14:59Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Frankreich"
+   ],
+   "laender_einig": [
+    "Frankreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "France 24 (Frankreich): Unprecedented AfD electoral success in Saxony-Anhalt: ‘We haven't seen anything like it since 1945’"
+   ],
+   "staatsnah": [
+    "France 24"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "France 24",
+     "land": "Frankreich",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Unprecedented AfD electoral success in Saxony-Anhalt: ‘We haven't seen anything like it since 1945’",
+     "link": "https://www.france24.com/en/video/20261208-afd-three-votes-shy-of-taking-power-in-saxony-anhalt-we-haven-t-seen-anything-like-it-since-1945",
+     "eigentuemer": "staatlich (Frankreich)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "In Germany we’ve forgotten how democracy crumbles. My Turkish friends know all the signs| Carolin Würfel",
+   "kurz": "The far right is on the cusp of power in a German state for the first time since the Nazi era. But the political class is panicking about a left wing mayor I…",
+   "link": "https://www.theguardian.com/commentisfree/2026/dec/08/in-germany-weve-forgotten-how-democracy-crumbles-my-turkish-friends-know-all-the-signs",
+   "sprache": "en",
+   "zeit": "2026-12-08T05:00:51Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Türkei"
+   ],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): In Germany we’ve forgotten how democracy crumbles. My Turkish friends know all the signs| Carolin Würfel"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "In Germany we’ve forgotten how democracy crumbles. My Turkish friends know all the signs| Carolin Würfel",
+     "link": "https://www.theguardian.com/commentisfree/2026/dec/08/in-germany-weve-forgotten-how-democracy-crumbles-my-turkish-friends-know-all-the-signs",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "More than half of EU residents now face curbs on speech and protest, report finds",
+   "kurz": "France, Italy and Germany among countries rated ‘obstructed’ by Civicus Monitor after year of crackdowns in bloc Fundamental democratic freedoms are being…",
+   "link": "https://www.theguardian.com/world/2026/dec/08/more-than-half-of-eu-residents-now-face-curbs-on-speech-and-protest-report-finds",
+   "sprache": "en",
+   "zeit": "2026-12-08T05:00:50Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Frankreich"
+   ],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): More than half of EU residents now face curbs on speech and protest, report finds"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "More than half of EU residents now face curbs on speech and protest, report finds",
+     "link": "https://www.theguardian.com/world/2026/dec/08/more-than-half-of-eu-residents-now-face-curbs-on-speech-and-protest-report-finds",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "South Korea joins the big league with exports crossing $1 trillion",
+   "kurz": "With a 112% year-on-year jump in the export of semiconductors and integrated circuits, the country has joined the club of China, the U.S. and Germany",
+   "link": "https://www.thehindu.com/data/south-korea-joins-the-big-league-with-exports-crossing-1-trillion/article71788843.ece",
+   "sprache": "en",
+   "zeit": "2026-12-08T01:19:54+05:30",
+   "ausland_quellen": 1,
+   "laender": [
+    "Indien"
+   ],
+   "laender_einig": [
+    "Indien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
+   "zusammenfassung": [
+    "The Hindu (Indien): South Korea joins the big league with exports crossing $1 trillion"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "The Hindu",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "South Korea joins the big league with exports crossing $1 trillion",
+     "link": "https://www.thehindu.com/data/south-korea-joins-the-big-league-with-exports-crossing-1-trillion/article71788843.ece",
+     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Reformpartnerschaft: Bund-Länder-Einigung für Bundeskanzler Stocker \"großer Wurf\"",
+   "kurz": "Nach langem Tauziehen präsentierten die Verhandler von Bund und Ländern spätnachts eine Einigung auf Eckpunkte. Bis zuletzt war noch um Details zu Gesundheit…",
+   "link": "https://www.derstandard.at/story/3000000353083/reformpartnerschaft-bund-laender-einigung-zu-eckpunkten-steht?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-07T23:57:09Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Reformpartnerschaft: Bund-Länder-Einigung für Bundeskanzler Stocker \"großer Wurf\""
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Reformpartnerschaft: Bund-Länder-Einigung für Bundeskanzler Stocker \"großer Wurf\"",
+     "link": "https://www.derstandard.at/story/3000000353083/reformpartnerschaft-bund-laender-einigung-zu-eckpunkten-steht?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "China exportiert mehr Maschinen nach Deutschland als umgekehrt",
    "kurz": "China exportierte nach Deutschland Maschinen um 10,8 Milliarden Euro; deutsche Lieferungen lagen bei 10,7 Milliarden Euro",
    "link": "https://www.derstandard.at/story/3000000353082/china-exportiert-mehr-maschinen-nach-deutschland-als-umgekehrt?ref=rss",
@@ -174,117 +590,6 @@
    ]
   },
   {
-   "titel": "Audi planea eliminar otros 12.500 puestos de trabajo en Alemania",
-   "kurz": "El fabricante automovilístico ya había anunciado la supresión de 7.500 empleos en un plan de ajustes que implicará también rebajas salariales",
-   "link": "https://elpais.com/economia/2026-12-07/audi-planea-eliminar-otros-12500-puestos-de-trabajo-en-alemania.html",
-   "sprache": "es",
-   "zeit": "2026-12-07T18:41:39Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Audi planea eliminar otros 12.500 puestos de trabajo en Alemania"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Audi planea eliminar otros 12.500 puestos de trabajo en Alemania",
-     "link": "https://elpais.com/economia/2026-12-07/audi-planea-eliminar-otros-12500-puestos-de-trabajo-en-alemania.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "La extrema derecha de Alemania aspira a formar su primer Gobierno frente a un cordón sanitario roto",
-   "kurz": "Ulrich Siegmund, de AfD, se somete este martes a votación para ser presidente del ‘land’ de Sajonia-Anhalt",
-   "link": "https://elpais.com/internacional/2026-12-07/la-extrema-derecha-de-alemania-aspira-a-formar-su-primer-gobierno-frente-a-un-cordon-sanitario-roto.html",
-   "sprache": "es",
-   "zeit": "2026-12-07T18:18:09Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): La extrema derecha de Alemania aspira a formar su primer Gobierno frente a un cordón sanitario roto"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "La extrema derecha de Alemania aspira a formar su primer Gobierno frente a un cordón sanitario roto",
-     "link": "https://elpais.com/internacional/2026-12-07/la-extrema-derecha-de-alemania-aspira-a-formar-su-primer-gobierno-frente-a-un-cordon-sanitario-roto.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "VIDEO - Wie Zürich und Berlin die Wohnungsknappheit bekämpfen",
-   "kurz": "In den beiden Grossstädten liegt die Leerstandsquote weit unter einem Prozent. Während die deutsche Hauptstadt auf strengen Mieterschutz und die…",
-   "link": "https://www.nzz.ch/shorts/wie-zuerich-und-berlin-die-wohnungsknappheit-bekaempfen-ld.10085773",
-   "sprache": "de",
-   "zeit": "2026-12-07T17:16:31Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): VIDEO - Wie Zürich und Berlin die Wohnungsknappheit bekämpfen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "VIDEO - Wie Zürich und Berlin die Wohnungsknappheit bekämpfen",
-     "link": "https://www.nzz.ch/shorts/wie-zuerich-und-berlin-die-wohnungsknappheit-bekaempfen-ld.10085773",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Roots Hub, EnerCube: Österreichisches Know-how für die Wärmewende",
    "kurz": "Zwei Firmen haben vielversprechende Lösungen für die Heizungsumstellung im mehrgeschoßigen Bereich entwickelt. Verkauft werden sie aber großteils in Deutschland",
    "link": "https://www.derstandard.at/story/3000000352251/roots-hub-enercube-oesterreichisches-know-how-fuer-die-waermewende?ref=rss",
@@ -316,88 +621,6 @@
      "beteiligt": false,
      "titel": "Roots Hub, EnerCube: Österreichisches Know-how für die Wärmewende",
      "link": "https://www.derstandard.at/story/3000000352251/roots-hub-enercube-oesterreichisches-know-how-fuer-die-waermewende?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "DER ANDERE BLICK - Deutschland hält Magdeburg schon aus: Eine Wahl Ulrich Siegmunds wäre keine Staatskrise",
-   "kurz": "Aus einem möglichen AfD-Ministerpräsidenten in Sachsen-Anhalt eine deutsche Schicksalsfrage zu machen, zeugt von geringem Vertrauen in die politische Ordnung –…",
-   "link": "https://www.nzz.ch/der-andere-blick/die-bundesrepublik-haelt-magdeburg-schon-aus-eine-wahl-ulrich-siegmunds-waere-keine-staatskrise-ld.10085498",
-   "sprache": "de",
-   "zeit": "2026-12-07T16:45:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): DER ANDERE BLICK - Deutschland hält Magdeburg schon aus: Eine Wahl Ulrich Siegmunds wäre keine Staatskrise"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "DER ANDERE BLICK - Deutschland hält Magdeburg schon aus: Eine Wahl Ulrich Siegmunds wäre keine Staatskrise",
-     "link": "https://www.nzz.ch/der-andere-blick/die-bundesrepublik-haelt-magdeburg-schon-aus-eine-wahl-ulrich-siegmunds-waere-keine-staatskrise-ld.10085498",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Audi baut Fabrik in den USA und streicht Tausende Jobs in Deutschland",
-   "kurz": "Ende Oktober hatten US-Präsident Donald Trump und Audi-Chef Gernot Döllner bei einem Wahlkampfauftritt Pläne für ein Werk in den Vereinigten Staaten verkündet",
-   "link": "https://www.derstandard.at/story/3000000353056/audi-aufsichtsrat-f252r-werk-in-usa?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-07T15:24:22Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "USA"
-   ],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Audi baut Fabrik in den USA und streicht Tausende Jobs in Deutschland"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Entscheidung bei Audi: Neckarsulm bleibt - es könnten aber viele Jobs wegfallen",
-     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/audi-286.html"
-    }
-   ],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Audi baut Fabrik in den USA und streicht Tausende Jobs in Deutschland",
-     "link": "https://www.derstandard.at/story/3000000353056/audi-aufsichtsrat-f252r-werk-in-usa?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
@@ -478,28 +701,24 @@
    ]
   },
   {
-   "titel": "Upcoming R4+E4 summit to focus on regional conflicts, particularly US-Iran war: Top German diplomat",
-   "kurz": "German Foreign Minister Wadephul says R4-E4 groups will meet in Berlin on Dec. 18",
-   "link": "https://www.aa.com.tr/en/world/upcoming-r4-e4-summit-to-focus-on-regional-conflicts-particularly-us-iran-war-top-german-diplomat/4149517",
+   "titel": "The great reversal: how Europe’s free traders turned into China hawks",
+   "kurz": "Through the summer and autumn of 2024, Germany’s powerful car industry fought tooth and nail to prevent the European Union from imposing anti-subsidy tariffs…",
+   "link": "https://www.scmp.com/news/china/diplomacy/article/3377231/great-reversal-how-europes-free-traders-turned-china-hawks",
    "sprache": "en",
-   "zeit": "2026-12-06T15:05:26+03:00",
+   "zeit": "2026-12-08T06:00:17Z",
    "ausland_quellen": 1,
    "laender": [
-    "Türkei"
+    "Hongkong/China"
    ],
-   "laender_einig": [
-    "Türkei"
-   ],
+   "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Iran"
+    "Hongkong/China"
    ],
    "zusammenfassung": [
-    "Anadolu (Türkei): Upcoming R4+E4 summit to focus on regional conflicts, particularly US-Iran war: Top German diplomat"
+    "SCMP (Hongkong/China): The great reversal: how Europe’s free traders turned into China hawks"
    ],
-   "staatsnah": [
-    "Anadolu"
-   ],
+   "staatsnah": [],
    "deutsch_quellen": [],
    "nur_ausland": false,
    "unabhaengig_n": 1,
@@ -507,13 +726,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Upcoming R4+E4 summit to focus on regional conflicts, particularly US-Iran war: Top German diplomat",
-     "link": "https://www.aa.com.tr/en/world/upcoming-r4-e4-summit-to-focus-on-regional-conflicts-particularly-us-iran-war-top-german-diplomat/4149517",
-     "eigentuemer": "staatlich (Türkei)",
+     "quelle": "SCMP",
+     "land": "Hongkong/China",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "The great reversal: how Europe’s free traders turned into China hawks",
+     "link": "https://www.scmp.com/news/china/diplomacy/article/3377231/great-reversal-how-europes-free-traders-turned-china-hawks",
+     "eigentuemer": "gehört Alibaba Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -557,6 +776,22 @@
   }
  ],
  "verbindungen": [
+  {
+   "name": "Katja Hoyer",
+   "wikidata": "https://www.wikidata.org/wiki/Q119714023",
+   "beschreibung": "German-British historian (born 1985)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "King’s College London",
+     "link": "https://www.wikidata.org/wiki/Q245247",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "Germany’s Nazi past makes this AfD breakthrough a shocking moment | Katja Hoyer"
+   ]
+  },
   {
    "name": "Robert Habeck",
    "wikidata": "https://www.wikidata.org/wiki/Q109943",
@@ -1686,6 +1921,25 @@
    "keine_treffer": true
   },
   "Tausende Jobs": {
+   "keine_treffer": true
+  },
+  "World War": {
+   "keine_treffer": true
+  },
+  "Katja Hoyer": {
+   "name": "Katja Hoyer",
+   "wikidata": "https://www.wikidata.org/wiki/Q119714023",
+   "beschreibung": "German-British historian (born 1985)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "King’s College London",
+     "link": "https://www.wikidata.org/wiki/Q245247",
+     "beendet": null
+    }
+   ]
+  },
+  "Carolin Würfel": {
    "keine_treffer": true
   }
  }
