@@ -1,12 +1,445 @@
 {
- "erzeugt": "2026-12-07T08:40:28Z",
- "anzahl": 7,
- "nur_ausland": 0,
+ "erzeugt": "2026-12-08T02:23:42Z",
+ "anzahl": 13,
+ "nur_ausland": 2,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Far-right AfD on verge of governing first German state as vote for premier looms",
+   "kurz": "Mainstream parties scrambling to find candidate to stop Ulrich Siegmund winning Saxony-Anhalt ballot The far-right Alternative für Deutschland is on the brink…",
+   "link": "https://www.theguardian.com/world/2026/dec/07/far-right-afd-germany-saxony-anhalt-state-premier-vote",
+   "sprache": "en",
+   "zeit": "2026-12-08T01:27:35Z",
+   "ausland_quellen": 4,
+   "laender": [
+    "Frankreich",
+    "Großbritannien",
+    "Katar"
+   ],
+   "laender_einig": [
+    "Frankreich",
+    "Großbritannien",
+    "Katar"
+   ],
+   "bestaetigt_laender": true,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Far-right AfD on verge of governing first German state as vote for premier looms",
+    "Al Jazeera (Katar): German parties back unified candidate in state vote to block far-right AfD",
+    "France 24 (Frankreich): Germany's far-right AfD party seeks to end church asylum in Saxony-Anhalt",
+    "Le Monde (en) (Frankreich): Germany on the brink of historic vote that could bring first far-right regional leader to power"
+   ],
+   "staatsnah": [
+    "Al Jazeera",
+    "France 24"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 4,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Far-right AfD on verge of governing first German state as vote for premier looms",
+     "link": "https://www.theguardian.com/world/2026/dec/07/far-right-afd-germany-saxony-anhalt-state-premier-vote",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "German parties back unified candidate in state vote to block far-right AfD",
+     "link": "https://www.aljazeera.com/news/2026/12/8/german-parties-back-unified-candidate-in-state-vote-to-block-far-right-afd?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "France 24",
+     "land": "Frankreich",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Germany's far-right AfD party seeks to end church asylum in Saxony-Anhalt",
+     "link": "https://www.france24.com/en/tv-shows/focus/20261207-germany-s-far-right-afd-party-seeks-to-end-church-asylum-in-saxony-anhalt",
+     "eigentuemer": "staatlich (Frankreich)",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Germany on the brink of historic vote that could bring first far-right regional leader to power",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/08/germany-on-the-brink-of-historic-vote-that-could-bring-first-far-right-regional-leader-to-power_6798046_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany's 'White Tiger' online predator sentenced to over nine years",
+   "kurz": "The defendant was accused of multiple crimes online, including coercing a 13-year-old to take his own life while live-streaming.",
+   "link": "https://www.bbc.co.uk/news/articles/cjx2rvdd3w3yo?at_medium=RSS&at_campaign=rss",
+   "sprache": "en",
+   "zeit": "2026-12-07T17:08:01+05:30",
+   "ausland_quellen": 2,
+   "laender": [
+    "Großbritannien",
+    "Indien"
+   ],
+   "laender_einig": [
+    "Großbritannien",
+    "Indien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "BBC Europe (Großbritannien): Germany's 'White Tiger' online predator sentenced to over nine years",
+    "The Hindu (Indien): German court gives 9-1/2-year sentence in 'White Tiger' online murder case"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC Europe",
+     "land": "Großbritannien",
+     "art": "öffentlich-rechtlich",
+     "beteiligt": false,
+     "titel": "Germany's 'White Tiger' online predator sentenced to over nine years",
+     "link": "https://www.bbc.co.uk/news/articles/cjx2rvdd3w3yo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "The Hindu",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "German court gives 9-1/2-year sentence in 'White Tiger' online murder case",
+     "link": "https://www.thehindu.com/news/international/german-court-gives-9-12-year-sentence-in-white-tiger-online-murder-case/article71786709.ece",
+     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "China exportiert mehr Maschinen nach Deutschland als umgekehrt",
+   "kurz": "China exportierte nach Deutschland Maschinen um 10,8 Milliarden Euro; deutsche Lieferungen lagen bei 10,7 Milliarden Euro",
+   "link": "https://www.derstandard.at/story/3000000353082/china-exportiert-mehr-maschinen-nach-deutschland-als-umgekehrt?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-07T22:03:07Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
+   "zusammenfassung": [
+    "Der Standard (Österreich): China exportiert mehr Maschinen nach Deutschland als umgekehrt"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "China exportiert mehr Maschinen nach Deutschland als umgekehrt",
+     "link": "https://www.derstandard.at/story/3000000353082/china-exportiert-mehr-maschinen-nach-deutschland-als-umgekehrt?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Audi planea eliminar otros 12.500 puestos de trabajo en Alemania",
+   "kurz": "El fabricante automovilístico ya había anunciado la supresión de 7.500 empleos en un plan de ajustes que implicará también rebajas salariales",
+   "link": "https://elpais.com/economia/2026-12-07/audi-planea-eliminar-otros-12500-puestos-de-trabajo-en-alemania.html",
+   "sprache": "es",
+   "zeit": "2026-12-07T18:41:39Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Audi planea eliminar otros 12.500 puestos de trabajo en Alemania"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Audi planea eliminar otros 12.500 puestos de trabajo en Alemania",
+     "link": "https://elpais.com/economia/2026-12-07/audi-planea-eliminar-otros-12500-puestos-de-trabajo-en-alemania.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "La extrema derecha de Alemania aspira a formar su primer Gobierno frente a un cordón sanitario roto",
+   "kurz": "Ulrich Siegmund, de AfD, se somete este martes a votación para ser presidente del ‘land’ de Sajonia-Anhalt",
+   "link": "https://elpais.com/internacional/2026-12-07/la-extrema-derecha-de-alemania-aspira-a-formar-su-primer-gobierno-frente-a-un-cordon-sanitario-roto.html",
+   "sprache": "es",
+   "zeit": "2026-12-07T18:18:09Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): La extrema derecha de Alemania aspira a formar su primer Gobierno frente a un cordón sanitario roto"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "La extrema derecha de Alemania aspira a formar su primer Gobierno frente a un cordón sanitario roto",
+     "link": "https://elpais.com/internacional/2026-12-07/la-extrema-derecha-de-alemania-aspira-a-formar-su-primer-gobierno-frente-a-un-cordon-sanitario-roto.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "VIDEO - Wie Zürich und Berlin die Wohnungsknappheit bekämpfen",
+   "kurz": "In den beiden Grossstädten liegt die Leerstandsquote weit unter einem Prozent. Während die deutsche Hauptstadt auf strengen Mieterschutz und die…",
+   "link": "https://www.nzz.ch/shorts/wie-zuerich-und-berlin-die-wohnungsknappheit-bekaempfen-ld.10085773",
+   "sprache": "de",
+   "zeit": "2026-12-07T17:16:31Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): VIDEO - Wie Zürich und Berlin die Wohnungsknappheit bekämpfen"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "VIDEO - Wie Zürich und Berlin die Wohnungsknappheit bekämpfen",
+     "link": "https://www.nzz.ch/shorts/wie-zuerich-und-berlin-die-wohnungsknappheit-bekaempfen-ld.10085773",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Roots Hub, EnerCube: Österreichisches Know-how für die Wärmewende",
+   "kurz": "Zwei Firmen haben vielversprechende Lösungen für die Heizungsumstellung im mehrgeschoßigen Bereich entwickelt. Verkauft werden sie aber großteils in Deutschland",
+   "link": "https://www.derstandard.at/story/3000000352251/roots-hub-enercube-oesterreichisches-know-how-fuer-die-waermewende?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-07T17:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Roots Hub, EnerCube: Österreichisches Know-how für die Wärmewende"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Roots Hub, EnerCube: Österreichisches Know-how für die Wärmewende",
+     "link": "https://www.derstandard.at/story/3000000352251/roots-hub-enercube-oesterreichisches-know-how-fuer-die-waermewende?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "DER ANDERE BLICK - Deutschland hält Magdeburg schon aus: Eine Wahl Ulrich Siegmunds wäre keine Staatskrise",
+   "kurz": "Aus einem möglichen AfD-Ministerpräsidenten in Sachsen-Anhalt eine deutsche Schicksalsfrage zu machen, zeugt von geringem Vertrauen in die politische Ordnung –…",
+   "link": "https://www.nzz.ch/der-andere-blick/die-bundesrepublik-haelt-magdeburg-schon-aus-eine-wahl-ulrich-siegmunds-waere-keine-staatskrise-ld.10085498",
+   "sprache": "de",
+   "zeit": "2026-12-07T16:45:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): DER ANDERE BLICK - Deutschland hält Magdeburg schon aus: Eine Wahl Ulrich Siegmunds wäre keine Staatskrise"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "DER ANDERE BLICK - Deutschland hält Magdeburg schon aus: Eine Wahl Ulrich Siegmunds wäre keine Staatskrise",
+     "link": "https://www.nzz.ch/der-andere-blick/die-bundesrepublik-haelt-magdeburg-schon-aus-eine-wahl-ulrich-siegmunds-waere-keine-staatskrise-ld.10085498",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Audi baut Fabrik in den USA und streicht Tausende Jobs in Deutschland",
+   "kurz": "Ende Oktober hatten US-Präsident Donald Trump und Audi-Chef Gernot Döllner bei einem Wahlkampfauftritt Pläne für ein Werk in den Vereinigten Staaten verkündet",
+   "link": "https://www.derstandard.at/story/3000000353056/audi-aufsichtsrat-f252r-werk-in-usa?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-07T15:24:22Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "USA"
+   ],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Audi baut Fabrik in den USA und streicht Tausende Jobs in Deutschland"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Entscheidung bei Audi: Neckarsulm bleibt - es könnten aber viele Jobs wegfallen",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/audi-286.html"
+    }
+   ],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Audi baut Fabrik in den USA und streicht Tausende Jobs in Deutschland",
+     "link": "https://www.derstandard.at/story/3000000353056/audi-aufsichtsrat-f252r-werk-in-usa?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Gloom deepens in German car industry as orders slump",
+   "kurz": "Fall of nearly 8% month on month in October, while Mercedes has just agreed deal to suspend 35-hour week Why are Europe’s carmakers scrambling to scale back…",
+   "link": "https://www.theguardian.com/business/2026/dec/07/german-car-industry-orders-slump-mercedes-35-hour-week",
+   "sprache": "en",
+   "zeit": "2026-12-07T12:41:43Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Gloom deepens in German car industry as orders slump"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Gloom deepens in German car industry as orders slump",
+     "link": "https://www.theguardian.com/business/2026/dec/07/german-car-industry-orders-slump-mercedes-35-hour-week",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Robert Habeck: \"Auch das geopolitische Klima entsteht in der Arktis\"",
    "kurz": "Während seiner Vizekanzlerschlaft war die politische Stimmung in Deutschland frostig. Nun sucht Robert Habeck die neue Weltordnung im hohen Norden",
@@ -40,84 +473,6 @@
      "titel": "Robert Habeck: \"Auch das geopolitische Klima entsteht in der Arktis\"",
      "link": "https://www.derstandard.at/story/3000000352505/robert-habeck-auch-das-geopolitische-klima-entsteht-in-der-arktis?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "German court to deliver verdict in ‘White Tiger’ online child abuse case",
-   "kurz": "German-Iranian man, 22, is accused of committing 204 criminal offences online, including one murder.",
-   "link": "https://www.aljazeera.com/news/2026/12/7/german-court-to-deliver-verdict-in-white-tiger-online-child-abuse-case?traffic_source=rss",
-   "sprache": "en",
-   "zeit": "2026-12-07T05:04:59Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Katar"
-   ],
-   "laender_einig": [
-    "Katar"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Iran"
-   ],
-   "zusammenfassung": [
-    "Al Jazeera (Katar): German court to deliver verdict in ‘White Tiger’ online child abuse case"
-   ],
-   "staatsnah": [
-    "Al Jazeera"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Al Jazeera",
-     "land": "Katar",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "German court to deliver verdict in ‘White Tiger’ online child abuse case",
-     "link": "https://www.aljazeera.com/news/2026/12/7/german-court-to-deliver-verdict-in-white-tiger-online-child-abuse-case?traffic_source=rss",
-     "eigentuemer": "staatlich (Katar)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Übernehmen Aeschi oder Graber das Asyldossier? Vier SVP-Forderungen, die sie (fast) im Alleingang durchdrücken könnten",
-   "kurz": "Die SVP greift die Asylpolitik von Justizminister Beat Jans seit Jahren frontal an. Jetzt könnte ihr neuer Bundesrat in diesem Departement landen. Der…",
-   "link": "https://www.nzz.ch/schweiz/uebernehmen-aeschi-oder-graber-das-asyldossier-vier-svp-forderungen-die-sie-fast-im-alleingang-durchdruecken-koennten-ld.10080996",
-   "sprache": "de",
-   "zeit": "2026-12-07T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Übernehmen Aeschi oder Graber das Asyldossier? Vier SVP-Forderungen, die sie (fast) im Alleingang durchdrücken könnten"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Übernehmen Aeschi oder Graber das Asyldossier? Vier SVP-Forderungen, die sie (fast) im Alleingang durchdrücken könnten",
-     "link": "https://www.nzz.ch/schweiz/uebernehmen-aeschi-oder-graber-das-asyldossier-vier-svp-forderungen-die-sie-fast-im-alleingang-durchdruecken-koennten-ld.10080996",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -164,96 +519,22 @@
    ]
   },
   {
-   "titel": "La extrema derecha se alimenta de las tesis marxistas de Gramsci en su camino hacia el poder en Alemania",
-   "kurz": "La teoría sobre la hegemonía cultural del filósofo comunista italiano guía la estrategia de AfD para convertirse en la mayor fuerza política alemana",
-   "link": "https://elpais.com/internacional/2026-12-06/la-extrema-derecha-se-alimenta-de-las-tesis-marxistas-de-gramsci-en-su-camino-hacia-el-poder-en-alemania.html",
-   "sprache": "es",
-   "zeit": "2026-12-06T04:45:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): La extrema derecha se alimenta de las tesis marxistas de Gramsci en su camino hacia el poder en Alemania"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "La extrema derecha se alimenta de las tesis marxistas de Gramsci en su camino hacia el poder en Alemania",
-     "link": "https://elpais.com/internacional/2026-12-06/la-extrema-derecha-se-alimenta-de-las-tesis-marxistas-de-gramsci-en-su-camino-hacia-el-poder-en-alemania.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Timothée Chalamet bei Amateurfußballspiel in Berlin",
-   "kurz": "Bei der Deutschlandpremiere von „Dune: Part Three“ kamen Chalamet und Zendaya",
-   "link": "https://www.derstandard.at/story/3000000352797/timoth233e-chalamet-bei-amateurfu223ballspiel-in-berlin?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-05T20:51:26Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Timothée Chalamet bei Amateurfußballspiel in Berlin"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Timothée Chalamet bei Amateurfußballspiel in Berlin",
-     "link": "https://www.derstandard.at/story/3000000352797/timoth233e-chalamet-bei-amateurfu223ballspiel-in-berlin?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany returns ‘lost’ stone age artefacts stolen from Greece by Nazi official",
-   "kurz": "More than 8,000 objects, thought to be missing for decades, were excavated from cave near Thebes during occupation The German state of Saxony-Anhalt has…",
-   "link": "https://www.theguardian.com/science/2026/dec/05/germany-returns-lost-prehistoric-artefacts-to-greece",
+   "titel": "China and Germany find common ground on European security in Beijing talks",
+   "kurz": "Germany and China agreed on Monday that Europe must not be sidelined in talks over its own security, with the German foreign minister also urging Beijing to…",
+   "link": "https://www.scmp.com/news/china/diplomacy/article/3377183/china-and-germany-find-common-ground-european-security-talks-beijing",
    "sprache": "en",
-   "zeit": "2026-12-05T14:07:48Z",
+   "zeit": "2026-12-07T14:13:00Z",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
+    "Hongkong/China"
    ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
+   "laender_einig": [],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [],
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Germany returns ‘lost’ stone age artefacts stolen from Greece by Nazi official"
+    "SCMP (Hongkong/China): China and Germany find common ground on European security in Beijing talks"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -263,13 +544,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
+     "quelle": "SCMP",
+     "land": "Hongkong/China",
      "art": "privat",
-     "beteiligt": false,
-     "titel": "Germany returns ‘lost’ stone age artefacts stolen from Greece by Nazi official",
-     "link": "https://www.theguardian.com/science/2026/dec/05/germany-returns-lost-prehistoric-artefacts-to-greece",
-     "eigentuemer": "gehört Guardian Media Group",
+     "beteiligt": true,
+     "titel": "China and Germany find common ground on European security in Beijing talks",
+     "link": "https://www.scmp.com/news/china/diplomacy/article/3377183/china-and-germany-find-common-ground-european-security-talks-beijing",
+     "eigentuemer": "gehört Alibaba Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -1390,6 +1671,21 @@
    "keine_treffer": true
   },
   "Übernehmen Aeschi": {
+   "keine_treffer": true
+  },
+  "Roots Hub": {
+   "keine_treffer": true
+  },
+  "Österreichisches Know": {
+   "keine_treffer": true
+  },
+  "Wahl Ulrich": {
+   "keine_treffer": true
+  },
+  "Ulrich Siegmunds": {
+   "keine_treffer": true
+  },
+  "Tausende Jobs": {
    "keine_treffer": true
   }
  }
