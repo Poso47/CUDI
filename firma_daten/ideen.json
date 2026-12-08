@@ -1,12 +1,172 @@
 {
- "erzeugt": "2026-12-07T17:10:38Z",
- "modus": "regeln",
- "hinweise": [
-  "Sprachmodell nicht nutzbar, regelbasiert: HTTPError: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
- ],
- "anzahl": 60,
- "neu": 9,
+ "erzeugt": "2026-12-08T16:50:36Z",
+ "modus": "llm",
+ "hinweise": [],
+ "anzahl": 61,
+ "neu": 5,
  "ideen": [
+  {
+   "id": "idee-1bbc413b",
+   "bereich": "fakten",
+   "titel": "Was du über Ebola und Nigeria wissen musst",
+   "thema": "Fakten rund um Ebola-Freiheit in Nigeria",
+   "begruendung": "Die Meldung 'Nigeria is declared free of Ebola virus, WHO confirms' ist durch zwei Quellen (Deutsche Welle (en)) bestätigt.",
+   "quelle": {
+    "name": "Nigeria is declared free of Ebola virus, WHO confirms",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Deutsche Welle (en)",
+     "Wikipedia · Al Jazeera"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten rund um Ebola-Freiheit in Nigeria",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-08T16:49:44Z",
+   "recherche": [
+    {
+     "text": "Im Oktober hatte Nigeria den Fall einer Schweizer Staatsbürgerin gemeldet, die aus Uganda eingereist und an Ebola erkrankt war.",
+     "status": "bestaetigt",
+     "datum": "2026-12-07",
+     "quellen": [
+      {
+       "quelle": "Der Standard",
+       "url": "https://www.derstandard.at/story/3000000353076/sechs-wochen-ohne-neuen-fall-nigeria-f252r-ebola-frei-erkl228rt",
+       "datum": "2026-12-07"
+      },
+      {
+       "quelle": "oe24.at",
+       "url": "https://www.oe24.at/a/nigeria-besiegt-ebola-ausbruch-900140039",
+       "datum": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "text": "Nigeria verkündet das Ende des Ebola-Ausbruchs",
+     "status": "einzeln",
+     "datum": "2026-12-07",
+     "quellen": [
+      {
+       "quelle": "oe24.at",
+       "url": "https://www.oe24.at/a/nigeria-besiegt-ebola-ausbruch-900140039",
+       "datum": "2026-12-07"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-58980af1",
+   "bereich": "story",
+   "titel": "Wenn die Internet-Suchtipps plötzlich den Look bestimmen",
+   "thema": "Alltagsgeschichte über das Stöbern nach Star-Outfits",
+   "begruendung": "Jennifer Garner war auf Platz 2 der Google-Trends (US) mit über 500 Suchen und der Meldung über Editor-Outfits zum Shoppen.",
+   "quelle": {
+    "name": "jennifer garner",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Alltagsgeschichte über das Stöbern nach Star-Outfits",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-08T16:49:44Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-d548de2c",
+   "bereich": "erklaer",
+   "titel": "Wie das Weltraumteleskop das Universum neu zeigt",
+   "thema": "Erklärung der ersten Bilder des Roman Space Telescopes",
+   "begruendung": "Die Meldung 'First images from NASA's Roman Space Telescope capture the universe like never before' wurde von zwei Quellen (NPR) bestätigt.",
+   "quelle": {
+    "name": "First images from NASA's Roman Space Telescope capture the universe like never before",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "NPR",
+     "Wikipedia · Al Jazeera"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Erklärung der ersten Bilder des Roman Space Telescopes"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-08T16:49:44Z"
+  },
+  {
+   "id": "idee-1d12b78a",
+   "bereich": "reportage",
+   "titel": "Keine absolute Mehrheit im ersten Wahlgang",
+   "thema": "Nachrichtenreportage zur Ministerpräsidentenwahl",
+   "begruendung": "Die Meldung über die fehlende absolute Mehrheit für AfD-Kandidat Siegmund im ersten Wahlgang ist bestätigt von 2 Quellen (Tagesschau).",
+   "quelle": {
+    "name": "Keine absolute Mehrheit im ersten Wahlgang für AfD-Kandidat Siegmund",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Nachrichtenreportage zur Ministerpräsidentenwahl",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-08T16:49:44Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-e63c248c",
+   "bereich": "reportage",
+   "titel": "Wenn der Fusions-Deal platzt, bevor er startet",
+   "thema": "Satirischer Blick auf das Ende der Fusionsgespräche",
+   "begruendung": "Die Meldung 'Tesla und SpaceX beenden Fusionsgespräche' ist von zwei Quellen (Tagesschau) bestätigt.",
+   "quelle": {
+    "name": "Tesla und SpaceX beenden Fusionsgespräche",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire nur über Politik und Mächtige – hier als Reportage. Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Satirischer Blick auf das Ende der Fusionsgespräche",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-08T16:49:44Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-0c509b4c",
    "bereich": "fakten",
@@ -1056,58 +1216,6 @@
    "erstellt": "2026-12-04T06:01:42Z"
   },
   {
-   "id": "idee-0c6c1dc0",
-   "bereich": "reportage",
-   "titel": "Wiedersehen nach langer Zeit",
-   "thema": "Die emotionale Stimmung einer überraschenden Heimkehr nach jahrelangem Exil",
-   "begruendung": "Basiert thematisch auf der bestätigten Meldung zur Rückkehr des exilierten Oppositionsführers Edmundo González nach Venezuela.",
-   "quelle": {
-    "name": "Exiled opposition leader Edmundo González returns to Venezuela",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Wikipedia · The Straits Times"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die emotionale Stimmung einer überraschenden Heimkehr nach jahrelangem Exil",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-04T06:01:42Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-90e82de0",
-   "bereich": "reportage",
-   "titel": "Wenn das Wasser plötzlich wegbleibt",
-   "thema": "Die Sorgen und die Panik im Alltag, wenn lebenswichtige Pumpen versagen",
-   "begruendung": "Stützt sich auf die bestätigten Berichte über die Wasserpumpen-Krise und das Massensterben von Tieren in Botswana.",
-   "quelle": {
-    "name": "Botswana investigates deaths of over 40 elephants after water pump failure",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Wikipedia · AFP"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die Sorgen und die Panik im Alltag, wenn lebenswichtige Pumpen versagen",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-04T06:01:42Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-1eb20e98",
    "bereich": "story",
    "titel": "Der bange Blick zum Himmel im Winter",
@@ -1521,33 +1629,6 @@
    "recherche": []
   },
   {
-   "id": "idee-21807acb",
-   "bereich": "fakten",
-   "titel": "Juan Amador: Kochkunst",
-   "thema": "Wissenswertes über die Kochkunst von Juan Amador.",
-   "begruendung": "Der Trend \"Juan Amador\" ist Platz 1 der meistgelesenen Wikipedia-Seiten (de) am 2026-11-30 mit 47.371 Aufrufen.",
-   "quelle": {
-    "name": "Juan Amador",
-    "typ": "trend",
-    "score": 90.0,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Wissenswertes über die Kochkunst von Juan Amador.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-01T23:58:32Z"
-  },
-  {
    "id": "idee-baacbb5d",
    "bereich": "story",
    "titel": "Das Trinkgeld-Dilemma",
@@ -1688,31 +1769,6 @@
    "auftrag": {
     "art": "erklaer",
     "thema": "Wie Grenzschließungen zwischen Ländern Familien und den Alltag beeinflussen können."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-01T23:58:32Z"
-  },
-  {
-   "id": "idee-0dd91747",
-   "bereich": "erklaer",
-   "titel": "Regierungsbildung nach Wahlen",
-   "thema": "Wie nach einer Wahl eine neue Regierung durch Koalitionen gebildet wird.",
-   "begruendung": "Die Nachricht \"Spain's right wing seeks coalition as PM resigns as party leader over election loss\" ist von 4 Quellen bestätigt (BBC World).",
-   "quelle": {
-    "name": "Spain's right wing seeks coalition as PM resigns as party leader over election loss",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "NPR"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Wie nach einer Wahl eine neue Regierung durch Koalitionen gebildet wird."
    },
    "app_auftrag": false,
    "erstellt": "2026-12-01T23:58:32Z"
