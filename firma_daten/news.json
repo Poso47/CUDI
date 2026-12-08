@@ -1,88 +1,225 @@
 {
- "erzeugt": "2026-12-07T23:14:03Z",
+ "erzeugt": "2026-12-08T11:12:24Z",
  "anzahl": 60,
- "bestaetigt": 20,
+ "bestaetigt": 22,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
-   "titel": "Eisenkot's plan could make him Israel's next PM - but it's a gamble",
-   "kurz": "The divided parliament must approve Gadi Eisenkot's new government in a precarious confidence vote in the next seven days.",
-   "link": "https://www.bbc.co.uk/news/articles/c6n839em4570o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-07T13:10:26Z",
+   "titel": "Keine absolute Mehrheit im ersten Wahlgang für AfD-Kandidat Siegmund",
+   "kurz": "Bei der Ministerpräsidentenwahl in Sachsen-Anhalt hat es im ersten Wahlgang noch keine Entscheidung gegeben. AfD-Kandidat Siegmund erhielt 41 Stimmen - zwei…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-erster-wahlgang-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T11:54:04+01:00",
    "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "What hurdles remain for Eisenkot to become Israel's next PM?",
-     "link": "https://www.bbc.co.uk/news/videos/cmx2rveez66ko?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "quelle": "Tagesschau",
+     "titel": "\"41 Stimmen für Ulrich Siegmund\", Tobias Rausch, AfD, Landtagspräsident, zum Ergebnis des ersten Wahlgangs",
+     "link": "https://www.tagesschau.de/video/video-1697276.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Gadi Eisenkot: A former IDF general and Israel's next prime minister",
-     "link": "https://www.dw.com/en/gadi-eisenkot-a-former-idf-general-and-israel-s-next-prime-minister/a-80119153?maca=en-rss-en-all-1573-xml-mrss",
+     "quelle": "Deutsche Welle",
+     "titel": "AfD-Land Sachsen-Anhalt: ein Szenario des Schreckens?",
+     "link": "https://www.dw.com/de/afd-land-sachsen-anhalt-ein-szenario-des-schreckens/a-80121219?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Gadi Eisenkot set to become Israel's new PM. And, Chuck Schumer won't seek reelection",
-     "link": "https://www.npr.org/2026/12/07/g-s1-157811/up-first-newsletter-gadi-eisenkot-israel-chuck-schumer-government-shutdown-nvidia-mike-waltz",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 2,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Nigeria declared free of Ebola after 42-day monitoring period",
-   "kurz": "The only confirmed case was a 42-year-old Ugandan woman who travelled to Nigeria with her Swiss diplomat husband.",
-   "link": "https://www.bbc.co.uk/news/articles/c8e39dwndrelo?at_medium=RSS&at_campaign=rss",
+   "titel": "German far-right AfD close to power as eastern state MPs hold pivotal vote",
+   "kurz": "Opponents are scrambling to stop the AfD from forming its first regional government in Saxony-Anhalt.",
+   "link": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-07T12:50:00Z",
+   "zeit": "2026-12-08T11:06:42Z",
    "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "allafrica.com"
-   ],
+   "eigentuemer_unbekannt": [],
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Nigeria declared free of Ebola after 42-day monitoring period",
-     "link": "https://www.bbc.co.uk/news/articles/c8e39dwndrelo?at_medium=RSS&at_campaign=rss",
+     "titel": "German far-right AfD close to power as eastern state MPs hold pivotal vote",
+     "link": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Nigeria is declared free of Ebola virus, WHO confirms",
-     "link": "https://www.dw.com/en/nigeria-is-declared-free-of-ebola-virus-who-confirms/a-80158569?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Far-right AfD takes aim at Germany's Holocaust remembrance culture",
+     "link": "https://www.dw.com/en/far-right-afd-takes-aim-at-germany-s-holocaust-remembrance-culture/a-80159376?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down",
+   "kurz": "The move is intended to pressure Democrats and Republicans to come to an agreement on a budget by the 11 December deadline.",
+   "link": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-08T10:21:37Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down",
+     "link": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · All Africa",
-     "titel": "The Nigerian government declares the country Ebola -free after its only confirmed patient was medically evacuated to Switzerland in October.",
-     "link": "https://allafrica.com/stories/202612070242.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 2,
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Trump threatens Ukraine aid cuts if US government shuts down",
+     "link": "https://www.dw.com/en/trump-threatens-ukraine-aid-cuts-if-us-government-shuts-down/a-80163841?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Livestream: MDR-Sondersendung zur Ministerpräsidentenwahl in Sachsen-Anhalt",
+   "kurz": "Sachsen-Anhalts Landtag ist zusammengekommen, um einen neuen Ministerpräsidenten oder Ministerpräsidentin zu wählen: Verfolgen Sie die Ereignisse im Livestream…",
+   "link": "https://www.tagesschau.de/multimedia/livestreams/livestream-ts24-104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T09:24:07+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "So läuft die Ministerpräsidentenwahl in Sachsen-Anhalt ab",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/minsterpraesident-sachsen-anhalt-wahl-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "News kompakt: Ministerpräsidenten-Wahl in Sachsen-Anhalt",
+     "link": "https://www.dw.com/de/news-kompakt-ministerpräsidenten-wahl-in-sachsen-anhalt/a-80164024?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wadephul in China - Putin, Handel und viel Schnee",
+   "kurz": "Kurzbesuch in Peking: Bei Gesprächen von Außenminister Wadephul ging es um Chinas Einfluss auf Russland im Krieg gegen die Ukraine. Themen außerdem: Das…",
+   "link": "https://www.tagesschau.de/ausland/asien/china-deutschland-wadephul-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T08:55:55+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wadephul in China - Putin, Handel und viel Schnee",
+     "link": "https://www.tagesschau.de/ausland/asien/china-deutschland-wadephul-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Ukraine-Krieg und Handel: Wadephul auf diplomatischer Mission in China",
+     "link": "https://www.dw.com/de/ukraine-krieg-und-handel-wadephul-auf-diplomatischer-mission-in-china/a-80161052?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "What do Australian teenagers think of the social media ban one year on?",
+   "kurz": "The BBC spoke to teenagers in Sydney and Brisbane, to hear if they think the under-16s social media ban has worked, one year on from its implementation.",
+   "link": "https://www.bbc.co.uk/news/videos/cwy7r1y5k0vvo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-08T08:04:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "What do Australian teenagers think of the social media ban one year on?",
+     "link": "https://www.bbc.co.uk/news/videos/cwy7r1y5k0vvo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "UK youth social media ban set to start in May",
+     "link": "https://www.dw.com/en/uk-youth-social-media-ban-set-to-start-in-may/a-80164039?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wiederaufbau in Syrien zwei Jahre nach Sturz des Regimes von Assad",
+   "kurz": "Wiederaufbau in Syrien zwei Jahre nach Sturz des Regimes von Assad",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1697030.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T07:59:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wiederaufbau in Syrien zwei Jahre nach Sturz des Regimes von Assad",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1697030.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Syrien zwei Jahre nach Assad: Zwischen Reform und Machtkonzentration",
+     "link": "https://www.dw.com/de/syrien-zwei-jahre-nach-assad-zwischen-reform-und-machtkonzentration/a-80106166?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
@@ -102,8 +239,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Neuneinhalb Jahre Haft für Pädokriminellen im \"White Tiger\"-Prozess",
-     "link": "https://www.tagesschau.de/eilmeldung/white-tiger-mordprozess-hamburg-100.html",
+     "titel": "22-Jähriger im \"White Tiger\"-Prozess wegen seiner Taten im Internet verurteilt",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1697038.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -112,6 +249,37 @@
      "quelle": "Deutsche Welle",
      "titel": "\"White Tiger\"-Prozess: Online-Sadist muss jahrelang in Haft",
      "link": "https://www.dw.com/de/white-tiger-prozess-online-sadist-muss-jahrelang-in-haft/a-75453926?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Charges against teen suspects in NYC killing of Liang Jie Cai upgraded to murder",
+   "kurz": "Liang, a chef and Chinese immigrant, was on his way home from work when he was attacked on the subway.",
+   "link": "https://www.bbc.co.uk/news/articles/cm36grdj5wd5o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-07T23:00:49Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "What we know about New York subway killing of chef Liang Jie Cai",
+     "link": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "China condemns killing of immigrant chef Liang Jie Cai in New York",
+     "link": "https://www.dw.com/en/china-condemns-killing-of-immigrant-chef-liang-jie-cai-in-new-york/a-80161349?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -150,68 +318,6 @@
    ]
   },
   {
-   "titel": "What we know about New York subway killing of chef Liang Jie Cai",
-   "kurz": "Three teenagers have been charged over the fatal beating of the Chinese immigrant on a subway platform.",
-   "link": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-07T20:04:54Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "What we know about New York subway killing of chef Liang Jie Cai",
-     "link": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "China condemns killing of immigrant chef Liang Jie Cai in New York",
-     "link": "https://www.dw.com/en/china-condemns-killing-of-immigrant-chef-liang-jie-cai-in-new-york/a-80161349?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wadephul fordert von China mehr Einsatz für Ukraine-Frieden",
-   "kurz": "Außenminister Wadephul ist erneut auf heikler Mission in China. Das deutsche Verhältnis zur Volksrepublik ist immer wieder von Spannungen geprägt. Der Deutsche…",
-   "link": "https://www.tagesschau.de/ausland/asien/wadephul-fordert-mehr-einsatz-fuer-ukraine-von-china-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T18:36:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wadephul fordert von China mehr Einsatz für Ukraine-Frieden",
-     "link": "https://www.tagesschau.de/ausland/asien/wadephul-fordert-mehr-einsatz-fuer-ukraine-von-china-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Ukraine-Krieg und Handel: Wadephul auf diplomatischer Mission in China",
-     "link": "https://www.dw.com/de/ukraine-krieg-und-handel-wadephul-auf-diplomatischer-mission-in-china/a-80161052?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "First images from NASA's Roman Space Telescope capture the universe like never before",
    "kurz": "NASA has released the first images from its Nancy Grace Roman Space Telescope during the American Geophysical Union annual meeting on Monday.",
    "link": "https://www.npr.org/2026/12/07/nx-s1-6062505/nasa-roman-space-telescope-first-seven-images-cosmos",
@@ -233,41 +339,10 @@
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Space.com",
-     "titel": "NASA releases the first science images taken by the Nancy Grace Roman Space Telescope . (Space.com)",
-     "link": "https://www.space.com/astronomy/nasa-unveils-first-photos-nancy-grace-roman-space-telescope-stunning-images",
-     "eigentuemer": "gehört Future plc",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Elon Musk's Tesla and SpaceX call off talks over mega-merger",
-   "kurz": "A combination of the two companies would have marked one of the largest mergers in history.",
-   "link": "https://www.bbc.co.uk/news/articles/cmq5v9qpz638o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-07T14:50:45Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Elon Musk's Tesla and SpaceX call off talks over mega-merger",
-     "link": "https://www.bbc.co.uk/news/articles/cmq5v9qpz638o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Tesla and SpaceX call off a merger — at least for now",
-     "link": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off",
-     "eigentuemer": "gehört NPR",
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "NASA releases the first science images taken by the Nancy Grace Roman Space Telescope . (Al Jazeera)",
+     "link": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope",
+     "eigentuemer": "staatlich (Katar)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -305,12 +380,12 @@
    ]
   },
   {
-   "titel": "Far-right AfD takes aim at Germany's Holocaust remembrance culture",
-   "kurz": "Germany has long sought to remember Nazi-era crimes to avert future atrocities. But as the far-right Alternative for Germany (AfD) gains clout, historians…",
-   "link": "https://www.dw.com/en/far-right-afd-takes-aim-at-germany-s-holocaust-remembrance-culture/a-80159376?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "Nigeria is declared free of Ebola virus, WHO confirms",
+   "kurz": "The Nigerian government declared the country Ebola-free after 42 days had passed, the required monitoring period, without a new case of the disease.",
+   "link": "https://www.dw.com/en/nigeria-is-declared-free-of-ebola-virus-who-confirms/a-80158569?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-07T13:58:00Z",
+   "zeit": "2026-12-07T12:50:00Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -319,110 +394,17 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Far-right AfD takes aim at Germany's Holocaust remembrance culture",
-     "link": "https://www.dw.com/en/far-right-afd-takes-aim-at-germany-s-holocaust-remembrance-culture/a-80159376?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Nigeria is declared free of Ebola virus, WHO confirms",
+     "link": "https://www.dw.com/en/nigeria-is-declared-free-of-ebola-virus-who-confirms/a-80158569?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "NPR",
-     "titel": "As Germany's far-right AfD prepares to govern its first state, resistance is growing",
-     "link": "https://www.npr.org/2026/12/07/g-s1-156830/germany-afd-saxony-anhalt-ulrich-siegmund",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Malaysia begins deporting 1,450 Myanmar nationals",
-   "kurz": "Three Myanmar navy ships will carry people from a Malaysian naval base. Despite assurances that returns are voluntary, rights advocates say people sent back in…",
-   "link": "https://www.dw.com/en/malaysia-begins-deporting-1-450-myanmar-nationals/a-80155639?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-07T12:33:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Malaysia begins deporting 1,450 Myanmar nationals",
-     "link": "https://www.dw.com/en/malaysia-begins-deporting-1-450-myanmar-nationals/a-80155639?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Malaysia deports 1,450 Myanmar nationals, including children, despite safety fears",
-     "link": "https://www.npr.org/2026/12/07/g-s1-157819/malaysia-deports-1-450-myanmar-nationals-including-children-despite-safety-fears",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany's 'White Tiger' online predator sentenced to over nine years",
-   "kurz": "The defendant was accused of multiple crimes online, including coercing a 13-year-old to take his own life while live-streaming.",
-   "link": "https://www.bbc.co.uk/news/articles/cjx2rvdd3w3yo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-07T11:52:38Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Germany's 'White Tiger' online predator sentenced to over nine years",
-     "link": "https://www.bbc.co.uk/news/articles/cjx2rvdd3w3yo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Germany: 'White Tiger' online abuser gets over 9 years in jail",
-     "link": "https://www.dw.com/en/germany-white-tiger-online-abuser-gets-over-9-years-in-jail/a-80157407?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Search for MH370 plane which vanished 12 years ago resumes as families cling to hope",
-   "kurz": "The Malaysia Airlines jet vanished in 2014, sparking one of the largest search operations in aviation history.",
-   "link": "https://www.bbc.co.uk/news/articles/cmz9d05ypvzqo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-07T11:28:46Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Search for MH370 plane which vanished 12 years ago resumes as families cling to hope",
-     "link": "https://www.bbc.co.uk/news/articles/cmz9d05ypvzqo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Malaysia confirms MH370 search has resumed",
-     "link": "https://www.dw.com/en/malaysia-confirms-mh370-search-has-resumed/a-80155166?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "The Nigerian government declares the country Ebola -free after its only confirmed patient was medically evacuated to Switzerland in…",
+     "link": "https://www.aljazeera.com/news/2026/12/7/government-declares-nigeria-ebola-free-after-42-days-without-infection",
+     "eigentuemer": "staatlich (Katar)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -460,12 +442,12 @@
    ]
   },
   {
-   "titel": "Gambian president wins third term in tight election",
-   "kurz": "Adama Barrow narrowly beats his main rival and former vice-president Ousainu Darboe, results show.",
-   "link": "https://www.bbc.co.uk/news/articles/cxq6ejrddn1vo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
+   "titel": "Pakistan launches airstrikes against a security outpost in Nimruz Province , Afghanistan , killing at least three security personnel and…",
+   "kurz": "Pakistan launches airstrikes against a security outpost in Nimruz Province , Afghanistan , killing at least three security personnel and injuring four others.",
+   "link": "https://www.reuters.com/world/asia-pacific/pakistani-airstrikes-kill-least-3-security-personnel-afganistans-nimroz-province-2026-12-08/",
+   "quelle": "Wikipedia · Reuters",
    "sprache": "en",
-   "zeit": "2026-12-06T18:53:33Z",
+   "zeit": "",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -473,43 +455,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "Gambian president wins third term in tight election",
-     "link": "https://www.bbc.co.uk/news/articles/cxq6ejrddn1vo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "Gambians vote to elect a president amid high unemployment and a cost-of-living crisis . Incumbent president and National People's Party…",
-     "link": "https://apnews.com/article/gambia-president-election-marbles-83fafad617e61a00124e8229472a4306",
-     "eigentuemer": "gehört The Associated Press",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Fourteen people in the Bartın Province of Turkey are killed after a explosion at a coal mine .",
-   "kurz": "",
-   "link": "https://www.turkiyetoday.com/nation/coal-mine-explosion-in-northern-turkiye-injures-14-rescue-operations-underway-3234048",
-   "quelle": "Wikipedia · Turkiye Today",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "turkiyetoday.com"
-   ],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · Turkiye Today",
-     "titel": "Fourteen people in the Bartın Province of Turkey are killed after a explosion at a coal mine .",
-     "link": "https://www.turkiyetoday.com/nation/coal-mine-explosion-in-northern-turkiye-injures-14-rescue-operations-underway-3234048",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Wikipedia · Reuters",
+     "titel": "Pakistan launches airstrikes against a security outpost in Nimruz Province , Afghanistan , killing at least three security personnel and…",
+     "link": "https://www.reuters.com/world/asia-pacific/pakistani-airstrikes-kill-least-3-security-personnel-afganistans-nimroz-province-2026-12-08/",
+     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
@@ -518,6 +467,101 @@
      "titel": "Three people are killed and two others are injured after a landslide struck a house in Kunar Province , Afghanistan .",
      "link": "https://english.news.cn/20261205/2483c4f702ac4a8abaf37cdb2c256682/c.html",
      "eigentuemer": "staatlich (China)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Clashes continues for the second consecutive day between government forces and former state president Abdiaziz Laftagareen 's loyalists in…",
+   "kurz": "Clashes continues for the second consecutive day between government forces and former state president Abdiaziz Laftagareen 's loyalists in Baidoa , South West…",
+   "link": "https://www.aljazeera.com/amp/video/newsfeed/2026/12/8/reports-of-up-to-100-killed-in-southern-somalia",
+   "quelle": "Wikipedia · Al Jazeera",
+   "sprache": "en",
+   "zeit": "",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "Clashes continues for the second consecutive day between government forces and former state president Abdiaziz Laftagareen 's loyalists in…",
+     "link": "https://www.aljazeera.com/amp/video/newsfeed/2026/12/8/reports-of-up-to-100-killed-in-southern-somalia",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "One person is killed and 28 others are wounded in fighting between government forces and former state president Abdiaziz Laftagareen 's…",
+     "link": "https://apnews.com/article/somalia-baidoa-clashes-south-west-state-3f9ac1de3b8a7dc8ef6d35a648807776",
+     "eigentuemer": "gehört The Associated Press",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Human Rights Watch reports finding evidence that the United Arab Emirates trained Colombian mercenaries and Rapid Support Forces fighters…",
+   "kurz": "Human Rights Watch reports finding evidence that the United Arab Emirates trained Colombian mercenaries and Rapid Support Forces fighters and issued…",
+   "link": "https://www.reuters.com/world/americas/uae-trained-colombian-mercenaries-rsf-fighters-sudan-war-human-rights-watch-says-2026-12-07/",
+   "quelle": "Wikipedia · Reuters",
+   "sprache": "en",
+   "zeit": "",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "defence-blog.com"
+   ],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "Human Rights Watch reports finding evidence that the United Arab Emirates trained Colombian mercenaries and Rapid Support Forces fighters…",
+     "link": "https://www.reuters.com/world/americas/uae-trained-colombian-mercenaries-rsf-fighters-sudan-war-human-rights-watch-says-2026-12-07/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Defense Blog",
+     "titel": "An Ilyushin Il-76 TD cargo plane, reportedly belonging to the Rapid Support Forces , is destroyed after landing at Nyala Airport .",
+     "link": "https://defence-blog.com/sudan-says-it-destroyed-cargo-plane-bringing-arms-to-rsf/?amp",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ecuadorian authorities search for up to 12 missing people in San Vicente , Manabí Province , after heavy rainfall associated with El Niño…",
+   "kurz": "Ecuadorian authorities search for up to 12 missing people in San Vicente , Manabí Province , after heavy rainfall associated with El Niño caused floods and…",
+   "link": "https://www.france24.com/en/live-news/20261207-a-dozen-ecuadorans-missing-in-deadly-el-nino-floods",
+   "quelle": "Wikipedia · AFP via France 24",
+   "sprache": "en",
+   "zeit": "",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · AFP via France 24",
+     "titel": "Ecuadorian authorities search for up to 12 missing people in San Vicente , Manabí Province , after heavy rainfall associated with El Niño…",
+     "link": "https://www.france24.com/en/live-news/20261207-a-dozen-ecuadorans-missing-in-deadly-el-nino-floods",
+     "eigentuemer": "staatlich (Frankreich)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "At least five children are killed in a landslide caused by heavy rains in Nuevo Israel, Santo Domingo de los Tsáchilas Province , Ecuador …",
+     "link": "https://apnews.com/article/ecuador-weather-rain-killed-landslide-floods-9a8270468783af0cc55ecb676e629dd6",
+     "eigentuemer": "gehört The Associated Press",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -650,12 +694,12 @@
    ]
   },
   {
-   "titel": "Wiederaufbau in Syrien zwei Jahre nach Sturz des Regimes von Assad",
-   "kurz": "Wiederaufbau in Syrien zwei Jahre nach Sturz des Regimes von Assad",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1697030.html",
+   "titel": "Tobias Rausch, AfD, verkündet nach 1. Wahlgang Wahlvorschläge für 2. Wahlgang",
+   "kurz": "Tobias Rausch, AfD, verkündet nach 1. Wahlgang Wahlvorschläge für 2. Wahlgang",
+   "link": "https://www.tagesschau.de/video/video-1697378.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T23:15:43+01:00",
+   "zeit": "2026-12-08T12:08:48+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -664,8 +708,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Wiederaufbau in Syrien zwei Jahre nach Sturz des Regimes von Assad",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1697030.html",
+     "titel": "Tobias Rausch, AfD, verkündet nach 1. Wahlgang Wahlvorschläge für 2. Wahlgang",
+     "link": "https://www.tagesschau.de/video/video-1697378.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -673,12 +717,12 @@
    ]
   },
   {
-   "titel": "Gesetzesänderung beim BND hilft laut WDR-Recherchen der Ukraine bei der Verteidigung",
-   "kurz": "Gesetzesänderung beim BND hilft laut WDR-Recherchen der Ukraine bei der Verteidigung",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1697028.html",
+   "titel": "Liveblog: ++ Zweiter Wahlgang hat begonnen ++",
+   "kurz": "Der zweite Wahlgang im Magdeburger Landtag hat begonnen. Zur Wahl stehen erneut drei Kandidaten. Die Sitzung war zuvor unterbrochen worden, um den Fraktionen…",
+   "link": "https://www.tagesschau.de/newsticker/liveblog-wahl-ministerpraesident-sachsen-anhalt-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T23:06:53+01:00",
+   "zeit": "2026-12-08T12:08:28+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -687,8 +731,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Gesetzesänderung beim BND hilft laut WDR-Recherchen der Ukraine bei der Verteidigung",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1697028.html",
+     "titel": "Liveblog: ++ Zweiter Wahlgang hat begonnen ++",
+     "link": "https://www.tagesschau.de/newsticker/liveblog-wahl-ministerpraesident-sachsen-anhalt-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -696,12 +740,12 @@
    ]
   },
   {
-   "titel": "SPD und Grüne in Sachsen-Anhalt unterstützen CDU-Kandidatin Zieschang",
-   "kurz": "Die SPD-Politikerin Grimm-Benne hat ihre Kandidatur für das Ministerpräsidentenamt in Sachsen-Anhalt zurückgezogen. Damit gibt es nur noch drei Kandidaten. SPD…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-ministerpraesident-wahl-102.html",
+   "titel": "Mehrere Bundesländer wollen Optionen für Umgang mit AfD prüfen",
+   "kurz": "Nach Informationen des ARD-Hauptstadtstudios wollen mehrere Bundesländer Optionen für den Umgang mit der AfD prüfen. Ein AfD-Verbotsverfahren wird damit nicht…",
+   "link": "https://www.tagesschau.de/eilmeldung/parteien-afd-pruefverfahren-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T22:59:12+01:00",
+   "zeit": "2026-12-08T12:05:38+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -710,8 +754,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "CDU einigt sich auf Zieschang als Kandidatin in Sachsen-Anhalt",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/cdu-kandidatin-100.html",
+     "titel": "Mehrere Bundesländer wollen Optionen für Umgang mit AfD prüfen",
+     "link": "https://www.tagesschau.de/eilmeldung/parteien-afd-pruefverfahren-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -719,12 +763,12 @@
    ]
   },
   {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1697010.html",
+   "titel": "Schwarz-rote Koalition kippt Zeitplan für Rentenpaket",
+   "kurz": "Bis Weihnachten sollte das Rentenpaket vom Kabinett auf den Weg gebracht werden - so der Plan von Kanzler Merz. Doch das Ganze verschiebt sich. Eine Einigung…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/rentenpaket-verschoben-102.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T21:48:58+01:00",
+   "zeit": "2026-12-08T11:31:47+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -733,8 +777,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1697010.html",
+     "titel": "Schwarz-rote Koalition kippt Zeitplan für Rentenpaket",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/rentenpaket-verschoben-102.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -742,12 +786,12 @@
    ]
   },
   {
-   "titel": "Macron weiht trotz Kritik moderne Kirchenfenster in Notre-Dame ein",
-   "kurz": "Rund zwei Jahre nach der Wiedereröffnung der Kathedrale Notre-Dame hat Frankreichs Präsident Macron sechs neue Kirchenfenster enthüllt. Die Scheiben ernteten…",
-   "link": "https://www.tagesschau.de/kultur/kirchenfenster-notre-dame-100.html",
+   "titel": "Thyssenkrupp erwartet weiter schwierige Bedingungen",
+   "kurz": "Der Industriekonzern Thyssenkrupp rechnet auch im neuen Geschäftsjahr mit schwierigen Marktbedingungen. Das laufende Restrukturierungs-Programm und damit…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/thyssenkrupp-jahreszahlen-ausblick-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T21:42:50+01:00",
+   "zeit": "2026-12-08T11:19:52+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -756,8 +800,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Macron weiht trotz Kritik moderne Kirchenfenster in Notre-Dame ein",
-     "link": "https://www.tagesschau.de/kultur/kirchenfenster-notre-dame-100.html",
+     "titel": "Thyssenkrupp erwartet weiter schwierige Bedingungen",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/thyssenkrupp-jahreszahlen-ausblick-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -765,58 +809,12 @@
    ]
   },
   {
-   "titel": "Nvidia shares fall further as Huang's affair delays financial filing",
-   "kurz": "Nvidia said it found \"material weaknesses\" in its internal controls over financial reporting related to Huang's affair.",
-   "link": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-07T21:16:30Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Nvidia shares fall further as Huang's affair delays financial filing",
-     "link": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "White House uses $300m in settlement funds for Trump's DC projects",
-   "kurz": "Vice-President JD Vance says the money is being used to \"benefit\" the American people but some experts are questioning the move.",
-   "link": "https://www.bbc.co.uk/news/articles/cwj05vd72g18o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-07T20:59:09Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "White House uses $300m in settlement funds for Trump's DC projects",
-     "link": "https://www.bbc.co.uk/news/articles/cwj05vd72g18o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau mit Gebärdensprache",
-   "kurz": "tagesschau mit Gebärdensprache",
-   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12430.html",
+   "titel": "Ein Jahr Regierung Babis: Der rechtspopulistische Umbau Tschechiens",
+   "kurz": "Ukraine-Hilfen gestrichen, Medien und Kulturschaffende unter Druck gesetzt: Seit knapp einem Jahr regiert in Tschechien wieder der Rechtspopulist Babis…",
+   "link": "https://www.tagesschau.de/ausland/europa/tschechien-regierung-babis-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T20:35:12+01:00",
+   "zeit": "2026-12-08T11:18:52+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -825,8 +823,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "tagesschau mit Gebärdensprache",
-     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12430.html",
+     "titel": "Ein Jahr Regierung Babis: Der rechtspopulistische Umbau Tschechiens",
+     "link": "https://www.tagesschau.de/ausland/europa/tschechien-regierung-babis-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -834,12 +832,12 @@
    ]
   },
   {
-   "titel": "tagesschau 20:00 Uhr",
-   "kurz": "Mögliche Gegenkandidaten und Protestankündigungen gegen AfD vor Ministerpräsidentenwahl in Sachsen-Anhalt, Neuneinhalb Jahre Jugendstrafe für 22-jährigen…",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1696990.html",
+   "titel": "Marktbericht: DAX trotzt schwacher Industrieproduktion",
+   "kurz": "Der DAX startet heute einen Erholungsversuch. Dabei sind die Voraussetzungen nicht ideal: Die deutsche Industrieproduktion schrumpft, und in den USA steht am…",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-tesla-nvidia-fed-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T20:34:04+01:00",
+   "zeit": "2026-12-08T10:54:15+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -848,8 +846,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "tagesschau 20:00 Uhr",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1696990.html",
+     "titel": "Marktbericht: DAX trotzt schwacher Industrieproduktion",
+     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-tesla-nvidia-fed-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -857,35 +855,12 @@
    ]
   },
   {
-   "titel": "Sachsen-Anhalt: Das Wichtigste zur Ministerpräsidentenwahl im Landtag",
-   "kurz": "Nach der Landtagswahl in Sachsen-Anhalt will AfD-Spitzenkandidat Siegmund Ministerpräsident werden. Ihm fehlen nur drei Stimmen zur Mehrheit, die anderen…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/wahl-ministerpraesident-sachsen-anhalt-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T20:28:45+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ministerpräsidentenwahl Sachsen-Anhalt: Drei Stimmen bis zur historischen Zäsur",
-     "link": "https://www.tagesschau.de/inland/regional/analyse-bohmann-sachsen-anhalt-afd-regierung,ministerpraesident-wahl-114.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Audi greenlights US plant amid German auto sector woes",
-   "kurz": "Audi CEO Gernot Döllner had announced the plant in Georgia alongside US President Donald Trump at a rally, drawing criticism. At the same time, Audi proposed…",
-   "link": "https://www.dw.com/en/audi-greenlights-us-plant-amid-german-auto-sector-woes/a-80162698?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "Soaring prices: Can central banks bring inflation under control?",
+   "kurz": "Inflation in the eurozone and the United States has remained sticky, forcing the European Central Bank and the Federal Reserve to balance efforts to bring it…",
+   "link": "https://www.dw.com/en/soaring-prices-can-central-banks-bring-inflation-under-control/a-80154260?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-07T20:07:00Z",
+   "zeit": "2026-12-08T10:52:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -894,8 +869,31 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Audi greenlights US plant amid German auto sector woes",
-     "link": "https://www.dw.com/en/audi-greenlights-us-plant-amid-german-auto-sector-woes/a-80162698?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Soaring prices: Can central banks bring inflation under control?",
+     "link": "https://www.dw.com/en/soaring-prices-can-central-banks-bring-inflation-under-control/a-80154260?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Geradezu magisch\": NASA-Teleskop liefert Bilder aus dem All",
+   "kurz": "Der Chef der US-Weltraumbehörde will seinen Blick \"nicht mehr abwenden\" - so faszinierend seien die Aufnahmen aus dem All. Mit Hilfe des Teleskops soll ein…",
+   "link": "https://www.dw.com/de/geradezu-magisch-nasa-teleskop-liefert-bilder-aus-dem-all/a-80165645?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-08T10:51:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "\"Geradezu magisch\": NASA-Teleskop liefert Bilder aus dem All",
+     "link": "https://www.dw.com/de/geradezu-magisch-nasa-teleskop-liefert-bilder-aus-dem-all/a-80165645?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -904,11 +902,11 @@
   },
   {
    "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Dienstag fällt vom Nordwesten bis in den Südosten Regen, in den östlichen Mittelgebirgen gefrierend mit Glättegefahr! Im Südosten ist auch Schnee dabei. Im…",
+   "kurz": "Am Dienstag ist es oft wolkenverhangen oder neblig und dazu fällt Regen, gefrierender Regen oder Schnee. Vorsicht es kann glatt werden! Im Nordosten und…",
    "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T19:26:34+01:00",
+   "zeit": "2026-12-08T10:46:59+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -926,12 +924,35 @@
    ]
   },
   {
-   "titel": "ARD-Umfrage: Leichte Verschiebung nach rechts",
-   "kurz": "Die Deutschen nehmen das Parteienspektrum im Land zunehmend polarisiert wahr. Sich selbst verorten sie im Schnitt genau in der Mitte, wie eine repräsentative…",
-   "link": "https://www.tagesschau.de/inland/deutschlandtrend/ard-umfrage-parteienspektrum-100.html",
+   "titel": "Australian police charge accountant with spying for China",
+   "kurz": "A Sydney man has been arrested for allegedly spying for China's intelligence agency. The incident comes as recently fraught ties between Canberra and Beijing…",
+   "link": "https://www.dw.com/en/australian-police-charge-accountant-with-spying-for-china/a-80164690?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-08T10:45:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Australian police charge accountant with spying for China",
+     "link": "https://www.dw.com/en/australian-police-charge-accountant-with-spying-for-china/a-80164690?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Sehr, sehr schwieriger Moment\", Markus Preiß, ARD Berlin, zum Ergebnis des ersten Wahlgangs",
+   "kurz": "\"Sehr, sehr schwieriger Moment\", Markus Preiß, ARD Berlin, zum Ergebnis des ersten Wahlgangs",
+   "link": "https://www.tagesschau.de/video/video-1697290.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T19:20:32+01:00",
+   "zeit": "2026-12-08T10:36:45+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -940,8 +961,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "ARD-Umfrage: Leichte Verschiebung nach rechts",
-     "link": "https://www.tagesschau.de/inland/deutschlandtrend/ard-umfrage-parteienspektrum-100.html",
+     "titel": "\"Sehr, sehr schwieriger Moment\", Markus Preiß, ARD Berlin, zum Ergebnis des ersten Wahlgangs",
+     "link": "https://www.tagesschau.de/video/video-1697290.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -949,12 +970,12 @@
    ]
   },
   {
-   "titel": "Entscheidung bei Audi: Neckarsulm bleibt - es könnten aber viele Jobs wegfallen",
-   "kurz": "Das Audi-Werk in Neckarsulm soll bleiben, sofern die Kosten dort sinken. Die Pläne für ein neues Werk in den USA wurden vom Aufsichtsrat abgesegnet. Der…",
-   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/audi-286.html",
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1697284.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T19:09:17+01:00",
+   "zeit": "2026-12-08T10:34:13+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -963,8 +984,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Entscheidung bei Audi: Neckarsulm bleibt - es könnten aber viele Jobs wegfallen",
-     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/audi-286.html",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1697284.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -972,12 +993,35 @@
    ]
   },
   {
-   "titel": "tagesschau in Einfacher Sprache",
-   "kurz": "tagesschau in Einfacher Sprache",
-   "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1552.html",
+   "titel": "Nvidia agreed to 'non-public' agreement with China, top lawyer tells Congress",
+   "kurz": "Nvidia's general counsel Tim Teter was questioned about the terms to which his company agreed when acquiring an Israeli firm.",
+   "link": "https://www.bbc.co.uk/news/articles/cqpv9xw7dg8zo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-08T10:17:17Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Nvidia agreed to 'non-public' agreement with China, top lawyer tells Congress",
+     "link": "https://www.bbc.co.uk/news/articles/cqpv9xw7dg8zo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nvidia-Chef Jensen Huang gerät weiter unter Druck",
+   "kurz": "Nvidia-Chef Huang gerät weiter unter Druck. Dabei geht es um Spenden für den von US-Präsident Trump geplanten Ballsaal am Weißen Haus. Außerdem widersprach der…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/nvidia-chefjursit-widerspricht-huang-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T18:28:34+01:00",
+   "zeit": "2026-12-08T09:45:55+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -986,8 +1030,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "tagesschau in Einfacher Sprache",
-     "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1552.html",
+     "titel": "Nvidia-Chef Jensen Huang gerät weiter unter Druck",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/nvidia-chefjursit-widerspricht-huang-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -995,12 +1039,12 @@
    ]
   },
   {
-   "titel": "Bangladesch: Kehrt Ex-Premier Hasina zurück aus dem Exil?",
-   "kurz": "2024 floh Bangladeschs autokratische Premierministerin Hasina nach Indien. Nun will sie bis Jahresende in ihre Heimat zurückkehren, was bereits zu Protesten…",
-   "link": "https://www.tagesschau.de/ausland/asien/bangladesch-hasina-rueckkehr-100.html",
+   "titel": "\"Polizei mit Großaufgebot im Einsatz\", Susann Blum, MDR, zu Protesten vorm Landtag in Magdeburg",
+   "kurz": "\"Polizei mit Großaufgebot im Einsatz\", Susann Blum, MDR, zu Protesten vorm Landtag in Magdeburg",
+   "link": "https://www.tagesschau.de/video/video-1697218.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T18:25:58+01:00",
+   "zeit": "2026-12-08T09:32:07+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1009,8 +1053,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Bangladesch: Kehrt Ex-Premier Hasina zurück aus dem Exil?",
-     "link": "https://www.tagesschau.de/ausland/asien/bangladesch-hasina-rueckkehr-100.html",
+     "titel": "\"Polizei mit Großaufgebot im Einsatz\", Susann Blum, MDR, zu Protesten vorm Landtag in Magdeburg",
+     "link": "https://www.tagesschau.de/video/video-1697218.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1018,12 +1062,35 @@
    ]
   },
   {
-   "titel": "Marktbericht: DAX gerät aus dem Tritt",
-   "kurz": "Neue Sorgen um Nvidia hielten die Märkte zu Wochenbeginn auf Trab. Der DAX konnte sich nach vier Gewinntagen nicht mehr im Plus halten. Zunehmend rückt auch…",
-   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-bitcoin-fed-zinsentscheid-100.html",
+   "titel": "Kenya court declares $2.5bn US health deal unconstitutional",
+   "kurz": "The court found the Kenyan government in breach of public participation and data protection rules.",
+   "link": "https://www.bbc.co.uk/news/articles/cmdx1p9z4n3ko?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-08T09:21:13Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Kenya court declares $2.5bn US health deal unconstitutional",
+     "link": "https://www.bbc.co.uk/news/articles/cmdx1p9z4n3ko?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "11KM: Nickel, Macht und Rohstoffgier - Spielball Neukaledonien",
+   "kurz": "Nickel steckt in fast allen Batterien und hat Neukaledonien reich gemacht – und zum strategischen Konfliktort. 11KM über das Ringen um Macht in der ehemaligen…",
+   "link": "https://www.tagesschau.de/multimedia/podcast/11km/podcast-11km-nickel-rohstoff-neukaledonien-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-07T18:19:33+01:00",
+   "zeit": "2026-12-08T09:14:18+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1032,8 +1099,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Marktbericht: DAX gerät aus dem Tritt",
-     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-bitcoin-fed-zinsentscheid-100.html",
+     "titel": "11KM: Nickel, Macht und Rohstoffgier - Spielball Neukaledonien",
+     "link": "https://www.tagesschau.de/multimedia/podcast/11km/podcast-11km-nickel-rohstoff-neukaledonien-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1041,12 +1108,449 @@
    ]
   },
   {
-   "titel": "Federal court blocks Trump administration's posting of unredacted 'USAID files'",
-   "kurz": "That's how the Trump administration refers to unredacted emails and other USAID communications posted, including the names of agency employees and partners…",
-   "link": "https://www.npr.org/2026/12/07/g-s1-157890/trump-administration-usaid",
+   "titel": "Ukraine: Zelenskyy says US 'pressure' on Russia can stop the war",
+   "kurz": "Speaking in London, Zelenskyy said Russia is the \"weakest\" it has been on the battlefield in years. On Tuesday, the Ukrainian president headed for Finland to…",
+   "link": "https://www.dw.com/en/ukraine-zelenskyy-says-us-pressure-on-russia-can-stop-the-war/live-80164143?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-08T09:14:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Ukraine: Zelenskyy says US 'pressure' on Russia can stop the war",
+     "link": "https://www.dw.com/en/ukraine-zelenskyy-says-us-pressure-on-russia-can-stop-the-war/live-80164143?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Großbritannien plant Social-Verbot für unter 16-Jährige ab Mai",
+   "kurz": "Pläne gibt es schon länger, nun will die britische Regierung ein Gesetz für ein Social-Media-Verbot für unter 16-Jährige einbringen. Es soll ab Mai 2027 gelten…",
+   "link": "https://www.tagesschau.de/ausland/europa/grossbritannien-social-media-verbot-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T09:06:21+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Großbritannien plant Social-Verbot für unter 16-Jährige ab Mai",
+     "link": "https://www.tagesschau.de/ausland/europa/grossbritannien-social-media-verbot-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ethiopian athlete Frehiwot Gesese found dead at 20",
+   "kurz": "Gesese, 20, rose to national prominence in 2024 when she won bronze in the 3,000m steeplechase at the World Athletics Under-20 Championships in Peru.",
+   "link": "https://www.bbc.co.uk/news/articles/c9ly4rkzg0d8o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-08T09:05:02Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Ethiopian athlete Frehiwot Gesese found dead at 20",
+     "link": "https://www.bbc.co.uk/news/articles/c9ly4rkzg0d8o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "We earn $290,000 - how our seesaw marriage has helped our careers",
+   "kurz": "So-called \"seesaw marriages\" see partners toggle who can focus entirely on their job ambitions.",
+   "link": "https://www.bbc.co.uk/news/articles/cwp837n1v3yvo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-08T08:53:27Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "We earn $290,000 - how our seesaw marriage has helped our careers",
+     "link": "https://www.bbc.co.uk/news/articles/cwp837n1v3yvo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "IG Bau und BIV: Tarifverhandlungen für Gebäudereiniger gescheitert",
+   "kurz": "Mit dem Scheitern der Tarifverhandlungen für Gebäudereiniger drohen für die umsatzstärkste Branche im Handwerk nun Warnstreiks. Etwa 700.000 Beschäftigte…",
+   "link": "https://www.tagesschau.de/wirtschaft/arbeitsmarkt/gebaeudereiniger-tarifverhandlungen-gescheitert-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T08:17:40+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "IG Bau und BIV: Tarifverhandlungen für Gebäudereiniger gescheitert",
+     "link": "https://www.tagesschau.de/wirtschaft/arbeitsmarkt/gebaeudereiniger-tarifverhandlungen-gescheitert-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Laut NATO 700.000 gefallene russische Soldaten seit Kriegsbeginn",
+   "kurz": "Weder Russland noch die Ukraine machen Angaben zu gefallenen Soldaten. NATO-Generalsekretär Rutte geht davon aus, dass bislang 700.000 russische Soldaten…",
+   "link": "https://www.tagesschau.de/ausland/europa/russland-krieg-verluste-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T08:17:33+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Laut NATO 700.000 gefallene russische Soldaten seit Kriegsbeginn",
+     "link": "https://www.tagesschau.de/ausland/europa/russland-krieg-verluste-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Banksy-Werk in London, Orionnebel, Schwarzes Eis in der Schweiz",
+   "kurz": "Banksy-Werk in London, Orionnebel, Schwarzes Eis in der Schweiz",
+   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10614.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T08:17:27+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Banksy-Werk in London, Orionnebel, Schwarzes Eis in der Schweiz",
+     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10614.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Zimbabwe brings home remains of 12 ancestors from UK",
+   "kurz": "Officials are examining historic records and consulting traditional leaders to identify the remains.",
+   "link": "https://www.bbc.co.uk/news/articles/cv4gn0zj4zelo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-08T08:09:19Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Zimbabwe brings home remains of 12 ancestors from UK",
+     "link": "https://www.bbc.co.uk/news/articles/cv4gn0zj4zelo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Champions-League-Vorrunde: Prag ist für den FC Bayern kein Selbstläufer",
+   "kurz": "Der FC Bayern steht gegen Slavia Prag unter Druck. Trotz Verletzungssorgen ist ein Sieg Pflicht, damit die direkte Qualifikation für das…",
+   "link": "https://www.sportschau.de/regional/br/br-bammel-vor-den-kleinen-prag-ist-fuer-fc-bayern-kein-selbstlaeufer-104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T08:02:05+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Champions-League-Vorrunde: Prag ist für den FC Bayern kein Selbstläufer",
+     "link": "https://www.sportschau.de/regional/br/br-bammel-vor-den-kleinen-prag-ist-fuer-fc-bayern-kein-selbstlaeufer-104.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Albaniens schwieriger Kampf gegen die Mafia",
+   "kurz": "In Albanien kommt es zu einem großen Prozess gegen die Kokain-Mafia - ein Erfolg für die Sonderstaatsanwaltschaft. Doch der Kampf gegen die Mafia ist…",
+   "link": "https://www.tagesschau.de/ausland/europa/albanien-mafia-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T07:53:42+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Albaniens schwieriger Kampf gegen die Mafia",
+     "link": "https://www.tagesschau.de/ausland/europa/albanien-mafia-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Podcast 15 Minuten: Sachsen-Anhalt, Facharzt-Termine, Frauen im Handwerk",
+   "kurz": "Wird Ulrich Siegmund in Sachsen-Anhalt der erste Ministerpräsident der AfD? Patienten warten lange auf einen Termin beim Facharzt - was sich ändern soll…",
+   "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15minuten-sachsen-anhalt-facharzt-handwerk-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T07:46:58+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Podcast 15 Minuten: Sachsen-Anhalt, Facharzt-Termine, Frauen im Handwerk",
+     "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15minuten-sachsen-anhalt-facharzt-handwerk-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Why Fields Medal winner Peter Scholze refuses to use AI",
+   "kurz": "AI systems are now producing proposed proofs for some of mathematics' hardest problems. Fields Medal winner Peter Scholze says he has never typed a prompt. He…",
+   "link": "https://www.dw.com/en/why-fields-medal-winner-peter-scholze-refuses-to-use-ai/a-80061029?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-08T07:40:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Why Fields Medal winner Peter Scholze refuses to use AI",
+     "link": "https://www.dw.com/en/why-fields-medal-winner-peter-scholze-refuses-to-use-ai/a-80061029?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bei möglichem Shutdown: Trump droht mit Truppenabzug aus Europa",
+   "kurz": "In den USA verhandeln Republikaner und Demokraten über einen neuen Haushalt. Sollte bis Freitag keine Einigung gefunden werden, könnten US-Truppen aus Europa…",
+   "link": "https://www.tagesschau.de/ausland/usa-shutdown-europa-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T07:03:14+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bei möglichem Shutdown: Trump droht mit Truppenabzug aus Europa",
+     "link": "https://www.tagesschau.de/ausland/usa-shutdown-europa-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Retail giant Woolworths websites down after new suspected cyber-attack",
+   "kurz": "The incident comes days after the Australian firm said a database with the information of 14m customers was breached.",
+   "link": "https://www.bbc.co.uk/news/articles/ckn90q9y3geyo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-08T06:52:29Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Retail giant Woolworths websites down after new suspected cyber-attack",
+     "link": "https://www.bbc.co.uk/news/articles/ckn90q9y3geyo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Saxony-Anhalt: AfD fails in first-round bid for state premiership",
+   "kurz": "In the first round of voting, Ulrich Siegmund fell short by one vote in his quest to become Germany's first far-right state premier since the defeat of Nazism…",
+   "link": "https://www.dw.com/en/saxony-anhalt-afd-fails-in-first-round-bid-for-state-premiership/live-80147209?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-08T06:25:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Saxony-Anhalt: AfD fails in first-round bid for state premiership",
+     "link": "https://www.dw.com/en/saxony-anhalt-afd-fails-in-first-round-bid-for-state-premiership/live-80147209?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Erneut Hackerangriffe auf Großunternehmen",
+   "kurz": "Erneut Hackerangriffe auf Großunternehmen",
+   "link": "https://www.tagesschau.de/video/video-1697176.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T06:13:23+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Erneut Hackerangriffe auf große Unternehmen",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/hackerangriff-munich-re-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Laut Medienberichten wird Rentenpaket offenbar verschoben",
+   "kurz": "Laut Medienberichten wird Rentenpaket offenbar verschoben",
+   "link": "https://www.tagesschau.de/video/video-1697174.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T06:06:50+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Laut Medienberichten wird Rentenpaket offenbar verschoben",
+     "link": "https://www.tagesschau.de/video/video-1697174.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Der Elektroindustrie gehen die Chips für Künstliche Intelligenz aus",
+   "kurz": "Die Elektroindustrie profitiert vom weltweiten KI-Boom. Viele sehen in der Branche einen Treiber der deutschen Wirtschaft. Doch immer mehr Unternehmen werden…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/ki-boom-elektroindustrie-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-08T06:00:07+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Der Elektroindustrie gehen die Chips für Künstliche Intelligenz aus",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/ki-boom-elektroindustrie-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Two years after Assad, optimism gives way to realism in Syria",
+   "kurz": "It may be more stable and secure, but many Syrians say life is now harder than it was under the Assads.",
+   "link": "https://www.bbc.co.uk/news/articles/c6kgremdd4rdo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-08T05:53:15Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Two years after Assad, optimism gives way to realism in Syria",
+     "link": "https://www.bbc.co.uk/news/articles/c6kgremdd4rdo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "A Supreme Court case tests the limits of a state's power over voter registration",
+   "kurz": "A Supreme Court case out of Arizona is testing the limits of states' power to conduct mass purges of voter rolls and require U.S. citizenship documents when…",
+   "link": "https://www.npr.org/2026/12/08/nx-s1-6065568/supreme-court-rnc-mi-familia-vota-republican",
    "quelle": "NPR",
    "sprache": "en",
-   "zeit": "2026-12-07T17:59:54-05:00",
+   "zeit": "2026-12-08T05:00:00-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1055,515 +1559,9 @@
    "quellen": [
     {
      "quelle": "NPR",
-     "titel": "Federal court blocks Trump administration's posting of unredacted 'USAID files'",
-     "link": "https://www.npr.org/2026/12/07/g-s1-157890/trump-administration-usaid",
+     "titel": "A Supreme Court case tests the limits of a state's power over voter registration",
+     "link": "https://www.npr.org/2026/12/08/nx-s1-6065568/supreme-court-rnc-mi-familia-vota-republican",
      "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Glatteis sorgt in Deutschland für Unfälle und Stürze",
-   "kurz": "Verkehrsunfälle auf glatten Straßen und Stürze von Fußgängern: Der Deutsche Wetterdienst mahnt in einigen Teilen Deutschlands zur Vorsicht, weil Regen und…",
-   "link": "https://www.tagesschau.de/inland/gesellschaft/glaette-strassen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T17:47:55+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Glatteis sorgt in Deutschland für Unfälle und Stürze",
-     "link": "https://www.tagesschau.de/inland/gesellschaft/glaette-strassen-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Schauspielerin Sandra Hüller ist für zwei Golden Globes nominiert",
-   "kurz": "Gleich in zwei Kategorien wurde die deutsche Schauspielerin Hüller für den Golden Globe nominiert. Auch ein weiterer Deutscher hat Chancen auf die…",
-   "link": "https://www.tagesschau.de/kultur/golden-globes-nominierungen-104.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T17:29:49+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Schauspielerin Sandra Hüller ist für zwei Golden Globes nominiert",
-     "link": "https://www.tagesschau.de/kultur/golden-globes-nominierungen-104.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Beteiligt sich der BND schon bald stärker am Ukraine-Krieg?",
-   "kurz": "Der Bundesnachrichtendienst präpariert sich angeblich dafür, die Ukraine im Krieg mit Russland besser zu unterstützen. Rechtlich wäre das nach der…",
-   "link": "https://www.dw.com/de/beteiligt-sich-der-bnd-schon-bald-stärker-am-ukraine-krieg/a-80160055?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-07T17:17:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Beteiligt sich der BND schon bald stärker am Ukraine-Krieg?",
-     "link": "https://www.dw.com/de/beteiligt-sich-der-bnd-schon-bald-stärker-am-ukraine-krieg/a-80160055?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Former South African football star found murdered in Johannesburg",
-   "kurz": "Mngomeni's wife raised the alarm on his disappearance after she was unable to reach him.",
-   "link": "https://www.bbc.co.uk/news/articles/ckg5r44qr111o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-07T17:16:57Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Former South African football star found murdered in Johannesburg",
-     "link": "https://www.bbc.co.uk/news/articles/ckg5r44qr111o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "AfD-Land Sachsen-Anhalt: ein Szenario des Schreckens?",
-   "kurz": "Weniger Migration und Diversität, mehr Patriotismus - die AfD will Sachsen-Anhalt gesellschaftspolitisch umkrempeln. Wie realistisch sind ihre Pläne im Falle…",
-   "link": "https://www.dw.com/de/afd-land-sachsen-anhalt-ein-szenario-des-schreckens/a-80121219?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-07T16:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "AfD-Land Sachsen-Anhalt: ein Szenario des Schreckens?",
-     "link": "https://www.dw.com/de/afd-land-sachsen-anhalt-ein-szenario-des-schreckens/a-80121219?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "How 23/5 stock trading could change the markets",
-   "kurz": "NPR's Sacha Pfeiffer speaks with Bidisha Chakrabarty, chair of the department of finance at Iowa State University, about the new extended trading hours in U.S…",
-   "link": "https://www.npr.org/2026/12/07/nx-s1-6068031/how-23-5-stock-trading-could-change-the-markets",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-07T16:13:50-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "How 23/5 stock trading could change the markets",
-     "link": "https://www.npr.org/2026/12/07/nx-s1-6068031/how-23-5-stock-trading-could-change-the-markets",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Drohnenangriffe: Abwehrtruppe der Bundeswehr in Lüneburg aufgestellt",
-   "kurz": "Gefahren durch Drohnen und andere Flugkörper nehmen zu. Die Bundeswehr reagiert - und hat die vor 14 Jahren aufgelöste Heeresflugabwehrtruppe neu aufgestellt…",
-   "link": "https://www.tagesschau.de/inland/regional/niedersachsen/gegen-luftangriffe-neue-abwehrtruppe-in-lueneburg-aufgestellt,bundeswehr-1288.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T15:54:23+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Drohnenangriffe: Abwehrtruppe der Bundeswehr in Lüneburg aufgestellt",
-     "link": "https://www.tagesschau.de/inland/regional/niedersachsen/gegen-luftangriffe-neue-abwehrtruppe-in-lueneburg-aufgestellt,bundeswehr-1288.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Will Balochistan militancy harm Pakistan's foreign investment push?",
-   "kurz": "Pakistani authorities want to attract more investors to mining and infrastructure projects, but a recent militant attack has provided a grim reminder of…",
-   "link": "https://www.dw.com/en/will-balochistan-militancy-harm-pakistan-s-foreign-investment-push/a-80161468?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-07T15:54:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Will Balochistan militancy harm Pakistan's foreign investment push?",
-     "link": "https://www.dw.com/en/will-balochistan-militancy-harm-pakistan-s-foreign-investment-push/a-80161468?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Roya Karimi: From child bride to top bodybuilder",
-   "kurz": "In Afghanistan, Roya Karimi escaped a forced marriage. In Norway, she's built a new life for herself, encouraging Afghan women to strive for freedom and pursue…",
-   "link": "https://www.dw.com/en/roya-karimi-from-child-bride-to-top-bodybuilder/a-80159770?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-07T15:49:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Roya Karimi: From child bride to top bodybuilder",
-     "link": "https://www.dw.com/en/roya-karimi-from-child-bride-to-top-bodybuilder/a-80159770?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Why music is good for the brain",
-   "kurz": "The \"Notes and Neurons\" concert series explores how music can support brain health, emotional connection and even prevent disease. Researchers hope to gain new…",
-   "link": "https://www.dw.com/en/why-music-is-good-for-the-brain/a-80156185?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-07T15:49:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Why music is good for the brain",
-     "link": "https://www.dw.com/en/why-music-is-good-for-the-brain/a-80156185?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
-   "kurz": "Gadi Eisenkot has been negotiating with former coalition partners of Benjamin Netanyahu for weeks.",
-   "link": "https://www.bbc.co.uk/news/articles/cmp3e89w1k08o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-07T15:21:07Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
-     "link": "https://www.bbc.co.uk/news/articles/cmp3e89w1k08o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Israel: Eisenkots wackeliges Regierungskonstrukt",
-   "kurz": "Er hat nach wie vor keine Mehrheit im israelischen Parlament, glaubt aber, dass er eine Vertrauensabstimmung übersteht: Ex-General Eisenkot will Premier…",
-   "link": "https://www.tagesschau.de/ausland/asien/israel-eisenkot-regierungsbildung-108.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T15:12:47+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Israel: Eisenkots wackeliges Regierungskonstrukt",
-     "link": "https://www.tagesschau.de/ausland/asien/israel-eisenkot-regierungsbildung-108.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Reform der Freiwilligendienste: Gibt es bald mehr Geld?",
-   "kurz": "Zehntausende junge Menschen leisten in Deutschland Freiwilligendienste. Es könnten noch viel mehr sein, wenn die Bedingungen besser wären. Doch die Reformpläne…",
-   "link": "https://www.dw.com/de/reform-der-freiwilligendienste-gibt-es-bald-mehr-geld/a-80127034?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-07T15:07:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Reform der Freiwilligendienste: Gibt es bald mehr Geld?",
-     "link": "https://www.dw.com/de/reform-der-freiwilligendienste-gibt-es-bald-mehr-geld/a-80127034?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Der \"Schatz\" der Deutschen von Walbrzych: Wiedersehen nach 77 Jahren",
-   "kurz": "Über sieben Jahrzehnte lagen Erinnerungsstücke, Fotos und Briefe in einem Keller in Niederschlesien versteckt. Jetzt wurden eine frühere Hausbewohnerin und die…",
-   "link": "https://www.dw.com/de/der-schatz-der-deutschen-von-walbrzych-wiedersehen-nach-77-jahren/a-80156660?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-07T15:07:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Der \"Schatz\" der Deutschen von Walbrzych: Wiedersehen nach 77 Jahren",
-     "link": "https://www.dw.com/de/der-schatz-der-deutschen-von-walbrzych-wiedersehen-nach-77-jahren/a-80156660?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Warum Musik gut fürs Gehirn ist",
-   "kurz": "Wie interessant Gehirnforschung ist, zeigt das Konzertprojekt \"Noten und Neuronen\". Doch wie hilft Musik dem Gehirn? Forscher erhoffen sich neue Erkenntnisse…",
-   "link": "https://www.dw.com/de/warum-musik-gut-fürs-gehirn-ist/a-80139217?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-07T15:02:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Warum Musik gut fürs Gehirn ist",
-     "link": "https://www.dw.com/de/warum-musik-gut-fürs-gehirn-ist/a-80139217?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Brand in Wasserstoff-Pipeline legt Rotterdamer Hafen lahm",
-   "kurz": "Rotterdam ist der wichtigste Hafen in Europa - große Teile davon mussten abgesperrt werden. Grund ist ein Brand in einer Wasserstoff-Pipeline. Schiffe waren…",
-   "link": "https://www.tagesschau.de/ausland/europa/hafen-rotterdam-brand-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T14:57:08+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Brand in Wasserstoff-Pipeline legt Rotterdamer Hafen lahm",
-     "link": "https://www.tagesschau.de/ausland/europa/hafen-rotterdam-brand-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nvidia-Affäre zieht weitere Kreise",
-   "kurz": "Nicht nur der Nvidia-Chef, auch ein weiterer ehemaliger Topmanager des KI-Vorreiters hatte eine brisante Beziehung. Auch sie könnte die die nationalen…",
-   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktbericht-nvidia-bilanzierung-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T14:34:19+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nvidia-Affäre zieht weitere Kreise",
-     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktbericht-nvidia-bilanzierung-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Huthi-Miliz beschießt Wolkenkratzer in Saudi-Arabiens Hauptstadt Riad",
-   "kurz": "Der Faisalijah-Wolkenkratzer - ein Wahrzeichen der saudi-arabischen Hauptstadt Riad - ist von einer Drohne der Huthi-Miliz getroffen worden. Auch ein Kraftwerk…",
-   "link": "https://www.tagesschau.de/ausland/asien/riad-wolkenkratzer-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T14:22:55+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Huthi-Miliz beschießt Wolkenkratzer in Saudi-Arabiens Hauptstadt Riad",
-     "link": "https://www.tagesschau.de/ausland/asien/riad-wolkenkratzer-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Tanken war noch nie so teuer wie in diesem Jahr",
-   "kurz": "Schon jetzt steht fest: Dieses Jahr ist das teuerste Tankjahr seit Beginn der Aufzeichnungen. Auch der Tankrabatt, der zu Beginn des neuen Jahres endet, konnte…",
-   "link": "https://www.tagesschau.de/wirtschaft/energie/spritpreis-rekord-2026-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T14:16:12+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Tanken war noch nie so teuer wie in diesem Jahr",
-     "link": "https://www.tagesschau.de/wirtschaft/energie/spritpreis-rekord-2026-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Der schwierige Umgang mit China",
-   "kurz": "In Europa wird derzeit eine öffentliche Debatte darüber geführt, ob China als wichtiger Handels- und Technologiepartner ein Risiko darstellt. Politik und…",
-   "link": "https://www.dw.com/de/der-schwierige-umgang-mit-china/a-80152839?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-07T14:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Der schwierige Umgang mit China",
-     "link": "https://www.dw.com/de/der-schwierige-umgang-mit-china/a-80152839?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "New stained-glass windows unveiled in Notre-Dame Cathedral",
-   "kurz": "The new windows replace windows from the 1860s, which were undamaged by the 2019 fire that destroyed much of the cathedral.",
-   "link": "https://www.bbc.co.uk/news/articles/cmd71jr7p5qzo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-07T13:43:25Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "New stained-glass windows unveiled in Notre-Dame Cathedral",
-     "link": "https://www.bbc.co.uk/news/articles/cmd71jr7p5qzo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Guterres-Nachfolge: Warum die Favoritin Nusseibeh so umstritten ist",
-   "kurz": "Noch nie dauerte die Suche nach einem UN-Generalsekretär so lange: Zehn Probeabstimmungen gab es schon, ohne Ergebnis. Diese Woche könnte der Durchbruch kommen…",
-   "link": "https://www.tagesschau.de/ausland/un-nusseibeh-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-07T13:21:18+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Guterres-Nachfolge: Warum die Favoritin Nusseibeh so umstritten ist",
-     "link": "https://www.tagesschau.de/ausland/un-nusseibeh-100.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
