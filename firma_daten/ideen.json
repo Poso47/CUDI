@@ -1,10 +1,241 @@
 {
- "erzeugt": "2026-12-08T16:50:36Z",
+ "erzeugt": "2026-12-09T19:04:00Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 52,
- "neu": 5,
+ "anzahl": 53,
+ "neu": 7,
  "ideen": [
+  {
+   "id": "idee-b1c64e0b",
+   "bereich": "reportage",
+   "titel": "Rückruf-Welle bei Ford",
+   "thema": "Fahrzeuge müssen wegen Brandgefahr in die Werkstatt",
+   "begruendung": "Das Thema taucht in den US-Trends auf und die Meldung wurde von Fox Business bestätigt.",
+   "quelle": {
+    "name": "ford fire risk vehicles recalled",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Fahrzeuge müssen wegen Brandgefahr in die Werkstatt",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-09T19:02:32Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "recherche": [
+    {
+     "text": "Der Rückruf betrifft 270.179 Escapes aus den Modelljahren 2020 bis 2022 und 433.973 Bronco Sports aus den Jahren 2021 bis 2024, alle mit Fords 1,5-Liter-Motor.",
+     "status": "widersprochen",
+     "datum": "2026-12-08",
+     "quellen": [
+      {
+       "quelle": "de.qz.com",
+       "url": "https://de.qz.com/how-ford-2026-recalls-led-to-another-engine-fire-notice",
+       "datum": "2026-12-08"
+      }
+     ]
+    },
+    {
+     "text": "Am 9. September 2026 listete die National Highway Traffic Safety Administration (NHTSA) vier neue Rückrufaktionen von Ford $F auf, die 225.471 Fahrzeuge betrafen.",
+     "status": "einzeln",
+     "datum": "2026-12-08",
+     "quellen": [
+      {
+       "quelle": "de.qz.com",
+       "url": "https://de.qz.com/how-ford-2026-recalls-led-to-another-engine-fire-notice",
+       "datum": "2026-12-08"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-e353162b",
+   "bereich": "reportage",
+   "titel": "Großfahndung nach Raubkatze",
+   "thema": "Eine Raubkatze in Indien hält Einsatzkräfte auf Trab",
+   "begruendung": "Die Meldung ist Teil der US-Trends und wird durch BBC-Berichte gestützt.",
+   "quelle": {
+    "name": "tiger",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine Raubkatze in Indien hält Einsatzkräfte auf Trab",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-09T19:02:32Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "recherche": [
+    {
+     "text": "Seitdem wurde er mehrfach gesichtet, zunächst noch innerhalb des 92 Hektar großen Geländes der Rettungsstation.",
+     "status": "einzeln",
+     "datum": "2026-12-09",
+     "quellen": [
+      {
+       "quelle": "faz.net",
+       "url": "https://www.faz.net/aktuell/gesellschaft/ungluecke/indien-sucht-entflohenen-tiger-kumar-accg-201758990.html",
+       "datum": "2026-12-09"
+      }
+     ]
+    },
+    {
+     "text": "Viele Menschen in Indien verfolgen seit Tagen die groß angelegte Suche nach einem aus einem Wildtiergehege entlaufenen Tiger.",
+     "status": "einzeln",
+     "datum": "2026-12-09",
+     "quellen": [
+      {
+       "quelle": "faz.net",
+       "url": "https://www.faz.net/aktuell/gesellschaft/ungluecke/indien-sucht-entflohenen-tiger-kumar-accg-201758990.html",
+       "datum": "2026-12-09"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-8a5043fe",
+   "bereich": "reportage",
+   "titel": "Umwege im internationalen Flugverkehr",
+   "thema": "Airlines fliegen wegen Konflikten erhebliche Extrakilometer",
+   "begruendung": "Die Nachricht ist laut Tagesschau von zwei Quellen bestätigt.",
+   "quelle": {
+    "name": "Airlines fliegen wegen Iran-Krieg 73 Millionen Kilometer Umweg",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Airlines fliegen wegen Konflikten erhebliche Extrakilometer",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-09T19:02:32Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-6af263a2",
+   "bereich": "reportage",
+   "titel": "Sicherheitsvorfall in Riad",
+   "thema": "Ein Hochhaus in der saudischen Hauptstadt wurde von einem Projektil getroffen",
+   "begruendung": "Der Vorfall ist von mehreren Quellen wie BBC World und Tagesschau bestätigt.",
+   "quelle": {
+    "name": "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Ein Hochhaus in der saudischen Hauptstadt wurde von einem Projektil getroffen",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-09T19:02:32Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-847a000f",
+   "bereich": "reportage",
+   "titel": "Erste Geldstrafe nach Social-Media-Gesetz",
+   "thema": "TikTok wird in Australien als erstes Unternehmen sanktioniert",
+   "begruendung": "Die Meldung ist durch zwei Quellen bei BBC World bestätigt.",
+   "quelle": {
+    "name": "TikTok first company to be fined under Australia's social media ban",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "TikTok wird in Australien als erstes Unternehmen sanktioniert",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-09T19:02:32Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-efa88a04",
+   "bereich": "erklaer",
+   "titel": "Wie Wetter im Norden entsteht",
+   "thema": "Wind und Regen prägen das Wettergeschehen in Hamburg",
+   "begruendung": "Das Thema ist in den deutschen Trends vertreten und durch WELT-Meldungen gestützt.",
+   "quelle": {
+    "name": "wetter hamburg",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Wind und Regen prägen das Wettergeschehen in Hamburg"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-09T19:02:32Z"
+  },
+  {
+   "id": "idee-95c9ecad",
+   "bereich": "fakten",
+   "titel": "Hintergründe zu historischen Wikipedia-Suchen",
+   "thema": "Ein Blick auf die meistgelesenen Enzyklopädie-Seiten des Tages",
+   "begruendung": "Das Thema belegt hohe Aufrufzahlen in den Wikipedia-Statistiken.",
+   "quelle": {
+    "name": "Primitive accumulation",
+    "typ": "trend",
+    "score": 90.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Ein Blick auf die meistgelesenen Enzyklopädie-Seiten des Tages",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-09T19:02:32Z"
+  },
   {
    "id": "idee-1bbc413b",
    "bereich": "fakten",
@@ -667,32 +898,6 @@
    "erstellt": "2026-12-06T14:29:02Z"
   },
   {
-   "id": "idee-b38ba4cb",
-   "bereich": "reportage",
-   "titel": "Namenswechsel im kalifornischen Wald",
-   "thema": "Ein Wald in Kalifornien wird nach einer Filmlegende umbenannt.",
-   "begruendung": "Laut BBC World hat Trump einen Wald in Kalifornien nach dem Filmstar John Wayne umbenannt.",
-   "quelle": {
-    "name": "Trump renames California forest after film star John Wayne",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "NPR"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire nur über Politik und Mächtige – hier als Reportage. Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Ein Wald in Kalifornien wird nach einer Filmlegende umbenannt.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-06T14:29:02Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-aca81021",
    "bereich": "satire",
    "titel": "Neuer Sprecher fürs Weisse Haus",
@@ -977,108 +1182,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-05T14:27:24Z"
-  },
-  {
-   "id": "idee-0674badf",
-   "bereich": "reportage",
-   "titel": "Vorfall im Atomforschungszentrum in Russland",
-   "thema": "Aktuelle Berichterstattung über die gemeldeten Todesfälle bei einem Vorfall in Russland.",
-   "begruendung": "Die Nachricht 'Laut russischen Angaben fünf Tote bei Vorfall in Atomforschungszentrum' ist von zwei Quellen bestätigt.",
-   "quelle": {
-    "name": "Sarow (Russland)",
-    "typ": "trend",
-    "score": 87.8,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Aktuelle Berichterstattung über die gemeldeten Todesfälle bei einem Vorfall in Russland.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-05T14:27:24Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-e151c5ec",
-   "bereich": "reportage",
-   "titel": "Ereignisse und Folgen im Hafen von Hochfilzen",
-   "thema": "Aktuelle Sportberichterstattung rund um die Wettkämpfe im Biathlon.",
-   "begruendung": "Der Trend 'julia simon' ist mit über 200 Suchen und der Meldung zum Sprint von Hochfilzen in den Google-Trends platziert.",
-   "quelle": {
-    "name": "julia simon",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Aktuelle Sportberichterstattung rund um die Wettkämpfe im Biathlon.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-05T14:27:24Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-7ea9da86",
-   "bereich": "reportage",
-   "titel": "Veränderungen im Weißen Haus und neue Personalien",
-   "thema": "Bericht über personelle Neubesetzungen auf Regierungsebene in Washington.",
-   "begruendung": "Die News 'US Ambassador to UN Mike Waltz named as new White House press secretary' ist von drei Quellen bestätigt.",
-   "quelle": {
-    "name": "John Kennedy (Louisiana politician)",
-    "typ": "trend",
-    "score": 76.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Bericht über personelle Neubesetzungen auf Regierungsebene in Washington.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-05T14:27:24Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-24a77210",
-   "bereich": "reportage",
-   "titel": "Akttenkoffer richtig schleppen für Anfänger",
-   "thema": "Satirische Ratschläge zum Umgang mit geheimen Dokumenten und sensiblen Unterlagen im Büroalltag.",
-   "begruendung": "Die bestätigte News berichtet über die Inhaftierung eines ehemaligen Trump-Beraters wegen des Umgangs mit klassifiziertem Material.",
-   "quelle": {
-    "name": "Ex-Trump adviser John Bolton jailed for mishandling classified material",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "NPR"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire nur über Politik und Mächtige – hier als Reportage. Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Satirische Ratschläge zum Umgang mit geheimen Dokumenten und sensiblen Unterlagen im Büroalltag.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-05T14:27:24Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-55e8f8da",
@@ -1413,33 +1516,6 @@
    "auftrag": {
     "art": "ranking",
     "thema": "Fakten zum Automobil Alfa Romeo 2300",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-03T05:09:27Z"
-  },
-  {
-   "id": "idee-409cb03b",
-   "bereich": "fakten",
-   "titel": "Wer war Jaco Pastorius?",
-   "thema": "Fakten über den Musiker Jaco Pastorius",
-   "begruendung": "Der Eintrag 'Jaco Pastorius' belegte Platz 5 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-01 mit 29.725 Aufrufen.",
-   "quelle": {
-    "name": "Jaco Pastorius",
-    "typ": "trend",
-    "score": 81.0,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Fakten über den Musiker Jaco Pastorius",
     "plaetze": 7,
     "sprachen": [
      "de"
