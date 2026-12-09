@@ -1,12 +1,253 @@
 {
- "erzeugt": "2026-12-08T23:44:22Z",
+ "erzeugt": "2026-12-09T11:54:44Z",
  "anzahl": 60,
- "bestaetigt": 13,
+ "bestaetigt": 14,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
+  {
+   "titel": "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say",
+   "kurz": "Yemen's Iran-backed Houthi rebels warned they were preparing to strike the Kingdom Tower before the attack on Tuesday night.",
+   "link": "https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-09T10:33:42Z",
+   "status": "bestätigt",
+   "n_quellen": 5,
+   "unabhaengig_n": 5,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say",
+     "link": "https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Houthis hit Saudi Arabia's iconic Kingdom Tower, 13 injuries reported",
+     "link": "https://www.dw.com/en/houthis-hit-saudi-arabia-s-iconic-kingdom-tower-13-injuries-reported/a-80174459?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Iran-backed Houthi rebels strike skyscraper in Saudi capital",
+     "link": "https://www.npr.org/2026/12/09/nx-s1-6070451/houthi-strike-skyscraper-saudi-capital",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "Yemen 's Houthis launch a missile attack on Kingdom Centre in Riyadh , Saudi Arabia , damaging the skyscraper and injuring 13 people.",
+     "link": "https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AFP via France 24",
+     "titel": "Houthis claim that nine people were killed by Saudi airstrikes across the Dhale , Ibb , Sanaa , and Taiz governorates in Yemen , in…",
+     "link": "https://www.france24.com/en/live-news/20261207-yemen-s-houthis-say-saudi-strikes-kill-9-after-riyadh-skyscraper-hit",
+     "eigentuemer": "staatlich (Frankreich)",
+     "gruppe": 4,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "TikTok first company to be fined under Australia's social media ban",
+   "kurz": "The company is fined £184,000 after the government accuses it of breaching restrictions for under-16s.",
+   "link": "https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-09T11:01:36Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "TikTok first company to be fined under Australia's social media ban",
+     "link": "https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "UK youth social media ban set to start in May",
+     "link": "https://www.dw.com/en/uk-youth-social-media-ban-set-to-start-in-may/a-80164039?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nach Siegmund-Wahl: \"AfD wird in Sachsen-Anhalt ein Modell sehen\"",
+   "kurz": "Der AfD-Politiker Siegmund ist zum Regierungschef Sachsen-Anhalts gewählt worden. Für den Rechtsextremismus-Experten Begrich ist das ein \"tiefer…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/afd-ministerpraesident-sachsen-anhalt-folgen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T10:53:27+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Sachsen-Anhalt: Was eine AfD-Regierung ohne eigene Mehrheit verändern könnte",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/erste-afd-regierung-einfluss-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Siegmund wird erster AfD-Ministerpräsident in Deutschland",
+     "link": "https://www.dw.com/de/siegmund-wird-erster-afd-ministerpräsident-in-deutschland/a-80164266?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Airlines fliegen wegen Iran-Krieg 73 Millionen Kilometer Umweg",
+   "kurz": "95 Flüge zum Mond und zurück - so viele Extra-Kilometer haben Fluggesellschaften laut einer Studie wegen des Iran-Kriegs zurücklegen müssen. Das hat auch…",
+   "link": "https://www.tagesschau.de/wirtschaft/luftfahrt-umwege-irankrieg-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T10:41:41+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Airlines fliegen wegen Iran-Krieg 73 Millionen Kilometer Umweg",
+     "link": "https://www.tagesschau.de/wirtschaft/luftfahrt-umwege-irankrieg-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Luftfahrt: Irankrieg zwingt Airlines zu Millionen Extra-Kilometern",
+     "link": "https://www.dw.com/de/luftfahrt-irankrieg-zwingt-airlines-zu-millionen-extra-kilometern/a-80175716?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Iran in public shutdown over flu outbreak and gas shortages",
+   "kurz": "Iranian leaders have warned people that this winter will be worse because of US attacks on its gas infrastructure.",
+   "link": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-09T10:19:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Iran in public shutdown over flu outbreak and gas shortages",
+     "link": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Iran shuts down public facilities over fuel shortages, flu outbreak",
+     "link": "https://www.dw.com/en/iran-shuts-down-public-facilities-over-fuel-shortages-flu-outbreak/a-80176996?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Angriff der Huthi-Miliz auf Riad: Kingdom-Tower-Wolkenkratzer getroffen",
+   "kurz": "Der Kingdom-Tower in Saudi-Arabien wurde bei einem Angriff der Huthi-Miliz beschädigt. Es handelt sich dabei um den dritten Anschlag der pro-iranischen…",
+   "link": "https://www.tagesschau.de/ausland/asien/riad-wolkenkratzer-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T08:04:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Angriff der Huthi-Miliz auf Riad: Kingdom-Tower-Wolkenkratzer getroffen",
+     "link": "https://www.tagesschau.de/ausland/asien/riad-wolkenkratzer-102.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "News kompakt: 13 Verletzte durch Huthi-Angriff auf Riad",
+     "link": "https://www.dw.com/de/news-kompakt-13-verletzte-durch-huthi-angriff-auf-riad/a-80175288?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "How AfD's Ulrich Siegmund made history in Germany after election win",
+   "kurz": "The former air freshener salesman became the first state premier from a far-right party in the country's post-war era.",
+   "link": "https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-09T07:39:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "How AfD's Ulrich Siegmund made history in Germany after election win",
+     "link": "https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Who is Ulrich Siegmund, Germany's first AfD premier?",
+     "link": "https://www.dw.com/en/who-is-ulrich-siegmund-germany-s-first-afd-premier/a-80164823?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Far right takes power in German state for first time since World War Two",
    "kurz": "Germany's chancellor warns of a \"profound turning-point\" after the AfD's Ulrich Siegmund becomes leader of Saxony-Anhalt.",
@@ -15,8 +256,8 @@
    "sprache": "en",
    "zeit": "2026-12-08T16:56:50Z",
    "status": "bestätigt",
-   "n_quellen": 4,
-   "unabhaengig_n": 4,
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -29,88 +270,10 @@
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Far-right AfD takes aim at how Germany remembers the Holocaust",
-     "link": "https://www.dw.com/en/far-right-afd-takes-aim-at-how-germany-remembers-the-holocaust/a-80159376?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "A far-right party will lead a German state for the first time since the Nazi era",
-     "link": "https://www.npr.org/2026/12/08/g-s1-158050/germany-far-right-party",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · SZ.de",
-     "titel": "Ulrich Siegmund of the Alternative for Germany party is elected Minister-President of the German state of Saxony-Anhalt , becoming the…",
-     "link": "https://www.sueddeutsche.de/politik/sachsen-anhalt-wahl-2026-live-news-ministerpraesident-landtag-siegmund-afd-cdu-spd-li.3591920",
-     "eigentuemer": "gehört Südwestdeutsche Medienholding",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "AfD-Kandidat Siegmund ist Ministerpräsident von Sachsen-Anhalt",
-   "kurz": "Der AfD-Politiker Siegmund ist zum Ministerpräsidenten von Sachsen-Anhalt gewählt und vereidigt worden. Er bekam im zweiten Wahlgang 44 Stimmen - fünf mehr…",
-   "link": "https://www.tagesschau.de/inland/sachsen-anhalt-siegmund-gewaehlt-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T23:31:54+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "SPD und Grüne in Sachsen-Anhalt unterstützen CDU-Kandidatin Zieschang",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-ministerpraesident-wahl-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "AfD-Land Sachsen-Anhalt: ein Szenario des Schreckens?",
-     "link": "https://www.dw.com/de/afd-land-sachsen-anhalt-ein-szenario-des-schreckens/a-80121219?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Alexandria Ocasio-Cortez to run for Senate in 2028",
-   "kurz": "She is seeking to replace Senate Minority Leader Chuck Schumer, who recently announced he will retire.",
-   "link": "https://www.bbc.co.uk/news/articles/c6rmgpnrznwmo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-08T19:31:06Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Alexandria Ocasio-Cortez to run for Senate in 2028",
-     "link": "https://www.bbc.co.uk/news/articles/c6rmgpnrznwmo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Alexandria Ocasio-Cortez says she will run for U.S. Senate",
-     "link": "https://www.npr.org/2026/12/08/nx-s1-6069286/alexandria-ocasio-cortez-to-run-for-senate",
-     "eigentuemer": "gehört NPR",
+     "quelle": "Wikipedia · CNN",
+     "titel": "Ulrich Siegmund of the Alternative for Germany party is elected Minister-President of Saxony-Anhalt , becoming the first far-right…",
+     "link": "https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl",
+     "eigentuemer": "gehört Warner Bros. Discovery",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -179,101 +342,8 @@
    ]
   },
   {
-   "titel": "Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down",
-   "kurz": "The move is intended to pressure Democrats and Republicans to come to an agreement on a budget by the 11 December deadline.",
-   "link": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-08T12:18:11Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down",
-     "link": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Trump threatens Ukraine aid cuts if US government shuts down",
-     "link": "https://www.dw.com/en/trump-threatens-ukraine-aid-cuts-if-us-government-shuts-down/a-80163841?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wadephul in China - Putin, Handel und viel Schnee",
-   "kurz": "Kurzbesuch in Peking: Bei Gesprächen von Außenminister Wadephul ging es um Chinas Einfluss auf Russland im Krieg gegen die Ukraine. Themen außerdem: Das…",
-   "link": "https://www.tagesschau.de/ausland/asien/china-deutschland-wadephul-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T08:55:55+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wadephul in China - Putin, Handel und viel Schnee",
-     "link": "https://www.tagesschau.de/ausland/asien/china-deutschland-wadephul-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Ukraine-Krieg und Handel: Wadephul auf diplomatischer Mission in China",
-     "link": "https://www.dw.com/de/ukraine-krieg-und-handel-wadephul-auf-diplomatischer-mission-in-china/a-80161052?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "What do Australian teenagers think of the social media ban one year on?",
-   "kurz": "The BBC spoke to teenagers in Sydney and Brisbane, to hear if they think the under-16s social media ban has worked, one year on from its implementation.",
-   "link": "https://www.bbc.co.uk/news/videos/cwy7r1y5k0vvo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-08T08:04:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "What do Australian teenagers think of the social media ban one year on?",
-     "link": "https://www.bbc.co.uk/news/videos/cwy7r1y5k0vvo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "UK youth social media ban set to start in May",
-     "link": "https://www.dw.com/en/uk-youth-social-media-ban-set-to-start-in-may/a-80164039?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "A passenger bus plunges in to a ravine in Kohat , Khyber Pakhtunkhwa , Pakistan , killing nine people and wounding three more.",
-   "kurz": "",
+   "titel": "A passenger bus plunges into a ravine in Lower Kohistan District , Khyber Pakhtunkhwa , Pakistan , killing nine people and injuring three…",
+   "kurz": "A passenger bus plunges into a ravine in Lower Kohistan District , Khyber Pakhtunkhwa , Pakistan , killing nine people and injuring three others. The vehicle…",
    "link": "https://english.news.cn/20261208/f16909463f9c40359b0460b3dfa07e30/c.html",
    "quelle": "Wikipedia · Xinhua",
    "sprache": "en",
@@ -286,7 +356,7 @@
    "quellen": [
     {
      "quelle": "Wikipedia · Xinhua",
-     "titel": "A passenger bus plunges in to a ravine in Kohat , Khyber Pakhtunkhwa , Pakistan , killing nine people and wounding three more.",
+     "titel": "A passenger bus plunges into a ravine in Lower Kohistan District , Khyber Pakhtunkhwa , Pakistan , killing nine people and injuring three…",
      "link": "https://english.news.cn/20261208/f16909463f9c40359b0460b3dfa07e30/c.html",
      "eigentuemer": "staatlich (China)",
      "gruppe": 0,
@@ -297,37 +367,6 @@
      "titel": "Balochistan Liberation Front gunmen open fire and take hostages at the Rikodiq Mine in Balochistan , Pakistan , killing eight people…",
      "link": "https://www.bbc.com/news/articles/cm782xw1dw56o",
      "eigentuemer": "gehört BBC",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Pakistan launches airstrikes against a security outpost in Nimruz Province , Afghanistan , killing at least three security personnel and…",
-   "kurz": "Pakistan launches airstrikes against a security outpost in Nimruz Province , Afghanistan , killing at least three security personnel and injuring four others.",
-   "link": "https://www.reuters.com/world/asia-pacific/pakistani-airstrikes-kill-least-3-security-personnel-afganistans-nimroz-province-2026-12-08/",
-   "quelle": "Wikipedia · Reuters",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "Pakistan launches airstrikes against a security outpost in Nimruz Province , Afghanistan , killing at least three security personnel and…",
-     "link": "https://www.reuters.com/world/asia-pacific/pakistani-airstrikes-kill-least-3-security-personnel-afganistans-nimroz-province-2026-12-08/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Xinhua",
-     "titel": "Three people are killed and two others are injured after a landslide struck a house in Kunar Province , Afghanistan .",
-     "link": "https://english.news.cn/20261205/2483c4f702ac4a8abaf37cdb2c256682/c.html",
-     "eigentuemer": "staatlich (China)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -431,9 +470,998 @@
    ]
   },
   {
-   "titel": "Champions League: FC Bayern mit Abwehr-Debakel gegen Slavia Prag",
-   "kurz": "Der FC Bayern hat nach einer desolaten Abwehrleistung mit 3:5 gegen Slavia Prag verloren. Das Achtelfinale in der Champions League ist damit in Gefahr.",
-   "link": "https://www.sportschau.de/fussball/championsleague/abwehr-debakel-des-fc-bayern-gegen-slavia-prag,spielbericht-bayern-muenchen-slavia-prag-100.html",
+   "titel": "Liveblog Sachsen-Anhalt: ++ Grüne machen Bundeskanzler Merz Vorwürfe ++",
+   "kurz": "Nach der Siegmund-Wahl in Sachsen-Anhalt werfen die Grünen Bundeskanzler Merz Passivität vor. AfD-Co-Chefin Weidel kündigte drastische Kürzungen für das…",
+   "link": "https://www.tagesschau.de/newsticker/liveblog-wahl-ministerpraesident-sachsen-anhalt-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T12:53:56+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wie die AfD-Regierung in Magdeburg die Berliner Koalition belastet",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/afd-regierung-sachsen-anhalt-cdu-spd-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Schwacher Konsum belastet TUI-Ergebnis",
+   "kurz": "Hohe Inflation in vielen Urlaubsländern und geopolitische Spannungen haben das Geschäft des TUI-Konzerns verhagelt. Der Betriebsgewinn sank deutlich. Dennoch…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/reisen-tourismus-tui-konsum-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T12:37:09+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Schwacher Konsum belastet TUI-Ergebnis",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/reisen-tourismus-tui-konsum-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+   "kurz": "Am Donnerstag gibt es viele Wolken, nur stellenweise kommt die Sonne zum Vorschein und aus Westen zieht neuer Regen auf, an den Alpen sowie im Bayerischen Wald…",
+   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T12:35:57+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Debatte um Stimmen für Siegmund aus anderen Fraktionen",
+   "kurz": "Wer außerhalb der AfD stimmte für Siegmund und verhalf ihm damit zum Amt des Ministerpräsidenten von Sachsen-Anhalt? Darüber wird viel spekuliert. Die CDU…",
+   "link": "https://www.tagesschau.de/inland/wahl-siegmund-ministerpraesident-stimmen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T12:26:37+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Debatte um Stimmen für Siegmund aus anderen Fraktionen",
+     "link": "https://www.tagesschau.de/inland/wahl-siegmund-ministerpraesident-stimmen-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Meta loses appeal against EU's ban on targeted advertising",
+   "kurz": "The European Union's second-highest court rejected Meta's challenge to the bloc's limits on targeted advertising. The judges cited the scale and intrusive…",
+   "link": "https://www.dw.com/en/meta-loses-appeal-against-eu-s-ban-on-targeted-advertising/a-80179087?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-09T11:48:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Meta loses appeal against EU's ban on targeted advertising",
+     "link": "https://www.dw.com/en/meta-loses-appeal-against-eu-s-ban-on-targeted-advertising/a-80179087?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wirtschaftsministerin Reiche plant Pachtpreisdeckel bei Windkraft",
+   "kurz": "Für den Boden, auf dem Windkraftanlagen stehen, zahlen ihre Betreiber Pacht - und damit auch die Stromkunden. Doch die Pachtpreise steigen immer weiter. Nun…",
+   "link": "https://www.tagesschau.de/wirtschaft/energie/pachtpreisdeckel-windkraft-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T11:30:24+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wirtschaftsministerin Reiche plant Pachtpreisdeckel bei Windkraft",
+     "link": "https://www.tagesschau.de/wirtschaft/energie/pachtpreisdeckel-windkraft-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "G20 summit: Can it overcome growing geopolitical divisions?",
+   "kurz": "As trade disputes and geopolitical tensions deepen, experts say the G20 remains vital for global economic cooperation. But can leaders deliver meaningful…",
+   "link": "https://www.dw.com/en/g20-summit-can-it-overcome-growing-geopolitical-divisions/a-80174194?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-09T11:26:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "G20 summit: Can it overcome growing geopolitical divisions?",
+     "link": "https://www.dw.com/en/g20-summit-can-it-overcome-growing-geopolitical-divisions/a-80174194?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1698158.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T11:21:54+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1698158.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Einsamkeit in Deutschland weit verbreitet und sozial ungleich verteilt",
+   "kurz": "Besonders jüngere Menschen in Deutschland fühlen sich oftmals einsam. Doch auch andere Faktoren sind entscheidend. Eine Studie des Bundesinstituts für…",
+   "link": "https://www.dw.com/de/einsamkeit-in-deutschland-weit-verbreitet-und-sozial-ungleich-verteilt/a-80177565?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-09T11:13:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Einsamkeit in Deutschland weit verbreitet und sozial ungleich verteilt",
+     "link": "https://www.dw.com/de/einsamkeit-in-deutschland-weit-verbreitet-und-sozial-ungleich-verteilt/a-80177565?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Diskussion über AfD-Verbotsverfahren: Wissenschaftler warnen vor Folgen",
+   "kurz": "Mehrere Bundesländer wollen ein AfD-Verbotsverfahren prüfen lassen - doch daran gibt es Kritik. In einem offenen Brief warnen mehrere Wissenschaftler vor den…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-110.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T10:41:57+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Diskussion über AfD-Verbotsverfahren: Wissenschaftler warnen vor Folgen",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-110.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Podcast 15 Minuten: Siegmund ist Ministerpräsident, KI-Agenten, Weihnachtsbäume",
+   "kurz": "Der AfD-Politiker Siegmund ist Ministerpräsident von Sachsen-Anhalt. KI-Agenten von Meta und OpenAI sind jetzt auf dem deutschen Markt. Die Preise für…",
+   "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15minuten-siegmund-ministerpraesident-ki-agenten-weihnachtsbaeume-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T10:36:12+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Podcast 15 Minuten: Siegmund ist Ministerpräsident, KI-Agenten, Weihnachtsbäume",
+     "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15minuten-siegmund-ministerpraesident-ki-agenten-weihnachtsbaeume-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Prinzessin Dianas \"Rachekleid\" wird versteigert",
+   "kurz": "Prinzessin Dianas \"Rachekleid\" ist eines der berühmtesten Kleider des 20. Jahrhunderts. Sie trug es an dem Abend, als Prinz Charles öffentlich seine Untreue…",
+   "link": "https://www.tagesschau.de/ausland/amerika/diana-rachekleid-versteigerung-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T10:34:04+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Prinzessin Dianas \"Rachekleid\" wird versteigert",
+     "link": "https://www.tagesschau.de/ausland/amerika/diana-rachekleid-versteigerung-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "12-Uhr-Regel an Tankstellen wird wieder abgeschafft",
+   "kurz": "Angesichts der gestiegenen Spritpreise durch den Iran-Krieg hatte die Bundesregierung die 12-Uhr-Regel eingeführt: Tankstellen dürfen demnach die Preise nur…",
+   "link": "https://www.tagesschau.de/inland/spritpreise-tankstellen-preiserhoehungen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T10:31:22+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "12-Uhr-Regel an Tankstellen wird wieder abgeschafft",
+     "link": "https://www.tagesschau.de/inland/spritpreise-tankstellen-preiserhoehungen-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Marktbericht: Die Aktienkurse steigen wieder",
+   "kurz": "Der DAX nimmt wieder Kurs auf die 26.000-Punkte-Marke. Eine bessere Stimmung in New York gibt den Ausschlag. Sogar die VW-Aktie steigt trotz einer erneuten…",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-nasdaq-fed-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T10:31:20+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Marktbericht: Die Aktienkurse steigen wieder",
+     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-nasdaq-fed-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Flights cancelled across Japan after outage hits travel software firm Amadeus",
+   "kurz": "Some 14,000 travellers in Japan's airports were affected by the outages linked to the aviation services provider.",
+   "link": "https://www.bbc.co.uk/news/articles/cqkg5p9w8970o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-09T10:23:58Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Flights cancelled across Japan after outage hits travel software firm Amadeus",
+     "link": "https://www.bbc.co.uk/news/articles/cqkg5p9w8970o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Volkswagen korrigiert Umsatzprognose nach unten",
+   "kurz": "Deutschlands größter Autobauer hat erneut seine Konzernprognose angepasst. Vor allem hohe Kosten für den Personalabbau belasten. Ein Lichtblick ist der…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/vw-prognose-kosten-konzernumbau-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T10:22:33+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Volkswagen korrigiert Umsatzprognose nach unten",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/vw-prognose-kosten-konzernumbau-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Neuregelung der Organspende - welche Vorschläge gibt es?",
+   "kurz": "Der Bundestag soll heute über neue Regelungen zur Organspende abstimmen. Die meisten Befürworter hat die sogenannte Widerspruchslösung. Was bedeutet das? Und…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/bundestag-organspende-widerspruchsloesung-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T10:09:11+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Neuregelung der Organspende - welche Vorschläge gibt es?",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/bundestag-organspende-widerspruchsloesung-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Anthropic tries to block Claude AI from being used to crack security systems",
+   "kurz": "Tech giants have urged organisations to beef up cyber-security measures over fears of AI attacks.",
+   "link": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-09T09:49:37Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Anthropic tries to block Claude AI from being used to crack security systems",
+     "link": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Minister in Siegmunds Kabinett: HDJ-Brüder übernehmen Staatskanzlei",
+   "kurz": "Der neue AfD-Ministerpräsident Siegmund hat acht Minister in sein Kabinett geholt - allesamt Männer. Ein Blick in die Vergangenheit der Menschen, die künftig…",
+   "link": "https://www.tagesschau.de/inland/regional/sachsenanhalt/afd-landesregierung-ministerpraesident-minister,siegmunds-kabinett-akt-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T09:41:44+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Minister in Siegmunds Kabinett: HDJ-Brüder übernehmen Staatskanzlei",
+     "link": "https://www.tagesschau.de/inland/regional/sachsenanhalt/afd-landesregierung-ministerpraesident-minister,siegmunds-kabinett-akt-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ermittler decken globale Netzwerke für Sexualstraftaten auf",
+   "kurz": "Tausende Männer tauschen sich offenbar im Internet über die Betäubung und Vergewaltigung von Frauen aus. Britische Ermittler haben Hunderte Online-Netzwerke…",
+   "link": "https://www.dw.com/de/ermittler-decken-globale-netzwerke-für-sexualstraftaten-auf/a-80175321?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-09T09:41:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Ermittler decken globale Netzwerke für Sexualstraftaten auf",
+     "link": "https://www.dw.com/de/ermittler-decken-globale-netzwerke-für-sexualstraftaten-auf/a-80175321?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nurses, rescuers and a librarian: Tracing the dozens killed in a Russian attack in Ukraine",
+   "kurz": "A month on from the strikes in Komyshuvakha, the BBC has spoken to friends and relatives of the dead.",
+   "link": "https://www.bbc.co.uk/news/articles/cqj9mrgmmyw8o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-09T09:31:05Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Tracing the victims of one of Russia's deadliest attacks on Ukraine",
+     "link": "https://www.bbc.co.uk/news/videos/c6x294k2jp8do?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Far-right AfD threatens to cut funding for 'modern-thinking' culture",
+   "kurz": "The AfD has become the first far-right party to lead a German state since WWII. Their cultural program targets, among others, Bauhaus, Holocaust remembrance…",
+   "link": "https://www.dw.com/en/far-right-afd-threatens-to-cut-funding-for-modern-thinking-culture/a-78071511?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-09T09:22:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Germany's AfD becomes first far-right party to lead a state since WWII",
+     "link": "https://www.dw.com/en/germany-s-afd-becomes-first-far-right-party-to-lead-a-state-since-wwii/live-80147209?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Deadly attacks against journalists declined in 2026 — RSF report shows",
+   "kurz": "A drop in journalists killed in conflict zones, including Gaza and Ukraine, led to the lowest number of journalist deaths in 20 years, Reporters Without…",
+   "link": "https://www.dw.com/en/deadly-attacks-against-journalists-declined-in-2026-rsf-report-shows/a-80175277?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-09T08:58:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Deadly attacks against journalists declined in 2026 — RSF report shows",
+     "link": "https://www.dw.com/en/deadly-attacks-against-journalists-declined-in-2026-rsf-report-shows/a-80175277?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Zweimal Latte, nur ein Punkt: Leipzig hadert bei Man United",
+   "kurz": "RB Leipzig fährt der Champions League ein Remis bei Manchester United ein - nach Rückstand. Dennoch überwiegt der Frust, auch über den Schiedsrichter.",
+   "link": "https://www.sportschau.de/fussball/championsleague/zweimal-latte-nur-ein-punkt-leipzig-hadert-im-old-trafford,spielbericht-man-united-leipzig-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T08:52:55+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Zweimal Latte, nur ein Punkt: Leipzig hadert bei Man United",
+     "link": "https://www.sportschau.de/fussball/championsleague/zweimal-latte-nur-ein-punkt-leipzig-hadert-im-old-trafford,spielbericht-man-united-leipzig-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "EU-Parlament: Zur Halbzeit eine gemischte Bilanz",
+   "kurz": "Die Hälfte der Wahlperiode liegt hinter dem EU-Parlament. Geprägt wird sie von der konservativen EVP. Die betont ihren Einfluss, muss sich aber auch den…",
+   "link": "https://www.tagesschau.de/ausland/europa/eu-parlament-halbzeit-legislatur-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T08:51:41+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "EU-Parlament: Zur Halbzeit eine gemischte Bilanz",
+     "link": "https://www.tagesschau.de/ausland/europa/eu-parlament-halbzeit-legislatur-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Pakistan: Leben mit Wasserknappheit in Karatschi",
+   "kurz": "Wassermangel gehört zum Alltag in Pakistans Metropole Karatschi. Klimawandel, Überbevölkerung und marode Leitungen sind eine verheerende Kombination. Und auch…",
+   "link": "https://www.tagesschau.de/ausland/pakistan-wassermangel-karatschi-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T06:51:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Pakistan: Leben mit Wasserknappheit in Karatschi",
+     "link": "https://www.tagesschau.de/ausland/pakistan-wassermangel-karatschi-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "11KM: Schleuser am Ärmelkanal - macht eine deutsche Firma Profit?",
+   "kurz": "Deutsche Firmen spielen bei illegalen Schleusungen über den Ärmelkanal eine zentrale Rolle: Schleuser kaufen unter anderem Boote in Deutschland. 11KM über eine…",
+   "link": "https://www.tagesschau.de/multimedia/podcast/11km/podcast-11km-schleuser-aermalkanal-profit-firma-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T06:39:52+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "11KM: Schleuser am Ärmelkanal - macht eine deutsche Firma Profit?",
+     "link": "https://www.tagesschau.de/multimedia/podcast/11km/podcast-11km-schleuser-aermalkanal-profit-firma-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Vodafone-Internet-Kunden haben Chance auf Rückzahlungen",
+   "kurz": "Vodafone erhöhte 2023 bei Festnetz-Internet-Verträgen die Preise. Mehr als zehn Millionen Bestandskunden waren betroffen - und könnten Geld zurückbekommen. Von…",
+   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/vodafone-sammelklage-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T06:34:35+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Vodafone-Internet-Kunden haben Chance auf Rückzahlungen",
+     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/vodafone-sammelklage-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Schönheits-OPs - Das riskante Geschäft mit den Augenlidern",
+   "kurz": "Schönheitsoperationen an den Augenlidern boomen. Doch SWR-Recherchen zeigen: Bundesweit klagen Betroffene über Komplikationen. Ein Ärzteverband fordert…",
+   "link": "https://www.tagesschau.de/investigativ/swr/schoenheits-ops-augenlider-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T06:12:45+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Schönheits-OPs - Das riskante Geschäft mit den Augenlidern",
+     "link": "https://www.tagesschau.de/investigativ/swr/schoenheits-ops-augenlider-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "India news: Cyclone Kaani likely to intensify",
+   "kurz": "Cyclone Kaani continues to develop over the Indian Ocean and is likely to turn into a severe cyclonic storm. Sustained winds of 110 to 120 kph.",
+   "link": "https://www.dw.com/en/india-news-cyclone-kaani-likely-to-intensify/live-80174536?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-09T05:52:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "India news: Cyclone Kaani likely to intensify",
+     "link": "https://www.dw.com/en/india-news-cyclone-kaani-likely-to-intensify/live-80174536?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Zahl der Anträge auf Kriegsdienstverweigerung steigt",
+   "kurz": "Die Zahl der Kriegsdienstverweigerer in Deutschland steigt weiter steil an. Von Anfang Januar bis Ende November gingen bereits über 18.000 Anträge auf…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/kriegsdienstverweigerer-130.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T05:26:13+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Zahl der Anträge auf Kriegsdienstverweigerung steigt",
+     "link": "https://www.tagesschau.de/inland/gesellschaft/kriegsdienstverweigerer-130.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Weniger getötete Journalistinnen und Journalisten weltweit",
+   "kurz": "Die Jahresbilanz von Reporter ohne Grenzen lässt auf den ersten Blick hoffen: Die Zahl der Getöteten hat sich fast halbiert. Doch die…",
+   "link": "https://www.dw.com/de/weniger-getötete-journalistinnen-und-journalisten-weltweit/a-80172888?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-09T05:09:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Weniger getötete Journalistinnen und Journalisten weltweit",
+     "link": "https://www.dw.com/de/weniger-getötete-journalistinnen-und-journalisten-weltweit/a-80172888?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Israel im Umbruch: Netanjahu droht Machtverlust",
+   "kurz": "In Israel versucht Eisenkot, eine Minderheitsregierung zu bilden. Doch noch bevor das Parlament über sein Kabinett abstimmt, verschärft sich der politische…",
+   "link": "https://www.tagesschau.de/ausland/asien/israel-netanjahu-machtverlust-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-09T05:02:54+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Israel im Umbruch: Netanjahu droht Machtverlust",
+     "link": "https://www.tagesschau.de/ausland/asien/israel-netanjahu-machtverlust-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Are you shopping for ACA health insurance? Tell us about your experience",
+   "kurz": "If you buy your own health insurance through the ACA or Obamacare marketplaces, tell us how you're managing your costs and options this year.",
+   "link": "https://www.npr.org/2026/12/09/g-s1-157512/aca-health-insurance-callout-27",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-09T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Are you shopping for ACA health insurance? Tell us about your experience",
+     "link": "https://www.npr.org/2026/12/09/g-s1-157512/aca-health-insurance-callout-27",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "As prices for new drugs soar, patients face tough choices",
+   "kurz": "A pancreatic cancer pill that extends patients' lives costs nearly half a million dollars a year. And that's just the latest example. Where do these…",
+   "link": "https://www.npr.org/2026/12/09/nx-s1-6068292/high-drug-prices",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-09T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "As prices for new drugs soar, patients face tough choices",
+     "link": "https://www.npr.org/2026/12/09/nx-s1-6068292/high-drug-prices",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Thousands 'sleep out' in solidarity with homeless this year",
+   "kurz": "This year marks the 15th in which people sleep outside to raise money and awareness for efforts to reduce homelessness. But this year has also brought a rise…",
+   "link": "https://www.npr.org/2026/12/09/nx-s1-6049612/thousands-sleep-out-in-solidarity-with-homeless-this-year",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-09T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Thousands 'sleep out' in solidarity with homeless this year",
+     "link": "https://www.npr.org/2026/12/09/nx-s1-6049612/thousands-sleep-out-in-solidarity-with-homeless-this-year",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Syrians celebrate the anniversary of the fall of a dictator",
+   "kurz": "Two years, Syrian dictator Bashar al-Assad jumped on a plane to Moscow as rebels stormed the capital Damascus after a lighting campaign across the country…",
+   "link": "https://www.npr.org/2026/12/09/nx-s1-6069812/syria-revolution-war-anniversary",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-09T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Syrians celebrate the anniversary of the fall of a dictator",
+     "link": "https://www.npr.org/2026/12/09/nx-s1-6069812/syria-revolution-war-anniversary",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Legal and media coalition urges courts for access to denaturalization records",
+   "kurz": "The coalition wrote to federal chief judges this week, arguing that having to visit far-flung courthouses is a costly burden for reporters and lawyers seeking…",
+   "link": "https://www.npr.org/2026/12/09/g-s1-158162/access-denaturalization-records-doj",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-09T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Legal and media coalition urges courts for access to denaturalization records",
+     "link": "https://www.npr.org/2026/12/09/g-s1-158162/access-denaturalization-records-doj",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The best games of 2026, picked by NPR's staff",
+   "kurz": "NPR staff round up their favorite games from a year defined by Grand Theft Auto 6's titanic release.",
+   "link": "https://www.npr.org/2026/12/09/nx-s1-6047514/best-games-2026-npr-gta-zelda",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-09T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "The best games of 2026, picked by NPR's staff",
+     "link": "https://www.npr.org/2026/12/09/nx-s1-6047514/best-games-2026-npr-gta-zelda",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "'We are outside of society,' says deportee as U.S. Supreme Court weighs Trump policy",
+   "kurz": "The Supreme Court will weigh the legality of the Trump administration's policy on deporting migrants to countries where they have no prior ties; immigration…",
+   "link": "https://www.npr.org/2026/12/09/nx-s1-6053937/supreme-court-third-country-deportation",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-09T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "'We are outside of society,' says deportee as U.S. Supreme Court weighs Trump policy",
+     "link": "https://www.npr.org/2026/12/09/nx-s1-6053937/supreme-court-third-country-deportation",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nigeria allows states to form own police forces amid rising attacks",
+   "kurz": "Nigerian President Bola Tinubu signed the legislation on Tuesday, saying it would bring law enforcement closer to the people. But critics fear powerful state…",
+   "link": "https://www.dw.com/en/nigeria-allows-states-to-form-own-police-forces-amid-rising-attacks/a-80174449?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-09T03:46:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Nigeria allows states to form own police forces amid rising attacks",
+     "link": "https://www.dw.com/en/nigeria-allows-states-to-form-own-police-forces-amid-rising-attacks/a-80174449?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Alexandria Ocasio-Cortez to run for Senate in 2028",
+   "kurz": "She is seeking to replace Senate Minority Leader Chuck Schumer, who recently announced he will retire.",
+   "link": "https://www.bbc.co.uk/news/articles/c6rmgpnrznwmo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-09T02:54:35Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Alexandria Ocasio-Cortez to run for Senate in 2028",
+     "link": "https://www.bbc.co.uk/news/articles/c6rmgpnrznwmo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "House panel says CIA interfered with findings about 'Havana syndrome'",
+   "kurz": "The House Intelligence Committee said Tuesday that U.S. intelligence officials dismissed findings of medical experts on brain injuries and mocked victims of…",
+   "link": "https://www.npr.org/2026/12/09/nx-s1-6070439/house-panel-intelligence-havana-syndrome",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-09T01:49:16-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "House panel says CIA interfered with findings about 'Havana syndrome'",
+     "link": "https://www.npr.org/2026/12/09/nx-s1-6070439/house-panel-intelligence-havana-syndrome",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "FC Bayern blamiert: Slavia Prag schießt fünf Tore in München",
+   "kurz": "Der FC Bayern hat nach einer desolaten Abwehrleistung mit 3:5 gegen Prag verloren. Das Achtelfinale in der Champions League ist in Gefahr.",
+   "link": "https://www.sportschau.de/fussball/championsleague/bayern-bangt-nach-abwehr-debakel-gegen-prag-ums-achtelfinale,spielbericht-bayern-muenchen-slavia-prag-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
    "zeit": "2026-12-09T00:03:50+01:00",
@@ -445,32 +1473,9 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Champions League: FC Bayern mit Abwehr-Debakel gegen Slavia Prag",
-     "link": "https://www.sportschau.de/fussball/championsleague/abwehr-debakel-des-fc-bayern-gegen-slavia-prag,spielbericht-bayern-muenchen-slavia-prag-100.html",
+     "titel": "FC Bayern blamiert: Slavia Prag schießt fünf Tore in München",
+     "link": "https://www.sportschau.de/fussball/championsleague/bayern-bangt-nach-abwehr-debakel-gegen-prag-ums-achtelfinale,spielbericht-bayern-muenchen-slavia-prag-100.html",
      "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Siegmund nach Wahl im Interview: \"Guter Tag für Demokratie\"",
-   "kurz": "Ulrich Siegmund spricht im ARD-Brennpunkt über seine Wahl als Chef in der neuen AfD-Minderheitsregierung. Er sei sehr dankbar und froh. Er wolle ein…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/siegmund-wahlabend-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-09T00:00:15+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Siegmund nach Wahl im Interview: \"Guter Tag für Demokratie\"",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/siegmund-wahlabend-100.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -517,995 +1522,6 @@
      "titel": "What we know about New York subway killing of chef Liang Jie Cai",
      "link": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Michael Kretschmer, Ministerpräsident Sachsen/stellv. CDU-Vorsitzender, zu den Folgen für die CDU und Merz",
-   "kurz": "Michael Kretschmer, Ministerpräsident Sachsen/stellv. CDU-Vorsitzender, zu den Folgen für die CDU und Merz",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1698004.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T23:03:27+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Michael Kretschmer, Ministerpräsident Sachsen/stellv. CDU-Vorsitzender, zu den Folgen für die CDU und Merz",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1698004.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Champions League: RB Leipzig verdient sich Remis bei Manchester United",
-   "kurz": "RB Leipzig hat in der Champions League ein verdientes Remis beim englischen Krisenklub Manchester United eingefahren - und das nach Rückstand. Dennoch könnte…",
-   "link": "https://www.sportschau.de/fussball/championsleague/leipzig-verdient-sich-einen-punkt-bei-manchester-united,spielbericht-man-united-leipzig-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T22:51:34+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Champions League: RB Leipzig verdient sich Remis bei Manchester United",
-     "link": "https://www.sportschau.de/fussball/championsleague/leipzig-verdient-sich-einen-punkt-bei-manchester-united,spielbericht-man-united-leipzig-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nach Wahl in Sachsen-Anhalt: Merz setzt auf die Institutionen der Demokratie",
-   "kurz": "Kanzler Merz betont auch nach der Wahl von AfD-Politiker Siegmund sein Vertrauen in die demokratischen Institutionen. Er verstehe, dass Menschen sich sorgten…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/reaktionen-wahl-siegmund-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T20:46:52+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nach Wahl in Sachsen-Anhalt: Merz setzt auf die Institutionen der Demokratie",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/reaktionen-wahl-siegmund-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau 20:00 Uhr",
-   "kurz": "AfD-Spitzenkandidat Siegmund im zweiten Wahlgang zum Ministerpräsidenten in Sachsen-Anhalt gewählt, Was eine AfD-Landesregierung rechtlich umsetzen könnte…",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1697900.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T20:46:04+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau 20:00 Uhr",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1697900.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Posten in AfD-Landesregierung: CDU will Parteiausschluss Mohrings",
-   "kurz": "Thüringens Ex-CDU-Chef Mohring wird trotz seiner CDU-Mitgliedschaft Staatssekretär der AfD-Landesregierung in Sachsen-Anhalt. Laut Kanzler Merz hat der…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/mohring-ausschluss-cdu-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T20:41:21+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Posten in AfD-Landesregierung: CDU will Parteiausschluss Mohrings",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/mohring-ausschluss-cdu-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Siegmunds Kabinett: HDJ-Brüder übernehmen Staatskanzlei",
-   "kurz": "Der neue AfD-Ministerpräsident Siegmund hat acht Minister in sein Kabinett geholt - allesamt Männer. Ein Blick in die Vergangenheit der Menschen, die künftig…",
-   "link": "https://www.tagesschau.de/inland/regional/sachsenanhalt/afd-landesregierung-ministerpraesident-minister,siegmunds-kabinett-akt-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T20:12:19+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Siegmunds Kabinett: HDJ-Brüder übernehmen Staatskanzlei",
-     "link": "https://www.tagesschau.de/inland/regional/sachsenanhalt/afd-landesregierung-ministerpraesident-minister,siegmunds-kabinett-akt-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1697840.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T19:54:01+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1697840.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "EU-Reaktionen auf Siegmund-Wahl: \"Zweifellos die letzte Warnstufe\"",
-   "kurz": "Im EU-Parlament ist nach der Siegmund-Wahl von einem historischen Ereignis die Rede. Abgeordnete erinnern die neue AfD-Landesregierung zugleich daran, wieviel…",
-   "link": "https://www.tagesschau.de/ausland/europa/eu-reaktionen-afd-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T19:42:12+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "EU-Reaktionen auf Siegmund-Wahl: \"Zweifellos die letzte Warnstufe\"",
-     "link": "https://www.tagesschau.de/ausland/europa/eu-reaktionen-afd-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Handball: Deutschland kocht auch die Slowakei ab",
-   "kurz": "Erst Blitz-Start, dann Fehler-Festival und am Ende ein klarer Sieg: Die deutschen Handballerinnen haben auch ihr drittes Gruppenspiel bei der…",
-   "link": "https://www.sportschau.de/handball/frauen-em/deutschland-kocht-auch-die-slowakei-ab,spielbericht-slowakei-deutschland-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T19:32:04+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Handball: Deutschland kocht auch die Slowakei ab",
-     "link": "https://www.sportschau.de/handball/frauen-em/deutschland-kocht-auch-die-slowakei-ab,spielbericht-slowakei-deutschland-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Batman and Daredevil comic book author Frank Miller dies at 69",
-   "kurz": "Best known for his acclaimed comic book series, including Sin City and 300, Miller died from a cardiovascular-related condition, his family said in a statement.",
-   "link": "https://www.bbc.co.uk/news/articles/crgj3p5z121eo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-08T19:15:56Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Batman and Daredevil comic book author Frank Miller dies at 69",
-     "link": "https://www.bbc.co.uk/news/articles/crgj3p5z121eo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Mittwoch fällt verbreitet Regen. In der Südosthälfte droht anfangs erhebliche Glättegefahr durch Schnee und gefrierenden Regen! Im Laufe des Tages wird es von…",
-   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T19:15:40+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"Zäsur für die politische Kultur der Bundesrepublik\"",
-   "kurz": "Die AfD stellt erstmals eine Landesregierung. Der Politikwissenschaftler Oliver Lembcke sieht darin einen Einschnitt für die politische Kultur. Eine…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/afd-ministerpraesident-sachsen-anhalt-folgen-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T19:14:05+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "\"Zäsur für die politische Kultur der Bundesrepublik\"",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/afd-ministerpraesident-sachsen-anhalt-folgen-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wie Russlands Ukraine-Krieg das Leben in Kaliningrad verändert",
-   "kurz": "Kaliningrad galt lange als die europäischste Region Russlands. Doch seit Beginn des Krieges gegen die Ukraine nimmt ihre Isolation zu. Viele Bewohner haben…",
-   "link": "https://www.dw.com/de/wie-russlands-ukraine-krieg-das-leben-in-kaliningrad-verändert/a-80169026?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-08T19:01:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Wie Russlands Ukraine-Krieg das Leben in Kaliningrad verändert",
-     "link": "https://www.dw.com/de/wie-russlands-ukraine-krieg-das-leben-in-kaliningrad-verändert/a-80169026?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
-   "kurz": "Megaspeed is a Singaporean firm at the heart of the ongoing scandal surrounding Nvidia.",
-   "link": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-08T18:58:15Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
-     "link": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Kommentar zum ersten AfD-Ministerpräsidenten: Eine Katastrophe",
-   "kurz": "Die Bundespolitik reagiert mit Schock auf die Wahl des ersten AfD-Ministerpräsidenten. Dabei hat sie ihren Anteil an der Katastrophe. Schwarz-Rot müsste…",
-   "link": "https://www.tagesschau.de/kommentar/afd-regierung-sachsen-anhalt-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T18:48:46+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Kommentar zum ersten AfD-Ministerpräsidenten: Eine Katastrophe",
-     "link": "https://www.tagesschau.de/kommentar/afd-regierung-sachsen-anhalt-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Marktbericht: DAX driftet erneut ins Minus",
-   "kurz": "Wieder konnte der DAX heute frühe Gewinne nicht halten. Angesichts schwacher Konjunkturdaten und des in den USA anstehenden Zinsentscheids hielten sich die…",
-   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-tesla-nvidia-fed-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T18:16:45+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Marktbericht: DAX driftet erneut ins Minus",
-     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-tesla-nvidia-fed-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "President Steinmeier's Middle East farewell tour: A focus on diplomacy",
-   "kurz": "As Frank-Walter Steinmeier prepares to leave office in 2027, his final trip to the Middle East can be read as a great symbol for his long career. His message…",
-   "link": "https://www.dw.com/en/president-steinmeier-s-middle-east-farewell-tour-a-focus-on-diplomacy/a-80172365?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-08T18:16:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "President Steinmeier's Middle East farewell tour: A focus on diplomacy",
-     "link": "https://www.dw.com/en/president-steinmeier-s-middle-east-farewell-tour-a-focus-on-diplomacy/a-80172365?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in Einfacher Sprache",
-   "kurz": "tagesschau in Einfacher Sprache",
-   "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1546.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T17:48:45+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in Einfacher Sprache",
-     "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1546.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "World on borrowed time with AI safety, Microsoft warns",
-   "kurz": "Microsoft president Brad Smith says the world should not wait for \"something truly catastrophic\" before acting.",
-   "link": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-08T17:47:05Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "World on borrowed time with AI safety, Microsoft warns",
-     "link": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Estonia questions whether Nato ready to fend off Russian threat by 2030",
-   "kurz": "Estonia's defence minister has questioned whether Nato would be ready to fend off a Russian attack before 2030.",
-   "link": "https://www.bbc.co.uk/news/articles/ckvg2zlnn99po?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-08T17:18:43Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Estonia questions whether Nato ready to fend off Russian threat by 2030",
-     "link": "https://www.bbc.co.uk/news/articles/ckvg2zlnn99po?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Warum die Produktion der deutschen Chemieindustrie zurückgeht",
-   "kurz": "Die Chemie- und Pharmaindustrie steckt im vierten schwierigen Jahr in Folge. Die Produktion ist 2026 erneut gesunken, Anlagen sind zu weniger als drei Vierteln…",
-   "link": "https://www.tagesschau.de/wirtschaft/chemieindustrie-bilanz-2026-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T17:11:12+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Warum die Produktion der deutschen Chemieindustrie zurückgeht",
-     "link": "https://www.tagesschau.de/wirtschaft/chemieindustrie-bilanz-2026-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Merz: Erster AfD-Ministerpräsident ist \"tiefe Zäsur\" für Deutschland",
-   "kurz": "Der AfD-Politiker Ulrich Siegmund ist neuer Ministerpräsident von Sachsen-Anhalt. Damit regiert erstmals eine rechtsextremistische Partei in einem Bundesland…",
-   "link": "https://www.dw.com/de/merz-erster-afd-ministerpräsident-ist-tiefe-zäsur-für-deutschland/a-80170005?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-08T17:01:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Merz: Erster AfD-Ministerpräsident ist \"tiefe Zäsur\" für Deutschland",
-     "link": "https://www.dw.com/de/merz-erster-afd-ministerpräsident-ist-tiefe-zäsur-für-deutschland/a-80170005?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ethiopian athlete Frehiwot Gesese found killed at home",
-   "kurz": "Gesese, 20, rose to national prominence in 2024 when she won bronze in the 3,000m steeplechase at the World Athletics Under-20 Championships in Peru.",
-   "link": "https://www.bbc.co.uk/news/articles/c9ly4rkzg0d8o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-08T16:42:33Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Ethiopian athlete Frehiwot Gesese found killed at home",
-     "link": "https://www.bbc.co.uk/news/articles/c9ly4rkzg0d8o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Internationale Pressestimmen: \"Alte Tabus sind gefallen, alles ist möglich\"",
-   "kurz": "Medien im Ausland finden klare Worte für die Wahl des ersten AfD-Ministerpräsidenten. Tabus seien gefallen. Sie sehen einen historischen Bruch und stellen die…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-siegmund-reaktionen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T16:28:41+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Internationale Pressestimmen: \"Alte Tabus sind gefallen, alles ist möglich\"",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-siegmund-reaktionen-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Schauspielerin und Sängerin Cornelia Froboess gestorben",
-   "kurz": "Ihr Lied \"Pack die Badehose ein\" machte Cornelia Froboess zum Kinderstar. Später feierte sie als Schauspielerin Erfolge - mit Charakterrollen in Film…",
-   "link": "https://www.tagesschau.de/kultur/tod-cornelia-froboess-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T16:22:51+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Schauspielerin und Sängerin Cornelia Froboess gestorben",
-     "link": "https://www.tagesschau.de/kultur/tod-cornelia-froboess-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Chaotic Hezbollah protests in Beirut: Another Lebanese civil war?",
-   "kurz": "The Lebanese group Hezbollah has been protesting for over a week now, blocking roads, burning tires and injuring security officers. How likely is it that…",
-   "link": "https://www.dw.com/en/chaotic-hezbollah-protests-in-beirut-another-lebanese-civil-war/a-80170157?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-08T16:20:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Chaotic Hezbollah protests in Beirut: Another Lebanese civil war?",
-     "link": "https://www.dw.com/en/chaotic-hezbollah-protests-in-beirut-another-lebanese-civil-war/a-80170157?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Senegal: Is Russia intentionally forging a political crisis in Dakar?",
-   "kurz": "A Russian social media channel has leaked documents on Senegal's military cooperation with France. This could further divide political rivals and deepen the…",
-   "link": "https://www.dw.com/en/senegal-is-russia-intentionally-forging-a-political-crisis-in-dakar/a-80168993?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-08T16:18:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Senegal: Is Russia intentionally forging a political crisis in Dakar?",
-     "link": "https://www.dw.com/en/senegal-is-russia-intentionally-forging-a-political-crisis-in-dakar/a-80168993?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "'NAZA' filmmakers expose Israeli military's killing of civilians in Gaza",
-   "kurz": "\"NAZA\" is an acronym for the Hebrew term for collateral damage. Israeli filmmakers Yuval Abraham and Rachel Szor say the concept has helped \"normalize\" the…",
-   "link": "https://www.npr.org/2026/12/08/nx-s1-6069539/naza-filmmakers",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-08T15:34:56-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "'NAZA' filmmakers expose Israeli military's killing of civilians in Gaza",
-     "link": "https://www.npr.org/2026/12/08/nx-s1-6069539/naza-filmmakers",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Is the North Korea-Russia alliance on the rocks?",
-   "kurz": "Reports of a complete rift between Moscow and Pyongyang may be overblown, but changes on the battlefield in Ukriane mean the alliance may hold less appeal.",
-   "link": "https://www.dw.com/en/is-the-north-korea-russia-alliance-on-the-rocks/a-80170149?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-08T15:31:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Is the North Korea-Russia alliance on the rocks?",
-     "link": "https://www.dw.com/en/is-the-north-korea-russia-alliance-on-the-rocks/a-80170149?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany treads carefully in 'de-risking' China partnership",
-   "kurz": "For Europe and Germany, China is a critical, but risky, trade and technology partner. A delicate balancing act is underway between protecting markets and not…",
-   "link": "https://www.dw.com/en/germany-treads-carefully-in-de-risking-china-partnership/a-80169369?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-08T15:29:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Germany treads carefully in 'de-risking' China partnership",
-     "link": "https://www.dw.com/en/germany-treads-carefully-in-de-risking-china-partnership/a-80169369?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "NRW setzt Versprechen um - auch drittes Kitajahr wird kostenlos",
-   "kurz": "Die Landesregierung in NRW will auch das dritte Kitajahr beitragsfrei machen. Damit ist der Kita-Besuch in den drei Jahren vor Schulstart bald kostenlos…",
-   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/nrw-kostenloses-kitajahr-landesregierung-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T15:28:00+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "NRW setzt Versprechen um - auch drittes Kitajahr wird kostenlos",
-     "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/nrw-kostenloses-kitajahr-landesregierung-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "French right-winger Lisnard shakes up presidential race and challenges front-runners",
-   "kurz": "David Lisnard, the mayor of Cannes, is challenging the two frontrunners from the hard right and hard left, ahead of elections in the spring.",
-   "link": "https://www.bbc.co.uk/news/articles/cr930x87qz7go?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-08T15:16:32Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "French right-winger Lisnard shakes up presidential race and challenges front-runners",
-     "link": "https://www.bbc.co.uk/news/articles/cr930x87qz7go?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Deutlicher Anstieg bei Insolvenzen in Deutschland",
-   "kurz": "Die Zahl der Insolvenzen in Deutschland steigt rapide - es trifft fast alle Branchen gleich hart. Wo liegen die Gründe? Und wie können sich Firmen in der…",
-   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/insolvenzen-pleiten-krise-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T15:05:57+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Deutlicher Anstieg bei Insolvenzen in Deutschland",
-     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/insolvenzen-pleiten-krise-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "AfD in power: What their rule will mean for Saxony-Anhalt",
-   "kurz": "The small eastern state of Saxony-Anhalt is now making history as the AfD takes over the government. What do they want to change?",
-   "link": "https://www.dw.com/en/afd-in-power-what-their-rule-will-mean-for-saxony-anhalt/a-80164897?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-08T14:48:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "AfD in power: What their rule will mean for Saxony-Anhalt",
-     "link": "https://www.dw.com/en/afd-in-power-what-their-rule-will-mean-for-saxony-anhalt/a-80164897?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Who owns what? Humboldt Forum explores responsibility issues",
-   "kurz": "Amid complex restitution debates, Berlin's Humboldt Forum launches reflections on ownership with its new thematic focus, \"Mine. Yours. Ours!?.\"",
-   "link": "https://www.dw.com/en/who-owns-what-humboldt-forum-explores-responsibility-issues/a-80158150?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-08T14:41:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Who owns what? Humboldt Forum explores responsibility issues",
-     "link": "https://www.dw.com/en/who-owns-what-humboldt-forum-explores-responsibility-issues/a-80158150?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Serbia: Muted presidential race after a political earthquake",
-   "kurz": "Just weeks after the sweeping change brought by the Student List's victory in the parliamentary election, Serbia is preparing to choose a new president — with…",
-   "link": "https://www.dw.com/en/serbia-muted-presidential-race-after-a-political-earthquake/a-80167991?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-08T14:36:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Serbia: Muted presidential race after a political earthquake",
-     "link": "https://www.dw.com/en/serbia-muted-presidential-race-after-a-political-earthquake/a-80167991?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Pakistan greift Ziele in Afghanistan aus der Luft an",
-   "kurz": "Nach einem tödlichen Überfall auf eine Mine in Pakistan hat die Armee des Landes Luftangriffe in Afghanistan geflogen. Beide Seiten machen unterschiedliche…",
-   "link": "https://www.dw.com/de/pakistan-greift-ziele-in-afghanistan-aus-der-luft-an/a-80168675?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-08T14:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Pakistan greift Ziele in Afghanistan aus der Luft an",
-     "link": "https://www.dw.com/de/pakistan-greift-ziele-in-afghanistan-aus-der-luft-an/a-80168675?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zehn Bundesländer wollen Optionen für Umgang mit AfD prüfen",
-   "kurz": "In Sachsen-Anhalt wird ein Ministerpräsident der AfD vereidigt. Fast gleichzeitig geben mehrere Bundesländer bekannt, dass sie die Aussichten für ein…",
-   "link": "https://www.tagesschau.de/eilmeldung/parteien-afd-pruefverfahren-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T14:29:05+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Zehn Bundesländer wollen Optionen für Umgang mit AfD prüfen",
-     "link": "https://www.tagesschau.de/eilmeldung/parteien-afd-pruefverfahren-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mutmaßlicher Femizid: Äthiopische Leichtathletin tot aufgefunden",
-   "kurz": "Die 20-jährige WM-Bronzemedaillengewinnerin Frehiwot Gesese wird tot in ihrer Wohnung in Addis Abeba gefunden. Ihr Ehemann gilt als Tatverdächtiger. Es ist…",
-   "link": "https://www.dw.com/de/mutmaßlicher-femizid-äthiopische-leichtathletin-tot-aufgefunden/a-80169602?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-08T14:19:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Mutmaßlicher Femizid: Äthiopische Leichtathletin tot aufgefunden",
-     "link": "https://www.dw.com/de/mutmaßlicher-femizid-äthiopische-leichtathletin-tot-aufgefunden/a-80169602?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Erstmals seit 1945: Extrem rechter AfD-Ministerpräsident gewählt",
-   "kurz": "Im Bundesland Sachsen-Anhalt regiert mit Ulrich Siegmund erstmals ein Vertreter einer vom Verfassungsschutz als rechtsextremistisch eingestuften Partei. Es ist…",
-   "link": "https://www.dw.com/de/erstmals-seit-1945-extrem-rechter-afd-ministerpräsident-gewählt/a-80167624?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-08T14:14:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Erstmals seit 1945: Extrem rechter AfD-Ministerpräsident gewählt",
-     "link": "https://www.dw.com/de/erstmals-seit-1945-extrem-rechter-afd-ministerpräsident-gewählt/a-80167624?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Trump cut funding for an Arctic climate report. Scientists produced it anyway",
-   "kurz": "This year's Arctic Report Card finds climate change continues to warm the region faster than the rest of the planet. The scientific community rallied to finish…",
-   "link": "https://www.npr.org/2026/12/08/nx-s1-6065986/trump-stopped-funding-climate-report-scientists-arctic",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-08T14:00:00-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Trump cut funding for an Arctic climate report. Scientists produced it anyway",
-     "link": "https://www.npr.org/2026/12/08/nx-s1-6065986/trump-stopped-funding-climate-report-scientists-arctic",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Steuerregelung bei Aktienverkäufen verfassungswidrig",
-   "kurz": "Wer Aktien mit Verlust verkauft, kann diesen steuerlich nur eingeschränkt verrechnen. Das Bundesverfassungsgericht hält dies für grundgesetzwidrig und verlangt…",
-   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/aktiengewinne-versteuern-bundesverfassungsgericht-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-08T13:38:02+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Steuerregelung bei Aktienverkäufen verfassungswidrig",
-     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/aktiengewinne-versteuern-bundesverfassungsgericht-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Trump's EEOC overturns 1966 rule requiring companies to report workers' race and sex",
-   "kurz": "For six decades, the Equal Employment Opportunity Commission used employers' demographic data to look for signs of job discrimination. Now the commission has…",
-   "link": "https://www.npr.org/2026/12/08/nx-s1-6069289/eeoc-data-discrimination-employment",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-08T13:31:00-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Trump's EEOC overturns 1966 rule requiring companies to report workers' race and sex",
-     "link": "https://www.npr.org/2026/12/08/nx-s1-6069289/eeoc-data-discrimination-employment",
-     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
