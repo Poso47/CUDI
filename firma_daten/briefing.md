@@ -1,125 +1,134 @@
-# CUDI-Briefing 2026-12-09
+# CUDI-Briefing 2026-12-10
 
-Die extreme Rechte übernimmt erstmals seit dem Zweiten Weltkrieg die Macht in einem deutschen Bundesland, was international Beachtung findet. Ein Huthi-Projektil trifft einen Wolkenkratzer in Riad und verletzt mindestens 13 Personen; zudem fliegen Airlines wegen des Irankriegs 73 Millionen Kilometer Umweg. Im Iran herrscht ein öffentlicher Shutdown aufgrund von Grippeausbrüchen und Gasmängeln. TikTok erhält als erstes Unternehmen eine Geldstrafe nach Australiens Social-Media-Verbot.
+Ulrich Siegmund wurde als erster AfD-Politiker zum Ministerpräsidenten in Sachsen-Anhalt gewählt, was international kritisiert wurde und wozu Merz Vorwürfe bestritt. Putin bezeichnete die Eroberung der Ostukraine als unvermeidlich. In Kolumbien wurde der Präsident nach eigenen Angaben Ziel eines Drohnenangriffs, bei dem eine Frau starb. Ein Huthi-Projektil traf einen Wolkenkratzer in Riad und verletzte mindestens 13 Personen. Großbritannien verbot Visa für Eritreer. OFFENE FRAGE (unbelegt): Warum gibt es zu bestimmten Meldungen keine passenden Berichte in deutschen Medien?
 
 ## 0. Die wichtigsten Meldungen (je höchstens 5 Zeilen)
 
-- Far right takes power in German state for first time since World War Two – übereinstimmend berichtet in 4 Ländern (Frankreich, Großbritannien, Indien, Katar).
-    · BBC Europe (Großbritannien): Far right takes power in German state for first time since World War Two
-    · Guardian Germany (Großbritannien): Far-right AfD on verge of governing first German state as vote for premier looms
-    · Al Jazeera (Katar): Thousands protest AfD’s historic rise to power in German state
-    · France 24 (Frankreich): Germany's far-right AfD party seeks to end church asylum in Saxony-Anhalt
-    · Le Monde (en) (Frankreich): Far-right figure elected as head of a German state, a first for the country since 1945
+- Germany's Merz heavily criticised as far-right AfD takes charge in eastern state – übereinstimmend berichtet in 3 Ländern (Frankreich, Großbritannien, Indien).
+    · BBC Europe (Großbritannien): Germany's Merz heavily criticised as far-right AfD takes charge in eastern state
+    · Guardian Germany (Großbritannien): First far-right politician elected as German state premier since Nazi era – video
+    · France 24 (Frankreich): Germany’s Siegmund elected first far-right premier in eastern state since WWII
+    · Le Monde (en) (Frankreich): German far right appoints all-male cabinet for new Saxony-Anhalt government
+    · The Hindu (Indien): Far-right party will lead German State for first time since Nazi era
     · Eigentümer: BBC Europe – gehört BBC
     · Eigentümer: Guardian Germany – gehört Guardian Media Group
-    · Eigentümer: Al Jazeera – staatlich (Katar)
     · Eigentümer: France 24 – staatlich (Frankreich)
     · Eigentümer: Le Monde (en) – gehört Groupe Le Monde
-  Quellen: [BBC Europe (Großbritannien)](https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss) [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/07/far-right-afd-germany-saxony-anhalt-state-premier-vote) [Al Jazeera (Katar)](https://www.aljazeera.com/video/newsfeed/2026/12/9/thousands-protest-afds-historic-rise-to-power-in-german-state?traffic_source=rss) [France 24 (Frankreich)](https://www.france24.com/en/tv-shows/focus/20261207-germany-s-far-right-afd-party-seeks-to-end-church-asylum-in-saxony-anhalt) [Le Monde (en) (Frankreich)](https://www.lemonde.fr/en/international/article/2026/12/08/far-right-figure-elected-as-head-of-a-german-state-a-first-for-the-country-since-1945_6798782_4.html)
-- Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say – bestätigt von 4 unabhängigen Quellgruppen.
+    · Eigentümer: The Hindu – gehört Kasturi & Sons Limited und The Hindu Group
+  Quellen: [BBC Europe (Großbritannien)](https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss) [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/video/2026/dec/08/first-far-right-politician-elected-as-german-state-premier-since-nazi-era-video) [France 24 (Frankreich)](https://www.france24.com/en/europe/20261208-far-right-afd-on-brink-of-taking-power-in-east-german-state) [Le Monde (en) (Frankreich)](https://www.lemonde.fr/en/international/article/2026/12/09/german-far-right-appoints-all-male-cabinet-for-new-saxony-anhalt-government_6799201_4.html) [The Hindu (Indien)](https://www.thehindu.com/news/international/far-right-party-will-lead-german-state-for-first-time-since-nazi-era/article71791879.ece)
+- What can Germany's far-right AfD do with its new power in east? – bestätigt von 3 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: What can Germany's far-right AfD do with its new power in east?
+    · Deutsche Welle (en) – staatlich (Deutschland): Far-right AfD threatens to cut funding for 'modern-thinking' culture
+    · Wikipedia · CNN – gehört Warner Bros. Discovery: Ulrich Siegmund of the Alternative for Germany party is elected Minister-President of Saxony-Anhalt , becoming the first far-right…
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/far-right-afd-threatens-to-cut-funding-for-modern-thinking-culture/a-78071511?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · CNN](https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl)
+- Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end – bestätigt von 3 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end
+    · Deutsche Welle (en) – staatlich (Deutschland): How Russia's war against Ukraine is changing life in Kaliningrad
+    · NPR – gehört NPR: Putin boasts about Russia's position in Ukraine, nuclear arsenal in year-end news conference
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cxvg2mq375leo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/how-russia-s-war-against-ukraine-is-changing-life-in-kaliningrad/a-80183619?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference)
+- Colombian president says his helicopter was targeted in drone attack that killed woman – bestätigt von 3 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: Colombian president says his helicopter was targeted in drone attack that killed woman
+    · Deutsche Welle (en) – staatlich (Deutschland): Colombia president says he was targeted by drone strike
+    · Wikipedia · Reuters – gehört Thomson Reuters: One person is killed and another injured in an attempted drone attack on the helicopter of Colombian president Abelardo de la Espriella in…
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cmjwjg0w0d3jo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/colombia-president-says-he-was-targeted-by-drone-strike/a-80186004?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · Reuters](https://www.reuters.com/world/americas/colombia-president-says-he-was-target-attack-which-killed-one-person-2026-12-09)
+- Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say – bestätigt von 2 unabhängigen Quellgruppen.
     · BBC World – gehört BBC: Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say
-    · Deutsche Welle (en) – staatlich (Deutschland): Houthis hit Saudi Arabia's iconic Kingdom Tower, 13 injuries reported
-    · NPR – gehört NPR: Iran-backed Houthi rebels strike skyscraper in Saudi capital
-    · Wikipedia · Reuters – gehört Thomson Reuters: Yemen 's Houthis launch a missile attack on Kingdom Centre in Riyadh , Saudi Arabia , damaging the skyscraper and injuring 13 people.
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/houthis-hit-saudi-arabia-s-iconic-kingdom-tower-13-injuries-reported/a-80174459?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/09/nx-s1-6070451/houthi-strike-skyscraper-saudi-capital) [Wikipedia · Reuters](https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/)
-- TikTok first company to be fined under Australia's social media ban – bestätigt von 2 unabhängigen Quellgruppen.
-    · BBC World – gehört BBC: TikTok first company to be fined under Australia's social media ban
-    · Deutsche Welle (en) – staatlich (Deutschland): UK youth social media ban set to start in May
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/uk-youth-social-media-ban-set-to-start-in-may/a-80164039?maca=en-rss-en-all-1573-xml-mrss)
-- Airlines fliegen wegen Iran-Krieg 73 Millionen Kilometer Umweg – bestätigt von 2 unabhängigen Quellgruppen.
-    · Tagesschau – gehört ARD: Airlines fliegen wegen Iran-Krieg 73 Millionen Kilometer Umweg
-    · Deutsche Welle – staatlich (Deutschland): Luftfahrt: Irankrieg zwingt Airlines zu Millionen Extra-Kilometern
-  Quellen: [Tagesschau](https://www.tagesschau.de/wirtschaft/luftfahrt-umwege-irankrieg-100.html) [Deutsche Welle](https://www.dw.com/de/luftfahrt-irankrieg-zwingt-airlines-zu-millionen-extra-kilometern/a-80175716?maca=de-rss-de-all-1119-xml-mrss)
-- Iran in public shutdown over flu outbreak and gas shortages – bestätigt von 2 unabhängigen Quellgruppen.
-    · BBC World – gehört BBC: Iran in public shutdown over flu outbreak and gas shortages
-    · Deutsche Welle (en) – staatlich (Deutschland): Iran shuts down public facilities over fuel shortages, flu outbreak
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/iran-shuts-down-public-facilities-over-fuel-shortages-flu-outbreak/a-80176996?maca=en-rss-en-all-1573-xml-mrss)
-- Frühere Meldung vom 2026-11-30: „Spain's far right eyeing role in power for first time in 51 years“ – zu „Far right takes power in German state for first time since World War Two“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+    · Wikipedia · Reuters – gehört Thomson Reuters: The Houthis launch a missile attack on the Kingdom Centre skyscraper in Riyadh , Saudi Arabia , damaging it and injuring 13 people.
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss) [Wikipedia · Reuters](https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/)
+- Frühere Meldung vom 2026-12-08: „Far-right AfD on verge of governing first German state as vote for premier looms“ – zu „Germany's Merz heavily criticised as far-right AfD takes charge in eastern state“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.theguardian.com/world/2026/dec/07/far-right-afd-germany-saxony-anhalt-state-premier-vote)
+- Frühere Meldung vom 2026-11-30: „Spain's far right eyeing role in power for first time in 51 years“ – zu „What can Germany's far-right AfD do with its new power in east?“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
   Quellen: [frühere Meldung](https://www.bbc.co.uk/news/videos/c65y190jx9gqo?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-11-12: „New York building collapse kills at least two, officials say“ – zu „Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/c8zx964glvwxo?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-12-08: „What do Australian teenagers think of the social media ban one year on?“ – zu „TikTok first company to be fined under Australia's social media ban“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/videos/cwy7r1y5k0vvo?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-11-30: „Spain's far right eyeing role in power for first time in 51 years“ – zu „Far right takes power in German state for first time since World War Two“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/videos/c65y190jx9gqo?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-11-17: „The Gambian election commission approves President Adama Barrow 's candidacy for a third term in the December 5 presidential…“ – zu „What Barrow's third term means for Gambia“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.reuters.com/world/africa/gambia-clears-barrow-run-third-presidential-term-approves-eight-other-candidates-2026-11-16/)
+- Frühere Meldung vom 2026-11-17: „Landmark Crimea bridge hit as Russia reports biggest Ukrainian drone attack of war“ – zu „Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/cqp83nk673reo?at_medium=RSS&at_campaign=rss)
+- Frühere Meldung vom 2026-12-09: „Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say“ – zu „Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss)
+- Frühere Meldung vom 2026-11-13: „Ex-Nvidia CEO Jensen Huang summoned to testify before Congress about affair with alleged Chinese spy“ – zu „Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/videos/cmdx1r99kp9wo?at_medium=RSS&at_campaign=rss)
 
 ## 1. Firma – was lief
 
 - bildlehrer: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-18T13:56:48Z) – ist der Zeitplan aktiv?
 - clipautopilot: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-25T22:00:15Z) – ist der Zeitplan aktiv?
-- Clip-Scout: 13 Creator entdeckt, 14 geprüft: 1 erlaubt, 0 geduldet, 13 unklar, 0 gesperrt; 82 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen (Lauf 2026-12-09T11:38:28Z).
+- Clip-Scout: 13 Creator entdeckt, 14 geprüft: 1 erlaubt, 0 geduldet, 13 unklar, 0 gesperrt; 63 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen (Lauf 2026-12-10T03:17:01Z).
 - Hinweis von Clip-Scout: Entdeckung Aufruf-Suche: nicht erreichbar (RuntimeError: YouTube-Suche nicht lesbar)
 - Hinweis von Clip-Scout: Entdeckung YouTube-Trends: keine Daten erhalten
-- Ideen-Entwickler: 5 neue Ideen (llm) (Lauf 2026-12-08T16:50:36Z).
+- Ideen-Entwickler: 7 neue Ideen (llm) (Lauf 2026-12-09T19:04:00Z).
 - Lern-Analyst: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-10T15:13:17Z) – ist der Zeitplan aktiv?
 - Hinweis von Lern-Analyst: Noch keine Uploads in firma_daten/uploads.json – es gibt nichts auszuwerten (Erkundung).
 - Messung: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-09T14:43:23Z) – ist der Zeitplan aktiv?
 - Hinweis von Messung: Noch keine Post-Links (uploads.json / clip_radar.json clip_posts) – nichts zu messen.
-- News-Reporter: 60 Meldungen, davon 14 bestätigt (Lauf 2026-12-09T11:54:44Z).
+- News-Reporter: 60 Meldungen, davon 12 bestätigt (Lauf 2026-12-10T03:32:42Z).
 - Hinweis von News-Reporter: GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)
-- Putzmann: 129 entfernt (Lauf 2026-12-09T17:19:34Z).
-- recherche: 3 Themen, 10 Seiten gelesen, 5 bestätigte Aussagen (Lauf 2026-12-08T18:46:50Z).
+- Putzmann: 72 entfernt (Lauf 2026-12-10T18:53:19Z).
+- recherche: 3 Themen, 10 Seiten gelesen, 4 bestätigte Aussagen (Lauf 2026-12-09T21:21:30Z).
 - Trend-Scout: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-27T01:40:46Z) – ist der Zeitplan aktiv?
 - Hinweis von Trend-Scout: YouTube DE: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { "error": "invalid_grant", "error_description":…
 - Hinweis von Trend-Scout: YouTube US: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { "error": "invalid_grant", "error_description":…
-- vorrecherche: 35 Einträge (2 neu, 16 aktuell, 6 aufgeschoben) (Lauf 2026-12-09T16:10:58Z).
+- vorrecherche: 35 Einträge (1 neu, 18 aktuell, 8 aufgeschoben) (Lauf 2026-12-10T17:55:28Z).
 - Hinweis von vorrecherche: meiste-einwohner (10, de+en): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut
 - Hinweis von vorrecherche: groesste-laender (5, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut
-- Welt-Blick: 31 Themen, 0 nur im Ausland, 1 Verbindungen (Lauf 2026-12-09T11:45:53Z).
+- Welt-Blick: 22 Themen, 2 nur im Ausland, 2 Verbindungen (Lauf 2026-12-10T03:24:32Z).
+- Hinweis von Welt-Blick: Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)
+- Hinweis von Welt-Blick: GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)
 - Wissens-Sammler: 30 Quellen gelesen, 9 neue Regeln, 30 gesamt (Lauf 2026-12-07T16:08:43Z).
 - Wissens-Sammler: 9 neue Regeln gelernt.
 
 ## 2. Bestätigte Meldungen (≥ 2 unabhängige Betreiber)
 
-- Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say – bestätigt von 4 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); NPR – gehört NPR; Wikipedia · Reuters – gehört Thomson Reuters).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/houthis-hit-saudi-arabia-s-iconic-kingdom-tower-13-injuries-reported/a-80174459?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/09/nx-s1-6070451/houthi-strike-skyscraper-saudi-capital) [Wikipedia · Reuters](https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/)
-- TikTok first company to be fined under Australia's social media ban – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/uk-youth-social-media-ban-set-to-start-in-may/a-80164039?maca=en-rss-en-all-1573-xml-mrss)
-- Airlines fliegen wegen Iran-Krieg 73 Millionen Kilometer Umweg – bestätigt von 2 unabhängigen Quellgruppen (Tagesschau – gehört ARD; Deutsche Welle – staatlich (Deutschland)).
-  Quellen: [Tagesschau](https://www.tagesschau.de/wirtschaft/luftfahrt-umwege-irankrieg-100.html) [Deutsche Welle](https://www.dw.com/de/luftfahrt-irankrieg-zwingt-airlines-zu-millionen-extra-kilometern/a-80175716?maca=de-rss-de-all-1119-xml-mrss)
-- Iran in public shutdown over flu outbreak and gas shortages – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/iran-shuts-down-public-facilities-over-fuel-shortages-flu-outbreak/a-80176996?maca=en-rss-en-all-1573-xml-mrss)
-- Angriff der Huthi-Miliz auf Riad: Kingdom-Tower-Wolkenkratzer getroffen – bestätigt von 2 unabhängigen Quellgruppen (Tagesschau – gehört ARD; Deutsche Welle – staatlich (Deutschland)).
-  Quellen: [Tagesschau](https://www.tagesschau.de/ausland/asien/riad-wolkenkratzer-102.html) [Deutsche Welle](https://www.dw.com/de/news-kompakt-13-verletzte-durch-huthi-angriff-auf-riad/a-80175288?maca=de-rss-de-all-1119-xml-mrss)
-- How AfD's Ulrich Siegmund made history in Germany after election win – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/who-is-ulrich-siegmund-germany-s-first-afd-premier/a-80164823?maca=en-rss-en-all-1573-xml-mrss)
+- What can Germany's far-right AfD do with its new power in east? – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · CNN – gehört Warner Bros. Discovery).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/far-right-afd-threatens-to-cut-funding-for-modern-thinking-culture/a-78071511?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · CNN](https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl)
+- Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); NPR – gehört NPR).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cxvg2mq375leo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/how-russia-s-war-against-ukraine-is-changing-life-in-kaliningrad/a-80183619?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference)
+- Colombian president says his helicopter was targeted in drone attack that killed woman – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · Reuters – gehört Thomson Reuters).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cmjwjg0w0d3jo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/colombia-president-says-he-was-targeted-by-drone-strike/a-80186004?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · Reuters](https://www.reuters.com/world/americas/colombia-president-says-he-was-target-attack-which-killed-one-person-2026-12-09)
+- Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Wikipedia · Reuters – gehört Thomson Reuters).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss) [Wikipedia · Reuters](https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/)
+- UK bans visas for Eritrean nationals over refused migrant returns – bestätigt von 2 unabhängigen Quellgruppen (Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · BBC News – gehört BBC).
+  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/uk-bans-visas-for-eritrean-nationals-over-refused-migrant-returns/a-80190653?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · BBC News](https://www.bbc.co.uk/news/articles/cw772ynrdl03o)
+- Markus Reher, RBB, zur ersten Ministerpräsidentenkonferenz mit der AfD – bestätigt von 2 unabhängigen Quellgruppen (Tagesschau – gehört ARD; Deutsche Welle – staatlich (Deutschland)).
+  Quellen: [Tagesschau](https://www.tagesschau.de/video/video-1698958.html) [Deutsche Welle](https://www.dw.com/de/die-wahl-des-ersten-afd-ministerpräsidenten-besorgt-jüdinnen-und-juden/a-80180300?maca=de-rss-de-all-1119-xml-mrss)
 
 ## 3. Deutschland von außen
 
-- Übereinstimmend in 4 Ländern (Frankreich, Großbritannien, Indien, Katar): Far right takes power in German state for first time since World War Two Hinweis: Al Jazeera, France 24 ist staatsnah getragen. Quellen: BBC Europe – gehört BBC; Guardian Germany – gehört Guardian Media Group; Al Jazeera – staatlich (Katar); France 24 – staatlich (Frankreich); Le Monde (en) – gehört Groupe Le Monde.
-  Quellen: [BBC Europe (Großbritannien)](https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss) [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/07/far-right-afd-germany-saxony-anhalt-state-premier-vote) [Al Jazeera (Katar)](https://www.aljazeera.com/video/newsfeed/2026/12/9/thousands-protest-afds-historic-rise-to-power-in-german-state?traffic_source=rss) [France 24 (Frankreich)](https://www.france24.com/en/tv-shows/focus/20261207-germany-s-far-right-afd-party-seeks-to-end-church-asylum-in-saxony-anhalt) [Le Monde (en) (Frankreich)](https://www.lemonde.fr/en/international/article/2026/12/08/far-right-figure-elected-as-head-of-a-german-state-a-first-for-the-country-since-1945_6798782_4.html)
-- Ausland (Österreich): "America's Got Talent" bekommt deutschen Ableger auf Netflix Quellen: Der Standard – gehört Oscar Bronner.
-  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353271/americas-got-talent-bekommt-deutschen-ableger-auf-netflix?ref=rss)
-- Ausland (Österreich): Nach Wahl des ersten AfD-Ministerpräsidenten: Panik oder Depression helfen nicht weiter Quellen: Der Standard – gehört Oscar Bronner.
-  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353257/sachsen-anhalt-214sterreichs-regierungsspitze-besorgt?ref=rss)
-- Ausland (Schweiz): LIVE-TICKER - «Ich verstehe mich als Brückenbauer», sagt der neue SVP-Bundesrat Marco Chiesa +++ Ignazio Cassis ist der neue Bundespräsident Quellen: NZZ – gehört NZZ-Mediengruppe.
-  Quellen: [NZZ (Schweiz)](https://www.nzz.ch/schweiz/marco-chiesa-der-sonnige-tessiner-mit-politischem-geschick-ld.10085438)
-- Ausland (Österreich): Prinz William schenkte Freibier beim German Christmas Market aus Quellen: Der Standard – gehört Oscar Bronner.
-  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353242/prinz-william-schenkte-freibier-beim-german-christmas-market-aus?ref=rss)
-- Ausland (Spain): ¿ Quién rompió el cordón sanitario contra Alternativa para Alemania : la CDU o la extrema izquierda ? Quellen: libertaddigital.com – gehört Libertad Digital, S.A..
-  Quellen: [libertaddigital.com (Spain)](https://www.libertaddigital.com/internacional/europa/2026-12-09/quien-rompio-el-cordon-sanitario-contra-alternativa-para-alemania-la-cdu-o-la-extrema-izquierda-7503130/)
-- Ausland (Italy): Germania | il terremoto della Sassonia - Anhalt e il fallimento del muro di fuoco anti - Afd Quellen: zazoom.it – Eigentümer unbekannt.
-  Quellen: [zazoom.it (Italy)](https://www.zazoom.it/2026-12-09/lafd-governa-in-sassonia-anhalt-e-in-germania-si-rompe-un-altro-argine/20032022/)
-- Ausland (Turkey): Alman otomotiv devi Volkswagede yeni işten çıkarma dalgası Quellen: haberturk.com – gehört Ciner Medya Grubu.
-  Quellen: [haberturk.com (Turkey)](https://www.haberturk.com/ekonomi/alman-otomotiv-devi-volkswage-de-yeni-isten-cikarma-dalgasi-3933434)
+- Übereinstimmend in 3 Ländern (Frankreich, Großbritannien, Indien): Germany's Merz heavily criticised as far-right AfD takes charge in eastern state Hinweis: France 24 ist staatsnah getragen. Quellen: BBC Europe – gehört BBC; Guardian Germany – gehört Guardian Media Group; France 24 – staatlich (Frankreich); Le Monde (en) – gehört Groupe Le Monde; The Hindu – gehört Kasturi & Sons Limited und The Hindu Group.
+  Quellen: [BBC Europe (Großbritannien)](https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss) [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/video/2026/dec/08/first-far-right-politician-elected-as-german-state-premier-since-nazi-era-video) [France 24 (Frankreich)](https://www.france24.com/en/europe/20261208-far-right-afd-on-brink-of-taking-power-in-east-german-state) [Le Monde (en) (Frankreich)](https://www.lemonde.fr/en/international/article/2026/12/09/german-far-right-appoints-all-male-cabinet-for-new-saxony-anhalt-government_6799201_4.html) [The Hindu (Indien)](https://www.thehindu.com/news/international/far-right-party-will-lead-german-state-for-first-time-since-nazi-era/article71791879.ece)
+- Nur im Ausland gefunden (2 Betreiber: Schweiz, Österreich): DER ANDERE BLICK - Der erste AfD-Ministerpräsident bringt Deutschlands Regierung näher an den Abgrund – in den ausgewerteten deutschen Medien keine passende Meldung. Quellen: NZZ – gehört NZZ-Mediengruppe; Der Standard – gehört Oscar Bronner.
+  Quellen: [NZZ (Schweiz)](https://www.nzz.ch/der-andere-blick/der-erste-afd-ministerpraesident-bringt-deutschlands-regierung-naeher-an-den-abgrund-ld.10087776) [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353144/wegen-afd-regierung-deutsche-innenminister-schneiden-sachsen-anhalt-von-sensiblen-infos-ab?ref=rss)
+- Nur im Ausland gefunden (2 Betreiber: Großbritannien): How AfD's Ulrich Siegmund made history in Germany after election win – in den ausgewerteten deutschen Medien keine passende Meldung. Quellen: BBC Europe – gehört BBC; Guardian Germany – gehört Guardian Media Group.
+  Quellen: [BBC Europe (Großbritannien)](https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss) [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/09/whos-who-in-the-all-male-afd-cabinet-appointed-by-ulrich-siegmund-in-saxony-anhalt)
+- Ausland (Österreich): Kanzler Stocker zu Reformen: "Wenn wir das umsetzen, ist es ein großer Wurf" Quellen: Der Standard – gehört Oscar Bronner.
+  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353394/kanzler-stocker-zu-reformen-wenn-wir-das-umsetzen-ist-es-ein-grosser-wurf?ref=rss)
+- Ausland (Spanien): El final de la promesa fundacional de la nueva Alemania Quellen: El País – gehört PRISA.
+  Quellen: [El País (Spanien)](https://elpais.com/videos/2026-12-09/el-final-de-la-promesa-fundacional-de-la-nueva-alemania.html)
+- Ausland (Großbritannien): Merz furiously denies own party helped AfD seize power in Saxony-Anhalt Quellen: Guardian Germany – gehört Guardian Media Group.
+  Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/09/germany-friedrich-merz-afd-saxony-anhalt)
+- Ausland (Großbritannien): Farage says he would speak to Germany’s AfD – and Burnham should too Quellen: Guardian Germany – gehört Guardian Media Group.
+  Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/politics/2026/dec/09/nigel-farage-germany-far-right-afd-andy-burnham)
+- Ausland (Großbritannien): Inge Bash obituary Quellen: Guardian Germany – gehört Guardian Media Group.
+  Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/09/inge-bash-obituary)
 
 ## 4. Belegte Verbindungen (Wikidata)
 
+- Ulrich Siegmund – laut Wikidata Amt: Mitglied des Landtages Sachsen-Anhalt (kein Enddatum eingetragen – ob noch aktuell, ist offen); Amt: Mitglied des Kreistages (kein Enddatum eingetragen – ob noch aktuell, ist offen); Amt: Ministerpräsident Sachsen-Anhalts (kein Enddatum eingetragen – ob noch aktuell, ist offen); Partei: Alternative für Deutschland (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „How AfD's Ulrich Siegmund made history in Germany after election win“.
+  Quellen: [Ulrich Siegmund (Wikidata)](https://www.wikidata.org/wiki/Q23565989) [Mitglied des Landtages Sachsen-Anhalt](https://www.wikidata.org/wiki/Q18559580) [Mitglied des Kreistages](https://www.wikidata.org/wiki/Q108563985) [Ministerpräsident Sachsen-Anhalts](https://www.wikidata.org/wiki/Q30968305) [Alternative für Deutschland](https://www.wikidata.org/wiki/Q6721203)
 - Katja Hoyer – laut Wikidata Arbeitgeber: King’s College London (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „Why Germany’s past makes this AfD breakthrough a shocking moment | Katja Hoyer“.
   Quellen: [Katja Hoyer (Wikidata)](https://www.wikidata.org/wiki/Q119714023) [King’s College London](https://www.wikidata.org/wiki/Q245247)
 
 ## 5. Offene Fragen (nicht belegt, nur Fragen)
 
-- OFFENE FRAGE (unbelegt): Wird „Liveblog Sachsen-Anhalt: ++ Grüne machen Bundeskanzler Merz Vorwürfe ++“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
-  Quellen: [Tagesschau](https://www.tagesschau.de/newsticker/liveblog-wahl-ministerpraesident-sachsen-anhalt-102.html)
-- OFFENE FRAGE (unbelegt): Wird „Schwacher Konsum belastet TUI-Ergebnis“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
-  Quellen: [Tagesschau](https://www.tagesschau.de/wirtschaft/unternehmen/reisen-tourismus-tui-konsum-100.html)
+- OFFENE FRAGE (unbelegt): Warum berichten 2 ausländische Betreiber über „DER ANDERE BLICK - Der erste AfD-Ministerpräsident bringt Deutschlands Regierung näher an den Abgrund“, während in den ausgewerteten deutschen Medien keine passende Meldung auftaucht? Eine Erklärung ist nicht belegt.
+  Quellen: [NZZ](https://www.nzz.ch/der-andere-blick/der-erste-afd-ministerpraesident-bringt-deutschlands-regierung-naeher-an-den-abgrund-ld.10087776) [Der Standard](https://www.derstandard.at/story/3000000353144/wegen-afd-regierung-deutsche-innenminister-schneiden-sachsen-anhalt-von-sensiblen-infos-ab?ref=rss)
+- OFFENE FRAGE (unbelegt): Warum berichten 2 ausländische Betreiber über „How AfD's Ulrich Siegmund made history in Germany after election win“, während in den ausgewerteten deutschen Medien keine passende Meldung auftaucht? Eine Erklärung ist nicht belegt.
+  Quellen: [BBC Europe](https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss) [Guardian Germany](https://www.theguardian.com/world/2026/dec/09/whos-who-in-the-all-male-afd-cabinet-appointed-by-ulrich-siegmund-in-saxony-anhalt)
+- OFFENE FRAGE (unbelegt): Wird „Trump will Zollpause mit China verlängern - weitere Gespräche geplant“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
+  Quellen: [Tagesschau](https://www.tagesschau.de/wirtschaft/weltwirtschaft/usa-china-zollstreit-pause-trump-100.html)
+- OFFENE FRAGE (unbelegt): Wird „"Zukunftspaket": Mercedes-Beschäftigte stimmen Lohnverzicht zu“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
+  Quellen: [Tagesschau](https://www.tagesschau.de/wirtschaft/arbeitsmarkt/mercedes-gewerkschaft-tarifeinigung-100.html)
 
 ## 6. Clip-Team (nur Belegtes)
 
-- Im Hype (Top 10 von 13 entdeckten Creatorn): 1. MontanaBlack (twitch, 0 Aufrufe/Stunde, Erlaubnis offen) · 2. Trymacs (twitch, 46 Aufrufe/Stunde, Erlaubnis offen) · 3. Papaplatte (twitch, 38 Aufrufe/Stunde, Erlaubnis offen) · 4. Knossi (twitch, Erlaubnis offen) · 5. HandOfBlood (twitch, 0 Aufrufe/Stunde, Erlaubnis offen) · 6. Reved (twitch, Erlaubnis offen) · 7. Gronkh (twitch, Erlaubnis offen) · 8. EliasN97 (twitch, 22 Aufrufe/Stunde, Erlaubnis offen) · 9. Stegi (twitch, Erlaubnis offen) · 10. Rewinside (twitch, 9 Aufrufe/Stunde, Erlaubnis offen)
+- Im Hype (Top 10 von 13 entdeckten Creatorn): 1. MontanaBlack (twitch, 1 Aufrufe/Stunde, Erlaubnis offen) · 2. Trymacs (twitch, 44 Aufrufe/Stunde, Erlaubnis offen) · 3. Papaplatte (twitch, 1 Aufrufe/Stunde, Erlaubnis offen) · 4. Knossi (twitch, Erlaubnis offen) · 5. HandOfBlood (twitch, 1 Aufrufe/Stunde, Erlaubnis offen) · 6. Reved (twitch, Erlaubnis offen) · 7. Gronkh (twitch, Erlaubnis offen) · 8. EliasN97 (twitch, 2 Aufrufe/Stunde, Erlaubnis offen) · 9. Stegi (twitch, Erlaubnis offen) · 10. Rewinside (twitch, 15 Aufrufe/Stunde, Erlaubnis offen)
   Quellen: [MontanaBlack](https://www.twitch.tv/montanablack88) [Trymacs](https://www.twitch.tv/trymacs) [Papaplatte](https://www.twitch.tv/papaplatte) [Knossi](https://www.twitch.tv/knossi) [HandOfBlood](https://www.twitch.tv/handofblood)
 - Im Hype, Erlaubnis offen: MontanaBlack – Bekannter deutschsprachiger Creator (Grundliste).
   Quellen: [Quelle](https://www.twitch.tv/montanablack88)
