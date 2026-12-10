@@ -1,14 +1,13 @@
 {
- "erzeugt": "2026-12-09T16:10:58Z",
+ "erzeugt": "2026-12-10T17:55:28Z",
  "hinweise": [
   "meiste-einwohner (10, de+en): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
   "groesste-laender (5, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
-  "groesste-seen (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
-  "groesste-seen (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
-  "groesste-seen (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
-  "groesste-seen (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
+  "groesste-seen (10): RuntimeError: Keine Daten gefunden",
+  "groesste-seen (5): RuntimeError: Keine Daten gefunden",
+  "groesste-seen (5): RuntimeError: Keine Daten gefunden",
   "groesste-laender (10, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
-  "groesste-laender (10, de+en): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
+  "groesste-laender (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
   "groesste-laender (5, de+en): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
   "meiste-einwohner (10, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
   "hoechste-berge (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
@@ -21,10 +20,10 @@
   "hoechste-wasserfaelle (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt"
  ],
  "vorgaben": 36,
- "neu": 2,
- "behalten": 12,
- "aufgeschoben": 6,
- "aktuell": 16,
+ "neu": 1,
+ "behalten": 9,
+ "aufgeschoben": 8,
+ "aktuell": 18,
  "entfernt": 0,
  "eintraege": [
   {
@@ -90,13 +89,13 @@
    "sprachen": [
     "de"
    ],
-   "stand": "2026-11-09T18:26:52Z",
+   "stand": "2026-12-10T17:28:32Z",
    "status": {
     "bestätigt": 8,
     "korrigiert": 1,
     "widersprüchlich": 1
    },
-   "bytes": 21299
+   "bytes": 21369
   },
   {
    "schluessel": "304ff7c4e0dfc9e19edf",
@@ -521,5 +520,5 @@
    "bytes": 10040
   }
  ],
- "bytes": 555932
+ "bytes": 556002
 }
