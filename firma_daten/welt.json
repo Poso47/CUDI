@@ -1,40 +1,42 @@
 {
- "erzeugt": "2026-12-09T11:45:53Z",
- "anzahl": 31,
- "nur_ausland": 0,
- "hinweise": [],
+ "erzeugt": "2026-12-10T03:24:32Z",
+ "anzahl": 22,
+ "nur_ausland": 2,
+ "hinweise": [
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Far right takes power in German state for first time since World War Two",
-   "kurz": "Germany's chancellor warns of a \"profound turning-point\" after the AfD's Ulrich Siegmund becomes leader of Saxony-Anhalt.",
-   "link": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
+   "titel": "Germany's Merz heavily criticised as far-right AfD takes charge in eastern state",
+   "kurz": "Opponents have accused Merz of a failure of leadership after the AfD won a vote to take control of Saxony-Anhalt.",
+   "link": "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss",
    "sprache": "en",
-   "zeit": "2026-12-09T11:10:49+01:00",
-   "ausland_quellen": 6,
+   "zeit": "2026-12-10T03:20:50+01:00",
+   "ausland_quellen": 5,
    "laender": [
     "Frankreich",
     "Großbritannien",
-    "Indien",
-    "Katar"
+    "Indien"
    ],
    "laender_einig": [
     "Frankreich",
     "Großbritannien",
-    "Indien",
-    "Katar"
+    "Indien"
    ],
    "bestaetigt_laender": true,
-   "beteiligte_laender": [],
+   "beteiligte_laender": [
+    "Ukraine"
+   ],
    "zusammenfassung": [
-    "BBC Europe (Großbritannien): Far right takes power in German state for first time since World War Two",
-    "Guardian Germany (Großbritannien): Far-right AfD on verge of governing first German state as vote for premier looms",
-    "Al Jazeera (Katar): Thousands protest AfD’s historic rise to power in German state",
-    "France 24 (Frankreich): Germany's far-right AfD party seeks to end church asylum in Saxony-Anhalt",
-    "Le Monde (en) (Frankreich): Far-right figure elected as head of a German state, a first for the country since 1945"
+    "BBC Europe (Großbritannien): Germany's Merz heavily criticised as far-right AfD takes charge in eastern state",
+    "Guardian Germany (Großbritannien): First far-right politician elected as German state premier since Nazi era – video",
+    "France 24 (Frankreich): Germany’s Siegmund elected first far-right premier in eastern state since WWII",
+    "Le Monde (en) (Frankreich): German far right appoints all-male cabinet for new Saxony-Anhalt government",
+    "The Hindu (Indien): Far-right party will lead German State for first time since Nazi era"
    ],
    "staatsnah": [
-    "Al Jazeera",
     "France 24"
    ],
    "deutsch_quellen": [
@@ -42,20 +44,10 @@
      "quelle": "Tagesschau",
      "titel": "Ron Dekel, Jüdische Studierendenunion Deutschland, zum Protest gegen die Wahl von Siegmund",
      "link": "https://www.tagesschau.de/tagesthemen/video-1697984.html"
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Merz: Erster AfD-Ministerpräsident ist \"tiefe Zäsur\" für Deutschland",
-     "link": "https://www.dw.com/de/merz-erster-afd-ministerpräsident-ist-tiefe-zäsur-für-deutschland/a-80170005?maca=de-rss-de-all-1119-xml-mrss"
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Erstmals seit 1945: Extrem rechter AfD-Ministerpräsident gewählt",
-     "link": "https://www.dw.com/de/erstmals-seit-1945-extrem-rechter-afd-ministerpräsident-gewählt/a-80167624?maca=de-rss-de-all-1119-xml-mrss"
     }
    ],
    "nur_ausland": false,
-   "unabhaengig_n": 6,
+   "unabhaengig_n": 5,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -64,8 +56,8 @@
      "land": "Großbritannien",
      "art": "öffentlich-rechtlich",
      "beteiligt": false,
-     "titel": "Far right takes power in German state for first time since World War Two",
-     "link": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
+     "titel": "Germany's Merz heavily criticised as far-right AfD takes charge in eastern state",
+     "link": "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "zaehlt_nicht": ""
     },
@@ -74,19 +66,9 @@
      "land": "Großbritannien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Far-right AfD on verge of governing first German state as vote for premier looms",
-     "link": "https://www.theguardian.com/world/2026/dec/07/far-right-afd-germany-saxony-anhalt-state-premier-vote",
+     "titel": "First far-right politician elected as German state premier since Nazi era – video",
+     "link": "https://www.theguardian.com/world/video/2026/dec/08/first-far-right-politician-elected-as-german-state-premier-since-nazi-era-video",
      "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Al Jazeera",
-     "land": "Katar",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Thousands protest AfD’s historic rise to power in German state",
-     "link": "https://www.aljazeera.com/video/newsfeed/2026/12/9/thousands-protest-afds-historic-rise-to-power-in-german-state?traffic_source=rss",
-     "eigentuemer": "staatlich (Katar)",
      "zaehlt_nicht": ""
     },
     {
@@ -94,8 +76,8 @@
      "land": "Frankreich",
      "art": "staatsnah",
      "beteiligt": false,
-     "titel": "Germany's far-right AfD party seeks to end church asylum in Saxony-Anhalt",
-     "link": "https://www.france24.com/en/tv-shows/focus/20261207-germany-s-far-right-afd-party-seeks-to-end-church-asylum-in-saxony-anhalt",
+     "titel": "Germany’s Siegmund elected first far-right premier in eastern state since WWII",
+     "link": "https://www.france24.com/en/europe/20261208-far-right-afd-on-brink-of-taking-power-in-east-german-state",
      "eigentuemer": "staatlich (Frankreich)",
      "zaehlt_nicht": ""
     },
@@ -104,109 +86,48 @@
      "land": "Frankreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Far-right figure elected as head of a German state, a first for the country since 1945",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/08/far-right-figure-elected-as-head-of-a-german-state-a-first-for-the-country-since-1945_6798782_4.html",
+     "titel": "German far right appoints all-male cabinet for new Saxony-Anhalt government",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/09/german-far-right-appoints-all-male-cabinet-for-new-saxony-anhalt-government_6799201_4.html",
      "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"America's Got Talent\" bekommt deutschen Ableger auf Netflix",
-   "kurz": "Suche nach Teilnehmenden für \"Germany's Got Talent\" läuft, Auftritte aus Bereichen wie Gesang, Tanz, Comedy, Akrobatik, Magie und Performance gesucht",
-   "link": "https://www.derstandard.at/story/3000000353271/americas-got-talent-bekommt-deutschen-ableger-auf-netflix?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-09T10:35:34Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): \"America's Got Talent\" bekommt deutschen Ableger auf Netflix"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
+    },
     {
-     "quelle": "Der Standard",
-     "land": "Österreich",
+     "quelle": "The Hindu",
+     "land": "Indien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "\"America's Got Talent\" bekommt deutschen Ableger auf Netflix",
-     "link": "https://www.derstandard.at/story/3000000353271/americas-got-talent-bekommt-deutschen-ableger-auf-netflix?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
+     "titel": "Far-right party will lead German State for first time since Nazi era",
+     "link": "https://www.thehindu.com/news/international/far-right-party-will-lead-german-state-for-first-time-since-nazi-era/article71791879.ece",
+     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Nach Wahl des ersten AfD-Ministerpräsidenten: Panik oder Depression helfen nicht weiter",
-   "kurz": "Diese Zäsur für Deutschland ist keine gute – daher muss die Regierungsarbeit von Ulrich Siegmund genau kontrolliert werden",
-   "link": "https://www.derstandard.at/story/3000000353130/nach-wahl-des-ersten-afd-ministerpraesidenten-panik-oder-depression-helfen-nicht-weiter?ref=rss",
+   "titel": "DER ANDERE BLICK - Der erste AfD-Ministerpräsident bringt Deutschlands Regierung näher an den Abgrund",
+   "kurz": "In Berlin droht der demokratische Lockdown. Die Wahl von Ulrich Siegmund verstärkt die Unruhe in der Koalition von Union und SPD, denn die Genossen wittern…",
+   "link": "https://www.nzz.ch/der-andere-blick/der-erste-afd-ministerpraesident-bringt-deutschlands-regierung-naeher-an-den-abgrund-ld.10087776",
    "sprache": "de",
-   "zeit": "2026-12-09T10:27:16Z",
-   "ausland_quellen": 1,
+   "zeit": "2026-12-09T17:36:26Z",
+   "ausland_quellen": 2,
    "laender": [
+    "Schweiz",
     "Österreich"
    ],
    "laender_einig": [
+    "Schweiz",
     "Österreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Österreichs Regierungsspitze zeigt sich nach Wahl des ersten AfD-Ministerpräsidenten besorgt"
+    "NZZ (Schweiz): DER ANDERE BLICK - Der erste AfD-Ministerpräsident bringt Deutschlands Regierung näher an den Abgrund",
+    "Der Standard (Österreich): Wegen AfD-Regierung: Deutsche Innenminister schneiden Sachsen-Anhalt von sensiblen Infos ab"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Österreichs Regierungsspitze zeigt sich nach Wahl des ersten AfD-Ministerpräsidenten besorgt",
-     "link": "https://www.derstandard.at/story/3000000353257/sachsen-anhalt-214sterreichs-regierungsspitze-besorgt?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "LIVE-TICKER - «Ich verstehe mich als Brückenbauer», sagt der neue SVP-Bundesrat Marco Chiesa +++ Ignazio Cassis ist der neue Bundespräsident",
-   "kurz": "Im dritten Wahlgang wählt das Parlament den Tessiner Ständerat Marco Chiesa mit 132 Stimmen in die Landesregierung. Für das absolute Mehr waren 123 Stimmen…",
-   "link": "https://www.nzz.ch/schweiz/svp-bundesratswahl-im-liveticker-wer-ersetzt-guy-parmelin-ld.10085216",
-   "sprache": "de",
-   "zeit": "2026-12-09T10:25:43Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Marco Chiesa: der sonnige Tessiner mit politischem Geschick"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
+   "nur_ausland": true,
+   "unabhaengig_n": 2,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -215,19 +136,77 @@
      "land": "Schweiz",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Marco Chiesa: der sonnige Tessiner mit politischem Geschick",
-     "link": "https://www.nzz.ch/schweiz/marco-chiesa-der-sonnige-tessiner-mit-politischem-geschick-ld.10085438",
+     "titel": "DER ANDERE BLICK - Der erste AfD-Ministerpräsident bringt Deutschlands Regierung näher an den Abgrund",
+     "link": "https://www.nzz.ch/der-andere-blick/der-erste-afd-ministerpraesident-bringt-deutschlands-regierung-naeher-an-den-abgrund-ld.10087776",
      "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Wegen AfD-Regierung: Deutsche Innenminister schneiden Sachsen-Anhalt von sensiblen Infos ab",
+     "link": "https://www.derstandard.at/story/3000000353144/wegen-afd-regierung-deutsche-innenminister-schneiden-sachsen-anhalt-von-sensiblen-infos-ab?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Prinz William schenkte Freibier beim German Christmas Market aus",
-   "kurz": "Der britische Thronfolger zapfte das Bier mit einer idealen Schaumkrone",
-   "link": "https://www.derstandard.at/story/3000000353242/prinz-william-schenkte-freibier-beim-german-christmas-market-aus?ref=rss",
+   "titel": "How AfD's Ulrich Siegmund made history in Germany after election win",
+   "kurz": "The former air freshener salesman became the first state premier from a far-right party in the country's post-war era.",
+   "link": "https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss",
+   "sprache": "en",
+   "zeit": "2026-12-09T18:14:40Z",
+   "ausland_quellen": 2,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "BBC Europe (Großbritannien): How AfD's Ulrich Siegmund made history in Germany after election win",
+    "Guardian Germany (Großbritannien): Who’s who in the all-male AfD cabinet appointed by Ulrich Siegmund in Saxony-Anhalt?"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC Europe",
+     "land": "Großbritannien",
+     "art": "öffentlich-rechtlich",
+     "beteiligt": false,
+     "titel": "How AfD's Ulrich Siegmund made history in Germany after election win",
+     "link": "https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Who’s who in the all-male AfD cabinet appointed by Ulrich Siegmund in Saxony-Anhalt?",
+     "link": "https://www.theguardian.com/world/2026/dec/09/whos-who-in-the-all-male-afd-cabinet-appointed-by-ulrich-siegmund-in-saxony-anhalt",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kanzler Stocker zu Reformen: \"Wenn wir das umsetzen, ist es ein großer Wurf\"",
+   "kurz": "Der Bundeskanzler verteidigte in der ZIB-2 im ORF seine Reformen und den \"Herbst der Ergebnisse\"",
+   "link": "https://www.derstandard.at/story/3000000353394/kanzler-stocker-zu-reformen-wenn-wir-das-umsetzen-ist-es-ein-grosser-wurf?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-09T09:28:08Z",
+   "zeit": "2026-12-09T21:41:20Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
@@ -238,7 +217,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Prinz William schenkte Freibier beim German Christmas Market aus"
+    "Der Standard (Österreich): Kanzler Stocker zu Reformen: \"Wenn wir das umsetzen, ist es ein großer Wurf\""
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -252,278 +231,19 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Prinz William schenkte Freibier beim German Christmas Market aus",
-     "link": "https://www.derstandard.at/story/3000000353242/prinz-william-schenkte-freibier-beim-german-christmas-market-aus?ref=rss",
+     "titel": "Kanzler Stocker zu Reformen: \"Wenn wir das umsetzen, ist es ein großer Wurf\"",
+     "link": "https://www.derstandard.at/story/3000000353394/kanzler-stocker-zu-reformen-wenn-wir-das-umsetzen-ist-es-ein-grosser-wurf?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "¿ Quién rompió el cordón sanitario contra Alternativa para Alemania : la CDU o la extrema izquierda ?",
-   "kurz": "",
-   "link": "https://www.libertaddigital.com/internacional/europa/2026-12-09/quien-rompio-el-cordon-sanitario-contra-alternativa-para-alemania-la-cdu-o-la-extrema-izquierda-7503130/",
+   "titel": "El final de la promesa fundacional de la nueva Alemania",
+   "kurz": "El país ha roto con el mito fundacional de que la extrema derecha nunca volvería a gobernar el país después de la derrota de los nazis, la vuelta a la…",
+   "link": "https://elpais.com/videos/2026-12-09/el-final-de-la-promesa-fundacional-de-la-nueva-alemania.html",
    "sprache": "es",
-   "zeit": "2026-12-09T06:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spain"
-   ],
-   "laender_einig": [
-    "Spain"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "libertaddigital.com (Spain): ¿ Quién rompió el cordón sanitario contra Alternativa para Alemania : la CDU o la extrema izquierda ?"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "libertaddigital.com",
-     "land": "Spain",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "¿ Quién rompió el cordón sanitario contra Alternativa para Alemania : la CDU o la extrema izquierda ?",
-     "link": "https://www.libertaddigital.com/internacional/europa/2026-12-09/quien-rompio-el-cordon-sanitario-contra-alternativa-para-alemania-la-cdu-o-la-extrema-izquierda-7503130/",
-     "eigentuemer": "gehört Libertad Digital, S.A.",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germania | il terremoto della Sassonia - Anhalt e il fallimento del muro di fuoco anti - Afd",
-   "kurz": "",
-   "link": "https://www.zazoom.it/2026-12-09/germania-il-terremoto-della-sassonia-anhalt-e-il-fallimento-del-muro-di-fuoco-anti-afd/20032020/",
-   "sprache": "it",
-   "zeit": "2026-12-09T06:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Italy"
-   ],
-   "laender_einig": [
-    "Italy"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "zazoom.it (Italy): LAfD governa in Sassonia - Anhalt e in Germania si rompe un altro argine"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "zazoom.it",
-     "land": "Italy",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "LAfD governa in Sassonia - Anhalt e in Germania si rompe un altro argine",
-     "link": "https://www.zazoom.it/2026-12-09/lafd-governa-in-sassonia-anhalt-e-in-germania-si-rompe-un-altro-argine/20032022/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Alman otomotiv devi Volkswagede yeni işten çıkarma dalgası",
-   "kurz": "",
-   "link": "https://www.haberturk.com/ekonomi/alman-otomotiv-devi-volkswage-de-yeni-isten-cikarma-dalgasi-3933434",
-   "sprache": "tr",
-   "zeit": "2026-12-09T06:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Turkey"
-   ],
-   "laender_einig": [
-    "Turkey"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "haberturk.com (Turkey): Alman otomotiv devi Volkswagede yeni işten çıkarma dalgası"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "haberturk.com",
-     "land": "Turkey",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Alman otomotiv devi Volkswagede yeni işten çıkarma dalgası",
-     "link": "https://www.haberturk.com/ekonomi/alman-otomotiv-devi-volkswage-de-yeni-isten-cikarma-dalgasi-3933434",
-     "eigentuemer": "gehört Ciner Medya Grubu",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Il calvario di Bellabarba nei campi nazisti Germania condannata a risarcire la figlia",
-   "kurz": "",
-   "link": "https://www.zazoom.it/2026-12-09/il-calvario-di-bellabarba-nei-campi-nazisti-germania-condannata-a-risarcire-la-figlia/20032032/",
-   "sprache": "it",
-   "zeit": "2026-12-09T06:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Italy"
-   ],
-   "laender_einig": [
-    "Italy"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "zazoom.it (Italy): Il calvario di Bellabarba nei campi nazisti Germania condannata a risarcire la figlia"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "zazoom.it",
-     "land": "Italy",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Il calvario di Bellabarba nei campi nazisti Germania condannata a risarcire la figlia",
-     "link": "https://www.zazoom.it/2026-12-09/il-calvario-di-bellabarba-nei-campi-nazisti-germania-condannata-a-risarcire-la-figlia/20032032/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "La ultraderecha alemana de AfD encabeza el primer Gobierno regional desde 1945",
-   "kurz": "",
-   "link": "https://www.eldiadecordoba.es/mundo/ultraderecha-alemana-afd-fracasa-primer_0_2008686137.html",
-   "sprache": "es",
-   "zeit": "2026-12-09T06:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spain"
-   ],
-   "laender_einig": [
-    "Spain"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "eldiadecordoba.es (Spain): La ultraderecha alemana de AfD encabeza el primer Gobierno regional desde 1945"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "eldiadecordoba.es",
-     "land": "Spain",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "La ultraderecha alemana de AfD encabeza el primer Gobierno regional desde 1945",
-     "link": "https://www.eldiadecordoba.es/mundo/ultraderecha-alemana-afd-fracasa-primer_0_2008686137.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Telecom news : EE , Ericsson , Telefonica Germany , Nokia , FCC , K20 Wireless",
-   "kurz": "",
-   "link": "https://telecomlead.com/news/telecom-news-ee-ericsson-telefonica-germany-nokia-fcc-k20-wireless-129055",
-   "sprache": "en",
-   "zeit": "2026-12-09T06:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "India"
-   ],
-   "laender_einig": [
-    "India"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "telecomlead.com (India): Telecom news : EE , Ericsson , Telefonica Germany , Nokia , FCC , K20 Wireless"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "telecomlead.com",
-     "land": "India",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Telecom news : EE , Ericsson , Telefonica Germany , Nokia , FCC , K20 Wireless",
-     "link": "https://telecomlead.com/news/telecom-news-ee-ericsson-telefonica-germany-nokia-fcc-k20-wireless-129055",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Apple eröffnet Developer Center in Berlin und baut den Standort München aus",
-   "kurz": "",
-   "link": "https://www.computerworld.ch/themen/software-und-development/apple-eroeffnet-developer-center-in-berlin-und-baut-den-standort-muenchen-aus",
-   "sprache": "de",
-   "zeit": "2026-12-09T06:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Switzerland"
-   ],
-   "laender_einig": [
-    "Switzerland"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "computerworld.ch (Switzerland): Apple eröffnet Developer Center in Berlin und baut den Standort München aus"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "computerworld.ch",
-     "land": "Switzerland",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Apple eröffnet Developer Center in Berlin und baut den Standort München aus",
-     "link": "https://www.computerworld.ch/themen/software-und-development/apple-eroeffnet-developer-center-in-berlin-und-baut-den-standort-muenchen-aus",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "AfD toma impulso en los ‘länder’ para intentar alcanzar el Gobierno federal en Berlín",
-   "kurz": "La formación ultraderechista nacida en 2013 durante la crisis del euro aspira a ganar el 40% de apoyos en las próximas elecciones al Bundestag",
-   "link": "https://elpais.com/internacional/2026-12-09/la-ultraderecha-afd-toma-impulso-en-los-lander-para-intentar-alcanzar-el-gobierno-federal-en-berlin.html",
-   "sprache": "es",
-   "zeit": "2026-12-09T04:30:01Z",
+   "zeit": "2026-12-09T18:55:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Spanien"
@@ -534,7 +254,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "El País (Spanien): AfD toma impulso en los ‘länder’ para intentar alcanzar el Gobierno federal en Berlín"
+    "El País (Spanien): El final de la promesa fundacional de la nueva Alemania"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -548,8 +268,378 @@
      "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "AfD toma impulso en los ‘länder’ para intentar alcanzar el Gobierno federal en Berlín",
-     "link": "https://elpais.com/internacional/2026-12-09/la-ultraderecha-afd-toma-impulso-en-los-lander-para-intentar-alcanzar-el-gobierno-federal-en-berlin.html",
+     "titel": "El final de la promesa fundacional de la nueva Alemania",
+     "link": "https://elpais.com/videos/2026-12-09/el-final-de-la-promesa-fundacional-de-la-nueva-alemania.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Merz furiously denies own party helped AfD seize power in Saxony-Anhalt",
+   "kurz": "Chancellor threatens to expel any party members found to have helped Ulrich Siegmund become premier in German state Who’s who in the new cabinet in…",
+   "link": "https://www.theguardian.com/world/2026/dec/09/germany-friedrich-merz-afd-saxony-anhalt",
+   "sprache": "en",
+   "zeit": "2026-12-09T18:31:33Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Merz furiously denies own party helped AfD seize power in Saxony-Anhalt"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Merz furiously denies own party helped AfD seize power in Saxony-Anhalt",
+     "link": "https://www.theguardian.com/world/2026/dec/09/germany-friedrich-merz-afd-saxony-anhalt",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Farage says he would speak to Germany’s AfD – and Burnham should too",
+   "kurz": "Reform leader says refusing to meet far-right party that has won power in Saxony-Anhalt would be ‘small-minded’ Nigel Farage has said he would speak to…",
+   "link": "https://www.theguardian.com/politics/2026/dec/09/nigel-farage-germany-far-right-afd-andy-burnham",
+   "sprache": "en",
+   "zeit": "2026-12-09T18:07:39Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Farage says he would speak to Germany’s AfD – and Burnham should too"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Farage says he would speak to Germany’s AfD – and Burnham should too",
+     "link": "https://www.theguardian.com/politics/2026/dec/09/nigel-farage-germany-far-right-afd-andy-burnham",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Inge Bash obituary",
+   "kurz": "My aunt Inge Bash, who has died aged 95, spent a childhood in Germany that was overshadowed by the rise of the Nazi regime and the second world war. In January…",
+   "link": "https://www.theguardian.com/world/2026/dec/09/inge-bash-obituary",
+   "sprache": "en",
+   "zeit": "2026-12-09T16:52:56Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Inge Bash obituary"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Inge Bash obituary",
+     "link": "https://www.theguardian.com/world/2026/dec/09/inge-bash-obituary",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Elon Musk wagt in Grünheide die nächste Milliardenwette – doch Europas Behörden bremsen seine Robotaxi-Pläne",
+   "kurz": "Während ältere Teslas an Chip-Fehlern kranken, will Musk in Deutschland jährlich eine Million Robotaxis bauen. EU-Regeln erhöhen die Risiken für den Plan.",
+   "link": "https://www.nzz.ch/mobilitaet/elon-musk-wagt-in-gruenheide-die-naechste-milliardenwette-doch-europas-behoerden-bremsen-seine-robotaxi-plaene-ld.10087445",
+   "sprache": "de",
+   "zeit": "2026-12-09T16:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Elon Musk wagt in Grünheide die nächste Milliardenwette – doch Europas Behörden bremsen seine Robotaxi-Pläne"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Elon Musk wagt in Grünheide die nächste Milliardenwette – doch Europas Behörden bremsen seine Robotaxi-Pläne",
+     "link": "https://www.nzz.ch/mobilitaet/elon-musk-wagt-in-gruenheide-die-naechste-milliardenwette-doch-europas-behoerden-bremsen-seine-robotaxi-plaene-ld.10087445",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wenn Merz jetzt nicht begreift, was er ändern muss, ist ihm nicht mehr zu helfen",
+   "kurz": "Nach der Wahl des ersten AfD-Ministerpräsidenten braucht Deutschland eine starke Führung und keine, die sich im Klein-Klein zerlegt",
+   "link": "https://www.derstandard.at/story/3000000353365/wenn-merz-jetzt-nicht-begreift-was-er-aendern-muss-ist-ihm-nicht-mehr-zu-helfen?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-09T15:13:23Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Wenn Merz jetzt nicht begreift, was er ändern muss, ist ihm nicht mehr zu helfen"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Wenn Merz jetzt nicht begreift, was er ändern muss, ist ihm nicht mehr zu helfen",
+     "link": "https://www.derstandard.at/story/3000000353365/wenn-merz-jetzt-nicht-begreift-was-er-aendern-muss-ist-ihm-nicht-mehr-zu-helfen?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Thomas Aeschi scheiterte am Anti-Aeschi-Reflex",
+   "kurz": "Der Fraktionschef hatte seine Kandidatur für den Bundesrat sorgfältig abgewogen – und scheiterte trotzdem. Offensichtlich entsprach Aeschi nicht dem…",
+   "link": "https://www.nzz.ch/schweiz/aeschi-scheiterte-am-anti-aeschi-reflex-ld.10087404",
+   "sprache": "de",
+   "zeit": "2026-12-09T15:07:56Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Thomas Aeschi scheiterte am Anti-Aeschi-Reflex"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Thomas Aeschi scheiterte am Anti-Aeschi-Reflex",
+     "link": "https://www.nzz.ch/schweiz/aeschi-scheiterte-am-anti-aeschi-reflex-ld.10087404",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Neuaufstellung der deutschen Bundeswehr: mehr Verbände und Waffen",
+   "kurz": "Verteidigungsminister Pistorius will in den nächsten drei Jahren 150 neue Verbände und Dienststellen aufbauen. Bis 2029 sind bis zu 230.000 Posten vorgesehen",
+   "link": "https://www.derstandard.at/story/3000000353366/neuaufstellung-der-deutschen-bundeswehr-mehr-verb228nde-und-waffen?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-09T14:55:08Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Neuaufstellung der deutschen Bundeswehr: mehr Verbände und Waffen"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Neuaufstellung der deutschen Bundeswehr: mehr Verbände und Waffen",
+     "link": "https://www.derstandard.at/story/3000000353366/neuaufstellung-der-deutschen-bundeswehr-mehr-verb228nde-und-waffen?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mehr Deutschland-Fahnen, weniger Asyl: Was die AfD in Sachsen-Anhalt nun umsetzen will",
+   "kurz": "Ulrich Siegmund will den Medienstaatsvertrag kündigen, \"unkontrollierte Migration\" bekämpfen und in Schulen \"mehr Bismarck, weniger Hitler\". Doch alleine kann…",
+   "link": "https://www.derstandard.at/story/3000000353303/mehr-deutschland-fahnen-weniger-asyl-was-die-afd-in-sachsen-anhalt-nun-umsetzen-will?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-09T12:52:47Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Mehr Deutschland-Fahnen, weniger Asyl: Was die AfD in Sachsen-Anhalt nun umsetzen will"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Mehr Deutschland-Fahnen, weniger Asyl: Was die AfD in Sachsen-Anhalt nun umsetzen will",
+     "link": "https://www.derstandard.at/story/3000000353303/mehr-deutschland-fahnen-weniger-asyl-was-die-afd-in-sachsen-anhalt-nun-umsetzen-will?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wer wählte AfDler Siegmund mit? Unguter Merz im ZDF, Söder widerspricht Merz bei Lanz",
+   "kurz": "Wenig souveräner deutscher Kanzler will Diskussion über Abstimmungsverhalten abkürzen, Söder macht es besser",
+   "link": "https://www.derstandard.at/story/3000000353187/wer-waehlte-afdler-siegmund-mit-unguter-merz-im-zdf-soeder-widerspricht-merz-bei-lanz?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-09T07:16:22Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Wer wählte AfDler Siegmund mit? Unguter Merz im ZDF, Söder widerspricht Merz bei Lanz"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Wer wählte AfDler Siegmund mit? Unguter Merz im ZDF, Söder widerspricht Merz bei Lanz",
+     "link": "https://www.derstandard.at/story/3000000353187/wer-waehlte-afdler-siegmund-mit-unguter-merz-im-zdf-soeder-widerspricht-merz-bei-lanz?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Un tabú roto y un aviso",
+   "kurz": "La llegada al poder de AfD en una pequeña región alemana puede ser el prólogo de algo peor si no se extraen las lecciones adecuadas",
+   "link": "https://elpais.com/opinion/2026-12-09/un-tabu-roto-y-un-aviso.html",
+   "sprache": "es",
+   "zeit": "2026-12-09T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Un tabú roto y un aviso"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Un tabú roto y un aviso",
+     "link": "https://elpais.com/opinion/2026-12-09/un-tabu-roto-y-un-aviso.html",
      "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
@@ -593,242 +683,6 @@
    ]
   },
   {
-   "titel": "Bundesratswahl: Das Tessin hofft auf einen historischen Tag",
-   "kurz": "Falls der SVP-Ständerat Marco Chiesa am Mittwoch zum Bundesrat gewählt wird, kommt das mit einem Sondervermerk in die Tessiner Geschichtsbücher. Und könnte die…",
-   "link": "https://www.nzz.ch/schweiz/bundesratswahl-das-tessin-hofft-auf-einen-historischen-tag-ld.10086428",
-   "sprache": "de",
-   "zeit": "2026-12-09T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Bundesratswahl: Das Tessin hofft auf einen historischen Tag"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Bundesratswahl: Das Tessin hofft auf einen historischen Tag",
-     "link": "https://www.nzz.ch/schweiz/bundesratswahl-das-tessin-hofft-auf-einen-historischen-tag-ld.10086428",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Kremlin calls Germany's plans for providing Ukraine with intelligence for strikes on Russia 'hostile step'",
-   "kurz": "Peskov says Germany is raising level of its direct involvement in conflict with all ensuing consequences",
-   "link": "https://www.aa.com.tr/en/world/kremlin-calls-germanys-plans-for-providing-ukraine-with-intelligence-for-strikes-on-russia-hostile-step/4152341",
-   "sprache": "en",
-   "zeit": "2026-12-08T21:56:42+03:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Türkei"
-   ],
-   "laender_einig": [
-    "Türkei"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Russland",
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "Anadolu (Türkei): Kremlin calls Germany's plans for providing Ukraine with intelligence for strikes on Russia 'hostile step'"
-   ],
-   "staatsnah": [
-    "Anadolu"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Kremlin calls Germany's plans for providing Ukraine with intelligence for strikes on Russia 'hostile step'",
-     "link": "https://www.aa.com.tr/en/world/kremlin-calls-germanys-plans-for-providing-ukraine-with-intelligence-for-strikes-on-russia-hostile-step/4152341",
-     "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "'A test of the health and of the resilience of German democracy'",
-   "kurz": "Germany's anti-immigration AfD won a vote Tuesday to make its rising star Ulrich Siegmund premier of a small eastern state, the first time since World War II…",
-   "link": "https://www.france24.com/en/tv-shows/a-propos/20261208-a-test-of-the-health-and-of-the-resilience-of-german-democracy",
-   "sprache": "en",
-   "zeit": "2026-12-08T21:53:19Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "France 24 (Frankreich): 'A test of the health and of the resilience of German democracy'"
-   ],
-   "staatsnah": [
-    "France 24"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "France 24",
-     "land": "Frankreich",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "'A test of the health and of the resilience of German democracy'",
-     "link": "https://www.france24.com/en/a-test-of-the-health-and-of-the-resilience-of-german-democracy",
-     "eigentuemer": "staatlich (Frankreich)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US, Russia discuss potential prisoner exchange between Moscow, Kyiv",
-   "kurz": "Trump's envoy Kushner says military representatives from US, Ukraine, UK, France, Germany, Italy, Poland, EU and NATO would meet in Brussels in coming days",
-   "link": "https://www.aa.com.tr/en/world/us-russia-discuss-potential-prisoner-exchange-between-moscow-kyiv/4152309",
-   "sprache": "en",
-   "zeit": "2026-12-08T21:17:38+03:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Türkei"
-   ],
-   "laender_einig": [
-    "Türkei"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Frankreich",
-    "Großbritannien",
-    "Russland",
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "Anadolu (Türkei): US, Russia discuss potential prisoner exchange between Moscow, Kyiv"
-   ],
-   "staatsnah": [
-    "Anadolu"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "US, Russia discuss potential prisoner exchange between Moscow, Kyiv",
-     "link": "https://www.aa.com.tr/en/world/us-russia-discuss-potential-prisoner-exchange-between-moscow-kyiv/4152309",
-     "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Leading feminist magazine 'Emma' bows out in Germany after 50 years",
-   "kurz": "'Emma,' Germany's trailblazing feminist magazine, published its last issue on December 8, hit by an aging readership and the lack of a successor to its…",
-   "link": "https://www.lemonde.fr/en/international/article/2026/12/08/leading-feminist-magazine-emma-bows-out-in-germany-after-50-years_6798779_4.html",
-   "sprache": "en",
-   "zeit": "2026-12-08T20:00:03+01:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Le Monde (en) (Frankreich): Leading feminist magazine 'Emma' bows out in Germany after 50 years"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Leading feminist magazine 'Emma' bows out in Germany after 50 years",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/08/leading-feminist-magazine-emma-bows-out-in-germany-after-50-years_6798779_4.html",
-     "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mädchen gekauft und ausgebeutet? 41-Jährige in Berlin vor Gericht",
-   "kurz": "Das zehnjährige Kind aus Serbien soll durch schwere Arbeiten im Haushalt ausgebeutet worden sein und immer wieder sei es zu massiver Gewalt gekommen",
-   "link": "https://www.derstandard.at/story/3000000353160/m228dchen-gekauft-und-ausgebeutet-41-j228hrige-in-berlin-vor-gericht?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-08T17:32:22Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Mädchen gekauft und ausgebeutet? 41-Jährige in Berlin vor Gericht"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Mädchen gekauft und ausgebeutet? 41-Jährige in Berlin vor Gericht",
-     "link": "https://www.derstandard.at/story/3000000353160/m228dchen-gekauft-und-ausgebeutet-41-j228hrige-in-berlin-vor-gericht?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Why Germany’s past makes this AfD breakthrough a shocking moment | Katja Hoyer",
    "kurz": "The far-right party will be in charge of a small region, but its policies will affect the whole country – and by extension all of Europe For the first time…",
    "link": "https://www.theguardian.com/commentisfree/2026/dec/08/germany-afd-nazi-past-far-right-party-europe",
@@ -866,22 +720,22 @@
    ]
   },
   {
-   "titel": "How AfD's Ulrich Siegmund made history in Germany after election win",
-   "kurz": "The former air freshener salesman became the first state premier from a far-right party in the country's post-war era.",
-   "link": "https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss",
-   "sprache": "en",
-   "zeit": "2026-12-08T16:34:44Z",
+   "titel": "Nach Wahl des ersten AfD-Ministerpräsidenten: Panik oder Depression helfen nicht weiter",
+   "kurz": "Diese Zäsur für Deutschland ist keine gute – daher muss die Regierungsarbeit von Ulrich Siegmund genau kontrolliert werden",
+   "link": "https://www.derstandard.at/story/3000000353130/nach-wahl-des-ersten-afd-ministerpraesidenten-panik-oder-depression-helfen-nicht-weiter?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-08T13:05:25Z",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
+    "Österreich"
    ],
    "laender_einig": [
-    "Großbritannien"
+    "Österreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "BBC Europe (Großbritannien): How AfD's Ulrich Siegmund made history in Germany after election win"
+    "Der Standard (Österreich): Nach Wahl des ersten AfD-Ministerpräsidenten: Panik oder Depression helfen nicht weiter"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -891,13 +745,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "How AfD's Ulrich Siegmund made history in Germany after election win",
-     "link": "https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "titel": "Nach Wahl des ersten AfD-Ministerpräsidenten: Panik oder Depression helfen nicht weiter",
+     "link": "https://www.derstandard.at/story/3000000353130/nach-wahl-des-ersten-afd-ministerpraesidenten-panik-oder-depression-helfen-nicht-weiter?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -981,61 +835,22 @@
    ]
   },
   {
-   "titel": "South Korea joins the big league with exports crossing $1 trillion",
-   "kurz": "With a 112% year-on-year jump in the export of semiconductors and integrated circuits, the country has joined the club of China, the U.S. and Germany",
-   "link": "https://www.thehindu.com/data/south-korea-joins-the-big-league-with-exports-crossing-1-trillion/article71788843.ece",
-   "sprache": "en",
-   "zeit": "2026-12-08T01:19:54+05:30",
+   "titel": "Debatte um Böllerverbot: Illegale Pyrotechnik \"ist wie Sprengstoff\"",
+   "kurz": "Laut Umfrage spricht sich eine Mehrheit in Österreich für ein Verbot der Böllerei aus. Die Bundesregierung ist vorerst gegen ein Verbot. Die Polizei verweist…",
+   "link": "https://www.derstandard.at/story/3000000353190/debatte-um-boellerverbot-illegale-pyrotechnik-ist-wie-sprengstoff?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-09T14:10:09Z",
    "ausland_quellen": 1,
    "laender": [
-    "Indien"
+    "Österreich"
    ],
-   "laender_einig": [
-    "Indien"
-   ],
+   "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Hongkong/China"
-   ],
-   "zusammenfassung": [
-    "The Hindu (Indien): South Korea joins the big league with exports crossing $1 trillion"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "The Hindu",
-     "land": "Indien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "South Korea joins the big league with exports crossing $1 trillion",
-     "link": "https://www.thehindu.com/data/south-korea-joins-the-big-league-with-exports-crossing-1-trillion/article71788843.ece",
-     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Reformpartnerschaft: Bund-Länder-Einigung für Bundeskanzler Stocker \"großer Wurf\"",
-   "kurz": "Nach langem Tauziehen präsentierten die Verhandler von Bund und Ländern spätnachts eine Einigung auf Eckpunkte. Bis zuletzt war noch um Details zu Gesundheit…",
-   "link": "https://www.derstandard.at/story/3000000353083/reformpartnerschaft-bund-laender-einigung-zu-eckpunkten-steht?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-07T23:57:09Z",
-   "ausland_quellen": 1,
-   "laender": [
     "Österreich"
    ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Reformpartnerschaft: Bund-Länder-Einigung für Bundeskanzler Stocker \"großer Wurf\""
+    "Der Standard (Österreich): Debatte um Böllerverbot: Illegale Pyrotechnik \"ist wie Sprengstoff\""
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -1048,121 +863,10 @@
      "quelle": "Der Standard",
      "land": "Österreich",
      "art": "privat",
-     "beteiligt": false,
-     "titel": "Reformpartnerschaft: Bund-Länder-Einigung für Bundeskanzler Stocker \"großer Wurf\"",
-     "link": "https://www.derstandard.at/story/3000000353083/reformpartnerschaft-bund-laender-einigung-zu-eckpunkten-steht?ref=rss",
+     "beteiligt": true,
+     "titel": "Debatte um Böllerverbot: Illegale Pyrotechnik \"ist wie Sprengstoff\"",
+     "link": "https://www.derstandard.at/story/3000000353190/debatte-um-boellerverbot-illegale-pyrotechnik-ist-wie-sprengstoff?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Roots Hub, EnerCube: Österreichisches Know-how für die Wärmewende",
-   "kurz": "Zwei Firmen haben vielversprechende Lösungen für die Heizungsumstellung im mehrgeschoßigen Bereich entwickelt. Verkauft werden sie aber großteils in Deutschland",
-   "link": "https://www.derstandard.at/story/3000000352251/roots-hub-enercube-oesterreichisches-know-how-fuer-die-waermewende?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-07T17:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Roots Hub, EnerCube: Österreichisches Know-how für die Wärmewende"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Roots Hub, EnerCube: Österreichisches Know-how für die Wärmewende",
-     "link": "https://www.derstandard.at/story/3000000352251/roots-hub-enercube-oesterreichisches-know-how-fuer-die-waermewende?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Gloom deepens in German car industry as orders slump",
-   "kurz": "Fall of nearly 8% month on month in October, while Mercedes has just agreed deal to suspend 35-hour week Why are Europe’s carmakers scrambling to scale back…",
-   "link": "https://www.theguardian.com/business/2026/dec/07/german-car-industry-orders-slump-mercedes-35-hour-week",
-   "sprache": "en",
-   "zeit": "2026-12-07T12:41:43Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Gloom deepens in German car industry as orders slump"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Gloom deepens in German car industry as orders slump",
-     "link": "https://www.theguardian.com/business/2026/dec/07/german-car-industry-orders-slump-mercedes-35-hour-week",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany's 'White Tiger' online predator sentenced to over nine years",
-   "kurz": "The defendant was accused of multiple crimes online, including coercing a 13-year-old to take his own life while live-streaming.",
-   "link": "https://www.bbc.co.uk/news/articles/cjx2rvdd3w3yo?at_medium=RSS&at_campaign=rss",
-   "sprache": "en",
-   "zeit": "2026-12-07T11:52:38Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "BBC Europe (Großbritannien): Germany's 'White Tiger' online predator sentenced to over nine years"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
-     "beteiligt": false,
-     "titel": "Germany's 'White Tiger' online predator sentenced to over nine years",
-     "link": "https://www.bbc.co.uk/news/articles/cjx2rvdd3w3yo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
      "zaehlt_nicht": ""
     }
    ]
@@ -1203,46 +907,49 @@
      "zaehlt_nicht": ""
     }
    ]
-  },
-  {
-   "titel": "China and Germany find common ground on European security in Beijing talks",
-   "kurz": "Germany and China agreed on Monday that Europe must not be sidelined in talks over its own security, with the German foreign minister also urging Beijing to…",
-   "link": "https://www.scmp.com/news/china/diplomacy/article/3377183/china-and-germany-find-common-ground-european-security-talks-beijing",
-   "sprache": "en",
-   "zeit": "2026-12-07T14:13:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Hongkong/China"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Hongkong/China"
-   ],
-   "zusammenfassung": [
-    "SCMP (Hongkong/China): China and Germany find common ground on European security in Beijing talks"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "SCMP",
-     "land": "Hongkong/China",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "China and Germany find common ground on European security in Beijing talks",
-     "link": "https://www.scmp.com/news/china/diplomacy/article/3377183/china-and-germany-find-common-ground-european-security-talks-beijing",
-     "eigentuemer": "gehört Alibaba Group",
-     "zaehlt_nicht": ""
-    }
-   ]
   }
  ],
  "verbindungen": [
+  {
+   "name": "Ulrich Siegmund",
+   "wikidata": "https://www.wikidata.org/wiki/Q23565989",
+   "beschreibung": "German politician",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Landtages Sachsen-Anhalt",
+     "link": "https://www.wikidata.org/wiki/Q18559580",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Kreistages",
+     "link": "https://www.wikidata.org/wiki/Q108563985",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Ministerpräsident Sachsen-Anhalts",
+     "link": "https://www.wikidata.org/wiki/Q30968305",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Christlich Demokratische Union Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49762",
+     "beendet": "2014"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Alternative für Deutschland",
+     "link": "https://www.wikidata.org/wiki/Q6721203",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "How AfD's Ulrich Siegmund made history in Germany after election win"
+   ]
+  },
   {
    "name": "Katja Hoyer",
    "wikidata": "https://www.wikidata.org/wiki/Q119714023",
@@ -2376,6 +2083,55 @@
    "keine_treffer": true
   },
   "Prinz William": {
+   "keine_treffer": true
+  },
+  "Deutschlands Regierung": {
+   "keine_treffer": true
+  },
+  "Ulrich Siegmund": {
+   "name": "Ulrich Siegmund",
+   "wikidata": "https://www.wikidata.org/wiki/Q23565989",
+   "beschreibung": "German politician",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Landtages Sachsen-Anhalt",
+     "link": "https://www.wikidata.org/wiki/Q18559580",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Kreistages",
+     "link": "https://www.wikidata.org/wiki/Q108563985",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Ministerpräsident Sachsen-Anhalts",
+     "link": "https://www.wikidata.org/wiki/Q30968305",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Christlich Demokratische Union Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49762",
+     "beendet": "2014"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Alternative für Deutschland",
+     "link": "https://www.wikidata.org/wiki/Q6721203",
+     "beendet": null
+    }
+   ]
+  },
+  "Inge Bash": {
+   "keine_treffer": true
+  },
+  "Elon Musk": {
+   "keine_treffer": true
+  },
+  "Europas Behörden": {
    "keine_treffer": true
   }
  }

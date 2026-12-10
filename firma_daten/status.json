@@ -38,12 +38,15 @@
    "naechste_planung": "2026-12-10T19:04:00Z"
   },
   "welt": {
-   "letzter_lauf": "2026-12-09T11:45:53Z",
-   "dauer_s": 68.0,
+   "letzter_lauf": "2026-12-10T03:24:32Z",
+   "dauer_s": 47.7,
    "ergebnis": "ok",
-   "zusammenfassung": "31 Themen, 0 nur im Ausland, 1 Verbindungen",
-   "hinweise": [],
-   "naechste_planung": "2026-12-09T17:45:53Z"
+   "zusammenfassung": "22 Themen, 2 nur im Ausland, 2 Verbindungen",
+   "hinweise": [
+    "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
+    "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+   ],
+   "naechste_planung": "2026-12-10T09:24:32Z"
   },
   "briefing": {
    "letzter_lauf": "2026-12-09T18:57:50Z",
@@ -140,5 +143,5 @@
    "naechste_planung": "2026-11-19T13:56:48Z"
   }
  },
- "erzeugt": "2026-12-10T03:17:01Z"
+ "erzeugt": "2026-12-10T03:24:32Z"
 }
