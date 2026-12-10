@@ -1,10 +1,440 @@
 {
- "erzeugt": "2026-12-09T19:04:00Z",
+ "erzeugt": "2026-12-10T20:58:01Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 46,
- "neu": 7,
+ "anzahl": 56,
+ "neu": 16,
  "ideen": [
+  {
+   "id": "idee-2fa03dc5",
+   "bereich": "reportage",
+   "titel": "Änderungen im DSV-Kader",
+   "thema": "Biathlon-Team",
+   "begruendung": "Laut sportschau.de gab es drei Änderungen im deutschen Team beim Biathlon.",
+   "quelle": {
+    "name": "biathlon",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Biathlon-Team",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "recherche": [
+    {
+     "text": "Das ist der DSV-Kader der Skispringer für die neue Saison – ohne Geiger",
+     "status": "einzeln",
+     "datum": "2026-12-10",
+     "quellen": [
+      {
+       "quelle": "rp-online.de",
+       "url": "https://rp-online.de/sport/wintersport/skispringen/skispringen-weltcup-2026-27-termine-titisee-neustadt-tv-und-favoriten-alle-infos_aid-46824203",
+       "datum": "2026-12-10"
+      }
+     ]
+    },
+    {
+     "text": "Die Skispringen werden an 17 Weltcup-Stationen ausgetragen, verteilt auf neun Länder.",
+     "status": "einzeln",
+     "datum": "2026-12-10",
+     "quellen": [
+      {
+       "quelle": "rp-online.de",
+       "url": "https://rp-online.de/sport/wintersport/skispringen/skispringen-weltcup-2026-27-termine-titisee-neustadt-tv-und-favoriten-alle-infos_aid-46824203",
+       "datum": "2026-12-10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-91afece4",
+   "bereich": "reportage",
+   "titel": "Börsenupdate: Fed-Signale",
+   "thema": "Aktienmarkt",
+   "begruendung": "Laut Yahoo Finance gab es Bewegungen beim Dow, S&P 500 und Nasdaq, da die Fed weitere Zinsschritte signalisierte.",
+   "quelle": {
+    "name": "stock market today",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Aktienmarkt",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "recherche": []
+  },
+  {
+   "id": "idee-c3b1bb0e",
+   "bereich": "reportage",
+   "titel": "Historischer Wirbelsturm bedroht Urlauber",
+   "thema": "Zyklon",
+   "begruendung": "Laut Express bedroht ein historischer Wirbelsturm als Urlaubsparadies getarnte Regionen und gefährdet Touristen.",
+   "quelle": {
+    "name": "zyklon",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Zyklon",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-5eeaea4f",
+   "bereich": "reportage",
+   "titel": "Goldpreis auf Drei-Wochen-Hoch",
+   "thema": "Goldpreis",
+   "begruendung": "Laut CNBC erreichte Gold ein Drei-Wochen-Hoch, während Äußerungen von Fed-Chairman Warsh die Renditen beeinflussten.",
+   "quelle": {
+    "name": "price of gold today",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Goldpreis",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-00da4227",
+   "bereich": "reportage",
+   "titel": "Stellenabbau bei Sky Sport News",
+   "thema": "Medienbranche",
+   "begruendung": "Laut BILD werden bei Sky Sport News bis zu 25 Stellen gestrichen.",
+   "quelle": {
+    "name": "sky",
+    "typ": "trend",
+    "score": 73.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Medienbranche",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-870bbb16",
+   "bereich": "erklaer",
+   "titel": "Was bedeutet primitive Akkumulation?",
+   "thema": "Wirtschaftsgeschichte",
+   "begruendung": "Das Thema war auf Platz 1 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08.",
+   "quelle": {
+    "name": "Primitive accumulation",
+    "typ": "trend",
+    "score": 90.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Wirtschaftsgeschichte"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
+  {
+   "id": "idee-154629eb",
+   "bereich": "erklaer",
+   "titel": "Wie funktionieren Bundeskredite fürs Stromnetz?",
+   "thema": "Infrastruktur und Kredite",
+   "begruendung": "Laut Hawaii News Now erhält HECO einen Bundeskredit in Höhe von 3 Milliarden Dollar zur Aufrüstung des Energienetzes.",
+   "quelle": {
+    "name": "loans",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Infrastruktur und Kredite"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
+  {
+   "id": "idee-b988e9b6",
+   "bereich": "erklaer",
+   "titel": "Hintergrund zu Polymarket und Redefreiheit",
+   "thema": "Prognosemärkte und Recht",
+   "begruendung": "Laut WIRED beansprucht Polymarket Schutz der Meinungsfreiheit in einem Versuch, ein Verbot zu umgehen.",
+   "quelle": {
+    "name": "polymarket",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Prognosemärkte und Recht"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
+  {
+   "id": "idee-9a9c96af",
+   "bereich": "erklaer",
+   "titel": "Das Leben und Werk von Frank Miller",
+   "thema": "Comic-Kultur",
+   "begruendung": "Das Thema war auf Platz 2 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08.",
+   "quelle": {
+    "name": "Frank Miller",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Comic-Kultur"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
+  {
+   "id": "idee-813f569b",
+   "bereich": "fakten",
+   "titel": "Wissenswertes über Cornelia Froboess",
+   "thema": "Film und Fernsehen",
+   "begruendung": "Cornelia Froboess war auf Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08.",
+   "quelle": {
+    "name": "Cornelia Froboess",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Film und Fernsehen",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
+  {
+   "id": "idee-2f868a64",
+   "bereich": "fakten",
+   "titel": "Hintergründe zu Sachsen-Anhalt",
+   "thema": "Bundesländer",
+   "begruendung": "Sachsen-Anhalt verzeichnete am 2026-12-08 hohe Aufrufzahlen auf Wikipedia.",
+   "quelle": {
+    "name": "Sachsen-Anhalt",
+    "typ": "trend",
+    "score": 98.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Bundesländer",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
+  {
+   "id": "idee-a4cff413",
+   "bereich": "fakten",
+   "titel": "Fakten zum Film Ramayana",
+   "thema": "Filmproduktionen",
+   "begruendung": "Der Film war auf Platz 7 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08.",
+   "quelle": {
+    "name": "Ramayana (2026 film)",
+    "typ": "trend",
+    "score": 76.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Filmproduktionen",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
+  {
+   "id": "idee-83043c3f",
+   "bereich": "story",
+   "titel": "Zwei Inselkinder gegen den Rest der Welt",
+   "thema": "Der Festländer",
+   "begruendung": "Laut NDR.de dreht sich die Geschichte um zwei Inselkinder gegen den Rest der Welt.",
+   "quelle": {
+    "name": "der festländer",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Der Festländer",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
+  {
+   "id": "idee-630a8d91",
+   "bereich": "satire",
+   "titel": "Gehaltskürzung auf einen Dollar bei Nvidia",
+   "thema": "CEO-Gehälter und Spionage-Gerüchte",
+   "begruendung": "Laut BBC World wurde das Gehalt von Jensen Huang auf 1 Dollar gekürzt und vor Bußgeldern gewarnt.",
+   "quelle": {
+    "name": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
+   "auftrag": {
+    "art": "satire",
+    "thema": "CEO-Gehälter und Spionage-Gerüchte",
+    "sprache": "de",
+    "meldung": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
+  {
+   "id": "idee-47c071e8",
+   "bereich": "satire",
+   "titel": "Was die AfD jetzt im Osten anstellen kann",
+   "thema": "Politische Macht im Osten",
+   "begruendung": "Das Thema wurde von BBC World im Zusammenhang mit neuer Macht im Osten behandelt.",
+   "quelle": {
+    "name": "What can Germany's far-right AfD do with its new power in east?",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "Wikipedia · CNN"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
+   "auftrag": {
+    "art": "satire",
+    "thema": "Politische Macht im Osten",
+    "sprache": "de",
+    "meldung": "What can Germany's far-right AfD do with its new power in east?"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
+  {
+   "id": "idee-2fb15cf3",
+   "bereich": "satire",
+   "titel": "Medienstaatsverträge und die Opposition",
+   "thema": "Rundfunk und Politik",
+   "begruendung": "Die Tagesschau berichtete über die Frage, ob die AfD die Medienstaatsverträge kündigen kann.",
+   "quelle": {
+    "name": "Kann die AfD die Medienstaatsverträge kündigen?",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
+   "auftrag": {
+    "art": "satire",
+    "thema": "Rundfunk und Politik",
+    "sprache": "de",
+    "meldung": "Kann die AfD die Medienstaatsverträge kündigen?"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-10T20:57:34Z"
+  },
   {
    "id": "idee-b1c64e0b",
    "bereich": "reportage",
@@ -650,185 +1080,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-455d2879",
-   "bereich": "reportage",
-   "titel": "Was wir über 2009 Fort Hood shooting wissen",
-   "thema": "Sachliche Reportage: 2009 Fort Hood shooting",
-   "begruendung": "Platz 8 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-06: 122.359 Aufrufe",
-   "quelle": {
-    "name": "2009 Fort Hood shooting",
-    "typ": "trend",
-    "score": 74.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "2009 Fort Hood shooting",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-07T17:09:48Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-8cbbeba7",
-   "bereich": "reportage",
-   "titel": "Millionen-Entscheidung beim Finale",
-   "thema": "Die Entscheidungen im letzten Rennen der Formel 1.",
-   "begruendung": "Der Eintrag 'großer preis von abu dhabi' zeigt laut BILD-Meldung, dass es im letzten Rennen um Millionen geht.",
-   "quelle": {
-    "name": "großer preis von abu dhabi",
-    "typ": "trend",
-    "score": 80.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die Entscheidungen im letzten Rennen der Formel 1.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-06T14:29:02Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "recherche": [
-    {
-     "text": "Formel 1: Beim letzten Rennen geht es in der Konstrukteurs-Wertung noch um Millionen",
-     "status": "einzeln",
-     "datum": "2026-12-06",
-     "quellen": [
-      {
-       "quelle": "Bild",
-       "url": "https://www.bild.de/sport/mehr-sport/entscheidungen-im-letzten-rennen-in-der-formel-1-geht-es-heute-noch-um-millionen-6b13e5195dd56e60f2c8e37d",
-       "datum": "2026-12-06"
-      }
-     ]
-    },
-    {
-     "text": "Drei Punkte fehlen Hülkenberg und seinem Kollegen Gabriel Bortoleto für ein Überholmanöver beim Finale an diesem Sonntag (14.00 Uhr MEZ im F.A.Z.-Liveticker zur Formel 1 und bei Sky).",
-     "status": "einzeln",
-     "datum": "2026-12-04",
-     "quellen": [
-      {
-       "quelle": "faz.net",
-       "url": "https://www.faz.net/aktuell/sport/formel-1/formel-1-finale-in-abu-dhabi-audi-faehrt-um-neun-millionen-euro-201742084.html",
-       "datum": "2026-12-04"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-d931f92f",
-   "bereich": "reportage",
-   "titel": "Neuer Job für Sandra Flunger",
-   "thema": "Sandra Flunger übernimmt das Training der Biathlon-Frauen.",
-   "begruendung": "Laut der SZ.de-Meldung ist Sandra Flunger die neue Trainerin der deutschen Biathlon-Frauen.",
-   "quelle": {
-    "name": "sandra flunger",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Sandra Flunger übernimmt das Training der Biathlon-Frauen.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-06T14:29:02Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "recherche": [
-    {
-     "text": "Über ihren neuen Job sagt Flunger im Telefoninterview: \"Eine große Aufgabe.",
-     "status": "einzeln",
-     "datum": "2026-12-05",
-     "quellen": [
-      {
-       "quelle": "Der Standard",
-       "url": "https://www.derstandard.de/story/3000000352535/die-salzburgerin-sandra-flunger-trainiert-deutschlands-biathletinnen-man-muss-sich-als-frau-durchboxen",
-       "datum": "2026-12-05"
-      }
-     ]
-    },
-    {
-     "text": "Wenn deutsche Biathletinnen fertig geschossen haben, rückt Sandra Flunger ins TV-Bild.",
-     "status": "einzeln",
-     "datum": "2026-12-05",
-     "quellen": [
-      {
-       "quelle": "Der Standard",
-       "url": "https://www.derstandard.de/story/3000000352535/die-salzburgerin-sandra-flunger-trainiert-deutschlands-biathletinnen-man-muss-sich-als-frau-durchboxen",
-       "datum": "2026-12-05"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-59fb1614",
-   "bereich": "reportage",
-   "titel": "Abschied von Ralph Siegel",
-   "thema": "Der Schlagerkomponist und Produzent Ralph Siegel ist gestorben.",
-   "begruendung": "Laut der Tagesschau-Meldung ist der Schlagerkomponist und Produzent Ralph Siegel mit 81 Jahren gestorben.",
-   "quelle": {
-    "name": "Schlagerkomponist und Produzent Ralph Siegel mit 81 Jahren gestorben",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Der Schlagerkomponist und Produzent Ralph Siegel ist gestorben.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-06T14:29:02Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-ad5d8800",
-   "bereich": "reportage",
-   "titel": "Karlspreis für Mark Carney",
-   "thema": "Der kanadische Premierminister Mark Carney erhält den Karlspreis.",
-   "begruendung": "Laut der Tagesschau-Meldung erhält der kanadische Premierminister Mark Carney den Karlspreis 2027.",
-   "quelle": {
-    "name": "Kandischer Premierminister Mark Carney erhält Karlspreis 2027",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Der kanadische Premierminister Mark Carney erhält den Karlspreis.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-06T14:29:02Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-18791d5d",
    "bereich": "erklaer",
    "titel": "Was das Wetter am Sonntag bringt",
@@ -1283,33 +1534,6 @@
    "auftrag": {
     "art": "ranking",
     "thema": "Wissenschaftliche und historische Fakten zum radiologischen Unfall von Lia",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-04T06:01:42Z"
-  },
-  {
-   "id": "idee-adcb1b3a",
-   "bereich": "fakten",
-   "titel": "Hinter den Kulissen von Slumdog Millionär",
-   "thema": "Spannende Entstehungsfakten zum Filmhit Slumdog Millionär",
-   "begruendung": "Stützt sich auf die Daten zu 'Slumdog Millionär', das am 2. Dezember 2026 Platz 4 der meistgelesenen deutschsprachigen Wikipedia-Seiten einnahm.",
-   "quelle": {
-    "name": "Slumdog Millionär",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Spannende Entstehungsfakten zum Filmhit Slumdog Millionär",
     "plaetze": 7,
     "sprachen": [
      "de"
