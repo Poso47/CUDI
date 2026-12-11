@@ -1,10 +1,87 @@
 {
- "erzeugt": "2026-12-10T20:58:01Z",
+ "erzeugt": "2026-12-11T22:04:08Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 49,
- "neu": 16,
+ "anzahl": 51,
+ "neu": 3,
  "ideen": [
+  {
+   "id": "idee-52f43528",
+   "bereich": "ranking",
+   "titel": "Giganten aus Stahl: Die größten Auslegerbrücken",
+   "thema": "Größte Auslegerbrücken weltweit",
+   "begruendung": "Das Thema belegt Platz 5 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10 mit 32.707 Aufrufen.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 81.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12284 heißt 'canal', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Größte Auslegerbrücken weltweit"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-11T22:03:09Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-43e176fe",
+   "bereich": "erklaer",
+   "titel": "So funktioniert internationale Wettervorhersage",
+   "thema": "Wetterdienste und ihre internationale Expansion",
+   "begruendung": "Wetter.com ist auf Platz 3 der Google-Trends (DE) mit über 500 Suchen und einer Pressemeldung über den Start in Ungarn, Portugal, Irland und Belgien.",
+   "quelle": {
+    "name": "wetter.com",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Wetterdienste und ihre internationale Expansion"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-11T22:03:09Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-b62e07da",
+   "bereich": "reportage",
+   "titel": "Neuer Verdacht von Vetternwirtschaft in Sachsen-Anhalt",
+   "thema": "Politische Entwicklungen in Sachsen-Anhalt",
+   "begruendung": "Das Thema ist in den News als bestätigte Meldung von 2 Quellen (Tagesschau) zu 'AfD Sachsen-Anhalt: Neuer Verdacht von Vetternwirtschaft' gelistet.",
+   "quelle": {
+    "name": "Sachsen-Anhalt",
+    "typ": "trend",
+    "score": 74.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Politische Entwicklungen in Sachsen-Anhalt",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-11T22:03:09Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-2fa03dc5",
    "bereich": "reportage",
@@ -1048,31 +1125,6 @@
    "auftrag": {
     "art": "reportage",
     "thema": "Maatrubhumi: May War Rest in Peace",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-07T17:09:48Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-769d21a4",
-   "bereich": "reportage",
-   "titel": "Was wir über Deaths in 2026 wissen",
-   "thema": "Sachliche Reportage: Deaths in 2026",
-   "begruendung": "Platz 6 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-06: 139.218 Aufrufe",
-   "quelle": {
-    "name": "Deaths in 2026",
-    "typ": "trend",
-    "score": 78.8,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Deaths in 2026",
     "sprache": "de"
    },
    "app_auftrag": true,
