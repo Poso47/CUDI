@@ -1,75 +1,64 @@
-# CUDI-Briefing 2026-12-10
+# CUDI-Briefing 2026-12-11
 
-Ulrich Siegmund wurde als erster AfD-Politiker zum Ministerpräsidenten in Sachsen-Anhalt gewählt, was international kritisiert wurde und wozu Merz Vorwürfe bestritt. Putin bezeichnete die Eroberung der Ostukraine als unvermeidlich. In Kolumbien wurde der Präsident nach eigenen Angaben Ziel eines Drohnenangriffs, bei dem eine Frau starb. Ein Huthi-Projektil traf einen Wolkenkratzer in Riad und verletzte mindestens 13 Personen. Großbritannien verbot Visa für Eritreer. OFFENE FRAGE (unbelegt): Warum gibt es zu bestimmten Meldungen keine passenden Berichte in deutschen Medien?
+In Sachsen-Anhalt wurde Ulrich Siegmund als Ministerpräsident gewählt und die AfD plant die Kündigung des Rundfunkvertrags; zudem verhängte der Finanzminister eine Haushaltssperre und es gibt einen Vetternwirtschaftsverdacht. Ein Forscher äußerte sich zu Sicherheitslücken in Einwanderungssystemen. In Israel gibt es Berichte zur neuen Regierung Eisenkot. Der Sänger Don McLean ist gestorben, und der Indisch-Bangladeschische Wasservertrag läuft ohne Einigung aus. Offene Frage: Warum berichten ausländische Medien über die AfD in Ostdeutschland, während in den ausgewerteten deutschen Medien dazu keine passende Meldung auftaucht?
 
 ## 0. Die wichtigsten Meldungen (je höchstens 5 Zeilen)
 
-- Germany's Merz heavily criticised as far-right AfD takes charge in eastern state – übereinstimmend berichtet in 3 Ländern (Frankreich, Großbritannien, Indien).
-    · BBC Europe (Großbritannien): Germany's Merz heavily criticised as far-right AfD takes charge in eastern state
-    · Guardian Germany (Großbritannien): First far-right politician elected as German state premier since Nazi era – video
-    · France 24 (Frankreich): Germany’s Siegmund elected first far-right premier in eastern state since WWII
-    · Le Monde (en) (Frankreich): German far right appoints all-male cabinet for new Saxony-Anhalt government
-    · The Hindu (Indien): Far-right party will lead German State for first time since Nazi era
-    · Eigentümer: BBC Europe – gehört BBC
-    · Eigentümer: Guardian Germany – gehört Guardian Media Group
-    · Eigentümer: France 24 – staatlich (Frankreich)
-    · Eigentümer: Le Monde (en) – gehört Groupe Le Monde
-    · Eigentümer: The Hindu – gehört Kasturi & Sons Limited und The Hindu Group
-  Quellen: [BBC Europe (Großbritannien)](https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss) [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/video/2026/dec/08/first-far-right-politician-elected-as-german-state-premier-since-nazi-era-video) [France 24 (Frankreich)](https://www.france24.com/en/europe/20261208-far-right-afd-on-brink-of-taking-power-in-east-german-state) [Le Monde (en) (Frankreich)](https://www.lemonde.fr/en/international/article/2026/12/09/german-far-right-appoints-all-male-cabinet-for-new-saxony-anhalt-government_6799201_4.html) [The Hindu (Indien)](https://www.thehindu.com/news/international/far-right-party-will-lead-german-state-for-first-time-since-nazi-era/article71791879.ece)
 - What can Germany's far-right AfD do with its new power in east? – bestätigt von 3 unabhängigen Quellgruppen.
     · BBC World – gehört BBC: What can Germany's far-right AfD do with its new power in east?
-    · Deutsche Welle (en) – staatlich (Deutschland): Far-right AfD threatens to cut funding for 'modern-thinking' culture
+    · Deutsche Welle (en) – staatlich (Deutschland): Far-right AfD moves to cancel regional broadcaster contract
     · Wikipedia · CNN – gehört Warner Bros. Discovery: Ulrich Siegmund of the Alternative for Germany party is elected Minister-President of Saxony-Anhalt , becoming the first far-right…
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/far-right-afd-threatens-to-cut-funding-for-modern-thinking-culture/a-78071511?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · CNN](https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl)
-- Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end – bestätigt von 3 unabhängigen Quellgruppen.
-    · BBC World – gehört BBC: Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end
-    · Deutsche Welle (en) – staatlich (Deutschland): How Russia's war against Ukraine is changing life in Kaliningrad
-    · NPR – gehört NPR: Putin boasts about Russia's position in Ukraine, nuclear arsenal in year-end news conference
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cxvg2mq375leo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/how-russia-s-war-against-ukraine-is-changing-life-in-kaliningrad/a-80183619?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference)
-- Colombian president says his helicopter was targeted in drone attack that killed woman – bestätigt von 3 unabhängigen Quellgruppen.
-    · BBC World – gehört BBC: Colombian president says his helicopter was targeted in drone attack that killed woman
-    · Deutsche Welle (en) – staatlich (Deutschland): Colombia president says he was targeted by drone strike
-    · Wikipedia · Reuters – gehört Thomson Reuters: One person is killed and another injured in an attempted drone attack on the helicopter of Colombian president Abelardo de la Espriella in…
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cmjwjg0w0d3jo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/colombia-president-says-he-was-targeted-by-drone-strike/a-80186004?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · Reuters](https://www.reuters.com/world/americas/colombia-president-says-he-was-target-attack-which-killed-one-person-2026-12-09)
-- Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say – bestätigt von 2 unabhängigen Quellgruppen.
-    · BBC World – gehört BBC: Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say
-    · Wikipedia · Reuters – gehört Thomson Reuters: The Houthis launch a missile attack on the Kingdom Centre skyscraper in Riyadh , Saudi Arabia , damaging it and injuring 13 people.
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss) [Wikipedia · Reuters](https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/)
-- Frühere Meldung vom 2026-12-08: „Far-right AfD on verge of governing first German state as vote for premier looms“ – zu „Germany's Merz heavily criticised as far-right AfD takes charge in eastern state“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.theguardian.com/world/2026/dec/07/far-right-afd-germany-saxony-anhalt-state-premier-vote)
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/far-right-afd-moves-to-cancel-regional-broadcaster-contract/a-80192804?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · CNN](https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl)
+- Researcher tells BBC why he wanted to expose security flaws in immigration systems – bestätigt von 2 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: Researcher tells BBC why he wanted to expose security flaws in immigration systems
+    · Deutsche Welle (en) – staatlich (Deutschland): Immigration systems breach exposes high-profile travel documents
+  Quellen: [BBC World](https://www.bbc.co.uk/news/videos/cw1mdy122vk3o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/immigration-systems-breach-exposes-high-profile-travel-documents/a-80198354?maca=en-rss-en-all-1573-xml-mrss)
+- AfD Sachsen-Anhalt: Neuer Verdacht von Vetternwirtschaft – bestätigt von 2 unabhängigen Quellgruppen.
+    · Tagesschau – gehört ARD: Neue AfD-Regierung: Sachsen-Anhalts Finanzminister erlässt Haushaltssperre
+    · Deutsche Welle – staatlich (Deutschland): AfD in Sachsen-Anhalt: Bundesregierung unter Druck
+  Quellen: [Tagesschau](https://www.tagesschau.de/inland/innenpolitik/kurth-haushaltssperre-100.html) [Deutsche Welle](https://www.dw.com/de/afd-in-sachsen-anhalt-bundesregierung-unter-druck/a-80190186?maca=de-rss-de-all-1119-xml-mrss)
+- Neue Regierung Eisenkot: Israel zwischen "Heilung" und Kampfansage – bestätigt von 2 unabhängigen Quellgruppen.
+    · Tagesschau – gehört ARD: Neue Regierung Eisenkot: Israel zwischen "Heilung" und Kampfansage
+    · Deutsche Welle – staatlich (Deutschland): Israels neue Regierung: Fünf Parteien, fünf politische Welten
+  Quellen: [Tagesschau](https://www.tagesschau.de/ausland/asien/israel-premierminister-eisenkot-100.html) [Deutsche Welle](https://www.dw.com/de/israels-neue-regierung-fünf-parteien-fünf-politische-welten/a-80193019?maca=de-rss-de-all-1119-xml-mrss)
+- Looking back at the career of American Pie singer Don McLean – bestätigt von 2 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: Looking back at the career of American Pie singer Don McLean
+    · Deutsche Welle (en) – staatlich (Deutschland): 'American Pie' singer-songwriter Don McLean dies at 81
+  Quellen: [BBC World](https://www.bbc.co.uk/news/videos/c95y1zjd23r0o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/american-pie-singer-songwriter-don-mclean-dies-at-81/a-80195650?maca=en-rss-en-all-1573-xml-mrss)
 - Frühere Meldung vom 2026-11-30: „Spain's far right eyeing role in power for first time in 51 years“ – zu „What can Germany's far-right AfD do with its new power in east?“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
   Quellen: [frühere Meldung](https://www.bbc.co.uk/news/videos/c65y190jx9gqo?at_medium=RSS&at_campaign=rss)
+- Frühere Meldung vom 2026-12-05: „Sachsen-Anhalt: AfD übernimmt Vorsitz im Verfassungsschutz-Kontrollgremium“ – zu „AfD Sachsen-Anhalt: Neuer Verdacht von Vetternwirtschaft“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.tagesschau.de/multimedia/podcast/11km/podcast-11km-sachsen-anhalt-siegmund-100.html)
+- Frühere Meldung vom 2026-12-10: „UK bans visas for Eritrean nationals over refused migrant returns“ – zu „UK bans visas for Eritrean nationals over refused migrant returns“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.dw.com/en/uk-bans-visas-for-eritrean-nationals-over-refused-migrant-returns/a-80190653?maca=en-rss-en-all-1573-xml-mrss)
 - Frühere Meldung vom 2026-11-17: „Landmark Crimea bridge hit as Russia reports biggest Ukrainian drone attack of war“ – zu „Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
   Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/cqp83nk673reo?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-12-09: „Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say“ – zu „Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-11-13: „Ex-Nvidia CEO Jensen Huang summoned to testify before Congress about affair with alleged Chinese spy“ – zu „Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/videos/cmdx1r99kp9wo?at_medium=RSS&at_campaign=rss)
+- Frühere Meldung vom 2026-11-19: „Five Palestinians are killed, including a child, and others are injured in a series of Israeli airstrikes on various areas of the…“ – zu „Three Palestinians are killed, including a child, and 40 more are rescued after two structures…“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.aa.com.tr/en/middle-east/israeli-army-kills-palestinian-blows-up-homes-in-gaza-despite-ceasefire/4127526)
 
 ## 1. Firma – was lief
 
 - bildlehrer: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-18T13:56:48Z) – ist der Zeitplan aktiv?
 - clipautopilot: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-25T22:00:15Z) – ist der Zeitplan aktiv?
-- Clip-Scout: 13 Creator entdeckt, 14 geprüft: 1 erlaubt, 0 geduldet, 13 unklar, 0 gesperrt; 63 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen (Lauf 2026-12-10T03:17:01Z).
+- Clip-Scout: 13 Creator entdeckt, 14 geprüft: 1 erlaubt, 0 geduldet, 13 unklar, 0 gesperrt; 86 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen (Lauf 2026-12-11T15:19:57Z).
 - Hinweis von Clip-Scout: Entdeckung Aufruf-Suche: nicht erreichbar (RuntimeError: YouTube-Suche nicht lesbar)
 - Hinweis von Clip-Scout: Entdeckung YouTube-Trends: keine Daten erhalten
-- Ideen-Entwickler: 7 neue Ideen (llm) (Lauf 2026-12-09T19:04:00Z).
+- Ideen-Entwickler: 16 neue Ideen (llm) (Lauf 2026-12-10T20:58:01Z).
 - Lern-Analyst: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-10T15:13:17Z) – ist der Zeitplan aktiv?
 - Hinweis von Lern-Analyst: Noch keine Uploads in firma_daten/uploads.json – es gibt nichts auszuwerten (Erkundung).
 - Messung: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-09T14:43:23Z) – ist der Zeitplan aktiv?
 - Hinweis von Messung: Noch keine Post-Links (uploads.json / clip_radar.json clip_posts) – nichts zu messen.
-- News-Reporter: 60 Meldungen, davon 12 bestätigt (Lauf 2026-12-10T03:32:42Z).
+- News-Reporter: 60 Meldungen, davon 13 bestätigt (Lauf 2026-12-11T11:06:56Z).
 - Hinweis von News-Reporter: GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)
-- Putzmann: 72 entfernt (Lauf 2026-12-10T18:53:19Z).
-- recherche: 3 Themen, 10 Seiten gelesen, 4 bestätigte Aussagen (Lauf 2026-12-09T21:21:30Z).
+- Putzmann: 43 entfernt (Lauf 2026-12-11T20:04:01Z).
+- recherche: 3 Themen, 12 Seiten gelesen, 3 bestätigte Aussagen (Lauf 2026-12-10T23:06:40Z).
 - Trend-Scout: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-27T01:40:46Z) – ist der Zeitplan aktiv?
 - Hinweis von Trend-Scout: YouTube DE: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { "error": "invalid_grant", "error_description":…
 - Hinweis von Trend-Scout: YouTube US: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { "error": "invalid_grant", "error_description":…
-- vorrecherche: 35 Einträge (1 neu, 18 aktuell, 8 aufgeschoben) (Lauf 2026-12-10T17:55:28Z).
+- vorrecherche: 35 Einträge (6 neu, 17 aktuell, 5 aufgeschoben) (Lauf 2026-12-11T19:19:55Z).
 - Hinweis von vorrecherche: meiste-einwohner (10, de+en): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut
 - Hinweis von vorrecherche: groesste-laender (5, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut
-- Welt-Blick: 22 Themen, 2 nur im Ausland, 2 Verbindungen (Lauf 2026-12-10T03:24:32Z).
-- Hinweis von Welt-Blick: Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)
+- Welt-Blick: 8 Themen, 1 nur im Ausland, 1 Verbindungen (Lauf 2026-12-11T15:28:47Z).
 - Hinweis von Welt-Blick: GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)
 - Wissens-Sammler: 30 Quellen gelesen, 9 neue Regeln, 30 gesamt (Lauf 2026-12-07T16:08:43Z).
 - Wissens-Sammler: 9 neue Regeln gelernt.
@@ -77,58 +66,54 @@ Ulrich Siegmund wurde als erster AfD-Politiker zum Ministerpräsidenten in Sachs
 ## 2. Bestätigte Meldungen (≥ 2 unabhängige Betreiber)
 
 - What can Germany's far-right AfD do with its new power in east? – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · CNN – gehört Warner Bros. Discovery).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/far-right-afd-threatens-to-cut-funding-for-modern-thinking-culture/a-78071511?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · CNN](https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl)
-- Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); NPR – gehört NPR).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cxvg2mq375leo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/how-russia-s-war-against-ukraine-is-changing-life-in-kaliningrad/a-80183619?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference)
-- Colombian president says his helicopter was targeted in drone attack that killed woman – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · Reuters – gehört Thomson Reuters).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cmjwjg0w0d3jo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/colombia-president-says-he-was-targeted-by-drone-strike/a-80186004?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · Reuters](https://www.reuters.com/world/americas/colombia-president-says-he-was-target-attack-which-killed-one-person-2026-12-09)
-- Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Wikipedia · Reuters – gehört Thomson Reuters).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss) [Wikipedia · Reuters](https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/)
-- UK bans visas for Eritrean nationals over refused migrant returns – bestätigt von 2 unabhängigen Quellgruppen (Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · BBC News – gehört BBC).
-  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/uk-bans-visas-for-eritrean-nationals-over-refused-migrant-returns/a-80190653?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · BBC News](https://www.bbc.co.uk/news/articles/cw772ynrdl03o)
-- Markus Reher, RBB, zur ersten Ministerpräsidentenkonferenz mit der AfD – bestätigt von 2 unabhängigen Quellgruppen (Tagesschau – gehört ARD; Deutsche Welle – staatlich (Deutschland)).
-  Quellen: [Tagesschau](https://www.tagesschau.de/video/video-1698958.html) [Deutsche Welle](https://www.dw.com/de/die-wahl-des-ersten-afd-ministerpräsidenten-besorgt-jüdinnen-und-juden/a-80180300?maca=de-rss-de-all-1119-xml-mrss)
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/far-right-afd-moves-to-cancel-regional-broadcaster-contract/a-80192804?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · CNN](https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl)
+- Researcher tells BBC why he wanted to expose security flaws in immigration systems – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/videos/cw1mdy122vk3o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/immigration-systems-breach-exposes-high-profile-travel-documents/a-80198354?maca=en-rss-en-all-1573-xml-mrss)
+- AfD Sachsen-Anhalt: Neuer Verdacht von Vetternwirtschaft – bestätigt von 2 unabhängigen Quellgruppen (Tagesschau – gehört ARD; Deutsche Welle – staatlich (Deutschland)).
+  Quellen: [Tagesschau](https://www.tagesschau.de/inland/innenpolitik/kurth-haushaltssperre-100.html) [Deutsche Welle](https://www.dw.com/de/afd-in-sachsen-anhalt-bundesregierung-unter-druck/a-80190186?maca=de-rss-de-all-1119-xml-mrss)
+- Neue Regierung Eisenkot: Israel zwischen "Heilung" und Kampfansage – bestätigt von 2 unabhängigen Quellgruppen (Tagesschau – gehört ARD; Deutsche Welle – staatlich (Deutschland)).
+  Quellen: [Tagesschau](https://www.tagesschau.de/ausland/asien/israel-premierminister-eisenkot-100.html) [Deutsche Welle](https://www.dw.com/de/israels-neue-regierung-fünf-parteien-fünf-politische-welten/a-80193019?maca=de-rss-de-all-1119-xml-mrss)
+- Looking back at the career of American Pie singer Don McLean – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/videos/c95y1zjd23r0o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/american-pie-singer-songwriter-don-mclean-dies-at-81/a-80195650?maca=en-rss-en-all-1573-xml-mrss)
+- India-Bangladesh water treaty set to expire with no deal in sight – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm62p1xjx365o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/why-india-and-bangladesh-walked-away-from-ganges-water-sharing-pact/a-80191115?maca=en-rss-en-all-1573-xml-mrss)
 
 ## 3. Deutschland von außen
 
-- Übereinstimmend in 3 Ländern (Frankreich, Großbritannien, Indien): Germany's Merz heavily criticised as far-right AfD takes charge in eastern state Hinweis: France 24 ist staatsnah getragen. Quellen: BBC Europe – gehört BBC; Guardian Germany – gehört Guardian Media Group; France 24 – staatlich (Frankreich); Le Monde (en) – gehört Groupe Le Monde; The Hindu – gehört Kasturi & Sons Limited und The Hindu Group.
-  Quellen: [BBC Europe (Großbritannien)](https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss) [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/video/2026/dec/08/first-far-right-politician-elected-as-german-state-premier-since-nazi-era-video) [France 24 (Frankreich)](https://www.france24.com/en/europe/20261208-far-right-afd-on-brink-of-taking-power-in-east-german-state) [Le Monde (en) (Frankreich)](https://www.lemonde.fr/en/international/article/2026/12/09/german-far-right-appoints-all-male-cabinet-for-new-saxony-anhalt-government_6799201_4.html) [The Hindu (Indien)](https://www.thehindu.com/news/international/far-right-party-will-lead-german-state-for-first-time-since-nazi-era/article71791879.ece)
-- Nur im Ausland gefunden (2 Betreiber: Schweiz, Österreich): DER ANDERE BLICK - Der erste AfD-Ministerpräsident bringt Deutschlands Regierung näher an den Abgrund – in den ausgewerteten deutschen Medien keine passende Meldung. Quellen: NZZ – gehört NZZ-Mediengruppe; Der Standard – gehört Oscar Bronner.
-  Quellen: [NZZ (Schweiz)](https://www.nzz.ch/der-andere-blick/der-erste-afd-ministerpraesident-bringt-deutschlands-regierung-naeher-an-den-abgrund-ld.10087776) [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353144/wegen-afd-regierung-deutsche-innenminister-schneiden-sachsen-anhalt-von-sensiblen-infos-ab?ref=rss)
-- Nur im Ausland gefunden (2 Betreiber: Großbritannien): How AfD's Ulrich Siegmund made history in Germany after election win – in den ausgewerteten deutschen Medien keine passende Meldung. Quellen: BBC Europe – gehört BBC; Guardian Germany – gehört Guardian Media Group.
-  Quellen: [BBC Europe (Großbritannien)](https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss) [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/09/whos-who-in-the-all-male-afd-cabinet-appointed-by-ulrich-siegmund-in-saxony-anhalt)
-- Ausland (Österreich): Kanzler Stocker zu Reformen: "Wenn wir das umsetzen, ist es ein großer Wurf" Quellen: Der Standard – gehört Oscar Bronner.
-  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353394/kanzler-stocker-zu-reformen-wenn-wir-das-umsetzen-ist-es-ein-grosser-wurf?ref=rss)
-- Ausland (Spanien): El final de la promesa fundacional de la nueva Alemania Quellen: El País – gehört PRISA.
-  Quellen: [El País (Spanien)](https://elpais.com/videos/2026-12-09/el-final-de-la-promesa-fundacional-de-la-nueva-alemania.html)
-- Ausland (Großbritannien): Merz furiously denies own party helped AfD seize power in Saxony-Anhalt Quellen: Guardian Germany – gehört Guardian Media Group.
-  Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/09/germany-friedrich-merz-afd-saxony-anhalt)
+- Nur im Ausland gefunden (2 Betreiber: Großbritannien): What can Germany's far-right AfD do with its new power in east? – in den ausgewerteten deutschen Medien keine passende Meldung. Quellen: BBC Europe – gehört BBC; Guardian Germany – gehört Guardian Media Group.
+  Quellen: [BBC Europe (Großbritannien)](https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss) [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/09/the-afds-victory-in-germany-has-sent-shockwaves-across-the-continent)
+- Ausland (Schweiz): PODCAST «NZZ WEEKEND» - «Wer die AfD wählt, schadet dem Standort Deutschland», sagt Harald Christ, Deutschlands mächtigster Netzwerker Quellen: NZZ – gehört NZZ-Mediengruppe.
+  Quellen: [NZZ (Schweiz)](https://www.nzz.ch/podcast/wer-die-afd-waehlt-schadet-dem-standort-deutschland-sagt-harald-christ-deutschlands-maechtigster-netzwerker-ld.10087178)
+- Ausland (Österreich): Die AfD in den Fußstapfen der NSDAP – ist ihr Aufstieg vergleichbar? Quellen: Der Standard – gehört Oscar Bronner.
+  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353353/die-afd-in-den-fussstapfen-der-nsdap-ist-ihr-aufstieg-vergleichbar?ref=rss)
 - Ausland (Großbritannien): Farage says he would speak to Germany’s AfD – and Burnham should too Quellen: Guardian Germany – gehört Guardian Media Group.
   Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/politics/2026/dec/09/nigel-farage-germany-far-right-afd-andy-burnham)
 - Ausland (Großbritannien): Inge Bash obituary Quellen: Guardian Germany – gehört Guardian Media Group.
   Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/09/inge-bash-obituary)
+- Ausland (Schweiz): So will der Bundesrat den Pharmastandort Schweiz retten Beteiligte Länder (für die Übereinstimmung nicht gezählt): Schweiz. Quellen: NZZ – gehört NZZ-Mediengruppe.
+  Quellen: [NZZ (Schweiz)](https://www.nzz.ch/wirtschaft/was-setzt-der-bundesrat-trumps-forderungen-entgegen-um-den-pharmastandort-schweiz-zu-retten-ld.10088372)
+- Ausland (Frankreich): 'With the rise of the RN and the AfD, the challenge facing the EU is playing out at the heart of Europe' Beteiligte Länder (für die Übereinstimmung nicht gezählt): Frankreich. Quellen: Le Monde (en) – gehört Groupe Le Monde.
+  Quellen: [Le Monde (en) (Frankreich)](https://www.lemonde.fr/en/opinion/article/2026/12/10/with-the-rise-of-the-rn-and-the-afd-the-challenge-facing-the-eu-is-playing-out-at-the-heart-of-europe_6800653_23.html)
+- Ausland (Hongkong/China): China draws European officials seeking trade deals and a voice ahead of G20 Beteiligte Länder (für die Übereinstimmung nicht gezählt): Hongkong/China. Quellen: SCMP – gehört Alibaba Group.
+  Quellen: [SCMP (Hongkong/China)](https://www.scmp.com/news/china/diplomacy/article/3377613/china-draws-european-officials-seeking-trade-deals-and-voice-ahead-g20)
 
 ## 4. Belegte Verbindungen (Wikidata)
 
-- Ulrich Siegmund – laut Wikidata Amt: Mitglied des Landtages Sachsen-Anhalt (kein Enddatum eingetragen – ob noch aktuell, ist offen); Amt: Mitglied des Kreistages (kein Enddatum eingetragen – ob noch aktuell, ist offen); Amt: Ministerpräsident Sachsen-Anhalts (kein Enddatum eingetragen – ob noch aktuell, ist offen); Partei: Alternative für Deutschland (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „How AfD's Ulrich Siegmund made history in Germany after election win“.
-  Quellen: [Ulrich Siegmund (Wikidata)](https://www.wikidata.org/wiki/Q23565989) [Mitglied des Landtages Sachsen-Anhalt](https://www.wikidata.org/wiki/Q18559580) [Mitglied des Kreistages](https://www.wikidata.org/wiki/Q108563985) [Ministerpräsident Sachsen-Anhalts](https://www.wikidata.org/wiki/Q30968305) [Alternative für Deutschland](https://www.wikidata.org/wiki/Q6721203)
-- Katja Hoyer – laut Wikidata Arbeitgeber: King’s College London (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „Why Germany’s past makes this AfD breakthrough a shocking moment | Katja Hoyer“.
-  Quellen: [Katja Hoyer (Wikidata)](https://www.wikidata.org/wiki/Q119714023) [King’s College London](https://www.wikidata.org/wiki/Q245247)
+- Harald Christ – laut Wikidata Partei: Freie Demokratische Partei (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „PODCAST «NZZ WEEKEND» - «Wer die AfD wählt, schadet dem Standort Deutschland», sagt Harald Christ,…“.
+  Quellen: [Harald Christ (Wikidata)](https://www.wikidata.org/wiki/Q1584437) [Freie Demokratische Partei](https://www.wikidata.org/wiki/Q13124)
 
 ## 5. Offene Fragen (nicht belegt, nur Fragen)
 
-- OFFENE FRAGE (unbelegt): Warum berichten 2 ausländische Betreiber über „DER ANDERE BLICK - Der erste AfD-Ministerpräsident bringt Deutschlands Regierung näher an den Abgrund“, während in den ausgewerteten deutschen Medien keine passende Meldung auftaucht? Eine Erklärung ist nicht belegt.
-  Quellen: [NZZ](https://www.nzz.ch/der-andere-blick/der-erste-afd-ministerpraesident-bringt-deutschlands-regierung-naeher-an-den-abgrund-ld.10087776) [Der Standard](https://www.derstandard.at/story/3000000353144/wegen-afd-regierung-deutsche-innenminister-schneiden-sachsen-anhalt-von-sensiblen-infos-ab?ref=rss)
-- OFFENE FRAGE (unbelegt): Warum berichten 2 ausländische Betreiber über „How AfD's Ulrich Siegmund made history in Germany after election win“, während in den ausgewerteten deutschen Medien keine passende Meldung auftaucht? Eine Erklärung ist nicht belegt.
-  Quellen: [BBC Europe](https://www.bbc.co.uk/news/videos/ck0jx2g956w4o?at_medium=RSS&at_campaign=rss) [Guardian Germany](https://www.theguardian.com/world/2026/dec/09/whos-who-in-the-all-male-afd-cabinet-appointed-by-ulrich-siegmund-in-saxony-anhalt)
-- OFFENE FRAGE (unbelegt): Wird „Trump will Zollpause mit China verlängern - weitere Gespräche geplant“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
-  Quellen: [Tagesschau](https://www.tagesschau.de/wirtschaft/weltwirtschaft/usa-china-zollstreit-pause-trump-100.html)
-- OFFENE FRAGE (unbelegt): Wird „"Zukunftspaket": Mercedes-Beschäftigte stimmen Lohnverzicht zu“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
-  Quellen: [Tagesschau](https://www.tagesschau.de/wirtschaft/arbeitsmarkt/mercedes-gewerkschaft-tarifeinigung-100.html)
+- OFFENE FRAGE (unbelegt): Warum berichten 2 ausländische Betreiber über „What can Germany's far-right AfD do with its new power in east?“, während in den ausgewerteten deutschen Medien keine passende Meldung auftaucht? Eine Erklärung ist nicht belegt.
+  Quellen: [BBC Europe](https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss) [Guardian Germany](https://www.theguardian.com/world/2026/dec/09/the-afds-victory-in-germany-has-sent-shockwaves-across-the-continent)
+- OFFENE FRAGE (unbelegt): Wird „Bundestag beschließt schwarz-rote Pflegereform“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
+  Quellen: [Tagesschau](https://www.tagesschau.de/inland/innenpolitik/eilmeldung-bundestag-pflegereform-100.html)
+- OFFENE FRAGE (unbelegt): Wird „Südbrücke in Kiew bei russischem Raketenangriff getroffen“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
+  Quellen: [Tagesschau](https://www.tagesschau.de/ausland/europa/ukraine-russland-finnland-100.html)
 
 ## 6. Clip-Team (nur Belegtes)
 
-- Im Hype (Top 10 von 13 entdeckten Creatorn): 1. MontanaBlack (twitch, 1 Aufrufe/Stunde, Erlaubnis offen) · 2. Trymacs (twitch, 44 Aufrufe/Stunde, Erlaubnis offen) · 3. Papaplatte (twitch, 1 Aufrufe/Stunde, Erlaubnis offen) · 4. Knossi (twitch, Erlaubnis offen) · 5. HandOfBlood (twitch, 1 Aufrufe/Stunde, Erlaubnis offen) · 6. Reved (twitch, Erlaubnis offen) · 7. Gronkh (twitch, Erlaubnis offen) · 8. EliasN97 (twitch, 2 Aufrufe/Stunde, Erlaubnis offen) · 9. Stegi (twitch, Erlaubnis offen) · 10. Rewinside (twitch, 15 Aufrufe/Stunde, Erlaubnis offen)
+- Im Hype (Top 10 von 13 entdeckten Creatorn): 1. MontanaBlack (twitch, 0 Aufrufe/Stunde, Erlaubnis offen) · 2. Trymacs (twitch, 26 Aufrufe/Stunde, Erlaubnis offen) · 3. Papaplatte (twitch, 7 Aufrufe/Stunde, Erlaubnis offen) · 4. Knossi (twitch, Erlaubnis offen) · 5. HandOfBlood (twitch, Erlaubnis offen) · 6. Reved (twitch, Erlaubnis offen) · 7. Gronkh (twitch, 77 Aufrufe/Stunde, Erlaubnis offen) · 8. EliasN97 (twitch, 32 Aufrufe/Stunde, Erlaubnis offen) · 9. Stegi (twitch, Erlaubnis offen) · 10. Rewinside (twitch, 2 Aufrufe/Stunde, Erlaubnis offen)
   Quellen: [MontanaBlack](https://www.twitch.tv/montanablack88) [Trymacs](https://www.twitch.tv/trymacs) [Papaplatte](https://www.twitch.tv/papaplatte) [Knossi](https://www.twitch.tv/knossi) [HandOfBlood](https://www.twitch.tv/handofblood)
 - Im Hype, Erlaubnis offen: MontanaBlack – Bekannter deutschsprachiger Creator (Grundliste).
   Quellen: [Quelle](https://www.twitch.tv/montanablack88)
