@@ -1,11 +1,931 @@
 {
- "erzeugt": "2026-12-10T09:27:43Z",
+ "erzeugt": "2026-12-11T05:47:01Z",
  "anzahl": 80,
  "hinweise": [
   "YouTube DE: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { \"error\": \"invalid_grant\", \"error_description\": \"Bad Request\" })",
   "YouTube US: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { \"error\": \"invalid_grant\", \"error_description\": \"Bad Request\" })"
  ],
  "themen": [
+  {
+   "thema": "hava durumu",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "DE",
+     "rang": 1,
+     "suchen": 500
+    }
+   ],
+   "warum": "Platz 1 der Google-Trends (DE) mit über 500 Suchen; Meldung: „Ankara hava durumu | Kapalı, 2,36 °C · 11 Aralık 2026, 02:50“ (bianlikhaber.com)",
+   "score": 100.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "lakers",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "US",
+     "rang": 1,
+     "suchen": 10000
+    }
+   ],
+   "warum": "Platz 1 der Google-Trends (US) mit über 10.000 Suchen; Meldung: „Lakers rule out Luka Doncic vs. Jazz due to calf contusion“ (ESPN)",
+   "score": 100.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Gadi Eisenkot",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 2,
+     "aufrufe": 263558,
+     "link": "https://en.wikipedia.org/wiki/Gadi_Eisenkot"
+    },
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 14,
+     "subreddit": "news",
+     "link": "https://www.reddit.com/r/news/comments/1yhtsdl/"
+    }
+   ],
+   "warum": "Platz 2 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 263.558 Aufrufe · Reddit r/news (archiv), Platz 14. 5.512 Punkte",
+   "score": 94.6,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "clippers – rockets",
+   "kategorie": "Ereignis",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "DE",
+     "rang": 2,
+     "suchen": 100
+    }
+   ],
+   "warum": "Platz 2 der Google-Trends (DE) mit über 100 Suchen; Meldung: „Rockets vs Clippers LIVE, Score Updates, Stats and NBA Play-by-Play (95-85)“ (VAVEL.com)",
+   "score": 93.3,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "yaxel lendeborg",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "US",
+     "rang": 2,
+     "suchen": 1000
+    }
+   ],
+   "warum": "Platz 2 der Google-Trends (US) mit über 1.000 Suchen; Meldung: „Warriors rookie Yaxel Lendeborg has hilarious Steph Curry plea for Santa Claus“ (NBC Sports Bay Area & California)",
+   "score": 93.3,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Ulrich Siegmund",
+   "kategorie": "Person",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 1,
+     "aufrufe": 102440,
+     "link": "https://de.wikipedia.org/wiki/Ulrich_Siegmund",
+     "beschreibung": "deutscher Politiker (AfD), seit 2026 Ministerpräsident von Sachsen-Anhalt, MdL"
+    }
+   ],
+   "warum": "Platz 1 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 102.440 Aufrufe",
+   "score": 90.0,
+   "erstmals": "2026-12-08T04:17:07Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Eamonn Holmes",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 1,
+     "aufrufe": 490657,
+     "link": "https://en.wikipedia.org/wiki/Eamonn_Holmes"
+    }
+   ],
+   "warum": "Platz 1 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 490.657 Aufrufe",
+   "score": 90.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Don McLean",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 3,
+     "aufrufe": 192046,
+     "link": "https://en.wikipedia.org/wiki/Don_McLean"
+    },
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 40,
+     "subreddit": "news",
+     "link": "https://www.reddit.com/r/news/comments/1yhuw9m/"
+    }
+   ],
+   "warum": "Platz 3 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 192.046 Aufrufe · Reddit r/news (archiv), Platz 40. 2.455 Punkte",
+   "score": 89.6,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Mike Mohring",
+   "kategorie": "Person",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 2,
+     "aufrufe": 42985,
+     "link": "https://de.wikipedia.org/wiki/Mike_Mohring",
+     "beschreibung": "deutscher Politiker (CDU), ehem. Landesvorsitzender in Thüringen, MdL"
+    }
+   ],
+   "warum": "Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 42.985 Aufrufe",
+   "score": 87.8,
+   "erstmals": "2026-12-09T05:36:28Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "wetter.com",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "DE",
+     "rang": 3,
+     "suchen": 500
+    }
+   ],
+   "warum": "Platz 3 der Google-Trends (DE) mit über 500 Suchen; Meldung: „Pressemeldung | Eine Marke, viele Sprachen: wetter.com startet in Ungarn, Portugal, Irland und Belgien“ (Presseportal)",
+   "score": 86.7,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "darius acuff",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "US",
+     "rang": 3,
+     "suchen": 200
+    }
+   ],
+   "warum": "Platz 3 der Google-Trends (US) mit über 200 Suchen; Meldung: „Kia Rookie Ladder: Darius Acuff Jr. holds top spot, AJ Dybantsa climbs into Top 3“ (NBA.com)",
+   "score": 86.7,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Manuela Schwesig",
+   "kategorie": "Person",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 3,
+     "aufrufe": 40859,
+     "link": "https://de.wikipedia.org/wiki/Manuela_Schwesig",
+     "beschreibung": "deutsche Politikerin (SPD), Ministerpräsidentin von Mecklenburg-Vorpommern, MdL"
+    }
+   ],
+   "warum": "Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 40.859 Aufrufe",
+   "score": 85.5,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Tobias Rausch (Politiker)",
+   "kategorie": "Person",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 4,
+     "aufrufe": 36214,
+     "link": "https://de.wikipedia.org/wiki/Tobias_Rausch_(Politiker)",
+     "beschreibung": "deutscher Politiker (AfD), MdL, Landtagspräsident von Sachsen-Anhalt"
+    }
+   ],
+   "warum": "Platz 4 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 36.214 Aufrufe",
+   "score": 83.2,
+   "erstmals": "2026-12-09T05:36:28Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Killing of Jacky Jie Cai Liang",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 4,
+     "aufrufe": 175043,
+     "link": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang"
+    }
+   ],
+   "warum": "Platz 4 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 175.043 Aufrufe",
+   "score": 83.2,
+   "erstmals": "2026-12-08T04:17:07Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Liste der größten Auslegerbrücken",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 5,
+     "aufrufe": 32707,
+     "link": "https://de.wikipedia.org/wiki/Liste_der_größten_Auslegerbrücken",
+     "beschreibung": "Auslegerbrücken geordnet nach Spannweite"
+    }
+   ],
+   "warum": "Platz 5 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 32.707 Aufrufe",
+   "score": 81.0,
+   "erstmals": "2026-11-08T21:21:52Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Benjamin Netanyahu",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 5,
+     "aufrufe": 158409,
+     "link": "https://en.wikipedia.org/wiki/Benjamin_Netanyahu"
+    }
+   ],
+   "warum": "Platz 5 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 158.409 Aufrufe",
+   "score": 81.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "météo",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "DE",
+     "rang": 4,
+     "suchen": 200
+    }
+   ],
+   "warum": "Platz 4 der Google-Trends (DE) mit über 200 Suchen; Meldung: „Météo. La météo du vendredi 11 décembre 2026 à Cholet et ses environs“ (Ouest-France)",
+   "score": 80.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "de'andre hunter",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "US",
+     "rang": 4,
+     "suchen": 200
+    }
+   ],
+   "warum": "Platz 4 der Google-Trends (US) mit über 200 Suchen; Meldung: „Game Recap: Nuggets 115, Kings 102 (Dec. 6)“ (NBA.com)",
+   "score": 80.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Nadja Abd el Farrag",
+   "kategorie": "Person",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 6,
+     "aufrufe": 32371,
+     "link": "https://de.wikipedia.org/wiki/Nadja_Abd_el_Farrag",
+     "beschreibung": "deutsche Fernsehmoderatorin und Sängerin (1965–2025)"
+    }
+   ],
+   "warum": "Platz 6 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 32.371 Aufrufe",
+   "score": 78.8,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": ".xxx",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 6,
+     "aufrufe": 148961,
+     "link": "https://en.wikipedia.org/wiki/.xxx"
+    }
+   ],
+   "warum": "Platz 6 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 148.961 Aufrufe",
+   "score": 78.8,
+   "erstmals": "2026-11-27T12:02:30Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Gadi Eizenkot",
+   "kategorie": "Person",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 7,
+     "aufrufe": 28848,
+     "link": "https://de.wikipedia.org/wiki/Gadi_Eizenkot",
+     "beschreibung": "israelischer Generalmajor und Politiker (1960–)"
+    }
+   ],
+   "warum": "Platz 7 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 28.848 Aufrufe",
+   "score": 76.5,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Deaths in 2026",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 7,
+     "aufrufe": 147983,
+     "link": "https://en.wikipedia.org/wiki/Deaths_in_2026"
+    }
+   ],
+   "warum": "Platz 7 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 147.983 Aufrufe",
+   "score": 76.5,
+   "erstmals": "2026-11-09T16:42:03Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Sachsen-Anhalt",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 8,
+     "aufrufe": 27183,
+     "link": "https://de.wikipedia.org/wiki/Sachsen-Anhalt",
+     "beschreibung": "Land der Bundesrepublik Deutschland"
+    }
+   ],
+   "warum": "Platz 8 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 27.183 Aufrufe",
+   "score": 74.2,
+   "erstmals": "2026-12-09T05:36:28Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Jake Dickert",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 8,
+     "aufrufe": 140057,
+     "link": "https://en.wikipedia.org/wiki/Jake_Dickert"
+    }
+   ],
+   "warum": "Platz 8 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 140.057 Aufrufe",
+   "score": 74.2,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "siemens energy",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "DE",
+     "rang": 5,
+     "suchen": 100
+    }
+   ],
+   "warum": "Platz 5 der Google-Trends (DE) mit über 100 Suchen; Meldung: „Wichtige News für Siemens Energy-Aktionäre: Bernstein Research hat sich positioniert“ (Finanzen.net)",
+   "score": 73.3,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "lakers game today",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "US",
+     "rang": 5,
+     "suchen": 500
+    }
+   ],
+   "warum": "Platz 5 der Google-Trends (US) mit über 500 Suchen; Meldung: „NBA Power Rankings: Where all 30 teams rank this week“ (ESPN)",
+   "score": 73.3,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Kabinett Siegmund",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 9,
+     "aufrufe": 27043,
+     "link": "https://de.wikipedia.org/wiki/Kabinett_Siegmund",
+     "beschreibung": "Landesregierung von Sachsen-Anhalt"
+    }
+   ],
+   "warum": "Platz 9 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 27.043 Aufrufe",
+   "score": 72.0,
+   "erstmals": "2026-12-09T05:36:28Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Killing of JonBenét Ramsey",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 9,
+     "aufrufe": 139972,
+     "link": "https://en.wikipedia.org/wiki/Killing_of_JonBenét_Ramsey"
+    }
+   ],
+   "warum": "Platz 9 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 139.972 Aufrufe",
+   "score": 72.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "TIL Bruce Willis did 22 movies in the last 4 years of his career all while displaying signs of cognitive decline",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 1,
+     "subreddit": "todayilearned",
+     "link": "https://www.reddit.com/r/todayilearned/comments/1yh8u47/"
+    }
+   ],
+   "warum": "Reddit r/todayilearned (archiv), Platz 1. 29.462 Punkte",
+   "score": 70.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Peter Kurth (Politiker)",
+   "kategorie": "Person",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 10,
+     "aufrufe": 23982,
+     "link": "https://de.wikipedia.org/wiki/Peter_Kurth_(Politiker)",
+     "beschreibung": "deutscher Politiker (parteilos, vormals CDU), MdA, Senator, Landesminister"
+    }
+   ],
+   "warum": "Platz 10 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 23.982 Aufrufe",
+   "score": 69.8,
+   "erstmals": "2026-12-09T05:36:28Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Avengers: Doomsday",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 10,
+     "aufrufe": 112083,
+     "link": "https://en.wikipedia.org/wiki/Avengers:_Doomsday"
+    }
+   ],
+   "warum": "Platz 10 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 112.083 Aufrufe",
+   "score": 69.8,
+   "erstmals": "2026-12-08T04:17:07Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "A soldier shows why you should never pick anything up off the ground during the war in Ukraine.",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 2,
+     "subreddit": "interestingasfuck",
+     "link": "https://www.reddit.com/r/interestingasfuck/comments/1yhpehx/"
+    }
+   ],
+   "warum": "Reddit r/interestingasfuck (archiv), Platz 2. 23.163 Punkte",
+   "score": 68.9,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "US Cyber Command Hacked, Air Force Discovers Chinese Code in Platform",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 3,
+     "subreddit": "technology",
+     "link": "https://www.reddit.com/r/technology/comments/1yhsfg9/"
+    }
+   ],
+   "warum": "Reddit r/technology (archiv), Platz 3. 20.380 Punkte",
+   "score": 67.8,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Michel Friedman",
+   "kategorie": "Person",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 11,
+     "aufrufe": 22959,
+     "link": "https://de.wikipedia.org/wiki/Michel_Friedman",
+     "beschreibung": "deutsch-französischer Jurist, Philosoph, Publizist, Talkmaster und Ex-Politiker (CDU)"
+    }
+   ],
+   "warum": "Platz 11 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 22.959 Aufrufe",
+   "score": 67.5,
+   "erstmals": "2026-12-09T05:36:28Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Ramayana (2026 film)",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 11,
+     "aufrufe": 103101,
+     "link": "https://en.wikipedia.org/wiki/Ramayana_(2026_film)"
+    }
+   ],
+   "warum": "Platz 11 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 103.101 Aufrufe",
+   "score": 67.5,
+   "erstmals": "2026-12-05T12:08:21Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Gen Z Drinks Far Less Than Older Generations: Across many high-income countries, public health researchers have noted a striking cultural shift: younger generations appear to be turning away from alcohol compared to their parents and older siblings.",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 4,
+     "subreddit": "science",
+     "link": "https://www.reddit.com/r/science/comments/1yhhaq9/"
+    }
+   ],
+   "warum": "Reddit r/science (archiv), Platz 4. 11.085 Punkte",
+   "score": 66.8,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "meteorologia",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "DE",
+     "rang": 6,
+     "suchen": 100
+    }
+   ],
+   "warum": "Platz 6 der Google-Trends (DE) mit über 100 Suchen; Meldung: „2027 deve ser o ano mais quente já registrado no planeta com impulso do El Niño e combustíveis fósseis“ (CNN Brasil)",
+   "score": 66.7,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "stephen curry",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "US",
+     "rang": 6,
+     "suchen": 2000
+    }
+   ],
+   "warum": "Platz 6 der Google-Trends (US) mit über 2.000 Suchen; Meldung: „\"It's not the threes, it's the layups\" – Steve Kerr reveals Stephen Curry's most underrated superpower“ (Yahoo Sports)",
+   "score": 66.7,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "San Francisco-based startup Marathon Fusion announced a scientific breakthrough, claiming to 've successfully produced stable gold from mercury using nucIear fusion",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 5,
+     "subreddit": "interestingasfuck",
+     "link": "https://www.reddit.com/r/interestingasfuck/comments/1yhnxfm/"
+    }
+   ],
+   "warum": "Reddit r/interestingasfuck (archiv), Platz 5. 11.925 Punkte",
+   "score": 65.7,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Hans Peter Stihl",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 12,
+     "aufrufe": 21723,
+     "link": "https://de.wikipedia.org/wiki/Hans_Peter_Stihl",
+     "beschreibung": "deutscher Unternehmer und Funktionär"
+    }
+   ],
+   "warum": "Platz 12 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 21.723 Aufrufe",
+   "score": 65.3,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Ruth Langsford",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 12,
+     "aufrufe": 96010,
+     "link": "https://en.wikipedia.org/wiki/Ruth_Langsford"
+    }
+   ],
+   "warum": "Platz 12 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 96.010 Aufrufe",
+   "score": 65.3,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Frank Miller",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 22,
+     "aufrufe": 12454,
+     "link": "https://de.wikipedia.org/wiki/Frank_Miller"
+    },
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 24,
+     "aufrufe": 65607,
+     "link": "https://en.wikipedia.org/wiki/Frank_Miller"
+    }
+   ],
+   "warum": "Platz 22 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 12.454 Aufrufe · Platz 24 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 65.607 Aufrufe",
+   "score": 64.6,
+   "erstmals": "2026-12-09T05:36:28Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Netanyahu ousted as Eisenkot becomes Israel’s new prime minister",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 6,
+     "subreddit": "worldnews",
+     "link": "https://www.reddit.com/r/worldnews/comments/1yhsoku/"
+    }
+   ],
+   "warum": "Reddit r/worldnews (archiv), Platz 6. 13.927 Punkte",
+   "score": 64.6,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Former Supermicro sales director sues, alleging he was fired after flagging a China deal involving Nvidia chips",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 7,
+     "subreddit": "news",
+     "link": "https://www.reddit.com/r/news/comments/1yhi3a0/"
+    }
+   ],
+   "warum": "Reddit r/news (archiv), Platz 7. 11.657 Punkte",
+   "score": 63.5,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Cornelia Froboess",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 13,
+     "aufrufe": 20864,
+     "link": "https://de.wikipedia.org/wiki/Cornelia_Froboess"
+    }
+   ],
+   "warum": "Platz 13 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 20.864 Aufrufe",
+   "score": 63.0,
+   "erstmals": "2026-12-09T05:36:28Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Eetha",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 13,
+     "aufrufe": 90783,
+     "link": "https://en.wikipedia.org/wiki/Eetha"
+    }
+   ],
+   "warum": "Platz 13 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 90.783 Aufrufe",
+   "score": 63.0,
+   "erstmals": "2026-12-05T12:08:21Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Marco Rubio corrects reporter for saying \"AI\"—then says it himself",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 8,
+     "subreddit": "technology",
+     "link": "https://www.reddit.com/r/technology/comments/1yhvqsm/"
+    }
+   ],
+   "warum": "Reddit r/technology (archiv), Platz 8. 8.509 Punkte",
+   "score": 62.5,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Dog tells his owner that his blind friend deserves to get a treat first! blind puppy raised by a Chinese Douyin video blogger.",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 9,
+     "subreddit": "interestingasfuck",
+     "link": "https://www.reddit.com/r/interestingasfuck/comments/1yhvpzd/"
+    }
+   ],
+   "warum": "Reddit r/interestingasfuck (archiv), Platz 9. 8.490 Punkte",
+   "score": 61.4,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Bernd Merbitz",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 14,
+     "aufrufe": 18103,
+     "link": "https://de.wikipedia.org/wiki/Bernd_Merbitz"
+    }
+   ],
+   "warum": "Platz 14 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 18.103 Aufrufe",
+   "score": 60.8,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Dune: Part Three",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 14,
+     "aufrufe": 89322,
+     "link": "https://en.wikipedia.org/wiki/Dune:_Part_Three"
+    }
+   ],
+   "warum": "Platz 14 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 89.322 Aufrufe",
+   "score": 60.8,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "TIL that pet parrots taught to video call each other become less lonely, according to a 2023 study.",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 10,
+     "subreddit": "todayilearned",
+     "link": "https://www.reddit.com/r/todayilearned/comments/1yhpk21/"
+    }
+   ],
+   "warum": "Reddit r/todayilearned (archiv), Platz 10. 8.380 Punkte",
+   "score": 60.3,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "καιρόσ",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "DE",
+     "rang": 7,
+     "suchen": 1000
+    }
+   ],
+   "warum": "Platz 7 der Google-Trends (DE) mit über 1.000 Suchen; Meldung: „A cold spell brings snow and sub-zero temperatures to Greece“ (https://eu-space.europa.eu/)",
+   "score": 60.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "kings game",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "US",
+     "rang": 7,
+     "suchen": 1000
+    }
+   ],
+   "warum": "Platz 7 der Google-Trends (US) mit über 1.000 Suchen; Meldung: „The @Timberwolves have transferred center Rocco …“ (HoopsHype)",
+   "score": 60.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
   {
    "thema": "biathlon",
    "kategorie": "Thema",
@@ -18,7 +938,7 @@
     }
    ],
    "warum": "Platz 1 der Google-Trends (DE) mit über 2.000 Suchen; Meldung: „Biathlon: Drei Änderungen im deutschen Team“ (sportschau.de)",
-   "score": 100.0,
+   "score": 60.0,
    "erstmals": "2026-12-10T09:27:43Z",
    "zuletzt": "2026-12-10T09:27:43Z"
   },
@@ -34,74 +954,128 @@
     }
    ],
    "warum": "Platz 1 der Google-Trends (US) mit über 2.000 Suchen; Meldung: „Stock market today: Dow slips, S&P 500 and Nasdaq eke out gains as Fed signals more rate hikes in 2027“ (Yahoo Finance)",
-   "score": 100.0,
+   "score": 60.0,
    "erstmals": "2026-12-10T09:27:43Z",
    "zuletzt": "2026-12-10T09:27:43Z"
   },
   {
-   "thema": "Sachsen-Anhalt",
-   "kategorie": "Ereignis",
+   "thema": "US racks up $587 billion deficit for first two months of fiscal 2027",
+   "kategorie": "Thema",
    "quellen": [
     {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 4,
-     "aufrufe": 132615,
-     "link": "https://de.wikipedia.org/wiki/Sachsen-Anhalt",
-     "beschreibung": "Land der Bundesrepublik Deutschland"
-    },
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 10,
-     "aufrufe": 37325,
-     "link": "https://de.wikipedia.org/wiki/Landtagswahl_in_Sachsen-Anhalt_2026",
-     "beschreibung": "Wahl zum 9. Landtag Sachsen-Anhalts"
-    },
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 13,
-     "aufrufe": 35652,
-     "link": "https://de.wikipedia.org/wiki/Landtag_von_Sachsen-Anhalt"
-    },
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 24,
-     "aufrufe": 21173,
-     "link": "https://de.wikipedia.org/wiki/Ministerpräsident_des_Landes_Sachsen-Anhalt"
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 11,
+     "subreddit": "news",
+     "link": "https://www.reddit.com/r/news/comments/1yhr8br/"
     }
    ],
-   "warum": "Platz 4 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 132.615 Aufrufe · Platz 10 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 37.325 Aufrufe · Platz 13 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 35.652 Aufrufe",
-   "score": 98.8,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
+   "warum": "Reddit r/news (archiv), Platz 11. 6.512 Punkte",
+   "score": 59.2,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
   },
   {
-   "thema": "Ulrich Siegmund",
-   "kategorie": "Person",
+   "thema": "Sophie-Marie Schulz",
+   "kategorie": "Thema",
    "quellen": [
     {
      "quelle": "wikipedia",
      "region": "de",
-     "rang": 1,
-     "aufrufe": 314973,
-     "link": "https://de.wikipedia.org/wiki/Ulrich_Siegmund",
-     "beschreibung": "deutscher Politiker (AfD), seit 2026 Ministerpräsident von Sachsen-Anhalt, MdL"
-    },
+     "rang": 15,
+     "aufrufe": 16182,
+     "link": "https://de.wikipedia.org/wiki/Sophie-Marie_Schulz"
+    }
+   ],
+   "warum": "Platz 15 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 16.182 Aufrufe",
+   "score": 58.5,
+   "erstmals": "2026-12-09T05:36:28Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Nicky Hilton",
+   "kategorie": "Thema",
+   "quellen": [
     {
      "quelle": "wikipedia",
      "region": "en",
-     "rang": 14,
-     "aufrufe": 74056,
-     "link": "https://en.wikipedia.org/wiki/Ulrich_Siegmund"
+     "rang": 15,
+     "aufrufe": 88165,
+     "link": "https://en.wikipedia.org/wiki/Nicky_Hilton"
     }
    ],
-   "warum": "Platz 1 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 314.973 Aufrufe · Platz 14 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 74.056 Aufrufe",
-   "score": 96.1,
-   "erstmals": "2026-12-08T04:17:07Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
+   "warum": "Platz 15 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 88.165 Aufrufe",
+   "score": 58.5,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Judge rejects Luigi Mangione’s double jeopardy claims, allowing state murder case to proceed",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 12,
+     "subreddit": "news",
+     "link": "https://www.reddit.com/r/news/comments/1yhkozg/"
+    }
+   ],
+   "warum": "Reddit r/news (archiv), Platz 12. 4.723 Punkte",
+   "score": 58.2,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "House passes bill to ban stock purchases by lawmakers, the president, vice president and Supreme Court justices",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 13,
+     "subreddit": "technology",
+     "link": "https://www.reddit.com/r/technology/comments/1yhi8xz/"
+    }
+   ],
+   "warum": "Reddit r/technology (archiv), Platz 13. 5.938 Punkte",
+   "score": 57.1,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Alice Weidel",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 16,
+     "aufrufe": 15692,
+     "link": "https://de.wikipedia.org/wiki/Alice_Weidel"
+    }
+   ],
+   "warum": "Platz 16 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 15.692 Aufrufe",
+   "score": 56.2,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Time Person of the Year",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 16,
+     "aufrufe": 85064,
+     "link": "https://en.wikipedia.org/wiki/Time_Person_of_the_Year"
+    }
+   ],
+   "warum": "Platz 16 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 85.064 Aufrufe",
+   "score": 56.2,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
   },
   {
    "thema": "zyklon",
@@ -115,7 +1089,7 @@
     }
    ],
    "warum": "Platz 2 der Google-Trends (DE) mit über 1.000 Suchen; Meldung: „Touristen in Gefahr!: Historischer Wirbelsturm bedroht Urlaubsparadies“ (Express)",
-   "score": 93.3,
+   "score": 56.0,
    "erstmals": "2026-12-10T09:27:43Z",
    "zuletzt": "2026-12-10T09:27:43Z"
   },
@@ -131,9 +1105,60 @@
     }
    ],
    "warum": "Platz 2 der Google-Trends (US) mit über 2.000 Suchen; Meldung: „Gold hits three-week high as Fed Chairman Warsh's remarks weigh on yields“ (CNBC)",
-   "score": 93.3,
+   "score": 56.0,
    "erstmals": "2026-12-10T09:27:43Z",
    "zuletzt": "2026-12-10T09:27:43Z"
+  },
+  {
+   "thema": "TIL the southeastern states have the richest biodiversity of fish species in the United States",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 15,
+     "subreddit": "todayilearned",
+     "link": "https://www.reddit.com/r/todayilearned/comments/1yhjy5t/"
+    }
+   ],
+   "warum": "Reddit r/todayilearned (archiv), Platz 15. 5.336 Punkte",
+   "score": 54.9,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Prinzessin Dianas „Rachekleid“",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "de",
+     "rang": 17,
+     "aufrufe": 14918,
+     "link": "https://de.wikipedia.org/wiki/Prinzessin_Dianas_„Rachekleid“"
+    }
+   ],
+   "warum": "Platz 17 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 14.918 Aufrufe",
+   "score": 54.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "Clear and Present Danger",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "wikipedia",
+     "region": "en",
+     "rang": 17,
+     "aufrufe": 83503,
+     "link": "https://en.wikipedia.org/wiki/Clear_and_Present_Danger"
+    }
+   ],
+   "warum": "Platz 17 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 83.503 Aufrufe",
+   "score": 54.0,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
   },
   {
    "thema": "Primitive accumulation",
@@ -148,44 +1173,75 @@
     }
    ],
    "warum": "Platz 1 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 329.428 Aufrufe",
-   "score": 90.0,
+   "score": 54.0,
    "erstmals": "2026-12-09T05:36:28Z",
    "zuletzt": "2026-12-10T09:27:43Z"
   },
   {
-   "thema": "Cornelia Froboess",
-   "kategorie": "Person",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 2,
-     "aufrufe": 211893,
-     "link": "https://de.wikipedia.org/wiki/Cornelia_Froboess",
-     "beschreibung": "deutsche Schauspielerin und Schlagersängerin (1943–2026)"
-    }
-   ],
-   "warum": "Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 211.893 Aufrufe",
-   "score": 87.8,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Frank Miller",
+   "thema": "A Humanoid Robot in Hangzhou, China, Mimics IShowSpeed's Moves in Real Time Using Motion Capture Technology",
    "kategorie": "Thema",
    "quellen": [
     {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 2,
-     "aufrufe": 233380,
-     "link": "https://en.wikipedia.org/wiki/Frank_Miller"
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 16,
+     "subreddit": "interestingasfuck",
+     "link": "https://www.reddit.com/r/interestingasfuck/comments/1yhkxyb/"
     }
    ],
-   "warum": "Platz 2 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 233.380 Aufrufe",
-   "score": 87.8,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
+   "warum": "Reddit r/interestingasfuck (archiv), Platz 16. 4.082 Punkte",
+   "score": 53.8,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "weer",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "DE",
+     "rang": 8,
+     "suchen": 100
+    }
+   ],
+   "warum": "Platz 8 der Google-Trends (DE) mit über 100 Suchen; Meldung: „Zon breekt eindelijk door na grijze dagen, maar buien blijven Nederland teisteren“ (De Telegraaf)",
+   "score": 53.3,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "nba trade rumors",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "google",
+     "region": "US",
+     "rang": 8,
+     "suchen": 200
+    }
+   ],
+   "warum": "Platz 8 der Google-Trends (US) mit über 200 Suchen; Meldung: „A Darius Garland Trade Idea to Fix Hornets' LaMelo Ball Trade“ (Bleacher Report)",
+   "score": 53.3,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "TIL learning German used to be required in America for degrees in Chemistry.",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 17,
+     "subreddit": "todayilearned",
+     "link": "https://www.reddit.com/r/todayilearned/comments/1yhxmsd/"
+    }
+   ],
+   "warum": "Reddit r/todayilearned (archiv), Platz 17. 4.912 Punkte",
+   "score": 52.8,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
   },
   {
    "thema": "der festländer",
@@ -199,7 +1255,7 @@
     }
    ],
    "warum": "Platz 3 der Google-Trends (DE) mit über 100 Suchen; Meldung: „\"Der Festländer\": Zwei Inselkinder gegen den Rest der Welt“ (NDR.de)",
-   "score": 86.7,
+   "score": 52.0,
    "erstmals": "2026-12-10T09:27:43Z",
    "zuletzt": "2026-12-10T09:27:43Z"
   },
@@ -215,44 +1271,77 @@
     }
    ],
    "warum": "Platz 3 der Google-Trends (US) mit über 100 Suchen; Meldung: „Polymarket Claims Free Speech Protections in ‘Hail Mary’ Effort to Avoid Ban“ (WIRED)",
-   "score": 86.7,
+   "score": 52.0,
    "erstmals": "2026-12-10T09:27:43Z",
    "zuletzt": "2026-12-10T09:27:43Z"
   },
   {
-   "thema": "Mike Mohring",
-   "kategorie": "Person",
+   "thema": "Martin Reichardt (Politiker)",
+   "kategorie": "Thema",
    "quellen": [
     {
      "quelle": "wikipedia",
      "region": "de",
-     "rang": 3,
-     "aufrufe": 183341,
-     "link": "https://de.wikipedia.org/wiki/Mike_Mohring",
-     "beschreibung": "deutscher Politiker (CDU), ehem. Landesvorsitzender in Thüringen, MdL"
+     "rang": 18,
+     "aufrufe": 14240,
+     "link": "https://de.wikipedia.org/wiki/Martin_Reichardt_(Politiker)"
     }
    ],
-   "warum": "Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 183.341 Aufrufe",
-   "score": 85.5,
+   "warum": "Platz 18 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 14.240 Aufrufe",
+   "score": 51.7,
    "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
+   "zuletzt": "2026-12-11T05:47:01Z"
   },
   {
-   "thema": "Killing of Jacky Jie Cai Liang",
+   "thema": "Louis Slotin",
    "kategorie": "Thema",
    "quellen": [
     {
      "quelle": "wikipedia",
      "region": "en",
-     "rang": 3,
-     "aufrufe": 185803,
-     "link": "https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang"
+     "rang": 18,
+     "aufrufe": 75680,
+     "link": "https://en.wikipedia.org/wiki/Louis_Slotin"
     }
    ],
-   "warum": "Platz 3 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 185.803 Aufrufe",
-   "score": 85.5,
-   "erstmals": "2026-12-08T04:17:07Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
+   "warum": "Platz 18 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-10: 75.680 Aufrufe",
+   "score": 51.7,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "TIL a study of US federal appeals cases found that attorneys rated as more physically attractive were more likely to win their cases",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 18,
+     "subreddit": "todayilearned",
+     "link": "https://www.reddit.com/r/todayilearned/comments/1yhtd0h/"
+    }
+   ],
+   "warum": "Reddit r/todayilearned (archiv), Platz 18. 4.956 Punkte",
+   "score": 51.7,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
+  },
+  {
+   "thema": "UPS driver stops to calm and rescue a calf stuck under a gate",
+   "kategorie": "Thema",
+   "quellen": [
+    {
+     "quelle": "reddit",
+     "region": "all",
+     "rang": 19,
+     "subreddit": "interestingasfuck",
+     "link": "https://www.reddit.com/r/interestingasfuck/comments/1yhj87a/"
+    }
+   ],
+   "warum": "Reddit r/interestingasfuck (archiv), Platz 19. 4.540 Punkte",
+   "score": 50.6,
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
   },
   {
    "thema": "Alexandria Ocasio-Cortez",
@@ -267,1120 +1356,26 @@
     }
    ],
    "warum": "Platz 4 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 182.299 Aufrufe",
-   "score": 83.2,
+   "score": 49.9,
    "erstmals": "2026-12-09T05:36:28Z",
    "zuletzt": "2026-12-10T09:27:43Z"
   },
   {
-   "thema": "Kabinett Siegmund",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 5,
-     "aufrufe": 111790,
-     "link": "https://de.wikipedia.org/wiki/Kabinett_Siegmund",
-     "beschreibung": "Landesregierung von Sachsen-Anhalt"
-    }
-   ],
-   "warum": "Platz 5 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 111.790 Aufrufe",
-   "score": 81.0,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": ".xxx",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 5,
-     "aufrufe": 174320,
-     "link": "https://en.wikipedia.org/wiki/.xxx"
-    }
-   ],
-   "warum": "Platz 5 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 174.320 Aufrufe",
-   "score": 81.0,
-   "erstmals": "2026-11-27T12:02:30Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "jean-mattéo bahoya",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "DE",
-     "rang": 4,
-     "suchen": 100
-    }
-   ],
-   "warum": "Platz 4 der Google-Trends (DE) mit über 100 Suchen; Meldung: „Jean-Matteo Bahoya latest: Leeds United loanee could be recalled as Frankfurt consider next move“ (Yahoo Sports)",
-   "score": 80.0,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "loans",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "US",
-     "rang": 4,
-     "suchen": 100
-    }
-   ],
-   "warum": "Platz 4 der Google-Trends (US) mit über 100 Suchen; Meldung: „HECO set to receive $3B federal loan to upgrade state’s energy grid“ (Hawaii News Now)",
-   "score": 80.0,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Peter Kurth (Politiker)",
-   "kategorie": "Person",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 6,
-     "aufrufe": 58014,
-     "link": "https://de.wikipedia.org/wiki/Peter_Kurth_(Politiker)",
-     "beschreibung": "deutscher Politiker (parteilos, vormals CDU), MdA, Senator, Landesminister"
-    }
-   ],
-   "warum": "Platz 6 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 58.014 Aufrufe",
-   "score": 78.8,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Deaths in 2026",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 6,
-     "aufrufe": 146353,
-     "link": "https://en.wikipedia.org/wiki/Deaths_in_2026"
-    }
-   ],
-   "warum": "Platz 6 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 146.353 Aufrufe",
-   "score": 78.8,
-   "erstmals": "2026-11-09T16:42:03Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Martin Reichardt (Politiker)",
-   "kategorie": "Person",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 7,
-     "aufrufe": 46454,
-     "link": "https://de.wikipedia.org/wiki/Martin_Reichardt_(Politiker)",
-     "beschreibung": "deutscher Politiker (AfD), MdB, Landesminister"
-    }
-   ],
-   "warum": "Platz 7 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 46.454 Aufrufe",
-   "score": 76.5,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Ramayana (2026 film)",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 7,
-     "aufrufe": 125585,
-     "link": "https://en.wikipedia.org/wiki/Ramayana_(2026_film)"
-    }
-   ],
-   "warum": "Platz 7 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 125.585 Aufrufe",
-   "score": 76.5,
-   "erstmals": "2026-12-05T12:08:21Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Sebastian Krumbiegel",
-   "kategorie": "Person",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 8,
-     "aufrufe": 45721,
-     "link": "https://de.wikipedia.org/wiki/Sebastian_Krumbiegel",
-     "beschreibung": "deutscher Popsänger"
-    }
-   ],
-   "warum": "Platz 8 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 45.721 Aufrufe",
-   "score": 74.2,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Eetha",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 8,
-     "aufrufe": 119595,
-     "link": "https://en.wikipedia.org/wiki/Eetha"
-    }
-   ],
-   "warum": "Platz 8 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 119.595 Aufrufe",
-   "score": 74.2,
-   "erstmals": "2026-12-05T12:08:21Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "sky",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "DE",
-     "rang": 5,
-     "suchen": 1000
-    }
-   ],
-   "warum": "Platz 5 der Google-Trends (DE) mit über 1.000 Suchen; Meldung: „Sky Sport News: Bis zu 25 Stellen werden gestrichen“ (BILD)",
-   "score": 73.3,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "weather today",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "US",
-     "rang": 5,
-     "suchen": 1000
-    }
-   ],
-   "warum": "Platz 5 der Google-Trends (US) mit über 1.000 Suchen; Meldung: „Cloudy weather today with a chance of rain“ (www.dukagjini.com)",
-   "score": 73.3,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Michael Beleites",
-   "kategorie": "Person",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 9,
-     "aufrufe": 43445,
-     "link": "https://de.wikipedia.org/wiki/Michael_Beleites",
-     "beschreibung": "deutscher Politiker, Landesminister"
-    }
-   ],
-   "warum": "Platz 9 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 43.445 Aufrufe",
-   "score": 72.0,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Maatrubhumi: May War Rest in Peace",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 9,
-     "aufrufe": 117620,
-     "link": "https://en.wikipedia.org/wiki/Maatrubhumi:_May_War_Rest_in_Peace"
-    }
-   ],
-   "warum": "Platz 9 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 117.620 Aufrufe",
-   "score": 72.0,
-   "erstmals": "2026-12-05T12:08:21Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Andrew Tate charged with four counts of sexual activity with a child",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 1,
-     "subreddit": "news",
-     "link": "https://www.reddit.com/r/news/comments/1ygsxwz/"
-    }
-   ],
-   "warum": "Reddit r/news (archiv), Platz 1. 66.725 Punkte",
-   "score": 70.0,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Avengers: Doomsday",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 10,
-     "aufrufe": 105352,
-     "link": "https://en.wikipedia.org/wiki/Avengers:_Doomsday"
-    }
-   ],
-   "warum": "Platz 10 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 105.352 Aufrufe",
-   "score": 69.8,
-   "erstmals": "2026-12-08T04:17:07Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Tape on the floor helps dad with Parkinson's by giving visual stepping targets",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 2,
-     "subreddit": "interestingasfuck",
-     "link": "https://www.reddit.com/r/interestingasfuck/comments/1ygpy0h/"
-    }
-   ],
-   "warum": "Reddit r/interestingasfuck (archiv), Platz 2. 53.875 Punkte",
-   "score": 68.9,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Mercedes built cars that play a burst of noise into your ears, right before a crash.",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 3,
-     "subreddit": "interestingasfuck",
-     "link": "https://www.reddit.com/r/interestingasfuck/comments/1ygluel/"
-    }
-   ],
-   "warum": "Reddit r/interestingasfuck (archiv), Platz 3. 31.806 Punkte",
-   "score": 67.8,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Sophie-Marie Schulz",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 11,
-     "aufrufe": 37093,
-     "link": "https://de.wikipedia.org/wiki/Sophie-Marie_Schulz",
-     "beschreibung": "deutsche Journalistin"
-    }
-   ],
-   "warum": "Platz 11 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 37.093 Aufrufe",
-   "score": 67.5,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Jeff Bezos",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 11,
-     "aufrufe": 86166,
-     "link": "https://en.wikipedia.org/wiki/Jeff_Bezos"
-    }
-   ],
-   "warum": "Platz 11 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 86.166 Aufrufe",
-   "score": 67.5,
-   "erstmals": "2026-12-08T04:17:07Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Every Oligarch Is a National Security Threat",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 4,
-     "subreddit": "technology",
-     "link": "https://www.reddit.com/r/technology/comments/1ygqvr5/"
-    }
-   ],
-   "warum": "Reddit r/technology (archiv), Platz 4. 19.860 Punkte",
-   "score": 66.8,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "sonja von norwegen",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "DE",
-     "rang": 6,
-     "suchen": 200
-    }
-   ],
-   "warum": "Platz 6 der Google-Trends (DE) mit über 200 Suchen; Meldung: „Königin Sonja von Norwegen: Sie sagt Nobelpreis-Termine ab“ (STERN.de)",
-   "score": 66.7,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "cricbuzz",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "US",
-     "rang": 6,
-     "suchen": 100
-    }
-   ],
-   "warum": "Platz 6 der Google-Trends (US) mit über 100 Suchen; Meldung: „KUW vs NAM, 12th Match, ICC Cricket World Cup Qualifier Play-off 2026 - Commentary“ (Cricbuzz)",
-   "score": 66.7,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "American Bar Association stripped of ability to accredit law schools.",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 5,
-     "subreddit": "news",
-     "link": "https://www.reddit.com/r/news/comments/1yh22k3/"
-    }
-   ],
-   "warum": "Reddit r/news (archiv), Platz 5. 17.748 Punkte",
-   "score": 65.7,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Tobias Rausch (Politiker)",
-   "kategorie": "Person",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 12,
-     "aufrufe": 36706,
-     "link": "https://de.wikipedia.org/wiki/Tobias_Rausch_(Politiker)",
-     "beschreibung": "deutscher Politiker (AfD), MdL, Landtagspräsident von Sachsen-Anhalt"
-    }
-   ],
-   "warum": "Platz 12 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 36.706 Aufrufe",
-   "score": 65.3,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "List of highest-grossing Indian films",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 12,
-     "aufrufe": 84757,
-     "link": "https://en.wikipedia.org/wiki/List_of_highest-grossing_Indian_films"
-    }
-   ],
-   "warum": "Platz 12 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 84.757 Aufrufe",
-   "score": 65.3,
-   "erstmals": "2026-11-11T05:59:46Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Fourteen US sailors took their lives during Iran war, navy confirms",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 6,
-     "subreddit": "news",
-     "link": "https://www.reddit.com/r/news/comments/1ygz6xb/"
-    }
-   ],
-   "warum": "Reddit r/news (archiv), Platz 6. 17.215 Punkte",
-   "score": 64.6,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Footage reportedly from a Ukrainian thermal drone shows a staggering number of mice spreading across no-man's-land. Similar reports were already known from World War I. Since predators are absent due to the noise of war and fields have not been harvested, they are able to reproduce unchecked.",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 7,
-     "subreddit": "interestingasfuck",
-     "link": "https://www.reddit.com/r/interestingasfuck/comments/1ygteee/"
-    }
-   ],
-   "warum": "Reddit r/interestingasfuck (archiv), Platz 7. 15.694 Punkte",
-   "score": 63.5,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Presley Gerber",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 13,
-     "aufrufe": 83732,
-     "link": "https://en.wikipedia.org/wiki/Presley_Gerber"
-    }
-   ],
-   "warum": "Platz 13 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 83.732 Aufrufe",
-   "score": 63.0,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Nearly 30 self-driving Waymo vehicles line up outside NW Miami-Dade home; homeowner seeks answers",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 8,
-     "subreddit": "technology",
-     "link": "https://www.reddit.com/r/technology/comments/1ygowu6/"
-    }
-   ],
-   "warum": "Reddit r/technology (archiv), Platz 8. 10.990 Punkte",
-   "score": 62.5,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "House passes bill to ban Chinese vehicles in the U.S. through at least 2042",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 9,
-     "subreddit": "technology",
-     "link": "https://www.reddit.com/r/technology/comments/1yh6pu1/"
-    }
-   ],
-   "warum": "Reddit r/technology (archiv), Platz 9. 7.448 Punkte",
-   "score": 61.4,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Liste der größten Auslegerbrücken",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 14,
-     "aufrufe": 33193,
-     "link": "https://de.wikipedia.org/wiki/Liste_der_größten_Auslegerbrücken"
-    }
-   ],
-   "warum": "Platz 14 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 33.193 Aufrufe",
-   "score": 60.8,
-   "erstmals": "2026-11-08T21:21:52Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "A massive brown bear spotted on top of an Alaskan high-altitude mountain",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 10,
-     "subreddit": "interestingasfuck",
-     "link": "https://www.reddit.com/r/interestingasfuck/comments/1yh2yyu/"
-    }
-   ],
-   "warum": "Reddit r/interestingasfuck (archiv), Platz 10. 8.722 Punkte",
-   "score": 60.3,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "die hofwoche",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "DE",
-     "rang": 7,
-     "suchen": 2000
-    }
-   ],
-   "warum": "Platz 7 der Google-Trends (DE) mit über 2.000 Suchen; Meldung: „Bauer sucht Frau 2026: Stefans Abfuhr war für Ulmerin Sarah eine Erlösung“ (swp.de)",
-   "score": 60.0,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "jonbenet ramsey",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "US",
-     "rang": 7,
-     "suchen": 200
-    }
-   ],
-   "warum": "Platz 7 der Google-Trends (US) mit über 200 Suchen; Meldung: „All the evidence in the JonBenét Ramsey case — and what it reveals — as Netflix revisits her story“ (Yahoo)",
-   "score": 60.0,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "flashscore",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "DE",
-     "rang": 1,
-     "suchen": 10000
-    }
-   ],
-   "warum": "Platz 1 der Google-Trends (DE) mit über 10.000 Suchen; Meldung: „Fußball heute: Übertragung der Spiele im Free-TV und Stream“ (RND.de)",
-   "score": 60.0,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-09T20:40:34Z"
-  },
-  {
-   "thema": "diogo jota",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "US",
-     "rang": 1,
-     "suchen": 500
-    }
-   ],
-   "warum": "Platz 1 der Google-Trends (US) mit über 500 Suchen; Meldung: „Widow of Liverpool FC's Diogo Jota pays tribute at Anfield ahead of Porto game“ (BBC)",
-   "score": 60.0,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-09T20:40:34Z"
-  },
-  {
-   "thema": "FBI Director Kash Patel Makes Unannounced Moscow Visit, Reportedly Meets Russia’s FSB Chief",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 11,
-     "subreddit": "worldnews",
-     "link": "https://www.reddit.com/r/worldnews/comments/1ygx9ce/"
-    }
-   ],
-   "warum": "Reddit r/worldnews (archiv), Platz 11. 8.782 Punkte",
-   "score": 59.2,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Tamara Zieschang",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 15,
-     "aufrufe": 29496,
-     "link": "https://de.wikipedia.org/wiki/Tamara_Zieschang"
-    }
-   ],
-   "warum": "Platz 15 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 29.496 Aufrufe",
-   "score": 58.5,
-   "erstmals": "2026-12-08T04:17:07Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": ".xyz",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 15,
-     "aufrufe": 70221,
-     "link": "https://en.wikipedia.org/wiki/.xyz"
-    }
-   ],
-   "warum": "Platz 15 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 70.221 Aufrufe",
-   "score": 58.5,
-   "erstmals": "2026-12-07T13:06:17Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "An owl stops by to visit this 98-year-old grandma every single day",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 12,
-     "subreddit": "interestingasfuck",
-     "link": "https://www.reddit.com/r/interestingasfuck/comments/1ygpd61/"
-    }
-   ],
-   "warum": "Reddit r/interestingasfuck (archiv), Platz 12. 9.070 Punkte",
-   "score": 58.2,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "The KKK used to operate a youth group known as the Klu Klux Kiddies, serving as a sobering reminder that hatred and evil like this begin at home.",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 13,
-     "subreddit": "interestingasfuck",
-     "link": "https://www.reddit.com/r/interestingasfuck/comments/1ygo222/"
-    }
-   ],
-   "warum": "Reddit r/interestingasfuck (archiv), Platz 13. 6.166 Punkte",
-   "score": 57.1,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Hellmuth Matiasek",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 16,
-     "aufrufe": 29053,
-     "link": "https://de.wikipedia.org/wiki/Hellmuth_Matiasek"
-    }
-   ],
-   "warum": "Platz 16 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 29.053 Aufrufe",
-   "score": 56.2,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Michael Caine",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 16,
-     "aufrufe": 69508,
-     "link": "https://en.wikipedia.org/wiki/Michael_Caine"
-    }
-   ],
-   "warum": "Platz 16 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 69.508 Aufrufe",
-   "score": 56.2,
-   "erstmals": "2026-12-02T15:03:15Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Cyberattacks hit at least 17 states’ unemployment systems, 7 take portals offline, AP source says",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 14,
-     "subreddit": "news",
-     "link": "https://www.reddit.com/r/news/comments/1yh6hsz/"
-    }
-   ],
-   "warum": "Reddit r/news (archiv), Platz 14. 6.824 Punkte",
-   "score": 56.0,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "stuttgart lille",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "DE",
-     "rang": 2,
-     "suchen": 200
-    }
-   ],
-   "warum": "Platz 2 der Google-Trends (DE) mit über 200 Suchen; Meldung: „Stuttgart vs Lille: UEFA Champions League stats & head-to-head“ (BBC)",
-   "score": 56.0,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-09T20:40:34Z"
-  },
-  {
-   "thema": "playstation plus december lineup",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "US",
-     "rang": 2,
-     "suchen": 500
-    }
-   ],
-   "warum": "Platz 2 der Google-Trends (US) mit über 500 Suchen; Meldung: „PlayStation Plus Game Catalog for December: Astro Bot, Mass Effect Legendary Edition, Dynasty Warriors: Origins and more“ (PlayStation.Blog)",
-   "score": 56.0,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-09T20:40:34Z"
-  },
-  {
-   "thema": "China unveiled the robot soldier.",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 15,
-     "subreddit": "interestingasfuck",
-     "link": "https://www.reddit.com/r/interestingasfuck/comments/1ygpdd3/"
-    }
-   ],
-   "warum": "Reddit r/interestingasfuck (archiv), Platz 15. 4.068 Punkte",
-   "score": 54.9,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Matthias Büttner (Politiker, 1983)",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 17,
-     "aufrufe": 28669,
-     "link": "https://de.wikipedia.org/wiki/Matthias_Büttner_(Politiker,_1983)"
-    }
-   ],
-   "warum": "Platz 17 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 28.669 Aufrufe",
-   "score": 54.0,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Ansel Adams",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 17,
-     "aufrufe": 68964,
-     "link": "https://en.wikipedia.org/wiki/Ansel_Adams"
-    }
-   ],
-   "warum": "Platz 17 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 68.964 Aufrufe",
-   "score": 54.0,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "CIA meddled in Havana syndrome inquiry and mocked victims, US House panel finds",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 16,
-     "subreddit": "news",
-     "link": "https://www.reddit.com/r/news/comments/1ygukvj/"
-    }
-   ],
-   "warum": "Reddit r/news (archiv), Platz 16. 6.992 Punkte",
-   "score": 53.8,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "energiepolitik",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "DE",
-     "rang": 8,
-     "suchen": 200
-    }
-   ],
-   "warum": "Platz 8 der Google-Trends (DE) mit über 200 Suchen; Meldung: „EEG-Reform kommt kurz nach knapp: Koalition zerschlägt gordischen Energieknoten“ (n-tv.de)",
-   "score": 53.3,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "costco stock",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "US",
-     "rang": 8,
-     "suchen": 200
-    }
-   ],
-   "warum": "Platz 8 der Google-Trends (US) mit über 200 Suchen; Meldung: „Dear Costco Stock Fans, Mark Your Calendars for December 10“ (Barchart.com)",
-   "score": 53.3,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Data centers can produce pollution that is detectable from space. The average emissions rate from Colossus 2 was about 870 kilograms per hour. This rate is 19 times higher than what the data center is expected to emit if it is powered by turbines with standard emissions-control technology",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 17,
-     "subreddit": "science",
-     "link": "https://www.reddit.com/r/science/comments/1ygwjk3/"
-    }
-   ],
-   "warum": "Reddit r/science (archiv), Platz 17. 7.124 Punkte",
-   "score": 52.8,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "manuel akanji",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "DE",
-     "rang": 3,
-     "suchen": 200
-    }
-   ],
-   "warum": "Platz 3 der Google-Trends (DE) mit über 200 Suchen; Meldung: „Borussia Dortmund vs Inter Milan: UEFA Champions League stats & head-to-head“ (BBC)",
-   "score": 52.0,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-09T20:40:34Z"
-  },
-  {
-   "thema": "paramount+",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "US",
-     "rang": 3,
-     "suchen": 500
-    }
-   ],
-   "warum": "Platz 3 der Google-Trends (US) mit über 500 Suchen; Meldung: „'Coyote vs. Acme' Sets Streaming Date With Paramount+: Here's When“ (Deadline)",
-   "score": 52.0,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-09T20:40:34Z"
-  },
-  {
-   "thema": "Michel Friedman",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "de",
-     "rang": 18,
-     "aufrufe": 27818,
-     "link": "https://de.wikipedia.org/wiki/Michel_Friedman"
-    }
-   ],
-   "warum": "Platz 18 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 27.818 Aufrufe",
-   "score": 51.7,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Jun Maeda",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 18,
-     "aufrufe": 67962,
-     "link": "https://en.wikipedia.org/wiki/Jun_Maeda"
-    }
-   ],
-   "warum": "Platz 18 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 67.962 Aufrufe",
-   "score": 51.7,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 18,
-     "subreddit": "technology",
-     "link": "https://www.reddit.com/r/technology/comments/1ygqr0u/"
-    }
-   ],
-   "warum": "Reddit r/technology (archiv), Platz 18. 6.033 Punkte",
-   "score": 51.7,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Federal Reserve lifts key interest rate, signals more hikes to come, despite Trump's pressure",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 19,
-     "subreddit": "news",
-     "link": "https://www.reddit.com/r/news/comments/1ygy80p/"
-    }
-   ],
-   "warum": "Reddit r/news (archiv), Platz 19. 5.212 Punkte",
-   "score": 50.6,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Laurens Nothdurft",
+   "thema": "Christian Lell",
    "kategorie": "Thema",
    "quellen": [
     {
      "quelle": "wikipedia",
      "region": "de",
      "rang": 19,
-     "aufrufe": 25572,
-     "link": "https://de.wikipedia.org/wiki/Laurens_Nothdurft"
+     "aufrufe": 14032,
+     "link": "https://de.wikipedia.org/wiki/Christian_Lell"
     }
    ],
-   "warum": "Platz 19 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-08: 25.572 Aufrufe",
+   "warum": "Platz 19 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10: 14.032 Aufrufe",
    "score": 49.5,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Ruby Franke",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "wikipedia",
-     "region": "en",
-     "rang": 19,
-     "aufrufe": 67611,
-     "link": "https://en.wikipedia.org/wiki/Ruby_Franke"
-    }
-   ],
-   "warum": "Platz 19 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-08: 67.611 Aufrufe",
-   "score": 49.5,
-   "erstmals": "2026-12-09T05:36:28Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Most Americans call US president push to reinstate Nvidia CEO inappropriate",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 20,
-     "subreddit": "technology",
-     "link": "https://www.reddit.com/r/technology/comments/1ygth3g/"
-    }
-   ],
-   "warum": "Reddit r/technology (archiv), Platz 20. 5.294 Punkte",
-   "score": 49.5,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "Being exposed to very muscular bodies – in the media, in social media, on the beach or at the gym – recalibrates the brains of young men to see these very muscular bodies as ‘normal’. This may lead to abuse of performance enhancing drugs or extreme training regimens and severe dietary restrictions.",
-   "kategorie": "Ereignis",
-   "quellen": [
-    {
-     "quelle": "reddit",
-     "region": "all",
-     "rang": 21,
-     "subreddit": "science",
-     "link": "https://www.reddit.com/r/science/comments/1ygpbr1/"
-    }
-   ],
-   "warum": "Reddit r/science (archiv), Platz 21. 3.887 Punkte",
-   "score": 48.5,
-   "erstmals": "2026-12-10T09:27:43Z",
-   "zuletzt": "2026-12-10T09:27:43Z"
-  },
-  {
-   "thema": "يلا كورة",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "DE",
-     "rang": 4,
-     "suchen": 200
-    }
-   ],
-   "warum": "Platz 4 der Google-Trends (DE) mit über 200 Suchen; Meldung: „تغيير وحيد.. تشكيل الزمالك المتوقع لمواجهة المصري في الدوري“ (يلاكورة)",
-   "score": 48.0,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-09T20:40:34Z"
-  },
-  {
-   "thema": "real madrid",
-   "kategorie": "Thema",
-   "quellen": [
-    {
-     "quelle": "google",
-     "region": "US",
-     "rang": 4,
-     "suchen": 50000
-    }
-   ],
-   "warum": "Platz 4 der Google-Trends (US) mit über 50.000 Suchen; Meldung: „¡EN VIVO! Arsenal y Real Madrid juegan un partidazo de alto vuelo en la Champions“ (ESPN Deportes)",
-   "score": 48.0,
-   "erstmals": "2026-12-09T20:40:34Z",
-   "zuletzt": "2026-12-09T20:40:34Z"
+   "erstmals": "2026-12-11T05:47:01Z",
+   "zuletzt": "2026-12-11T05:47:01Z"
   }
  ]
 }
