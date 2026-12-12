@@ -1,13 +1,9 @@
 {
- "erzeugt": "2026-12-11T19:19:55Z",
+ "erzeugt": "2026-12-12T17:56:18Z",
  "hinweise": [
-  "meiste-einwohner (10, de+en): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
   "groesste-laender (5, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
   "groesste-laender (10, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
   "groesste-laender (10, de+en): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
-  "meiste-einwohner (10, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut",
-  "hoechste-berge (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
-  "hoechste-berge (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
   "hoechste-gebaeude (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
   "hoechste-gebaeude (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
   "hoechste-gebaeude (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
@@ -16,10 +12,10 @@
   "hoechste-wasserfaelle (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt"
  ],
  "vorgaben": 36,
- "neu": 6,
- "behalten": 8,
- "aufgeschoben": 5,
- "aktuell": 17,
+ "neu": 4,
+ "behalten": 6,
+ "aufgeschoben": 3,
+ "aktuell": 23,
  "entfernt": 0,
  "eintraege": [
   {
@@ -50,6 +46,21 @@
     "bestätigt": 5
    },
    "bytes": 8133
+  },
+  {
+   "schluessel": "17f0da0b3bc816a5faea",
+   "thema": "meiste-einwohner",
+   "plaetze": 10,
+   "sprachen": [
+    "de",
+    "en"
+   ],
+   "stand": "2026-12-12T17:23:07Z",
+   "status": {
+    "bestätigt": 7,
+    "korrigiert": 3
+   },
+   "bytes": 24500
   },
   {
    "schluessel": "1bbd1f51e6ad6cbd83f4",
@@ -172,11 +183,11 @@
     "de",
     "en"
    ],
-   "stand": "2026-11-22T10:52:37Z",
+   "stand": "2026-12-12T17:40:21Z",
    "status": {
     "bestätigt": 10
    },
-   "bytes": 16142
+   "bytes": 16174
   },
   {
    "schluessel": "42b6d88dbf79ec773d3d",
@@ -185,11 +196,11 @@
    "sprachen": [
     "de"
    ],
-   "stand": "2026-11-22T10:56:27Z",
+   "stand": "2026-12-12T17:42:29Z",
    "status": {
     "bestätigt": 5
    },
-   "bytes": 10003
+   "bytes": 10015
   },
   {
    "schluessel": "443e4f5a2e3e68ae4aed",
@@ -226,12 +237,12 @@
    "sprachen": [
     "de"
    ],
-   "stand": "2026-11-20T10:31:28Z",
+   "stand": "2026-12-12T17:32:04Z",
    "status": {
-    "bestätigt": 6,
-    "korrigiert": 4
+    "bestätigt": 7,
+    "korrigiert": 3
    },
-   "bytes": 24788
+   "bytes": 24458
   },
   {
    "schluessel": "579b5e6f1f0e159a7fba",
@@ -516,5 +527,5 @@
    "bytes": 10040
   }
  ],
- "bytes": 556980
+ "bytes": 581194
 }
