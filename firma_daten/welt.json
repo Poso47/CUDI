@@ -1,32 +1,30 @@
 {
- "erzeugt": "2026-12-11T15:28:47Z",
- "anzahl": 8,
+ "erzeugt": "2026-12-12T09:49:13Z",
+ "anzahl": 15,
  "nur_ausland": 1,
- "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
- ],
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "What can Germany's far-right AfD do with its new power in east?",
-   "kurz": "The AfD has spelt out its plans in a lengthy manifesto as well as a 100-day action plan for government.",
-   "link": "https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss",
+   "titel": "Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau",
+   "kurz": "The CDU was meant to be a bulwark against extremism. Germany – and Europe – will pay a steep price for its carelessness It was the surest sign yet of the…",
+   "link": "https://www.theguardian.com/commentisfree/2026/dec/11/afd-germany-election-win-friedrich-merz-ulrich-siegmund",
    "sprache": "en",
-   "zeit": "2026-12-11T05:00:49Z",
+   "zeit": "2026-12-12T04:00:03+01:00",
    "ausland_quellen": 2,
    "laender": [
+    "Frankreich",
     "Großbritannien"
    ],
    "laender_einig": [
+    "Frankreich",
     "Großbritannien"
    ],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Ukraine"
-   ],
+   "beteiligte_laender": [],
    "zusammenfassung": [
-    "BBC Europe (Großbritannien): Germany's Merz heavily criticised as far-right AfD takes charge in eastern state",
-    "Guardian Germany (Großbritannien): ​Fall of the firewall: AfD’s victory in Germany has sent shockwaves across the continent"
+    "Guardian Germany (Großbritannien): Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau",
+    "Le Monde (en) (Frankreich): The downward spiral of Friedrich Merz, a historically unpopular German chancellor"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -36,70 +34,33 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
-     "beteiligt": false,
-     "titel": "Germany's Merz heavily criticised as far-right AfD takes charge in eastern state",
-     "link": "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "zaehlt_nicht": ""
-    },
-    {
      "quelle": "Guardian Germany",
      "land": "Großbritannien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "​Fall of the firewall: AfD’s victory in Germany has sent shockwaves across the continent",
-     "link": "https://www.theguardian.com/world/2026/dec/09/the-afds-victory-in-germany-has-sent-shockwaves-across-the-continent",
+     "titel": "Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau",
+     "link": "https://www.theguardian.com/commentisfree/2026/dec/11/afd-germany-election-win-friedrich-merz-ulrich-siegmund",
      "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "PODCAST «NZZ WEEKEND» - «Wer die AfD wählt, schadet dem Standort Deutschland», sagt Harald Christ, Deutschlands mächtigster Netzwerker",
-   "kurz": "Der Beiratschef des Finanzministeriums über die umstrittene Verwendung des Sondervermögens, die Fehler des Kanzlers, die Ambitionen von Manuela Schwesig und…",
-   "link": "https://www.nzz.ch/podcast/wer-die-afd-waehlt-schadet-dem-standort-deutschland-sagt-harald-christ-deutschlands-maechtigster-netzwerker-ld.10087178",
-   "sprache": "de",
-   "zeit": "2026-12-11T11:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): PODCAST «NZZ WEEKEND» - «Wer die AfD wählt, schadet dem Standort Deutschland», sagt Harald Christ, Deutschlands mächtigster Netzwerker"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
+    },
     {
-     "quelle": "NZZ",
-     "land": "Schweiz",
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "PODCAST «NZZ WEEKEND» - «Wer die AfD wählt, schadet dem Standort Deutschland», sagt Harald Christ, Deutschlands mächtigster Netzwerker",
-     "link": "https://www.nzz.ch/podcast/wer-die-afd-waehlt-schadet-dem-standort-deutschland-sagt-harald-christ-deutschlands-maechtigster-netzwerker-ld.10087178",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "titel": "The downward spiral of Friedrich Merz, a historically unpopular German chancellor",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/12/the-downward-spiral-of-friedrich-merz-a-historically-unpopular-german-chancellor_6801811_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Die AfD in den Fußstapfen der NSDAP – ist ihr Aufstieg vergleichbar?",
-   "kurz": "Auch Hitlers Partei war zuerst im Osten stark und stellte 1932 in Anhalt erstmals einen Ministerpräsidenten. Der Sprung an die Macht in Berlin verdankte sie…",
-   "link": "https://www.derstandard.at/story/3000000353353/die-afd-in-den-fussstapfen-der-nsdap-ist-ihr-aufstieg-vergleichbar?ref=rss",
+   "titel": "Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten",
+   "kurz": "\"ZDF Magazin Royale\" führt auf seinen letzten Metern vor, wie man in Deutschland zum Zertifikat für Weiterbildung von Menschen ohne Arbeit kommt",
+   "link": "https://www.derstandard.at/story/3000000353841/jan-boehmermann-darf-jetzt-arbeitslose-weiterbilden-in-alphabet-ruelpsen-und-socken-falten?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-11T05:00:00Z",
+   "zeit": "2026-12-12T07:56:02Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
@@ -110,7 +71,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Die AfD in den Fußstapfen der NSDAP – ist ihr Aufstieg vergleichbar?"
+    "Der Standard (Österreich): Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -124,30 +85,30 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Die AfD in den Fußstapfen der NSDAP – ist ihr Aufstieg vergleichbar?",
-     "link": "https://www.derstandard.at/story/3000000353353/die-afd-in-den-fussstapfen-der-nsdap-ist-ihr-aufstieg-vergleichbar?ref=rss",
+     "titel": "Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten",
+     "link": "https://www.derstandard.at/story/3000000353841/jan-boehmermann-darf-jetzt-arbeitslose-weiterbilden-in-alphabet-ruelpsen-und-socken-falten?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Farage says he would speak to Germany’s AfD – and Burnham should too",
-   "kurz": "Reform leader says refusing to meet far-right party that has won power in Saxony-Anhalt would be ‘small-minded’ Nigel Farage has said he would speak to…",
-   "link": "https://www.theguardian.com/politics/2026/dec/09/nigel-farage-germany-far-right-afd-andy-burnham",
-   "sprache": "en",
-   "zeit": "2026-12-09T18:07:39Z",
+   "titel": "Géraldine Schwarz: “Alemania es capaz de aterrorizarme. Asocio su cultura con una inclinación hacia el absoluto”",
+   "kurz": "La escritora alemana sacudió a su familia y a parte de Europa con ‘Los amnésicos’, la historia de cómo su abuelo se había aprovechado para hacer fortuna de las…",
+   "link": "https://elpais.com/eps/2026-12-12/geraldine-schwarz-alemania-es-capaz-de-aterrorizarme-asocio-su-cultura-con-una-inclinacion-hacia-el-absoluto.html",
+   "sprache": "es",
+   "zeit": "2026-12-12T04:30:01Z",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
+    "Spanien"
    ],
    "laender_einig": [
-    "Großbritannien"
+    "Spanien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Farage says he would speak to Germany’s AfD – and Burnham should too"
+    "El País (Spanien): Géraldine Schwarz: “Alemania es capaz de aterrorizarme. Asocio su cultura con una inclinación hacia el absoluto”"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -157,60 +118,319 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
+     "quelle": "El País",
+     "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Farage says he would speak to Germany’s AfD – and Burnham should too",
-     "link": "https://www.theguardian.com/politics/2026/dec/09/nigel-farage-germany-far-right-afd-andy-burnham",
-     "eigentuemer": "gehört Guardian Media Group",
+     "titel": "Géraldine Schwarz: “Alemania es capaz de aterrorizarme. Asocio su cultura con una inclinación hacia el absoluto”",
+     "link": "https://elpais.com/eps/2026-12-12/geraldine-schwarz-alemania-es-capaz-de-aterrorizarme-asocio-su-cultura-con-una-inclinacion-hacia-el-absoluto.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Inge Bash obituary",
-   "kurz": "My aunt Inge Bash, who has died aged 95, spent a childhood in Germany that was overshadowed by the rise of the Nazi regime and the second world war. In January…",
-   "link": "https://www.theguardian.com/world/2026/dec/09/inge-bash-obituary",
-   "sprache": "en",
-   "zeit": "2026-12-09T16:52:56Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Inge Bash obituary"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Inge Bash obituary",
-     "link": "https://www.theguardian.com/world/2026/dec/09/inge-bash-obituary",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "So will der Bundesrat den Pharmastandort Schweiz retten",
-   "kurz": "Seit der US-Präsident von den Medikamentenherstellern tiefere Preise und mehr Investitionen in Amerika verlangt, tobt ein Kampf um die Kosten für Arzneimittel…",
-   "link": "https://www.nzz.ch/wirtschaft/was-setzt-der-bundesrat-trumps-forderungen-entgegen-um-den-pharmastandort-schweiz-zu-retten-ld.10088372",
+   "titel": "Marco Chiesa statt Beat Jans als Wirtschaftsminister: Nach einer harzigen Departementsverteilung will Bundesbern die Wogen glätten",
+   "kurz": "Der Bundesrat betont die Stabilität in der Landesregierung. Die bürgerlichen Parteien und die Wirtschaftsverbände sind nach dem Entscheid erleichtert und…",
+   "link": "https://www.nzz.ch/schweiz/marco-chiesa-statt-beat-jans-als-wirtschaftsminister-nach-einer-harzigen-departementsverteilung-will-bundesbern-die-wogen-glaetten-ld.10089841",
    "sprache": "de",
-   "zeit": "2026-12-11T12:30:52Z",
+   "zeit": "2026-12-12T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Marco Chiesa statt Beat Jans als Wirtschaftsminister: Nach einer harzigen Departementsverteilung will Bundesbern die Wogen glätten"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Marco Chiesa statt Beat Jans als Wirtschaftsminister: Nach einer harzigen Departementsverteilung will Bundesbern die Wogen glätten",
+     "link": "https://www.nzz.ch/schweiz/marco-chiesa-statt-beat-jans-als-wirtschaftsminister-nach-einer-harzigen-departementsverteilung-will-bundesbern-die-wogen-glaetten-ld.10089841",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Electroválvula Festo VSNC - F - B52 - D - G14 - F8 – 577258 – 1 Pieza Nueva – Hecha En Alemania – Envío Rápido Válvula Solenoide Festo",
+   "kurz": "",
+   "link": "https://www.motorward.com/Festo-VSNC-F-B52-D-G14-F8-577258-1-Pieza-Nueva-Hecha-503151",
+   "sprache": "es",
+   "zeit": "2026-12-12T01:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "United States"
+   ],
+   "laender_einig": [
+    "United States"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "motorward.com (United States): Electroválvula Festo VSNC - F - B52 - D - G14 - F8 – 577258 – 1 Pieza Nueva – Hecha En Alemania – Envío Rápido Válvula Solenoide Festo"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "motorward.com",
+     "land": "United States",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Electroválvula Festo VSNC - F - B52 - D - G14 - F8 – 577258 – 1 Pieza Nueva – Hecha En Alemania – Envío Rápido Válvula Solenoide Festo",
+     "link": "https://www.motorward.com/Festo-VSNC-F-B52-D-G14-F8-577258-1-Pieza-Nueva-Hecha-503151",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Paris, Berlin und Den Haag wollen 15-Jahre-Veto-Verbot für Montenegro bei EU-Beitritt",
+   "kurz": "Kritiker des Vorhabens sagen, es dürfe zu keiner Zwei-Klassen-Mitgliedschaft kommen. Frage der Schutzmechanismen könnte Beitritt verzögern",
+   "link": "https://www.derstandard.at/story/3000000353823/paris-berlin-und-den-haag-wollen-15-jahre-veto-verbot-fuer-montenegro-bei-eu-beitritt?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-11T17:31:06Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Paris, Berlin und Den Haag wollen 15-Jahre-Veto-Verbot für Montenegro bei EU-Beitritt"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Paris, Berlin und Den Haag wollen 15-Jahre-Veto-Verbot für Montenegro bei EU-Beitritt",
+     "link": "https://www.derstandard.at/story/3000000353823/paris-berlin-und-den-haag-wollen-15-jahre-veto-verbot-fuer-montenegro-bei-eu-beitritt?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany’s Christian Democrats vote to expel member for taking role under AfD state leader",
+   "kurz": "Friedrich Merz’s party seek to exclude Mike Mohring after Ulrich Siegmund appointed him state secretary Germany’s Christian Democrats have moved to expel a…",
+   "link": "https://www.theguardian.com/world/2026/dec/11/germany-christian-democrats-expel-mike-mohring-afd-state-leader",
+   "sprache": "en",
+   "zeit": "2026-12-11T17:26:22Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): AfD’s Ulrich Siegmund joins Germany’s 16 state leaders at meeting led by Merz"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "AfD’s Ulrich Siegmund joins Germany’s 16 state leaders at meeting led by Merz",
+     "link": "https://www.theguardian.com/world/2026/dec/10/afd-ulrich-siegmund-germany-state-leaders-meeting-merz",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Spinat aus Deutschland: Warum die Österreicher grün vor Ärger werden",
+   "kurz": "Der Marchfelder Spinat wird ein deutscher, auch tiefgefrorene Fisolen hängen in der Luft. Regt der Import des Gemüses zurecht auf? Über Tiefkühlkost ohne…",
+   "link": "https://www.derstandard.at/story/3000000353758/spinat-aus-deutschland-warum-die-oesterreicher-gruen-vor-aerger-werden?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-11T16:02:38Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Spinat aus Deutschland: Warum die Österreicher grün vor Ärger werden"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Spinat aus Deutschland: Warum die Österreicher grün vor Ärger werden",
+     "link": "https://www.derstandard.at/story/3000000353758/spinat-aus-deutschland-warum-die-oesterreicher-gruen-vor-aerger-werden?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Debatte um AfD-Verbot: Schutzwall oder Eigentor",
+   "kurz": "Nach der Wahl von Ulrich Siegmund zum ersten AfD-Ministerpräsidenten in Deutschland flammt die Diskussion um ein AfD-Verbot wieder auf. Befürworter wollen es…",
+   "link": "https://www.derstandard.at/story/3000000353604/debatte-um-afd-verbot-schutzwall-oder-eigentor?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-11T16:00:57Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Debatte um AfD-Verbot: Schutzwall oder Eigentor"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Debatte um AfD-Verbot: Schutzwall oder Eigentor",
+     "link": "https://www.derstandard.at/story/3000000353604/debatte-um-afd-verbot-schutzwall-oder-eigentor?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
+   "kurz": "The children found the jewellery hidden inside a glass jar wrapped in two plastic bags in May.",
+   "link": "https://www.bbc.co.uk/news/articles/c6z745dg4q7go?at_medium=RSS&at_campaign=rss",
+   "sprache": "en",
+   "zeit": "2026-12-11T15:11:21Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "BBC Europe (Großbritannien): Children allowed to keep gold jewellery worth €28,000 found in German woods"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC Europe",
+     "land": "Großbritannien",
+     "art": "öffentlich-rechtlich",
+     "beteiligt": false,
+     "titel": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
+     "link": "https://www.bbc.co.uk/news/articles/c6z745dg4q7go?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "What can Germany's far-right AfD do with its new power in east?",
+   "kurz": "The AfD has spelt out its plans in a lengthy manifesto as well as a 100-day action plan for government.",
+   "link": "https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss",
+   "sprache": "en",
+   "zeit": "2026-12-10T16:12:12Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "BBC Europe (Großbritannien): What can Germany's far-right AfD do with its new power in east?"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC Europe",
+     "land": "Großbritannien",
+     "art": "öffentlich-rechtlich",
+     "beteiligt": false,
+     "titel": "What can Germany's far-right AfD do with its new power in east?",
+     "link": "https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "ERKLÄRT - Die Grippesaison hat begonnen. Dieses Jahr passt die Impfung genau zum Virus. Für wen können die Erreger gefährlich werden?",
+   "kurz": "Die Influenza-Infektionen steigen in der Schweiz wie in Deutschland, die Behörden haben die Grippesaison ausgerufen. Antworten auf die wichtigsten Fragen.",
+   "link": "https://www.nzz.ch/wissenschaft/wie-gefaehrlich-ist-die-aktuelle-grippewelle-antworten-auf-wichtige-fragen-ld.10089719",
+   "sprache": "de",
+   "zeit": "2026-12-12T04:30:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Schweiz"
@@ -221,7 +441,7 @@
     "Schweiz"
    ],
    "zusammenfassung": [
-    "NZZ (Schweiz): So will der Bundesrat den Pharmastandort Schweiz retten"
+    "NZZ (Schweiz): ERKLÄRT - Die Grippesaison hat begonnen. Dieses Jahr passt die Impfung genau zum Virus. Für wen können die Erreger gefährlich werden?"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -235,19 +455,56 @@
      "land": "Schweiz",
      "art": "privat",
      "beteiligt": true,
-     "titel": "So will der Bundesrat den Pharmastandort Schweiz retten",
-     "link": "https://www.nzz.ch/wirtschaft/was-setzt-der-bundesrat-trumps-forderungen-entgegen-um-den-pharmastandort-schweiz-zu-retten-ld.10088372",
+     "titel": "ERKLÄRT - Die Grippesaison hat begonnen. Dieses Jahr passt die Impfung genau zum Virus. Für wen können die Erreger gefährlich werden?",
+     "link": "https://www.nzz.ch/wissenschaft/wie-gefaehrlich-ist-die-aktuelle-grippewelle-antworten-auf-wichtige-fragen-ld.10089719",
      "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "'With the rise of the RN and the AfD, the challenge facing the EU is playing out at the heart of Europe'",
-   "kurz": "Germany's election of Ulrich Siegmund in Saxony-Anhalt and the strong polling position of Marine Le Pen ahead of the 2027 French presidential election are…",
-   "link": "https://www.lemonde.fr/en/opinion/article/2026/12/10/with-the-rise-of-the-rn-and-the-afd-the-challenge-facing-the-eu-is-playing-out-at-the-heart-of-europe_6800653_23.html",
+   "titel": "Die Schweiz, das unsichtbare Raumschiff – die Lehren der letzten Landesausstellung",
+   "kurz": "Der Bundesrat will sich bei künftigen Landesausstellungen zurückhalten. Wie recht er hat, zeigt das Debakel der Expo.02.",
+   "link": "https://www.nzz.ch/schweiz/die-schweiz-das-unsichtbare-raumschiff-die-lehren-der-letzten-landesausstellung-ld.10088774",
+   "sprache": "de",
+   "zeit": "2026-12-12T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Die Schweiz, das unsichtbare Raumschiff – die Lehren der letzten Landesausstellung"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "Die Schweiz, das unsichtbare Raumschiff – die Lehren der letzten Landesausstellung",
+     "link": "https://www.nzz.ch/schweiz/die-schweiz-das-unsichtbare-raumschiff-die-lehren-der-letzten-landesausstellung-ld.10088774",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Europe struggles to make China hear its concerns despite diplomatic efforts",
+   "kurz": "Within a single week, Polish Prime Minister Donald Tusk and the foreign ministers of Germany and France traveled to Beijing to press China on the Russian…",
+   "link": "https://www.lemonde.fr/en/international/article/2026/12/12/europe-struggles-to-make-china-hear-its-concerns-despite-diplomatic-efforts_6801742_4.html",
    "sprache": "en",
-   "zeit": "2026-12-10T20:30:08+01:00",
+   "zeit": "2026-12-12T01:04:20+01:00",
    "ausland_quellen": 1,
    "laender": [
     "Frankreich"
@@ -255,10 +512,12 @@
    "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Frankreich"
+    "Frankreich",
+    "Hongkong/China",
+    "Russland"
    ],
    "zusammenfassung": [
-    "Le Monde (en) (Frankreich): 'With the rise of the RN and the AfD, the challenge facing the EU is playing out at the heart of Europe'"
+    "Le Monde (en) (Frankreich): Europe struggles to make China hear its concerns despite diplomatic efforts"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -272,8 +531,8 @@
      "land": "Frankreich",
      "art": "privat",
      "beteiligt": true,
-     "titel": "'With the rise of the RN and the AfD, the challenge facing the EU is playing out at the heart of Europe'",
-     "link": "https://www.lemonde.fr/en/opinion/article/2026/12/10/with-the-rise-of-the-rn-and-the-afd-the-challenge-facing-the-eu-is-playing-out-at-the-heart-of-europe_6800653_23.html",
+     "titel": "Europe struggles to make China hear its concerns despite diplomatic efforts",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/12/europe-struggles-to-make-china-hear-its-concerns-despite-diplomatic-efforts_6801742_4.html",
      "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
     }
@@ -319,25 +578,137 @@
  ],
  "verbindungen": [
   {
-   "name": "Harald Christ",
-   "wikidata": "https://www.wikidata.org/wiki/Q1584437",
-   "beschreibung": "German entrepreneur",
+   "name": "Friedrich Merz",
+   "wikidata": "https://www.wikidata.org/wiki/Q566257",
+   "beschreibung": "German politician, Chancellor of the Federal Republic of Germany",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "1998"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Europäischen Parlaments",
+     "link": "https://www.wikidata.org/wiki/Q27169",
+     "beendet": "1994"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Vorsitzender der CDU/CSU-Bundestagsfraktion",
+     "link": "https://www.wikidata.org/wiki/Q58908504",
+     "beendet": "2002"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2009"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2005"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Christlich Demokratische Union Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49762",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "BlackRock",
+     "link": "https://www.wikidata.org/wiki/Q219635",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Verband der Chemischen Industrie",
+     "link": "https://www.wikidata.org/wiki/Q2513764",
+     "beendet": "1989"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Mayer Brown",
+     "link": "https://www.wikidata.org/wiki/Q6797057",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Atlantik-Brücke",
+     "link": "https://www.wikidata.org/wiki/Q756504",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Trilaterale Kommission",
+     "link": "https://www.wikidata.org/wiki/Q218868",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau"
+   ]
+  },
+  {
+   "name": "Jan Böhmermann",
+   "wikidata": "https://www.wikidata.org/wiki/Q1361675",
+   "beschreibung": "German journalist and television presenter",
    "verbindungen": [
     {
      "eigenschaft": "Partei",
      "wert": "Sozialdemokratische Partei Deutschlands",
      "link": "https://www.wikidata.org/wiki/Q49768",
-     "beendet": "2019"
+     "beendet": null
     },
     {
-     "eigenschaft": "Partei",
-     "wert": "Freie Demokratische Partei",
-     "link": "https://www.wikidata.org/wiki/Q13124",
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Radio Bremen",
+     "link": "https://www.wikidata.org/wiki/Q694837",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Westdeutscher Rundfunk",
+     "link": "https://www.wikidata.org/wiki/Q203453",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "ZDFneo",
+     "link": "https://www.wikidata.org/wiki/Q136012",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "EinsPlus",
+     "link": "https://www.wikidata.org/wiki/Q45845",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Fest & Flauschig",
+     "link": "https://www.wikidata.org/wiki/Q31836354",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Sanft & Sorgfältig",
+     "link": "https://www.wikidata.org/wiki/Q21051294",
      "beendet": null
     }
    ],
    "themen": [
-    "PODCAST «NZZ WEEKEND» - «Wer die AfD wählt, schadet dem Standort Deutschland», sagt Harald Christ, Deutschlands mächtigster Netzwerker"
+    "Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten"
    ]
   }
  ],
@@ -1540,6 +1911,70 @@
    ]
   },
   "Pharmastandort Schweiz": {
+   "keine_treffer": true
+  },
+  "Jörg Lau": {
+   "name": "Jörg Lau",
+   "wikidata": "https://www.wikidata.org/wiki/Q1484692",
+   "beschreibung": "German journalist",
+   "verbindungen": []
+  },
+  "Jan Böhmermann": {
+   "name": "Jan Böhmermann",
+   "wikidata": "https://www.wikidata.org/wiki/Q1361675",
+   "beschreibung": "German journalist and television presenter",
+   "verbindungen": [
+    {
+     "eigenschaft": "Partei",
+     "wert": "Sozialdemokratische Partei Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49768",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Radio Bremen",
+     "link": "https://www.wikidata.org/wiki/Q694837",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Westdeutscher Rundfunk",
+     "link": "https://www.wikidata.org/wiki/Q203453",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "ZDFneo",
+     "link": "https://www.wikidata.org/wiki/Q136012",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "EinsPlus",
+     "link": "https://www.wikidata.org/wiki/Q45845",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Fest & Flauschig",
+     "link": "https://www.wikidata.org/wiki/Q31836354",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Sanft & Sorgfältig",
+     "link": "https://www.wikidata.org/wiki/Q21051294",
+     "beendet": null
+    }
+   ]
+  },
+  "Alphabet Rülpsen": {
+   "keine_treffer": true
+  },
+  "Géraldine Schwarz": {
+   "keine_treffer": true
+  },
+  "Beat Jans": {
    "keine_treffer": true
   }
  }
