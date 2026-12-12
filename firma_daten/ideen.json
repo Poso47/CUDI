@@ -1,10 +1,360 @@
 {
- "erzeugt": "2026-12-11T22:04:08Z",
+ "erzeugt": "2026-12-12T20:51:28Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 42,
- "neu": 3,
+ "anzahl": 51,
+ "neu": 12,
  "ideen": [
+  {
+   "id": "idee-c6aa2b7d",
+   "bereich": "ranking",
+   "titel": "Die gigantischsten Auslegerbrücken der Welt",
+   "thema": "Eine Liste von beeindruckenden Auslegerbrücken weltweit und ihren Dimensionen.",
+   "begruendung": "Die Liste der größten Auslegerbrücken war auf Platz 5 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-11 mit 32.698 Aufrufen.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 81.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12271 heißt 'architecture', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Eine Liste von beeindruckenden Auslegerbrücken weltweit und ihren Dimensionen."
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-12T20:50:15Z",
+   "recherche": [
+    {
+     "text": "Sie ist länger als die Strecke zwischen vielen Großstädten, kostete Milliarden und wurde in nur vier Jahren gebaut: Die längste Brücke der Welt steht in China und misst unglaubliche 164,8 Kilometer . ",
+     "status": "einzeln",
+     "datum": "2026-12-09",
+     "quellen": [
+      {
+       "quelle": "esquire.de",
+       "url": "https://www.esquire.de/life/reisen/unglaublich-laengste-bruecke-welt-ist-165-kilometer-lang",
+       "datum": "2026-12-09"
+      }
+     ]
+    },
+    {
+     "text": "Die geheime Weltherrschaft der Auslegerbrücken wäre die vierte Möglichkeit.",
+     "status": "einzeln",
+     "datum": "2026-11-16",
+     "quellen": [
+      {
+       "quelle": "severint.net",
+       "url": "https://www.severint.net/2026/11/16/auslegerbruecken-wikipedia-abrufe-raetsel-statistik/",
+       "datum": "2026-11-16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-3e6ae98d",
+   "bereich": "ranking",
+   "titel": "Die höchsten Achttausender im Überblick",
+   "thema": "Eine Auflistung der höchsten Berge der Erde, die als Achttausender bekannt sind.",
+   "begruendung": "Achttausender erreichten Platz 7 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-11 mit 26.971 Aufrufen.",
+   "quelle": {
+    "name": "Achttausender",
+    "typ": "trend",
+    "score": 76.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "vorlage",
+   "hinweis": "passende Vorlage „hoechste-berge“",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "vorlage": "hoechste-berge"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-12T20:50:15Z",
+   "recherche": [
+    {
+     "text": "Die Reihe zum Abhaken mit allen 14 Gipfeln steht in der Tickliste 14 Achttausender ; einen Überblick über die Maßstäbe für den höchsten Berg gibt Der höchste Berg der Welt: Mount Everest und die Frage",
+     "status": "einzeln",
+     "datum": "2026-12-04",
+     "quellen": [
+      {
+       "quelle": "extrem-collect.de",
+       "url": "https://extrem-collect.de/leichtester-achttausender/",
+       "datum": "2026-12-04"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-ed21ea1f",
+   "bereich": "fakten",
+   "titel": "Das Leben und Wirken von Marie Curie",
+   "thema": "Wichtige wissenschaftliche Fakten und Stationen aus dem Leben von Marie Curie.",
+   "begruendung": "Marie Curie stand auf Platz 1 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-11 mit 66.359 Aufrufen.",
+   "quelle": {
+    "name": "Marie Curie",
+    "typ": "trend",
+    "score": 90.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wichtige wissenschaftliche Fakten und Stationen aus dem Leben von Marie Curie.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-12T20:50:15Z"
+  },
+  {
+   "id": "idee-a719ef5f",
+   "bereich": "fakten",
+   "titel": "Faszinierende Fakten über Affen",
+   "thema": "Wissenswertes über das Verhalten und die Merkmale von Affenarten.",
+   "begruendung": "Punch (monkey) war auf Platz 6 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-11 mit 164.041 Aufrufen.",
+   "quelle": {
+    "name": "Punch (monkey)",
+    "typ": "trend",
+    "score": 78.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes über das Verhalten und die Merkmale von Affenarten.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-12T20:50:15Z"
+  },
+  {
+   "id": "idee-f76b7b3c",
+   "bereich": "story",
+   "titel": "Wenn der Fernsehabend völlig anders verläuft",
+   "thema": "Eine alltägliche Situation rund um das Warten auf ein spannendes Sportereignis zu Hause.",
+   "begruendung": "Fulham vs Brentford war auf Platz 2 der Google-Trends (US) mit über 500 Suchen und einer BBC-Vorschau.",
+   "quelle": {
+    "name": "fulham vs brentford",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Eine alltägliche Situation rund um das Warten auf ein spannendes Sportereignis zu Hause.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-12T20:50:15Z"
+  },
+  {
+   "id": "idee-629496c1",
+   "bereich": "story",
+   "titel": "Der alte Brief, der plötzlich wieder auftaucht",
+   "thema": "Eine emotionale Alltagsgeschichte über Musik, Erinnerungen und alte Songs.",
+   "begruendung": "Don McLean war unter anderem auf Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-11 mit 53.226 Aufrufen.",
+   "quelle": {
+    "name": "Don McLean",
+    "typ": "trend",
+    "score": 98.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Eine emotionale Alltagsgeschichte über Musik, Erinnerungen und alte Songs.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-12T20:50:15Z"
+  },
+  {
+   "id": "idee-d62eaa5d",
+   "bereich": "erklaer",
+   "titel": "Wie funktioniert Glasfaser-Internet wirklich?",
+   "thema": "Erklärung der Technologie hinter schnellen Glasfaserleitungen bis ins Haus.",
+   "begruendung": "Glasfaser war auf Platz 2 der Google-Trends (DE) mit über 200 Suchen und einer Golem.de-Studie.",
+   "quelle": {
+    "name": "glasfaser",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Erklärung der Technologie hinter schnellen Glasfaserleitungen bis ins Haus."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-12T20:50:15Z"
+  },
+  {
+   "id": "idee-7a980691",
+   "bereich": "erklaer",
+   "titel": "Wie entstehen schwere Unwetter?",
+   "thema": "Die physikalischen Hintergründe von Starkregen und starken Stürmen.",
+   "begruendung": "Houston weather war auf Platz 1 der Google-Trends (US) mit über 1.000 Suchen und einer FOX 26 Houston Meldung.",
+   "quelle": {
+    "name": "houston weather",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die physikalischen Hintergründe von Starkregen und starken Stürmen."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-12T20:50:15Z"
+  },
+  {
+   "id": "idee-5157b6b2",
+   "bereich": "reportage",
+   "titel": "Verhandlungen über Waffenruhen im Konflikt",
+   "thema": "Ukraine und Russland signalisieren Unterstützung für von den USA unterstützte Weihnachts- und Neujahrsfeuerpausen.",
+   "begruendung": "Die Meldung wurde von 2 Quellen (BBC World) bestätigt.",
+   "quelle": {
+    "name": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Ukraine und Russland signalisieren Unterstützung für von den USA unterstützte Weihnachts- und Neujahrsfeuerpausen.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-12T20:50:15Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-2da12523",
+   "bereich": "reportage",
+   "titel": "Angriff auf Wolkenkratzer in Riad",
+   "thema": "Huthis starten einen Raketenangriff auf den Kingdom Centre Wolkenkratzer in Riad, Saudi-Arabien, und beschädigen ihn.",
+   "begruendung": "Die Meldung wurde von 2 Quellen (Wikipedia, Reuters) bestätigt.",
+   "quelle": {
+    "name": "The Houthis launch a missile attack on the Kingdom Centre skyscraper in Riyadh , Saudi Arabia , damaging it and injuring 13 people.",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · Reuters",
+     "Wikipedia · AFP via France 24"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Huthis starten einen Raketenangriff auf den Kingdom Centre Wolkenkratzer in Riad, Saudi-Arabien, und beschädigen ihn.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-12T20:50:15Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-a8b3ba49",
+   "bereich": "reportage",
+   "titel": "Auslieferungsverfahren in Australien",
+   "thema": "Das Bundesgericht von Australien hebt eine einstweilige Verfügung gegen die Auslieferung eines australischen Staatsbürgers auf.",
+   "begruendung": "Die Meldung wurde von 2 Quellen (Wikipedia, AFP) bestätigt.",
+   "quelle": {
+    "name": "The Federal Court of Australia lifts an injunction blocking the extradition of Australian citizen and former United States Marine Corps…",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · AFP",
+     "Wikipedia · Reuters"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Das Bundesgericht von Australien hebt eine einstweilige Verfügung gegen die Auslieferung eines australischen Staatsbürge",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-12T20:50:15Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-a913d2f5",
+   "bereich": "satire",
+   "titel": "Regierung im Krisenmodus: Wer regiert heute noch?",
+   "thema": "Satirischer Blick auf Koalitionsmanöver und politische Umbildung in Israel.",
+   "begruendung": "Die Meldung zur neuen Minderheitsregierung und israelischen Ministern unter Eisenkot wurde von 2 Quellen (Tagesschau) bestätigt.",
+   "quelle": {
+    "name": "Neue Minderheitsregierung: Israels wichtigste Minister unter Eisenkot",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
+   "auftrag": {
+    "art": "satire",
+    "thema": "Satirischer Blick auf Koalitionsmanöver und politische Umbildung in Israel.",
+    "sprache": "de",
+    "meldung": "Neue Minderheitsregierung: Israels wichtigste Minister unter Eisenkot"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-12T20:50:15Z"
+  },
   {
    "id": "idee-52f43528",
    "bereich": "ranking",
@@ -880,32 +1230,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-e63c248c",
-   "bereich": "reportage",
-   "titel": "Wenn der Fusions-Deal platzt, bevor er startet",
-   "thema": "Satirischer Blick auf das Ende der Fusionsgespräche",
-   "begruendung": "Die Meldung 'Tesla und SpaceX beenden Fusionsgespräche' ist von zwei Quellen (Tagesschau) bestätigt.",
-   "quelle": {
-    "name": "Tesla und SpaceX beenden Fusionsgespräche",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire nur über Politik und Mächtige – hier als Reportage. Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Satirischer Blick auf das Ende der Fusionsgespräche",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-08T16:49:44Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-0c509b4c",
    "bereich": "fakten",
    "titel": "apotheker: die wichtigsten Fakten",
@@ -1000,32 +1324,6 @@
    ]
   },
   {
-   "id": "idee-8bc34eb7",
-   "bereich": "reportage",
-   "titel": "Was wir über Marlyne Barrett wissen",
-   "thema": "Sachliche Reportage: Marlyne Barrett",
-   "begruendung": "Platz 3 der Google-Trends (US) mit über 5.000 Suchen; Meldung: „Chicago Med star Marlyne Barrett dies aged 48“ (BBC) · Platz 17 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-06: 22.874 Aufrufe · Platz 2 der meistgelesenen Wikipedia-Se",
-   "quelle": {
-    "name": "Marlyne Barrett",
-    "typ": "trend",
-    "score": 99.2,
-    "quellen": [
-     "google",
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Marlyne Barrett",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-07T17:09:48Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-4c5e71c9",
    "bereich": "fakten",
    "titel": "Nidal Hasan: die wichtigsten Fakten",
@@ -1105,31 +1403,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-07T17:09:48Z"
-  },
-  {
-   "id": "idee-7584c226",
-   "bereich": "reportage",
-   "titel": "Was wir über Maatrubhumi: May War Rest in Peace wissen",
-   "thema": "Sachliche Reportage: Maatrubhumi: May War Rest in Peace",
-   "begruendung": "Platz 3 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-06: 175.025 Aufrufe",
-   "quelle": {
-    "name": "Maatrubhumi: May War Rest in Peace",
-    "typ": "trend",
-    "score": 85.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Maatrubhumi: May War Rest in Peace",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-07T17:09:48Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-18791d5d",
