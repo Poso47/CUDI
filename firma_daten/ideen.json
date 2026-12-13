@@ -2,7 +2,7 @@
  "erzeugt": "2026-12-12T20:51:28Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 51,
+ "anzahl": 47,
  "neu": 12,
  "ideen": [
   {
@@ -1403,102 +1403,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-07T17:09:48Z"
-  },
-  {
-   "id": "idee-18791d5d",
-   "bereich": "erklaer",
-   "titel": "Was das Wetter am Sonntag bringt",
-   "thema": "Ein erster Wetter-Alarmtag steht laut Vorhersage an.",
-   "begruendung": "Der Trend 'national weather service' verweist laut Action News 5 auf einen 'First Alert Weather Day' am Sonntag.",
-   "quelle": {
-    "name": "national weather service",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Ein erster Wetter-Alarmtag steht laut Vorhersage an."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-06T14:29:02Z"
-  },
-  {
-   "id": "idee-99704526",
-   "bereich": "erklaer",
-   "titel": "So funktionieren die NYT Connections",
-   "thema": "Die täglichen Hinweise und Bedeutungen für das Wortspiel.",
-   "begruendung": "Laut Mashable gibt es tägliche Hinweise und Bedeutungen für jedes Wort bei den NYT Connections.",
-   "quelle": {
-    "name": "nyt connections hints today",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Die täglichen Hinweise und Bedeutungen für das Wortspiel."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-06T14:29:02Z"
-  },
-  {
-   "id": "idee-79d14f8b",
-   "bereich": "erklaer",
-   "titel": "Hintergründe zum Golf-Turnier",
-   "thema": "Der Stand nach der Hälfte des ersten Turniers nach dem Wechsel.",
-   "begruendung": "Laut ESPN liegt Bryson DeChambeau zur Hälfte des ersten post-LIV-Turniers zurück.",
-   "quelle": {
-    "name": "nedbank golf challenge",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Der Stand nach der Hälfte des ersten Turniers nach dem Wechsel."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-06T14:29:02Z"
-  },
-  {
-   "id": "idee-aca81021",
-   "bereich": "satire",
-   "titel": "Neuer Sprecher fürs Weisse Haus",
-   "thema": "Die Neubesetzung des Sprecherpostens im Weißen Haus.",
-   "begruendung": "Laut BBC World wird Mike Waltz der neue Sprecher im Weißen Haus.",
-   "quelle": {
-    "name": "From 'Signalgate' to White House press secretary: Who is Trump's new spokesman Mike Waltz?",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "NPR"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
-   "auftrag": {
-    "art": "satire",
-    "thema": "Die Neubesetzung des Sprecherpostens im Weißen Haus.",
-    "sprache": "de",
-    "meldung": "From 'Signalgate' to White House press secretary: Who is Trump's new spokesman Mike Waltz?"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-06T14:29:02Z"
   }
  ]
 }
