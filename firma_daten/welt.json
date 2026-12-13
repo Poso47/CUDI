@@ -1,10 +1,79 @@
 {
- "erzeugt": "2026-12-12T09:49:13Z",
- "anzahl": 15,
- "nur_ausland": 1,
- "hinweise": [],
+ "erzeugt": "2026-12-13T04:44:56Z",
+ "anzahl": 13,
+ "nur_ausland": 2,
+ "hinweise": [
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "‘Windmills of shame’: what does far-right win mean for green agenda in Germany and beyond?",
+   "kurz": "The AfD in Saxony-Anhalt says it ‘rejects globalist climate ideology’, but it may not be able to go as far as it wishes For over a century, the stacks at the…",
+   "link": "https://www.theguardian.com/world/2026/dec/12/what-does-far-right-afd-win-mean-green-agenda-germany",
+   "sprache": "en",
+   "zeit": "2026-12-12T22:55:58Z",
+   "ausland_quellen": 3,
+   "laender": [
+    "Frankreich",
+    "Großbritannien",
+    "Katar"
+   ],
+   "laender_einig": [
+    "Frankreich",
+    "Großbritannien",
+    "Katar"
+   ],
+   "bestaetigt_laender": true,
+   "beteiligte_laender": [
+    "Spanien"
+   ],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): The far right: older people in Spain and Germany find echoes of the past impossible to ignore",
+    "Al Jazeera (Katar): Tens of thousands rally against far-right AfD across Germany",
+    "Le Monde (en) (Frankreich): Germans hold mass protests against far right"
+   ],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "The far right: older people in Spain and Germany find echoes of the past impossible to ignore",
+     "link": "https://www.theguardian.com/world/2026/dec/12/far-right-older-people-spain-germany-afd-vox-echoes-of-the-past",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Tens of thousands rally against far-right AfD across Germany",
+     "link": "https://www.aljazeera.com/news/2026/12/12/tens-of-thousands-rally-against-far-right-afd-across-germany?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Germans hold mass protests against far right",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/12/germans-hold-mass-protests-against-far-right_6802171_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau",
    "kurz": "The CDU was meant to be a bulwark against extremism. Germany – and Europe – will pay a steep price for its carelessness It was the surest sign yet of the…",
@@ -56,6 +125,193 @@
    ]
   },
   {
+   "titel": "Ulrich Siegmund | A dent in the firewall",
+   "kurz": "For the first time since the fall of Adolf Hitler’s Nazi regime, a far-right party has formed a State government in Germany",
+   "link": "https://www.thehindu.com/news/international/ulrich-siegmund-a-dent-in-the-firewall/article71808740.ece",
+   "sprache": "en",
+   "zeit": "2026-12-13T09:19:14+05:30",
+   "ausland_quellen": 1,
+   "laender": [
+    "Indien"
+   ],
+   "laender_einig": [
+    "Indien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "The Hindu (Indien): Ulrich Siegmund | A dent in the firewall"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "The Hindu",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Ulrich Siegmund | A dent in the firewall",
+     "link": "https://www.thehindu.com/news/international/ulrich-siegmund-a-dent-in-the-firewall/article71808740.ece",
+     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "1,300-tonne bridge section lifted in stages to complete German motorway project",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/world/rest-of-world/engineers-transported-a-1300-tonne-bridge-section-through-germanys-kiel-canal-before-lifting-it-500-millimetres-at-a-time-to-complete-a-major-motorway-bridge/articleshow/136617056.cms",
+   "sprache": "en",
+   "zeit": "2026-12-13T05:30:00+05:30",
+   "ausland_quellen": 1,
+   "laender": [
+    "Indien"
+   ],
+   "laender_einig": [
+    "Indien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Times of India (Indien): 1,300-tonne bridge section lifted in stages to complete German motorway project"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Times of India",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "1,300-tonne bridge section lifted in stages to complete German motorway project",
+     "link": "https://timesofindia.indiatimes.com/world/rest-of-world/engineers-transported-a-1300-tonne-bridge-section-through-germanys-kiel-canal-before-lifting-it-500-millimetres-at-a-time-to-complete-a-major-motorway-bridge/articleshow/136617056.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Detenidos dos soldados de la Armada alemana por cánticos de extrema derecha",
+   "kurz": "",
+   "link": "https://confirmado.com.ve/detenidos-dos-soldados-de-la-armada-alemana-por-canticos-de-extrema-derecha/",
+   "sprache": "es",
+   "zeit": "2026-12-13T03:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Venezuela"
+   ],
+   "laender_einig": [
+    "Venezuela"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "confirmado.com.ve (Venezuela): Detenidos dos soldados de la Armada alemana por cánticos de extrema derecha"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "confirmado.com.ve",
+     "land": "Venezuela",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Detenidos dos soldados de la Armada alemana por cánticos de extrema derecha",
+     "link": "https://confirmado.com.ve/detenidos-dos-soldados-de-la-armada-alemana-por-canticos-de-extrema-derecha/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Pakistan - Germany Textile Partnership - OpEd",
+   "kurz": "",
+   "link": "https://www.eurasiareview.com/13122026-pakistan-germany-textile-partnership-oped/",
+   "sprache": "en",
+   "zeit": "2026-12-13T03:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "United States"
+   ],
+   "laender_einig": [
+    "United States"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Pakistan"
+   ],
+   "zusammenfassung": [
+    "eurasiareview.com (United States): Pakistan - Germany Textile Partnership - OpEd"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "eurasiareview.com",
+     "land": "United States",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Pakistan - Germany Textile Partnership - OpEd",
+     "link": "https://www.eurasiareview.com/13122026-pakistan-germany-textile-partnership-oped/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Los socialdemócratas alemanes nombran líder del partido a Manuela Schwesig",
+   "kurz": "Conocida por sus críticas al canciller Merz, la presidenta del Estado de Mecklemburgo-Pomerania será la encargada de buscar un compañero para la futura…",
+   "link": "https://elpais.com/internacional/2026-12-12/los-socialdemocratas-alemanes-nombran-lider-del-partido-a-manuela-schwesig.html",
+   "sprache": "es",
+   "zeit": "2026-12-12T17:50:03Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Los socialdemócratas alemanes nombran líder del partido a Manuela Schwesig"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Los socialdemócratas alemanes nombran líder del partido a Manuela Schwesig",
+     "link": "https://elpais.com/internacional/2026-12-12/los-socialdemocratas-alemanes-nombran-lider-del-partido-a-manuela-schwesig.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten",
    "kurz": "\"ZDF Magazin Royale\" führt auf seinen letzten Metern vor, wie man in Deutschland zum Zertifikat für Weiterbildung von Menschen ohne Arbeit kommt",
    "link": "https://www.derstandard.at/story/3000000353841/jan-boehmermann-darf-jetzt-arbeitslose-weiterbilden-in-alphabet-ruelpsen-und-socken-falten?ref=rss",
@@ -93,154 +349,6 @@
    ]
   },
   {
-   "titel": "Géraldine Schwarz: “Alemania es capaz de aterrorizarme. Asocio su cultura con una inclinación hacia el absoluto”",
-   "kurz": "La escritora alemana sacudió a su familia y a parte de Europa con ‘Los amnésicos’, la historia de cómo su abuelo se había aprovechado para hacer fortuna de las…",
-   "link": "https://elpais.com/eps/2026-12-12/geraldine-schwarz-alemania-es-capaz-de-aterrorizarme-asocio-su-cultura-con-una-inclinacion-hacia-el-absoluto.html",
-   "sprache": "es",
-   "zeit": "2026-12-12T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Géraldine Schwarz: “Alemania es capaz de aterrorizarme. Asocio su cultura con una inclinación hacia el absoluto”"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Géraldine Schwarz: “Alemania es capaz de aterrorizarme. Asocio su cultura con una inclinación hacia el absoluto”",
-     "link": "https://elpais.com/eps/2026-12-12/geraldine-schwarz-alemania-es-capaz-de-aterrorizarme-asocio-su-cultura-con-una-inclinacion-hacia-el-absoluto.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Marco Chiesa statt Beat Jans als Wirtschaftsminister: Nach einer harzigen Departementsverteilung will Bundesbern die Wogen glätten",
-   "kurz": "Der Bundesrat betont die Stabilität in der Landesregierung. Die bürgerlichen Parteien und die Wirtschaftsverbände sind nach dem Entscheid erleichtert und…",
-   "link": "https://www.nzz.ch/schweiz/marco-chiesa-statt-beat-jans-als-wirtschaftsminister-nach-einer-harzigen-departementsverteilung-will-bundesbern-die-wogen-glaetten-ld.10089841",
-   "sprache": "de",
-   "zeit": "2026-12-12T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Marco Chiesa statt Beat Jans als Wirtschaftsminister: Nach einer harzigen Departementsverteilung will Bundesbern die Wogen glätten"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Marco Chiesa statt Beat Jans als Wirtschaftsminister: Nach einer harzigen Departementsverteilung will Bundesbern die Wogen glätten",
-     "link": "https://www.nzz.ch/schweiz/marco-chiesa-statt-beat-jans-als-wirtschaftsminister-nach-einer-harzigen-departementsverteilung-will-bundesbern-die-wogen-glaetten-ld.10089841",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Electroválvula Festo VSNC - F - B52 - D - G14 - F8 – 577258 – 1 Pieza Nueva – Hecha En Alemania – Envío Rápido Válvula Solenoide Festo",
-   "kurz": "",
-   "link": "https://www.motorward.com/Festo-VSNC-F-B52-D-G14-F8-577258-1-Pieza-Nueva-Hecha-503151",
-   "sprache": "es",
-   "zeit": "2026-12-12T01:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "United States"
-   ],
-   "laender_einig": [
-    "United States"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "motorward.com (United States): Electroválvula Festo VSNC - F - B52 - D - G14 - F8 – 577258 – 1 Pieza Nueva – Hecha En Alemania – Envío Rápido Válvula Solenoide Festo"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "motorward.com",
-     "land": "United States",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Electroválvula Festo VSNC - F - B52 - D - G14 - F8 – 577258 – 1 Pieza Nueva – Hecha En Alemania – Envío Rápido Válvula Solenoide Festo",
-     "link": "https://www.motorward.com/Festo-VSNC-F-B52-D-G14-F8-577258-1-Pieza-Nueva-Hecha-503151",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Paris, Berlin und Den Haag wollen 15-Jahre-Veto-Verbot für Montenegro bei EU-Beitritt",
-   "kurz": "Kritiker des Vorhabens sagen, es dürfe zu keiner Zwei-Klassen-Mitgliedschaft kommen. Frage der Schutzmechanismen könnte Beitritt verzögern",
-   "link": "https://www.derstandard.at/story/3000000353823/paris-berlin-und-den-haag-wollen-15-jahre-veto-verbot-fuer-montenegro-bei-eu-beitritt?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-11T17:31:06Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Paris, Berlin und Den Haag wollen 15-Jahre-Veto-Verbot für Montenegro bei EU-Beitritt"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Paris, Berlin und Den Haag wollen 15-Jahre-Veto-Verbot für Montenegro bei EU-Beitritt",
-     "link": "https://www.derstandard.at/story/3000000353823/paris-berlin-und-den-haag-wollen-15-jahre-veto-verbot-fuer-montenegro-bei-eu-beitritt?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Germany’s Christian Democrats vote to expel member for taking role under AfD state leader",
    "kurz": "Friedrich Merz’s party seek to exclude Mike Mohring after Ulrich Siegmund appointed him state secretary Germany’s Christian Democrats have moved to expel a…",
    "link": "https://www.theguardian.com/world/2026/dec/11/germany-christian-democrats-expel-mike-mohring-afd-state-leader",
@@ -256,7 +364,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): AfD’s Ulrich Siegmund joins Germany’s 16 state leaders at meeting led by Merz"
+    "Guardian Germany (Großbritannien): Germany’s Christian Democrats vote to expel member for taking role under AfD state leader"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -270,8 +378,8 @@
      "land": "Großbritannien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "AfD’s Ulrich Siegmund joins Germany’s 16 state leaders at meeting led by Merz",
-     "link": "https://www.theguardian.com/world/2026/dec/10/afd-ulrich-siegmund-germany-state-leaders-meeting-merz",
+     "titel": "Germany’s Christian Democrats vote to expel member for taking role under AfD state leader",
+     "link": "https://www.theguardian.com/world/2026/dec/11/germany-christian-democrats-expel-mike-mohring-afd-state-leader",
      "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     }
@@ -315,43 +423,6 @@
    ]
   },
   {
-   "titel": "Debatte um AfD-Verbot: Schutzwall oder Eigentor",
-   "kurz": "Nach der Wahl von Ulrich Siegmund zum ersten AfD-Ministerpräsidenten in Deutschland flammt die Diskussion um ein AfD-Verbot wieder auf. Befürworter wollen es…",
-   "link": "https://www.derstandard.at/story/3000000353604/debatte-um-afd-verbot-schutzwall-oder-eigentor?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-11T16:00:57Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Debatte um AfD-Verbot: Schutzwall oder Eigentor"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Debatte um AfD-Verbot: Schutzwall oder Eigentor",
-     "link": "https://www.derstandard.at/story/3000000353604/debatte-um-afd-verbot-schutzwall-oder-eigentor?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
    "kurz": "The children found the jewellery hidden inside a glass jar wrapped in two plastic bags in May.",
    "link": "https://www.bbc.co.uk/news/articles/c6z745dg4q7go?at_medium=RSS&at_campaign=rss",
@@ -389,22 +460,22 @@
    ]
   },
   {
-   "titel": "What can Germany's far-right AfD do with its new power in east?",
-   "kurz": "The AfD has spelt out its plans in a lengthy manifesto as well as a 100-day action plan for government.",
-   "link": "https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss",
-   "sprache": "en",
-   "zeit": "2026-12-10T16:12:12Z",
+   "titel": "Abkehr von österreichischem Modell: Deutschland schafft 12-Uhr-Regel an Tankstellen wieder ab",
+   "kurz": "Verbraucher übten Kritik an den starken Preissprüngen zur Mittagszeit. Zudem ist kein klarer Effekt auf das Preisniveau nachweisbar",
+   "link": "https://www.derstandard.at/story/3000000353757/bundestag-beschlie223t-spritpreisdeckel-f252r-2027-12-uhr-regel-wird-abgeschafft?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-11T11:44:57Z",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
+    "Österreich"
    ],
    "laender_einig": [
-    "Großbritannien"
+    "Österreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "BBC Europe (Großbritannien): What can Germany's far-right AfD do with its new power in east?"
+    "Der Standard (Österreich): Abkehr von österreichischem Modell: Deutschland schafft 12-Uhr-Regel an Tankstellen wieder ab"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -414,87 +485,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "What can Germany's far-right AfD do with its new power in east?",
-     "link": "https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "ERKLÄRT - Die Grippesaison hat begonnen. Dieses Jahr passt die Impfung genau zum Virus. Für wen können die Erreger gefährlich werden?",
-   "kurz": "Die Influenza-Infektionen steigen in der Schweiz wie in Deutschland, die Behörden haben die Grippesaison ausgerufen. Antworten auf die wichtigsten Fragen.",
-   "link": "https://www.nzz.ch/wissenschaft/wie-gefaehrlich-ist-die-aktuelle-grippewelle-antworten-auf-wichtige-fragen-ld.10089719",
-   "sprache": "de",
-   "zeit": "2026-12-12T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): ERKLÄRT - Die Grippesaison hat begonnen. Dieses Jahr passt die Impfung genau zum Virus. Für wen können die Erreger gefährlich werden?"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "ERKLÄRT - Die Grippesaison hat begonnen. Dieses Jahr passt die Impfung genau zum Virus. Für wen können die Erreger gefährlich werden?",
-     "link": "https://www.nzz.ch/wissenschaft/wie-gefaehrlich-ist-die-aktuelle-grippewelle-antworten-auf-wichtige-fragen-ld.10089719",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Die Schweiz, das unsichtbare Raumschiff – die Lehren der letzten Landesausstellung",
-   "kurz": "Der Bundesrat will sich bei künftigen Landesausstellungen zurückhalten. Wie recht er hat, zeigt das Debakel der Expo.02.",
-   "link": "https://www.nzz.ch/schweiz/die-schweiz-das-unsichtbare-raumschiff-die-lehren-der-letzten-landesausstellung-ld.10088774",
-   "sprache": "de",
-   "zeit": "2026-12-12T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Die Schweiz, das unsichtbare Raumschiff – die Lehren der letzten Landesausstellung"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Die Schweiz, das unsichtbare Raumschiff – die Lehren der letzten Landesausstellung",
-     "link": "https://www.nzz.ch/schweiz/die-schweiz-das-unsichtbare-raumschiff-die-lehren-der-letzten-landesausstellung-ld.10088774",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "titel": "Abkehr von österreichischem Modell: Deutschland schafft 12-Uhr-Regel an Tankstellen wieder ab",
+     "link": "https://www.derstandard.at/story/3000000353757/bundestag-beschlie223t-spritpreisdeckel-f252r-2027-12-uhr-regel-wird-abgeschafft?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -504,7 +501,7 @@
    "kurz": "Within a single week, Polish Prime Minister Donald Tusk and the foreign ministers of Germany and France traveled to Beijing to press China on the Russian…",
    "link": "https://www.lemonde.fr/en/international/article/2026/12/12/europe-struggles-to-make-china-hear-its-concerns-despite-diplomatic-efforts_6801742_4.html",
    "sprache": "en",
-   "zeit": "2026-12-12T01:04:20+01:00",
+   "zeit": "2026-12-12T01:04:19+01:00",
    "ausland_quellen": 1,
    "laender": [
     "Frankreich"
@@ -534,43 +531,6 @@
      "titel": "Europe struggles to make China hear its concerns despite diplomatic efforts",
      "link": "https://www.lemonde.fr/en/international/article/2026/12/12/europe-struggles-to-make-china-hear-its-concerns-despite-diplomatic-efforts_6801742_4.html",
      "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "China draws European officials seeking trade deals and a voice ahead of G20",
-   "kurz": "Senior European officials visited Beijing this week in a flurry of diplomacy, with German Foreign Minister Johann Wadephul holding talks on Monday, followed on…",
-   "link": "https://www.scmp.com/news/china/diplomacy/article/3377613/china-draws-european-officials-seeking-trade-deals-and-voice-ahead-g20",
-   "sprache": "en",
-   "zeit": "2026-12-10T11:00:51Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Hongkong/China"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Hongkong/China"
-   ],
-   "zusammenfassung": [
-    "SCMP (Hongkong/China): China draws European officials seeking trade deals and a voice ahead of G20"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "SCMP",
-     "land": "Hongkong/China",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "China draws European officials seeking trade deals and a voice ahead of G20",
-     "link": "https://www.scmp.com/news/china/diplomacy/article/3377613/china-draws-european-officials-seeking-trade-deals-and-voice-ahead-g20",
-     "eigentuemer": "gehört Alibaba Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -657,6 +617,128 @@
    ],
    "themen": [
     "Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau"
+   ]
+  },
+  {
+   "name": "Ulrich Siegmund",
+   "wikidata": "https://www.wikidata.org/wiki/Q23565989",
+   "beschreibung": "German politician",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Landtages Sachsen-Anhalt",
+     "link": "https://www.wikidata.org/wiki/Q18559580",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Kreistages",
+     "link": "https://www.wikidata.org/wiki/Q108563985",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Ministerpräsident Sachsen-Anhalts",
+     "link": "https://www.wikidata.org/wiki/Q30968305",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Christlich Demokratische Union Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49762",
+     "beendet": "2014"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Alternative für Deutschland",
+     "link": "https://www.wikidata.org/wiki/Q6721203",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "Ulrich Siegmund | A dent in the firewall"
+   ]
+  },
+  {
+   "name": "Manuela Schwesig",
+   "wikidata": "https://www.wikidata.org/wiki/Q72845",
+   "beschreibung": "German politician (SPD), Minister President of Mecklenburg-Vorpommern",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Bundesministerin für Bildung, Familie, Senioren, Frauen und Jugend",
+     "link": "https://www.wikidata.org/wiki/Q30543531",
+     "beendet": "2017"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Ministerpräsident Mecklenburg-Vorpommerns",
+     "link": "https://www.wikidata.org/wiki/Q14917672",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Parteivorsitzender",
+     "link": "https://www.wikidata.org/wiki/Q1553195",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Bundesrates",
+     "link": "https://www.wikidata.org/wiki/Q15835370",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Stellvertretendes Mitglied des Bundesrates in Deutschland",
+     "link": "https://www.wikidata.org/wiki/Q109393999",
+     "beendet": "2013"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Vorsitzender",
+     "link": "https://www.wikidata.org/wiki/Q140686",
+     "beendet": "2022"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Sozialdemokratische Partei Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49768",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Finanzamt Frankfurt (Oder)",
+     "link": "https://www.wikidata.org/wiki/Q28841458",
+     "beendet": "2000"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Finanzamt Schwerin",
+     "link": "https://www.wikidata.org/wiki/Q28841532",
+     "beendet": "2002"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Finanzministerium des Landes Mecklenburg-Vorpommern",
+     "link": "https://www.wikidata.org/wiki/Q15809677",
+     "beendet": "2008"
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "SPD-Parteivorstand",
+     "link": "https://www.wikidata.org/wiki/Q27652416",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Der Kinderschutzbund",
+     "link": "https://www.wikidata.org/wiki/Q1205011",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "Los socialdemócratas alemanes nombran líder del partido a Manuela Schwesig"
    ]
   },
   {
@@ -1975,6 +2057,91 @@
    "keine_treffer": true
   },
   "Beat Jans": {
+   "keine_treffer": true
+  },
+  "Textile Partnership": {
+   "keine_treffer": true
+  },
+  "Manuela Schwesig": {
+   "name": "Manuela Schwesig",
+   "wikidata": "https://www.wikidata.org/wiki/Q72845",
+   "beschreibung": "German politician (SPD), Minister President of Mecklenburg-Vorpommern",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Bundesministerin für Bildung, Familie, Senioren, Frauen und Jugend",
+     "link": "https://www.wikidata.org/wiki/Q30543531",
+     "beendet": "2017"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Ministerpräsident Mecklenburg-Vorpommerns",
+     "link": "https://www.wikidata.org/wiki/Q14917672",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Parteivorsitzender",
+     "link": "https://www.wikidata.org/wiki/Q1553195",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Bundesrates",
+     "link": "https://www.wikidata.org/wiki/Q15835370",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Stellvertretendes Mitglied des Bundesrates in Deutschland",
+     "link": "https://www.wikidata.org/wiki/Q109393999",
+     "beendet": "2013"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Vorsitzender",
+     "link": "https://www.wikidata.org/wiki/Q140686",
+     "beendet": "2022"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Sozialdemokratische Partei Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49768",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Finanzamt Frankfurt (Oder)",
+     "link": "https://www.wikidata.org/wiki/Q28841458",
+     "beendet": "2000"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Finanzamt Schwerin",
+     "link": "https://www.wikidata.org/wiki/Q28841532",
+     "beendet": "2002"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Finanzministerium des Landes Mecklenburg-Vorpommern",
+     "link": "https://www.wikidata.org/wiki/Q15809677",
+     "beendet": "2008"
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "SPD-Parteivorstand",
+     "link": "https://www.wikidata.org/wiki/Q27652416",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Der Kinderschutzbund",
+     "link": "https://www.wikidata.org/wiki/Q1205011",
+     "beendet": null
+    }
+   ]
+  },
+  "Christian Democrats": {
    "keine_treffer": true
   }
  }
