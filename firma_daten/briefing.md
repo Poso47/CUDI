@@ -1,34 +1,42 @@
-# CUDI-Briefing 2026-12-12
+# CUDI-Briefing 2026-12-13
 
-Bei einem Schusswaffenangriff auf eine Moschee in Milwaukee wurde eine Person getötet. Ukraine und Russland signalisieren Unterstützung für Weihnachts- und Neujahrsfeuerpausen. Bei der Auslosung der Frauenfußball-Weltmeisterschaft treffen die USA auf Schweden. In Indonesien wurde ein neuer Vizepräsident gewählt, während Ermittlungen zu einem mutmaßlichen Komplott laufen. Hutis verübten einen Raketenangriff auf einen Wolkenkratzer in Riad mit Verletzten. Das Bundesgericht in Australien hob eine Auslieferungssperre auf. Offene Frage: Warum berichten ausländische Medien über Friedrich Merz und die AfD, während deutsche Medien laut Briefing nicht passend berichteten?
+Massenproteste gegen die AfD in Deutschland wurden international und in Medien wie Le Monde, Al Jazeera und dem Guardian thematisiert. In Belgien trat Premierminister Bart De Wever nach gescheiterten Haushaltsverhandlungen zurück. Zudem gab es Meldungen über eine tödliche Fabrikexplosion in Serbien, Angriffe im Gazastreifen sowie Zölle zwischen Kanada und Indien. In Milwaukee wurde eine Person bei einem Angriff auf eine Moschee getötet.
 
 ## 0. Die wichtigsten Meldungen (je höchstens 5 Zeilen)
 
-- One person killed in 'targeted attack on Muslim community' at Milwaukee mosque – bestätigt von 3 unabhängigen Quellgruppen.
-    · BBC World – gehört BBC: One person killed in 'targeted attack on Muslim community' at Milwaukee mosque
-    · NPR – gehört NPR: Milwaukee mosque was targeted in shooting by a 19-year-old gunman, authorities say
-    · Wikipedia · ABC News – Eigentümer unbekannt: Two people, including the perpetrator, are killed and another person is injured after a shooting at an Islamic center in Milwaukee …
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cq4gnd3v81dro?at_medium=RSS&at_campaign=rss) [NPR](https://www.npr.org/2026/12/11/nx-s1-6076309/milwaukee-shooting-islamic-center) [Wikipedia · ABC News](https://abcnews.com/US/1-dead-1-injured-shooting-islamic-center-milwaukee/story?id=138857329)
-- Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires – bestätigt von 2 unabhängigen Quellgruppen.
-    · BBC World – gehört BBC: Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires
-    · Deutsche Welle (en) – staatlich (Deutschland): Ukraine: Zelenskyy backs holiday ceasefires announced by Trump
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/ukraine-zelenskyy-backs-holiday-ceasefires-announced-by-trump/live-80204878?maca=en-rss-en-all-1573-xml-mrss)
-- FIFA Women's World Cup draw: USA face Sweden rematch – bestätigt von 2 unabhängigen Quellgruppen.
-    · Deutsche Welle (en) – staatlich (Deutschland): FIFA Women's World Cup draw: USA face Sweden rematch
-    · NPR – gehört NPR: U.S. draw sets up Sweden showdown at 2027 Women's World Cup
-  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/fifa-women-s-world-cup-draw-usa-face-sweden-rematch/a-80205098?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/11/nx-s1-6069495/fifa-womens-world-cup-soccer-brazil-2027)
-- Indonesia elects new vice president as authorities probe alleged plot – bestätigt von 2 unabhängigen Quellgruppen.
-    · NPR – gehört NPR: Indonesia elects new vice president as authorities probe alleged plot
-    · Wikipedia · AP – gehört The Associated Press: Indonesian agricultural minister Andi Amran Sulaiman is elected as vice president by the People's Consultative Assembly .
-  Quellen: [NPR](https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot) [Wikipedia · AP](https://apnews.com/article/indonesia-prabowo-widodo-parliament-raka-943d5190d8b067e78798542813d91e45)
-- The Houthis launch a missile attack on the Kingdom Centre skyscraper in Riyadh , Saudi Arabia , damaging it and injuring 13 people. – bestätigt von 2 unabhängigen Quellgruppen.
-    · Wikipedia · Reuters – gehört Thomson Reuters: The Houthis launch a missile attack on the Kingdom Centre skyscraper in Riyadh , Saudi Arabia , damaging it and injuring 13 people.
-    · Wikipedia · AFP via France 24 – staatlich (Frankreich): Houthis claim that nine people were killed by Saudi airstrikes across the Dhale , Ibb , Sanaa , and Taiz governorates in Yemen , in…
-  Quellen: [Wikipedia · Reuters](https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/) [Wikipedia · AFP via France 24](https://www.france24.com/en/live-news/20261207-yemen-s-houthis-say-saudi-strikes-kill-9-after-riyadh-skyscraper-hit)
+- ‘Windmills of shame’: what does far-right win mean for green agenda in Germany and beyond? – übereinstimmend berichtet in 3 Ländern (Frankreich, Großbritannien, Katar).
+    · Guardian Germany (Großbritannien): The far right: older people in Spain and Germany find echoes of the past impossible to ignore
+    · Al Jazeera (Katar): Tens of thousands rally against far-right AfD across Germany
+    · Le Monde (en) (Frankreich): Germans hold mass protests against far right
+    · Eigentümer: Guardian Germany – gehört Guardian Media Group
+    · Eigentümer: Al Jazeera – staatlich (Katar)
+    · Eigentümer: Le Monde (en) – gehört Groupe Le Monde
+  Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/12/far-right-older-people-spain-germany-afd-vox-echoes-of-the-past) [Al Jazeera (Katar)](https://www.aljazeera.com/news/2026/12/12/tens-of-thousands-rally-against-far-right-afd-across-germany?traffic_source=rss) [Le Monde (en) (Frankreich)](https://www.lemonde.fr/en/international/article/2026/12/12/germans-hold-mass-protests-against-far-right_6802171_4.html)
+- What we know about the deadly Serbia factory blast – bestätigt von 2 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: 'It's a catastrophe': Moment blast rips through Serbia explosives factory
+    · Deutsche Welle (en) – staatlich (Deutschland): Serbian prosecutors probe deadly blast at explosives factory
+  Quellen: [BBC World](https://www.bbc.co.uk/news/videos/c9772gv4elk3o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/serbian-prosecutors-probe-deadly-blast-at-explosives-factory/a-80211425?maca=en-rss-en-all-1573-xml-mrss)
+- In Gaza, Morocco balances ties with Israel and aid for Palestinians – bestätigt von 2 unabhängigen Quellgruppen.
+    · Deutsche Welle (en) – staatlich (Deutschland): In Gaza, Morocco balances ties with Israel and aid for Palestinians
+    · Wikipedia · Al Jazeera – staatlich (Katar): Israeli attacks across the Gaza Strip kill at least six Palestinians , including a pregnant woman and her husband in al-Mawasi , Khan…
+  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/in-gaza-morocco-balances-ties-with-israel-and-aid-for-palestinians/a-80200219?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · Al Jazeera](https://www.aljazeera.com/news/2026/12/12/pregnant-woman-and-husband-among-five-killed-in-israeli-attacks-on-gaza)
+- Belgium's prime minister resigns after failed budget negotiations – bestätigt von 3 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: Belgium's prime minister resigns after failed budget negotiations
+    · Deutsche Welle (en) – staatlich (Deutschland): Belgium: Prime Minister Bart de Wever resigns over budget impasse
+    · Wikipedia · AP – gehört The Associated Press: King Philippe accepts the resignation of Belgian prime minister Bart De Wever following budget negotiations failure. De Wever assumes a…
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/belgium-prime-minister-bart-de-wever-resigns-over-budget-impasse/a-80209316?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · AP](https://apnews.com/article/belgium-prime-minister-resigns-budget-economy-7387c2c0395712eb8b83150719cc2684)
+- Belgien: Regierung von De Wever tritt nach Haushaltsstreit zurück – bestätigt von 2 unabhängigen Quellgruppen.
+    · Tagesschau – gehört ARD: Belgien: Regierung von De Wever tritt nach Haushaltsstreit zurück
+    · Deutsche Welle – staatlich (Deutschland): Belgiens Regierung bricht wegen Haushaltsstreit auseinander
+  Quellen: [Tagesschau](https://www.tagesschau.de/ausland/europa/belgien-ruecktritt-regierung-haushalt-100.html) [Deutsche Welle](https://www.dw.com/de/belgiens-regierung-bricht-wegen-haushaltsstreit-auseinander/a-80211531?maca=de-rss-de-all-1119-xml-mrss)
+- Frühere Meldung vom 2026-12-08: „Far-right AfD on verge of governing first German state as vote for premier looms“ – zu „‘Windmills of shame’: what does far-right win mean for green agenda in Germany and beyond?“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.theguardian.com/world/2026/dec/07/far-right-afd-germany-saxony-anhalt-state-premier-vote)
+- Frühere Meldung vom 2026-11-19: „Five Palestinians are killed, including a child, and others are injured in a series of Israeli airstrikes on various areas of the…“ – zu „In Gaza, Morocco balances ties with Israel and aid for Palestinians“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.aa.com.tr/en/middle-east/israeli-army-kills-palestinian-blows-up-homes-in-gaza-despite-ceasefire/4127526)
 - Frühere Meldung vom 2026-12-10: „Colombian president says his helicopter was targeted in drone attack that killed woman“ – zu „One person killed in 'targeted attack on Muslim community' at Milwaukee mosque“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
   Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/cmjwjg0w0d3jo?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-11-21: „The Saudi-led coalition launches airstrikes on Hodeidah , Yemen , targeting weapons smuggling used by the Houthis , and on…“ – zu „The Houthis launch a missile attack on the Kingdom Centre skyscraper in Riyadh , Saudi Arabia ,…“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://apnews.com/article/saudi-yemen-war-iran-iraq-november-20-2026-16c39c487a23b53b73c5eabb7f0fd57a)
+- Frühere Meldung vom 2026-11-30: „At least two people are killed and several others are injured in clashes between the Awami League and the Bangladesh Nationalist…“ – zu „At least nine people are injured when a 14-vehicle collision causes a fire in the Carlin Tunnel in…“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.aa.com.tr/en/asia-pacific/2-killed-several-injured-as-supporters-of-ousted-leader-hasina-clash-with-ruling-party-activists-in-bangladesh/4141933)
 - Frühere Meldung vom 2026-12-11: „The Federal Court of Australia lifts an injunction blocking the extradition of Australian citizen and former United States Marine…“ – zu „The Federal Court of Australia lifts an injunction blocking the extradition of Australian citizen…“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
   Quellen: [frühere Meldung](https://www.afp.com/en/australian-court-clears-way-extradition-ex-us-marines-pilot)
 
@@ -36,67 +44,72 @@ Bei einem Schusswaffenangriff auf eine Moschee in Milwaukee wurde eine Person ge
 
 - bildlehrer: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-18T13:56:48Z) – ist der Zeitplan aktiv?
 - clipautopilot: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-25T22:00:15Z) – ist der Zeitplan aktiv?
-- Clip-Scout: 13 Creator entdeckt, 14 geprüft: 1 erlaubt, 0 geduldet, 13 unklar, 0 gesperrt; 66 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen (Lauf 2026-12-12T09:44:28Z).
+- Clip-Scout: 13 Creator entdeckt, 14 geprüft: 1 erlaubt, 0 geduldet, 13 unklar, 0 gesperrt; 62 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen (Lauf 2026-12-13T04:37:24Z).
 - Hinweis von Clip-Scout: Entdeckung Aufruf-Suche: nicht erreichbar (RuntimeError: YouTube-Suche nicht lesbar)
 - Hinweis von Clip-Scout: Entdeckung YouTube-Trends: keine Daten erhalten
-- Ideen-Entwickler: 3 neue Ideen (llm) (Lauf 2026-12-11T22:04:08Z).
+- Ideen-Entwickler: 12 neue Ideen (llm) (Lauf 2026-12-12T20:51:28Z).
 - Lern-Analyst: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-10T15:13:17Z) – ist der Zeitplan aktiv?
 - Hinweis von Lern-Analyst: Noch keine Uploads in firma_daten/uploads.json – es gibt nichts auszuwerten (Erkundung).
 - Messung: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-09T14:43:23Z) – ist der Zeitplan aktiv?
 - Hinweis von Messung: Noch keine Post-Links (uploads.json / clip_radar.json clip_posts) – nichts zu messen.
-- News-Reporter: 60 Meldungen, davon 7 bestätigt (Lauf 2026-12-12T06:04:57Z).
+- News-Reporter: 60 Meldungen, davon 8 bestätigt (Lauf 2026-12-13T13:48:32Z).
 - Hinweis von News-Reporter: GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)
-- Putzmann: 41 entfernt (Lauf 2026-12-12T18:53:10Z).
-- recherche: 3 Themen, 12 Seiten gelesen, 4 bestätigte Aussagen (Lauf 2026-12-11T23:45:35Z).
+- Putzmann: 57 entfernt (Lauf 2026-12-13T18:23:27Z).
+- recherche: 3 Themen, 12 Seiten gelesen, 3 bestätigte Aussagen (Lauf 2026-12-12T22:28:55Z).
 - Trend-Scout: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-27T01:40:46Z) – ist der Zeitplan aktiv?
 - Hinweis von Trend-Scout: YouTube DE: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { "error": "invalid_grant", "error_description":…
 - Hinweis von Trend-Scout: YouTube US: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { "error": "invalid_grant", "error_description":…
-- vorrecherche: 36 Einträge (4 neu, 23 aktuell, 3 aufgeschoben) (Lauf 2026-12-12T17:56:18Z).
+- vorrecherche: 36 Einträge (1 neu, 27 aktuell, 2 aufgeschoben) (Lauf 2026-12-13T16:55:58Z).
 - Hinweis von vorrecherche: groesste-laender (5, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut
 - Hinweis von vorrecherche: groesste-laender (10, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut
-- Welt-Blick: 15 Themen, 1 nur im Ausland, 2 Verbindungen (Lauf 2026-12-12T09:49:13Z).
+- Welt-Blick: 13 Themen, 2 nur im Ausland, 4 Verbindungen (Lauf 2026-12-13T04:44:56Z).
+- Hinweis von Welt-Blick: Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)
 - Wissens-Sammler: 30 Quellen gelesen, 9 neue Regeln, 30 gesamt (Lauf 2026-12-07T16:08:43Z).
-- 3 neue Video-Ideen in den letzten 24 Stunden, z. B. „Giganten aus Stahl: Die größten Auslegerbrücken“ und „So funktioniert internationale Wettervorhersage“.
+- 12 neue Video-Ideen in den letzten 24 Stunden, z. B. „Die gigantischsten Auslegerbrücken der Welt“ und „Die höchsten Achttausender im Überblick“.
 - Wissens-Sammler: 9 neue Regeln gelernt.
 
 ## 2. Bestätigte Meldungen (≥ 2 unabhängige Betreiber)
 
-- One person killed in 'targeted attack on Muslim community' at Milwaukee mosque – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; NPR – gehört NPR; Wikipedia · ABC News – Eigentümer unbekannt).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cq4gnd3v81dro?at_medium=RSS&at_campaign=rss) [NPR](https://www.npr.org/2026/12/11/nx-s1-6076309/milwaukee-shooting-islamic-center) [Wikipedia · ABC News](https://abcnews.com/US/1-dead-1-injured-shooting-islamic-center-milwaukee/story?id=138857329)
-- Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/ukraine-zelenskyy-backs-holiday-ceasefires-announced-by-trump/live-80204878?maca=en-rss-en-all-1573-xml-mrss)
-- FIFA Women's World Cup draw: USA face Sweden rematch – bestätigt von 2 unabhängigen Quellgruppen (Deutsche Welle (en) – staatlich (Deutschland); NPR – gehört NPR).
-  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/fifa-women-s-world-cup-draw-usa-face-sweden-rematch/a-80205098?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/11/nx-s1-6069495/fifa-womens-world-cup-soccer-brazil-2027)
-- Indonesia elects new vice president as authorities probe alleged plot – bestätigt von 2 unabhängigen Quellgruppen (NPR – gehört NPR; Wikipedia · AP – gehört The Associated Press).
-  Quellen: [NPR](https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot) [Wikipedia · AP](https://apnews.com/article/indonesia-prabowo-widodo-parliament-raka-943d5190d8b067e78798542813d91e45)
-- The Houthis launch a missile attack on the Kingdom Centre skyscraper in Riyadh , Saudi Arabia , damaging it and injuring 13 people. – bestätigt von 2 unabhängigen Quellgruppen (Wikipedia · Reuters – gehört Thomson Reuters; Wikipedia · AFP via France 24 – staatlich (Frankreich)).
-  Quellen: [Wikipedia · Reuters](https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/) [Wikipedia · AFP via France 24](https://www.france24.com/en/live-news/20261207-yemen-s-houthis-say-saudi-strikes-kill-9-after-riyadh-skyscraper-hit)
-- The Federal Court of Australia lifts an injunction blocking the extradition of Australian citizen and former United States Marine Corps… – bestätigt von 2 unabhängigen Quellgruppen (Wikipedia · AFP – gehört Agence France-Presse; Wikipedia · Reuters – gehört Thomson Reuters).
-  Quellen: [Wikipedia · AFP](https://www.afp.com/en/australian-court-clears-way-extradition-ex-us-marines-pilot) [Wikipedia · Reuters](https://www.reuters.com/world/american-bar-association-stripped-ability-accredit-law-schools-wsj-reports-2026-12-09/)
+- What we know about the deadly Serbia factory blast – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/videos/c9772gv4elk3o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/serbian-prosecutors-probe-deadly-blast-at-explosives-factory/a-80211425?maca=en-rss-en-all-1573-xml-mrss)
+- In Gaza, Morocco balances ties with Israel and aid for Palestinians – bestätigt von 2 unabhängigen Quellgruppen (Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · Al Jazeera – staatlich (Katar)).
+  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/in-gaza-morocco-balances-ties-with-israel-and-aid-for-palestinians/a-80200219?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · Al Jazeera](https://www.aljazeera.com/news/2026/12/12/pregnant-woman-and-husband-among-five-killed-in-israeli-attacks-on-gaza)
+- Belgium's prime minister resigns after failed budget negotiations – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · AP – gehört The Associated Press).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/belgium-prime-minister-bart-de-wever-resigns-over-budget-impasse/a-80209316?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · AP](https://apnews.com/article/belgium-prime-minister-resigns-budget-economy-7387c2c0395712eb8b83150719cc2684)
+- Belgien: Regierung von De Wever tritt nach Haushaltsstreit zurück – bestätigt von 2 unabhängigen Quellgruppen (Tagesschau – gehört ARD; Deutsche Welle – staatlich (Deutschland)).
+  Quellen: [Tagesschau](https://www.tagesschau.de/ausland/europa/belgien-ruecktritt-regierung-haushalt-100.html) [Deutsche Welle](https://www.dw.com/de/belgiens-regierung-bricht-wegen-haushaltsstreit-auseinander/a-80211531?maca=de-rss-de-all-1119-xml-mrss)
+- Canada and India will cut or eliminate most bilateral tariffs, Carney says – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cqp9deerlrgdo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533?maca=en-rss-en-all-1573-xml-mrss)
+- One person killed in 'targeted attack on Muslim community' at Milwaukee mosque – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; NPR – gehört NPR).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cq4gnd3v81dro?at_medium=RSS&at_campaign=rss) [NPR](https://www.npr.org/2026/12/12/g-s1-159087/milwaukee-mosque-victim-gunman)
 
 ## 3. Deutschland von außen
 
+- Übereinstimmend in 3 Ländern (Frankreich, Großbritannien, Katar): ‘Windmills of shame’: what does far-right win mean for green agenda in Germany and beyond? Hinweis: Al Jazeera ist staatsnah getragen. Quellen: Guardian Germany – gehört Guardian Media Group; Al Jazeera – staatlich (Katar); Le Monde (en) – gehört Groupe Le Monde.
+  Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/12/far-right-older-people-spain-germany-afd-vox-echoes-of-the-past) [Al Jazeera (Katar)](https://www.aljazeera.com/news/2026/12/12/tens-of-thousands-rally-against-far-right-afd-across-germany?traffic_source=rss) [Le Monde (en) (Frankreich)](https://www.lemonde.fr/en/international/article/2026/12/12/germans-hold-mass-protests-against-far-right_6802171_4.html)
 - Nur im Ausland gefunden (2 Betreiber: Frankreich, Großbritannien): Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau – in den ausgewerteten deutschen Medien keine passende Meldung. Quellen: Guardian Germany – gehört Guardian Media Group; Le Monde (en) – gehört Groupe Le Monde.
   Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/commentisfree/2026/dec/11/afd-germany-election-win-friedrich-merz-ulrich-siegmund) [Le Monde (en) (Frankreich)](https://www.lemonde.fr/en/international/article/2026/12/12/the-downward-spiral-of-friedrich-merz-a-historically-unpopular-german-chancellor_6801811_4.html)
+- Ausland (Indien): Ulrich Siegmund | A dent in the firewall Quellen: The Hindu – gehört Kasturi & Sons Limited und The Hindu Group.
+  Quellen: [The Hindu (Indien)](https://www.thehindu.com/news/international/ulrich-siegmund-a-dent-in-the-firewall/article71808740.ece)
+- Ausland (Indien): 1,300-tonne bridge section lifted in stages to complete German motorway project Quellen: Times of India – gehört Bennett, Coleman & Co. und The Times Group.
+  Quellen: [Times of India (Indien)](https://timesofindia.indiatimes.com/world/rest-of-world/engineers-transported-a-1300-tonne-bridge-section-through-germanys-kiel-canal-before-lifting-it-500-millimetres-at-a-time-to-complete-a-major-motorway-bridge/articleshow/136617056.cms)
+- Ausland (Venezuela): Detenidos dos soldados de la Armada alemana por cánticos de extrema derecha Quellen: confirmado.com.ve – Eigentümer unbekannt.
+  Quellen: [confirmado.com.ve (Venezuela)](https://confirmado.com.ve/detenidos-dos-soldados-de-la-armada-alemana-por-canticos-de-extrema-derecha/)
+- Ausland (United States): Pakistan - Germany Textile Partnership - OpEd Quellen: eurasiareview.com – Eigentümer unbekannt.
+  Quellen: [eurasiareview.com (United States)](https://www.eurasiareview.com/13122026-pakistan-germany-textile-partnership-oped/)
+- Ausland (Spanien): Los socialdemócratas alemanes nombran líder del partido a Manuela Schwesig Quellen: El País – gehört PRISA.
+  Quellen: [El País (Spanien)](https://elpais.com/internacional/2026-12-12/los-socialdemocratas-alemanes-nombran-lider-del-partido-a-manuela-schwesig.html)
 - Ausland (Österreich): Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten Quellen: Der Standard – gehört Oscar Bronner.
   Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353841/jan-boehmermann-darf-jetzt-arbeitslose-weiterbilden-in-alphabet-ruelpsen-und-socken-falten?ref=rss)
-- Ausland (Spanien): Géraldine Schwarz: “Alemania es capaz de aterrorizarme. Asocio su cultura con una inclinación hacia el absoluto” Quellen: El País – gehört PRISA.
-  Quellen: [El País (Spanien)](https://elpais.com/eps/2026-12-12/geraldine-schwarz-alemania-es-capaz-de-aterrorizarme-asocio-su-cultura-con-una-inclinacion-hacia-el-absoluto.html)
-- Ausland (Schweiz): Marco Chiesa statt Beat Jans als Wirtschaftsminister: Nach einer harzigen Departementsverteilung will Bundesbern die Wogen glätten Quellen: NZZ – gehört NZZ-Mediengruppe.
-  Quellen: [NZZ (Schweiz)](https://www.nzz.ch/schweiz/marco-chiesa-statt-beat-jans-als-wirtschaftsminister-nach-einer-harzigen-departementsverteilung-will-bundesbern-die-wogen-glaetten-ld.10089841)
-- Ausland (United States): Electroválvula Festo VSNC - F - B52 - D - G14 - F8 – 577258 – 1 Pieza Nueva – Hecha En Alemania – Envío Rápido Válvula Solenoide Festo Quellen: motorward.com – Eigentümer unbekannt.
-  Quellen: [motorward.com (United States)](https://www.motorward.com/Festo-VSNC-F-B52-D-G14-F8-577258-1-Pieza-Nueva-Hecha-503151)
-- Ausland (Österreich): Paris, Berlin und Den Haag wollen 15-Jahre-Veto-Verbot für Montenegro bei EU-Beitritt Quellen: Der Standard – gehört Oscar Bronner.
-  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353823/paris-berlin-und-den-haag-wollen-15-jahre-veto-verbot-fuer-montenegro-bei-eu-beitritt?ref=rss)
-- Ausland (Großbritannien): Germany’s Christian Democrats vote to expel member for taking role under AfD state leader Quellen: Guardian Germany – gehört Guardian Media Group.
-  Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/10/afd-ulrich-siegmund-germany-state-leaders-meeting-merz)
-- Ausland (Österreich): Spinat aus Deutschland: Warum die Österreicher grün vor Ärger werden Quellen: Der Standard – gehört Oscar Bronner.
-  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000353758/spinat-aus-deutschland-warum-die-oesterreicher-gruen-vor-aerger-werden?ref=rss)
 
 ## 4. Belegte Verbindungen (Wikidata)
 
 - Friedrich Merz – laut Wikidata Amt: Mitglied des Deutschen Bundestages (kein Enddatum eingetragen – ob noch aktuell, ist offen); Partei: Christlich Demokratische Union Deutschlands (kein Enddatum eingetragen – ob noch aktuell, ist offen); Arbeitgeber: BlackRock (kein Enddatum eingetragen – ob noch aktuell, ist offen); Arbeitgeber: Mayer Brown (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau“.
   Quellen: [Friedrich Merz (Wikidata)](https://www.wikidata.org/wiki/Q566257) [Mitglied des Deutschen Bundestages](https://www.wikidata.org/wiki/Q1939555) [Christlich Demokratische Union…](https://www.wikidata.org/wiki/Q49762) [BlackRock](https://www.wikidata.org/wiki/Q219635) [Mayer Brown](https://www.wikidata.org/wiki/Q6797057)
+- Ulrich Siegmund – laut Wikidata Amt: Mitglied des Landtages Sachsen-Anhalt (kein Enddatum eingetragen – ob noch aktuell, ist offen); Amt: Mitglied des Kreistages (kein Enddatum eingetragen – ob noch aktuell, ist offen); Amt: Ministerpräsident Sachsen-Anhalts (kein Enddatum eingetragen – ob noch aktuell, ist offen); Partei: Alternative für Deutschland (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „Ulrich Siegmund | A dent in the firewall“.
+  Quellen: [Ulrich Siegmund (Wikidata)](https://www.wikidata.org/wiki/Q23565989) [Mitglied des Landtages Sachsen-Anhalt](https://www.wikidata.org/wiki/Q18559580) [Mitglied des Kreistages](https://www.wikidata.org/wiki/Q108563985) [Ministerpräsident Sachsen-Anhalts](https://www.wikidata.org/wiki/Q30968305) [Alternative für Deutschland](https://www.wikidata.org/wiki/Q6721203)
+- Manuela Schwesig – laut Wikidata Amt: Ministerpräsident Mecklenburg-Vorpommerns (kein Enddatum eingetragen – ob noch aktuell, ist offen); Amt: Parteivorsitzender (kein Enddatum eingetragen – ob noch aktuell, ist offen); Amt: Mitglied des Bundesrates (kein Enddatum eingetragen – ob noch aktuell, ist offen); Partei: Sozialdemokratische Partei Deutschlands (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „Los socialdemócratas alemanes nombran líder del partido a Manuela Schwesig“.
+  Quellen: [Manuela Schwesig (Wikidata)](https://www.wikidata.org/wiki/Q72845) [Ministerpräsident…](https://www.wikidata.org/wiki/Q14917672) [Parteivorsitzender](https://www.wikidata.org/wiki/Q1553195) [Mitglied des Bundesrates](https://www.wikidata.org/wiki/Q15835370) [Sozialdemokratische Partei Deutschlands](https://www.wikidata.org/wiki/Q49768)
 - Jan Böhmermann – laut Wikidata Partei: Sozialdemokratische Partei Deutschlands (kein Enddatum eingetragen – ob noch aktuell, ist offen); Arbeitgeber: Radio Bremen (kein Enddatum eingetragen – ob noch aktuell, ist offen); Arbeitgeber: Westdeutscher Rundfunk (kein Enddatum eingetragen – ob noch aktuell, ist offen); Arbeitgeber: ZDFneo (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten“.
   Quellen: [Jan Böhmermann (Wikidata)](https://www.wikidata.org/wiki/Q1361675) [Sozialdemokratische Partei Deutschlands](https://www.wikidata.org/wiki/Q49768) [Radio Bremen](https://www.wikidata.org/wiki/Q694837) [Westdeutscher Rundfunk](https://www.wikidata.org/wiki/Q203453) [ZDFneo](https://www.wikidata.org/wiki/Q136012)
 
@@ -104,14 +117,14 @@ Bei einem Schusswaffenangriff auf eine Moschee in Milwaukee wurde eine Person ge
 
 - OFFENE FRAGE (unbelegt): Warum berichten 2 ausländische Betreiber über „Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau“, während in den ausgewerteten deutschen Medien keine passende Meldung auftaucht? Eine Erklärung ist nicht belegt.
   Quellen: [Guardian Germany](https://www.theguardian.com/commentisfree/2026/dec/11/afd-germany-election-win-friedrich-merz-ulrich-siegmund) [Le Monde (en)](https://www.lemonde.fr/en/international/article/2026/12/12/the-downward-spiral-of-friedrich-merz-a-historically-unpopular-german-chancellor_6801811_4.html)
-- OFFENE FRAGE (unbelegt): Wird „El Niño has hit hard from California to the Amazon — and it's not over“ (bisher nur Deutsche Welle (en)) von einer zweiten unabhängigen Quelle bestätigt?
-  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/el-niño-has-hit-hard-from-california-to-the-amazon-and-it-s-not-over/a-80191976?maca=en-rss-en-all-1573-xml-mrss)
-- OFFENE FRAGE (unbelegt): Wird „India news: Modi's Toronto rally draws thousands, also protesters“ (bisher nur Deutsche Welle (en)) von einer zweiten unabhängigen Quelle bestätigt?
-  Quellen: [Deutsche Welle (en)](https://www.dw.com/en/india-news-modi-s-toronto-rally-draws-thousands-also-protesters/live-80206533?maca=en-rss-en-all-1573-xml-mrss)
+- OFFENE FRAGE (unbelegt): Wird „Israels Regierung plant Untersuchung des 7. Oktobers“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
+  Quellen: [Tagesschau](https://www.tagesschau.de/ausland/asien/eisenkot-israel-untersuchungskommission-7-oktober-100.html)
+- OFFENE FRAGE (unbelegt): Wird „Wegen AfD-Ministerpräsident Siegmund: Zukunft von MPK-Ost unklar“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
+  Quellen: [Tagesschau](https://www.tagesschau.de/inland/innenpolitik/mpk-ost-siegmund-streit-100.html)
 
 ## 6. Clip-Team (nur Belegtes)
 
-- Im Hype (Top 10 von 13 entdeckten Creatorn): 1. MontanaBlack (twitch, Erlaubnis offen) · 2. Trymacs (twitch, 32 Aufrufe/Stunde, Erlaubnis offen) · 3. Papaplatte (twitch, 0 Aufrufe/Stunde, Erlaubnis offen) · 4. Knossi (twitch, Erlaubnis offen) · 5. HandOfBlood (twitch, 50 Aufrufe/Stunde, Erlaubnis offen) · 6. Reved (twitch, Erlaubnis offen) · 7. Gronkh (twitch, 0 Aufrufe/Stunde, Erlaubnis offen) · 8. EliasN97 (twitch, 52 Aufrufe/Stunde, Erlaubnis offen) · 9. Stegi (twitch, Erlaubnis offen) · 10. Rewinside (twitch, 0 Aufrufe/Stunde, Erlaubnis offen)
+- Im Hype (Top 10 von 13 entdeckten Creatorn): 1. MontanaBlack (twitch, 0 Aufrufe/Stunde, Erlaubnis offen) · 2. Trymacs (twitch, 31 Aufrufe/Stunde, Erlaubnis offen) · 3. Papaplatte (twitch, 41 Aufrufe/Stunde, Erlaubnis offen) · 4. Knossi (twitch, Erlaubnis offen) · 5. HandOfBlood (twitch, 11 Aufrufe/Stunde, Erlaubnis offen) · 6. Reved (twitch, Erlaubnis offen) · 7. Gronkh (twitch, Erlaubnis offen) · 8. EliasN97 (twitch, 0 Aufrufe/Stunde, Erlaubnis offen) · 9. Stegi (twitch, Erlaubnis offen) · 10. Rewinside (twitch, Erlaubnis offen)
   Quellen: [MontanaBlack](https://www.twitch.tv/montanablack88) [Trymacs](https://www.twitch.tv/trymacs) [Papaplatte](https://www.twitch.tv/papaplatte) [Knossi](https://www.twitch.tv/knossi) [HandOfBlood](https://www.twitch.tv/handofblood)
 - Im Hype, Erlaubnis offen: MontanaBlack – Bekannter deutschsprachiger Creator (Grundliste).
   Quellen: [Quelle](https://www.twitch.tv/montanablack88)
