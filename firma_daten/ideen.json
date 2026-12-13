@@ -1,10 +1,216 @@
 {
- "erzeugt": "2026-12-12T20:51:28Z",
+ "erzeugt": "2026-12-13T20:01:48Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 47,
- "neu": 12,
+ "anzahl": 51,
+ "neu": 7,
  "ideen": [
+  {
+   "id": "idee-b9d26463",
+   "bereich": "ranking",
+   "titel": "Giganten aus Stahl: Die größten Auslegerbrücken",
+   "thema": "Die größten Auslegerbrücken weltweit",
+   "begruendung": "Das Thema war auf Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-12.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12328 heißt 'Template: Location map Cyprus', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Die größten Auslegerbrücken weltweit"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-13T19:59:53Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-ebeae274",
+   "bereich": "erklaer",
+   "titel": "Wie entstehen Schnee und Glätte im Winter?",
+   "thema": "Entstehung von Schnee und Glätte",
+   "begruendung": "Der Deutsche Wetterdienst warnt vor Schnee und Glätte (DIE ZEIT).",
+   "quelle": {
+    "name": "wetter",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Entstehung von Schnee und Glätte"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-13T19:59:53Z",
+   "recherche": [
+    {
+     "text": "Bereits in der Nacht zum Montag drohen im Norden, Osten und höheren Bergland Frost und Glätte durch überfrierende Nässe und Schnee.",
+     "status": "einzeln",
+     "datum": "2026-12-13",
+     "quellen": [
+      {
+       "quelle": "t-online",
+       "url": "https://www.t-online.de/nachrichten/panorama/wetter/id_101574744/glaettegefahr-zum-wochenstart-vor-allem-im-osten.html",
+       "datum": "2026-12-13"
+      }
+     ]
+    },
+    {
+     "text": "Winterdienst: Wer muss wann Eis und Schnee räumen?",
+     "status": "einzeln",
+     "datum": "2026-12-13",
+     "quellen": [
+      {
+       "quelle": "Tagesschau (ARD)",
+       "url": "https://www.tagesschau.de/inland/regional/viele-glaette-unfaelle-im-norden-toedliches-busunglueck-auf-a24,schnee-und-glaette-100.html",
+       "datum": "2026-12-13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-da17ec76",
+   "bereich": "erklaer",
+   "titel": "Wie Kaltlufteinbrüche Schnee nach Europa bringen",
+   "thema": "Kaltlufteinbrüche und Schnee",
+   "begruendung": "Ein Kaltlufteinbruch bringt Schnee und Minustemperaturen (EU-Space / Onet).",
+   "quelle": {
+    "name": "pogoda",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Kaltlufteinbrüche und Schnee"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-13T19:59:53Z"
+  },
+  {
+   "id": "idee-c7457164",
+   "bereich": "reportage",
+   "titel": "Regierungskrise in Belgien nach Haushaltsstreit",
+   "thema": "Rücktrík des belgischen Premierministers nach Budgetverhandlungen",
+   "begruendung": "Belgien: Regierung von De Wever tritt nach Haushaltsstreit zurück (Tagesschau / BBC World).",
+   "quelle": {
+    "name": "Belgien: Regierung von De Wever tritt nach Haushaltsstreit zurück",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Rücktrík des belgischen Premierministers nach Budgetverhandlungen",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-13T19:59:53Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-bdc737b7",
+   "bereich": "reportage",
+   "titel": "Hintergründe zur Fabrik-Explosion in Serbien",
+   "thema": "Das Unglück in der serbischen Fabrik",
+   "begruendung": "Bestätigt durch Berichte der BBC World über die Explosion.",
+   "quelle": {
+    "name": "What we know about the deadly Serbia factory blast",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "Wikipedia · Channels TV/AFP"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Das Unglück in der serbischen Fabrik",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-13T19:59:53Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-745267fe",
+   "bereich": "reportage",
+   "titel": "Unfallserie im Carlin Tunnel in Nevada",
+   "thema": "Massenkollision und Feuer im Straßentunnel in den USA",
+   "begruendung": "Mindestens neun Verletzte bei einer Kollision von 14 Fahrzeugen und Feuer im Tunnel (Wikipedia / KVTN).",
+   "quelle": {
+    "name": "At least nine people are injured when a 14-vehicle collision causes a fire in the Carlin Tunnel in Elko County , Nevada , United States …",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · KVTN",
+     "Wikipedia · Al Jazeera"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Massenkollision und Feuer im Straßentunnel in den USA",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-13T19:59:53Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-49a75960",
+   "bereich": "satire",
+   "titel": "Wenn der Haushaltsstreit zur ultimativen Stuhlfrage wird",
+   "thema": "Politischer Rücktritt nach gescheiterten Budgetverhandlungen",
+   "begruendung": "Der belgische Premierminister ist nach geplatzten Budgetverhandlungen zurückgetreten.",
+   "quelle": {
+    "name": "Belgium's prime minister resigns after failed budget negotiations",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "Wikipedia · AP"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
+   "auftrag": {
+    "art": "satire",
+    "thema": "Politischer Rücktritt nach gescheiterten Budgetverhandlungen",
+    "sprache": "de",
+    "meldung": "Belgium's prime minister resigns after failed budget negotiations"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-13T19:59:53Z"
+  },
   {
    "id": "idee-c6aa2b7d",
    "bereich": "ranking",
@@ -991,59 +1197,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-6af263a2",
-   "bereich": "reportage",
-   "titel": "Sicherheitsvorfall in Riad",
-   "thema": "Ein Hochhaus in der saudischen Hauptstadt wurde von einem Projektil getroffen",
-   "begruendung": "Der Vorfall ist von mehreren Quellen wie BBC World und Tagesschau bestätigt.",
-   "quelle": {
-    "name": "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "NPR"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Ein Hochhaus in der saudischen Hauptstadt wurde von einem Projektil getroffen",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-09T19:02:32Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-847a000f",
-   "bereich": "reportage",
-   "titel": "Erste Geldstrafe nach Social-Media-Gesetz",
-   "thema": "TikTok wird in Australien als erstes Unternehmen sanktioniert",
-   "begruendung": "Die Meldung ist durch zwei Quellen bei BBC World bestätigt.",
-   "quelle": {
-    "name": "TikTok first company to be fined under Australia's social media ban",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "TikTok wird in Australien als erstes Unternehmen sanktioniert",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-09T19:02:32Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-efa88a04",
    "bereich": "erklaer",
    "titel": "Wie Wetter im Norden entsteht",
@@ -1202,32 +1355,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-08T16:49:44Z"
-  },
-  {
-   "id": "idee-1d12b78a",
-   "bereich": "reportage",
-   "titel": "Keine absolute Mehrheit im ersten Wahlgang",
-   "thema": "Nachrichtenreportage zur Ministerpräsidentenwahl",
-   "begruendung": "Die Meldung über die fehlende absolute Mehrheit für AfD-Kandidat Siegmund im ersten Wahlgang ist bestätigt von 2 Quellen (Tagesschau).",
-   "quelle": {
-    "name": "Keine absolute Mehrheit im ersten Wahlgang für AfD-Kandidat Siegmund",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Nachrichtenreportage zur Ministerpräsidentenwahl",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-08T16:49:44Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-0c509b4c",
