@@ -1,10 +1,8 @@
 {
- "erzeugt": "2026-12-13T04:44:56Z",
- "anzahl": 13,
- "nur_ausland": 2,
- "hinweise": [
-  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)"
- ],
+ "erzeugt": "2026-12-13T22:00:00Z",
+ "anzahl": 9,
+ "nur_ausland": 1,
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
@@ -12,33 +10,28 @@
    "kurz": "The AfD in Saxony-Anhalt says it ‘rejects globalist climate ideology’, but it may not be able to go as far as it wishes For over a century, the stacks at the…",
    "link": "https://www.theguardian.com/world/2026/dec/12/what-does-far-right-afd-win-mean-green-agenda-germany",
    "sprache": "en",
-   "zeit": "2026-12-12T22:55:58Z",
-   "ausland_quellen": 3,
+   "zeit": "2026-12-12T19:45:41+01:00",
+   "ausland_quellen": 2,
    "laender": [
     "Frankreich",
-    "Großbritannien",
-    "Katar"
+    "Großbritannien"
    ],
    "laender_einig": [
     "Frankreich",
-    "Großbritannien",
-    "Katar"
+    "Großbritannien"
    ],
-   "bestaetigt_laender": true,
+   "bestaetigt_laender": false,
    "beteiligte_laender": [
     "Spanien"
    ],
    "zusammenfassung": [
     "Guardian Germany (Großbritannien): The far right: older people in Spain and Germany find echoes of the past impossible to ignore",
-    "Al Jazeera (Katar): Tens of thousands rally against far-right AfD across Germany",
     "Le Monde (en) (Frankreich): Germans hold mass protests against far right"
    ],
-   "staatsnah": [
-    "Al Jazeera"
-   ],
+   "staatsnah": [],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 3,
+   "unabhaengig_n": 2,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -50,16 +43,6 @@
      "titel": "The far right: older people in Spain and Germany find echoes of the past impossible to ignore",
      "link": "https://www.theguardian.com/world/2026/dec/12/far-right-older-people-spain-germany-afd-vox-echoes-of-the-past",
      "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Al Jazeera",
-     "land": "Katar",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Tens of thousands rally against far-right AfD across Germany",
-     "link": "https://www.aljazeera.com/news/2026/12/12/tens-of-thousands-rally-against-far-right-afd-across-germany?traffic_source=rss",
-     "eigentuemer": "staatlich (Katar)",
      "zaehlt_nicht": ""
     },
     {
@@ -75,30 +58,66 @@
    ]
   },
   {
-   "titel": "Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau",
-   "kurz": "The CDU was meant to be a bulwark against extremism. Germany – and Europe – will pay a steep price for its carelessness It was the surest sign yet of the…",
-   "link": "https://www.theguardian.com/commentisfree/2026/dec/11/afd-germany-election-win-friedrich-merz-ulrich-siegmund",
-   "sprache": "en",
-   "zeit": "2026-12-12T04:00:03+01:00",
-   "ausland_quellen": 2,
+   "titel": "Zwei Kinder ( 3 , 5 ) leblos in Deutschland aufgefunden : Tatverdächtige Mutter ebenfalls tot | Tiroler Tageszeitung – Aktuelle Nachrichten auf tt . com",
+   "kurz": "",
+   "link": "https://www.tt.com/artikel/30949071/zwei-kinder-3-5-leblos-in-deutschland-aufgefunden-tatverdaechtige-mutter-ebenfalls-tot",
+   "sprache": "de",
+   "zeit": "2026-12-13T16:45:00Z",
+   "ausland_quellen": 1,
    "laender": [
-    "Frankreich",
-    "Großbritannien"
+    "Austria"
    ],
    "laender_einig": [
-    "Frankreich",
-    "Großbritannien"
+    "Austria"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau",
-    "Le Monde (en) (Frankreich): The downward spiral of Friedrich Merz, a historically unpopular German chancellor"
+    "tt.com (Austria): Zwei Kinder ( 3 , 5 ) leblos in Deutschland aufgefunden : Tatverdächtige Mutter ebenfalls tot | Tiroler Tageszeitung – Aktuelle Nachrichten…"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 2,
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "tt.com",
+     "land": "Austria",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Zwei Kinder ( 3 , 5 ) leblos in Deutschland aufgefunden : Tatverdächtige Mutter ebenfalls tot | Tiroler Tageszeitung – Aktuelle Nachrichten auf tt . com",
+     "link": "https://www.tt.com/artikel/30949071/zwei-kinder-3-5-leblos-in-deutschland-aufgefunden-tatverdaechtige-mutter-ebenfalls-tot",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "‘Vitamin Valley’: the European firm taking a stand against Chinese dominance",
+   "kurz": "China dominates global vitamin production squeezing our European producers Are you buying vitamins in London, Paris or Berlin? Chances are what you will bring…",
+   "link": "https://www.theguardian.com/business/2026/dec/13/vitamin-valley-european-china-germany-switzerland-imports",
+   "sprache": "en",
+   "zeit": "2026-12-13T13:00:07Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): ‘Vitamin Valley’: the European firm taking a stand against Chinese dominance"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -107,19 +126,48 @@
      "land": "Großbritannien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau",
-     "link": "https://www.theguardian.com/commentisfree/2026/dec/11/afd-germany-election-win-friedrich-merz-ulrich-siegmund",
+     "titel": "‘Vitamin Valley’: the European firm taking a stand against Chinese dominance",
+     "link": "https://www.theguardian.com/business/2026/dec/13/vitamin-valley-european-china-germany-switzerland-imports",
      "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
-    },
+    }
+   ]
+  },
+  {
+   "titel": "ÖBB starten mit neuem Fahrplan",
+   "kurz": "Zwischen Graz und Villach verkehren zusätzliche Interregiozüge. In Vorarlberg gibt es neue Verbindungen Richtung Schweiz und Deutschland. Tickets sind im…",
+   "link": "https://www.derstandard.at/story/3000000353935/214bb-starten-mit-neuem-fahrplan?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-13T10:20:28Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
+   "zusammenfassung": [
+    "Der Standard (Österreich): ÖBB starten mit neuem Fahrplan"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
     {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
+     "quelle": "Der Standard",
+     "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "The downward spiral of Friedrich Merz, a historically unpopular German chancellor",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/12/the-downward-spiral-of-friedrich-merz-a-historically-unpopular-german-chancellor_6801811_4.html",
-     "eigentuemer": "gehört Groupe Le Monde",
+     "titel": "ÖBB starten mit neuem Fahrplan",
+     "link": "https://www.derstandard.at/story/3000000353935/214bb-starten-mit-neuem-fahrplan?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -162,198 +210,11 @@
    ]
   },
   {
-   "titel": "1,300-tonne bridge section lifted in stages to complete German motorway project",
-   "kurz": "",
-   "link": "https://timesofindia.indiatimes.com/world/rest-of-world/engineers-transported-a-1300-tonne-bridge-section-through-germanys-kiel-canal-before-lifting-it-500-millimetres-at-a-time-to-complete-a-major-motorway-bridge/articleshow/136617056.cms",
+   "titel": "Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited its rise to power",
+   "kurz": "While most of Europe’s far-right parties have enforced messaging around cultural difference rather than racial purity, Germany’s ascendant Alternative für…",
+   "link": "https://www.theguardian.com/news/2026/dec/13/saying-the-quiet-bit-out-loud-afds-blood-and-soil-outbursts-have-not-inhibited-its-rise-to-power",
    "sprache": "en",
-   "zeit": "2026-12-13T05:30:00+05:30",
-   "ausland_quellen": 1,
-   "laender": [
-    "Indien"
-   ],
-   "laender_einig": [
-    "Indien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Times of India (Indien): 1,300-tonne bridge section lifted in stages to complete German motorway project"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Times of India",
-     "land": "Indien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "1,300-tonne bridge section lifted in stages to complete German motorway project",
-     "link": "https://timesofindia.indiatimes.com/world/rest-of-world/engineers-transported-a-1300-tonne-bridge-section-through-germanys-kiel-canal-before-lifting-it-500-millimetres-at-a-time-to-complete-a-major-motorway-bridge/articleshow/136617056.cms",
-     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Detenidos dos soldados de la Armada alemana por cánticos de extrema derecha",
-   "kurz": "",
-   "link": "https://confirmado.com.ve/detenidos-dos-soldados-de-la-armada-alemana-por-canticos-de-extrema-derecha/",
-   "sprache": "es",
-   "zeit": "2026-12-13T03:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Venezuela"
-   ],
-   "laender_einig": [
-    "Venezuela"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "confirmado.com.ve (Venezuela): Detenidos dos soldados de la Armada alemana por cánticos de extrema derecha"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "confirmado.com.ve",
-     "land": "Venezuela",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Detenidos dos soldados de la Armada alemana por cánticos de extrema derecha",
-     "link": "https://confirmado.com.ve/detenidos-dos-soldados-de-la-armada-alemana-por-canticos-de-extrema-derecha/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Pakistan - Germany Textile Partnership - OpEd",
-   "kurz": "",
-   "link": "https://www.eurasiareview.com/13122026-pakistan-germany-textile-partnership-oped/",
-   "sprache": "en",
-   "zeit": "2026-12-13T03:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "United States"
-   ],
-   "laender_einig": [
-    "United States"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Pakistan"
-   ],
-   "zusammenfassung": [
-    "eurasiareview.com (United States): Pakistan - Germany Textile Partnership - OpEd"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "eurasiareview.com",
-     "land": "United States",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Pakistan - Germany Textile Partnership - OpEd",
-     "link": "https://www.eurasiareview.com/13122026-pakistan-germany-textile-partnership-oped/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Los socialdemócratas alemanes nombran líder del partido a Manuela Schwesig",
-   "kurz": "Conocida por sus críticas al canciller Merz, la presidenta del Estado de Mecklemburgo-Pomerania será la encargada de buscar un compañero para la futura…",
-   "link": "https://elpais.com/internacional/2026-12-12/los-socialdemocratas-alemanes-nombran-lider-del-partido-a-manuela-schwesig.html",
-   "sprache": "es",
-   "zeit": "2026-12-12T17:50:03Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Los socialdemócratas alemanes nombran líder del partido a Manuela Schwesig"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Los socialdemócratas alemanes nombran líder del partido a Manuela Schwesig",
-     "link": "https://elpais.com/internacional/2026-12-12/los-socialdemocratas-alemanes-nombran-lider-del-partido-a-manuela-schwesig.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten",
-   "kurz": "\"ZDF Magazin Royale\" führt auf seinen letzten Metern vor, wie man in Deutschland zum Zertifikat für Weiterbildung von Menschen ohne Arbeit kommt",
-   "link": "https://www.derstandard.at/story/3000000353841/jan-boehmermann-darf-jetzt-arbeitslose-weiterbilden-in-alphabet-ruelpsen-und-socken-falten?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-12T07:56:02Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten",
-     "link": "https://www.derstandard.at/story/3000000353841/jan-boehmermann-darf-jetzt-arbeitslose-weiterbilden-in-alphabet-ruelpsen-und-socken-falten?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany’s Christian Democrats vote to expel member for taking role under AfD state leader",
-   "kurz": "Friedrich Merz’s party seek to exclude Mike Mohring after Ulrich Siegmund appointed him state secretary Germany’s Christian Democrats have moved to expel a…",
-   "link": "https://www.theguardian.com/world/2026/dec/11/germany-christian-democrats-expel-mike-mohring-afd-state-leader",
-   "sprache": "en",
-   "zeit": "2026-12-11T17:26:22Z",
+   "zeit": "2026-12-13T06:00:11Z",
    "ausland_quellen": 1,
    "laender": [
     "Großbritannien"
@@ -364,7 +225,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Germany’s Christian Democrats vote to expel member for taking role under AfD state leader"
+    "Guardian Germany (Großbritannien): Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited its rise to power"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -378,30 +239,30 @@
      "land": "Großbritannien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Germany’s Christian Democrats vote to expel member for taking role under AfD state leader",
-     "link": "https://www.theguardian.com/world/2026/dec/11/germany-christian-democrats-expel-mike-mohring-afd-state-leader",
+     "titel": "Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited its rise to power",
+     "link": "https://www.theguardian.com/news/2026/dec/13/saying-the-quiet-bit-out-loud-afds-blood-and-soil-outbursts-have-not-inhibited-its-rise-to-power",
      "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Spinat aus Deutschland: Warum die Österreicher grün vor Ärger werden",
-   "kurz": "Der Marchfelder Spinat wird ein deutscher, auch tiefgefrorene Fisolen hängen in der Luft. Regt der Import des Gemüses zurecht auf? Über Tiefkühlkost ohne…",
-   "link": "https://www.derstandard.at/story/3000000353758/spinat-aus-deutschland-warum-die-oesterreicher-gruen-vor-aerger-werden?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-11T16:02:38Z",
+   "titel": "El plan de la extrema derecha alemana para laminar la sociedad civil en su primer Gobierno en 80 años",
+   "kurz": "El nuevo Ejecutivo de AfD en Sajonia-Anhalt pone en la diana la igualdad de género, la educación cívica y la política migratoria",
+   "link": "https://elpais.com/internacional/2026-12-13/el-subversivo-plan-de-la-extrema-derecha-alemana-para-su-primer-gobierno-en-80-anos.html",
+   "sprache": "es",
+   "zeit": "2026-12-13T04:30:01Z",
    "ausland_quellen": 1,
    "laender": [
-    "Österreich"
+    "Spanien"
    ],
    "laender_einig": [
-    "Österreich"
+    "Spanien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Spinat aus Deutschland: Warum die Österreicher grün vor Ärger werden"
+    "El País (Spanien): El plan de la extrema derecha alemana para laminar la sociedad civil en su primer Gobierno en 80 años"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -411,34 +272,34 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Der Standard",
-     "land": "Österreich",
+     "quelle": "El País",
+     "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Spinat aus Deutschland: Warum die Österreicher grün vor Ärger werden",
-     "link": "https://www.derstandard.at/story/3000000353758/spinat-aus-deutschland-warum-die-oesterreicher-gruen-vor-aerger-werden?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
+     "titel": "El plan de la extrema derecha alemana para laminar la sociedad civil en su primer Gobierno en 80 años",
+     "link": "https://elpais.com/internacional/2026-12-13/el-subversivo-plan-de-la-extrema-derecha-alemana-para-su-primer-gobierno-en-80-anos.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
-   "kurz": "The children found the jewellery hidden inside a glass jar wrapped in two plastic bags in May.",
-   "link": "https://www.bbc.co.uk/news/articles/c6z745dg4q7go?at_medium=RSS&at_campaign=rss",
-   "sprache": "en",
-   "zeit": "2026-12-11T15:11:21Z",
+   "titel": "Adeyemi: armas, pizza y una Mystery Box",
+   "kurz": "El delantero alemán, que ocupa la banda de Lamine hasta que se recupere de su lesión, tiene tanta calle como la estrella del Barça y una vida turbulenta y…",
+   "link": "https://elpais.com/deportes/futbol/2026-12-13/adeyemi-armas-pizza-y-una-mystery-box.html",
+   "sprache": "es",
+   "zeit": "2026-12-13T04:30:01Z",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
+    "Spanien"
    ],
    "laender_einig": [
-    "Großbritannien"
+    "Spanien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "BBC Europe (Großbritannien): Children allowed to keep gold jewellery worth €28,000 found in German woods"
+    "El País (Spanien): Adeyemi: armas, pizza y una Mystery Box"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -448,73 +309,34 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
-     "beteiligt": false,
-     "titel": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
-     "link": "https://www.bbc.co.uk/news/articles/c6z745dg4q7go?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Abkehr von österreichischem Modell: Deutschland schafft 12-Uhr-Regel an Tankstellen wieder ab",
-   "kurz": "Verbraucher übten Kritik an den starken Preissprüngen zur Mittagszeit. Zudem ist kein klarer Effekt auf das Preisniveau nachweisbar",
-   "link": "https://www.derstandard.at/story/3000000353757/bundestag-beschlie223t-spritpreisdeckel-f252r-2027-12-uhr-regel-wird-abgeschafft?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-11T11:44:57Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Abkehr von österreichischem Modell: Deutschland schafft 12-Uhr-Regel an Tankstellen wieder ab"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
+     "quelle": "El País",
+     "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Abkehr von österreichischem Modell: Deutschland schafft 12-Uhr-Regel an Tankstellen wieder ab",
-     "link": "https://www.derstandard.at/story/3000000353757/bundestag-beschlie223t-spritpreisdeckel-f252r-2027-12-uhr-regel-wird-abgeschafft?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
+     "titel": "Adeyemi: armas, pizza y una Mystery Box",
+     "link": "https://elpais.com/deportes/futbol/2026-12-13/adeyemi-armas-pizza-y-una-mystery-box.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Europe struggles to make China hear its concerns despite diplomatic efforts",
-   "kurz": "Within a single week, Polish Prime Minister Donald Tusk and the foreign ministers of Germany and France traveled to Beijing to press China on the Russian…",
-   "link": "https://www.lemonde.fr/en/international/article/2026/12/12/europe-struggles-to-make-china-hear-its-concerns-despite-diplomatic-efforts_6801742_4.html",
+   "titel": "The downward spiral of Friedrich Merz, a historically unpopular German chancellor",
+   "kurz": "The conservative leader had once promised to halve the score of the far-right Alternative for Germany (AfD) party in 2018. The election, on December 8, of a…",
+   "link": "https://www.lemonde.fr/en/international/article/2026/12/12/the-downward-spiral-of-friedrich-merz-a-historically-unpopular-german-chancellor_6801811_4.html",
    "sprache": "en",
-   "zeit": "2026-12-12T01:04:19+01:00",
+   "zeit": "2026-12-12T04:00:03+01:00",
    "ausland_quellen": 1,
    "laender": [
     "Frankreich"
    ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Frankreich",
-    "Hongkong/China",
-    "Russland"
+   "laender_einig": [
+    "Frankreich"
    ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
    "zusammenfassung": [
-    "Le Monde (en) (Frankreich): Europe struggles to make China hear its concerns despite diplomatic efforts"
+    "Le Monde (en) (Frankreich): The downward spiral of Friedrich Merz, a historically unpopular German chancellor"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -527,9 +349,9 @@
      "quelle": "Le Monde (en)",
      "land": "Frankreich",
      "art": "privat",
-     "beteiligt": true,
-     "titel": "Europe struggles to make China hear its concerns despite diplomatic efforts",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/12/europe-struggles-to-make-china-hear-its-concerns-despite-diplomatic-efforts_6801742_4.html",
+     "beteiligt": false,
+     "titel": "The downward spiral of Friedrich Merz, a historically unpopular German chancellor",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/12/the-downward-spiral-of-friedrich-merz-a-historically-unpopular-german-chancellor_6801811_4.html",
      "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
     }
@@ -537,88 +359,6 @@
   }
  ],
  "verbindungen": [
-  {
-   "name": "Friedrich Merz",
-   "wikidata": "https://www.wikidata.org/wiki/Q566257",
-   "beschreibung": "German politician, Chancellor of the Federal Republic of Germany",
-   "verbindungen": [
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "1998"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Europäischen Parlaments",
-     "link": "https://www.wikidata.org/wiki/Q27169",
-     "beendet": "1994"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Vorsitzender der CDU/CSU-Bundestagsfraktion",
-     "link": "https://www.wikidata.org/wiki/Q58908504",
-     "beendet": "2002"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "2009"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "2005"
-    },
-    {
-     "eigenschaft": "Partei",
-     "wert": "Christlich Demokratische Union Deutschlands",
-     "link": "https://www.wikidata.org/wiki/Q49762",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "BlackRock",
-     "link": "https://www.wikidata.org/wiki/Q219635",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Verband der Chemischen Industrie",
-     "link": "https://www.wikidata.org/wiki/Q2513764",
-     "beendet": "1989"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Mayer Brown",
-     "link": "https://www.wikidata.org/wiki/Q6797057",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Atlantik-Brücke",
-     "link": "https://www.wikidata.org/wiki/Q756504",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Trilaterale Kommission",
-     "link": "https://www.wikidata.org/wiki/Q218868",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "Friedrich Merz laments the AfD’s shocking victory in Germany – but his party enabled it | Jörg Lau"
-   ]
-  },
   {
    "name": "Ulrich Siegmund",
    "wikidata": "https://www.wikidata.org/wiki/Q23565989",
@@ -660,142 +400,6 @@
    ]
   },
   {
-   "name": "Manuela Schwesig",
-   "wikidata": "https://www.wikidata.org/wiki/Q72845",
-   "beschreibung": "German politician (SPD), Minister President of Mecklenburg-Vorpommern",
-   "verbindungen": [
-    {
-     "eigenschaft": "Amt",
-     "wert": "Bundesministerin für Bildung, Familie, Senioren, Frauen und Jugend",
-     "link": "https://www.wikidata.org/wiki/Q30543531",
-     "beendet": "2017"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Ministerpräsident Mecklenburg-Vorpommerns",
-     "link": "https://www.wikidata.org/wiki/Q14917672",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Parteivorsitzender",
-     "link": "https://www.wikidata.org/wiki/Q1553195",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Bundesrates",
-     "link": "https://www.wikidata.org/wiki/Q15835370",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Stellvertretendes Mitglied des Bundesrates in Deutschland",
-     "link": "https://www.wikidata.org/wiki/Q109393999",
-     "beendet": "2013"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Vorsitzender",
-     "link": "https://www.wikidata.org/wiki/Q140686",
-     "beendet": "2022"
-    },
-    {
-     "eigenschaft": "Partei",
-     "wert": "Sozialdemokratische Partei Deutschlands",
-     "link": "https://www.wikidata.org/wiki/Q49768",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Finanzamt Frankfurt (Oder)",
-     "link": "https://www.wikidata.org/wiki/Q28841458",
-     "beendet": "2000"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Finanzamt Schwerin",
-     "link": "https://www.wikidata.org/wiki/Q28841532",
-     "beendet": "2002"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Finanzministerium des Landes Mecklenburg-Vorpommern",
-     "link": "https://www.wikidata.org/wiki/Q15809677",
-     "beendet": "2008"
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "SPD-Parteivorstand",
-     "link": "https://www.wikidata.org/wiki/Q27652416",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Der Kinderschutzbund",
-     "link": "https://www.wikidata.org/wiki/Q1205011",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "Los socialdemócratas alemanes nombran líder del partido a Manuela Schwesig"
-   ]
-  },
-  {
-   "name": "Jan Böhmermann",
-   "wikidata": "https://www.wikidata.org/wiki/Q1361675",
-   "beschreibung": "German journalist and television presenter",
-   "verbindungen": [
-    {
-     "eigenschaft": "Partei",
-     "wert": "Sozialdemokratische Partei Deutschlands",
-     "link": "https://www.wikidata.org/wiki/Q49768",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Radio Bremen",
-     "link": "https://www.wikidata.org/wiki/Q694837",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Westdeutscher Rundfunk",
-     "link": "https://www.wikidata.org/wiki/Q203453",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "ZDFneo",
-     "link": "https://www.wikidata.org/wiki/Q136012",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "EinsPlus",
-     "link": "https://www.wikidata.org/wiki/Q45845",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Fest & Flauschig",
-     "link": "https://www.wikidata.org/wiki/Q31836354",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Sanft & Sorgfältig",
-     "link": "https://www.wikidata.org/wiki/Q21051294",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "Jan Böhmermann darf jetzt Arbeitslose weiterbilden – in Alphabet Rülpsen und Sockenfalten"
-   ]
-  }
- ],
- "wikidata_cache": {
-  "Friedrich Merz": {
    "name": "Friedrich Merz",
    "wikidata": "https://www.wikidata.org/wiki/Q566257",
    "beschreibung": "German politician, Chancellor of the Federal Republic of Germany",
@@ -872,75 +476,13 @@
      "link": "https://www.wikidata.org/wiki/Q218868",
      "beendet": null
     }
+   ],
+   "themen": [
+    "The downward spiral of Friedrich Merz, a historically unpopular German chancellor"
    ]
-  },
-  "Ilse Aigner": {
-   "name": "Ilse Aigner",
-   "wikidata": "https://www.wikidata.org/wiki/Q153460",
-   "beschreibung": "German politician",
-   "verbindungen": [
-    {
-     "eigenschaft": "Amt",
-     "wert": "Bundesminister für Landwirtschaft, Ernährung und Heimat",
-     "link": "https://www.wikidata.org/wiki/Q30543319",
-     "beendet": "2013"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Bundesminister für Landwirtschaft, Ernährung und Heimat",
-     "link": "https://www.wikidata.org/wiki/Q30543319",
-     "beendet": "2009"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "2002"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Bayerischen Landtags",
-     "link": "https://www.wikidata.org/wiki/Q17586301",
-     "beendet": "1998"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Bayerischen Landtags",
-     "link": "https://www.wikidata.org/wiki/Q17586301",
-     "beendet": "2023"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Präsident des Bayerischen Landtags",
-     "link": "https://www.wikidata.org/wiki/Q15303400",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Partei",
-     "wert": "Christlich-Soziale Union in Bayern",
-     "link": "https://www.wikidata.org/wiki/Q49763",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Enquete-Kommission Zukunft des bürgerschaftlichen Engagements",
-     "link": "https://www.wikidata.org/wiki/Q19969620",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Kabinett Merkel I",
-     "link": "https://www.wikidata.org/wiki/Q315863",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Kabinett Merkel II",
-     "link": "https://www.wikidata.org/wiki/Q632985",
-     "beendet": null
-    }
-   ]
-  },
+  }
+ ],
+ "wikidata_cache": {
   "Eva Umlauf": {
    "name": "Eva Umlauf",
    "wikidata": "https://www.wikidata.org/wiki/Q20638981",
@@ -2142,6 +1684,21 @@
    ]
   },
   "Christian Democrats": {
+   "keine_treffer": true
+  },
+  "Zwei Kinder": {
+   "keine_treffer": true
+  },
+  "Tatverdächtige Mutter": {
+   "keine_treffer": true
+  },
+  "Tiroler Tageszeitung": {
+   "keine_treffer": true
+  },
+  "Aktuelle Nachrichten": {
+   "keine_treffer": true
+  },
+  "Vitamin Valley": {
    "keine_treffer": true
   }
  }
