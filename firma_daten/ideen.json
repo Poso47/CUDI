@@ -1,10 +1,298 @@
 {
- "erzeugt": "2026-12-13T20:01:48Z",
+ "erzeugt": "2026-12-14T22:52:02Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 46,
- "neu": 7,
+ "anzahl": 52,
+ "neu": 9,
  "ideen": [
+  {
+   "id": "idee-c0a0a995",
+   "bereich": "ranking",
+   "titel": "Die größten Auslegerbrücken der Welt",
+   "thema": "Größte Auslegerbrücken im direkten Längenvergleich",
+   "begruendung": "Die Quelle 'Liste der größten Auslegerbrücken' ist auf Platz 5 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-13 mit 32.904 Aufrufen gelistet.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 81.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "wikidata",
+   "hinweis": "Wikidata-Probe: 8+ Treffer",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Größte Auslegerbrücken im direkten Längenvergleich"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-14T22:51:01Z",
+   "plan": {
+    "klasse": "Q12280",
+    "eigenschaft": "P2043",
+    "reihenfolge": "desc"
+   },
+   "recherche": [
+    {
+     "text": "An der größten Wildbrücke der Welt wurde mehr als vier Jahre lang gebaut.",
+     "status": "einzeln",
+     "datum": "2026-12-01",
+     "quellen": [
+      {
+       "quelle": "nordbayern.de",
+       "url": "https://www.nordbayern.de/schlagzeilen/rettung-fur-pumas-weltgrosste-wildbrucke-wird-eroffnet-1.15377150",
+       "datum": "2026-12-01"
+      }
+     ]
+    },
+    {
+     "text": "Am 2. Dezember soll die nach Angaben der Bauherren größte Wildbrücke der Welt offiziell eröffnet werden.",
+     "status": "einzeln",
+     "datum": "2026-12-01",
+     "quellen": [
+      {
+       "quelle": "nordbayern.de",
+       "url": "https://www.nordbayern.de/schlagzeilen/rettung-fur-pumas-weltgrosste-wildbrucke-wird-eroffnet-1.15377150",
+       "datum": "2026-12-01"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-5d5430f2",
+   "bereich": "fakten",
+   "titel": "Das faszinierende Leben von Lee Majors",
+   "thema": "Hintergründe und Fakten zur bekannten Persönlichkeit Lee Majors",
+   "begruendung": "Lee Majors belegt Platz 1 der meistgelesenen Wikipedia-Seiten (de) und (en) am 2026-12-13 mit Hunderttausenden Aufrufen.",
+   "quelle": {
+    "name": "Lee Majors",
+    "typ": "trend",
+    "score": 99.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Hintergründe und Fakten zur bekannten Persönlichkeit Lee Majors",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-14T22:51:01Z",
+   "recherche": [
+    {
+     "text": "Lee Majors war ein US-Schauspieler, der vor allem mit der TV-Serie \"Der Sechs Millionen Dollar Mann\" weltberühmt wurde.",
+     "status": "einzeln",
+     "datum": "2026-12-14",
+     "quellen": [
+      {
+       "quelle": "newsflix.at",
+       "url": "https://www.newsflix.at/s/colt-seavers-ist-tot-warum-ihn-kinder-liebten-und-hollywood-ihn-hasste-120296302",
+       "datum": "2026-12-14"
+      }
+     ]
+    },
+    {
+     "text": "Kinder spielten den bionischen Helden nach, Actionfiguren verkauften sich massenhaft, und der Schauspieler Lee Majors wurde zum TV-Mythos der 1970er-Jahre.",
+     "status": "einzeln",
+     "datum": "2026-12-14",
+     "quellen": [
+      {
+       "quelle": "newsflix.at",
+       "url": "https://www.newsflix.at/s/colt-seavers-ist-tot-warum-ihn-kinder-liebten-und-hollywood-ihn-hasste-120296302",
+       "datum": "2026-12-14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-9ef68ac0",
+   "bereich": "fakten",
+   "titel": "Hintergründe zur Serie Ein Colt für alle Fälle",
+   "thema": "Spannende Fakten rund um den Serienklassiker Ein Colt für alle Fälle",
+   "begruendung": "Der Eintrag 'Ein Colt für alle Fälle' steht auf Platz 9 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-13 mit 29.047 Aufrufen.",
+   "quelle": {
+    "name": "Ein Colt für alle Fälle",
+    "typ": "trend",
+    "score": 72.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Spannende Fakten rund um den Serienklassiker Ein Colt für alle Fälle",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-14T22:51:01Z"
+  },
+  {
+   "id": "idee-a71fc3ea",
+   "bereich": "story",
+   "titel": "Wenn die Serie ganz anders läuft als gedacht",
+   "thema": "Eine Alltagsgeschichte über das Warten auf Antworten von alten Kollegen",
+   "begruendung": "Der Trend 'arabella stanton' beschreibt in den News, dass die Schauspielerin noch auf eine Kontaktaufnahme wartet, um über eine frühere Rolle zu sprechen.",
+   "quelle": {
+    "name": "arabella stanton",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Eine Alltagsgeschichte über das Warten auf Antworten von alten Kollegen",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-14T22:51:01Z"
+  },
+  {
+   "id": "idee-8b4f9735",
+   "bereich": "story",
+   "titel": "Der Wintereinbruch, der alles lahmlegt",
+   "thema": "Alltagsstimmung, wenn das Wetter die Uhren verrückt spielen lässt",
+   "begruendung": "Die Meldung zu 'ndr mecklenburg-vorpommern' thematisiert eine Kirche, die wegen Schnee am Zeiger die falsche Zeit anzeigt.",
+   "quelle": {
+    "name": "ndr mecklenburg-vorpommern",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Alltagsstimmung, wenn das Wetter die Uhren verrückt spielen lässt",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-14T22:51:01Z"
+  },
+  {
+   "id": "idee-b3851846",
+   "bereich": "erklaer",
+   "titel": "Wie eine Auslegerbrücke schwere Lasten trägt",
+   "thema": "Die Bauweise und Funktionsweise von großen Auslegerbrücken",
+   "begruendung": "Die 'Liste der größten Auslegerbrücken' verzeichnete am 2026-12-13 zehntausende Aufrufe auf Wikipedia.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 81.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Bauweise und Funktionsweise von großen Auslegerbrücken"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-14T22:51:01Z"
+  },
+  {
+   "id": "idee-3c98e6d8",
+   "bereich": "reportage",
+   "titel": "Ermittlungen nach Wasserleiche in Norddeutschland",
+   "thema": "Kriminalpolizei ermittelt nach grausigem Fund in Eutin",
+   "begruendung": "Die Meldung zu 'eutin' bei Google-Trends berichtet von einer Wasserleiche im See und laufenden Ermittlungen der Kriminalpolizei.",
+   "quelle": {
+    "name": "eutin",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Kriminalpolizei ermittelt nach grausigem Fund in Eutin",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-14T22:51:01Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-b3b5de59",
+   "bereich": "reportage",
+   "titel": "Expertengruppe fordert strengere Regeln bei Mietwucher",
+   "thema": "Neuregelung von Bußgeldern bei Mietwucher empfohlen",
+   "begruendung": "Der Trend 'mietwucher' verweist auf eine aktuelle Expertengruppe, die neue Bußgeld-Regelungen empfiehlt.",
+   "quelle": {
+    "name": "mietwucher",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Neuregelung von Bußgeldern bei Mietwucher empfohlen",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-14T22:51:01Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-23514012",
+   "bereich": "reportage",
+   "titel": "Uhrzeit-Chaos an der Wismarer Marienkirche",
+   "thema": "Schnee auf dem Zeiger sorgt für falsche Uhrzeit in Wismar",
+   "begruendung": "Die Trendmeldung zu 'ndr mecklenburg-vorpommern' berichtet von Schnee auf dem Zeiger der Wismarer Marienkirche.",
+   "quelle": {
+    "name": "ndr mecklenburg-vorpommern",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Schnee auf dem Zeiger sorgt für falsche Uhrzeit in Wismar",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-14T22:51:01Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-b9d26463",
    "bereich": "ranking",
@@ -1067,134 +1355,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-10T20:57:34Z"
-  },
-  {
-   "id": "idee-b1c64e0b",
-   "bereich": "reportage",
-   "titel": "Rückruf-Welle bei Ford",
-   "thema": "Fahrzeuge müssen wegen Brandgefahr in die Werkstatt",
-   "begruendung": "Das Thema taucht in den US-Trends auf und die Meldung wurde von Fox Business bestätigt.",
-   "quelle": {
-    "name": "ford fire risk vehicles recalled",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Fahrzeuge müssen wegen Brandgefahr in die Werkstatt",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-09T19:02:32Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "recherche": [
-    {
-     "text": "Der Rückruf betrifft 270.179 Escapes aus den Modelljahren 2020 bis 2022 und 433.973 Bronco Sports aus den Jahren 2021 bis 2024, alle mit Fords 1,5-Liter-Motor.",
-     "status": "widersprochen",
-     "datum": "2026-12-08",
-     "quellen": [
-      {
-       "quelle": "de.qz.com",
-       "url": "https://de.qz.com/how-ford-2026-recalls-led-to-another-engine-fire-notice",
-       "datum": "2026-12-08"
-      }
-     ]
-    },
-    {
-     "text": "Am 9. September 2026 listete die National Highway Traffic Safety Administration (NHTSA) vier neue Rückrufaktionen von Ford $F auf, die 225.471 Fahrzeuge betrafen.",
-     "status": "einzeln",
-     "datum": "2026-12-08",
-     "quellen": [
-      {
-       "quelle": "de.qz.com",
-       "url": "https://de.qz.com/how-ford-2026-recalls-led-to-another-engine-fire-notice",
-       "datum": "2026-12-08"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-e353162b",
-   "bereich": "reportage",
-   "titel": "Großfahndung nach Raubkatze",
-   "thema": "Eine Raubkatze in Indien hält Einsatzkräfte auf Trab",
-   "begruendung": "Die Meldung ist Teil der US-Trends und wird durch BBC-Berichte gestützt.",
-   "quelle": {
-    "name": "tiger",
-    "typ": "trend",
-    "score": 80.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine Raubkatze in Indien hält Einsatzkräfte auf Trab",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-09T19:02:32Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "recherche": [
-    {
-     "text": "Seitdem wurde er mehrfach gesichtet, zunächst noch innerhalb des 92 Hektar großen Geländes der Rettungsstation.",
-     "status": "einzeln",
-     "datum": "2026-12-09",
-     "quellen": [
-      {
-       "quelle": "faz.net",
-       "url": "https://www.faz.net/aktuell/gesellschaft/ungluecke/indien-sucht-entflohenen-tiger-kumar-accg-201758990.html",
-       "datum": "2026-12-09"
-      }
-     ]
-    },
-    {
-     "text": "Viele Menschen in Indien verfolgen seit Tagen die groß angelegte Suche nach einem aus einem Wildtiergehege entlaufenen Tiger.",
-     "status": "einzeln",
-     "datum": "2026-12-09",
-     "quellen": [
-      {
-       "quelle": "faz.net",
-       "url": "https://www.faz.net/aktuell/gesellschaft/ungluecke/indien-sucht-entflohenen-tiger-kumar-accg-201758990.html",
-       "datum": "2026-12-09"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-8a5043fe",
-   "bereich": "reportage",
-   "titel": "Umwege im internationalen Flugverkehr",
-   "thema": "Airlines fliegen wegen Konflikten erhebliche Extrakilometer",
-   "begruendung": "Die Nachricht ist laut Tagesschau von zwei Quellen bestätigt.",
-   "quelle": {
-    "name": "Airlines fliegen wegen Iran-Krieg 73 Millionen Kilometer Umweg",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Airlines fliegen wegen Konflikten erhebliche Extrakilometer",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-09T19:02:32Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-efa88a04",
