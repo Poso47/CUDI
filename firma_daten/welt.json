@@ -1,18 +1,68 @@
 {
- "erzeugt": "2026-12-14T14:36:39Z",
- "anzahl": 11,
- "nur_ausland": 0,
- "hinweise": [
-  "GDELT: keine Daten erhalten"
- ],
+ "erzeugt": "2026-12-15T14:14:16Z",
+ "anzahl": 15,
+ "nur_ausland": 1,
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "The rise of the far right in Germany – Kate Connolly and Philip Oltermann answer your questions",
+   "titel": "Far-right AfD leader to set up ‘remigration’ unit in Saxony-Anhalt – Europe live",
+   "kurz": "Ulrich Siegmund also says he plans to introduce a ‘mandatory work requirement’ for asylum seekers in German state Saxony-Anhalt’s far-right government moves to…",
+   "link": "https://www.theguardian.com/world/live/2026/dec/15/europe-live-afd-germany-eu-european-union-ukraine-russia-netherlands-latest-news-updates",
+   "sprache": "en",
+   "zeit": "2026-12-15T14:11:14Z",
+   "ausland_quellen": 2,
+   "laender": [
+    "Frankreich",
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Frankreich",
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Saxony-Anhalt’s far-right government moves to exit German public broadcaster",
+    "France 24 (Frankreich): Germany's first far-right premier since Nazi era to set up 'remigration' office"
+   ],
+   "staatsnah": [
+    "France 24"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Saxony-Anhalt’s far-right government moves to exit German public broadcaster",
+     "link": "https://www.theguardian.com/world/2026/dec/15/saxony-anhalts-far-right-government-moves-to-exit-german-public-broadcaster",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "France 24",
+     "land": "Frankreich",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Germany's first far-right premier since Nazi era to set up 'remigration' office",
+     "link": "https://www.france24.com/en/europe/20261215-germany-s-first-far-right-premier-since-nazi-era-to-set-up-remigration-office",
+     "eigentuemer": "staatlich (Frankreich)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The rise of the far right in Germany – Kate Connolly and Philip Oltermann are answering your questions",
    "kurz": "Can the AfD’s victory in Saxony-Anhalt be contained? Put your questions to our Berlin correspondent and European culture editor. Ask a question: log in or sign…",
    "link": "https://www.theguardian.com/community/live/2026/dec/14/the-rise-of-the-far-right-in-germany-kate-connolly-and-philip-oltermann-answer-your-questions",
    "sprache": "en",
-   "zeit": "2026-12-14T14:17:04Z",
+   "zeit": "2026-12-15T14:09:07Z",
    "ausland_quellen": 1,
    "laender": [
     "Großbritannien"
@@ -23,7 +73,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): The rise of the far right in Germany – Kate Connolly and Philip Oltermann answer your questions"
+    "Guardian Germany (Großbritannien): The rise of the far right in Germany – Kate Connolly and Philip Oltermann are answering your questions"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -37,9 +87,420 @@
      "land": "Großbritannien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "The rise of the far right in Germany – Kate Connolly and Philip Oltermann answer your questions",
+     "titel": "The rise of the far right in Germany – Kate Connolly and Philip Oltermann are answering your questions",
      "link": "https://www.theguardian.com/community/live/2026/dec/14/the-rise-of-the-far-right-in-germany-kate-connolly-and-philip-oltermann-answer-your-questions",
      "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "El PP descarta deportaciones masivas y el Gobierno carga contra Feijóo con palabras de Merz: “La remigración es limpieza étnica”",
+   "kurz": "La portavoz de los populares dice que serían devoluciones “voluntarias”, pero apoya los planes de envíos a Ruanda de otros países",
+   "link": "https://elpais.com/espana/elecciones-generales/2026-12-15/el-pp-afirma-que-la-remigracion-que-exige-vox-no-son-deportaciones-masivas.html",
+   "sprache": "es",
+   "zeit": "2026-12-15T13:31:02Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): El PP descarta deportaciones masivas y el Gobierno carga contra Feijóo con palabras de Merz: “La remigración es limpieza étnica”"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "El PP descarta deportaciones masivas y el Gobierno carga contra Feijóo con palabras de Merz: “La remigración es limpieza étnica”",
+     "link": "https://elpais.com/espana/elecciones-generales/2026-12-15/el-pp-afirma-que-la-remigracion-que-exige-vox-no-son-deportaciones-masivas.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Rapper Cro kündigt ein neues Album und zwei Open-Air-Gigs an",
+   "kurz": "Im kommenden Frühsommer wird ein neues Studioalbum veröffentlicht. Zudem sind zwei Shows am 9. Juli in Berlin und einen Tag später in Stuttgart geplant",
+   "link": "https://www.derstandard.at/story/3000000354340/rapper-cro-kuendigt-ein-neues-album-und-zwei-open-air-gigs-an?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-15T12:10:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Rapper Cro kündigt ein neues Album und zwei Open-Air-Gigs an"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Rapper Cro kündigt ein neues Album und zwei Open-Air-Gigs an",
+     "link": "https://www.derstandard.at/story/3000000354340/rapper-cro-kuendigt-ein-neues-album-und-zwei-open-air-gigs-an?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "‘Send them back’: how remigration entered the political mainstream - video",
+   "kurz": "Germany has just elected its first far-right state premier since the second world war, after Ulrich Siegmund campaigned on a policy of ‘remigration’. It calls…",
+   "link": "https://www.theguardian.com/news/video/2026/dec/15/send-them-back-how-remigration-entered-the-political-mainstream-video",
+   "sprache": "en",
+   "zeit": "2026-12-15T11:22:18Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): ‘Send them back’: how remigration entered the political mainstream - video"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "‘Send them back’: how remigration entered the political mainstream - video",
+     "link": "https://www.theguardian.com/news/video/2026/dec/15/send-them-back-how-remigration-entered-the-political-mainstream-video",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Lemme, los suplementos en forma de gominolas de Kourtney Kardashian, ya es un negocio multimillonario",
+   "kurz": "La plataforma alemana The Quality Group ha firmado un lucrativo acuerdo para adquirir la compañía de la mayor de las hermanas Kardashian, que mantendrá su…",
+   "link": "https://elpais.com/gente/2026-12-15/lemme-los-suplementos-en-forma-de-gominolas-de-kourtney-kardashian-ya-es-un-negocio-multimillonario.html",
+   "sprache": "es",
+   "zeit": "2026-12-15T10:25:24Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Lemme, los suplementos en forma de gominolas de Kourtney Kardashian, ya es un negocio multimillonario"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Lemme, los suplementos en forma de gominolas de Kourtney Kardashian, ya es un negocio multimillonario",
+     "link": "https://elpais.com/gente/2026-12-15/lemme-los-suplementos-en-forma-de-gominolas-de-kourtney-kardashian-ya-es-un-negocio-multimillonario.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "El final sobrio y decadente de ‘Babylon Berlin’ hace honor a su brillante uso de la historia como material dramático",
+   "kurz": "La fábula del doctor Caligari convertida en la siniestra realidad de Hitler. Esta joya alemana ha reconstruido en cinco temporadas de forma tan sugerente como…",
+   "link": "https://elpais.com/television/2026-12-15/el-final-sobrio-y-decadente-de-babylon-berlin-hace-honor-a-su-brillante-uso-de-la-historia-como-material-dramatico.html",
+   "sprache": "es",
+   "zeit": "2026-12-15T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): El final sobrio y decadente de ‘Babylon Berlin’ hace honor a su brillante uso de la historia como material dramático"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "El final sobrio y decadente de ‘Babylon Berlin’ hace honor a su brillante uso de la historia como material dramático",
+     "link": "https://elpais.com/television/2026-12-15/el-final-sobrio-y-decadente-de-babylon-berlin-hace-honor-a-su-brillante-uso-de-la-historia-como-material-dramatico.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "El sorprendente invento alemán de 1948 que permite conservar frutas y verduras sin necesidad de electricidad",
+   "kurz": "",
+   "link": "https://larepublica.pe:443/ciencia/2026/12/14/el-sorprendente-invento-aleman-de-1948-que-permite-conservar-frutas-y-verduras-sin-necesidad-de-electricidad-1083474",
+   "sprache": "es",
+   "zeit": "2026-12-15T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Peru"
+   ],
+   "laender_einig": [
+    "Peru"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "larepublica.pe (Peru): El sorprendente invento alemán de 1948 que permite conservar frutas y verduras sin necesidad de electricidad"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "larepublica.pe",
+     "land": "Peru",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "El sorprendente invento alemán de 1948 que permite conservar frutas y verduras sin necesidad de electricidad",
+     "link": "https://larepublica.pe:443/ciencia/2026/12/14/el-sorprendente-invento-aleman-de-1948-que-permite-conservar-frutas-y-verduras-sin-necesidad-de-electricidad-1083474",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Readout - Prime Minister Carney meets with Chancellor of Germany Friedrich Merz",
+   "kurz": "",
+   "link": "https://www.northernnews.ca/press-releases/pr-newswire/readout-prime-minister-carney-meets-with-chancellor-of-germany-friedrich-merz/",
+   "sprache": "en",
+   "zeit": "2026-12-15T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Canada"
+   ],
+   "laender_einig": [
+    "Canada"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "northernnews.ca (Canada): Readout - Prime Minister Carney meets with Chancellor of Germany Friedrich Merz"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "northernnews.ca",
+     "land": "Canada",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Readout - Prime Minister Carney meets with Chancellor of Germany Friedrich Merz",
+     "link": "https://www.northernnews.ca/press-releases/pr-newswire/readout-prime-minister-carney-meets-with-chancellor-of-germany-friedrich-merz/",
+     "eigentuemer": "gehört Postmedia Network und Chatham Asset Management",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "hallo deutschland ( Boulevardmagazin ): Dienstag , 15 . 12 ., 05 : 00 , ZDF",
+   "kurz": "",
+   "link": "https://www.tele.at/tv-programm/sendungen/151280/hallo-deutschland",
+   "sprache": "de",
+   "zeit": "2026-12-15T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Austria"
+   ],
+   "laender_einig": [
+    "Austria"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "tele.at (Austria): hallo deutschland ( Boulevardmagazin ): Dienstag , 15 . 12 ., 05 : 00 , ZDF"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "tele.at",
+     "land": "Austria",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "hallo deutschland ( Boulevardmagazin ): Dienstag , 15 . 12 ., 05 : 00 , ZDF",
+     "link": "https://www.tele.at/tv-programm/sendungen/151280/hallo-deutschland",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Merz attackiert Russland – aber streckt auch die Hand aus",
+   "kurz": "",
+   "link": "https://www.suedostschweiz.ch/schweiz-und-welt/merz-attackiert-russland-aber-streckt-auch-die-hand-aus-2-2269525",
+   "sprache": "de",
+   "zeit": "2026-12-15T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Switzerland"
+   ],
+   "laender_einig": [
+    "Switzerland"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Russland"
+   ],
+   "zusammenfassung": [
+    "suedostschweiz.ch (Switzerland): Merz attackiert Russland – aber streckt auch die Hand aus"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "suedostschweiz.ch",
+     "land": "Switzerland",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Merz attackiert Russland – aber streckt auch die Hand aus",
+     "link": "https://www.suedostschweiz.ch/schweiz-und-welt/merz-attackiert-russland-aber-streckt-auch-die-hand-aus-2-2269525",
+     "eigentuemer": "gehört Somedia",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Xi says practical cooperation between China , Germany stems from mutual needs -- Beijing Review",
+   "kurz": "",
+   "link": "https://www.bjreview.com/World/202612/t20261214_800453831.html",
+   "sprache": "en",
+   "zeit": "2026-12-15T03:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "China"
+   ],
+   "laender_einig": [
+    "China"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
+   "zusammenfassung": [
+    "bjreview.com (China): Xi says practical cooperation between China , Germany stems from mutual needs -- Beijing Review"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "bjreview.com",
+     "land": "China",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Xi says practical cooperation between China , Germany stems from mutual needs -- Beijing Review",
+     "link": "https://www.bjreview.com/World/202612/t20261214_800453831.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Berechtigte Sorgen um Deutschland",
+   "kurz": "Die Wahl des AfD-Politikers Ulrich Siegmund in Sachsen-Anhalt weckt unweigerlich düstere Erinnerungen",
+   "link": "https://www.derstandard.at/story/3000000354096/berechtigte-sorgen-um-deutschland?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-14T14:46:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Berechtigte Sorgen um Deutschland"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Berechtigte Sorgen um Deutschland",
+     "link": "https://www.derstandard.at/story/3000000354096/berechtigte-sorgen-um-deutschland?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -84,154 +545,6 @@
    ]
   },
   {
-   "titel": "INTERAKTIV - Strom und Gas so teuer wie zuletzt Anfang 2023 – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
-   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-   "sprache": "de",
-   "zeit": "2026-12-14T10:35:17Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): INTERAKTIV - Strom und Gas so teuer wie zuletzt Anfang 2023 – die aktuellen Zahlen zur Energieversorgung in Deutschland"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "INTERAKTIV - Strom und Gas so teuer wie zuletzt Anfang 2023 – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "PM Modi meets German Chancellor Merz in Miami",
-   "kurz": "PM Modi and Friedrich Merz met on the sidelines of the G20 Leaders' Summit",
-   "link": "https://www.thehindu.com/news/international/pm-modi-meets-german-chancellor-merz-in-miami/article71811969.ece",
-   "sprache": "en",
-   "zeit": "2026-12-14T08:38:37+05:30",
-   "ausland_quellen": 1,
-   "laender": [
-    "Indien"
-   ],
-   "laender_einig": [
-    "Indien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "The Hindu (Indien): PM Modi meets German Chancellor Merz in Miami"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "The Hindu",
-     "land": "Indien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "PM Modi meets German Chancellor Merz in Miami",
-     "link": "https://www.thehindu.com/news/international/pm-modi-meets-german-chancellor-merz-in-miami/article71811969.ece",
-     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "El campo de exterminio nazi de Treblinka, epicentro de la guerra por la memoria del Holocausto en Polonia",
-   "kurz": "Acusaciones de blanqueamiento, cristianización, negacionismo y falta de ética empañan el complejo conmemorativo donde los alemanes asesinaron a 900.000 judíos",
-   "link": "https://elpais.com/internacional/2026-12-14/el-campo-de-exterminio-nazi-de-treblinka-epicentro-de-la-guerra-por-la-memoria-del-holocausto-en-polonia.html",
-   "sprache": "es",
-   "zeit": "2026-12-14T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): El campo de exterminio nazi de Treblinka, epicentro de la guerra por la memoria del Holocausto en Polonia"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "El campo de exterminio nazi de Treblinka, epicentro de la guerra por la memoria del Holocausto en Polonia",
-     "link": "https://elpais.com/internacional/2026-12-14/el-campo-de-exterminio-nazi-de-treblinka-epicentro-de-la-guerra-por-la-memoria-del-holocausto-en-polonia.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Alemania se prepara para sentenciar el ‘caso Wirecard’, el mayor juicio financiero de su historia",
-   "kurz": "La empresa llegó a deslumbrar a los inversores alemanes y resultó ser un inmenso fraude con un agujero de 2.000 millones que ningún filtro de control logró…",
-   "link": "https://elpais.com/economia/2026-12-14/alemania-se-prepara-para-sentenciar-el-caso-wirecard-el-mayor-juicio-financiero-de-su-historia.html",
-   "sprache": "es",
-   "zeit": "2026-12-14T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Alemania se prepara para sentenciar el ‘caso Wirecard’, el mayor juicio financiero de su historia"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Alemania se prepara para sentenciar el ‘caso Wirecard’, el mayor juicio financiero de su historia",
-     "link": "https://elpais.com/economia/2026-12-14/alemania-se-prepara-para-sentenciar-el-caso-wirecard-el-mayor-juicio-financiero-de-su-historia.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "El mapa de la expansión de los centros de datos en Europa: pueden consumir tanta energía como Alemania y emitir tantos gases como Bélgica",
    "kurz": "Una investigación en la que ha participado EL PAÍS revela las repercusiones climáticas de los planes de la UE para acelerar la construcción de estas…",
    "link": "https://elpais.com/tecnologia/2026-12-14/el-mapa-de-la-expansion-de-los-centros-de-datos-en-europa-pueden-consumir-tanta-energia-como-alemania-y-emitir-tantos-gases-como-belgica.html",
@@ -267,158 +580,6 @@
      "zaehlt_nicht": ""
     }
    ]
-  },
-  {
-   "titel": "‘Vitamin Valley’: the European firm taking a stand against Chinese dominance",
-   "kurz": "China dominates global vitamin production squeezing our European producers Are you buying vitamins in London, Paris or Berlin? Chances are what you will bring…",
-   "link": "https://www.theguardian.com/business/2026/dec/13/vitamin-valley-european-china-germany-switzerland-imports",
-   "sprache": "en",
-   "zeit": "2026-12-13T13:00:07Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Hongkong/China"
-   ],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): ‘Vitamin Valley’: the European firm taking a stand against Chinese dominance"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "‘Vitamin Valley’: the European firm taking a stand against Chinese dominance",
-     "link": "https://www.theguardian.com/business/2026/dec/13/vitamin-valley-european-china-germany-switzerland-imports",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "ÖBB starten mit neuem Fahrplan",
-   "kurz": "Zwischen Graz und Villach verkehren zusätzliche Interregiozüge. In Vorarlberg gibt es neue Verbindungen Richtung Schweiz und Deutschland. Tickets sind im…",
-   "link": "https://www.derstandard.at/story/3000000353935/214bb-starten-mit-neuem-fahrplan?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-13T10:20:28Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "Der Standard (Österreich): ÖBB starten mit neuem Fahrplan"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "ÖBB starten mit neuem Fahrplan",
-     "link": "https://www.derstandard.at/story/3000000353935/214bb-starten-mit-neuem-fahrplan?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ulrich Siegmund | A dent in the firewall",
-   "kurz": "For the first time since the fall of Adolf Hitler’s Nazi regime, a far-right party has formed a State government in Germany",
-   "link": "https://www.thehindu.com/news/international/ulrich-siegmund-a-dent-in-the-firewall/article71808740.ece",
-   "sprache": "en",
-   "zeit": "2026-12-13T09:19:14+05:30",
-   "ausland_quellen": 1,
-   "laender": [
-    "Indien"
-   ],
-   "laender_einig": [
-    "Indien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "The Hindu (Indien): Ulrich Siegmund | A dent in the firewall"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "The Hindu",
-     "land": "Indien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Ulrich Siegmund | A dent in the firewall",
-     "link": "https://www.thehindu.com/news/international/ulrich-siegmund-a-dent-in-the-firewall/article71808740.ece",
-     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited its rise to power",
-   "kurz": "While most of Europe’s far-right parties have enforced messaging around cultural difference rather than racial purity, Germany’s ascendant Alternative für…",
-   "link": "https://www.theguardian.com/news/2026/dec/13/saying-the-quiet-bit-out-loud-afds-blood-and-soil-outbursts-have-not-inhibited-its-rise-to-power",
-   "sprache": "en",
-   "zeit": "2026-12-13T06:00:11Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited its rise to power"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Saying the quiet bit out loud: AfD’s blood-and-soil outbursts have not inhibited its rise to power",
-     "link": "https://www.theguardian.com/news/2026/dec/13/saying-the-quiet-bit-out-loud-afds-blood-and-soil-outbursts-have-not-inhibited-its-rise-to-power",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
   }
  ],
  "verbindungen": [
@@ -435,69 +596,93 @@
     }
    ],
    "themen": [
-    "The rise of the far right in Germany – Kate Connolly and Philip Oltermann answer your questions"
+    "The rise of the far right in Germany – Kate Connolly and Philip Oltermann are answering your questions"
    ]
   },
   {
-   "name": "Ulrich Siegmund",
-   "wikidata": "https://www.wikidata.org/wiki/Q23565989",
-   "beschreibung": "German politician",
+   "name": "Friedrich Merz",
+   "wikidata": "https://www.wikidata.org/wiki/Q566257",
+   "beschreibung": "German politician, Chancellor of the Federal Republic of Germany",
    "verbindungen": [
     {
      "eigenschaft": "Amt",
-     "wert": "Mitglied des Landtages Sachsen-Anhalt",
-     "link": "https://www.wikidata.org/wiki/Q18559580",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "1998"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Europäischen Parlaments",
+     "link": "https://www.wikidata.org/wiki/Q27169",
+     "beendet": "1994"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Vorsitzender der CDU/CSU-Bundestagsfraktion",
+     "link": "https://www.wikidata.org/wiki/Q58908504",
+     "beendet": "2002"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
      "beendet": null
     },
     {
      "eigenschaft": "Amt",
-     "wert": "Mitglied des Kreistages",
-     "link": "https://www.wikidata.org/wiki/Q108563985",
-     "beendet": null
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2009"
     },
     {
      "eigenschaft": "Amt",
-     "wert": "Ministerpräsident Sachsen-Anhalts",
-     "link": "https://www.wikidata.org/wiki/Q30968305",
-     "beendet": null
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2005"
     },
     {
      "eigenschaft": "Partei",
      "wert": "Christlich Demokratische Union Deutschlands",
      "link": "https://www.wikidata.org/wiki/Q49762",
-     "beendet": "2014"
+     "beendet": null
     },
     {
-     "eigenschaft": "Partei",
-     "wert": "Alternative für Deutschland",
-     "link": "https://www.wikidata.org/wiki/Q6721203",
+     "eigenschaft": "Arbeitgeber",
+     "wert": "BlackRock",
+     "link": "https://www.wikidata.org/wiki/Q219635",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Verband der Chemischen Industrie",
+     "link": "https://www.wikidata.org/wiki/Q2513764",
+     "beendet": "1989"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Mayer Brown",
+     "link": "https://www.wikidata.org/wiki/Q6797057",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Atlantik-Brücke",
+     "link": "https://www.wikidata.org/wiki/Q756504",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Trilaterale Kommission",
+     "link": "https://www.wikidata.org/wiki/Q218868",
      "beendet": null
     }
    ],
    "themen": [
-    "Ulrich Siegmund | A dent in the firewall"
+    "Readout - Prime Minister Carney meets with Chancellor of Germany Friedrich Merz"
    ]
   }
  ],
  "wikidata_cache": {
-  "Sindhudesh Global": {
-   "keine_treffer": true
-  },
-  "Global Conference": {
-   "keine_treffer": true
-  },
-  "International Anti": {
-   "keine_treffer": true
-  },
-  "Colonial Alliance": {
-   "keine_treffer": true
-  },
-  "Hells Angels": {
-   "name": "Hells Angels",
-   "wikidata": "https://www.wikidata.org/wiki/Q1603062",
-   "beschreibung": "German chapter of the Hells Angels",
-   "verbindungen": []
-  },
   "Javier Milei": {
    "keine_treffer": true
   },
@@ -1707,6 +1892,97 @@
      "beendet": null
     }
    ]
+  },
+  "Rapper Cro": {
+   "keine_treffer": true
+  },
+  "Kourtney Kardashian": {
+   "keine_treffer": true
+  },
+  "Friedrich Merz": {
+   "name": "Friedrich Merz",
+   "wikidata": "https://www.wikidata.org/wiki/Q566257",
+   "beschreibung": "German politician, Chancellor of the Federal Republic of Germany",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "1998"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Europäischen Parlaments",
+     "link": "https://www.wikidata.org/wiki/Q27169",
+     "beendet": "1994"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Vorsitzender der CDU/CSU-Bundestagsfraktion",
+     "link": "https://www.wikidata.org/wiki/Q58908504",
+     "beendet": "2002"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2009"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2005"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Christlich Demokratische Union Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49762",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "BlackRock",
+     "link": "https://www.wikidata.org/wiki/Q219635",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Verband der Chemischen Industrie",
+     "link": "https://www.wikidata.org/wiki/Q2513764",
+     "beendet": "1989"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Mayer Brown",
+     "link": "https://www.wikidata.org/wiki/Q6797057",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Atlantik-Brücke",
+     "link": "https://www.wikidata.org/wiki/Q756504",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Trilaterale Kommission",
+     "link": "https://www.wikidata.org/wiki/Q218868",
+     "beendet": null
+    }
+   ]
+  },
+  "Beijing Review": {
+   "keine_treffer": true
+  },
+  "Berechtigte Sorgen": {
+   "keine_treffer": true
   }
  }
 }
