@@ -1,78 +1,47 @@
 {
- "erzeugt": "2026-12-14T05:52:16Z",
+ "erzeugt": "2026-12-15T02:32:41Z",
  "anzahl": 60,
- "bestaetigt": 9,
+ "bestaetigt": 14,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
-   "titel": "Canada's former Prime Minister Paul Martin dies aged 88",
-   "kurz": "Prime Minister Mark Carney said Martin \"was devoted to his country and leaves an extraordinary legacy of public service\".",
-   "link": "https://www.bbc.co.uk/news/articles/cwj3kdx61ln8o?at_medium=RSS&at_campaign=rss",
+   "titel": "In the absence of answers, rumours swirl over deadly Serbian explosion",
+   "kurz": "Human error, mechanical failure or state-sponsored sabotage – whatever the story of Prva Iskra may be, it is a defining one.",
+   "link": "https://www.bbc.co.uk/news/articles/cm702ly4n49eo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-14T02:54:00Z",
+   "zeit": "2026-12-14T17:55:28Z",
    "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
+   "n_quellen": 4,
+   "unabhaengig_n": 4,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Canada's former Prime Minister Paul Martin dies aged 88",
-     "link": "https://www.bbc.co.uk/news/articles/cwj3kdx61ln8o?at_medium=RSS&at_campaign=rss",
+     "titel": "In the absence of answers, rumours swirl over deadly Serbian explosion",
+     "link": "https://www.bbc.co.uk/news/articles/cm702ly4n49eo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Former Canadian Prime Minister Paul Martin dies at 88",
-     "link": "https://www.dw.com/en/former-canadian-prime-minister-paul-martin-dies-at-88/a-80214602?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "Canadian prime minister Mark Carney announces the establishment of Canada 's first foreign intelligence service , expanding the Canadian…",
-     "link": "https://www.afp.com/en/canada-launch-foreign-intel-service-carney-says",
-     "eigentuemer": "gehört Agence France-Presse",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Serbian prosecutors probe deadly blast at explosives factory",
-   "kurz": "As Serbia begins three days of mourning for victims, criminal prosecutors are looking for causes of Saturday's disaster. Possible sabotage cannot be ruled out…",
-   "link": "https://www.dw.com/en/serbian-prosecutors-probe-deadly-blast-at-explosives-factory/a-80211425?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-13T19:29:00Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
      "titel": "Serbian prosecutors probe deadly blast at explosives factory",
      "link": "https://www.dw.com/en/serbian-prosecutors-probe-deadly-blast-at-explosives-factory/a-80211425?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
+     "gruppe": 1,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Wikipedia · AFP via Channels TV",
-     "titel": "Serbia begins three days of national mourning for the victims of the explosions at the Prva Iskra munitions factory .",
+     "titel": "Serbia begins three days of national mourning for the victims of the explosions at the Prva Iskra munitions factory in Barič , Belgrade .",
      "link": "https://www.channelstv.com/2026/12/13/serbia-holds-national-mourning-after-factory-blasts-kill-11-injure-nearly-1800/",
      "eigentuemer": "gehört John Momoh und Channels TV",
-     "gruppe": 1,
+     "gruppe": 2,
      "zaehlt_nicht": ""
     },
     {
@@ -80,111 +49,59 @@
      "titel": "A series of explosions at the Prva Iskra munitions factory in Barič , Belgrade , Serbia , kills at least 11 people, wounds over 1,600…",
      "link": "https://apnews.com/article/serbia-explosion-arms-factory-baric-e6940789caa2282d1989085cf315694d",
      "eigentuemer": "gehört The Associated Press",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "At least 61 people are killed, 121 others are injured, and 44 are reportedly trapped after a M ww 5.4 earthquake strikes Xiji County …",
+   "kurz": "At least 61 people are killed, 121 others are injured, and 44 are reportedly trapped after a M ww 5.4 earthquake strikes Xiji County , Ningxia , China .",
+   "link": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
+   "quelle": "Wikipedia · Reuters",
+   "sprache": "en",
+   "zeit": "",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "2news.com"
+   ],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "At least 61 people are killed, 121 others are injured, and 44 are reportedly trapped after a M ww 5.4 earthquake strikes Xiji County …",
+     "link": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · KVTN",
+     "titel": "At least nine people are injured when a 14-vehicle collision causes a fire in the Carlin Tunnel in Elko County , Nevada , United States …",
+     "link": "https://www.2news.com/news/local/gov-lombardo-declares-state-of-emergency-after-carlin-tunnel-crash-westbound-80-reopens/article_1699c5fa-df15-427d-ac59-b6c267f8473b.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "A neo-Nazi opens fire at an Islamic center in Milwaukee , Wisconsin , United States , killing a 21-year-old man and injuring another…",
+     "link": "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre",
+     "eigentuemer": "staatlich (Katar)",
      "gruppe": 2,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Erwartungen an den G20-Gipfel unter US-Führung",
-   "kurz": "Erwartungen an den G20-Gipfel unter US-Führung",
-   "link": "https://www.tagesschau.de/video/video-1700724.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-14T05:52:32+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Erwartungen an den G20-Gipfel unter US-Führung",
-     "link": "https://www.tagesschau.de/video/video-1700724.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "G20-Gipfel ist eine Provokation für Merz",
-     "link": "https://www.dw.com/de/g20-gipfel-ist-eine-provokation-für-merz/a-80199323?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Schweres Busunglück auf A24",
-   "kurz": "Schweres Busunglück auf A24",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1700666.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-13T20:16:18+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Schweres Busunglück auf A24",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1700666.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Zwei Tote bei Busunglück auf A24 in Norddeutschland",
-     "link": "https://www.dw.com/de/zwei-tote-bei-busunglück-auf-a24-in-norddeutschland/a-80212332?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Pope Leo XIV appoints 7 new cardinals in first papal picks",
-   "kurz": "The group of new cardinals include the archbishops of New York, Paris and London. The appointments mark the first expansion of the College of Cardinals under…",
-   "link": "https://www.dw.com/en/pope-leo-xiv-appoints-7-new-cardinals-in-first-papal-picks/a-80212320?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-13T13:24:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Pope Leo XIV appoints 7 new cardinals in first papal picks",
-     "link": "https://www.dw.com/en/pope-leo-xiv-appoints-7-new-cardinals-in-first-papal-picks/a-80212320?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "New York Archbishop named among Pope Leo's first new cardinals",
-     "link": "https://www.npr.org/2026/12/13/nx-s1-6077452/new-york-archbishop-named-among-pope-leos-first-new-cardinals",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Belgium's prime minister resigns after failed budget negotiations",
-   "kurz": "Bart De Wever quits after months of failed negotiations over the country's budget.",
-   "link": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss",
+   "titel": "Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'",
+   "kurz": "Speaking to the gathering of world leaders by video link, Putin also blasts Western sanctions against Russia.",
+   "link": "https://www.bbc.co.uk/news/articles/cwe9kepe14mdo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-12T19:03:04Z",
+   "zeit": "2026-12-15T00:57:29Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -193,29 +110,29 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Belgium's prime minister resigns after failed budget negotiations",
-     "link": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss",
+     "titel": "Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'",
+     "link": "https://www.bbc.co.uk/news/articles/cwe9kepe14mdo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · AP",
-     "titel": "King Philippe accepts the resignation of Belgian prime minister Bart De Wever following budget negotiations failure. De Wever assumes a…",
-     "link": "https://apnews.com/article/belgium-prime-minister-resigns-budget-economy-7387c2c0395712eb8b83150719cc2684",
-     "eigentuemer": "gehört The Associated Press",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Germany news: Merz calls on Xi to help end Ukraine conflict",
+     "link": "https://www.dw.com/en/germany-news-merz-calls-on-xi-to-help-end-ukraine-conflict/live-80214903?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "A drone attack kills six soldiers and injures four others in Ábrego , Norte de Santander Department , Colombia . Separate attacks in…",
-   "kurz": "A drone attack kills six soldiers and injures four others in Ábrego , Norte de Santander Department , Colombia . Separate attacks in Bolívar and Nariño…",
-   "link": "https://www.afp.com/en/six-soldiers-killed-drone-attack-colombia-army",
-   "quelle": "Wikipedia · AFP",
-   "sprache": "en",
-   "zeit": "",
+   "titel": "G20-Gipfel in Miami: Opulenter Auftakt, umstrittene Tagesordnung",
+   "kurz": "Eine Gold-Statue und US-Kampfjets: US-Präsident Trump fährt beim G20-Treffen groß auf. Im Mittelpunkt steht vor allem China. Der Ukraine-Krieg ist nur am Rande…",
+   "link": "https://www.tagesschau.de/ausland/amerika/g20-gipfel-miami-auftakt-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T22:29:21+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -223,10 +140,103 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Wikipedia · AFP",
-     "titel": "A drone attack kills six soldiers and injures four others in Ábrego , Norte de Santander Department , Colombia . Separate attacks in…",
-     "link": "https://www.afp.com/en/six-soldiers-killed-drone-attack-colombia-army",
-     "eigentuemer": "gehört Agence France-Presse",
+     "quelle": "Tagesschau",
+     "titel": "US-Präsident Trump lädt zum G20-Gipfel nach Miami: Russlands Präsident Putin nur per Video zugeschaltet",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1701246.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "News kompakt: US-Präsident Donald Trump lädt zu G20-Treffen",
+     "link": "https://www.dw.com/de/news-kompakt-us-präsident-donald-trump-lädt-zu-g20-treffen/a-80214881?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Diplomacy and Trump branding collide at G20 summit",
+   "kurz": "The annual G20 Summit is taking place at the US president’s South Florida golf resort, Trump National Doral Miami.",
+   "link": "https://www.bbc.co.uk/news/videos/c9143dddyrlno?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-14T21:38:18Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Diplomacy and Trump branding collide at G20 summit",
+     "link": "https://www.bbc.co.uk/news/videos/c9143dddyrlno?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Trump's Florida G20 summit begins Monday with some notable absences",
+     "link": "https://www.npr.org/2026/12/14/nx-s1-6073806/trump-g20-global-summit",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Brazil: Indigenous Amazonian leader Raoni Metuktire dies",
+   "kurz": "The Amazonian leader resisted deforestation and encroachment on Indigenous lands, violently at times. Environmentalists, filmmakers and pop stars like Sting…",
+   "link": "https://www.dw.com/en/brazil-indigenous-amazonian-leader-raoni-metuktire-dies/a-80224308?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-14T21:34:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Brazil: Indigenous Amazonian leader Raoni Metuktire dies",
+     "link": "https://www.dw.com/en/brazil-indigenous-amazonian-leader-raoni-metuktire-dies/a-80224308?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
+     "link": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "At least 13 killed in armed attack in Colombia, president says",
+   "kurz": "No group has claimed responsibility for the shooting - the latest in a wave of separate attacks across the country.",
+   "link": "https://www.bbc.co.uk/news/articles/cjy5xz7y7y0do?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-14T18:16:02Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "At least 13 killed in armed attack in Colombia, president says",
+     "link": "https://www.bbc.co.uk/news/articles/cjy5xz7y7y0do?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
@@ -235,6 +245,192 @@
      "titel": "One person is killed and another injured in an attempted drone attack on the helicopter of Colombian president Abelardo de la Espriella in…",
      "link": "https://www.reuters.com/world/americas/colombia-president-says-he-was-target-attack-which-killed-one-person-2026-12-09",
      "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nigeria is world's second-deadliest conflict nation after Ukraine - report",
+   "kurz": "Violence has also raised concerns ahead of the January 2027 presidential election.",
+   "link": "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-14T18:06:30Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Nigeria is world's second-deadliest conflict nation after Ukraine - report",
+     "link": "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Nigeria records over 15,000 conflict deaths, only Ukraine more",
+     "link": "https://www.dw.com/en/nigeria-records-over-15-000-conflict-deaths-only-ukraine-more/a-80218668?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Russia confirms Christmas and New Year ceasefires in Ukraine",
+   "kurz": "If the December and January ceasefires are observed, Ukraine will have a total of six days of respite.",
+   "link": "https://www.bbc.co.uk/news/articles/ckq6e3jy6gv5o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-14T16:26:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Russia confirms Christmas and New Year ceasefires in Ukraine",
+     "link": "https://www.bbc.co.uk/news/articles/ckq6e3jy6gv5o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Russia confirms three Christmas and New Year ceasefires in Ukraine",
+     "link": "https://www.dw.com/en/russia-confirms-three-christmas-and-new-year-ceasefires-in-ukraine/a-80222328?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
+   "kurz": "Dozens are believed to be trapped as the quake in Gansu collapsed buildings and homes.",
+   "link": "https://www.bbc.co.uk/news/articles/c6p9d30727jro?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-14T15:03:43Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
+     "link": "https://www.bbc.co.uk/news/articles/c6p9d30727jro?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Strong earthquake in northwest China kills at least 62 as rescuers largely complete their search",
+     "link": "https://www.npr.org/2026/12/14/nx-s1-6077987/earthquake-northwest-china",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ecuador ruft wegen El Niño Notstand aus",
+   "kurz": "Starkregen, Erdrutsche und etliche Tote: In Ecuador sind die Folgen von El Niño besonders dramatisch. Um den Menschen im Land schneller helfen zu können, hat…",
+   "link": "https://www.tagesschau.de/ausland/ecuador-notstand-el-nino-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T13:58:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Ecuador ruft wegen El Niño Notstand aus",
+     "link": "https://www.tagesschau.de/ausland/ecuador-notstand-el-nino-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Ecuador ruft wegen El Niño den nationalen Notstand aus",
+     "link": "https://www.dw.com/de/ecuador-ruft-wegen-el-niño-den-nationalen-notstand-aus/a-80220552?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Race to find survivors as dozens feared trapped in India coal mine",
+   "kurz": "More than 50 workers are feared trapped underground after an explosion at a coal mine in West Bengal.",
+   "link": "https://www.bbc.co.uk/news/articles/c32l5875vrpqo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-14T10:06:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Race to find survivors as dozens feared trapped in India coal mine",
+     "link": "https://www.bbc.co.uk/news/articles/c32l5875vrpqo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Dozens feared trapped after deadly coal mine explosion in India",
+     "link": "https://www.dw.com/en/dozens-feared-trapped-after-deadly-coal-mine-explosion-in-india/a-80217375?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Former Canadian Prime Minister Paul Martin dies at 88",
+   "kurz": "Paul Martin, who was one of Canada's most important finance ministers, has died at the age of 88. Martin helped establish the Group of 20 (G20) forum in 1999.",
+   "link": "https://www.dw.com/en/former-canadian-prime-minister-paul-martin-dies-at-88/a-80214602?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-14T02:54:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Former Canadian Prime Minister Paul Martin dies at 88",
+     "link": "https://www.dw.com/en/former-canadian-prime-minister-paul-martin-dies-at-88/a-80214602?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AFP",
+     "titel": "Canadian prime minister Mark Carney announces the establishment of Canada 's first foreign intelligence service , expanding the Canadian…",
+     "link": "https://www.afp.com/en/canada-launch-foreign-intel-service-carney-says",
+     "eigentuemer": "gehört Agence France-Presse",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -274,45 +470,12 @@
    ]
   },
   {
-   "titel": "At least nine people are injured when a 14-vehicle collision causes a fire in the Carlin Tunnel in Elko County , Nevada , United States …",
-   "kurz": "At least nine people are injured when a 14-vehicle collision causes a fire in the Carlin Tunnel in Elko County , Nevada , United States . State governor Joe…",
-   "link": "https://www.2news.com/news/local/gov-lombardo-declares-state-of-emergency-after-carlin-tunnel-crash-westbound-80-reopens/article_1699c5fa-df15-427d-ac59-b6c267f8473b.html",
-   "quelle": "Wikipedia · KVTN",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "2news.com"
-   ],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · KVTN",
-     "titel": "At least nine people are injured when a 14-vehicle collision causes a fire in the Carlin Tunnel in Elko County , Nevada , United States …",
-     "link": "https://www.2news.com/news/local/gov-lombardo-declares-state-of-emergency-after-carlin-tunnel-crash-westbound-80-reopens/article_1699c5fa-df15-427d-ac59-b6c267f8473b.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "A neo-Nazi opens fire at an Islamic center in Milwaukee , Wisconsin , United States , killing a 21-year-old man and injuring another…",
-     "link": "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre",
-     "eigentuemer": "staatlich (Katar)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zahl der Toten nach Erdbeben in China steigt",
-   "kurz": "Zahl der Toten nach Erdbeben in China steigt",
-   "link": "https://www.tagesschau.de/video/video-1700734.html",
+   "titel": "USA schließen milliardenschwere Handelsabkommen mit Indien und Vietnam",
+   "kurz": "Am Wochenende verkündeten Kanada und Indien überraschend ein Freihandelsabkommen. Nun ziehen die USA nach. Am Rande des G20-Gipfels verkündete US-Präsident…",
+   "link": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/handelsabkommen-usa-indien-vietnam-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-14T06:42:24+01:00",
+   "zeit": "2026-12-15T02:58:05+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -321,8 +484,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Zahl der Toten nach Erdbeben in China steigt",
-     "link": "https://www.tagesschau.de/video/video-1700734.html",
+     "titel": "USA schließen milliardenschwere Handelsabkommen mit Indien und Vietnam",
+     "link": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/handelsabkommen-usa-indien-vietnam-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -330,12 +493,12 @@
    ]
   },
   {
-   "titel": "2026 ist ein Rekordjahr für Fusionen und Übernahmen",
-   "kurz": "2026 ist ein Rekordjahr für Fusionen und Übernahmen. Bevorzugtes Ziel: deutsche Unternehmen. Steckt dahinter eine Chance, oder droht der Ausverkauf von…",
-   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/fusionen-uebernahmen-jpmorgan-rekordjahr-100.html",
+   "titel": "Merz attackiert russischen Außenminister Lawrow bei G20-Gipfel in Florida",
+   "kurz": "Eigentlich wollte US-Präsident Trump gar nicht so viel über den Krieg in der Ukraine sprechen. Doch beim G20-Gipfel zeigte sich deutlich, wie isoliert Moskau…",
+   "link": "https://www.tagesschau.de/ausland/amerika/g20-merz-attackiert-lawrow-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-14T06:28:52+01:00",
+   "zeit": "2026-12-15T02:42:16+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -344,31 +507,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "2026 ist ein Rekordjahr für Fusionen und Übernahmen",
-     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/fusionen-uebernahmen-jpmorgan-rekordjahr-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "11KM-Podcast: Spitzbergen - wo sich Russland und die NATO treffen",
-   "kurz": "Spitzbergen gehört zu Norwegen, aber Russland betreibt dort eine Bergbausiedlung. 11KM über einen Fleck Land weit im Norden, der ins Zentrum eines…",
-   "link": "https://www.tagesschau.de/multimedia/podcast/11km/podcast-11km-nato-russland-spitzbergen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-14T06:19:43+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "11KM-Podcast: Spitzbergen - wo sich Russland und die NATO treffen",
-     "link": "https://www.tagesschau.de/multimedia/podcast/11km/podcast-11km-nato-russland-spitzbergen-100.html",
+     "titel": "Merz attackiert russischen Außenminister Lawrow bei G20-Gipfel in Florida",
+     "link": "https://www.tagesschau.de/ausland/amerika/g20-merz-attackiert-lawrow-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -378,10 +518,10 @@
   {
    "titel": "tagesschau in 100 Sekunden",
    "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1700726.html",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1701276.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-14T06:05:32+01:00",
+   "zeit": "2026-12-15T02:13:04+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -391,7 +531,7 @@
     {
      "quelle": "Tagesschau",
      "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1700726.html",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1701276.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -399,35 +539,12 @@
    ]
   },
   {
-   "titel": "Why earthlings want new rules to keep companies from cluttering space",
-   "kurz": "As ever more satellites and debris clutter outer space, calls for stricter rules and regulations are growing. So what are companies and governments permitted…",
-   "link": "https://www.dw.com/en/why-earthlings-want-new-rules-to-keep-companies-from-cluttering-space/a-80195154?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-14T05:38:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Why earthlings want new rules to keep companies from cluttering space",
-     "link": "https://www.dw.com/en/why-earthlings-want-new-rules-to-keep-companies-from-cluttering-space/a-80195154?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "G20 in Miami - Trumps etwas anderer Gipfel",
-   "kurz": "In der Nähe von Miami beginnt heute der G20-Gipfel. US-Präsident Trump lädt in sein Golfresort Doral ein. Inhaltlich setzen die USA andere Schwerpunkte als die…",
-   "link": "https://www.tagesschau.de/ausland/amerika/usa-g20-gipfel-100.html",
+   "titel": "USA drohen Kuba erneut und bieten Führung Exil in der Türkei an",
+   "kurz": "Die USA drohen einem Bericht zufolge mit einer Intervention in Kuba und drängen zugleich die Spitze des sozialistischen Staates ins Exil. Davon lässt sich…",
+   "link": "https://www.tagesschau.de/ausland/amerika/usa-bieten-kubanischer-spitze-exil-an-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-14T05:28:04+01:00",
+   "zeit": "2026-12-15T01:55:31+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -436,8 +553,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "G20 in Miami - Trumps etwas anderer Gipfel",
-     "link": "https://www.tagesschau.de/ausland/amerika/usa-g20-gipfel-100.html",
+     "titel": "USA drohen Kuba erneut und bieten Führung Exil in der Türkei an",
+     "link": "https://www.tagesschau.de/ausland/amerika/usa-bieten-kubanischer-spitze-exil-an-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -445,58 +562,12 @@
    ]
   },
   {
-   "titel": "Organ donation: Why Germany excludes potential donors",
-   "kurz": "In Germany, organ donation is only possible if the patient is confirmed to have died a brain death. In cases of circulatory death, donation is prohibited. But…",
-   "link": "https://www.dw.com/en/organ-donation-why-germany-excludes-potential-donors/a-80210147?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-14T05:25:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Organ donation: Why Germany excludes potential donors",
-     "link": "https://www.dw.com/en/organ-donation-why-germany-excludes-potential-donors/a-80210147?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "G20: Wie viel kann der Gipfel bewirken?",
-   "kurz": "Handelsstreit und geopolitische Spannungen nehmen zu. Experten halten die G20 trotzdem für entscheidend, wenn es um die globale Zusammenarbeit geht.",
-   "link": "https://www.dw.com/de/g20-wie-viel-kann-der-gipfel-bewirken/a-80200878?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-14T05:16:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "G20: Wie viel kann der Gipfel bewirken?",
-     "link": "https://www.dw.com/de/g20-wie-viel-kann-der-gipfel-bewirken/a-80200878?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Erdbeben in China - Mindestens 39 Tote im Nordwesten des Landes",
-   "kurz": "Ein Beben hat den Nordwesten China erschüttert. Menschen starben, andere wurden unter Trümmern eingeschlossen. Schnee und Erdrutsche erschweren die…",
-   "link": "https://www.tagesschau.de/ausland/asien/china-erdbeben-tote-100.html",
+   "titel": "Prozessauftakt zu geplanten Anschlägen auf Synagogen in Köln und Malmö",
+   "kurz": "In der schwedischen Hauptstadt Stockholm beginnt heute ein Terrorprozess mit Verbindungen nach Deutschland. Der Angeklagte soll unter anderem Anschläge auf…",
+   "link": "https://www.tagesschau.de/ausland/prozessauftakt-geplante-anschlaege-koeln-malmoe-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-14T04:12:46+01:00",
+   "zeit": "2026-12-15T00:33:22+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -505,8 +576,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Erdbeben in China - Mindestens 39 Tote im Nordwesten des Landes",
-     "link": "https://www.tagesschau.de/ausland/asien/china-erdbeben-tote-100.html",
+     "titel": "Prozessauftakt zu geplanten Anschlägen auf Synagogen in Köln und Malmö",
+     "link": "https://www.tagesschau.de/ausland/prozessauftakt-geplante-anschlaege-koeln-malmoe-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -514,104 +585,12 @@
    ]
   },
   {
-   "titel": "G20-Treffen in Miami: Hoffnung auf Wachstum, Sorge vor Eskalation",
-   "kurz": "Die G20-Staaten wollen die schwache Weltkonjunktur ankurbeln. Doch China und die USA stehen in strategischem Wettbewerb. Das wachsende Misstrauen könnte beim…",
-   "link": "https://www.tagesschau.de/ausland/amerika/g20-miami-perspektive-china-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-14T03:25:18+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "G20-Treffen in Miami: Hoffnung auf Wachstum, Sorge vor Eskalation",
-     "link": "https://www.tagesschau.de/ausland/amerika/g20-miami-perspektive-china-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ringen um SPD-Vorsitz - Arbeitnehmerflügel will Heil als Co-Parteichef",
-   "kurz": "Ex-Arbeitsminister Heil hat seinen Hut für den SPD-Vorsitz in den Ring geworfen. Bisher hatte er dafür wenig Unterstützung. Nun bekommt er einflussreiche…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/spd-parteivorsitz-heil-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-14T03:08:56+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ringen um SPD-Vorsitz - Arbeitnehmerflügel will Heil als Co-Parteichef",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/spd-parteivorsitz-heil-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ausschreitungen im Libanon: Eine erbitterte Machtprobe",
-   "kurz": "Im Libanon herrscht derzeit Ausnahmezustand: Die Hisbollah führt auf den Straßen einen erbitterten Machtkampf gegen die Regierung. Die von Iran unterstützte…",
-   "link": "https://www.tagesschau.de/ausland/asien/libanon-hisbollah-machtkampf-ausschreitungen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-14T02:11:40+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ausschreitungen im Libanon: Eine erbitterte Machtprobe",
-     "link": "https://www.tagesschau.de/ausland/asien/libanon-hisbollah-machtkampf-ausschreitungen-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "World leaders prepare for G20 summit in Miami",
-   "kurz": "US President Donald Trump is hosting world leaders for the G20 summit in Miami. The agenda is to steer it as an economic summit, but the wars in Iran and…",
-   "link": "https://www.dw.com/en/world-leaders-prepare-for-g20-summit-in-miami/live-80214236?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-14T01:51:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Friedrich Merz has low expectations for Trump's G20-Summit in Miami",
-     "link": "https://www.dw.com/en/friedrich-merz-has-low-expectations-for-trump-s-g20-summit-in-miami/a-80204695?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Watch: Bondi surf lifesavers reflect on first anniversary of shooting",
-   "kurz": "The attack on 14 December 2025, which was Australia's worst mass shooting in almost three decades, killed 15 people. A 16th person died from her injuries last…",
-   "link": "https://www.bbc.co.uk/news/videos/cmq5vx3195lyo?at_medium=RSS&at_campaign=rss",
+   "titel": "How India became the world's 'protest capital'",
+   "kurz": "India recorded more protests than any country in 2026, driven by economic woes, political grievances and a new generation of activists.",
+   "link": "https://www.bbc.co.uk/news/articles/c90k6mnyd54yo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-14T01:45:17Z",
+   "zeit": "2026-12-15T00:31:52Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -620,8 +599,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Watch: Bondi surf lifesavers reflect on first anniversary of shooting",
-     "link": "https://www.bbc.co.uk/news/videos/cmq5vx3195lyo?at_medium=RSS&at_campaign=rss",
+     "titel": "How India became the world's 'protest capital'",
+     "link": "https://www.bbc.co.uk/news/articles/c90k6mnyd54yo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -629,12 +608,12 @@
    ]
   },
   {
-   "titel": "Burnham will call out Putin if he joins G20 via video",
-   "kurz": "The prime minister says he will demand an immediate ceasefire in Ukraine in any meeting with the Russian president.",
-   "link": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
+   "titel": "Will the Nvidia scandal help rival chip makers?",
+   "kurz": "With Nvidia's CEO caught in a scandal, can rival chip makers take a bite from its market share?",
+   "link": "https://www.bbc.co.uk/news/articles/cr8682j969d2o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-14T01:18:38Z",
+   "zeit": "2026-12-15T00:03:13Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -643,8 +622,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Burnham will call out Putin if he joins G20 via video",
-     "link": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
+     "titel": "Will the Nvidia scandal help rival chip makers?",
+     "link": "https://www.bbc.co.uk/news/articles/cr8682j969d2o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -652,12 +631,35 @@
    ]
   },
   {
-   "titel": "EU-Außenministertreffen planen neues Sanktionspaket",
-   "kurz": "Die EU will den wirtschaftlichen Druck auf Moskau langfristig aufrechterhalten. Dazu sind neue Sanktionen geplant. Das hätte auch Folgen für die Eishockey-WM…",
-   "link": "https://www.tagesschau.de/ausland/europa/eu-aussenminister-treffen-ukraine-102.html",
+   "titel": "Billionaire Warren Buffett leaves millions for longtime employees",
+   "kurz": "The legendary philanthropist's wife gets $100m and each of his three children will inherit $20m - less than 1% of his estimated wealth.",
+   "link": "https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-14T23:27:58Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Billionaire Warren Buffett leaves millions for longtime employees",
+     "link": "https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Systematische Aufarbeitung von Missständen in ungarischen Kinderheimen",
+   "kurz": "Systematische Aufarbeitung von Missständen in ungarischen Kinderheimen",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1701266.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-14T01:14:17+01:00",
+   "zeit": "2026-12-14T23:15:05+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -666,8 +668,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "EU-Außenministertreffen planen neues Sanktionspaket",
-     "link": "https://www.tagesschau.de/ausland/europa/eu-aussenminister-treffen-ukraine-102.html",
+     "titel": "Systematische Aufarbeitung von Missständen in ungarischen Kinderheimen",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1701266.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -675,12 +677,35 @@
    ]
   },
   {
-   "titel": "Freiburg siegt im Südwest-Duell bei Mainz",
-   "kurz": "Der SC Freiburg setzt sich am 13. Bundesliga-Spieltag souverän mit 4:1 beim 1. FSV Mainz 05 durch. Mann des Spiels auf Seiten der Breisgauer ist Stürmer Igor…",
-   "link": "https://www.sportschau.de/regional/swr/swr-abgezockter-sc-freiburg-siegt-im-suedwest-duell-beim-fsv-mainz-05-100.html",
+   "titel": "A schoolboy killed a girl, then was declared insane. Her mum is suing for answers",
+   "kurz": "Aapple Wong is now suing the boy, his parents, school officials and the Malaysian government.",
+   "link": "https://www.bbc.co.uk/news/articles/cme3dn9gezvwo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-14T23:08:01Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "A schoolboy killed a girl, then was declared insane. Her mum is suing for answers",
+     "link": "https://www.bbc.co.uk/news/articles/cme3dn9gezvwo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Brasilianischer indigener Umwelt- und Klimaaktivist Raoni Metuktire gestorben",
+   "kurz": "Brasilianischer indigener Umwelt- und Klimaaktivist Raoni Metuktire gestorben",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1701254.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-14T00:00:19+01:00",
+   "zeit": "2026-12-14T22:45:20+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -689,193 +714,124 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Freiburg siegt im Südwest-Duell bei Mainz",
-     "link": "https://www.sportschau.de/regional/swr/swr-abgezockter-sc-freiburg-siegt-im-suedwest-duell-beim-fsv-mainz-05-100.html",
+     "titel": "Indigenen-Anführer Raoni Metuktire: Der Hüter des Amazonas ist tot",
+     "link": "https://www.tagesschau.de/ausland/amerika/brasilien-metuktire-amazonas-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Erstes Musterungszentrum der Bundeswehr in Schwerin",
+   "kurz": "Erstes Musterungszentrum der Bundeswehr in Schwerin",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1701250.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T22:43:34+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wehrdienst: Erstes Musterungszentrum in Schwerin eröffnet",
+     "link": "https://www.tagesschau.de/inland/regional/mecklenburgvorpommern/wehrdienst-erstes-musterungszentrum-in-schwerin-eroeffnet,wehrdienst-162.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "EU-Sanktionspaket unter anderem gegen russische Sportler",
+   "kurz": "EU-Sanktionspaket unter anderem gegen russische Sportler",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1701252.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T22:40:10+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "EU-Sanktionspaket unter anderem gegen russische Sportler",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1701252.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Teenager pleads not guilty to murder of chef in New York subway attack",
+   "kurz": "Naizaya Gaddist will be tried as an adult in criminal court, while the other two suspects, aged 13 and 15, will face charges in family court.",
+   "link": "https://www.bbc.co.uk/news/articles/cjlyd4pxkg47o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-14T22:25:15Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Teenager pleads not guilty to murder of chef in New York subway attack",
+     "link": "https://www.bbc.co.uk/news/articles/cjlyd4pxkg47o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Morocco appoints first ambassador to Israel after Eisenkot becomes PM",
+   "kurz": "King Mohammed VI expresses hope that the new Israeli PM, who has Moroccan Jewish roots, would mend ties with the Arab world.",
+   "link": "https://www.bbc.co.uk/news/articles/c820q7g14q55o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-14T22:17:46Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Morocco appoints first ambassador to Israel after Eisenkot becomes PM",
+     "link": "https://www.bbc.co.uk/news/articles/c820q7g14q55o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Abschließende Landtagssitzungen: Erste Regierungerkärung, Haushaltssperre und die Zukunft des Rundfunks",
+   "kurz": "Am Dienstag und Mittwoch tritt der Landtag erstmal unter AfD-Ministerpräsident Ulrich Siegmund zusammen. Die Regierungsarbeit, die Haushaltsperre und die…",
+   "link": "https://www.mdr.de/nachrichten/sachsen-anhalt/landtagswahl/siegmund-regierungserklaerung-haushaltssperre-rundfunk,landtagswahl-100-tage-programm-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T21:55:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Abschließende Landtagssitzungen: Erste Regierungerkärung, Haushaltssperre und die Zukunft des Rundfunks",
+     "link": "https://www.mdr.de/nachrichten/sachsen-anhalt/landtagswahl/siegmund-regierungserklaerung-haushaltssperre-rundfunk,landtagswahl-100-tage-programm-100.html",
      "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Hoffenheims Hlozek bestraft verunsicherte Bayern",
-   "kurz": "Der ersatzgeschwächte FC Bayern ist derzeit ein Schatten seiner selbst. Bei der TSG Hoffenheim verloren die Münchner fahrlässig und verdient.",
-   "link": "https://www.sportschau.de/fussball/bundesliga/hoffenheims-hlozek-bestraft-verunsicherte-bayern,spielbericht-hoffenheim-bayern-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-14T00:00:18+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Hoffenheims Hlozek bestraft verunsicherte Bayern",
-     "link": "https://www.sportschau.de/fussball/bundesliga/hoffenheims-hlozek-bestraft-verunsicherte-bayern,spielbericht-hoffenheim-bayern-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Leverkusen präsentiert sich in Bremen als echter Titelkandidat",
-   "kurz": "\"Wenn die Bayern schwächeln, müssen wir da sein\" - dass diese oft genutzte Bundesliga-Weisheit in dieser Saison auf Bayer Leverkusen zutreffen könnte, zeigte…",
-   "link": "https://www.sportschau.de/fussball/bundesliga/leverkusen-praesentiert-sich-als-echter-titelkandidat,spielbericht-bremen-bayer-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-14T00:00:04+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Leverkusen präsentiert sich in Bremen als echter Titelkandidat",
-     "link": "https://www.sportschau.de/fussball/bundesliga/leverkusen-praesentiert-sich-als-echter-titelkandidat,spielbericht-bremen-bayer-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Should India's bank customers be worried about their money?",
-   "kurz": "Global attacks are fuelling customer fears, even as lenders strengthen safeguards.",
-   "link": "https://www.bbc.co.uk/news/articles/c6lym1534vj5o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-13T23:34:11Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Should India's bank customers be worried about their money?",
-     "link": "https://www.bbc.co.uk/news/articles/c6lym1534vj5o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Somali Airlines back in the sky after 35-year break",
-   "kurz": "Somalia's national carrier has returned to the skies, 35 years after stopping service due to civil war. Televised images showed three Somali Airlines planes…",
-   "link": "https://www.dw.com/en/somali-airlines-back-in-the-sky-after-35-year-break/a-80214189?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-13T23:29:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Somali Airlines back in the sky after 35-year break",
-     "link": "https://www.dw.com/en/somali-airlines-back-in-the-sky-after-35-year-break/a-80214189?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nach Explosions-Serie: Wie Serbien versucht, die Katastrophe zu bewältigen",
-   "kurz": "Nach Explosions-Serie: Wie Serbien versucht, die Katastrophe zu bewältigen",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1700696.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-13T23:23:41+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nach Explosions-Serie: Wie Serbien versucht, die Katastrophe zu bewältigen",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1700696.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Schnee und Glätte: Tote und viele Verletzte bei Busunfall",
-   "kurz": "Schnee und Glätte haben vor allem im Norden Deutschlands zu teils schweren Unfällen geführt. Bei einem Busunfall auf der A24 starben zwei Menschen, viele…",
-   "link": "https://www.tagesschau.de/inland/gesellschaft/schnee-unfaelle-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-13T21:12:30+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Schnee und Glätte: Tote und viele Verletzte bei Busunfall",
-     "link": "https://www.tagesschau.de/inland/gesellschaft/schnee-unfaelle-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Serbia explosion death toll rises to 14 as thousands still displaced",
-   "kurz": "The cause of the blast in Barič, which injured more than 1,700 people, remains unclear and officials have warned against speculation.",
-   "link": "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-13T20:59:41Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Serbia explosion death toll rises to 14 as thousands still displaced",
-     "link": "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Foreign Minister Lapid says Israel will reset international relations",
-   "kurz": "Israel's new government has begun reaching out to allies and neighbors in hopes of repairing relations damaged under the Netanyahu administration. The EU…",
-   "link": "https://www.dw.com/en/foreign-minister-lapid-says-israel-will-reset-international-relations/a-80213988?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-13T20:51:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Foreign Minister Lapid says Israel will reset international relations",
-     "link": "https://www.dw.com/en/foreign-minister-lapid-says-israel-will-reset-international-relations/a-80213988?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -883,11 +839,11 @@
   },
   {
    "titel": "tagesschau 20:00 Uhr",
-   "kurz": "Große Hilfsbereitschaft in Serbien nach Explosion in Rüstungsfabrik mit Toten und Verletzten, Proteste nach Machtwechsel in Israel, US-Präsident Trump lädt zum…",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1700672.html",
+   "kurz": "G20-Gipfel im Luxus-Golf-Ressort von US-Präsident Trump in Miami, EU beschließt weiteres Sanktionspaket gegen Russland, Neue israelische Regierung beschließt…",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1701214.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-13T20:46:03+01:00",
+   "zeit": "2026-12-14T20:46:04+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -897,8 +853,54 @@
     {
      "quelle": "Tagesschau",
      "titel": "tagesschau 20:00 Uhr",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1700672.html",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1701214.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Holocaust-Gedenkstätte Yad Vashem errichtet Zentrum in München",
+   "kurz": "Die Holocaust-Gedenkstätte Yad Vashem wird in München ihr erstes Bildungszentrum außerhalb Israels errichten. Es soll innerhalb von drei Jahren eröffnen und…",
+   "link": "https://www.tagesschau.de/inland/regional/bayern/muenchen-yad-vashem-zentrum-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T20:43:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Holocaust-Gedenkstätte Yad Vashem errichtet Zentrum in München",
+     "link": "https://www.tagesschau.de/inland/regional/bayern/muenchen-yad-vashem-zentrum-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Der Internationale Strafgerichtshof bekommt den Sacharow-Preis",
+   "kurz": "Das EU-Parlament würdigt den Internationalen Strafgerichtshof mit dem Sacharow-Preis. Die Auszeichnung erfolgt zu einer Zeit, in der US-Sanktionen die…",
+   "link": "https://www.dw.com/de/der-internationale-strafgerichtshof-bekommt-den-sacharow-preis/a-80218028?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-14T20:41:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Der Internationale Strafgerichtshof bekommt den Sacharow-Preis",
+     "link": "https://www.dw.com/de/der-internationale-strafgerichtshof-bekommt-den-sacharow-preis/a-80218028?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -907,10 +909,10 @@
   {
    "titel": "tagesschau mit Gebärdensprache",
    "kurz": "tagesschau mit Gebärdensprache",
-   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12422.html",
+   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12440.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-13T20:37:19+01:00",
+   "zeit": "2026-12-14T20:31:11+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -920,7 +922,7 @@
     {
      "quelle": "Tagesschau",
      "titel": "tagesschau mit Gebärdensprache",
-     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12422.html",
+     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12440.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -928,12 +930,12 @@
    ]
   },
   {
-   "titel": "SPD-Politiker werben für Städtetagspräsident Jung als Co-Parteichef",
-   "kurz": "SPD-Politiker werben für Städtetagspräsident Jung als Co-Parteichef",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1700658.html",
+   "titel": "Besonderes Naturschauspiel: Livestream zeigt Kegelrobben vor Helgoland",
+   "kurz": "Es ist ein außergewöhnliches Naturschauspiel: Jedes Jahr zwischen November und Januar kommen vor Deutschlands einziger Hochseeinsel Helgoland mehr als 1.000…",
+   "link": "https://www.ndr.de/fernsehen/kegelrobben-auf-helgoland-fuenf-tage-im-livestream-beobachten,robben-160.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-13T20:18:08+01:00",
+   "zeit": "2026-12-14T20:20:11+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -942,146 +944,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "SPD-Politiker werben für Städtetagspräsident Jung als Co-Parteichef",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1700658.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Neuer Fahrplan der Deutschen Bahn",
-   "kurz": "Neuer Fahrplan der Deutschen Bahn",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1700664.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-13T20:15:18+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Neuer Fahrplan der Deutschen Bahn",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1700664.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Tausende protestieren nach Netanjahu-Aufruf gegen neue israelische Regierung",
-   "kurz": "Tausende protestieren nach Netanjahu-Aufruf gegen neue israelische Regierung",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1700656.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-13T20:11:13+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Tausende protestieren nach Netanjahu-Aufruf gegen neue israelische Regierung",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1700656.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wie Chinas Eintritt in die WTO die Welt verändert hat",
-   "kurz": "Der Globalisierungsschock nach Pekings Beitritt zur Welthandelsorganisation (WTO) vor 25 Jahren ist immer noch zu spüren. Wer hat am meisten vom wachsenden…",
-   "link": "https://www.dw.com/de/wie-chinas-eintritt-in-die-wto-die-welt-verändert-hat/a-80212953?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-13T20:11:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Wie Chinas Eintritt in die WTO die Welt verändert hat",
-     "link": "https://www.dw.com/de/wie-chinas-eintritt-in-die-wto-die-welt-verändert-hat/a-80212953?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Journey drummer Deen Castronovo dies aged 62",
-   "kurz": "Days after announcing that he was stepping away from the US rock band, Castronovo experienced a medical emergency at an event in Arizona.",
-   "link": "https://www.bbc.co.uk/news/articles/c6n4ekm4j18vo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-13T20:10:42Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Journey drummer Deen Castronovo dies aged 62",
-     "link": "https://www.bbc.co.uk/news/articles/c6n4ekm4j18vo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Serbien verstärkt Sicherheitsvorkehrungen an Militäreinrichtungen",
-   "kurz": "Schock und Trauer nach der Explosion in einer Sprengstofffabrik in Serbien. Inzwischen wurden die Sicherheitsvorkehrungen für militärische und industrielle…",
-   "link": "https://www.tagesschau.de/ausland/europa/serbien-sicherheitsvorkehrungen-sprengstofffabrik-explosionen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-13T19:45:19+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Serbien verstärkt Sicherheitsvorkehrungen an Militäreinrichtungen",
-     "link": "https://www.tagesschau.de/ausland/europa/serbien-sicherheitsvorkehrungen-sprengstofffabrik-explosionen-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Deutschland ringt Frankreich im EM-Krimi nieder",
-   "kurz": "Die deutschen Handballerinnen haben ihre bislang größte Bewährungsprobe bei der Europameisterschaft gemeistert. Gegen Frankreich feierte das DHB-Team einen…",
-   "link": "https://www.sportschau.de/handball/frauen-em/deutschland-ringt-frankreich-im-em-krimi-nieder,spielbericht-frankreich-deutschland-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-13T19:42:25+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Deutschland ringt Frankreich im EM-Krimi nieder",
-     "link": "https://www.sportschau.de/handball/frauen-em/deutschland-ringt-frankreich-im-em-krimi-nieder,spielbericht-frankreich-deutschland-100.html",
+     "titel": "Besonderes Naturschauspiel: Livestream zeigt Kegelrobben vor Helgoland",
+     "link": "https://www.ndr.de/fernsehen/kegelrobben-auf-helgoland-fuenf-tage-im-livestream-beobachten,robben-160.html",
      "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1089,12 +953,81 @@
    ]
   },
   {
-   "titel": "Family of chef killed in NYC subway attack calls for unity as rallies honour him across US",
-   "kurz": "More than 100 rallies were held on Saturday in at least 84 cities as protesters demanded accountability for the killing of Liang Jie Cai, also known as Jacky.",
-   "link": "https://www.bbc.co.uk/news/articles/c9n70n1j32m6o?at_medium=RSS&at_campaign=rss",
+   "titel": "Europäische Zentralbank: Vögel bald auf Euro-Scheinen",
+   "kurz": "Basstölpel statt Beethoven: Die Europäische Zentralbank hat die Motivserie bekannt gegeben, die bald die Euro-Banknoten zieren soll. Zuvor hatten fast zehn…",
+   "link": "https://www.tagesschau.de/wirtschaft/eu-euro-banknoten-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T20:15:41+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Europäische Zentralbank: Vögel bald auf Euro-Scheinen",
+     "link": "https://www.tagesschau.de/wirtschaft/eu-euro-banknoten-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bilderstrecke: Die neuen Euro-Geldscheine mit Vögeln im Überblick",
+   "kurz": "Im Wettbewerb um das Design der dritten Euro-Banknotenserie hat sich der Entwurf des deutschen Ateliers Goppel-Toperngpong zum Thema \"Flüsse und Vögel\"…",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/euroscheine-dritte-serie-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T20:15:41+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bilderstrecke: Die neuen Euro-Geldscheine mit Vögeln im Überblick",
+     "link": "https://www.tagesschau.de/wirtschaft/finanzen/euroscheine-dritte-serie-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wohnungen an der Rigaer Straße 94 in Berlin sollen geräumt werden",
+   "kurz": "Seit Jahrzehnten beschäftigt das in Teilen besetzte Haus in Berlin die Eigentümer, Polizei und Gerichte. Am Dienstag sollen Wohnungen im Gebäude an der Rigaer…",
+   "link": "https://www.tagesschau.de/inland/regional/berlin/rigaer94-in-berlin-raeumung-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T20:11:22+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wohnungen an der Rigaer Straße 94 in Berlin sollen geräumt werden",
+     "link": "https://www.tagesschau.de/inland/regional/berlin/rigaer94-in-berlin-raeumung-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Some UK defence capabilities will soon be at lowest point, military chief warns",
+   "kurz": "Air Chief Marshall Sir Richard Knighton said there would be \"gaps\" as old equipment was retired and replacements were not ready to be deployed.",
+   "link": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-13T19:22:18Z",
+   "zeit": "2026-12-14T19:37:42Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1103,8 +1036,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Family of chef killed in NYC subway attack calls for unity as rallies honour him across US",
-     "link": "https://www.bbc.co.uk/news/articles/c9n70n1j32m6o?at_medium=RSS&at_campaign=rss",
+     "titel": "Some UK defence capabilities will soon be at lowest point, military chief warns",
+     "link": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1112,12 +1045,12 @@
    ]
   },
   {
-   "titel": "A year on from Bondi shooting, a divided Australia looks for hope",
-   "kurz": "Australia's image of itself - a harmonious, safe nation - remains shattered by the tragedy.",
-   "link": "https://www.bbc.co.uk/news/articles/c3dx1e4l99yno?at_medium=RSS&at_campaign=rss",
+   "titel": "Thousands dress up as Santa for annual Mexico City race",
+   "kurz": "Runners were joined by children and pets also dressed in costume for the eighth annual run that took place on Sunday.",
+   "link": "https://www.bbc.co.uk/news/videos/c5gm3rke4ywro?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-13T19:02:42Z",
+   "zeit": "2026-12-14T19:31:20Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1126,9 +1059,32 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "A year on from Bondi shooting, a divided Australia looks for hope",
-     "link": "https://www.bbc.co.uk/news/articles/c3dx1e4l99yno?at_medium=RSS&at_campaign=rss",
+     "titel": "Thousands dress up as Santa for annual Mexico City race",
+     "link": "https://www.bbc.co.uk/news/videos/c5gm3rke4ywro?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "ECB presents new euro banknotes",
+   "kurz": "The European Central Bank has unveiled the winning design for its future banknotes. The ECB says the new notes will be harder to counterfeit, more…",
+   "link": "https://www.dw.com/en/ecb-presents-new-euro-banknotes/a-80224077?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-14T19:24:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "ECB presents new euro banknotes",
+     "link": "https://www.dw.com/en/ecb-presents-new-euro-banknotes/a-80224077?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1136,11 +1092,11 @@
   },
   {
    "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Am Montag tagsüber verbreitet regnerisches Wetter. Im Nordosten Schnee oder Eisregen, auch im östlichen und im südöstlichen Bergland muss teilweise mit Schnee…",
+   "kurz": "Dienstag ist es oft wolkenverhangen oder neblig mit Regen oder Nieselregen im Norden und Nordosten. Vom Oberrhein bis ins Alpenvorland scheint oft die Sonne. 4…",
    "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-13T19:02:28+01:00",
+   "zeit": "2026-12-14T19:18:01+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1158,12 +1114,150 @@
    ]
   },
   {
-   "titel": "Israel's new foreign minister says suffering of Gazans is 'human tragedy'",
-   "kurz": "In his first major speech, Yair Lapid says the plight of Palestinians in the Strip \"contributed nothing to Israel's security\".",
-   "link": "https://www.bbc.co.uk/news/articles/c6p9d3n7981ro?at_medium=RSS&at_campaign=rss",
+   "titel": "Ungarn: Wie der Geheimdienst unter Viktor Orban Kritiker überwachte",
+   "kurz": "Ungarns Inlandsgeheimdienst überwachte Peter Magyar und zahlreiche andere Menschen offenbar ohne Rechtsgrundlage. Ein Untersuchungsbericht erhebt schwere…",
+   "link": "https://www.dw.com/de/ungarn-wie-der-geheimdienst-unter-viktor-orban-kritiker-überwachte/a-80217875?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-14T19:12:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Ungarn: Wie der Geheimdienst unter Viktor Orban Kritiker überwachte",
+     "link": "https://www.dw.com/de/ungarn-wie-der-geheimdienst-unter-viktor-orban-kritiker-überwachte/a-80217875?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Was sich im Mietrecht ändern soll - und was nicht",
+   "kurz": "Die Mietrechtskommission hat ihre Empfehlungen abgeliefert. Sowohl für Vermieter als auch für Mieter soll sich einiges ändern. Worauf sich die Expertengruppe…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/mieten-mietrecht-vorschlaege-expertenkommission-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T19:04:20+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Was sich im Mietrecht ändern soll - und was nicht",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/mieten-mietrecht-vorschlaege-expertenkommission-102.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nach Explosionen in Serbien: Große Hilfsbereitschaft, doch die Fragen bleiben",
+   "kurz": "Die Lager sind voll und viele spenden Blut - die Hilfsbereitschaft nach der Explosion in einer Sprengstofffabrik in Serbien ist weiterhin groß. Doch die…",
+   "link": "https://www.tagesschau.de/ausland/europa/serbien-explosion-hilfsbereitschaft-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T18:56:55+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Nach Explosionen in Serbien: Große Hilfsbereitschaft, doch die Fragen bleiben",
+     "link": "https://www.tagesschau.de/ausland/europa/serbien-explosion-hilfsbereitschaft-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US midterms in charts: Democrats win, Republicans take last two seats",
+   "kurz": "Republicans have won the last two midterm races in Louisiana, where votes were still being counted. But Democrats won clear majorities in both the House and…",
+   "link": "https://www.dw.com/en/us-midterms-in-charts-democrats-win-republicans-take-last-two-seats/a-79841886?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-14T18:40:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "US midterms in charts: Democrats win, Republicans take last two seats",
+     "link": "https://www.dw.com/en/us-midterms-in-charts-democrats-win-republicans-take-last-two-seats/a-79841886?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Untersuchungskommission zu Hamas-Überfall: Eisenkot will \"aus Fehlern lernen\"",
+   "kurz": "Israels neuer Premier Eisenkot setzt um, wogegen sich die Netanjahu-Regierung sträubte: eine Untersuchungskommission zu Hamas-Überfall und Gaza-Krieg. Ob die…",
+   "link": "https://www.tagesschau.de/ausland/asien/untersuchungskommission-israel-ueberfall-hamas-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T18:24:56+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Untersuchungskommission zu Hamas-Überfall: Eisenkot will \"aus Fehlern lernen\"",
+     "link": "https://www.tagesschau.de/ausland/asien/untersuchungskommission-israel-ueberfall-hamas-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Marktbericht: DAX macht ein paar Punkte gut",
+   "kurz": "Der DAX ist leicht erholt in die neue Woche gestartet. Eine Weichenstellung ist das aber noch nicht. Die Märkte bleiben vor allem im Hinblick auf den KI-Boom…",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-fed-ezb-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T18:16:19+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Marktbericht: DAX macht ein paar Punkte gut",
+     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-fed-ezb-102.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Satellite images reveal scale of Serbia blast damage",
+   "kurz": "More than 2,000 buildings have been damaged or destroyed in a deadly blast at an explosives factory in Serbia, BBC Verify analysis shows.",
+   "link": "https://www.bbc.co.uk/news/videos/cw8084m18ry3o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-13T18:45:13Z",
+   "zeit": "2026-12-14T18:07:22Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1172,8 +1266,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Israel's new foreign minister says suffering of Gazans is 'human tragedy'",
-     "link": "https://www.bbc.co.uk/news/articles/c6p9d3n7981ro?at_medium=RSS&at_campaign=rss",
+     "titel": "Satellite images reveal scale of Serbia blast damage",
+     "link": "https://www.bbc.co.uk/news/videos/cw8084m18ry3o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1181,12 +1275,35 @@
    ]
   },
   {
-   "titel": "Sind die Migrationspläne der AfD in Sachsen-Anhalt rechtlich zulässig?",
-   "kurz": "Eine \"migrationspolitische Kehrtwende\" und eine Vielzahl von Einzelmaßnahmen kündigt die AfD in Sachsen-Anhalt an. Doch zwei Drittel davon wären rechtlich…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/afd-sachsen-anhalt-migration-102.html",
+   "titel": "tagesschau in Einfacher Sprache",
+   "kurz": "tagesschau in Einfacher Sprache",
+   "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1560.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-13T17:29:04+01:00",
+   "zeit": "2026-12-14T17:47:59+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in Einfacher Sprache",
+     "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1560.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Gibt es Grenzen für die AfD-Kulturpolitik in Sachsen-Anhalt?",
+   "kurz": "Die AfD in Sachsen-Anhalt will Einfluss auf den Kulturbetrieb nehmen. So sollen staatliche Zuschüsse für \"antideutsche Kunst und Kultur\" gestrichen werden. Ist…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/afd-kulturpolitik-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-14T17:36:55+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1204,35 +1321,12 @@
    ]
   },
   {
-   "titel": "After 8 days on the lam in an Indian forest, an escaped tiger has been captured",
-   "kurz": "The tiger killed two people before being brought to the wildlife rescue center, according to Indian officials.",
-   "link": "https://www.npr.org/2026/12/13/nx-s1-6077505/tiger-caught-india",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-13T17:28:54-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "After 8 days on the lam in an Indian forest, an escaped tiger has been captured",
-     "link": "https://www.npr.org/2026/12/13/nx-s1-6077505/tiger-caught-india",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nigerian opposition leader Atiku decries alleged attack on campaign",
-   "kurz": "Atiku Abubakar's ADC party said there was a \"calculated assassination\" attempt prior to the rally in Rivers state, but local police have rejected the claims.",
-   "link": "https://www.dw.com/en/nigerian-opposition-leader-atiku-decries-alleged-attack-on-campaign/a-80213370?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "Manuela Schwesig: Can she rebuild Germany's battered SPD?",
+   "kurz": "Manuela Schwesig is expected to take over as leader of the center-left Social Democratic Party (SPD) in January. She could give the party new momentum and make…",
+   "link": "https://www.dw.com/en/manuela-schwesig-can-she-rebuild-germany-s-battered-spd/a-80222005?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-13T17:22:00Z",
+   "zeit": "2026-12-14T17:35:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1241,8 +1335,8 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Nigerian opposition leader Atiku decries alleged attack on campaign",
-     "link": "https://www.dw.com/en/nigerian-opposition-leader-atiku-decries-alleged-attack-on-campaign/a-80213370?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Manuela Schwesig: Can she rebuild Germany's battered SPD?",
+     "link": "https://www.dw.com/en/manuela-schwesig-can-she-rebuild-germany-s-battered-spd/a-80222005?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1250,58 +1344,12 @@
    ]
   },
   {
-   "titel": "Gadi Eisenkot will Verantwortung für 7. Oktober untersuchen lassen",
-   "kurz": "Es war der schlimmste Anschlag in Israels Geschichte. Doch eine staatliche Untersuchungskommission gab es bislang nicht. Das soll sich nun ändern.",
-   "link": "https://www.dw.com/de/gadi-eisenkot-will-verantwortung-für-7-oktober-untersuchen-lassen/a-80212658?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-13T16:56:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Gadi Eisenkot will Verantwortung für 7. Oktober untersuchen lassen",
-     "link": "https://www.dw.com/de/gadi-eisenkot-will-verantwortung-für-7-oktober-untersuchen-lassen/a-80212658?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"Ein Colt für alle Fälle\"-Star Lee Majors ist tot",
-   "kurz": "TV-Serien wie \"Ein Colt für alle Fälle\" und \"Der Sechs Millionen Dollar Mann\" machten Lee Majors in den 1970er und 80er Jahren berühmt. Nun ist der…",
-   "link": "https://www.tagesschau.de/kultur/lee-majors-gestorben-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-13T16:50:26+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "\"Ein Colt für alle Fälle\"-Star Lee Majors ist tot",
-     "link": "https://www.tagesschau.de/kultur/lee-majors-gestorben-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "TV actor Lee Majors dies aged 87",
-   "kurz": "Majors skyrocketed to fame in the 1960s to 1980s, with TV roles in The Fall Guy and The Six Million Dollar Man.",
-   "link": "https://www.bbc.co.uk/news/articles/cqx2wzne0v47o?at_medium=RSS&at_campaign=rss",
+   "titel": "Japanese choose 'storm' as nation's word of the year",
+   "kurz": "\"Arashi\" was chosen because it best reflected the mood of the country, after a year of tumult and severe weather.",
+   "link": "https://www.bbc.co.uk/news/articles/cw7823kyn30xo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-13T16:43:12Z",
+   "zeit": "2026-12-14T17:17:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1310,8 +1358,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "TV actor Lee Majors dies aged 87",
-     "link": "https://www.bbc.co.uk/news/articles/cqx2wzne0v47o?at_medium=RSS&at_campaign=rss",
+     "titel": "Japanese choose 'storm' as nation's word of the year",
+     "link": "https://www.bbc.co.uk/news/articles/cw7823kyn30xo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1319,12 +1367,12 @@
    ]
   },
   {
-   "titel": "Papst will sieben neue Kardinäle ernennen",
-   "kurz": "Seit seiner Wahl hat Papst Leo XIV. noch keine neuen Kardinäle ernannt. Nun kündigt er seine erste Personalentscheidung an. Deutsche sind nicht unter den…",
-   "link": "https://www.tagesschau.de/ausland/europa/papst-kardinaele-100.html",
+   "titel": "Grooming-Gang-Skandal: Großbritannien ringt um Aufklärung",
+   "kurz": "Heute beginnen in Großbritannien die ersten öffentlichen Anhörungen zu den sogenannten Grooming-Gangs: Banden, die Mädchen gezielt sexuell ausbeuten und…",
+   "link": "https://www.tagesschau.de/ausland/europa/grossbritannien-grooming-gangs-anhoerungen-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-13T16:14:51+01:00",
+   "zeit": "2026-12-14T17:10:17+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1333,8 +1381,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Papst will sieben neue Kardinäle ernennen",
-     "link": "https://www.tagesschau.de/ausland/europa/papst-kardinaele-100.html",
+     "titel": "Grooming-Gang-Skandal: Großbritannien ringt um Aufklärung",
+     "link": "https://www.tagesschau.de/ausland/europa/grossbritannien-grooming-gangs-anhoerungen-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1342,12 +1390,35 @@
    ]
   },
   {
-   "titel": "Langlauf: Victoria Carl krönt Comeback in Davos",
-   "kurz": "Victoria Carl hat sich nach ihrer Dopingsperre endgültig in der Weltspitze der Langläuferinnen zurückgemeldet und beim Massenstart in Davos den zweiten…",
-   "link": "https://www.sportschau.de/wintersport/langlauf/carl-kroent-langlauf-comeback-in-davos-dann-fliessen-die-traenen,langlauf-carl-112.html",
+   "titel": "Supreme Court leaves in place laws requiring Ten Commandments in public schools",
+   "kurz": "The court defied expectations by leaving these laws in Texas and Louisiana alone. In Texas, the law mandates the Commandments in classrooms must be the King…",
+   "link": "https://www.npr.org/2026/12/14/nx-s1-6078503/supreme-court-texas-ten-commandments",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-14T17:01:23-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Supreme Court leaves in place laws requiring Ten Commandments in public schools",
+     "link": "https://www.npr.org/2026/12/14/nx-s1-6078503/supreme-court-texas-ten-commandments",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Putin kündigt mehrere Feuerpausen im Krieg gegen die Ukraine an",
+   "kurz": "Dreimal sollen die Waffen im russischen Krieg gegen die Ukraine ruhen: Nach Feuerpausen zum Jahreswechsel hat Präsident Putin nun auch eine über das westliche…",
+   "link": "https://www.tagesschau.de/ausland/europa/russland-feuerpause-feiertage-ukraine-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-13T16:11:42+01:00",
+   "zeit": "2026-12-14T16:53:01+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1356,21 +1427,21 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Langlauf: Victoria Carl krönt Comeback in Davos",
-     "link": "https://www.sportschau.de/wintersport/langlauf/carl-kroent-langlauf-comeback-in-davos-dann-fliessen-die-traenen,langlauf-carl-112.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Putin kündigt mehrere Feuerpausen im Krieg gegen die Ukraine an",
+     "link": "https://www.tagesschau.de/ausland/europa/russland-feuerpause-feiertage-ukraine-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Israeli PM Eisenkot to launch independent probe into October 7 attacks",
-   "kurz": "New Israeli Prime Minister Gadi Eisenkot has promised to set up an independent state inquiry into the Hamas attack. His predecessor, Benjamin Netanyahu, long…",
-   "link": "https://www.dw.com/en/israeli-pm-eisenkot-to-launch-independent-probe-into-october-7-attacks/a-80213057?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "EU sanctions bar Russia's flag and anthem at sports events",
+   "kurz": "​​​​​​New EU sanctions don't rule out Russia's participation in the Men’s Ice Hockey Championship in Germany. But a Russian team couldn't compete under its…",
+   "link": "https://www.dw.com/en/eu-sanctions-bar-russia-s-flag-and-anthem-at-sports-events/a-80220089?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-13T15:57:00Z",
+   "zeit": "2026-12-14T16:31:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1379,8 +1450,8 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Israeli PM Eisenkot to launch independent probe into October 7 attacks",
-     "link": "https://www.dw.com/en/israeli-pm-eisenkot-to-launch-independent-probe-into-october-7-attacks/a-80213057?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "EU sanctions bar Russia's flag and anthem at sports events",
+     "link": "https://www.dw.com/en/eu-sanctions-bar-russia-s-flag-and-anthem-at-sports-events/a-80220089?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1388,12 +1459,12 @@
    ]
   },
   {
-   "titel": "Israels Regierung plant Untersuchung des 7. Oktobers",
-   "kurz": "Israels neue Regierung will die Hintergründe des Hamas-Überfalls vom 7. Oktober 2023 untersuchen lassen - eine Forderung, die Hinterbliebene der Opfer lange…",
-   "link": "https://www.tagesschau.de/ausland/asien/eisenkot-israel-untersuchungskommission-7-oktober-100.html",
+   "titel": "Artenschutz-Erfolg an der Nordsee: Neuer Geburtenrekord bei den Kegelrobben",
+   "kurz": "Kegelrobben sind die größten frei lebenden Raubtiere Deutschlands. Männchen können bis zu 2,60 Meter lang werden und um die 300 Kilo schwer. Die Helgoländer…",
+   "link": "https://www.tagesschau.de/video/video-1700944.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-13T14:43:08+01:00",
+   "zeit": "2026-12-14T16:17:49+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1402,8 +1473,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Israels Regierung plant Untersuchung des 7. Oktobers",
-     "link": "https://www.tagesschau.de/ausland/asien/eisenkot-israel-untersuchungskommission-7-oktober-100.html",
+     "titel": "Artenschutz-Erfolg an der Nordsee: Neuer Geburtenrekord bei den Kegelrobben",
+     "link": "https://www.tagesschau.de/video/video-1700944.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1411,35 +1482,12 @@
    ]
   },
   {
-   "titel": "Wegen AfD-Ministerpräsident Siegmund: Zukunft von MPK-Ost unklar",
-   "kurz": "Die Regierungschefs der ostdeutschen Bundesländer treffen sich regelmäßig. Doch wegen AfD-Ministerpräsident Siegmund in Sachsen-Anhalt gibt es nun eine…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/mpk-ost-siegmund-streit-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-13T14:33:45+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wegen AfD-Ministerpräsident Siegmund: Zukunft von MPK-Ost unklar",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/mpk-ost-siegmund-streit-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Can India's rare earth industry challenge China's dominance?",
-   "kurz": "India has the mineral resources but lacks China's processing capacity. New Delhi is looking abroad to form partnerships while developing rare earths at home.",
-   "link": "https://www.dw.com/en/can-india-s-rare-earth-industry-challenge-china-s-dominance/a-80191198?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+   "kurz": "It is the first time Israel will investigate the authorities' failures which enabled the deadly Hamas-led attack.",
+   "link": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-13T14:33:00Z",
+   "zeit": "2026-12-14T16:03:02Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1447,22 +1495,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Can India's rare earth industry challenge China's dominance?",
-     "link": "https://www.dw.com/en/can-india-s-rare-earth-industry-challenge-china-s-dominance/a-80191198?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "BBC World",
+     "titel": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+     "link": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Sammelklagen als Geschäftsmodell: Wenn Mandate zur Ware werden",
-   "kurz": "Sammelklagen versprechen Verbrauchern Recht ohne Kostenrisiko. Doch im Diesel-Skandal warten einige Kläger und Prozessfinanzierer noch immer auf ihr Geld…",
-   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/sammelklagen-100.html",
+   "titel": "Südafrika von G20-Gipfel ausgeladen: Frust beim Gründungsmitglied",
+   "kurz": "1999 wurden die G20 gegründet - auch von Südafrika. Doch vom aktuellen Gipfel der Mitglieder wurde das Land ausgeladen. Zu groß sind die Zerwürfnisse mit der…",
+   "link": "https://www.tagesschau.de/ausland/afrika/suedafrika-gipfel-industriestaaten-ausschluss-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-13T14:08:20+01:00",
+   "zeit": "2026-12-14T15:23:04+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1471,8 +1519,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Sammelklagen als Geschäftsmodell: Wenn Mandate zur Ware werden",
-     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/sammelklagen-100.html",
+     "titel": "Südafrika von G20-Gipfel ausgeladen: Frust beim Gründungsmitglied",
+     "link": "https://www.tagesschau.de/ausland/afrika/suedafrika-gipfel-industriestaaten-ausschluss-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
