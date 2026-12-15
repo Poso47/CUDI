@@ -2,7 +2,7 @@
  "erzeugt": "2026-12-14T22:52:02Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 52,
+ "anzahl": 49,
  "neu": 9,
  "ideen": [
   {
@@ -1405,116 +1405,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-09T19:02:32Z"
-  },
-  {
-   "id": "idee-1bbc413b",
-   "bereich": "fakten",
-   "titel": "Was du über Ebola und Nigeria wissen musst",
-   "thema": "Fakten rund um Ebola-Freiheit in Nigeria",
-   "begruendung": "Die Meldung 'Nigeria is declared free of Ebola virus, WHO confirms' ist durch zwei Quellen (Deutsche Welle (en)) bestätigt.",
-   "quelle": {
-    "name": "Nigeria is declared free of Ebola virus, WHO confirms",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Deutsche Welle (en)",
-     "Wikipedia · Al Jazeera"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Fakten rund um Ebola-Freiheit in Nigeria",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-08T16:49:44Z",
-   "recherche": [
-    {
-     "text": "Im Oktober hatte Nigeria den Fall einer Schweizer Staatsbürgerin gemeldet, die aus Uganda eingereist und an Ebola erkrankt war.",
-     "status": "bestaetigt",
-     "datum": "2026-12-07",
-     "quellen": [
-      {
-       "quelle": "Der Standard",
-       "url": "https://www.derstandard.at/story/3000000353076/sechs-wochen-ohne-neuen-fall-nigeria-f252r-ebola-frei-erkl228rt",
-       "datum": "2026-12-07"
-      },
-      {
-       "quelle": "oe24.at",
-       "url": "https://www.oe24.at/a/nigeria-besiegt-ebola-ausbruch-900140039",
-       "datum": "2026-12-07"
-      }
-     ]
-    },
-    {
-     "text": "Nigeria verkündet das Ende des Ebola-Ausbruchs",
-     "status": "einzeln",
-     "datum": "2026-12-07",
-     "quellen": [
-      {
-       "quelle": "oe24.at",
-       "url": "https://www.oe24.at/a/nigeria-besiegt-ebola-ausbruch-900140039",
-       "datum": "2026-12-07"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-58980af1",
-   "bereich": "story",
-   "titel": "Wenn die Internet-Suchtipps plötzlich den Look bestimmen",
-   "thema": "Alltagsgeschichte über das Stöbern nach Star-Outfits",
-   "begruendung": "Jennifer Garner war auf Platz 2 der Google-Trends (US) mit über 500 Suchen und der Meldung über Editor-Outfits zum Shoppen.",
-   "quelle": {
-    "name": "jennifer garner",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Alltagsgeschichte über das Stöbern nach Star-Outfits",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-08T16:49:44Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-d548de2c",
-   "bereich": "erklaer",
-   "titel": "Wie das Weltraumteleskop das Universum neu zeigt",
-   "thema": "Erklärung der ersten Bilder des Roman Space Telescopes",
-   "begruendung": "Die Meldung 'First images from NASA's Roman Space Telescope capture the universe like never before' wurde von zwei Quellen (NPR) bestätigt.",
-   "quelle": {
-    "name": "First images from NASA's Roman Space Telescope capture the universe like never before",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "NPR",
-     "Wikipedia · Al Jazeera"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Erklärung der ersten Bilder des Roman Space Telescopes"
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-08T16:49:44Z"
   }
  ]
 }
