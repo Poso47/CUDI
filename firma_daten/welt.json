@@ -1,8 +1,9 @@
 {
- "erzeugt": "2026-12-16T08:44:27Z",
- "anzahl": 13,
+ "erzeugt": "2026-12-16T21:16:51Z",
+ "anzahl": 17,
  "nur_ausland": 1,
  "hinweise": [
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
@@ -12,8 +13,8 @@
    "kurz": "Ulrich Siegmund announces a string of policies including the highly contentious migrant plan in first speech as Saxony-Anhalt leader.",
    "link": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
    "sprache": "en",
-   "zeit": "2026-12-15T20:23:06+05:30",
-   "ausland_quellen": 4,
+   "zeit": "2026-12-16T19:47:35+01:00",
+   "ausland_quellen": 5,
    "laender": [
     "Frankreich",
     "Großbritannien",
@@ -30,6 +31,7 @@
     "BBC Europe (Großbritannien): AfD premier plans office to organise 'remigration' from eastern German state",
     "Guardian Germany (Großbritannien): Saxony-Anhalt’s far-right government moves to exit German public broadcaster",
     "France 24 (Frankreich): Germany's first far-right premier since Nazi era to set up 'remigration' office",
+    "Le Monde (en) (Frankreich): German lawmakers in AfD-ruled state vote to axe public broadcaster deal",
     "The Hindu (Indien): German far-right state leader to establish ‘remigration’ office"
    ],
    "staatsnah": [
@@ -37,7 +39,7 @@
    ],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 4,
+   "unabhaengig_n": 5,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -72,6 +74,16 @@
      "zaehlt_nicht": ""
     },
     {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "German lawmakers in AfD-ruled state vote to axe public broadcaster deal",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/16/german-lawmakers-in-afd-ruled-state-vote-to-axe-public-broadcaster-deal_6805702_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    },
+    {
      "quelle": "The Hindu",
      "land": "Indien",
      "art": "privat",
@@ -84,22 +96,22 @@
    ]
   },
   {
-   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
-   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-   "sprache": "de",
-   "zeit": "2026-12-16T08:01:44Z",
+   "titel": "Derribó un molino eólico de 37 toneladas con tres tractores tras años sin funcionar y terminó en juicio",
+   "kurz": "En Frisia Oriental, Alemania, un productor de 78 años tiró abajo con maquinaria agrícola una turbina en desuso y recibió una condena judicial por…",
+   "link": "https://www.lanacion.com.ar/lifestyle/derribo-un-molino-eolico-de-37-toneladas-con-tres-tractores-tras-anos-sin-funcionar-y-termino-en-nid16122026/",
+   "sprache": "es",
+   "zeit": "2026-12-16T18:41:25Z",
    "ausland_quellen": 1,
    "laender": [
-    "Schweiz"
+    "Argentinien"
    ],
    "laender_einig": [
-    "Schweiz"
+    "Argentinien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
+    "La Nación (Argentinien): Derribó un molino eólico de 37 toneladas con tres tractores tras años sin funcionar y terminó en juicio"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -109,13 +121,235 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NZZ",
-     "land": "Schweiz",
+     "quelle": "La Nación",
+     "land": "Argentinien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "titel": "Derribó un molino eólico de 37 toneladas con tres tractores tras años sin funcionar y terminó en juicio",
+     "link": "https://www.lanacion.com.ar/lifestyle/derribo-un-molino-eolico-de-37-toneladas-con-tres-tractores-tras-anos-sin-funcionar-y-termino-en-nid16122026/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Erwin Pröll wird 80: Festgottesdienst im Stift Melk",
+   "kurz": "Pröll ist mit fast einem Vierteljahrhundert der längstdienende Landeschef Niederösterreichs. Er habe \"das Bundesland geprägt\", betonte Bundeskanzler Stocker…",
+   "link": "https://www.derstandard.at/story/3000000354654/erwin-pr246ll-wird-80-festgottesdienst-im-stift-melk?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-16T18:05:42Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Erwin Pröll wird 80: Festgottesdienst im Stift Melk"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Erwin Pröll wird 80: Festgottesdienst im Stift Melk",
+     "link": "https://www.derstandard.at/story/3000000354654/erwin-pr246ll-wird-80-festgottesdienst-im-stift-melk?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Firewall breached: inside the 18 December Guardian Weekly",
+   "kurz": "Germany’s AfD in power. Plus: 2026 in review Get the Guardian Weekly delivered to your home address Welcome to our final issue of 2026. It has been 12 months…",
+   "link": "https://www.theguardian.com/news/2026/dec/16/firewall-breached-inside-the-18-december-guardian-weekly",
+   "sprache": "en",
+   "zeit": "2026-12-16T18:00:51Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Firewall breached: inside the 18 December Guardian Weekly"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Firewall breached: inside the 18 December Guardian Weekly",
+     "link": "https://www.theguardian.com/news/2026/dec/16/firewall-breached-inside-the-18-december-guardian-weekly",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Centrists enabled rise of the far right in Germany | Letters",
+   "kurz": "A failure to properly challenge the AfD led to its victory in Saxony-Anhalt, writes Christine Fuchs , while Nabeel Hamid is shocked at the party’s pledge to…",
+   "link": "https://www.theguardian.com/world/2026/dec/16/centrists-enabled-rise-of-the-far-right-in-germany",
+   "sprache": "en",
+   "zeit": "2026-12-16T17:49:21Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Centrists enabled rise of the far right in Germany | Letters"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Centrists enabled rise of the far right in Germany | Letters",
+     "link": "https://www.theguardian.com/world/2026/dec/16/centrists-enabled-rise-of-the-far-right-in-germany",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Dar departs for Berlin to attend R4, E4 ministerial meetings: FO",
+   "kurz": "Deputy Prime Minister and Foreign Minister Senator Ishaq Dar departed for Berlin on Wednesday to participate in the Regional Four (R4), and R4 plus European…",
+   "link": "https://www.dawn.com/news/2051657/dar-departs-for-berlin-to-attend-r4-e4-ministerial-meetings-fo",
+   "sprache": "en",
+   "zeit": "2026-12-16T17:46:41+05:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Pakistan"
+   ],
+   "laender_einig": [
+    "Pakistan"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Dawn (Pakistan): Dar departs for Berlin to attend R4, E4 ministerial meetings: FO"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Dawn",
+     "land": "Pakistan",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Dar departs for Berlin to attend R4, E4 ministerial meetings: FO",
+     "link": "https://www.dawn.com/news/2051657/dar-departs-for-berlin-to-attend-r4-e4-ministerial-meetings-fo",
+     "eigentuemer": "gehört Dawn Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Babylon Berlin\" geht ins Finale: Der Anfang vom Ende",
+   "kurz": "Die fünfte Staffel wurde nach dem Sky-Ausstieg von der ARD allein produziert. Das große Finale ist nicht nur spannungsgeladen, sondern brandaktuell",
+   "link": "https://www.derstandard.at/story/3000000353795/babylon-berlin-geht-ins-finale-der-anfang-vom-ende?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-16T12:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): \"Babylon Berlin\" geht ins Finale: Der Anfang vom Ende"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "\"Babylon Berlin\" geht ins Finale: Der Anfang vom Ende",
+     "link": "https://www.derstandard.at/story/3000000353795/babylon-berlin-geht-ins-finale-der-anfang-vom-ende?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "New gas-powered US datacenters could add equivalent emissions to Germany’s annual amount, study finds",
+   "kurz": "At least 130 gas-fired power plants planned to meet AI datacenters’ rising energy needs, potentially releasing 864m tons of greenhouse gas emissions a year The…",
+   "link": "https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany",
+   "sprache": "en",
+   "zeit": "2026-12-16T11:01:36Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): New gas-powered US datacenters could add equivalent emissions to Germany’s annual amount, study finds"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "New gas-powered US datacenters could add equivalent emissions to Germany’s annual amount, study finds",
+     "link": "https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany",
+     "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -138,7 +372,7 @@
     "Österreich"
    ],
    "zusammenfassung": [
-    "El País (Spanien): El PP descarta deportaciones masivas y el Gobierno carga contra Feijóo con palabras de Merz: “La remigración es limpieza étnica”"
+    "El País (Spanien): El ideólogo de las deportaciones masivas aplaude a Feijóo por alinearse con la “remigración”, concepto que no asumen ni Meloni ni Le Pen"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -152,86 +386,9 @@
      "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "El PP descarta deportaciones masivas y el Gobierno carga contra Feijóo con palabras de Merz: “La remigración es limpieza étnica”",
-     "link": "https://elpais.com/espana/elecciones-generales/2026-12-15/el-pp-afirma-que-la-remigracion-que-exige-vox-no-son-deportaciones-masivas.html",
+     "titel": "El ideólogo de las deportaciones masivas aplaude a Feijóo por alinearse con la “remigración”, concepto que no asumen ni Meloni ni Le Pen",
+     "link": "https://elpais.com/internacional/2026-12-16/el-ideologo-de-las-deportaciones-masivas-aplaude-a-feijoo-por-alinearse-con-la-remigracion-concepto-que-no-asumen-ni-meloni-ni-le-pen.html",
      "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "KOMMENTAR - Man war ja nur im Zeltlager: Die AfD weigert sich, ihr Verhältnis zum Nationalsozialismus zu klären",
-   "kurz": "In anderen Ländern mässigen sich die Rechtspopulisten, wenn sie an die Macht kommen. Nicht so in Deutschland.",
-   "link": "https://www.nzz.ch/meinung/man-war-ja-nur-im-zeltlager-die-afd-weigert-sich-ihr-verhaeltnis-zum-nationalsozialismus-glaubwuerdig-zu-klaeren-ld.10093247",
-   "sprache": "de",
-   "zeit": "2026-12-16T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): KOMMENTAR - Man war ja nur im Zeltlager: Die AfD weigert sich, ihr Verhältnis zum Nationalsozialismus zu klären"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "KOMMENTAR - Man war ja nur im Zeltlager: Die AfD weigert sich, ihr Verhältnis zum Nationalsozialismus zu klären",
-     "link": "https://www.nzz.ch/meinung/man-war-ja-nur-im-zeltlager-die-afd-weigert-sich-ihr-verhaeltnis-zum-nationalsozialismus-glaubwuerdig-zu-klaeren-ld.10093247",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "El tenso cruce entre Alemania y Rusia por la guerra en Ucrania que sacudió al G20",
-   "kurz": "Lavrov prometió enviarle a Merz pruebas del supuesto nazismo del gobierno de Zelensky, mientras Moscú ironizó sobre su aislamiento internacional con fotos del…",
-   "link": "https://www.lanacion.com.ar/el-mundo/el-tenso-cruce-entre-alemania-y-rusia-por-la-guerra-en-ucrania-que-sacudio-al-g20-nid15122026/",
-   "sprache": "es",
-   "zeit": "2026-12-16T04:28:39Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Argentinien"
-   ],
-   "laender_einig": [
-    "Argentinien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Russland",
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "La Nación (Argentinien): El tenso cruce entre Alemania y Rusia por la guerra en Ucrania que sacudió al G20"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "La Nación",
-     "land": "Argentinien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "El tenso cruce entre Alemania y Rusia por la guerra en Ucrania que sacudió al G20",
-     "link": "https://www.lanacion.com.ar/el-mundo/el-tenso-cruce-entre-alemania-y-rusia-por-la-guerra-en-ucrania-que-sacudio-al-g20-nid15122026/",
-     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
@@ -348,45 +505,6 @@
    ]
   },
   {
-   "titel": "Europäer kontern Putin bei G20: \"Ein russischer Soldat überlebt weniger als eine halbe Stunde\"",
-   "kurz": "Meloni, Merz, Macron und Co. kritisierten Russland für seinen Krieg scharf. Putin hörte nicht zu. Die wichtigsten Aussagen der Europäer beim G20-Gipfel",
-   "link": "https://www.derstandard.at/story/3000000354263/europaeer-kontern-putin-bei-g20-ein-russischer-soldat-ueberlebt-weniger-als-eine-halbe-stunde?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-15T14:24:18Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Russland"
-   ],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Europäer kontern Putin bei G20: \"Ein russischer Soldat überlebt weniger als eine halbe Stunde\""
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Europäer kontern Putin bei G20: \"Ein russischer Soldat überlebt weniger als eine halbe Stunde\"",
-     "link": "https://www.derstandard.at/story/3000000354263/europaeer-kontern-putin-bei-g20-ein-russischer-soldat-ueberlebt-weniger-als-eine-halbe-stunde?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "‘Send them back’: how remigration entered the political mainstream - video",
    "kurz": "Germany has just elected its first far-right state premier since the second world war, after Ulrich Siegmund campaigned on a policy of ‘remigration’. It calls…",
    "link": "https://www.theguardian.com/news/video/2026/dec/15/send-them-back-how-remigration-entered-the-political-mainstream-video",
@@ -424,98 +542,22 @@
    ]
   },
   {
-   "titel": "El final sobrio y decadente de ‘Babylon Berlin’ hace honor a su brillante uso de la historia como material dramático",
-   "kurz": "La fábula del doctor Caligari convertida en la siniestra realidad de Hitler. Esta joya alemana ha reconstruido en cinco temporadas de forma tan sugerente como…",
-   "link": "https://elpais.com/television/2026-12-15/el-final-sobrio-y-decadente-de-babylon-berlin-hace-honor-a-su-brillante-uso-de-la-historia-como-material-dramatico.html",
-   "sprache": "es",
-   "zeit": "2026-12-15T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): El final sobrio y decadente de ‘Babylon Berlin’ hace honor a su brillante uso de la historia como material dramático"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "El final sobrio y decadente de ‘Babylon Berlin’ hace honor a su brillante uso de la historia como material dramático",
-     "link": "https://elpais.com/television/2026-12-15/el-final-sobrio-y-decadente-de-babylon-berlin-hace-honor-a-su-brillante-uso-de-la-historia-como-material-dramatico.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Berechtigte Sorgen um Deutschland",
-   "kurz": "Die Wahl des AfD-Politikers Ulrich Siegmund in Sachsen-Anhalt weckt unweigerlich düstere Erinnerungen",
-   "link": "https://www.derstandard.at/story/3000000354096/berechtigte-sorgen-um-deutschland?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-14T14:46:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Berechtigte Sorgen um Deutschland"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Berechtigte Sorgen um Deutschland",
-     "link": "https://www.derstandard.at/story/3000000354096/berechtigte-sorgen-um-deutschland?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Myanmar genocide ruling sparks German row with ICJ over arms supplies to Israel",
-   "kurz": "Berlin says ‘abrupt’ change in how countries can be found in breach of duty to prevent genocide exposes it to legal claims over Gaza Germany, one of Israel’s…",
-   "link": "https://www.theguardian.com/world/2026/dec/14/myanmar-genocide-ruling-sparks-german-row-with-icj-over-arms-supplies-to-israel",
+   "titel": "German delegation observes French nuclear simulation for first time",
+   "kurz": "German government officials and military experts observed late Tuesday the latest edition of the POKER exercise on board 'a French high-value airborne asset,'…",
+   "link": "https://www.lemonde.fr/en/france/article/2026/12/16/german-delegation-observes-french-nuclear-simulation-for-first-time_6805505_7.html",
    "sprache": "en",
-   "zeit": "2026-12-14T12:26:24Z",
+   "zeit": "2026-12-16T17:39:03+01:00",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
+    "Frankreich"
    ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
+   "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Israel"
+    "Frankreich"
    ],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Myanmar genocide ruling sparks German row with ICJ over arms supplies to Israel"
+    "Le Monde (en) (Frankreich): German delegation observes French nuclear simulation for first time"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -525,13 +567,126 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
      "art": "privat",
-     "beteiligt": false,
-     "titel": "Myanmar genocide ruling sparks German row with ICJ over arms supplies to Israel",
-     "link": "https://www.theguardian.com/world/2026/dec/14/myanmar-genocide-ruling-sparks-german-row-with-icj-over-arms-supplies-to-israel",
-     "eigentuemer": "gehört Guardian Media Group",
+     "beteiligt": true,
+     "titel": "German delegation observes French nuclear simulation for first time",
+     "link": "https://www.lemonde.fr/en/france/article/2026/12/16/german-delegation-observes-french-nuclear-simulation-for-first-time_6805505_7.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ein ahnungsloser Bundesrat, eine vorpreschende Staatssekretärin und bestens vernetzte Unternehmer: was im Schweizer Zollstreit wirklich geschah",
+   "kurz": "Die Geschäftsprüfungskommission des Ständerates stellt den Behörden ein durchwachsenes Zeugnis aus. Zwar sei die Einbindung der Privatunternehmer «unabdingbar»…",
+   "link": "https://www.nzz.ch/wirtschaft/ein-ahnungsloser-bundesrat-eine-vorpreschende-staatssekretaerin-und-bestens-vernetzte-unternehmer-was-im-schweizer-zollstreit-wirklich-geschah-ld.10093319",
+   "sprache": "de",
+   "zeit": "2026-12-16T17:08:16Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Ein ahnungsloser Bundesrat, eine vorpreschende Staatssekretärin und bestens vernetzte Unternehmer: was im Schweizer Zollstreit wirklich…"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "Ein ahnungsloser Bundesrat, eine vorpreschende Staatssekretärin und bestens vernetzte Unternehmer: was im Schweizer Zollstreit wirklich geschah",
+     "link": "https://www.nzz.ch/wirtschaft/ein-ahnungsloser-bundesrat-eine-vorpreschende-staatssekretaerin-und-bestens-vernetzte-unternehmer-was-im-schweizer-zollstreit-wirklich-geschah-ld.10093319",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"I very much like the initiative presented by French and German journalists\"",
+   "kurz": "",
+   "link": "https://www.france24.com/en/europe/20261216-it-is-important-for-journalists-to-work-together-to-counter-disinformation",
+   "sprache": "en",
+   "zeit": "2026-12-16T16:47:29Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Frankreich"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Frankreich"
+   ],
+   "zusammenfassung": [
+    "France 24 (Frankreich): \"I very much like the initiative presented by French and German journalists\""
+   ],
+   "staatsnah": [
+    "France 24"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "France 24",
+     "land": "Frankreich",
+     "art": "staatsnah",
+     "beteiligt": true,
+     "titel": "\"I very much like the initiative presented by French and German journalists\"",
+     "link": "https://www.france24.com/en/europe/20261216-it-is-important-for-journalists-to-work-together-to-counter-disinformation",
+     "eigentuemer": "staatlich (Frankreich)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Scientists could be one step closer to high-temperature superconductors",
+   "kurz": "Researchers in China and Germany have created a superconductor that brings physicists a step closer to their holy grail – a material that lets electricity flow…",
+   "link": "https://www.scmp.com/news/china/science/article/3378351/scientists-could-be-one-step-closer-high-temperature-superconductors",
+   "sprache": "en",
+   "zeit": "2026-12-16T16:00:10Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Hongkong/China"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
+   "zusammenfassung": [
+    "SCMP (Hongkong/China): Scientists could be one step closer to high-temperature superconductors"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "SCMP",
+     "land": "Hongkong/China",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "Scientists could be one step closer to high-temperature superconductors",
+     "link": "https://www.scmp.com/news/china/science/article/3378351/scientists-could-be-one-step-closer-high-temperature-superconductors",
+     "eigentuemer": "gehört Alibaba Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -556,21 +711,6 @@
   }
  ],
  "wikidata_cache": {
-  "Javier Milei": {
-   "keine_treffer": true
-  },
-  "Black Friday": {
-   "keine_treffer": true
-  },
-  "Solange Alexandre": {
-   "keine_treffer": true
-  },
-  "Teure Essen": {
-   "keine_treffer": true
-  },
-  "Umstrittene Jubelgeste": {
-   "keine_treffer": true
-  },
   "Kicker Nmecha": {
    "keine_treffer": true
   },
@@ -1855,6 +1995,21 @@
    "keine_treffer": true
   },
   "Berechtigte Sorgen": {
+   "keine_treffer": true
+  },
+  "Erwin Pröll": {
+   "keine_treffer": true
+  },
+  "Stift Melk": {
+   "keine_treffer": true
+  },
+  "December Guardian": {
+   "keine_treffer": true
+  },
+  "Guardian Weekly": {
+   "keine_treffer": true
+  },
+  "Schweizer Zollstreit": {
    "keine_treffer": true
   }
  }
