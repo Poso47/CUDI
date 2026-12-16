@@ -1,10 +1,211 @@
 {
- "erzeugt": "2026-12-14T22:52:02Z",
+ "erzeugt": "2026-12-16T01:19:12Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 49,
- "neu": 9,
+ "anzahl": 53,
+ "neu": 7,
  "ideen": [
+  {
+   "id": "idee-1a32c5ca",
+   "bereich": "ranking",
+   "titel": "Die gigantischsten Auslegerbrücken weltweit",
+   "thema": "Ein Blick auf die größten Auslegerbrücken der Welt und ihre imposanten Dimensionen.",
+   "begruendung": "Bezieht sich direkt auf den Trendintrag zur Liste der größten Auslegerbrücken bei Wikipedia.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "vorlage",
+   "hinweis": "passende Vorlage „groesste-inseln“",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "vorlage": "groesste-inseln"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-16T01:18:26Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-21aeb174",
+   "bereich": "fakten",
+   "titel": "Was du über das G20-Treffen wissen musst",
+   "thema": "Die wichtigsten Fakten rund um den G20-Gipfel und seine Bedeutung.",
+   "begruendung": "Stützt sich auf die Wikipedia-Trenddaten zum Thema G20.",
+   "quelle": {
+    "name": "G20",
+    "typ": "trend",
+    "score": 80.6,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Die wichtigsten Fakten rund um den G20-Gipfel und seine Bedeutung.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-16T01:18:26Z",
+   "recherche": [
+    {
+     "text": "Alles, was du zum hochkarätigen Treffen wissen musst.",
+     "status": "einzeln",
+     "datum": "2026-12-15",
+     "quellen": [
+      {
+       "quelle": "blick.ch",
+       "url": "https://www.blick.ch/ausland/g20-in-florida-das-musst-du-wissen/sb2lm1w",
+       "datum": "2026-12-15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-95126fd7",
+   "bereich": "fakten",
+   "titel": "Hintergründe zur Ära von Airbus",
+   "thema": "Fakten rund um die Luftfahrtgeschichte und aktuelle Entwicklungen bei Airbus.",
+   "begruendung": "Basiert auf den Google-Trends und Meldungen zum Airbus A330.",
+   "quelle": {
+    "name": "airbus a330",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten rund um die Luftfahrtgeschichte und aktuelle Entwicklungen bei Airbus.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-16T01:18:26Z"
+  },
+  {
+   "id": "idee-3047fb69",
+   "bereich": "story",
+   "titel": "Wenn man plötzlich im Büro im Mittelpunkt steht",
+   "thema": "Eine alltägliche Situation, in der man sich unerwartet im grellen Licht der Öffentlichkeit fühlt.",
+   "begruendung": "Greift die Stimmungsbeschreibung auf, passend zur hohen Aufmerksamkeit um prominente Personen wie Lee Majors.",
+   "quelle": {
+    "name": "Lee Majors",
+    "typ": "trend",
+    "score": 99.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Eine alltägliche Situation, in der man sich unerwartet im grellen Licht der Öffentlichkeit fühlt.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-16T01:18:26Z"
+  },
+  {
+   "id": "idee-6de275b8",
+   "bereich": "reportage",
+   "titel": "So funktioniert eine Erdbeben-Messung",
+   "thema": "Erklärung, wie die Stärke und die Auswirkungen von Erderschütterungen ermittelt werden.",
+   "begruendung": "Bezieht sich auf die bestätigten Nachrichtenmeldung über das Erdbeben in Xiji County.",
+   "quelle": {
+    "name": "At least 61 people are killed, 121 others are injured, and 44 are reportedly trapped after a M w 5.4 earthquake strikes Xiji County …",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · Reuters",
+     "Wikipedia · KVTN",
+     "Wikipedia · Al Jazeera"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Erklärung, wie die Stärke und die Auswirkungen von Erderschütterungen ermittelt werden.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-16T01:18:26Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-6a4d571c",
+   "bereich": "reportage",
+   "titel": "G20-Gipfel: Debatte um den Ukraine-Krieg",
+   "thema": "Sachliche Berichterstattung über die Diskussionen und die Kritik beim ersten G20-Gipfeltag.",
+   "begruendung": "Basiert direkt auf der bestätigten Nachricht zum Abschluss des ersten G20-Gipfeltages.",
+   "quelle": {
+    "name": "Abschluss des ersten G20-Gipfeltages: Viel Kritik am russischen Angriffskrieg",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Sachliche Berichterstattung über die Diskussionen und die Kritik beim ersten G20-Gipfeltag.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-16T01:18:26Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-5dacf618",
+   "bereich": "reportage",
+   "titel": "Großes Abkommen: Gefangenenaustausch angelaufen",
+   "thema": "Reportage über den Beginn des umfangreichen Gefangenenaustauschs zwischen Russland und der Ukraine.",
+   "begruendung": "Stützt sich auf die bestätigte Nachrichtenmeldung von BBC World.",
+   "quelle": {
+    "name": "Russia and Ukraine begin largest prisoner exchange of the war",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Wikipedia · AP"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Reportage über den Beginn des umfangreichen Gefangenenaustauschs zwischen Russland und der Ukraine.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-16T01:18:26Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-c0a0a995",
    "bereich": "ranking",
@@ -1002,81 +1203,6 @@
    "erstellt": "2026-12-10T20:57:34Z",
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
    "recherche": []
-  },
-  {
-   "id": "idee-c3b1bb0e",
-   "bereich": "reportage",
-   "titel": "Historischer Wirbelsturm bedroht Urlauber",
-   "thema": "Zyklon",
-   "begruendung": "Laut Express bedroht ein historischer Wirbelsturm als Urlaubsparadies getarnte Regionen und gefährdet Touristen.",
-   "quelle": {
-    "name": "zyklon",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Zyklon",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-10T20:57:34Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-5eeaea4f",
-   "bereich": "reportage",
-   "titel": "Goldpreis auf Drei-Wochen-Hoch",
-   "thema": "Goldpreis",
-   "begruendung": "Laut CNBC erreichte Gold ein Drei-Wochen-Hoch, während Äußerungen von Fed-Chairman Warsh die Renditen beeinflussten.",
-   "quelle": {
-    "name": "price of gold today",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Goldpreis",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-10T20:57:34Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-00da4227",
-   "bereich": "reportage",
-   "titel": "Stellenabbau bei Sky Sport News",
-   "thema": "Medienbranche",
-   "begruendung": "Laut BILD werden bei Sky Sport News bis zu 25 Stellen gestrichen.",
-   "quelle": {
-    "name": "sky",
-    "typ": "trend",
-    "score": 73.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Medienbranche",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-10T20:57:34Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-870bbb16",
