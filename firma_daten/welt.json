@@ -1,40 +1,56 @@
 {
- "erzeugt": "2026-12-15T14:14:16Z",
- "anzahl": 15,
+ "erzeugt": "2026-12-16T08:44:27Z",
+ "anzahl": 13,
  "nur_ausland": 1,
- "hinweise": [],
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Far-right AfD leader to set up ‘remigration’ unit in Saxony-Anhalt – Europe live",
-   "kurz": "Ulrich Siegmund also says he plans to introduce a ‘mandatory work requirement’ for asylum seekers in German state Saxony-Anhalt’s far-right government moves to…",
-   "link": "https://www.theguardian.com/world/live/2026/dec/15/europe-live-afd-germany-eu-european-union-ukraine-russia-netherlands-latest-news-updates",
+   "titel": "AfD premier plans office to organise 'remigration' from eastern German state",
+   "kurz": "Ulrich Siegmund announces a string of policies including the highly contentious migrant plan in first speech as Saxony-Anhalt leader.",
+   "link": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
    "sprache": "en",
-   "zeit": "2026-12-15T14:11:14Z",
-   "ausland_quellen": 2,
+   "zeit": "2026-12-15T20:23:06+05:30",
+   "ausland_quellen": 4,
    "laender": [
     "Frankreich",
-    "Großbritannien"
+    "Großbritannien",
+    "Indien"
    ],
    "laender_einig": [
     "Frankreich",
-    "Großbritannien"
+    "Großbritannien",
+    "Indien"
    ],
-   "bestaetigt_laender": false,
+   "bestaetigt_laender": true,
    "beteiligte_laender": [],
    "zusammenfassung": [
+    "BBC Europe (Großbritannien): AfD premier plans office to organise 'remigration' from eastern German state",
     "Guardian Germany (Großbritannien): Saxony-Anhalt’s far-right government moves to exit German public broadcaster",
-    "France 24 (Frankreich): Germany's first far-right premier since Nazi era to set up 'remigration' office"
+    "France 24 (Frankreich): Germany's first far-right premier since Nazi era to set up 'remigration' office",
+    "The Hindu (Indien): German far-right state leader to establish ‘remigration’ office"
    ],
    "staatsnah": [
     "France 24"
    ],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 2,
+   "unabhaengig_n": 4,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
+    {
+     "quelle": "BBC Europe",
+     "land": "Großbritannien",
+     "art": "öffentlich-rechtlich",
+     "beteiligt": false,
+     "titel": "AfD premier plans office to organise 'remigration' from eastern German state",
+     "link": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "zaehlt_nicht": ""
+    },
     {
      "quelle": "Guardian Germany",
      "land": "Großbritannien",
@@ -54,26 +70,36 @@
      "link": "https://www.france24.com/en/europe/20261215-germany-s-first-far-right-premier-since-nazi-era-to-set-up-remigration-office",
      "eigentuemer": "staatlich (Frankreich)",
      "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "The Hindu",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "German far-right state leader to establish ‘remigration’ office",
+     "link": "https://www.thehindu.com/news/international/german-far-right-state-leader-to-establish-remigration-office/article71818964.ece",
+     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "The rise of the far right in Germany – Kate Connolly and Philip Oltermann are answering your questions",
-   "kurz": "Can the AfD’s victory in Saxony-Anhalt be contained? Put your questions to our Berlin correspondent and European culture editor. Ask a question: log in or sign…",
-   "link": "https://www.theguardian.com/community/live/2026/dec/14/the-rise-of-the-far-right-in-germany-kate-connolly-and-philip-oltermann-answer-your-questions",
-   "sprache": "en",
-   "zeit": "2026-12-15T14:09:07Z",
+   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
+   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+   "sprache": "de",
+   "zeit": "2026-12-16T08:01:44Z",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
+    "Schweiz"
    ],
    "laender_einig": [
-    "Großbritannien"
+    "Schweiz"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): The rise of the far right in Germany – Kate Connolly and Philip Oltermann are answering your questions"
+    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -83,23 +109,23 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
+     "quelle": "NZZ",
+     "land": "Schweiz",
      "art": "privat",
      "beteiligt": false,
-     "titel": "The rise of the far right in Germany – Kate Connolly and Philip Oltermann are answering your questions",
-     "link": "https://www.theguardian.com/community/live/2026/dec/14/the-rise-of-the-far-right-in-germany-kate-connolly-and-philip-oltermann-answer-your-questions",
-     "eigentuemer": "gehört Guardian Media Group",
+     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "El PP descarta deportaciones masivas y el Gobierno carga contra Feijóo con palabras de Merz: “La remigración es limpieza étnica”",
-   "kurz": "La portavoz de los populares dice que serían devoluciones “voluntarias”, pero apoya los planes de envíos a Ruanda de otros países",
-   "link": "https://elpais.com/espana/elecciones-generales/2026-12-15/el-pp-afirma-que-la-remigracion-que-exige-vox-no-son-deportaciones-masivas.html",
+   "titel": "El ideólogo de las deportaciones masivas aplaude a Feijóo por alinearse con la “remigración”, concepto que no asumen ni Meloni ni Le Pen",
+   "kurz": "El austriaco Martin Sellner felicita al líder popular mientras la extrema derecha alemana anuncia un departamento en Sajonia-Anhalt dedicado a gestionar la…",
+   "link": "https://elpais.com/internacional/2026-12-16/el-ideologo-de-las-deportaciones-masivas-aplaude-a-feijoo-por-alinearse-con-la-remigracion-concepto-que-no-asumen-ni-meloni-ni-le-pen.html",
    "sprache": "es",
-   "zeit": "2026-12-15T13:31:02Z",
+   "zeit": "2026-12-16T04:30:01Z",
    "ausland_quellen": 1,
    "laender": [
     "Spanien"
@@ -108,7 +134,9 @@
     "Spanien"
    ],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [],
+   "beteiligte_laender": [
+    "Österreich"
+   ],
    "zusammenfassung": [
     "El País (Spanien): El PP descarta deportaciones masivas y el Gobierno carga contra Feijóo con palabras de Merz: “La remigración es limpieza étnica”"
    ],
@@ -132,11 +160,199 @@
    ]
   },
   {
-   "titel": "Rapper Cro kündigt ein neues Album und zwei Open-Air-Gigs an",
-   "kurz": "Im kommenden Frühsommer wird ein neues Studioalbum veröffentlicht. Zudem sind zwei Shows am 9. Juli in Berlin und einen Tag später in Stuttgart geplant",
-   "link": "https://www.derstandard.at/story/3000000354340/rapper-cro-kuendigt-ein-neues-album-und-zwei-open-air-gigs-an?ref=rss",
+   "titel": "KOMMENTAR - Man war ja nur im Zeltlager: Die AfD weigert sich, ihr Verhältnis zum Nationalsozialismus zu klären",
+   "kurz": "In anderen Ländern mässigen sich die Rechtspopulisten, wenn sie an die Macht kommen. Nicht so in Deutschland.",
+   "link": "https://www.nzz.ch/meinung/man-war-ja-nur-im-zeltlager-die-afd-weigert-sich-ihr-verhaeltnis-zum-nationalsozialismus-glaubwuerdig-zu-klaeren-ld.10093247",
    "sprache": "de",
-   "zeit": "2026-12-15T12:10:00Z",
+   "zeit": "2026-12-16T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): KOMMENTAR - Man war ja nur im Zeltlager: Die AfD weigert sich, ihr Verhältnis zum Nationalsozialismus zu klären"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "KOMMENTAR - Man war ja nur im Zeltlager: Die AfD weigert sich, ihr Verhältnis zum Nationalsozialismus zu klären",
+     "link": "https://www.nzz.ch/meinung/man-war-ja-nur-im-zeltlager-die-afd-weigert-sich-ihr-verhaeltnis-zum-nationalsozialismus-glaubwuerdig-zu-klaeren-ld.10093247",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "El tenso cruce entre Alemania y Rusia por la guerra en Ucrania que sacudió al G20",
+   "kurz": "Lavrov prometió enviarle a Merz pruebas del supuesto nazismo del gobierno de Zelensky, mientras Moscú ironizó sobre su aislamiento internacional con fotos del…",
+   "link": "https://www.lanacion.com.ar/el-mundo/el-tenso-cruce-entre-alemania-y-rusia-por-la-guerra-en-ucrania-que-sacudio-al-g20-nid15122026/",
+   "sprache": "es",
+   "zeit": "2026-12-16T04:28:39Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Argentinien"
+   ],
+   "laender_einig": [
+    "Argentinien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Russland",
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "La Nación (Argentinien): El tenso cruce entre Alemania y Rusia por la guerra en Ucrania que sacudió al G20"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "La Nación",
+     "land": "Argentinien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "El tenso cruce entre Alemania y Rusia por la guerra en Ucrania que sacudió al G20",
+     "link": "https://www.lanacion.com.ar/el-mundo/el-tenso-cruce-entre-alemania-y-rusia-por-la-guerra-en-ucrania-que-sacudio-al-g20-nid15122026/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany's automotive industry model falters as tens of thousands of job cuts are announced",
+   "kurz": "Beyond workforce reductions at major automakers, parts suppliers and subcontractors are also struggling. The German automotive sector is undergoing a…",
+   "link": "https://www.lemonde.fr/en/economy/article/2026/12/16/germany-s-automotive-industry-model-as-tens-of-thousands-of-job-cuts-are-announced_6804877_19.html",
+   "sprache": "en",
+   "zeit": "2026-12-16T02:48:52+01:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Frankreich"
+   ],
+   "laender_einig": [
+    "Frankreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Le Monde (en) (Frankreich): Germany's automotive industry model falters as tens of thousands of job cuts are announced"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Germany's automotive industry model falters as tens of thousands of job cuts are announced",
+     "link": "https://www.lemonde.fr/en/economy/article/2026/12/16/germany-s-automotive-industry-model-as-tens-of-thousands-of-job-cuts-are-announced_6804877_19.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Far-right AfD leader to set up ‘remigration’ unit in Saxony-Anhalt – as it happened",
+   "kurz": "Ulrich Siegmund also says he plans to introduce a ‘mandatory work requirement’ for asylum seekers in German state Saxony-Anhalt’s far-right government moves to…",
+   "link": "https://www.theguardian.com/world/live/2026/dec/15/europe-live-afd-germany-eu-european-union-ukraine-russia-netherlands-latest-news-updates",
+   "sprache": "en",
+   "zeit": "2026-12-15T16:13:42Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Far-right AfD leader to set up ‘remigration’ unit in Saxony-Anhalt – as it happened"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Far-right AfD leader to set up ‘remigration’ unit in Saxony-Anhalt – as it happened",
+     "link": "https://www.theguardian.com/world/live/2026/dec/15/europe-live-afd-germany-eu-european-union-ukraine-russia-netherlands-latest-news-updates",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "‘The AfD is a completely irrational party’ – Kate Connolly and Philip Oltermann answered your quesitons",
+   "kurz": "Can the AfD’s victory in Saxony-Anhalt be contained? Our Berlin correspondent and European culture editor answered your questions. Ask a question: log in or…",
+   "link": "https://www.theguardian.com/community/live/2026/dec/14/the-rise-of-the-far-right-in-germany-kate-connolly-and-philip-oltermann-answer-your-questions",
+   "sprache": "en",
+   "zeit": "2026-12-15T15:31:32Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): ‘The AfD is a completely irrational party’ – Kate Connolly and Philip Oltermann answered your quesitons"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "‘The AfD is a completely irrational party’ – Kate Connolly and Philip Oltermann answered your quesitons",
+     "link": "https://www.theguardian.com/community/live/2026/dec/14/the-rise-of-the-far-right-in-germany-kate-connolly-and-philip-oltermann-answer-your-questions",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Europäer kontern Putin bei G20: \"Ein russischer Soldat überlebt weniger als eine halbe Stunde\"",
+   "kurz": "Meloni, Merz, Macron und Co. kritisierten Russland für seinen Krieg scharf. Putin hörte nicht zu. Die wichtigsten Aussagen der Europäer beim G20-Gipfel",
+   "link": "https://www.derstandard.at/story/3000000354263/europaeer-kontern-putin-bei-g20-ein-russischer-soldat-ueberlebt-weniger-als-eine-halbe-stunde?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-15T14:24:18Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
@@ -145,9 +361,11 @@
     "Österreich"
    ],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [],
+   "beteiligte_laender": [
+    "Russland"
+   ],
    "zusammenfassung": [
-    "Der Standard (Österreich): Rapper Cro kündigt ein neues Album und zwei Open-Air-Gigs an"
+    "Der Standard (Österreich): Europäer kontern Putin bei G20: \"Ein russischer Soldat überlebt weniger als eine halbe Stunde\""
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -161,8 +379,8 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Rapper Cro kündigt ein neues Album und zwei Open-Air-Gigs an",
-     "link": "https://www.derstandard.at/story/3000000354340/rapper-cro-kuendigt-ein-neues-album-und-zwei-open-air-gigs-an?ref=rss",
+     "titel": "Europäer kontern Putin bei G20: \"Ein russischer Soldat überlebt weniger als eine halbe Stunde\"",
+     "link": "https://www.derstandard.at/story/3000000354263/europaeer-kontern-putin-bei-g20-ein-russischer-soldat-ueberlebt-weniger-als-eine-halbe-stunde?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
@@ -206,43 +424,6 @@
    ]
   },
   {
-   "titel": "Lemme, los suplementos en forma de gominolas de Kourtney Kardashian, ya es un negocio multimillonario",
-   "kurz": "La plataforma alemana The Quality Group ha firmado un lucrativo acuerdo para adquirir la compañía de la mayor de las hermanas Kardashian, que mantendrá su…",
-   "link": "https://elpais.com/gente/2026-12-15/lemme-los-suplementos-en-forma-de-gominolas-de-kourtney-kardashian-ya-es-un-negocio-multimillonario.html",
-   "sprache": "es",
-   "zeit": "2026-12-15T10:25:24Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Lemme, los suplementos en forma de gominolas de Kourtney Kardashian, ya es un negocio multimillonario"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Lemme, los suplementos en forma de gominolas de Kourtney Kardashian, ya es un negocio multimillonario",
-     "link": "https://elpais.com/gente/2026-12-15/lemme-los-suplementos-en-forma-de-gominolas-de-kourtney-kardashian-ya-es-un-negocio-multimillonario.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "El final sobrio y decadente de ‘Babylon Berlin’ hace honor a su brillante uso de la historia como material dramático",
    "kurz": "La fábula del doctor Caligari convertida en la siniestra realidad de Hitler. Esta joya alemana ha reconstruido en cinco temporadas de forma tan sugerente como…",
    "link": "https://elpais.com/television/2026-12-15/el-final-sobrio-y-decadente-de-babylon-berlin-hace-honor-a-su-brillante-uso-de-la-historia-como-material-dramatico.html",
@@ -275,195 +456,6 @@
      "titel": "El final sobrio y decadente de ‘Babylon Berlin’ hace honor a su brillante uso de la historia como material dramático",
      "link": "https://elpais.com/television/2026-12-15/el-final-sobrio-y-decadente-de-babylon-berlin-hace-honor-a-su-brillante-uso-de-la-historia-como-material-dramatico.html",
      "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "El sorprendente invento alemán de 1948 que permite conservar frutas y verduras sin necesidad de electricidad",
-   "kurz": "",
-   "link": "https://larepublica.pe:443/ciencia/2026/12/14/el-sorprendente-invento-aleman-de-1948-que-permite-conservar-frutas-y-verduras-sin-necesidad-de-electricidad-1083474",
-   "sprache": "es",
-   "zeit": "2026-12-15T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Peru"
-   ],
-   "laender_einig": [
-    "Peru"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "larepublica.pe (Peru): El sorprendente invento alemán de 1948 que permite conservar frutas y verduras sin necesidad de electricidad"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "larepublica.pe",
-     "land": "Peru",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "El sorprendente invento alemán de 1948 que permite conservar frutas y verduras sin necesidad de electricidad",
-     "link": "https://larepublica.pe:443/ciencia/2026/12/14/el-sorprendente-invento-aleman-de-1948-que-permite-conservar-frutas-y-verduras-sin-necesidad-de-electricidad-1083474",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Readout - Prime Minister Carney meets with Chancellor of Germany Friedrich Merz",
-   "kurz": "",
-   "link": "https://www.northernnews.ca/press-releases/pr-newswire/readout-prime-minister-carney-meets-with-chancellor-of-germany-friedrich-merz/",
-   "sprache": "en",
-   "zeit": "2026-12-15T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Canada"
-   ],
-   "laender_einig": [
-    "Canada"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "northernnews.ca (Canada): Readout - Prime Minister Carney meets with Chancellor of Germany Friedrich Merz"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "northernnews.ca",
-     "land": "Canada",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Readout - Prime Minister Carney meets with Chancellor of Germany Friedrich Merz",
-     "link": "https://www.northernnews.ca/press-releases/pr-newswire/readout-prime-minister-carney-meets-with-chancellor-of-germany-friedrich-merz/",
-     "eigentuemer": "gehört Postmedia Network und Chatham Asset Management",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "hallo deutschland ( Boulevardmagazin ): Dienstag , 15 . 12 ., 05 : 00 , ZDF",
-   "kurz": "",
-   "link": "https://www.tele.at/tv-programm/sendungen/151280/hallo-deutschland",
-   "sprache": "de",
-   "zeit": "2026-12-15T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Austria"
-   ],
-   "laender_einig": [
-    "Austria"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "tele.at (Austria): hallo deutschland ( Boulevardmagazin ): Dienstag , 15 . 12 ., 05 : 00 , ZDF"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "tele.at",
-     "land": "Austria",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "hallo deutschland ( Boulevardmagazin ): Dienstag , 15 . 12 ., 05 : 00 , ZDF",
-     "link": "https://www.tele.at/tv-programm/sendungen/151280/hallo-deutschland",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Merz attackiert Russland – aber streckt auch die Hand aus",
-   "kurz": "",
-   "link": "https://www.suedostschweiz.ch/schweiz-und-welt/merz-attackiert-russland-aber-streckt-auch-die-hand-aus-2-2269525",
-   "sprache": "de",
-   "zeit": "2026-12-15T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Switzerland"
-   ],
-   "laender_einig": [
-    "Switzerland"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Russland"
-   ],
-   "zusammenfassung": [
-    "suedostschweiz.ch (Switzerland): Merz attackiert Russland – aber streckt auch die Hand aus"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "suedostschweiz.ch",
-     "land": "Switzerland",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Merz attackiert Russland – aber streckt auch die Hand aus",
-     "link": "https://www.suedostschweiz.ch/schweiz-und-welt/merz-attackiert-russland-aber-streckt-auch-die-hand-aus-2-2269525",
-     "eigentuemer": "gehört Somedia",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Xi says practical cooperation between China , Germany stems from mutual needs -- Beijing Review",
-   "kurz": "",
-   "link": "https://www.bjreview.com/World/202612/t20261214_800453831.html",
-   "sprache": "en",
-   "zeit": "2026-12-15T03:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "China"
-   ],
-   "laender_einig": [
-    "China"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Hongkong/China"
-   ],
-   "zusammenfassung": [
-    "bjreview.com (China): Xi says practical cooperation between China , Germany stems from mutual needs -- Beijing Review"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bjreview.com",
-     "land": "China",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Xi says practical cooperation between China , Germany stems from mutual needs -- Beijing Review",
-     "link": "https://www.bjreview.com/World/202612/t20261214_800453831.html",
-     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
@@ -543,43 +535,6 @@
      "zaehlt_nicht": ""
     }
    ]
-  },
-  {
-   "titel": "El mapa de la expansión de los centros de datos en Europa: pueden consumir tanta energía como Alemania y emitir tantos gases como Bélgica",
-   "kurz": "Una investigación en la que ha participado EL PAÍS revela las repercusiones climáticas de los planes de la UE para acelerar la construcción de estas…",
-   "link": "https://elpais.com/tecnologia/2026-12-14/el-mapa-de-la-expansion-de-los-centros-de-datos-en-europa-pueden-consumir-tanta-energia-como-alemania-y-emitir-tantos-gases-como-belgica.html",
-   "sprache": "es",
-   "zeit": "2026-12-14T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): El mapa de la expansión de los centros de datos en Europa: pueden consumir tanta energía como Alemania y emitir tantos gases como Bélgica"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "El mapa de la expansión de los centros de datos en Europa: pueden consumir tanta energía como Alemania y emitir tantos gases como Bélgica",
-     "link": "https://elpais.com/tecnologia/2026-12-14/el-mapa-de-la-expansion-de-los-centros-de-datos-en-europa-pueden-consumir-tanta-energia-como-alemania-y-emitir-tantos-gases-como-belgica.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
   }
  ],
  "verbindungen": [
@@ -596,89 +551,7 @@
     }
    ],
    "themen": [
-    "The rise of the far right in Germany – Kate Connolly and Philip Oltermann are answering your questions"
-   ]
-  },
-  {
-   "name": "Friedrich Merz",
-   "wikidata": "https://www.wikidata.org/wiki/Q566257",
-   "beschreibung": "German politician, Chancellor of the Federal Republic of Germany",
-   "verbindungen": [
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "1998"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Europäischen Parlaments",
-     "link": "https://www.wikidata.org/wiki/Q27169",
-     "beendet": "1994"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Vorsitzender der CDU/CSU-Bundestagsfraktion",
-     "link": "https://www.wikidata.org/wiki/Q58908504",
-     "beendet": "2002"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "2009"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "2005"
-    },
-    {
-     "eigenschaft": "Partei",
-     "wert": "Christlich Demokratische Union Deutschlands",
-     "link": "https://www.wikidata.org/wiki/Q49762",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "BlackRock",
-     "link": "https://www.wikidata.org/wiki/Q219635",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Verband der Chemischen Industrie",
-     "link": "https://www.wikidata.org/wiki/Q2513764",
-     "beendet": "1989"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Mayer Brown",
-     "link": "https://www.wikidata.org/wiki/Q6797057",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Atlantik-Brücke",
-     "link": "https://www.wikidata.org/wiki/Q756504",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Trilaterale Kommission",
-     "link": "https://www.wikidata.org/wiki/Q218868",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "Readout - Prime Minister Carney meets with Chancellor of Germany Friedrich Merz"
+    "‘The AfD is a completely irrational party’ – Kate Connolly and Philip Oltermann answered your quesitons"
    ]
   }
  ],
