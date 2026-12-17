@@ -1,9 +1,8 @@
 {
- "erzeugt": "2026-12-16T21:16:51Z",
- "anzahl": 17,
+ "erzeugt": "2026-12-17T06:14:38Z",
+ "anzahl": 19,
  "nur_ausland": 1,
  "hinweise": [
-  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
@@ -29,7 +28,7 @@
    "beteiligte_laender": [],
    "zusammenfassung": [
     "BBC Europe (Großbritannien): AfD premier plans office to organise 'remigration' from eastern German state",
-    "Guardian Germany (Großbritannien): Saxony-Anhalt’s far-right government moves to exit German public broadcaster",
+    "Guardian Germany (Großbritannien): German far-right state leader vows to open office to oversee mass deportations",
     "France 24 (Frankreich): Germany's first far-right premier since Nazi era to set up 'remigration' office",
     "Le Monde (en) (Frankreich): German lawmakers in AfD-ruled state vote to axe public broadcaster deal",
     "The Hindu (Indien): German far-right state leader to establish ‘remigration’ office"
@@ -58,8 +57,8 @@
      "land": "Großbritannien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Saxony-Anhalt’s far-right government moves to exit German public broadcaster",
-     "link": "https://www.theguardian.com/world/2026/dec/15/saxony-anhalts-far-right-government-moves-to-exit-german-public-broadcaster",
+     "titel": "German far-right state leader vows to open office to oversee mass deportations",
+     "link": "https://www.theguardian.com/world/2026/dec/15/afd-state-leader-office-mass-deportations",
      "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     },
@@ -96,22 +95,22 @@
    ]
   },
   {
-   "titel": "Derribó un molino eólico de 37 toneladas con tres tractores tras años sin funcionar y terminó en juicio",
-   "kurz": "En Frisia Oriental, Alemania, un productor de 78 años tiró abajo con maquinaria agrícola una turbina en desuso y recibió una condena judicial por…",
-   "link": "https://www.lanacion.com.ar/lifestyle/derribo-un-molino-eolico-de-37-toneladas-con-tres-tractores-tras-anos-sin-funcionar-y-termino-en-nid16122026/",
-   "sprache": "es",
-   "zeit": "2026-12-16T18:41:25Z",
+   "titel": "Peruvians living with flood risk begin latest climate litigation against German energy company",
+   "kurz": "Four claimants who could lose their homes from a melting glacier hope to build on landmark litigation precedent Four Peruvians at risk of losing their homes…",
+   "link": "https://www.theguardian.com/world/2026/dec/17/peru-huaraz-flood-risk-glacier-climate-litigation-rwe-german-energy-company",
+   "sprache": "en",
+   "zeit": "2026-12-17T05:00:05Z",
    "ausland_quellen": 1,
    "laender": [
-    "Argentinien"
+    "Großbritannien"
    ],
    "laender_einig": [
-    "Argentinien"
+    "Großbritannien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "La Nación (Argentinien): Derribó un molino eólico de 37 toneladas con tres tractores tras años sin funcionar y terminó en juicio"
+    "Guardian Germany (Großbritannien): Peruvians living with flood risk begin latest climate litigation against German energy company"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -121,13 +120,163 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "La Nación",
-     "land": "Argentinien",
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Derribó un molino eólico de 37 toneladas con tres tractores tras años sin funcionar y terminó en juicio",
-     "link": "https://www.lanacion.com.ar/lifestyle/derribo-un-molino-eolico-de-37-toneladas-con-tres-tractores-tras-anos-sin-funcionar-y-termino-en-nid16122026/",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Peruvians living with flood risk begin latest climate litigation against German energy company",
+     "link": "https://www.theguardian.com/world/2026/dec/17/peru-huaraz-flood-risk-glacier-climate-litigation-rwe-german-energy-company",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bidirektionales Laden: E-Autos verdienen jetzt Geld auf dem Parkplatz",
+   "kurz": "BMW, VW und Mercedes starten in Deutschland erste Tarife für bidirektionales Laden. Kunden winken bis zu 720 Euro Bonus im Jahr – und der Akku hält durch.",
+   "link": "https://www.nzz.ch/mobilitaet/bidirektionales-laden-e-autos-verdienen-jetzt-geld-auf-dem-parkplatz-ld.10088590",
+   "sprache": "de",
+   "zeit": "2026-12-17T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Bidirektionales Laden: E-Autos verdienen jetzt Geld auf dem Parkplatz"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Bidirektionales Laden: E-Autos verdienen jetzt Geld auf dem Parkplatz",
+     "link": "https://www.nzz.ch/mobilitaet/bidirektionales-laden-e-autos-verdienen-jetzt-geld-auf-dem-parkplatz-ld.10088590",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Europas neuer Pragmatismus gegenüber Afrikas Militärregimen",
+   "kurz": "Deutschland und acht weitere EU-Staaten drängen auf eine Wiederaufnahme der Zusammenarbeit mit den Militärregierungen im Sahel. Malis Junta versucht, indirekte…",
+   "link": "https://www.derstandard.at/story/3000000354640/europas-neuer-pragmatismus-gegenueber-afrikas-militaerregimen?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-17T04:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Europas neuer Pragmatismus gegenüber Afrikas Militärregimen"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Europas neuer Pragmatismus gegenüber Afrikas Militärregimen",
+     "link": "https://www.derstandard.at/story/3000000354640/europas-neuer-pragmatismus-gegenueber-afrikas-militaerregimen?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mexican journalist covering pro-Palestine protests faces deportation from Germany",
+   "kurz": "Ignacio Rosaslanda says authorities have treated his reporting as threat to public security, Germany's interests despite absence of any conviction",
+   "link": "https://www.aa.com.tr/en/europe/mexican-journalist-covering-pro-palestine-protests-faces-deportation-from-germany/4162050",
+   "sprache": "en",
+   "zeit": "2026-12-17T01:05:55+03:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Türkei"
+   ],
+   "laender_einig": [
+    "Türkei"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Anadolu (Türkei): Mexican journalist covering pro-Palestine protests faces deportation from Germany"
+   ],
+   "staatsnah": [
+    "Anadolu"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Mexican journalist covering pro-Palestine protests faces deportation from Germany",
+     "link": "https://www.aa.com.tr/en/europe/mexican-journalist-covering-pro-palestine-protests-faces-deportation-from-germany/4162050",
+     "eigentuemer": "staatlich (Türkei)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "El Bayern acaba con la imbatibilidad europea del Barça",
+   "kurz": "El conjunto alemán desordena a las de Pere Romeu con tres goles en apenas 18 minutos",
+   "link": "https://elpais.com/deportes/futbol/2026-12-16/el-bayern-acaba-con-la-imbatibilidad-europea-del-barca.html",
+   "sprache": "es",
+   "zeit": "2026-12-16T22:46:36Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): El Bayern acaba con la imbatibilidad europea del Barça"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "El Bayern acaba con la imbatibilidad europea del Barça",
+     "link": "https://elpais.com/deportes/futbol/2026-12-16/el-bayern-acaba-con-la-imbatibilidad-europea-del-barca.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
@@ -281,6 +430,46 @@
    ]
   },
   {
+   "titel": "Merz will alle EU-Partner zu mehr Hilfskrediten für die Ukraine zwingen",
+   "kurz": "Sanchez sorgte mit Verschiebung der EU-Budgetverhandlungen für Sand im Getriebe. Wichtiges Abkommen mit Indien und Wahl der EZB-Spitze erledigt",
+   "link": "https://www.derstandard.at/story/3000000354492/weitere-hilfskredite-der-eu-fuer-die-ukraine-haengen-in-der-luft?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-16T14:55:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Indien",
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Merz will alle EU-Partner zu mehr Hilfskrediten für die Ukraine zwingen"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Merz will alle EU-Partner zu mehr Hilfskrediten für die Ukraine zwingen",
+     "link": "https://www.derstandard.at/story/3000000354492/weitere-hilfskredite-der-eu-fuer-die-ukraine-haengen-in-der-luft?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "\"Babylon Berlin\" geht ins Finale: Der Anfang vom Ende",
    "kurz": "Die fünfte Staffel wurde nach dem Sky-Ausstieg von der ARD allein produziert. Das große Finale ist nicht nur spannungsgeladen, sondern brandaktuell",
    "link": "https://www.derstandard.at/story/3000000353795/babylon-berlin-geht-ins-finale-der-anfang-vom-ende?ref=rss",
@@ -350,82 +539,6 @@
      "titel": "New gas-powered US datacenters could add equivalent emissions to Germany’s annual amount, study finds",
      "link": "https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany",
      "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "El ideólogo de las deportaciones masivas aplaude a Feijóo por alinearse con la “remigración”, concepto que no asumen ni Meloni ni Le Pen",
-   "kurz": "El austriaco Martin Sellner felicita al líder popular mientras la extrema derecha alemana anuncia un departamento en Sajonia-Anhalt dedicado a gestionar la…",
-   "link": "https://elpais.com/internacional/2026-12-16/el-ideologo-de-las-deportaciones-masivas-aplaude-a-feijoo-por-alinearse-con-la-remigracion-concepto-que-no-asumen-ni-meloni-ni-le-pen.html",
-   "sprache": "es",
-   "zeit": "2026-12-16T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Österreich"
-   ],
-   "zusammenfassung": [
-    "El País (Spanien): El ideólogo de las deportaciones masivas aplaude a Feijóo por alinearse con la “remigración”, concepto que no asumen ni Meloni ni Le Pen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "El ideólogo de las deportaciones masivas aplaude a Feijóo por alinearse con la “remigración”, concepto que no asumen ni Meloni ni Le Pen",
-     "link": "https://elpais.com/internacional/2026-12-16/el-ideologo-de-las-deportaciones-masivas-aplaude-a-feijoo-por-alinearse-con-la-remigracion-concepto-que-no-asumen-ni-meloni-ni-le-pen.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany's automotive industry model falters as tens of thousands of job cuts are announced",
-   "kurz": "Beyond workforce reductions at major automakers, parts suppliers and subcontractors are also struggling. The German automotive sector is undergoing a…",
-   "link": "https://www.lemonde.fr/en/economy/article/2026/12/16/germany-s-automotive-industry-model-as-tens-of-thousands-of-job-cuts-are-announced_6804877_19.html",
-   "sprache": "en",
-   "zeit": "2026-12-16T02:48:52+01:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Le Monde (en) (Frankreich): Germany's automotive industry model falters as tens of thousands of job cuts are announced"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Germany's automotive industry model falters as tens of thousands of job cuts are announced",
-     "link": "https://www.lemonde.fr/en/economy/article/2026/12/16/germany-s-automotive-industry-model-as-tens-of-thousands-of-job-cuts-are-announced_6804877_19.html",
-     "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
     }
    ]
@@ -579,43 +692,6 @@
    ]
   },
   {
-   "titel": "Ein ahnungsloser Bundesrat, eine vorpreschende Staatssekretärin und bestens vernetzte Unternehmer: was im Schweizer Zollstreit wirklich geschah",
-   "kurz": "Die Geschäftsprüfungskommission des Ständerates stellt den Behörden ein durchwachsenes Zeugnis aus. Zwar sei die Einbindung der Privatunternehmer «unabdingbar»…",
-   "link": "https://www.nzz.ch/wirtschaft/ein-ahnungsloser-bundesrat-eine-vorpreschende-staatssekretaerin-und-bestens-vernetzte-unternehmer-was-im-schweizer-zollstreit-wirklich-geschah-ld.10093319",
-   "sprache": "de",
-   "zeit": "2026-12-16T17:08:16Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Ein ahnungsloser Bundesrat, eine vorpreschende Staatssekretärin und bestens vernetzte Unternehmer: was im Schweizer Zollstreit wirklich…"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Ein ahnungsloser Bundesrat, eine vorpreschende Staatssekretärin und bestens vernetzte Unternehmer: was im Schweizer Zollstreit wirklich geschah",
-     "link": "https://www.nzz.ch/wirtschaft/ein-ahnungsloser-bundesrat-eine-vorpreschende-staatssekretaerin-und-bestens-vernetzte-unternehmer-was-im-schweizer-zollstreit-wirklich-geschah-ld.10093319",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "\"I very much like the initiative presented by French and German journalists\"",
    "kurz": "",
    "link": "https://www.france24.com/en/europe/20261216-it-is-important-for-journalists-to-work-together-to-counter-disinformation",
@@ -711,15 +787,6 @@
   }
  ],
  "wikidata_cache": {
-  "Kicker Nmecha": {
-   "keine_treffer": true
-  },
-  "Bavarian Alps": {
-   "name": "Bavarian Alps",
-   "wikidata": "https://www.wikidata.org/wiki/Q7411906",
-   "beschreibung": "alpine section in Bavaria, Germany, as well as Vorarlberg and Tyrol, Austria",
-   "verbindungen": []
-  },
   "Felix Nmecha": {
    "name": "Felix Nmecha",
    "wikidata": "https://www.wikidata.org/wiki/Q60889488",
@@ -2010,6 +2077,12 @@
    "keine_treffer": true
   },
   "Schweizer Zollstreit": {
+   "keine_treffer": true
+  },
+  "Bidirektionales Laden": {
+   "keine_treffer": true
+  },
+  "Afrikas Militärregimen": {
    "keine_treffer": true
   }
  }
