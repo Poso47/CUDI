@@ -1,10 +1,272 @@
 {
- "erzeugt": "2026-12-16T16:04:49Z",
+ "erzeugt": "2026-12-17T11:45:31Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 60,
- "neu": 12,
+ "anzahl": 66,
+ "neu": 10,
  "ideen": [
+  {
+   "id": "idee-0a3e1019",
+   "bereich": "ranking",
+   "titel": "Die gigantischsten Auslegerbrücken",
+   "thema": "Größte Auslegerbrücken der Welt nach Spannweite oder Länge",
+   "begruendung": "Der Eintrag 'Liste der größten Auslegerbrücken' belegt Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-16 mit 33.533 Aufrufen.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 85.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "vorlage",
+   "hinweis": "passende Vorlage „groesste-inseln“",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "vorlage": "groesste-inseln"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-17T11:44:42Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-3855c86b",
+   "bereich": "fakten",
+   "titel": "Fakten über die Topplatzierung von Avengers",
+   "thema": "Hintergründe zu den meistgelesenen Marvel-Filmen bei Wikipedia",
+   "begruendung": "Der Eintrag 'Avengers: Doomsday' war am 2026-12-16 Platz 1 der meistgelesenen Wikipedia-Seiten (de) mit 43.056 Aufrufen und Platz 1 (en) mit 1.499.071 Aufrufen.",
+   "quelle": {
+    "name": "Avengers: Doomsday",
+    "typ": "trend",
+    "score": 99.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Hintergründe zu den meistgelesenen Marvel-Filmen bei Wikipedia",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-17T11:44:42Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-d3c99626",
+   "bereich": "fakten",
+   "titel": "Was hinter der Top-Wikipedia-Seite steckt",
+   "thema": "Hintergründe zum Thema Secret Wars bei Wikipedia",
+   "begruendung": "Der Eintrag 'Avengers: Secret Wars' belegte am 2026-12-16 Platz 7 der meistgelesenen Wikipedia-Seiten (en) mit 163.040 Aufrufen.",
+   "quelle": {
+    "name": "Avengers: Secret Wars",
+    "typ": "trend",
+    "score": 76.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Hintergründe zum Thema Secret Wars bei Wikipedia",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-17T11:44:42Z"
+  },
+  {
+   "id": "idee-b6cce118",
+   "bereich": "story",
+   "titel": "Der alltägliche Kampf mit dem Wordle-Rätsel",
+   "thema": "Die tägliche Anspannung beim Lösen des bekannten Buchstaben-Spiels",
+   "begruendung": "Der Trend 'wordle hint dec 16' verzeichnet über 200 Suchen auf Platz 3 der Google-Trends (US) laut New York Times.",
+   "quelle": {
+    "name": "wordle hint dec 16",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Die tägliche Anspannung beim Lösen des bekannten Buchstaben-Spiels",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-17T11:44:42Z"
+  },
+  {
+   "id": "idee-333f04ea",
+   "bereich": "story",
+   "titel": "Wenn die Technik im Alltag plötzliche Macken hat",
+   "thema": "Der Moment, in dem man auf ein dringendes Software-Update wartet",
+   "begruendung": "Der Trend 'xiaomi software update' belegt Platz 5 der Google-Trends (DE) mit über 200 Suchen laut Giga.",
+   "quelle": {
+    "name": "xiaomi software update",
+    "typ": "trend",
+    "score": 73.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Der Moment, in dem man auf ein dringendes Software-Update wartet",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-17T11:44:42Z"
+  },
+  {
+   "id": "idee-3ac48e6a",
+   "bereich": "erklaer",
+   "titel": "Wie die Darts-Weltmeisterschaft funktioniert",
+   "thema": "Der Ablauf und die Faszination der PDC World Darts Championship",
+   "begruendung": "Der Eintrag '2027 PDC World Darts Championship' belegt Platz 11 der meistgelesenen Wikipedia-Seiten (de) mit 16.893 Aufrufen und Platz 15 (en) mit 71.720 Aufrufen.",
+   "quelle": {
+    "name": "2027 PDC World Darts Championship",
+    "typ": "trend",
+    "score": 86.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Der Ablauf und die Faszination der PDC World Darts Championship"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-17T11:44:42Z"
+  },
+  {
+   "id": "idee-f8f7e0cf",
+   "bereich": "reportage",
+   "titel": "Tödlicher Vorfall nach Polizeiflucht in Weißenfels",
+   "thema": "Polizeieinsatz und tödlicher Unfall in Sachsen-Anhalt",
+   "begruendung": "Der Trend 'weißenfels' belegt Platz 1 der Google-Trends (DE) mit über 200 Suchen nach einer Meldung von MDR.de.",
+   "quelle": {
+    "name": "weißenfels",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Polizeieinsatz und tödlicher Unfall in Sachsen-Anhalt",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-17T11:44:42Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-56b21b75",
+   "bereich": "reportage",
+   "titel": "EU und Indien besiegeln neues Handelsabkommen",
+   "thema": "Unterzeichnung eines historischen Handelsabkommens zwischen der Europäischen Union und Indien",
+   "begruendung": "Die Meldung zum 'European Union and India sign 'landmark' trade deal' ist von zwei Quellen (Deutsche Welle en) bestätigt.",
+   "quelle": {
+    "name": "European Union and India sign 'landmark' trade deal",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Deutsche Welle (en)",
+     "Wikipedia · AFP via France 24"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Unterzeichnung eines historischen Handelsabkommens zwischen der Europäischen Union und Indien",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-17T11:44:42Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-2637f562",
+   "bereich": "reportage",
+   "titel": "Philippinische Vizepräsidentin Sara Duterte abgesetzt",
+   "thema": "Amtsenthebung durch den Senat auf den Philippinen",
+   "begruendung": "Die Meldung zum Amtsenthebungsverfahren ('Philippine VP Sara Duterte impeached by Senate, ousted from office') ist von zwei Quellen (Deutsche Welle en) bestätigt.",
+   "quelle": {
+    "name": "Philippine VP Sara Duterte impeached by Senate, ousted from office",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Deutsche Welle (en)",
+     "Wikipedia · Rappler"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Amtsenthebung durch den Senat auf den Philippinen",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-17T11:44:42Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-c1215f22",
+   "bereich": "reportage",
+   "titel": "Kurz vor knapp: Akten-Vetos und andere Dramen",
+   "thema": "Politische Manöver rund um Fristen und Dokumentenfreigaben",
+   "begruendung": "Die Meldung 'Trump vetoes Epstein files bill minutes before deadline' ist von vier Quellen (BBC World) bestätigt.",
+   "quelle": {
+    "name": "Trump vetoes Epstein files bill minutes before deadline",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire nur über Politik und Mächtige – hier als Reportage. Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Politische Manöver rund um Fristen und Dokumentenfreigaben",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-17T11:44:42Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-547c0c1f",
    "bereich": "ranking",
@@ -992,32 +1254,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-745267fe",
-   "bereich": "reportage",
-   "titel": "Unfallserie im Carlin Tunnel in Nevada",
-   "thema": "Massenkollision und Feuer im Straßentunnel in den USA",
-   "begruendung": "Mindestens neun Verletzte bei einer Kollision von 14 Fahrzeugen und Feuer im Tunnel (Wikipedia / KVTN).",
-   "quelle": {
-    "name": "At least nine people are injured when a 14-vehicle collision causes a fire in the Carlin Tunnel in Elko County , Nevada , United States …",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · KVTN",
-     "Wikipedia · Al Jazeera"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Massenkollision und Feuer im Straßentunnel in den USA",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-13T19:59:53Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-49a75960",
    "bereich": "satire",
    "titel": "Wenn der Haushaltsstreit zur ultimativen Stuhlfrage wird",
@@ -1289,84 +1525,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-12T20:50:15Z"
-  },
-  {
-   "id": "idee-5157b6b2",
-   "bereich": "reportage",
-   "titel": "Verhandlungen über Waffenruhen im Konflikt",
-   "thema": "Ukraine und Russland signalisieren Unterstützung für von den USA unterstützte Weihnachts- und Neujahrsfeuerpausen.",
-   "begruendung": "Die Meldung wurde von 2 Quellen (BBC World) bestätigt.",
-   "quelle": {
-    "name": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Ukraine und Russland signalisieren Unterstützung für von den USA unterstützte Weihnachts- und Neujahrsfeuerpausen.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-12T20:50:15Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-2da12523",
-   "bereich": "reportage",
-   "titel": "Angriff auf Wolkenkratzer in Riad",
-   "thema": "Huthis starten einen Raketenangriff auf den Kingdom Centre Wolkenkratzer in Riad, Saudi-Arabien, und beschädigen ihn.",
-   "begruendung": "Die Meldung wurde von 2 Quellen (Wikipedia, Reuters) bestätigt.",
-   "quelle": {
-    "name": "The Houthis launch a missile attack on the Kingdom Centre skyscraper in Riyadh , Saudi Arabia , damaging it and injuring 13 people.",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · Reuters",
-     "Wikipedia · AFP via France 24"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Huthis starten einen Raketenangriff auf den Kingdom Centre Wolkenkratzer in Riad, Saudi-Arabien, und beschädigen ihn.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-12T20:50:15Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-a8b3ba49",
-   "bereich": "reportage",
-   "titel": "Auslieferungsverfahren in Australien",
-   "thema": "Das Bundesgericht von Australien hebt eine einstweilige Verfügung gegen die Auslieferung eines australischen Staatsbürgers auf.",
-   "begruendung": "Die Meldung wurde von 2 Quellen (Wikipedia, AFP) bestätigt.",
-   "quelle": {
-    "name": "The Federal Court of Australia lifts an injunction blocking the extradition of Australian citizen and former United States Marine Corps…",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · AFP",
-     "Wikipedia · Reuters"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Das Bundesgericht von Australien hebt eine einstweilige Verfügung gegen die Auslieferung eines australischen Staatsbürge",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-12T20:50:15Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-a913d2f5",
