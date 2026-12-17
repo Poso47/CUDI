@@ -1,69 +1,51 @@
 {
- "erzeugt": "2026-12-17T13:33:27Z",
- "anzahl": 16,
- "nur_ausland": 1,
+ "erzeugt": "2026-12-17T22:19:07Z",
+ "anzahl": 11,
+ "nur_ausland": 0,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "AfD premier plans office to organise 'remigration' from eastern German state",
-   "kurz": "Ulrich Siegmund announces a string of policies including the highly contentious migrant plan in first speech as Saxony-Anhalt leader.",
-   "link": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
-   "sprache": "en",
-   "zeit": "2026-12-16T19:47:35+01:00",
-   "ausland_quellen": 3,
+   "titel": "Deutscher Bundesrat stimmt am Freitag über Prüfung von AfD-Verbotsantrag ab",
+   "kurz": "Eine Bund-Länder-Arbeitsgruppe soll im Fall einer Zustimmung prüfen, ob bei der AfD Voraussetzungen für ein Verbot oder den Ausschluss von der…",
+   "link": "https://www.derstandard.at/story/3000000354906/abstimmung-252ber-pr252fung-von-afd-verbotsantrag-im-deutschen-bundesrat?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-17T18:23:15Z",
+   "ausland_quellen": 1,
    "laender": [
-    "Frankreich",
-    "Großbritannien"
+    "Österreich"
    ],
    "laender_einig": [
-    "Frankreich",
-    "Großbritannien"
+    "Österreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "BBC Europe (Großbritannien): AfD premier plans office to organise 'remigration' from eastern German state",
-    "Guardian Germany (Großbritannien): German far-right state leader vows to open office to oversee mass deportations",
-    "Le Monde (en) (Frankreich): German lawmakers in AfD-ruled state vote to axe public broadcaster deal"
+    "Der Standard (Österreich): Deutscher Bundesrat stimmt am Freitag über Prüfung von AfD-Verbotsantrag ab"
    ],
    "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 3,
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Prominente fordern Vorbereitung von AfD-Verbotsantrag",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbot-antrag-102.html"
+    }
+   ],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
-     "beteiligt": false,
-     "titel": "AfD premier plans office to organise 'remigration' from eastern German state",
-     "link": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
+     "quelle": "Der Standard",
+     "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "German far-right state leader vows to open office to oversee mass deportations",
-     "link": "https://www.theguardian.com/world/2026/dec/15/afd-state-leader-office-mass-deportations",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "German lawmakers in AfD-ruled state vote to axe public broadcaster deal",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/16/german-lawmakers-in-afd-ruled-state-vote-to-axe-public-broadcaster-deal_6805702_4.html",
-     "eigentuemer": "gehört Groupe Le Monde",
+     "titel": "Deutscher Bundesrat stimmt am Freitag über Prüfung von AfD-Verbotsantrag ab",
+     "link": "https://www.derstandard.at/story/3000000354906/abstimmung-252ber-pr252fung-von-afd-verbotsantrag-im-deutschen-bundesrat?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -124,13 +106,7 @@
     "Der Standard (Österreich): Für Kanzler Merz könnte es mit der neuen SPD-Chefin Schwesig ungemütlich werden"
    ],
    "staatsnah": [],
-   "deutsch_quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Schwesig stellt sich hinter Koalition und Kanzler",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/spd-vorsitz-schwesig-100.html"
-    }
-   ],
+   "deutsch_quellen": [],
    "nur_ausland": false,
    "unabhaengig_n": 1,
    "abhaengig": [],
@@ -144,45 +120,6 @@
      "titel": "Für Kanzler Merz könnte es mit der neuen SPD-Chefin Schwesig ungemütlich werden",
      "link": "https://www.derstandard.at/story/3000000354804/fuer-kanzler-merz-koennte-es-mit-der-neuen-spd-chefin-schwesig-ungemuetlich-werden?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "My Brother, the Stasi and I: A Family’s Story of Betrayal and Surveillance",
-   "kurz": "A Cold War survivor confronts former East German Stasi officers to uncover why his brother became an informant.",
-   "link": "https://www.aljazeera.com/video/witness/2026/12/17/my-brother-the-stasi-and-i-a-familys-story-of-betrayal-and-surveillance?traffic_source=rss",
-   "sprache": "en",
-   "zeit": "2026-12-17T12:23:30Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Katar"
-   ],
-   "laender_einig": [
-    "Katar"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Al Jazeera (Katar): My Brother, the Stasi and I: A Family’s Story of Betrayal and Surveillance"
-   ],
-   "staatsnah": [
-    "Al Jazeera"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Al Jazeera",
-     "land": "Katar",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "My Brother, the Stasi and I: A Family’s Story of Betrayal and Surveillance",
-     "link": "https://www.aljazeera.com/video/witness/2026/12/17/my-brother-the-stasi-and-i-a-familys-story-of-betrayal-and-surveillance?traffic_source=rss",
-     "eigentuemer": "staatlich (Katar)",
      "zaehlt_nicht": ""
     }
    ]
@@ -225,43 +162,6 @@
    ]
   },
   {
-   "titel": "Europas neuer Pragmatismus gegenüber Afrikas Militärregimen",
-   "kurz": "Deutschland und acht weitere EU-Staaten drängen auf eine Wiederaufnahme der Zusammenarbeit mit den Militärregierungen im Sahel. Malis Junta versucht, indirekte…",
-   "link": "https://www.derstandard.at/story/3000000354640/europas-neuer-pragmatismus-gegenueber-afrikas-militaerregimen?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-17T04:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Europas neuer Pragmatismus gegenüber Afrikas Militärregimen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Europas neuer Pragmatismus gegenüber Afrikas Militärregimen",
-     "link": "https://www.derstandard.at/story/3000000354640/europas-neuer-pragmatismus-gegenueber-afrikas-militaerregimen?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Mexican journalist covering pro-Palestine protests faces deportation from Germany",
    "kurz": "Ignacio Rosaslanda says authorities have treated his reporting as threat to public security, Germany's interests despite absence of any conviction",
    "link": "https://www.aa.com.tr/en/europe/mexican-journalist-covering-pro-palestine-protests-faces-deportation-from-germany/4162050",
@@ -296,43 +196,6 @@
      "titel": "Mexican journalist covering pro-Palestine protests faces deportation from Germany",
      "link": "https://www.aa.com.tr/en/europe/mexican-journalist-covering-pro-palestine-protests-faces-deportation-from-germany/4162050",
      "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Erwin Pröll wird 80: Festgottesdienst im Stift Melk",
-   "kurz": "Pröll ist mit fast einem Vierteljahrhundert der längstdienende Landeschef Niederösterreichs. Er habe \"das Bundesland geprägt\", betonte Bundeskanzler Stocker…",
-   "link": "https://www.derstandard.at/story/3000000354654/erwin-pr246ll-wird-80-festgottesdienst-im-stift-melk?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-16T18:05:42Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Erwin Pröll wird 80: Festgottesdienst im Stift Melk"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Erwin Pröll wird 80: Festgottesdienst im Stift Melk",
-     "link": "https://www.derstandard.at/story/3000000354654/erwin-pr246ll-wird-80-festgottesdienst-im-stift-melk?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -449,96 +312,22 @@
    ]
   },
   {
-   "titel": "Far-right AfD leader to set up ‘remigration’ unit in Saxony-Anhalt – as it happened",
-   "kurz": "Ulrich Siegmund also says he plans to introduce a ‘mandatory work requirement’ for asylum seekers in German state Saxony-Anhalt’s far-right government moves to…",
-   "link": "https://www.theguardian.com/world/live/2026/dec/15/europe-live-afd-germany-eu-european-union-ukraine-russia-netherlands-latest-news-updates",
+   "titel": "France advances European nuclear deterrence strategy in 'Poker' exercise with Germany",
+   "kurz": "German military representatives attended a simulated nuclear raid carried out by France's strategic air forces for the first time on Tuesday. So far, 10…",
+   "link": "https://www.lemonde.fr/en/international/article/2026/12/17/france-advances-european-nuclear-deterrence-strategy-in-poker-exercise-with-germany_6806627_4.html",
    "sprache": "en",
-   "zeit": "2026-12-15T16:13:42Z",
+   "zeit": "2026-12-17T21:34:36+01:00",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Far-right AfD leader to set up ‘remigration’ unit in Saxony-Anhalt – as it happened"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Far-right AfD leader to set up ‘remigration’ unit in Saxony-Anhalt – as it happened",
-     "link": "https://www.theguardian.com/world/live/2026/dec/15/europe-live-afd-germany-eu-european-union-ukraine-russia-netherlands-latest-news-updates",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "‘The AfD is a completely irrational party’ – Kate Connolly and Philip Oltermann answered your quesitons",
-   "kurz": "Can the AfD’s victory in Saxony-Anhalt be contained? Our Berlin correspondent and European culture editor answered your questions. Ask a question: log in or…",
-   "link": "https://www.theguardian.com/community/live/2026/dec/14/the-rise-of-the-far-right-in-germany-kate-connolly-and-philip-oltermann-answer-your-questions",
-   "sprache": "en",
-   "zeit": "2026-12-15T15:31:32Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): ‘The AfD is a completely irrational party’ – Kate Connolly and Philip Oltermann answered your quesitons"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "‘The AfD is a completely irrational party’ – Kate Connolly and Philip Oltermann answered your quesitons",
-     "link": "https://www.theguardian.com/community/live/2026/dec/14/the-rise-of-the-far-right-in-germany-kate-connolly-and-philip-oltermann-answer-your-questions",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "KOMMENTAR - Will die Schweiz weniger Asylsuchende, muss sie stärker auf Abschreckung setzen. Von Dänemark kann sie lernen, wie das geht",
-   "kurz": "Zu viele Gesuche, explodierende Kosten. Dem Land entgleitet das Asylwesen. Doch die meisten Politiker, voran Bundesrat Jans, geben sich damit zufrieden, die…",
-   "link": "https://www.nzz.ch/meinung/will-die-schweiz-weniger-asylsuchende-muss-sie-staerker-auf-abschreckung-setzen-von-daenemark-kann-sie-lernen-wie-das-geht-ld.10094161",
-   "sprache": "de",
-   "zeit": "2026-12-17T10:02:22Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
+    "Frankreich"
    ],
    "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Schweiz"
+    "Frankreich"
    ],
    "zusammenfassung": [
-    "NZZ (Schweiz): KOMMENTAR - Will die Schweiz weniger Asylsuchende, muss sie stärker auf Abschreckung setzen. Von Dänemark kann sie lernen, wie das geht"
+    "Le Monde (en) (Frankreich): France advances European nuclear deterrence strategy in 'Poker' exercise with Germany"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -548,13 +337,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NZZ",
-     "land": "Schweiz",
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
      "art": "privat",
      "beteiligt": true,
-     "titel": "KOMMENTAR - Will die Schweiz weniger Asylsuchende, muss sie stärker auf Abschreckung setzen. Von Dänemark kann sie lernen, wie das geht",
-     "link": "https://www.nzz.ch/meinung/will-die-schweiz-weniger-asylsuchende-muss-sie-staerker-auf-abschreckung-setzen-von-daenemark-kann-sie-lernen-wie-das-geht-ld.10094161",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "titel": "France advances European nuclear deterrence strategy in 'Poker' exercise with Germany",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/17/france-advances-european-nuclear-deterrence-strategy-in-poker-exercise-with-germany_6806627_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
     }
    ]
@@ -636,28 +425,8 @@
    ]
   }
  ],
- "verbindungen": [
-  {
-   "name": "Philip Oltermann",
-   "wikidata": "https://www.wikidata.org/wiki/Q93485221",
-   "beschreibung": "German-born British journalist and the current chief of The Guardian's Berlin bureau",
-   "verbindungen": [
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "The Guardian",
-     "link": "https://www.wikidata.org/wiki/Q11148",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "‘The AfD is a completely irrational party’ – Kate Connolly and Philip Oltermann answered your quesitons"
-   ]
-  }
- ],
+ "verbindungen": [],
  "wikidata_cache": {
-  "Berliner Koalition": {
-   "keine_treffer": true
-  },
   "Rechtsextremes Weltbild": {
    "keine_treffer": true
   },
@@ -1938,6 +1707,9 @@
    "keine_treffer": true
   },
   "Chefin Schwesig": {
+   "keine_treffer": true
+  },
+  "Deutscher Bundesrat": {
    "keine_treffer": true
   }
  }
