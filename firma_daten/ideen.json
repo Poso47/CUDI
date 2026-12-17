@@ -2,7 +2,7 @@
  "erzeugt": "2026-12-16T16:04:49Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 62,
+ "anzahl": 60,
  "neu": 12,
  "ideen": [
   {
@@ -1723,56 +1723,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-10T20:57:34Z"
-  },
-  {
-   "id": "idee-efa88a04",
-   "bereich": "erklaer",
-   "titel": "Wie Wetter im Norden entsteht",
-   "thema": "Wind und Regen prägen das Wettergeschehen in Hamburg",
-   "begruendung": "Das Thema ist in den deutschen Trends vertreten und durch WELT-Meldungen gestützt.",
-   "quelle": {
-    "name": "wetter hamburg",
-    "typ": "trend",
-    "score": 80.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Wind und Regen prägen das Wettergeschehen in Hamburg"
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-09T19:02:32Z"
-  },
-  {
-   "id": "idee-95c9ecad",
-   "bereich": "fakten",
-   "titel": "Hintergründe zu historischen Wikipedia-Suchen",
-   "thema": "Ein Blick auf die meistgelesenen Enzyklopädie-Seiten des Tages",
-   "begruendung": "Das Thema belegt hohe Aufrufzahlen in den Wikipedia-Statistiken.",
-   "quelle": {
-    "name": "Primitive accumulation",
-    "typ": "trend",
-    "score": 90.0,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Ein Blick auf die meistgelesenen Enzyklopädie-Seiten des Tages",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-09T19:02:32Z"
   }
  ]
 }
