@@ -1,6 +1,6 @@
 {
- "erzeugt": "2026-12-17T06:14:38Z",
- "anzahl": 19,
+ "erzeugt": "2026-12-17T13:33:27Z",
+ "anzahl": 16,
  "nur_ausland": 1,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
@@ -13,32 +13,26 @@
    "link": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
    "sprache": "en",
    "zeit": "2026-12-16T19:47:35+01:00",
-   "ausland_quellen": 5,
+   "ausland_quellen": 3,
    "laender": [
     "Frankreich",
-    "Großbritannien",
-    "Indien"
+    "Großbritannien"
    ],
    "laender_einig": [
     "Frankreich",
-    "Großbritannien",
-    "Indien"
+    "Großbritannien"
    ],
-   "bestaetigt_laender": true,
+   "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
     "BBC Europe (Großbritannien): AfD premier plans office to organise 'remigration' from eastern German state",
     "Guardian Germany (Großbritannien): German far-right state leader vows to open office to oversee mass deportations",
-    "France 24 (Frankreich): Germany's first far-right premier since Nazi era to set up 'remigration' office",
-    "Le Monde (en) (Frankreich): German lawmakers in AfD-ruled state vote to axe public broadcaster deal",
-    "The Hindu (Indien): German far-right state leader to establish ‘remigration’ office"
+    "Le Monde (en) (Frankreich): German lawmakers in AfD-ruled state vote to axe public broadcaster deal"
    ],
-   "staatsnah": [
-    "France 24"
-   ],
+   "staatsnah": [],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 5,
+   "unabhaengig_n": 3,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -63,16 +57,6 @@
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "France 24",
-     "land": "Frankreich",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Germany's first far-right premier since Nazi era to set up 'remigration' office",
-     "link": "https://www.france24.com/en/europe/20261215-germany-s-first-far-right-premier-since-nazi-era-to-set-up-remigration-office",
-     "eigentuemer": "staatlich (Frankreich)",
-     "zaehlt_nicht": ""
-    },
-    {
      "quelle": "Le Monde (en)",
      "land": "Frankreich",
      "art": "privat",
@@ -81,15 +65,124 @@
      "link": "https://www.lemonde.fr/en/international/article/2026/12/16/german-lawmakers-in-afd-ruled-state-vote-to-axe-public-broadcaster-deal_6805702_4.html",
      "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
-    },
+    }
+   ]
+  },
+  {
+   "titel": "Belgischer Medienkonzern Mediahuis kauft in Deutschland zu",
+   "kurz": "Nach den \"Aachener Nachrichten\" übernimmt die Gruppe die Lensing-Gruppe um die \"Ruhr Nachrichten\"",
+   "link": "https://www.derstandard.at/story/3000000354807/belgischer-medienkonzern-mediahuis-kauft-in-deutschland-zu?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-17T12:39:38Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Belgischer Medienkonzern Mediahuis kauft in Deutschland zu"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
     {
-     "quelle": "The Hindu",
-     "land": "Indien",
+     "quelle": "Der Standard",
+     "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "German far-right state leader to establish ‘remigration’ office",
-     "link": "https://www.thehindu.com/news/international/german-far-right-state-leader-to-establish-remigration-office/article71818964.ece",
-     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "titel": "Belgischer Medienkonzern Mediahuis kauft in Deutschland zu",
+     "link": "https://www.derstandard.at/story/3000000354807/belgischer-medienkonzern-mediahuis-kauft-in-deutschland-zu?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Für Kanzler Merz könnte es mit der neuen SPD-Chefin Schwesig ungemütlich werden",
+   "kurz": "Die Ministerpräsidentin von Mecklenburg-Vorpommern will das rote Profil schärfen und ist als Kritikerin des Kanzlers bekannt",
+   "link": "https://www.derstandard.at/story/3000000354804/fuer-kanzler-merz-koennte-es-mit-der-neuen-spd-chefin-schwesig-ungemuetlich-werden?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-17T12:27:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Für Kanzler Merz könnte es mit der neuen SPD-Chefin Schwesig ungemütlich werden"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Schwesig stellt sich hinter Koalition und Kanzler",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/spd-vorsitz-schwesig-100.html"
+    }
+   ],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Für Kanzler Merz könnte es mit der neuen SPD-Chefin Schwesig ungemütlich werden",
+     "link": "https://www.derstandard.at/story/3000000354804/fuer-kanzler-merz-koennte-es-mit-der-neuen-spd-chefin-schwesig-ungemuetlich-werden?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "My Brother, the Stasi and I: A Family’s Story of Betrayal and Surveillance",
+   "kurz": "A Cold War survivor confronts former East German Stasi officers to uncover why his brother became an informant.",
+   "link": "https://www.aljazeera.com/video/witness/2026/12/17/my-brother-the-stasi-and-i-a-familys-story-of-betrayal-and-surveillance?traffic_source=rss",
+   "sprache": "en",
+   "zeit": "2026-12-17T12:23:30Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Katar"
+   ],
+   "laender_einig": [
+    "Katar"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Al Jazeera (Katar): My Brother, the Stasi and I: A Family’s Story of Betrayal and Surveillance"
+   ],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "My Brother, the Stasi and I: A Family’s Story of Betrayal and Surveillance",
+     "link": "https://www.aljazeera.com/video/witness/2026/12/17/my-brother-the-stasi-and-i-a-familys-story-of-betrayal-and-surveillance?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
      "zaehlt_nicht": ""
     }
    ]
@@ -127,43 +220,6 @@
      "titel": "Peruvians living with flood risk begin latest climate litigation against German energy company",
      "link": "https://www.theguardian.com/world/2026/dec/17/peru-huaraz-flood-risk-glacier-climate-litigation-rwe-german-energy-company",
      "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bidirektionales Laden: E-Autos verdienen jetzt Geld auf dem Parkplatz",
-   "kurz": "BMW, VW und Mercedes starten in Deutschland erste Tarife für bidirektionales Laden. Kunden winken bis zu 720 Euro Bonus im Jahr – und der Akku hält durch.",
-   "link": "https://www.nzz.ch/mobilitaet/bidirektionales-laden-e-autos-verdienen-jetzt-geld-auf-dem-parkplatz-ld.10088590",
-   "sprache": "de",
-   "zeit": "2026-12-17T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Bidirektionales Laden: E-Autos verdienen jetzt Geld auf dem Parkplatz"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Bidirektionales Laden: E-Autos verdienen jetzt Geld auf dem Parkplatz",
-     "link": "https://www.nzz.ch/mobilitaet/bidirektionales-laden-e-autos-verdienen-jetzt-geld-auf-dem-parkplatz-ld.10088590",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -240,43 +296,6 @@
      "titel": "Mexican journalist covering pro-Palestine protests faces deportation from Germany",
      "link": "https://www.aa.com.tr/en/europe/mexican-journalist-covering-pro-palestine-protests-faces-deportation-from-germany/4162050",
      "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "El Bayern acaba con la imbatibilidad europea del Barça",
-   "kurz": "El conjunto alemán desordena a las de Pere Romeu con tres goles en apenas 18 minutos",
-   "link": "https://elpais.com/deportes/futbol/2026-12-16/el-bayern-acaba-con-la-imbatibilidad-europea-del-barca.html",
-   "sprache": "es",
-   "zeit": "2026-12-16T22:46:36Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): El Bayern acaba con la imbatibilidad europea del Barça"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "El Bayern acaba con la imbatibilidad europea del Barça",
-     "link": "https://elpais.com/deportes/futbol/2026-12-16/el-bayern-acaba-con-la-imbatibilidad-europea-del-barca.html",
-     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
@@ -393,120 +412,6 @@
    ]
   },
   {
-   "titel": "Dar departs for Berlin to attend R4, E4 ministerial meetings: FO",
-   "kurz": "Deputy Prime Minister and Foreign Minister Senator Ishaq Dar departed for Berlin on Wednesday to participate in the Regional Four (R4), and R4 plus European…",
-   "link": "https://www.dawn.com/news/2051657/dar-departs-for-berlin-to-attend-r4-e4-ministerial-meetings-fo",
-   "sprache": "en",
-   "zeit": "2026-12-16T17:46:41+05:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Pakistan"
-   ],
-   "laender_einig": [
-    "Pakistan"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Dawn (Pakistan): Dar departs for Berlin to attend R4, E4 ministerial meetings: FO"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Dawn",
-     "land": "Pakistan",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Dar departs for Berlin to attend R4, E4 ministerial meetings: FO",
-     "link": "https://www.dawn.com/news/2051657/dar-departs-for-berlin-to-attend-r4-e4-ministerial-meetings-fo",
-     "eigentuemer": "gehört Dawn Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Merz will alle EU-Partner zu mehr Hilfskrediten für die Ukraine zwingen",
-   "kurz": "Sanchez sorgte mit Verschiebung der EU-Budgetverhandlungen für Sand im Getriebe. Wichtiges Abkommen mit Indien und Wahl der EZB-Spitze erledigt",
-   "link": "https://www.derstandard.at/story/3000000354492/weitere-hilfskredite-der-eu-fuer-die-ukraine-haengen-in-der-luft?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-16T14:55:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Indien",
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Merz will alle EU-Partner zu mehr Hilfskrediten für die Ukraine zwingen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Merz will alle EU-Partner zu mehr Hilfskrediten für die Ukraine zwingen",
-     "link": "https://www.derstandard.at/story/3000000354492/weitere-hilfskredite-der-eu-fuer-die-ukraine-haengen-in-der-luft?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"Babylon Berlin\" geht ins Finale: Der Anfang vom Ende",
-   "kurz": "Die fünfte Staffel wurde nach dem Sky-Ausstieg von der ARD allein produziert. Das große Finale ist nicht nur spannungsgeladen, sondern brandaktuell",
-   "link": "https://www.derstandard.at/story/3000000353795/babylon-berlin-geht-ins-finale-der-anfang-vom-ende?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-16T12:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): \"Babylon Berlin\" geht ins Finale: Der Anfang vom Ende"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "\"Babylon Berlin\" geht ins Finale: Der Anfang vom Ende",
-     "link": "https://www.derstandard.at/story/3000000353795/babylon-berlin-geht-ins-finale-der-anfang-vom-ende?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "New gas-powered US datacenters could add equivalent emissions to Germany’s annual amount, study finds",
    "kurz": "At least 130 gas-fired power plants planned to meet AI datacenters’ rising energy needs, potentially releasing 864m tons of greenhouse gas emissions a year The…",
    "link": "https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany",
@@ -618,59 +523,22 @@
    ]
   },
   {
-   "titel": "‘Send them back’: how remigration entered the political mainstream - video",
-   "kurz": "Germany has just elected its first far-right state premier since the second world war, after Ulrich Siegmund campaigned on a policy of ‘remigration’. It calls…",
-   "link": "https://www.theguardian.com/news/video/2026/dec/15/send-them-back-how-remigration-entered-the-political-mainstream-video",
-   "sprache": "en",
-   "zeit": "2026-12-15T11:22:18Z",
+   "titel": "KOMMENTAR - Will die Schweiz weniger Asylsuchende, muss sie stärker auf Abschreckung setzen. Von Dänemark kann sie lernen, wie das geht",
+   "kurz": "Zu viele Gesuche, explodierende Kosten. Dem Land entgleitet das Asylwesen. Doch die meisten Politiker, voran Bundesrat Jans, geben sich damit zufrieden, die…",
+   "link": "https://www.nzz.ch/meinung/will-die-schweiz-weniger-asylsuchende-muss-sie-staerker-auf-abschreckung-setzen-von-daenemark-kann-sie-lernen-wie-das-geht-ld.10094161",
+   "sprache": "de",
+   "zeit": "2026-12-17T10:02:22Z",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): ‘Send them back’: how remigration entered the political mainstream - video"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "‘Send them back’: how remigration entered the political mainstream - video",
-     "link": "https://www.theguardian.com/news/video/2026/dec/15/send-them-back-how-remigration-entered-the-political-mainstream-video",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "German delegation observes French nuclear simulation for first time",
-   "kurz": "German government officials and military experts observed late Tuesday the latest edition of the POKER exercise on board 'a French high-value airborne asset,'…",
-   "link": "https://www.lemonde.fr/en/france/article/2026/12/16/german-delegation-observes-french-nuclear-simulation-for-first-time_6805505_7.html",
-   "sprache": "en",
-   "zeit": "2026-12-16T17:39:03+01:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
+    "Schweiz"
    ],
    "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Frankreich"
+    "Schweiz"
    ],
    "zusammenfassung": [
-    "Le Monde (en) (Frankreich): German delegation observes French nuclear simulation for first time"
+    "NZZ (Schweiz): KOMMENTAR - Will die Schweiz weniger Asylsuchende, muss sie stärker auf Abschreckung setzen. Von Dänemark kann sie lernen, wie das geht"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -680,13 +548,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
+     "quelle": "NZZ",
+     "land": "Schweiz",
      "art": "privat",
      "beteiligt": true,
-     "titel": "German delegation observes French nuclear simulation for first time",
-     "link": "https://www.lemonde.fr/en/france/article/2026/12/16/german-delegation-observes-french-nuclear-simulation-for-first-time_6805505_7.html",
-     "eigentuemer": "gehört Groupe Le Monde",
+     "titel": "KOMMENTAR - Will die Schweiz weniger Asylsuchende, muss sie stärker auf Abschreckung setzen. Von Dänemark kann sie lernen, wie das geht",
+     "link": "https://www.nzz.ch/meinung/will-die-schweiz-weniger-asylsuchende-muss-sie-staerker-auf-abschreckung-setzen-von-daenemark-kann-sie-lernen-wie-das-geht-ld.10094161",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -787,28 +655,6 @@
   }
  ],
  "wikidata_cache": {
-  "Felix Nmecha": {
-   "name": "Felix Nmecha",
-   "wikidata": "https://www.wikidata.org/wiki/Q60889488",
-   "beschreibung": "German association football player",
-   "verbindungen": []
-  },
-  "Borussia Dortmund": {
-   "name": "Borussia Dortmund",
-   "wikidata": "https://www.wikidata.org/wiki/Q41420",
-   "beschreibung": "German professional sports club based in Dortmund",
-   "verbindungen": [
-    {
-     "eigenschaft": "Eigentümer",
-     "wert": "Reinhard Rauball",
-     "link": "https://www.wikidata.org/wiki/Q881201",
-     "beendet": null
-    }
-   ]
-  },
-  "Abgeordneten Emde": {
-   "keine_treffer": true
-  },
   "Berliner Koalition": {
    "keine_treffer": true
   },
@@ -2083,6 +1929,15 @@
    "keine_treffer": true
   },
   "Afrikas Militärregimen": {
+   "keine_treffer": true
+  },
+  "Belgischer Medienkonzern": {
+   "keine_treffer": true
+  },
+  "Medienkonzern Mediahuis": {
+   "keine_treffer": true
+  },
+  "Chefin Schwesig": {
    "keine_treffer": true
   }
  }
