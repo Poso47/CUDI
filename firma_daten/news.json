@@ -1,29 +1,29 @@
 {
- "erzeugt": "2026-12-17T22:25:52Z",
+ "erzeugt": "2026-12-18T05:50:55Z",
  "anzahl": 60,
- "bestaetigt": 14,
+ "bestaetigt": 12,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
-   "titel": "New Epstein files bill becomes law after US Congress overrides Trump veto",
+   "titel": "Trump says he has 'nothing to hide' after Congress overrides Epstein files veto",
    "kurz": "The rare rebuke of Trump came hours after he vetoed the bill, arguing it put victims' privacy at risk and opened officials to legal \"attack\".",
    "link": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-17T22:21:37Z",
+   "zeit": "2026-12-18T05:44:39Z",
    "status": "bestätigt",
-   "n_quellen": 5,
-   "unabhaengig_n": 5,
+   "n_quellen": 4,
+   "unabhaengig_n": 4,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
-     "link": "https://www.bbc.co.uk/news/videos/cv0l33067j22o?at_medium=RSS&at_campaign=rss",
+     "quelle": "Wikipedia · BBC News",
+     "titel": "The United States Congress votes to override president Donald Trump 's veto of the Epstein Files Transparency Act II . (BBC News)",
+     "link": "https://www.bbc.com/news/articles/cqj9mmre7v1mo",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -45,65 +45,10 @@
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · RTÉ",
-     "titel": "The United States House of Representatives and the United States Senate both vote to override Donald Trump 's veto of the Epstein Files…",
-     "link": "https://www.rte.ie/news/us/2026/1217/1603194-trump-epstein/",
-     "eigentuemer": "gehört Raidió Teilifís Éireann",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    },
-    {
      "quelle": "Wikipedia · Reuters",
      "titel": "Indian prime minister Narendra Modi and United States president Donald Trump announce the signing of a US$ 500 billion trade deal between…",
      "link": "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/",
      "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 4,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sara Duterte ousted as Philippines vice-president and banned from politics",
-   "kurz": "The Senate impeachment court convicts the 48-year-old of unexplained wealth.",
-   "link": "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-17T11:20:14Z",
-   "status": "bestätigt",
-   "n_quellen": 4,
-   "unabhaengig_n": 4,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Sara Duterte ousted as Philippines vice-president and banned from politics",
-     "link": "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Philippine Senate ousts VP Sara Duterte from office",
-     "link": "https://www.dw.com/en/philippine-senate-ousts-vp-sara-duterte-from-office/a-80247305?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Philippine senators find Sara Duterte guilty of having unexplained wealth",
-     "link": "https://www.npr.org/2026/12/17/nx-s1-6082614/philippines-sara-duterte-guilty-impeachment-trial",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "Vice President of the Philippines Sara Duterte is convicted for betrayal of public trust and culpable violation of the Constitution of the…",
-     "link": "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office",
-     "eigentuemer": "gehört Agence France-Presse",
      "gruppe": 3,
      "zaehlt_nicht": ""
     }
@@ -131,10 +76,10 @@
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · CNN",
-     "titel": "United Kingdom prime minister Andy Burnham announces his proposal to replace the 700-year old unelected House of Lords with an elected…",
-     "link": "https://www.cnn.com/2026/12/17/uk/britain-house-of-lords-replaced-senate-intl",
-     "eigentuemer": "gehört Warner Bros. Discovery",
+     "quelle": "Wikipedia · BBC News",
+     "titel": "British prime minister Andy Burnham announces his proposal to replace the 700-year old unelected House of Lords with an elected senate …",
+     "link": "https://www.bbc.com/news/articles/c50mddrpy3j4o",
+     "eigentuemer": "gehört BBC",
      "gruppe": 1,
      "zaehlt_nicht": ""
     },
@@ -149,12 +94,51 @@
    ]
   },
   {
-   "titel": "Auch US-Senat überstimmt Trumps Epstein-Veto",
-   "kurz": "Nach dem US-Repräsentantenhaus hat auch der Senat das Veto von Präsident Trump überstimmt: Damit kann ein Gesetz zur weiteren Aufarbeitung des Skandals rund um…",
-   "link": "https://www.tagesschau.de/ausland/amerika/epstein-gesetz-trump-veto-kongress-100.html",
+   "titel": "Sara Duterte ousted as Philippines vice-president and banned from politics",
+   "kurz": "The Senate impeachment court convicts the 48-year-old of unexplained wealth.",
+   "link": "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-17T11:20:14Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Sara Duterte ousted as Philippines vice-president and banned from politics",
+     "link": "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Philippine senators find Sara Duterte guilty of having unexplained wealth",
+     "link": "https://www.npr.org/2026/12/17/nx-s1-6082614/philippines-sara-duterte-guilty-impeachment-trial",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AFP",
+     "titel": "The Philippine Senate votes 15–4–1 to convict vice president Sara Duterte for betrayal of public trust and culpable violation of the…",
+     "link": "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office",
+     "eigentuemer": "gehört Agence France-Presse",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US-Präsident unter Druck: Trump mit Epstein-Veto krachend gescheitert",
+   "kurz": "Das US-Präsidenten-Veto wurde überwältigend überstimmt, bei zusammen nur sechs Gegenstimmen. Das zweite Epstein-Transparenz-Gesetz ist damit in Kraft. Seine…",
+   "link": "https://www.tagesschau.de/ausland/amerika/trump-epstein-veto-102.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-17T20:22:08+01:00",
+   "zeit": "2026-12-18T05:00:39+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -163,8 +147,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "US-Repräsentantenhaus überstimmt Trumps Veto bei Epstein-Gesetz",
-     "link": "https://www.tagesschau.de/ausland/amerika/epstein-trump-repraesentantenhaus-100.html",
+     "titel": "Trump legt Veto gegen Gesetz zur Freigabe weiterer Epstein-Akten ein",
+     "link": "https://www.tagesschau.de/ausland/amerika/trump-epstein-gesetz-veto-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -204,37 +188,6 @@
      "quelle": "Deutsche Welle",
      "titel": "Ex-Minister wegen Lüge in Maut-Untersuchung zu Haftstraße verurteilt",
      "link": "https://www.dw.com/de/ex-minister-wegen-lüge-in-maut-untersuchung-zu-haftstraße-verurteilt/a-80253233?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Schwesig will Heil - SPD kürt Kandidaten für Parteivorsitz",
-   "kurz": "Schwesig will Heil - SPD kürt Kandidaten für Parteivorsitz",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1702666.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-17T20:18:35+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Vorschlag für die neue SPD-Doppelspitze steht: Schwesig und Heil treten zusammen an",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703268.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Manuela Schwesig und Hubertus Heil: Kann dieses Duo die SPD retten?",
-     "link": "https://www.dw.com/de/manuela-schwesig-und-hubertus-heil-kann-dieses-duo-die-spd-retten/a-80240941?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -359,7 +312,7 @@
     },
     {
      "quelle": "Wikipedia · Al Jazeera",
-     "titel": "Four seafarers go missing when a Dominica -flagged tanker sinks off Djibouti , near the Strait of Bab al-Mandab , due to an attack…",
+     "titel": "Seven seafarers go missing when a Dominica -flagged tanker sinks off Djibouti , near the Strait of Bab al-Mandab , due to an attack…",
      "link": "https://aje.news/5xvref?update=5252276",
      "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 1,
@@ -368,12 +321,12 @@
    ]
   },
   {
-   "titel": "Podcast 15 Minuten: SPD-Führung, Reiten und Hockey bei Olympia, Sauna",
-   "kurz": "Manuela Schwesig und Hubertus Heil wollen die SPD führen. Finden Olympische Spiele bald ohne Reiten und Hockey statt? Und wie gut sind Sauna und Dampfbad gegen…",
-   "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15min-podcast-spd-heil-schwesig-olympia-sauna-100.html",
+   "titel": "Schwesig will Heil - SPD kürt Kandidaten für Parteivorsitz",
+   "kurz": "Schwesig will Heil - SPD kürt Kandidaten für Parteivorsitz",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1702666.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-17T08:06:43+01:00",
+   "zeit": "2026-12-16T22:30:54+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -382,17 +335,48 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Podcast 15 Minuten: SPD-Führung, Reiten und Hockey bei Olympia, Sauna",
-     "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15min-podcast-spd-heil-schwesig-olympia-sauna-100.html",
+     "titel": "Schwesig will Heil - SPD kürt Kandidaten für Parteivorsitz",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1702666.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Deutsche Welle",
-     "titel": "Reiten und Hockey droht das Aus bei Olympia 2032",
-     "link": "https://www.dw.com/de/reiten-und-hockey-droht-das-aus-bei-olympia-2032/a-80239325?maca=de-rss-de-all-1119-xml-mrss",
+     "titel": "Manuela Schwesig und Hubertus Heil: Kann dieses Duo die SPD retten?",
+     "link": "https://www.dw.com/de/manuela-schwesig-und-hubertus-heil-kann-dieses-duo-die-spd-retten/a-80240941?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Iran attacks at least eight tankers in 24 hours, the most in a single day since the start of the war.",
+   "kurz": "",
+   "link": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+   "quelle": "Wikipedia · Al Jazeera and AFP",
+   "sprache": "en",
+   "zeit": "",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · Al Jazeera and AFP",
+     "titel": "Iran attacks at least eight tankers in 24 hours, the most in a single day since the start of the war.",
+     "link": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "Djiboutian president Ismaïl Omar Guelleh announces that seven people are missing after the attack the previous day on the tanker Lilac …",
+     "link": "https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc",
+     "eigentuemer": "gehört The Associated Press",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -430,65 +414,392 @@
    ]
   },
   {
-   "titel": "The Woolwich Crown Court sentences two Iranian men to four and nine years in prison respectively after convicting them of spying on Iran…",
-   "kurz": "The Woolwich Crown Court sentences two Iranian men to four and nine years in prison respectively after convicting them of spying on Iran International…",
-   "link": "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694",
-   "quelle": "Wikipedia · AP",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
+   "titel": "Börsenskandale: Was können die Anleger daraus lernen?",
+   "kurz": "Falsche Zahlen, falsche Versprechen: Nicht immer geht in den börsennotierten Unternehmen alles mit rechten Dingen zu. Für die geschädigten Anleger geht es…",
+   "link": "https://www.tagesschau.de/wirtschaft/schwarzbuch-kapitalmarkt-skandale-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T06:08:12+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Wikipedia · AP",
-     "titel": "The Woolwich Crown Court sentences two Iranian men to four and nine years in prison respectively after convicting them of spying on Iran…",
-     "link": "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694",
-     "eigentuemer": "gehört The Associated Press",
+     "quelle": "Tagesschau",
+     "titel": "Börsenskandale: Was können die Anleger daraus lernen?",
+     "link": "https://www.tagesschau.de/wirtschaft/schwarzbuch-kapitalmarkt-skandale-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · BBC News",
-     "titel": "The Tokyo District Court in Japan convicts and sentences to death the ringleader of a syndicate who remotely orchestrated a series of…",
-     "link": "https://www.bbc.com/news/articles/cqx2xzx1lx9ro",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "The number of dead sea turtles recovered across Romblon , Philippines , rises to 143. Moreover, six others are reported found in Oriental…",
-   "kurz": "The number of dead sea turtles recovered across Romblon , Philippines , rises to 143. Moreover, six others are reported found in Oriental Mindoro and three in…",
-   "link": "https://www.abs-cbn.com/news/regions/2026/12/15/sea-turtle-death-toll-in-romblon-rises-to-143-congress-moves-to-probe-mass-mortality-2144",
-   "quelle": "Wikipedia · ABS-CBN News",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1703364.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T06:05:36+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "abs-cbn.com"
-   ],
+   "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Wikipedia · ABS-CBN News",
-     "titel": "The number of dead sea turtles recovered across Romblon , Philippines , rises to 143. Moreover, six others are reported found in Oriental…",
-     "link": "https://www.abs-cbn.com/news/regions/2026/12/15/sea-turtle-death-toll-in-romblon-rises-to-143-congress-moves-to-probe-mass-mortality-2144",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1703364.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
-    },
+    }
+   ]
+  },
+  {
+   "titel": "Bundestag beschließt Stärkung der Bundeswehr-Reserve",
+   "kurz": "Bundestag beschließt Stärkung der Bundeswehr-Reserve",
+   "link": "https://www.tagesschau.de/video/video-1703360.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T05:38:52+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
     {
-     "quelle": "Wikipedia · AFP via France 24",
-     "titel": "In the Philippines, Romblon governor Trina Firmalo-Fabic reports that at least 85 sea turtles were found dead along the province 's…",
-     "link": "https://www.france24.com/en/live-news/20261214-dozens-of-sea-turtles-wash-up-dead-on-philippine-shores",
-     "eigentuemer": "staatlich (Frankreich)",
-     "gruppe": 1,
+     "quelle": "Tagesschau",
+     "titel": "Bundestag beschließt Stärkung der Bundeswehr-Reserve",
+     "link": "https://www.tagesschau.de/video/video-1703360.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bundesrat berät über den Umgang mit der AfD",
+   "kurz": "Bundesrat berät über den Umgang mit der AfD",
+   "link": "https://www.tagesschau.de/video/video-1703358.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T05:36:02+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Initiative von zehn Bundesländern: Bundesrat berät über AfD-Prüfverfahren",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-afd-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bundestag schließt Lücke bei Rentenausgleich nach Scheidung",
+   "kurz": "Eine Lücke beim Rentenausgleich zwischen geschiedenen Eheleuten wurde vom Bundestag geschlossen. Zukünftig werden auch nachträgliche Korrekturen…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/rentenausgleich-scheidung-bundestag-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T04:51:55+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bundestag schließt Lücke bei Rentenausgleich nach Scheidung",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/rentenausgleich-scheidung-bundestag-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US strike kills three 'narco-terrorists' in Caribbean",
+   "kurz": "US Southern Command said it carried out a \"lethal strike\" on a vessel \"operating along established narco-trafficking routes.\" Critics have questioned the…",
+   "link": "https://www.dw.com/en/us-strike-kills-three-narco-terrorists-in-caribbean/a-80260429?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-18T04:39:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "US strike kills three 'narco-terrorists' in Caribbean",
+     "link": "https://www.dw.com/en/us-strike-kills-three-narco-terrorists-in-caribbean/a-80260429?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bondi attack may not have been preventable, Australia inquiry says",
+   "kurz": "The antisemitism probe found that there were no intelligence failures before the Hanukkah massacre at Australia's Bondi Beach last year.",
+   "link": "https://www.dw.com/en/bondi-attack-may-not-have-been-preventable-australia-inquiry-says/a-80260413?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-18T04:09:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Bondi attack may not have been preventable, Australia inquiry says",
+     "link": "https://www.dw.com/en/bondi-attack-may-not-have-been-preventable-australia-inquiry-says/a-80260413?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Analysis: Trump faces onslaught from Congress in preview of what's to come",
+   "kurz": "Between a fierce rebuke on a Epstein bill and his commerce secretary being grilled for hours, Trump got a preview of what an adversarial Congress will look…",
+   "link": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T02:38:57Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Analysis: Trump faces onslaught from Congress in preview of what's to come",
+     "link": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Board of Peace and Cairo sign deal to train new Gaza police force in Egypt",
+   "kurz": "The new civilian force would help govern Gaza under a plan for the transfer of rule from Hamas.",
+   "link": "https://www.bbc.co.uk/news/articles/ckg5rrpvl33go?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T02:02:10Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Board of Peace and Cairo sign deal to train new Gaza police force in Egypt",
+     "link": "https://www.bbc.co.uk/news/articles/ckg5rrpvl33go?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "New York: 15-year-old girl bailed in Jacky Liang murder case",
+   "kurz": "A girl suspected of involvement in the death of Chinese cook Liang Jiecai has been released, pending trial. The teen is not accused of murder but of attempted…",
+   "link": "https://www.dw.com/en/new-york-15-year-old-girl-bailed-in-jacky-liang-murder-case/a-80260367?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-18T01:52:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "New York: 15-year-old girl bailed in Jacky Liang murder case",
+     "link": "https://www.dw.com/en/new-york-15-year-old-girl-bailed-in-jacky-liang-murder-case/a-80260367?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bundeswehr: Wehrübung für Reservisten zukünftig verpflichtend",
+   "kurz": "Reservisten können künftig zu Wehrübungen verpflichtet werden: Der Bundestag beschloss dazu ein Gesetz zur Stärkung der Reserve. Zusätzlich soll die Reserve…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/reservisten-wehruebungen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T01:07:46+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bundeswehr: Wehrübung für Reservisten zukünftig verpflichtend",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/reservisten-wehruebungen-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Tragedy of a social media moderator in Spain and her family's fight for justice",
+   "kurz": "Inés Mendoza's family said she died because of trauma she suffered due to her work as a moderator.",
+   "link": "https://www.bbc.co.uk/news/articles/cjdx13drg319o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T00:34:48Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Tragedy of a social media moderator in Spain and her family's fight for justice",
+     "link": "https://www.bbc.co.uk/news/articles/cjdx13drg319o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "'Chaos phase of cyber security is here' - how one AI tool is supercharging hacking",
+   "kurz": "There has been an explosion in hacking in the last two months, hitting services and big brands alike.",
+   "link": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T00:32:48Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "'Chaos phase of cyber security is here' - how one AI tool is supercharging hacking",
+     "link": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "'His death is still in my mind' - survivors recount horror of Nigeria communal attacks",
+   "kurz": "Recent attacks have added to a longstanding conflict involving land, grazing rights, farming and cattle rustling.",
+   "link": "https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T00:17:57Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "'His death is still in my mind' - survivors recount horror of Nigeria communal attacks",
+     "link": "https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Amazon versus Walmart – the race for faster delivery",
+   "kurz": "The two retail giants are investing billions of dollars in speeding up delivery. Who will win?",
+   "link": "https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T00:02:50Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Amazon versus Walmart – the race for faster delivery",
+     "link": "https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US Commerce chief Howard Lutnick denies criticism over Nvidia scandal",
+   "kurz": "In a bad-tempered Senate hearing, Howard Lutnick denied he was \"soft\" on national security and rejected calls to resign for a failure of oversight of Nvidia…",
+   "link": "https://www.dw.com/en/us-commerce-chief-howard-lutnick-denies-criticism-over-nvidia-scandal/a-80260301?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-17T23:36:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "US Commerce chief Howard Lutnick denies criticism over Nvidia scandal",
+     "link": "https://www.dw.com/en/us-commerce-chief-howard-lutnick-denies-criticism-over-nvidia-scandal/a-80260301?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
+   "kurz": "The US commerce secretary said senators were citing \"fake news\" while one Republican told him: \"You're hurting your country.\"",
+   "link": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-17T23:22:33Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
+     "link": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
@@ -556,52 +867,6 @@
      "quelle": "BBC World",
      "titel": "Police sent to HQ of Spain's far-right Vox party in EU fraud inquiry",
      "link": "https://www.bbc.co.uk/news/articles/c6kgvvkj4q8vo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1703312.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-17T22:00:37+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1703312.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
-   "kurz": "Lutnick said senators were citing \"fake news\" while one Republican told him: \"You're hurting your country.\"",
-   "link": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-17T21:20:29Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
-     "link": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -724,12 +989,12 @@
    ]
   },
   {
-   "titel": "Bundestag stärkt Schutz von Mietern",
-   "kurz": "Bundestag stärkt Schutz von Mietern",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703264.html",
+   "titel": "Auch US-Senat überstimmt Trumps Epstein-Veto",
+   "kurz": "Nach dem US-Repräsentantenhaus hat auch der Senat das Veto von Präsident Trump überstimmt: Damit kann ein Gesetz zur weiteren Aufarbeitung des Skandals rund um…",
+   "link": "https://www.tagesschau.de/ausland/amerika/epstein-gesetz-trump-veto-kongress-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-17T20:19:09+01:00",
+   "zeit": "2026-12-17T20:22:08+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -738,8 +1003,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Bundestag stärkt Schutz von Mietern",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703264.html",
+     "titel": "Auch US-Senat überstimmt Trumps Epstein-Veto",
+     "link": "https://www.tagesschau.de/ausland/amerika/epstein-gesetz-trump-veto-kongress-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -747,12 +1012,12 @@
    ]
   },
   {
-   "titel": "EZB erhöht Leitzins auf 2,75 Prozent",
-   "kurz": "EZB erhöht Leitzins auf 2,75 Prozent",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703270.html",
+   "titel": "Beide US-Kongresskammern überstimmen Blockade des US-Präsidenten bei Epstein-Akten",
+   "kurz": "Beide US-Kongresskammern überstimmen Blockade des US-Präsidenten bei Epstein-Akten",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703274.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-17T20:18:40+01:00",
+   "zeit": "2026-12-17T20:14:10+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -761,8 +1026,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "EZB erhöht Leitzins auf 2,75 Prozent",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703270.html",
+     "titel": "Beide US-Kongresskammern überstimmen Blockade des US-Präsidenten bei Epstein-Akten",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703274.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -902,29 +1167,6 @@
      "titel": "BGH-Urteil: Auch Cookie-Drittanbieter können haften",
      "link": "https://www.tagesschau.de/wirtschaft/technologie/cookie-drittanbieter-bgh-100.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Analysis: Trump faces fresh Republican fury as Epstein backlash erupts again",
-   "kurz": "The president may want to be done with the Epstein files, but the Epstein files aren't done with him, writes the BBC's Anthony Zurcher.",
-   "link": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-17T18:26:09Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Analysis: Trump faces fresh Republican fury as Epstein backlash erupts again",
-     "link": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1115,29 +1357,6 @@
    ]
   },
   {
-   "titel": "Israel's new government condemned for advancing plans for 3,000 settler homes",
-   "kurz": "Palestinians and Israeli peace groups criticise Israel's new defence minister, who says the government is \"committed to strengthening settlements”.",
-   "link": "https://www.bbc.co.uk/news/articles/c5gm3327y983o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-17T15:55:52Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Israel's new government condemned for advancing plans for 3,000 settler homes",
-     "link": "https://www.bbc.co.uk/news/articles/c5gm3327y983o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Sicily to offer €500 a month to stop young people leaving",
    "kurz": "The measure is the latest incentive aimed at stemming emigration from one of Italy's poorest regions.",
    "link": "https://www.bbc.co.uk/news/articles/cmp3vvkwred1o?at_medium=RSS&at_campaign=rss",
@@ -1293,259 +1512,6 @@
      "titel": "Explodierte Fabrik in Serbien: Welche Folgen hat das für die Rüstung?",
      "link": "https://www.tagesschau.de/ausland/europa/serbien-explodierte-fabrik-100.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Peruvians target German energy giant in new climate lawsuit",
-   "kurz": "A group of Andean villagers have filed a new David vs. Goliath lawsuit against a German energy company as they seek its help to protect their city from the…",
-   "link": "https://www.dw.com/en/peruvians-target-german-energy-giant-in-new-climate-lawsuit/a-80255430?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-17T15:14:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Peruvians target German energy giant in new climate lawsuit",
-     "link": "https://www.dw.com/en/peruvians-target-german-energy-giant-in-new-climate-lawsuit/a-80255430?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "MLS-Finale: Für Müller und die Whitecaps geht es um mehr als den Titel",
-   "kurz": "Ein Jahr nach der Endspiel-Pleite von 2025 steht Thomas Müller mit Vancouver erneut im Finale der Major League Soccer. Doch auch der Titel könnte die Fans kaum…",
-   "link": "https://www.dw.com/de/mls-finale-für-müller-und-die-whitecaps-geht-es-um-mehr-als-den-titel/a-80253268?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-17T15:01:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "MLS-Finale: Für Müller und die Whitecaps geht es um mehr als den Titel",
-     "link": "https://www.dw.com/de/mls-finale-für-müller-und-die-whitecaps-geht-es-um-mehr-als-den-titel/a-80253268?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "ECB raises interest rates again amid Iran war energy inflation",
-   "kurz": "The European Central Bank has raised its benchmark interest rates for the eurozone for the third time in 2026. It cited the \"energy shock that started in…",
-   "link": "https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-17T14:54:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "ECB raises interest rates again amid Iran war energy inflation",
-     "link": "https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "So schlagen Tages- und Festgeld die Inflation",
-   "kurz": "Banken geben die höheren Leitzinsen zunehmend an Verbraucher weiter. Tages- und Festgeldzinsen sind so hoch wie lange nicht. Es gilt aber einiges zu beachten…",
-   "link": "https://www.tagesschau.de/wirtschaft/finanzen/tagesgeld-zinsen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-17T14:36:49+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "So schlagen Tages- und Festgeld die Inflation",
-     "link": "https://www.tagesschau.de/wirtschaft/finanzen/tagesgeld-zinsen-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "EU verhängt Milliardenstrafe gegen Tiktok",
-   "kurz": "Brüssel macht Ernst: Das soziale Video-Netzwerk müsse seine suchtfördernden Elemente tilgen, so die EU-Kommission. Wird bis Mai kein Aktionsplan vorgelegt…",
-   "link": "https://www.dw.com/de/eu-verhängt-milliardenstrafe-gegen-tiktok/a-80255042?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-17T14:35:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "EU verhängt Milliardenstrafe gegen Tiktok",
-     "link": "https://www.dw.com/de/eu-verhängt-milliardenstrafe-gegen-tiktok/a-80255042?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Companies exploit lack of labor rights for remote workers in Pakistan",
-   "kurz": "International companies use IT staff in Pakistan to keep labor costs low. It helps that many of these workers can be fired without notice and with no legal…",
-   "link": "https://www.dw.com/en/companies-exploit-lack-of-labor-rights-for-remote-workers-in-pakistan/a-80253549?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-17T14:28:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Companies exploit lack of labor rights for remote workers in Pakistan",
-     "link": "https://www.dw.com/en/companies-exploit-lack-of-labor-rights-for-remote-workers-in-pakistan/a-80253549?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "India's energy security faces major test amid Middle East conflict",
-   "kurz": "India's dependence on imported energy has become a major foreign policy and economic challenge, as the conflict in the Middle East disrupts oil and gas…",
-   "link": "https://www.dw.com/en/india-s-energy-security-faces-major-test-amid-middle-east-conflict/a-80254853?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-17T14:27:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "India's energy security faces major test amid Middle East conflict",
-     "link": "https://www.dw.com/en/india-s-energy-security-faces-major-test-amid-middle-east-conflict/a-80254853?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Kinostart von \"Dune 3\": Wenn das Echte die KI ersetzt",
-   "kurz": "Heute startet \"Dune 3\" in den deutschen Kinos. Künstliche Intelligenz wird dabei sparsam eingesetzt. Werden \"von Menschen gemachte\" Filme zum neuen…",
-   "link": "https://www.tagesschau.de/kultur/dune-drei-kinostart-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-17T14:10:21+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Kinostart von \"Dune 3\": Wenn das Echte die KI ersetzt",
-     "link": "https://www.tagesschau.de/kultur/dune-drei-kinostart-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "TikTok fined €1.9bn and told to stop 'addictive features'",
-   "kurz": "The social media platform said it strongly disagreed with the decision and would be appealing.",
-   "link": "https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-17T14:03:48Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "TikTok fined €1.9bn and told to stop 'addictive features'",
-     "link": "https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Reformpaket für mehr Mieterschutz: Bundestag verschärft Mietrecht",
-   "kurz": "Der Bundestag hat ein Reformpaket für einen besseren Mieterschutz beschlossen. Vorgesehen sind etwa strengere Regeln für Indexmieten, Kurzzeit-Mietverträge und…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/bundestag-mietrecht-aenderungen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-17T13:52:34+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Reformpaket für mehr Mieterschutz: Bundestag verschärft Mietrecht",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/bundestag-mietrecht-aenderungen-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Pilots were warned of bad weather before fatal Florida jet crash",
-   "kurz": "A new report also reveals the Learjet was plummeting at more than 50,000 feet per minute seconds before the crash.",
-   "link": "https://www.bbc.co.uk/news/articles/c51k99vy4dgjo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-17T13:52:29Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Pilots were warned of bad weather before fatal Florida jet crash",
-     "link": "https://www.bbc.co.uk/news/articles/c51k99vy4dgjo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
