@@ -1,10 +1,113 @@
 {
- "erzeugt": "2026-12-17T11:45:31Z",
+ "erzeugt": "2026-12-18T11:26:30Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 55,
- "neu": 10,
+ "anzahl": 57,
+ "neu": 3,
  "ideen": [
+  {
+   "id": "idee-c80733d2",
+   "bereich": "fakten",
+   "titel": "Wie Darmbakterien unser Denken beeinflussen",
+   "thema": "Darm-Hirn-Achse und mikrobiom",
+   "begruendung": "Das Thema mikrobiom zeigt laut Google-Trends und Spektrum der Wissenschaft großes Interesse an der Darm-Hirn-Achse.",
+   "quelle": {
+    "name": "mikrobiom",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Darm-Hirn-Achse und mikrobiom",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-18T11:25:46Z",
+   "recherche": [
+    {
+     "text": "Bauchgefühl und Psyche: Wie unser Denken den Körper beeinflusst",
+     "status": "einzeln",
+     "datum": "2026-12-18",
+     "quellen": [
+      {
+       "quelle": "NZZ",
+       "url": "https://www.nzz.ch/video/format/gesunder-darm-gesunde-psyche-wie-das-mikrobiom-unser-gehirn-beeinflusst-ld.10092841",
+       "datum": "2026-12-18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-e311fc4b",
+   "bereich": "erklaer",
+   "titel": "Die unsichtbare Macht in deinem Bauch",
+   "thema": "Funktionsweise der Darm-Hirn-Achse",
+   "begruendung": "Das Thema mikrobiom und die Wirkung von Darmbakterien auf das Gehirn stehen im Fokus der aktuellen Google-Trends.",
+   "quelle": {
+    "name": "mikrobiom",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Funktionsweise der Darm-Hirn-Achse"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-18T11:25:46Z",
+   "recherche": [
+    {
+     "text": "Die Berliner Newcomerin Amélia will Schmetterlinge im Bauch statt Gedankenkarussell im Kopf und macht daraus ihre erste EP.",
+     "status": "einzeln",
+     "datum": "2026-12-16",
+     "quellen": [
+      {
+       "quelle": "kulturnews.de",
+       "url": "https://kulturnews.de/hits-hidden-gems-das-kulturnews-musikjahr-2026/",
+       "datum": "2026-12-16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-210c039a",
+   "bereich": "reportage",
+   "titel": "Gerichtsurteil: Bewährungsstrafe für Ex-Minister",
+   "thema": "Ex-Verkehrsminister Scheuer zu Bewährungsstrafe verurteilt",
+   "begruendung": "Die Meldung ist durch zwei Quellen bei der Tagesschau bestätigt, und Andreas Scheuer verzeichnet hohe Wikipedia-Aufrufe.",
+   "quelle": {
+    "name": "Andreas Scheuer",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Ex-Verkehrsminister Scheuer zu Bewährungsstrafe verurteilt",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-18T11:25:46Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-0a3e1019",
    "bereich": "ranking",
@@ -1220,33 +1323,6 @@
    "auftrag": {
     "art": "reportage",
     "thema": "Rücktrík des belgischen Premierministers nach Budgetverhandlungen",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-13T19:59:53Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-bdc737b7",
-   "bereich": "reportage",
-   "titel": "Hintergründe zur Fabrik-Explosion in Serbien",
-   "thema": "Das Unglück in der serbischen Fabrik",
-   "begruendung": "Bestätigt durch Berichte der BBC World über die Explosion.",
-   "quelle": {
-    "name": "What we know about the deadly Serbia factory blast",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "Wikipedia · Channels TV/AFP"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Das Unglück in der serbischen Fabrik",
     "sprache": "de"
    },
    "app_auftrag": true,
