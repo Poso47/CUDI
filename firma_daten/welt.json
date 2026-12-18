@@ -1,12 +1,160 @@
 {
- "erzeugt": "2026-12-17T22:19:07Z",
- "anzahl": 11,
+ "erzeugt": "2026-12-18T05:40:47Z",
+ "anzahl": 13,
  "nur_ausland": 0,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Women’s shelters in AfD-run German state fear for future despite funding U-turn",
+   "kurz": "Some centres in Saxony-Anhalt say they may have to turn away women fleeing violence before Christmas despite assurance from premier Ulrich Siegmund Women’s…",
+   "link": "https://www.theguardian.com/world/2026/dec/18/womens-shelters-afd-state-fear-funding",
+   "sprache": "en",
+   "zeit": "2026-12-18T05:00:03Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Women’s shelters in AfD-run German state fear for future despite funding U-turn"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Women’s shelters in AfD-run German state fear for future despite funding U-turn",
+     "link": "https://www.theguardian.com/world/2026/dec/18/womens-shelters-afd-state-fear-funding",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "DER ANDERE BLICK - Neue deutsche Härte: Niemand ist so schlecht auf einen Lagerwahlkampf vorbereitet wie die CDU",
+   "kurz": "Was in vielen westlichen Ländern längst politischer Alltag ist, erfasst nun auch Deutschland: eine unversöhnliche Auseinandersetzung zwischen links und rechts…",
+   "link": "https://www.nzz.ch/meinung/neue-deutsche-haerte-niemand-ist-so-schlecht-auf-einen-lagerwahlkampf-vorbereitet-wie-die-union-ld.10094897",
+   "sprache": "de",
+   "zeit": "2026-12-18T04:35:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): DER ANDERE BLICK - Neue deutsche Härte: Niemand ist so schlecht auf einen Lagerwahlkampf vorbereitet wie die CDU"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "DER ANDERE BLICK - Neue deutsche Härte: Niemand ist so schlecht auf einen Lagerwahlkampf vorbereitet wie die CDU",
+     "link": "https://www.nzz.ch/meinung/neue-deutsche-haerte-niemand-ist-so-schlecht-auf-einen-lagerwahlkampf-vorbereitet-wie-die-union-ld.10094897",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Jenny Erpenbeck, escritora: “Cuando veo un edificio perfecto, pienso en cómo será su destrucción”",
+   "kurz": "La autora alemana, que creció en la RDA, lleva décadas explorando cómo la Historia irrumpe en la intimidad de las personas. Después del éxito de ‘Kairós’…",
+   "link": "https://elpais.com/babelia/2026-12-18/jenny-erpenbeck-escritora-cuando-veo-un-edificio-perfecto-pienso-en-como-sera-su-destruccion.html",
+   "sprache": "es",
+   "zeit": "2026-12-18T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Jenny Erpenbeck, escritora: “Cuando veo un edificio perfecto, pienso en cómo será su destrucción”"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Jenny Erpenbeck, escritora: “Cuando veo un edificio perfecto, pienso en cómo será su destrucción”",
+     "link": "https://elpais.com/babelia/2026-12-18/jenny-erpenbeck-escritora-cuando-veo-un-edificio-perfecto-pienso-en-como-sera-su-destruccion.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Derribó un molino eólico de 37 toneladas con tres tractores tras años sin funcionar y terminó en juicio",
+   "kurz": "En Frisia Oriental, Alemania, un productor de 78 años tiró abajo con maquinaria agrícola una turbina en desuso y recibió una condena judicial por…",
+   "link": "https://www.lanacion.com.ar/lifestyle/derribo-un-molino-eolico-de-37-toneladas-con-tres-tractores-tras-anos-sin-funcionar-y-termino-en-nid16122026/",
+   "sprache": "es",
+   "zeit": "2026-12-17T22:35:20Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Argentinien"
+   ],
+   "laender_einig": [
+    "Argentinien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "La Nación (Argentinien): Derribó un molino eólico de 37 toneladas con tres tractores tras años sin funcionar y terminó en juicio"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "La Nación",
+     "land": "Argentinien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Derribó un molino eólico de 37 toneladas con tres tractores tras años sin funcionar y terminó en juicio",
+     "link": "https://www.lanacion.com.ar/lifestyle/derribo-un-molino-eolico-de-37-toneladas-con-tres-tractores-tras-anos-sin-funcionar-y-termino-en-nid16122026/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Deutscher Bundesrat stimmt am Freitag über Prüfung von AfD-Verbotsantrag ab",
    "kurz": "Eine Bund-Länder-Arbeitsgruppe soll im Fall einer Zustimmung prüfen, ob bei der AfD Voraussetzungen für ein Verbot oder den Ausschluss von der…",
@@ -26,13 +174,7 @@
     "Der Standard (Österreich): Deutscher Bundesrat stimmt am Freitag über Prüfung von AfD-Verbotsantrag ab"
    ],
    "staatsnah": [],
-   "deutsch_quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Prominente fordern Vorbereitung von AfD-Verbotsantrag",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbot-antrag-102.html"
-    }
-   ],
+   "deutsch_quellen": [],
    "nur_ausland": false,
    "unabhaengig_n": 1,
    "abhaengig": [],
@@ -45,43 +187,6 @@
      "beteiligt": false,
      "titel": "Deutscher Bundesrat stimmt am Freitag über Prüfung von AfD-Verbotsantrag ab",
      "link": "https://www.derstandard.at/story/3000000354906/abstimmung-252ber-pr252fung-von-afd-verbotsantrag-im-deutschen-bundesrat?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Belgischer Medienkonzern Mediahuis kauft in Deutschland zu",
-   "kurz": "Nach den \"Aachener Nachrichten\" übernimmt die Gruppe die Lensing-Gruppe um die \"Ruhr Nachrichten\"",
-   "link": "https://www.derstandard.at/story/3000000354807/belgischer-medienkonzern-mediahuis-kauft-in-deutschland-zu?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-17T12:39:38Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Belgischer Medienkonzern Mediahuis kauft in Deutschland zu"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Belgischer Medienkonzern Mediahuis kauft in Deutschland zu",
-     "link": "https://www.derstandard.at/story/3000000354807/belgischer-medienkonzern-mediahuis-kauft-in-deutschland-zu?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
@@ -157,45 +262,6 @@
      "titel": "Peruvians living with flood risk begin latest climate litigation against German energy company",
      "link": "https://www.theguardian.com/world/2026/dec/17/peru-huaraz-flood-risk-glacier-climate-litigation-rwe-german-energy-company",
      "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mexican journalist covering pro-Palestine protests faces deportation from Germany",
-   "kurz": "Ignacio Rosaslanda says authorities have treated his reporting as threat to public security, Germany's interests despite absence of any conviction",
-   "link": "https://www.aa.com.tr/en/europe/mexican-journalist-covering-pro-palestine-protests-faces-deportation-from-germany/4162050",
-   "sprache": "en",
-   "zeit": "2026-12-17T01:05:55+03:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Türkei"
-   ],
-   "laender_einig": [
-    "Türkei"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Anadolu (Türkei): Mexican journalist covering pro-Palestine protests faces deportation from Germany"
-   ],
-   "staatsnah": [
-    "Anadolu"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Mexican journalist covering pro-Palestine protests faces deportation from Germany",
-     "link": "https://www.aa.com.tr/en/europe/mexican-journalist-covering-pro-palestine-protests-faces-deportation-from-germany/4162050",
-     "eigentuemer": "staatlich (Türkei)",
      "zaehlt_nicht": ""
     }
    ]
@@ -425,11 +491,31 @@
    ]
   }
  ],
- "verbindungen": [],
+ "verbindungen": [
+  {
+   "name": "Jenny Erpenbeck",
+   "wikidata": "https://www.wikidata.org/wiki/Q85361",
+   "beschreibung": "German opera director and writer (born 1967)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Deutsche Akademie für Sprache und Dichtung",
+     "link": "https://www.wikidata.org/wiki/Q459620",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Akademie der Wissenschaften und der Literatur Mainz",
+     "link": "https://www.wikidata.org/wiki/Q414163",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "Jenny Erpenbeck, escritora: “Cuando veo un edificio perfecto, pienso en cómo será su destrucción”"
+   ]
+  }
+ ],
  "wikidata_cache": {
-  "Rechtsextremes Weltbild": {
-   "keine_treffer": true
-  },
   "Emmanuel Macron": {
    "keine_treffer": true
   },
@@ -1711,6 +1797,25 @@
   },
   "Deutscher Bundesrat": {
    "keine_treffer": true
+  },
+  "Jenny Erpenbeck": {
+   "name": "Jenny Erpenbeck",
+   "wikidata": "https://www.wikidata.org/wiki/Q85361",
+   "beschreibung": "German opera director and writer (born 1967)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Deutsche Akademie für Sprache und Dichtung",
+     "link": "https://www.wikidata.org/wiki/Q459620",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Akademie der Wissenschaften und der Literatur Mainz",
+     "link": "https://www.wikidata.org/wiki/Q414163",
+     "beendet": null
+    }
+   ]
   }
  }
 }
