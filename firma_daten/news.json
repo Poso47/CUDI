@@ -1,12 +1,90 @@
 {
- "erzeugt": "2026-12-18T13:15:52Z",
+ "erzeugt": "2026-12-18T19:59:23Z",
  "anzahl": 60,
- "bestaetigt": 12,
+ "bestaetigt": 13,
  "hinweise": [
-  "GDELT: keine Daten erhalten"
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
+  {
+   "titel": "What'll happen with Epstein files after Congress overrides Trump veto?",
+   "kurz": "In a historic vote, the US Congress overturned the president's veto of the Epstein Files Transparence Act II, which has now gone into effect. What's next?",
+   "link": "https://www.dw.com/en/what-ll-happen-with-epstein-files-after-congress-overrides-trump-veto/a-80264884?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-18T19:17:00Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "What'll happen with Epstein files after Congress overrides Trump veto?",
+     "link": "https://www.dw.com/en/what-ll-happen-with-epstein-files-after-congress-overrides-trump-veto/a-80264884?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Congress overrides Trump's Epstein bill veto. And, Luigi Mangione faces sentencing",
+     "link": "https://www.npr.org/2026/12/18/g-s1-160229/up-first-newsletter-epstein-bill-veto-luigi-mangione-jacky-liang-lutnick-testimony",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · BBC News",
+     "titel": "The United States Congress votes to override president Donald Trump 's veto of the Epstein Files Transparency Act II . (BBC News)",
+     "link": "https://www.bbc.com/news/articles/cqj9mmre7v1mo",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Sara Duterte: Ex-Philippines vice-president says she accepts impeachment conviction",
+   "kurz": "Duterte's conviction also disqualifies her from running for president in 2028, where she is the frontrunner.",
+   "link": "https://www.bbc.co.uk/news/articles/c6e9kkejj9gzo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T13:35:00Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Sara Duterte: Ex-Philippines vice-president says she accepts impeachment conviction",
+     "link": "https://www.bbc.co.uk/news/articles/c6e9kkejj9gzo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "What Sara Duterte's ouster means for Philippine politics",
+     "link": "https://www.dw.com/en/what-sara-duterte-s-ouster-means-for-philippine-politics/a-80262201?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AFP",
+     "titel": "The Philippine Senate votes 15–4–1 to convict vice president Sara Duterte for betrayal of public trust and culpable violation of the…",
+     "link": "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office",
+     "eigentuemer": "gehört Agence France-Presse",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "UK PM Burnham says half-size senate to replace House of Lords",
    "kurz": "After a rare public statement from the office of King Charles III, Burnham said he would work closely with Buckingham Palace and other political parties to see…",
@@ -30,7 +108,7 @@
     },
     {
      "quelle": "Wikipedia · BBC News",
-     "titel": "British prime minister Andy Burnham announces his proposal to replace the 700-year old unelected House of Lords with an elected senate …",
+     "titel": "British prime minister Andy Burnham announces his proposal to replace the 700-year-old unelected House of Lords with an elected senate …",
      "link": "https://www.bbc.com/news/articles/c50mddrpy3j4o",
      "eigentuemer": "gehört BBC",
      "gruppe": 1,
@@ -41,45 +119,6 @@
      "titel": "Dominicans vote to elect 21 members of the House of Assembly . Incumbent prime minister Roosevelt Skerrit wins a seventh term in office…",
      "link": "https://www.reuters.com/world/americas/dominica-heads-polls-skerrit-looks-extend-22-year-premiership-2026-12-16/",
      "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Trump says he has 'nothing to hide' after Congress overrides Epstein files veto",
-   "kurz": "The rare rebuke of Trump came hours after he vetoed the bill, arguing it put victims' privacy at risk and opened officials to legal \"attack\".",
-   "link": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-18T10:44:25Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · BBC News",
-     "titel": "The United States Congress votes to override president Donald Trump 's veto of the Epstein Files Transparency Act II . (BBC News)",
-     "link": "https://www.bbc.com/news/articles/cqj9mmre7v1mo",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "US Congress overrides Trump's veto of Epstein files bill",
-     "link": "https://www.dw.com/en/us-congress-overrides-trump-s-veto-of-epstein-files-bill/a-80257955?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Ahead of Luigi Mangione's sentencing, Brian Thompson's family voices sorrow and loss",
-     "link": "https://www.npr.org/2026/12/18/nx-s1-6078622/mangione-sentencing-shooting-death-health-care-ceo",
-     "eigentuemer": "gehört NPR",
      "gruppe": 2,
      "zaehlt_nicht": ""
     }
@@ -125,12 +164,76 @@
    ]
   },
   {
-   "titel": "Ukraine strikes Russian bridge to Crimea, Moscow-installed official says",
-   "kurz": "Train services were temporarily suspended following the strikes but the extent of the damage is unclear.",
+   "titel": "Dobrindt will Arbeitsgruppe zu AfD-Verbotsverfahren offenbar nicht einberufen",
+   "kurz": "Der Bundesrat fordert die Bundesregierung auf, eine Arbeitsgruppe zum rechtlichen Umgang mit der AfD einzurichten. Innenminister Dobrindt hält diese aber für…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/dobrindt-afd-verbotsverfahren-104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T20:25:47+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Frank Bräutigam, SWR, zu der Prüfung eines AfD-Verbotsverfahrens",
+     "link": "https://www.tagesschau.de/video/video-1703734.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Bundesrat beschließt Arbeitsgruppe für AfD-Prüfverfahren",
+     "link": "https://www.dw.com/de/bundesrat-beschließt-arbeitsgruppe-für-afd-prüfverfahren/a-80262308?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "DFB beschließt Reform der Regionalliga",
+   "kurz": "DFB beschließt Reform der Regionalliga",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703864.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T20:18:59+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "sportschau.de"
+   ],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "DFB beschließt Regionalliga-Reform - Kompassmodell kommt",
+     "link": "https://www.sportschau.de/fussball/regionalliga-dfb-bundestag-beschliesst-kompassmodell,regionalliga-reform-kompassmodell-zugestimmt-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "\"Meister müssen aufsteigen\" - DFB beschließt Regionalliga-Reform",
+     "link": "https://www.dw.com/de/meister-müssen-aufsteigen-dfb-beschließt-regionalliga-reform/a-80261447?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ukraine strikes Russian bridge to Crimea, Russia says",
+   "kurz": "Train services were temporarily suspended, Russia's transport ministry said, but the extent of the damage is unclear.",
    "link": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-18T13:12:29Z",
+   "zeit": "2026-12-18T18:22:59Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -139,7 +242,7 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Ukraine strikes Russian bridge to Crimea, Moscow-installed official says",
+     "titel": "Ukraine strikes Russian bridge to Crimea, Russia says",
      "link": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
@@ -156,12 +259,12 @@
    ]
   },
   {
-   "titel": "German states back commission to assess possible AfD ban",
+   "titel": "German states back commission to assess possible ban on far-right AfD",
    "kurz": "Twelve of Germany's 16 states have backed the move to examine whether a ban on the AfD would be possible under the constitution.",
    "link": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-18T13:05:00Z",
+   "zeit": "2026-12-18T15:51:58Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -170,7 +273,7 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "German states back commission to assess possible AfD ban",
+     "titel": "German states back commission to assess possible ban on far-right AfD",
      "link": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
@@ -187,45 +290,12 @@
    ]
   },
   {
-   "titel": "DFB beschließt Regionalliga-Reform - Kompassmodell kommt",
-   "kurz": "Nach langen Streit gibt es nun eine Einigung: Das Kompassmodell für die Regionalliga kommt, der DFB-Bundestag hat der Reform für die vierte deutschen…",
-   "link": "https://www.sportschau.de/fussball/kompassmodell-einziger-antrag-beim-dfb-bundestag,regionalliga-reform-kompassmodell-zugestimmt-100.html",
+   "titel": "Kongress überstimmt Trumps Veto bei Epstein-Gesetz - worum geht es?",
+   "kurz": "Der Versuch, den Epstein-Skandal in den USA aufzuklären, geht in die nächste Runde - trotz der Versuche des US-Präsidenten, das zu verhindern. Was Trumps…",
+   "link": "https://www.tagesschau.de/ausland/amerika/trump-und-die-epsteinfiles-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-18T12:28:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "sportschau.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "DFB beschließt Regionalliga-Reform - Kompassmodell kommt",
-     "link": "https://www.sportschau.de/fussball/kompassmodell-einziger-antrag-beim-dfb-bundestag,regionalliga-reform-kompassmodell-zugestimmt-100.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "\"Meister müssen aufsteigen\" - DFB beschließt Regionalliga-Reform",
-     "link": "https://www.dw.com/de/meister-müssen-aufsteigen-dfb-beschließt-regionalliga-reform/a-80261447?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Beide US-Kongresskammern überstimmen Blockade des US-Präsidenten bei Epstein-Akten",
-   "kurz": "Beide US-Kongresskammern überstimmen Blockade des US-Präsidenten bei Epstein-Akten",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703274.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T10:39:20+01:00",
+   "zeit": "2026-12-18T15:48:00Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -234,8 +304,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Trump legt Veto gegen Gesetz zur Freigabe weiterer Epstein-Akten ein",
-     "link": "https://www.tagesschau.de/ausland/amerika/trump-epstein-gesetz-veto-100.html",
+     "titel": "Kongress überstimmt Trumps Veto bei Epstein-Gesetz - worum geht es?",
+     "link": "https://www.tagesschau.de/ausland/amerika/trump-und-die-epsteinfiles-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -245,6 +315,37 @@
      "titel": "Trump scheitert mit Veto gegen Epstein-Gesetz",
      "link": "https://www.dw.com/de/trump-scheitert-mit-veto-gegen-epstein-gesetz/a-80247769?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "At least 15 people drown after boat capsizes off Italy's Lampedusa",
+   "kurz": "The victims were on a boat carrying about 50 people when it left Libya on Wednesday. The drownings, which pushed this year's Mediterranean death toll to nearly…",
+   "link": "https://www.dw.com/en/at-least-15-people-drown-after-boat-capsizes-off-italy-s-lampedusa/a-80262717?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-18T15:35:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "At least 15 people drown after boat capsizes off Italy's Lampedusa",
+     "link": "https://www.dw.com/en/at-least-15-people-drown-after-boat-capsizes-off-italy-s-lampedusa/a-80262717?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "A boat carrying 49 African migrants from Libya strikes rocks off Lampedusa , Italy , killing 15 people, including seven children…",
+     "link": "https://www.reuters.com/world/four-dead-32-survivors-migrant-shipwreck-off-italys-lampedusa-ansa-says-2026-12-18/",
+     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -282,43 +383,12 @@
    ]
   },
   {
-   "titel": "Sara Duterte: Ex-Philippines vice-president says she accepts impeachment conviction",
-   "kurz": "Duterte's conviction also disqualifies her from running for president in 2028, where she is the frontrunner.",
-   "link": "https://www.bbc.co.uk/news/articles/c6e9kkejj9gzo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-18T07:05:36Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Sara Duterte: Ex-Philippines vice-president says she accepts impeachment conviction",
-     "link": "https://www.bbc.co.uk/news/articles/c6e9kkejj9gzo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "The Philippine Senate votes 15–4–1 to convict vice president Sara Duterte for betrayal of public trust and culpable violation of the…",
-     "link": "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office",
-     "eigentuemer": "gehört Agence France-Presse",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "EU verhängt Rekordstrafe gegen TikTok",
-   "kurz": "EU verhängt Rekordstrafe gegen TikTok",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703278.html",
+   "titel": "Podcast 15 Minuten: Milliardenstrafe gegen TikTok, Mieterschutz, Schrottimmobilien",
+   "kurz": "Suchtgefahr TikTok - so geht die EU-Kommission gegen die Videoplattform vor. Neue Regeln sollen Mieter besser schützen. Schrottimmobilien - wie Städte gegen…",
+   "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15min-podcast-tiktok-mieterschutz-schrottimmobilien-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-17T20:24:40+01:00",
+   "zeit": "2026-12-18T07:35:24+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -327,8 +397,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "EU verhängt Rekordstrafe gegen TikTok",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703278.html",
+     "titel": "Podcast 15 Minuten: Milliardenstrafe gegen TikTok, Mieterschutz, Schrottimmobilien",
+     "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15min-podcast-tiktok-mieterschutz-schrottimmobilien-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -337,37 +407,6 @@
      "quelle": "Deutsche Welle",
      "titel": "EU verhängt Milliardenstrafe gegen Tiktok",
      "link": "https://www.dw.com/de/eu-verhängt-milliardenstrafe-gegen-tiktok/a-80255042?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ex-Verkehrsminister Scheuer wegen Falschaussage im Ausschuss zur Pkw-Maut verurteilt",
-   "kurz": "Das Landgericht Berlin hat Ex-Verkehrsminister Scheuer wegen Falschaussage zu einer Bewährungsstrafe verurteilt. Laut Gericht hat er vor dem…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/scheuer-falschaussage-pkw-maut-untersuchungsausschuss-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-17T15:00:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ex-Verkehrsminister Scheuer wegen Falschaussage im Ausschuss zur Pkw-Maut verurteilt",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/scheuer-falschaussage-pkw-maut-untersuchungsausschuss-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Ex-Minister wegen Lüge in Maut-Untersuchung zu Haftstraße verurteilt",
-     "link": "https://www.dw.com/de/ex-minister-wegen-lüge-in-maut-untersuchung-zu-haftstraße-verurteilt/a-80253233?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -408,6 +447,788 @@
    ]
   },
   {
+   "titel": "Die Linke schlägt Seda Basay-Yildiz als Bundespräsidentin vor",
+   "kurz": "Die Linke schlägt Seda Basay-Yildiz als Bundespräsidentin vor",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703858.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T20:16:47+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Die Linke schlägt Seda Basay-Yildiz als Bundespräsidentin vor",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703858.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Reservestärkungsgesetz: Reservisten können den Dienst ebenso wie der Arbeitgeber nur noch in Sonderfällen ablehnen",
+   "kurz": "Reservestärkungsgesetz: Reservisten können den Dienst ebenso wie der Arbeitgeber nur noch in Sonderfällen ablehnen",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703860.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T20:15:23+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Reservestärkungsgesetz: Reservisten können den Dienst ebenso wie der Arbeitgeber nur noch in Sonderfällen ablehnen",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703860.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Internetanbieter müssen künftig die IP-Adressen der Kundengeräte drei Monate lang speichern",
+   "kurz": "Internetanbieter müssen künftig die IP-Adressen der Kundengeräte drei Monate lang speichern",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703856.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T20:13:49+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Internetanbieter müssen künftig die IP-Adressen der Kundengeräte drei Monate lang speichern",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1703856.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Aigner offiziell für Amt der Bundespräsidentin vorgeschlagen",
+   "kurz": "Ilse Aigner soll Frank-Walter Steinmeier nachfolgen: Die Spitzen von Union, SPD und Grünen haben Bayerns Landtagspräsidentin offiziell für das…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/aigner-kandidatur-bundespraesidentin-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T19:53:05+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Aigner offiziell für Amt der Bundespräsidentin vorgeschlagen",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/aigner-kandidatur-bundespraesidentin-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Deutschland kämpft sich gegen Ungarn ins EM-Finale",
+   "kurz": "Deutschlands Handballerinnen stehen im Finale der Europameisterschaft. Das Team von Bundestrainer Markus Gaugisch ließ Ungarn keine Chance.",
+   "link": "https://www.sportschau.de/handball/frauen-em/deutschland-kaempft-sich-gegen-ungarn-ins-em-finale,spielbericht-ungarn-deutschland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T19:45:51+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Deutschland kämpft sich gegen Ungarn ins EM-Finale",
+     "link": "https://www.sportschau.de/handball/frauen-em/deutschland-kaempft-sich-gegen-ungarn-ins-em-finale,spielbericht-ungarn-deutschland-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+   "kurz": "Samstag breitet sich von Westen mit einem auffrischenden Wind Regen aus. Die östlichen Landesteile erreicht er aber kaum und dort scheint zwischendurch auch…",
+   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T19:32:15+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Black man stopped by police nearly a dozen times wins landmark Canada court case",
+   "kurz": "Canada's Supreme Court threw out part of Quebec's highway safety law that allowed random traffic stops, saying it had opened the door to racial profiling.",
+   "link": "https://www.bbc.co.uk/news/articles/c64gnge034p7o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T19:09:26Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Black man stopped by police nearly a dozen times wins landmark Canada court case",
+     "link": "https://www.bbc.co.uk/news/articles/c64gnge034p7o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bundesrat zu AfD-Prüfverfahren: Lebhafte Debatte - klares Ergebnis",
+   "kurz": "Am Ende war die Mehrheit überdeutlich: Zwölf der 16 Bundesländer stimmten im Bundesrat für eine Arbeitsgruppe, die ein AfD-Verbot prüfen soll. Vorausgegangen…",
+   "link": "https://www.tagesschau.de/inland/afd-pruefverfahren-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T18:54:31+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bundesrat zu AfD-Prüfverfahren: Lebhafte Debatte - klares Ergebnis",
+     "link": "https://www.tagesschau.de/inland/afd-pruefverfahren-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bund steigt mit 50 Prozent bei Panzerbauer KNDS ein",
+   "kurz": "Der milliardenschwere Einstieg des Bundes beim Panzerbauer KNDS ist unter Dach und Fach. Deutschland und Frankreich halten künftig gleich viele Anteile. KNDS…",
+   "link": "https://www.tagesschau.de/wirtschaft/verteidigung-bund-einstieg-knds-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T18:22:37+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bund steigt mit 50 Prozent bei Panzerbauer KNDS ein",
+     "link": "https://www.tagesschau.de/wirtschaft/verteidigung-bund-einstieg-knds-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Estland stellt Schutzanlagen an der Grenze zu Russland fertig",
+   "kurz": "Dutzende Kilometer Zaun, Patrouillenwege und jede Menge Überwachungstechnik: Estland hat seine Schutzanlagen an der Grenze zu Russland fertiggestellt. Zuvor…",
+   "link": "https://www.tagesschau.de/ausland/europa/estland-russland-grenze-104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T18:14:48+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Estland stellt Schutzanlagen an der Grenze zu Russland fertig",
+     "link": "https://www.tagesschau.de/ausland/europa/estland-russland-grenze-104.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Marktbericht: Anleger greifen bei Aktien wieder zu",
+   "kurz": "Der DAX hat eine turbulente Woche versöhnlich abgeschlossen und zugelegt. Damit wird es für den Rest des Jahres wieder spannend. Kommt die Weihnachtsrally doch…",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-erholung-wall-street-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T18:10:23+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Marktbericht: Anleger greifen bei Aktien wieder zu",
+     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-erholung-wall-street-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mindestens 16 Tote bei Bootsunglück vor Lampedusa",
+   "kurz": "Kurz vor Erreichen der Küste Lampedusas ist ein Flüchtlingsboot untergegangen. Mindestens 16 Menschen starben, ausschließlich Frauen und Kinder. Die…",
+   "link": "https://www.tagesschau.de/ausland/europa/bootsunglueck-lampdeusa-mehrere-tote-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T17:36:19+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Mindestens 16 Tote bei Bootsunglück vor Lampedusa",
+     "link": "https://www.tagesschau.de/ausland/europa/bootsunglueck-lampdeusa-mehrere-tote-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Von Pflegereform bis Zuckersteuer: Was der Bundesrat noch gebilligt hat",
+   "kurz": "Von Pflegereform über Zuckersteuer bis Spritpreisdeckel: Der Bundesrat hat über zahlreiche Gesetze abgestimmt - einige greifen bereits ab Januar. Ein Überblick…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-pflege-organspende-zuckersteuer-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T17:33:43+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Von Pflegereform bis Zuckersteuer: Was der Bundesrat noch gebilligt hat",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-pflege-organspende-zuckersteuer-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+   "kurz": "German Foreign Minister Johann Wadephul held an eight-nation summit to discuss disruptions to freedom of navigation in the Black Sea, the Strait of Hormuz and…",
+   "link": "https://www.dw.com/en/germany-calls-for-safe-sea-routes-amid-ukraine-iran-wars/a-80264783?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-18T17:33:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Germany calls for 'safe sea routes' amid Ukraine, Iran wars",
+     "link": "https://www.dw.com/en/germany-calls-for-safe-sea-routes-amid-ukraine-iran-wars/a-80264783?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Markus Gürne, HR, über das Freihandelsabkommen zwischen EU und Indien",
+   "kurz": "Markus Gürne, HR, über das Freihandelsabkommen zwischen EU und Indien",
+   "link": "https://www.tagesschau.de/video/video-1703692.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T17:23:11+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Markus Gürne, HR, über das Freihandelsabkommen zwischen EU und Indien",
+     "link": "https://www.tagesschau.de/video/video-1703692.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Außenministertreffen: \"Wir brauchen eine diplomatische Lösung\"",
+   "kurz": "Die Angriffe auf Handelsschiffe in der Golf-Region halten an, Vermittlungsbemühungen der USA treten auf der Stelle. Europäer und Regionalmächte beraten nun in…",
+   "link": "https://www.tagesschau.de/inland/aussenministertreffen-berlin-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T17:10:53+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Außenministertreffen: \"Wir brauchen eine diplomatische Lösung\"",
+     "link": "https://www.tagesschau.de/inland/aussenministertreffen-berlin-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "SPD-Kandidatenduo bekennt sich zur Koalition mit der Union",
+   "kurz": "Nach Schwesig hat sich auch ihr Wunschpartner an der SPD-Spitze, Hubertus Heil, klar zur Koalition mit der Union bekannt. Spekulationen über einen…",
+   "link": "https://www.tagesschau.de/inland/heil-schwesig-koalition-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T16:58:41+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "SPD-Kandidatenduo bekennt sich zur Koalition mit der Union",
+     "link": "https://www.tagesschau.de/inland/heil-schwesig-koalition-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "France drops 'conjugal duty' from civil code",
+   "kurz": "France's parliament has passed a law to change a rule that some courts have interpreted as requiring married couples to have sex regularly.",
+   "link": "https://www.dw.com/en/france-drops-conjugal-duty-from-civil-code/a-80263733?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-18T16:29:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "France drops 'conjugal duty' from civil code",
+     "link": "https://www.dw.com/en/france-drops-conjugal-duty-from-civil-code/a-80263733?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "We have never seen this many cyber-attacks. This is why they're happening",
+   "kurz": "There has been an explosion in hacking in the last two months, hitting services and big brands alike.",
+   "link": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T16:25:48Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "We have never seen this many cyber-attacks. This is why they're happening",
+     "link": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "At least 15 migrants dead as dinghy hits rocks off Italian island",
+   "kurz": "Eight of them were women and seven were children. A further 32 people were rescued, while several others remain missing.",
+   "link": "https://www.bbc.co.uk/news/articles/c9gklllyxd5xo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T16:24:32Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "At least 15 migrants dead as dinghy hits rocks off Italian island",
+     "link": "https://www.bbc.co.uk/news/articles/c9gklllyxd5xo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "UEFA verhängt Strafe gegen Olympique Marseille",
+   "kurz": "Die UEFA hat Olympique Marseille für die Vorfälle rund um das Europa-League-Spiel gegen Lewski Sofia mit empfindlichen Strafen belegt.",
+   "link": "https://www.sportschau.de/fussball/uefa-verhaengt-drastische-strafe-gegen-olympique-marseille,marseille-strafe-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T16:08:51+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "UEFA verhängt Strafe gegen Olympique Marseille",
+     "link": "https://www.sportschau.de/fussball/uefa-verhaengt-drastische-strafe-gegen-olympique-marseille,marseille-strafe-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1703622.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T15:38:38+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1703622.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "AfD-Antrag abgelehnt: Brandenburg gegen Medienstaatsvertrag-Kündigung",
+   "kurz": "Auch in Brandenburg haben AfD und BSW gemeinsam versucht, eine Kündigung der Medienstaatsverträge in die Wege zu leiten. Anders als in Sachsen-Anhalt haben sie…",
+   "link": "https://www.tagesschau.de/inland/regional/brandenburg/rbb-afd-antrag-brandenburg-stimmt-gegen-kuendigung-rundfunkstaatsvertrags-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T15:34:50+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "AfD-Antrag abgelehnt: Brandenburg gegen Medienstaatsvertrag-Kündigung",
+     "link": "https://www.tagesschau.de/inland/regional/brandenburg/rbb-afd-antrag-brandenburg-stimmt-gegen-kuendigung-rundfunkstaatsvertrags-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ex-Kanzler Schröder lässt Position bei russischer Supermarktkette Hyperglobus ruhen",
+   "kurz": "Erst vor zwei Monaten hatte er die Position im Aufsichtsrat der russischen Supermarktkette Hyperglobus angetreten - jetzt zieht Altkanzler Schröder sich wieder…",
+   "link": "https://www.tagesschau.de/inland/gerhard-schroeder-hyperglobus-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T15:30:40+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Ex-Kanzler Schröder lässt Position bei russischer Supermarktkette Hyperglobus ruhen",
+     "link": "https://www.tagesschau.de/inland/gerhard-schroeder-hyperglobus-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Chinas Autohersteller profitieren besonders von E-Auto-Prämie",
+   "kurz": "Die staatliche Kaufprämie für Elektroautos kommt offenbar zahlreichen Herstellern außerhalb Europas zugute. Gut ein Drittel der geförderten E-Autos wird laut…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/china-profitiert-stark-von-e-auto-praemie-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T15:09:48+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Chinas Autohersteller profitieren besonders von E-Auto-Prämie",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/china-profitiert-stark-von-e-auto-praemie-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kommentar zur AfD: Eine Gefahr für den Rechtsstaat",
+   "kurz": "Der AfD-Regierungsantritt in Sachsen-Anhalt ist ein Stresstest für den Rechtsstaat. Wo demokratische Institutionen unter Druck geraten, rückt das schärfste…",
+   "link": "https://www.tagesschau.de/kommentar/afd-sachsen-anhalt-rechtstaat-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T15:08:44+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Kommentar zur AfD: Eine Gefahr für den Rechtsstaat",
+     "link": "https://www.tagesschau.de/kommentar/afd-sachsen-anhalt-rechtstaat-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wehrpflichtgesetz geändert: Neue Regel für Auslandsaufenthalte",
+   "kurz": "Müssen sich junge Männer wegen des Wehrpflichtgesetzes längere Reisen ins Ausland genehmigen lassen? Diese Frage hatte im Frühjahr die Gemüter erhitzt. Nun…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/bundestag-aenderung-wehrpflichtgesetz-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T15:05:26+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wehrpflichtgesetz geändert: Neue Regel für Auslandsaufenthalte",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/bundestag-aenderung-wehrpflichtgesetz-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Berlin Christmas market attack reshaped how Germany tackles terror",
+   "kurz": "What was the impact of the Islamist attack on Berlin's Breitscheidplatz Christmas market on December 19, 2016, and how has the security situation evolved since…",
+   "link": "https://www.dw.com/en/berlin-christmas-market-attack-reshaped-how-germany-tackles-terror/a-80261988?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-18T14:59:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Berlin Christmas market attack reshaped how Germany tackles terror",
+     "link": "https://www.dw.com/en/berlin-christmas-market-attack-reshaped-how-germany-tackles-terror/a-80261988?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "China warns Japan to 'stop crossing the line' on Taiwan",
+   "kurz": "China and Japan have been trading barbs since November 2025, when Japanese PM Sanae Takaichi warned of the dangers a Chinese attack on Taiwan would pose. A new…",
+   "link": "https://www.dw.com/en/china-warns-japan-to-stop-crossing-the-line-on-taiwan/a-80263067?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-18T14:51:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "China warns Japan to 'stop crossing the line' on Taiwan",
+     "link": "https://www.dw.com/en/china-warns-japan-to-stop-crossing-the-line-on-taiwan/a-80263067?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Libelle des Jahres, Seiltänzerin in Delhi, Überschwemmungen in Tansania",
+   "kurz": "Libelle des Jahres, Seiltänzerin in Delhi, Überschwemmungen in Tansania",
+   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10634.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T14:46:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Libelle des Jahres, Seiltänzerin in Delhi, Überschwemmungen in Tansania",
+     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10634.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Netanjahu-Lager mobilisiert nach Krawallen gegen Eisenkot",
+   "kurz": "Israels rechte Opposition will am Samstag erneut gegen die neue Regierung von Premier Eisenkot auf die Straße gehen. Am Donnerstag kam es bei Protesten zu…",
+   "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-eisenkot-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-18T14:45:53+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Netanjahu-Lager mobilisiert nach Krawallen gegen Eisenkot",
+     "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-eisenkot-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US man who faced nine execution dates told by judge he can walk free from court",
+   "kurz": "Richard Glossip was convicted of murder in 1997 and his battle to prove his innocence had received celebrity backing.",
+   "link": "https://www.bbc.co.uk/news/articles/cmkgvvgqwwwno?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T14:43:54Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "US man who faced nine execution dates told by judge he can walk free from court",
+     "link": "https://www.bbc.co.uk/news/articles/cmkgvvgqwwwno?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US fans enjoy 'Dunesday' as blockbuster films released on same day",
+   "kurz": "The box office showdown pits Avengers: Doomsday against Dune: Part Three, in a clash reminiscent of 2023's 'Barbenheimer'.",
+   "link": "https://www.bbc.co.uk/news/videos/cqzjrjyk3ze9o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-18T14:21:37Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "US fans enjoy 'Dunesday' as blockbuster films released on same day",
+     "link": "https://www.bbc.co.uk/news/videos/cqzjrjyk3ze9o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Als Deutschland noch nicht Deutschland war",
+   "kurz": "Jahrhundertelang war Deutschland ein Flickenteppich zahlreicher Kleinstaaten. Das änderte sich erst mit der Reichsgründung 1871. Das Erbe dieser Geschichte ist…",
+   "link": "https://www.dw.com/de/als-deutschland-noch-nicht-deutschland-war/a-80182052?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-18T14:12:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Als Deutschland noch nicht Deutschland war",
+     "link": "https://www.dw.com/de/als-deutschland-noch-nicht-deutschland-war/a-80182052?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Sabotage-Urteile: Reichen die Gesetze gegen \"Wegwerfagenten\"?",
    "kurz": "Deutschland will sich für die Abwehr im hybriden Krieg besser aufstellen. Nach dem Militär werden nun die Nachrichtendienste gestärkt. Doch es gibt Stimmen…",
    "link": "https://www.tagesschau.de/investigativ/ndr-wdr/urteile-wegwerfagenten-100.html",
@@ -431,12 +1252,12 @@
    ]
   },
   {
-   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Am Samstag zieht von Westen zeitweiliger Regen auf. Die Regionen von Mecklenburg-Vorpommern bis nach Bayern erreicht er aber kaum und dort scheint…",
-   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-   "quelle": "Tagesschau",
+   "titel": "Zwischen Trump und Xi: Wie nachhaltig ist Asiens Aufstieg?",
+   "kurz": "Der Handelskonflikt zwischen den USA und China eröffnet Südostasien und Indien neue wirtschaftliche Chancen. Zugleich gestaltet sich die Weltwirtschaft im…",
+   "link": "https://www.dw.com/de/zwischen-trump-und-xi-wie-nachhaltig-ist-asiens-aufstieg/a-80261410?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
    "sprache": "de",
-   "zeit": "2026-12-18T13:51:10+01:00",
+   "zeit": "2026-12-18T13:51:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -444,10 +1265,56 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "Deutsche Welle",
+     "titel": "Zwischen Trump und Xi: Wie nachhaltig ist Asiens Aufstieg?",
+     "link": "https://www.dw.com/de/zwischen-trump-und-xi-wie-nachhaltig-ist-asiens-aufstieg/a-80261410?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kokain für alle? Warum der Konsum weltweit immer weiter wächst",
+   "kurz": "Noch nie wurde weltweit so viel Kokain produziert, konsumiert und konfisziert. Europas Großstädte kämpfen mit wachsendem Drogenkonsum und offenem Drogenhandel…",
+   "link": "https://www.dw.com/de/kokain-für-alle-warum-der-konsum-weltweit-immer-weiter-wächst/a-80223894?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-18T13:40:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Kokain für alle? Warum der Konsum weltweit immer weiter wächst",
+     "link": "https://www.dw.com/de/kokain-für-alle-warum-der-konsum-weltweit-immer-weiter-wächst/a-80223894?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "FDA clears cancer blood test, but does it save lives?",
+   "kurz": "The US has approved the first blood test that screens for dozens of cancers at once. It can detect some cancers that aren't routinely screened for, but it…",
+   "link": "https://www.dw.com/en/fda-clears-cancer-blood-test-but-does-it-save-lives/a-80255380?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-18T13:26:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "FDA clears cancer blood test, but does it save lives?",
+     "link": "https://www.dw.com/en/fda-clears-cancer-blood-test-but-does-it-save-lives/a-80255380?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -470,29 +1337,6 @@
      "quelle": "Tagesschau",
      "titel": "Bundesrat für Plan zur Prüfung eines AfD-Verbotsverfahrens",
      "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-pruefung-afd-verbotsverfahren-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bund-Länder-Arbeitsgruppe prüft: Hätte ein AfD-Verbotsantrag eine Chance?",
-   "kurz": "Eine Bund-Länder-Arbeitsgruppe soll über den rechtlichen Umgang mit der AfD beraten. Eine Option: ein Verbotsverfahren. Wie würde es ablaufen und was wären die…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/faq-afd-verbot-bundesrat-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T13:25:31+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Bund-Länder-Arbeitsgruppe prüft: Hätte ein AfD-Verbotsantrag eine Chance?",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/faq-afd-verbot-bundesrat-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -523,35 +1367,12 @@
    ]
   },
   {
-   "titel": "Mindestens 14 Tote bei Bootsunglück vor Lampedusa",
-   "kurz": "Kurz vor Erreichen der Küste Lampedusas ist ein Flüchtlingsboot untergegangen. Mindestens 14 Menschen starben, überwiegend Frauen und Kinder. Die Fluchtroute…",
-   "link": "https://www.tagesschau.de/ausland/europa/bootsunglueck-lampdeusa-mehrere-tote-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T13:20:17+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Mindestens 14 Tote bei Bootsunglück vor Lampedusa",
-     "link": "https://www.tagesschau.de/ausland/europa/bootsunglueck-lampdeusa-mehrere-tote-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Luigi Mangione faces up to life in prison at Friday sentencing",
-   "kurz": "The sentencing will close one chapter of a legal saga that has dominated US headlines for two years.",
-   "link": "https://www.bbc.co.uk/news/articles/cm3eglnlvn8po?at_medium=RSS&at_campaign=rss",
+   "titel": "Justin Timberlake tells documentary he was abused as a toddler",
+   "kurz": "A TV series about the pop star and actor says the abuse took place at a Baptist day care centre.",
+   "link": "https://www.bbc.co.uk/news/articles/cw05334vvlv8o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-18T13:07:59Z",
+   "zeit": "2026-12-18T12:49:23Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -560,8 +1381,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Luigi Mangione faces up to life in prison at Friday sentencing",
-     "link": "https://www.bbc.co.uk/news/articles/cm3eglnlvn8po?at_medium=RSS&at_campaign=rss",
+     "titel": "Justin Timberlake tells documentary he was abused as a toddler",
+     "link": "https://www.bbc.co.uk/news/articles/cw05334vvlv8o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -569,7 +1390,7 @@
    ]
   },
   {
-   "titel": "Eight people die as floods hit Tanzanian capital",
+   "titel": "Eight people die as floods hit Tanzania's main city",
    "kurz": "Weather agencies have warned that more rainfall is expected in the country in the coming days.",
    "link": "https://www.bbc.co.uk/news/articles/ck053336011zo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
@@ -583,7 +1404,7 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Eight people die as floods hit Tanzanian capital",
+     "titel": "Eight people die as floods hit Tanzania's main city",
      "link": "https://www.bbc.co.uk/news/articles/ck053336011zo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
@@ -638,98 +1459,6 @@
    ]
   },
   {
-   "titel": "\"Betrübte Stimmung\", Dominic Hebestreit, ARD Berlin, zum Bundesratsvotum über Arbeitsgruppe zu AfD-Prüfverfahren",
-   "kurz": "\"Betrübte Stimmung\", Dominic Hebestreit, ARD Berlin, zum Bundesratsvotum über Arbeitsgruppe zu AfD-Prüfverfahren",
-   "link": "https://www.tagesschau.de/video/video-1703526.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T12:28:20+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "\"Betrübte Stimmung\", Dominic Hebestreit, ARD Berlin, zum Bundesratsvotum über Arbeitsgruppe zu AfD-Prüfverfahren",
-     "link": "https://www.tagesschau.de/video/video-1703526.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Internetanbieter müssen künftig IP-Adressen ihrer Kunden für drei Monate speichern",
-   "kurz": "Internetanbieter müssen künftig IP-Adressen ihrer Kunden für drei Monate speichern",
-   "link": "https://www.tagesschau.de/video/video-1703518.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T12:23:38+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Internetanbieter müssen künftig IP-Adressen ihrer Kunden für drei Monate speichern",
-     "link": "https://www.tagesschau.de/video/video-1703518.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "At least 14 migrants dead as dinghy hits rocks off Italian island",
-   "kurz": "Eight of them were women and six were children. A further 32 people were rescued, while several others remain missing.",
-   "link": "https://www.bbc.co.uk/news/articles/c9gklllyxd5xo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-18T11:57:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "At least 14 migrants dead as dinghy hits rocks off Italian island",
-     "link": "https://www.bbc.co.uk/news/articles/c9gklllyxd5xo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "We have never seen this many cyber-attacks. This is why they're happening",
-   "kurz": "There has been an explosion in hacking in the last two months, hitting services and big brands alike.",
-   "link": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-18T11:56:13Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "We have never seen this many cyber-attacks. This is why they're happening",
-     "link": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Nach Zugeständnissen der Regierung: Bundesrat beschließt Spritpreisdeckel",
    "kurz": "Der Bundesrat hat dem Spritpreisdeckel zum neuen Jahr zugestimmt. Zuvor hatte die Bundesregierung den Ländern noch Zugeständnisse gemacht und damit einen…",
    "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-spritpreisdeckel-zustimmung-100.html",
@@ -776,29 +1505,6 @@
    ]
   },
   {
-   "titel": "Marktbericht: DAX startet gemächlich in den Tag",
-   "kurz": "Der große Verfallstag hat zum Handelsstart für keine Verwerfungen im DAX gesorgt. Der Trend zeigt leicht aufwärts. Aus der deutschen Konjunktur kommen dagegen…",
-   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-erholung-wall-street-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T11:10:01+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Marktbericht: DAX startet gemächlich in den Tag",
-     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-erholung-wall-street-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Are Serbia and the EU turning a new page?",
    "kurz": "The European Union has pledged support and financial assistance to Serbia and urged a push for reforms. Amid a power change in Belgrade, is there a genuine…",
    "link": "https://www.dw.com/en/are-serbia-and-the-eu-turning-a-new-page/a-80261129?maca=en-rss-en-all-1573-xml-mrss",
@@ -816,696 +1522,6 @@
      "titel": "Are Serbia and the EU turning a new page?",
      "link": "https://www.dw.com/en/are-serbia-and-the-eu-turning-a-new-page/a-80261129?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Seiltänzerin in Delhi, Überschwemmungen in Tansania, Burg im Nebel",
-   "kurz": "Seiltänzerin in Delhi, Überschwemmungen in Tansania, Burg im Nebel",
-   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10634.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T11:02:07+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Seiltänzerin in Delhi, Überschwemmungen in Tansania, Burg im Nebel",
-     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10634.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Venezuelas Ex-Präsident Maduro will Ende des US-Verfahrens",
-   "kurz": "Die Anwälte des von den USA entmachteten und inhaftierten Staatschefs erklärten, Nicolás Maduro genieße Immunität. Gleiches gelte für seine Ehefrau Cilia…",
-   "link": "https://www.dw.com/de/venezuelas-ex-präsident-maduro-will-ende-des-us-verfahrens/a-80261214?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-18T11:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Venezuelas Ex-Präsident Maduro will Ende des US-Verfahrens",
-     "link": "https://www.dw.com/de/venezuelas-ex-präsident-maduro-will-ende-des-us-verfahrens/a-80261214?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"Breitscheidplatz 19/12\": Das Versagen der Behörden",
-   "kurz": "Zehn Jahre nach dem Terroranschlag auf den Berliner Weihnachtsmarkt untersucht eine Fernsehserie die institutionellen Versäumnisse, die die Tat letztlich…",
-   "link": "https://www.dw.com/de/breitscheidplatz-19-12-das-versagen-der-behörden/a-79305425?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-18T10:58:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "\"Breitscheidplatz 19/12\": Das Versagen der Behörden",
-     "link": "https://www.dw.com/de/breitscheidplatz-19-12-das-versagen-der-behörden/a-79305425?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Länder-Antrag im Bundesrat zur AfD: Dobrindt legt Gegenvorschlag vor",
-   "kurz": "Zehn Bundesländer wollen eine Arbeitsgruppe zum Umgang mit der AfD einsetzen. Innenminister Dobrindt schlägt stattdessen ein unabhängiges Richtergremium vor -…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-afd-gegenvorschlag-dobrindt-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T10:49:53+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Länder-Antrag im Bundesrat zur AfD: Dobrindt legt Gegenvorschlag vor",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-afd-gegenvorschlag-dobrindt-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in Einfacher Sprache",
-   "kurz": "tagesschau in Einfacher Sprache",
-   "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1562.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T10:48:26+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in Einfacher Sprache",
-     "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1562.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Außenministertreffen in Berlin: Was das Format E4-R4 erreichen will",
-   "kurz": "Kann dieses Treffen Bewegung in festgefahrene diplomatische Bemühungen bringen? Außenminister Wadephul empfängt heute seine Amtskollegen im Format E4-R4. Was…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/diplomatie-treffen-berlin-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T09:14:40+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Außenministertreffen in Berlin: Was das Format E4-R4 erreichen will",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/diplomatie-treffen-berlin-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Netflix sichert sich in den USA WM-Übertragungsrechte bis 2034",
-   "kurz": "Netflix hat sich in den USA die Übertragungsrechte für die nächsten beiden Männer- und Frauen-Weltmeisterschaften bis 2034 gesichert. Dafür soll der Konzern…",
-   "link": "https://www.tagesschau.de/wirtschaft/digitales/netflix-wm-uebertragung-usa-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T09:13:42+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Netflix sichert sich in den USA WM-Übertragungsrechte bis 2034",
-     "link": "https://www.tagesschau.de/wirtschaft/digitales/netflix-wm-uebertragung-usa-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1703418.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T09:10:40+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1703418.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Peru: Tote und Verletzte durch Erdrutsch",
-   "kurz": "Nach schweren Regenfällen haben sich in Peru Teile eines Hangs gelöst und mehrere Häuser unter sich begraben. Mindestens 19 Menschen starben, unter ihnen viele…",
-   "link": "https://www.tagesschau.de/ausland/amerika/peru-erdrutsch-tote-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T08:53:06+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Peru: Tote und Verletzte durch Erdrutsch",
-     "link": "https://www.tagesschau.de/ausland/amerika/peru-erdrutsch-tote-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mudslide in Peruvian Andes causes death and destruction",
-   "kurz": "Search and rescue operations are underway after a mudslide killed at least 19 people. Almost two dozen homes have been destroyed.",
-   "link": "https://www.dw.com/en/mudslide-in-peruvian-andes-causes-death-and-destruction/a-80260655?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-18T08:47:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Mudslide in Peruvian Andes causes death and destruction",
-     "link": "https://www.dw.com/en/mudslide-in-peruvian-andes-causes-death-and-destruction/a-80260655?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US Congress votes overwhelmingly to ban Chinese cars",
-   "kurz": "The US House of Representatives and Senate have approved a bill to keep Chinese automobiles out of the US market for at least 15 years. It now needs President…",
-   "link": "https://www.dw.com/en/us-congress-votes-overwhelmingly-to-ban-chinese-cars/a-80260621?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-18T08:31:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "US Congress votes overwhelmingly to ban Chinese cars",
-     "link": "https://www.dw.com/en/us-congress-votes-overwhelmingly-to-ban-chinese-cars/a-80260621?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Why UN's search for a new leader has proven to be so difficult",
-   "kurz": "UN Secretary-General Antonio Guterres's term ends in two weeks. Despite having a year to decide, the Security Council still can't agree on a successor. How did…",
-   "link": "https://www.dw.com/en/why-un-s-search-for-a-new-leader-has-proven-to-be-so-difficult/a-80260026?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-18T08:29:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Why UN's search for a new leader has proven to be so difficult",
-     "link": "https://www.dw.com/en/why-un-s-search-for-a-new-leader-has-proven-to-be-so-difficult/a-80260026?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Extra counter-terror resources could not have prevented Bondi attack, antisemitism inquiry says",
-   "kurz": "The royal commission was set up after two gunmen killed 15 people at a Jewish festival last December.",
-   "link": "https://www.bbc.co.uk/news/articles/cqdj11emnmpno?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-18T08:22:27Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Extra counter-terror resources could not have prevented Bondi attack, antisemitism inquiry says",
-     "link": "https://www.bbc.co.uk/news/articles/cqdj11emnmpno?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Linke nominiert Seda Başay-Yıldız als Kandidatin für Bundespräsidentenamt",
-   "kurz": "Linke nominiert Seda Başay-Yıldız als Kandidatin für Bundespräsidentenamt",
-   "link": "https://www.tagesschau.de/video/video-1703394.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T08:06:05+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Linke nominiert Seda Başay-Yıldız als Kandidatin für Bundespräsidentenamt",
-     "link": "https://www.tagesschau.de/video/video-1703394.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "The organization Charlie Kirk founded looks to a post-Trump future",
-   "kurz": "An uneasy time for Turning Point USA's annual event for young conservatives, as Trump suffers setbacks in Washington.",
-   "link": "https://www.npr.org/2026/12/18/nx-s1-6084845/charlie-kirk-americafest-post-trump-future",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-18T08:03:38-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "The organization Charlie Kirk founded looks to a post-Trump future",
-     "link": "https://www.npr.org/2026/12/18/nx-s1-6084845/charlie-kirk-americafest-post-trump-future",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "News kompakt: Deutschland und Israel schließen Raketen-Deal",
-   "kurz": "Deutschland baut mit einem Milliarden-Raketendeal die Rüstungskooperation mit Israel aus. Mit überwältigender Mehrheit setzt sich der US-Kongress im Streit um…",
-   "link": "https://www.dw.com/de/news-kompakt-deutschland-und-israel-schließen-raketen-deal/a-80260481?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-18T08:01:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "News kompakt: Deutschland und Israel schließen Raketen-Deal",
-     "link": "https://www.dw.com/de/news-kompakt-deutschland-und-israel-schließen-raketen-deal/a-80260481?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Indien: Hoher Preis in der Außenpolitik für Energiesicherheit",
-   "kurz": "Indiens Abhängigkeit von Energieimporten stellt inzwischen eine bedeutende außenpolitische Herausforderung dar. Neu-Delhi plant, weiterhin Öl und Gas sowohl…",
-   "link": "https://www.dw.com/de/indien-hoher-preis-in-der-außenpolitik-für-energiesicherheit/a-80260351?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-18T07:57:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Indien: Hoher Preis in der Außenpolitik für Energiesicherheit",
-     "link": "https://www.dw.com/de/indien-hoher-preis-in-der-außenpolitik-für-energiesicherheit/a-80260351?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Elizabeth Holmes seeks to overturn fraud conviction saying evidence was concealed",
-   "kurz": "Lawyers for the disgraced former Theranos CEO have alleged evidence \"central to Holmes' defence\" was \"suppressed\" by prosecutors.",
-   "link": "https://www.bbc.co.uk/news/articles/cqx2ee6evd8eo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-18T07:48:21Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Elizabeth Holmes seeks to overturn fraud conviction saying evidence was concealed",
-     "link": "https://www.bbc.co.uk/news/articles/cqx2ee6evd8eo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Podcast 15 Minuten: Milliardenstrafe gegen TikTok, Mieterschutz, Schrottimmobilien",
-   "kurz": "Suchtgefahr TikTok - so geht die EU-Kommission gegen die Videoplattform vor. Neue Regeln sollen Mieter besser schützen. Schrottimmobilien - wie Städte gegen…",
-   "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15min-podcast-tiktok-mieterschutz-schrottimmobilien-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T07:35:24+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Podcast 15 Minuten: Milliardenstrafe gegen TikTok, Mieterschutz, Schrottimmobilien",
-     "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15min-podcast-tiktok-mieterschutz-schrottimmobilien-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "11KM: Warum die Sanierung bei der Bahn kaum vorankommt",
-   "kurz": "Die Deutsche Bahn steckt Milliarden ins marode Schienennetz. Die Generalsanierung kommt nur schleppend voran. 11KM über das Grundsatzproblem hinter…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/podcast-11km-bahn-generalsanierung-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T07:32:50+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "11KM: Warum die Sanierung bei der Bahn kaum vorankommt",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/podcast-11km-bahn-generalsanierung-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "EU-Sanktionen könnten Schröders Job bei Hyperglobus treffen",
-   "kurz": "Ex-Kanzler Gerhard Schröder sitzt im Aufsichtsrat einer russischen Handelskette. Genau solche Posten untersagt das neue EU-Sanktionspaket gegen Russland. Die…",
-   "link": "https://www.dw.com/de/eu-sanktionen-könnten-schröders-job-bei-hyperglobus-treffen/a-80252190?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-18T07:21:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "EU-Sanktionen könnten Schröders Job bei Hyperglobus treffen",
-     "link": "https://www.dw.com/de/eu-sanktionen-könnten-schröders-job-bei-hyperglobus-treffen/a-80252190?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "NSU-Opfer-Anwältin Basay-Yıldız kandidiert für Steinmeier-Nachfolge",
-   "kurz": "Seda Başay-Yıldız wurde als Anwältin der NSU-Opfer bekannt. Nun nominiert Die Linke die Hessin als Kandidatin für das Amt der Bundespräsidentin. In der ARD…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/steinmeier-nachfolge-nsu-anwaeltin-linkspartei-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T07:19:15+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "NSU-Opfer-Anwältin Basay-Yıldız kandidiert für Steinmeier-Nachfolge",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/steinmeier-nachfolge-nsu-anwaeltin-linkspartei-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Anthropic unveils hundreds of potential biological AI discoveries",
-   "kurz": "The tech giant is offering scientists up to $100m in grants to investigate its findings.",
-   "link": "https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-18T07:06:04Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Anthropic unveils hundreds of potential biological AI discoveries",
-     "link": "https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "How does parental leave affect consumption habits?",
-   "kurz": "How do babies change their parent's consumption habits? A new paper takes a look at what their baby might mean for their spending.",
-   "link": "https://www.npr.org/sections/planet-money/2026/12/18/nx-s1-6081713/how-does-parental-leave-affect-consumption-habits",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-18T07:00:00-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "How does parental leave affect consumption habits?",
-     "link": "https://www.npr.org/sections/planet-money/2026/12/18/nx-s1-6081713/how-does-parental-leave-affect-consumption-habits",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "A reset of diplomatic ties between the EU and the AES?",
-   "kurz": "After several years of diplomatic tension, the EU appears to be making an effort to resume ties with the countries of the Alliance of Sahel States (AES). But…",
-   "link": "https://www.dw.com/en/a-reset-of-diplomatic-ties-between-the-eu-and-the-aes/a-80230135?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-18T06:39:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "A reset of diplomatic ties between the EU and the AES?",
-     "link": "https://www.dw.com/en/a-reset-of-diplomatic-ties-between-the-eu-and-the-aes/a-80230135?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Börsenskandale: Was können die Anleger daraus lernen?",
-   "kurz": "Falsche Zahlen, falsche Versprechen: Nicht immer geht in den börsennotierten Unternehmen alles mit rechten Dingen zu. Für die geschädigten Anleger geht es…",
-   "link": "https://www.tagesschau.de/wirtschaft/schwarzbuch-kapitalmarkt-skandale-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T06:08:12+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Börsenskandale: Was können die Anleger daraus lernen?",
-     "link": "https://www.tagesschau.de/wirtschaft/schwarzbuch-kapitalmarkt-skandale-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Secretary-General António Guterres bids farewell to the U.N. 'deeply troubled'",
-   "kurz": "António Guterres says he's \"deeply troubled by the state of our world,\" but keeps an \"abiding faith in the power of multilateralism,\" as he prepares to leave…",
-   "link": "https://www.npr.org/2026/12/18/nx-s1-6081624/un-secretary-general-antonio-guterres",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-18T06:00:00-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Secretary-General António Guterres bids farewell to the U.N. 'deeply troubled'",
-     "link": "https://www.npr.org/2026/12/18/nx-s1-6081624/un-secretary-general-antonio-guterres",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bundestag beschließt Stärkung der Bundeswehr-Reserve",
-   "kurz": "Bundestag beschließt Stärkung der Bundeswehr-Reserve",
-   "link": "https://www.tagesschau.de/video/video-1703360.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T05:38:52+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Bundestag beschließt Stärkung der Bundeswehr-Reserve",
-     "link": "https://www.tagesschau.de/video/video-1703360.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US-Präsident unter Druck: Trump mit Epstein-Veto krachend gescheitert",
-   "kurz": "Das US-Präsidenten-Veto wurde überwältigend überstimmt, bei zusammen nur sechs Gegenstimmen. Das zweite Epstein-Transparenz-Gesetz ist damit in Kraft. Seine…",
-   "link": "https://www.tagesschau.de/ausland/amerika/trump-epstein-veto-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T05:00:39+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "US-Präsident unter Druck: Trump mit Epstein-Veto krachend gescheitert",
-     "link": "https://www.tagesschau.de/ausland/amerika/trump-epstein-veto-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Washington ditched a plan to teach kids to read. New research suggests it was working",
-   "kurz": "The program, Reading First, was abandoned by Congress over concerns about its effectiveness. Years later, some researchers have a different view.",
-   "link": "https://www.npr.org/2026/12/18/nx-s1-6069541/reading-first-worked-phonics-literacy",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-18T05:00:00-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Washington ditched a plan to teach kids to read. New research suggests it was working",
-     "link": "https://www.npr.org/2026/12/18/nx-s1-6069541/reading-first-worked-phonics-literacy",
-     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
