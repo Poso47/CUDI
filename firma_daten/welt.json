@@ -1,72 +1,18 @@
 {
- "erzeugt": "2026-12-19T05:30:45Z",
- "anzahl": 11,
- "nur_ausland": 2,
+ "erzeugt": "2026-12-19T12:36:25Z",
+ "anzahl": 13,
+ "nur_ausland": 1,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin",
-   "kurz": "Badr Abdelatty calls R4+E4 meeting timely as foreign ministers address Gaza crisis, stalled US-Iran talks and a new regional security framework",
-   "link": "https://www.aa.com.tr/en/world/european-regional-powers-to-discuss-gaza-peace-efforts-egypts-top-diplomat-says-in-berlin/4164040",
-   "sprache": "en",
-   "zeit": "2026-12-18T22:54:39+05:00",
-   "ausland_quellen": 2,
-   "laender": [
-    "Pakistan",
-    "Türkei"
-   ],
-   "laender_einig": [
-    "Pakistan",
-    "Türkei"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Iran"
-   ],
-   "zusammenfassung": [
-    "Anadolu (Türkei): European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin",
-    "Dawn (Pakistan): R4 bloc, European powers call for end to attacks on commercial shipping in Berlin talks"
-   ],
-   "staatsnah": [
-    "Anadolu"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin",
-     "link": "https://www.aa.com.tr/en/world/european-regional-powers-to-discuss-gaza-peace-efforts-egypts-top-diplomat-says-in-berlin/4164040",
-     "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Dawn",
-     "land": "Pakistan",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "R4 bloc, European powers call for end to attacks on commercial shipping in Berlin talks",
-     "link": "https://www.dawn.com/news/2052106/r4-bloc-european-powers-call-for-end-to-attacks-on-commercial-shipping-in-berlin-talks",
-     "eigentuemer": "gehört Dawn Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "German states back commission to assess possible ban on far-right AfD",
    "kurz": "Twelve of Germany's 16 states have backed the move to examine whether a ban on the AfD would be possible under the constitution.",
    "link": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
    "sprache": "en",
-   "zeit": "2026-12-18T15:51:58Z",
+   "zeit": "2026-12-19T10:16:49Z",
    "ausland_quellen": 2,
    "laender": [
     "Großbritannien"
@@ -105,6 +51,83 @@
      "titel": "German states appoint working group to examine possible AfD ban",
      "link": "https://www.theguardian.com/world/2026/dec/18/german-states-working-group-ban-the-afd",
      "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Islamabad, Riyadh hail ‘special bond’ in Berlin meeting; Dar also meets foreign ministers of UK, France, Italy",
+   "kurz": "Deputy Prime Minister and Foreign Minister Ishaq Dar and Saudi FM Prince Faisal bin Farhan Al Saud on Saturday underscored the special bond between their…",
+   "link": "https://www.dawn.com/news/2052334/islamabad-riyadh-hail-special-bond-in-berlin-meeting-dar-also-meets-foreign-ministers-of-uk-france-italy",
+   "sprache": "en",
+   "zeit": "2026-12-19T16:53:50+05:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Pakistan"
+   ],
+   "laender_einig": [
+    "Pakistan"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Frankreich",
+    "Großbritannien"
+   ],
+   "zusammenfassung": [
+    "Dawn (Pakistan): Islamabad, Riyadh hail ‘special bond’ in Berlin meeting; Dar also meets foreign ministers of UK, France, Italy"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Dawn",
+     "land": "Pakistan",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Islamabad, Riyadh hail ‘special bond’ in Berlin meeting; Dar also meets foreign ministers of UK, France, Italy",
+     "link": "https://www.dawn.com/news/2052334/islamabad-riyadh-hail-special-bond-in-berlin-meeting-dar-also-meets-foreign-ministers-of-uk-france-italy",
+     "eigentuemer": "gehört Dawn Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Trinkgeldvorschläge bei Kartenzahlungen in Deutschland unbeliebt",
+   "kurz": "Laut einer Umfrage von YouGov gibt jeder Vierte wegen der Funktion weniger Trinkgeld. Rund neun Prozent der Befragten geben üblicherweise kein Trinkgeld",
+   "link": "https://www.derstandard.at/story/3000000355120/trinkgeld-vorschl228ge-bei-kartenzahlungen-unbeliebt?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-19T07:58:15Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Trinkgeldvorschläge bei Kartenzahlungen in Deutschland unbeliebt"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Trinkgeldvorschläge bei Kartenzahlungen in Deutschland unbeliebt",
+     "link": "https://www.derstandard.at/story/3000000355120/trinkgeld-vorschl228ge-bei-kartenzahlungen-unbeliebt?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -221,6 +244,47 @@
    ]
   },
   {
+   "titel": "European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin",
+   "kurz": "Badr Abdelatty calls R4+E4 meeting timely as foreign ministers address Gaza crisis, stalled US-Iran talks and a new regional security framework",
+   "link": "https://www.aa.com.tr/en/world/european-regional-powers-to-discuss-gaza-peace-efforts-egypts-top-diplomat-says-in-berlin/4164040",
+   "sprache": "en",
+   "zeit": "2026-12-18T18:29:59+03:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Türkei"
+   ],
+   "laender_einig": [
+    "Türkei"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Iran"
+   ],
+   "zusammenfassung": [
+    "Anadolu (Türkei): European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin"
+   ],
+   "staatsnah": [
+    "Anadolu"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin",
+     "link": "https://www.aa.com.tr/en/world/european-regional-powers-to-discuss-gaza-peace-efforts-egypts-top-diplomat-says-in-berlin/4164040",
+     "eigentuemer": "staatlich (Türkei)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "La Cámara alta del Parlamento alemán aprueba crear un grupo de trabajo que estudie la ilegalización de AfD",
    "kurz": "Solo el Tribunal Constitucional podrá decidir sobre la prohibición del partido de extrema derecha, que gobierna un Estado por primera vez desde 1945",
    "link": "https://elpais.com/internacional/2026-12-18/la-camara-alta-del-parlamento-aleman-aprueba-crear-un-grupo-de-trabajo-que-estudie-la-ilegalizacion-de-afd.html",
@@ -295,44 +359,75 @@
    ]
   },
   {
-   "titel": "Arbeitsgruppe zu AfD-Verbotsverfahren offenbar wegen Dobrindt-Veto vor dem Aus",
-   "kurz": "Innenminister Dobrindt will die Kommission einem Medienbericht zufolge nicht einberufen. Zuvor hatte der deutsche Bundesrat für die Prüfung von einem…",
-   "link": "https://www.derstandard.at/story/3000000354906/abstimmung-252ber-pr252fung-von-afd-verbotsantrag-im-deutschen-bundesrat?ref=rss",
+   "titel": "MELDUNGEN SCHWEIZ - Seco-Chefin Helene Budliger hat womöglich das Amtsgeheimnis verletzt – Bundesrat kontaktiert Bundesanwaltschaft",
+   "kurz": "Die neuesten Meldungen aus der Schweiz.",
+   "link": "https://www.nzz.ch/schweiz/schweiz-die-neuesten-meldungen-ld.10096711",
    "sprache": "de",
-   "zeit": "2026-12-17T18:23:15Z",
+   "zeit": "2026-12-19T09:00:15Z",
    "ausland_quellen": 1,
    "laender": [
-    "Österreich"
+    "Schweiz"
    ],
-   "laender_einig": [
-    "Österreich"
-   ],
+   "laender_einig": [],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [],
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
    "zusammenfassung": [
-    "Der Standard (Österreich): Arbeitsgruppe zu AfD-Verbotsverfahren offenbar wegen Dobrindt-Veto vor dem Aus"
+    "NZZ (Schweiz): MELDUNGEN SCHWEIZ - Seco-Chefin Helene Budliger hat womöglich das Amtsgeheimnis verletzt – Bundesrat kontaktiert Bundesanwaltschaft"
    ],
    "staatsnah": [],
-   "deutsch_quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Dobrindt will Arbeitsgruppe zu AfD-Verbotsverfahren offenbar nicht einberufen",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/dobrindt-afd-verbotsverfahren-104.html"
-    }
-   ],
+   "deutsch_quellen": [],
    "nur_ausland": false,
    "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Der Standard",
-     "land": "Österreich",
+     "quelle": "NZZ",
+     "land": "Schweiz",
      "art": "privat",
-     "beteiligt": false,
-     "titel": "Arbeitsgruppe zu AfD-Verbotsverfahren offenbar wegen Dobrindt-Veto vor dem Aus",
-     "link": "https://www.derstandard.at/story/3000000354906/abstimmung-252ber-pr252fung-von-afd-verbotsantrag-im-deutschen-bundesrat?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
+     "beteiligt": true,
+     "titel": "MELDUNGEN SCHWEIZ - Seco-Chefin Helene Budliger hat womöglich das Amtsgeheimnis verletzt – Bundesrat kontaktiert Bundesanwaltschaft",
+     "link": "https://www.nzz.ch/schweiz/schweiz-die-neuesten-meldungen-ld.10096711",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hacker erbeuten IBAN-Nummern von Galaxus-Kunden",
+   "kurz": "In der Schweiz, Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend auf…",
+   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+   "sprache": "de",
+   "zeit": "2026-12-19T08:59:51Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hacker erbeuten IBAN-Nummern von Galaxus-Kunden"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hacker erbeuten IBAN-Nummern von Galaxus-Kunden",
+     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -417,43 +512,6 @@
      "zaehlt_nicht": ""
     }
    ]
-  },
-  {
-   "titel": "Joachim Meyerhoff hat keine Pläne, wieder am Burgtheater zu spielen",
-   "kurz": "Nach einem Schlaganfall kann der Schauspieler nicht mehr zwischen Berlin und Wien pendeln. Sein nächster Österreich-Auftritt ist bei den Salzburger Festspielen…",
-   "link": "https://www.derstandard.at/story/3000000355026/joachim-meyerhoff-hat-keine-pl228ne-wieder-am-burgtheater-zu-spielen?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-18T12:13:06Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Österreich"
-   ],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Joachim Meyerhoff hat keine Pläne, wieder am Burgtheater zu spielen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Joachim Meyerhoff hat keine Pläne, wieder am Burgtheater zu spielen",
-     "link": "https://www.derstandard.at/story/3000000355026/joachim-meyerhoff-hat-keine-pl228ne-wieder-am-burgtheater-zu-spielen?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
   }
  ],
  "verbindungen": [
@@ -475,15 +533,6 @@
   }
  ],
  "wikidata_cache": {
-  "Former Hamas": {
-   "keine_treffer": true
-  },
-  "Issa Remmo": {
-   "keine_treffer": true
-  },
-  "Abu Dhabi": {
-   "keine_treffer": true
-  },
   "Quantum Systems": {
    "keine_treffer": true
   },
@@ -1720,6 +1769,15 @@
      "beendet": null
     }
    ]
+  },
+  "Seco-Chefin Helene": {
+   "keine_treffer": true
+  },
+  "Chefin Helene": {
+   "keine_treffer": true
+  },
+  "Helene Budliger": {
+   "keine_treffer": true
   }
  }
 }
