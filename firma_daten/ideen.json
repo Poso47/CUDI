@@ -2,7 +2,7 @@
  "erzeugt": "2026-12-18T11:26:30Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 57,
+ "anzahl": 55,
  "neu": 3,
  "ideen": [
   {
@@ -1627,58 +1627,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-12T20:50:15Z"
-  },
-  {
-   "id": "idee-52f43528",
-   "bereich": "ranking",
-   "titel": "Giganten aus Stahl: Die größten Auslegerbrücken",
-   "thema": "Größte Auslegerbrücken weltweit",
-   "begruendung": "Das Thema belegt Platz 5 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-10 mit 32.707 Aufrufen.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 81.0,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12284 heißt 'canal', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Größte Auslegerbrücken weltweit"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-11T22:03:09Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-43e176fe",
-   "bereich": "erklaer",
-   "titel": "So funktioniert internationale Wettervorhersage",
-   "thema": "Wetterdienste und ihre internationale Expansion",
-   "begruendung": "Wetter.com ist auf Platz 3 der Google-Trends (DE) mit über 500 Suchen und einer Pressemeldung über den Start in Ungarn, Portugal, Irland und Belgien.",
-   "quelle": {
-    "name": "wetter.com",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Wetterdienste und ihre internationale Expansion"
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-11T22:03:09Z",
-   "recherche": []
   }
  ]
 }
