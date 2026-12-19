@@ -1,9 +1,9 @@
 {
- "erzeugt": "2026-12-18T22:14:46Z",
+ "erzeugt": "2026-12-19T05:30:45Z",
  "anzahl": 11,
- "nur_ausland": 3,
+ "nur_ausland": 2,
  "hinweise": [
-  "GDELT: keine Daten erhalten"
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
@@ -62,58 +62,6 @@
    ]
   },
   {
-   "titel": "La Cámara alta del Parlamento alemán aprueba crear un grupo de trabajo que estudie la ilegalización de AfD",
-   "kurz": "Solo el Tribunal Constitucional podrá decidir sobre la prohibición del partido de extrema derecha, que gobierna un Estado por primera vez desde 1945",
-   "link": "https://elpais.com/internacional/2026-12-18/la-camara-alta-del-parlamento-aleman-aprueba-crear-un-grupo-de-trabajo-que-estudie-la-ilegalizacion-de-afd.html",
-   "sprache": "es",
-   "zeit": "2026-12-18T21:26:15Z",
-   "ausland_quellen": 2,
-   "laender": [
-    "Argentinien",
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Argentinien",
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): La Cámara alta del Parlamento alemán aprueba crear un grupo de trabajo que estudie la ilegalización de AfD",
-    "La Nación (Argentinien): La Cámara alta alemana respalda una revisión que podría conducir a la prohibición de la AfD"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "La Nación (Argentinien)"
-   ],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "La Cámara alta del Parlamento alemán aprueba crear un grupo de trabajo que estudie la ilegalización de AfD",
-     "link": "https://elpais.com/internacional/2026-12-18/la-camara-alta-del-parlamento-aleman-aprueba-crear-un-grupo-de-trabajo-que-estudie-la-ilegalizacion-de-afd.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "La Nación",
-     "land": "Argentinien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "La Cámara alta alemana respalda una revisión que podría conducir a la prohibición de la AfD",
-     "link": "https://www.lanacion.com.ar/el-mundo/la-camara-alta-alemana-respalda-una-revision-que-podria-conducir-a-la-prohibicion-de-la-afd-nid18122026/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "German states back commission to assess possible ban on far-right AfD",
    "kurz": "Twelve of Germany's 16 states have backed the move to examine whether a ban on the AfD would be possible under the constitution.",
    "link": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
@@ -157,6 +105,154 @@
      "titel": "German states appoint working group to examine possible AfD ban",
      "link": "https://www.theguardian.com/world/2026/dec/18/german-states-working-group-ban-the-afd",
      "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Despertar y derrota de un monstruo en Alemania",
+   "kurz": "La aplicación de la ley y el buen gobierno son cruciales para enfrentar a la ultraderecha de AfD, pero el antídoto necesita también el mix correcto de emociones",
+   "link": "https://elpais.com/opinion/2026-12-19/despertar-y-derrota-de-un-monstruo-en-alemania.html",
+   "sprache": "es",
+   "zeit": "2026-12-19T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Despertar y derrota de un monstruo en Alemania"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Despertar y derrota de un monstruo en Alemania",
+     "link": "https://elpais.com/opinion/2026-12-19/despertar-y-derrota-de-un-monstruo-en-alemania.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "La competición de poetas en euskera que fascina al cineasta alemán Werner Herzog",
+   "kurz": "Los ocho finalistas del Campeonato Absoluto de Bertsolaris, la gran cita de la poesía improvisada en euskera, se disputarán el domingo la txapela ante unas…",
+   "link": "https://elpais.com/espana/2026-12-19/la-competicion-de-poetas-en-euskera-que-fascina-al-cineasta-aleman-werner-herzog.html",
+   "sprache": "es",
+   "zeit": "2026-12-19T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): La competición de poetas en euskera que fascina al cineasta alemán Werner Herzog"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "La competición de poetas en euskera que fascina al cineasta alemán Werner Herzog",
+     "link": "https://elpais.com/espana/2026-12-19/la-competicion-de-poetas-en-euskera-que-fascina-al-cineasta-aleman-werner-herzog.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "El consumo amarga las fiestas a los mercadillos navideños alemanes",
+   "kurz": "La inestabilidad económica pasa factura a estos espacios comerciales: se mantienen los visitantes, pero se reduce el gasto medio",
+   "link": "https://elpais.com/economia/negocios/carta-del-corresponsal/2026-12-19/el-consumo-amarga-las-fiestas-a-los-mercadillos-navidenos-alemanes.html",
+   "sprache": "es",
+   "zeit": "2026-12-19T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): El consumo amarga las fiestas a los mercadillos navideños alemanes"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "El consumo amarga las fiestas a los mercadillos navideños alemanes",
+     "link": "https://elpais.com/economia/negocios/carta-del-corresponsal/2026-12-19/el-consumo-amarga-las-fiestas-a-los-mercadillos-navidenos-alemanes.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "La Cámara alta del Parlamento alemán aprueba crear un grupo de trabajo que estudie la ilegalización de AfD",
+   "kurz": "Solo el Tribunal Constitucional podrá decidir sobre la prohibición del partido de extrema derecha, que gobierna un Estado por primera vez desde 1945",
+   "link": "https://elpais.com/internacional/2026-12-18/la-camara-alta-del-parlamento-aleman-aprueba-crear-un-grupo-de-trabajo-que-estudie-la-ilegalizacion-de-afd.html",
+   "sprache": "es",
+   "zeit": "2026-12-18T11:37:31Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): La Cámara alta del Parlamento alemán aprueba crear un grupo de trabajo que estudie la ilegalización de AfD"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "La Cámara alta del Parlamento alemán aprueba crear un grupo de trabajo que estudie la ilegalización de AfD",
+     "link": "https://elpais.com/internacional/2026-12-18/la-camara-alta-del-parlamento-aleman-aprueba-crear-un-grupo-de-trabajo-que-estudie-la-ilegalizacion-de-afd.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
@@ -237,43 +333,6 @@
      "titel": "Arbeitsgruppe zu AfD-Verbotsverfahren offenbar wegen Dobrindt-Veto vor dem Aus",
      "link": "https://www.derstandard.at/story/3000000354906/abstimmung-252ber-pr252fung-von-afd-verbotsantrag-im-deutschen-bundesrat?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Peruvians living with flood risk begin latest climate litigation against German energy company",
-   "kurz": "Four claimants who could lose their homes from a melting glacier hope to build on landmark litigation precedent Four Peruvians at risk of losing their homes…",
-   "link": "https://www.theguardian.com/world/2026/dec/17/peru-huaraz-flood-risk-glacier-climate-litigation-rwe-german-energy-company",
-   "sprache": "en",
-   "zeit": "2026-12-17T05:00:05Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Peruvians living with flood risk begin latest climate litigation against German energy company"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Peruvians living with flood risk begin latest climate litigation against German energy company",
-     "link": "https://www.theguardian.com/world/2026/dec/17/peru-huaraz-flood-risk-glacier-climate-litigation-rwe-german-energy-company",
-     "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -360,80 +419,6 @@
    ]
   },
   {
-   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Outdoor-Händler Transa meldet KI-gestützten Angriff",
-   "kurz": "In der Schweiz, Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend auf…",
-   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-   "sprache": "de",
-   "zeit": "2026-12-18T15:53:32Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Outdoor-Händler Transa meldet KI-gestützten Angriff"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Outdoor-Händler Transa meldet KI-gestützten Angriff",
-     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bundesrat bleibt bei Kooperation und Abrüstung statt einem Atomwaffenverbot",
-   "kurz": "Ein Beitritt zum Uno-Vertrag würde laut dem Bundesrat den Handlungsspielraum der Schweizer Aussen- und Sicherheitspolitik langfristig einschränken.",
-   "link": "https://www.nzz.ch/schweiz/der-bundesrat-bleibt-bei-der-nuklearen-zurueckhaltung-ld.10096512",
-   "sprache": "de",
-   "zeit": "2026-12-18T15:50:15Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Bundesrat bleibt bei Kooperation und Abrüstung statt einem Atomwaffenverbot"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Bundesrat bleibt bei Kooperation und Abrüstung statt einem Atomwaffenverbot",
-     "link": "https://www.nzz.ch/schweiz/der-bundesrat-bleibt-bei-der-nuklearen-zurueckhaltung-ld.10096512",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Joachim Meyerhoff hat keine Pläne, wieder am Burgtheater zu spielen",
    "kurz": "Nach einem Schlaganfall kann der Schauspieler nicht mehr zwischen Berlin und Wien pendeln. Sein nächster Österreich-Auftritt ist bei den Salzburger Festspielen…",
    "link": "https://www.derstandard.at/story/3000000355026/joachim-meyerhoff-hat-keine-pl228ne-wieder-am-burgtheater-zu-spielen?ref=rss",
@@ -471,11 +456,25 @@
    ]
   }
  ],
- "verbindungen": [],
+ "verbindungen": [
+  {
+   "name": "Werner Herzog",
+   "wikidata": "https://www.wikidata.org/wiki/Q44131",
+   "beschreibung": "German film director, producer, screenwriter, actor and opera director (born 1942)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Directors Guild of America",
+     "link": "https://www.wikidata.org/wiki/Q1227533",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "La competición de poetas en euskera que fascina al cineasta alemán Werner Herzog"
+   ]
+  }
+ ],
  "wikidata_cache": {
-  "Russischer Eishockeyverband": {
-   "keine_treffer": true
-  },
   "Former Hamas": {
    "keine_treffer": true
   },
@@ -1708,6 +1707,19 @@
   },
   "Händler Transa": {
    "keine_treffer": true
+  },
+  "Werner Herzog": {
+   "name": "Werner Herzog",
+   "wikidata": "https://www.wikidata.org/wiki/Q44131",
+   "beschreibung": "German film director, producer, screenwriter, actor and opera director (born 1942)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Directors Guild of America",
+     "link": "https://www.wikidata.org/wiki/Q1227533",
+     "beendet": null
+    }
+   ]
   }
  }
 }
