@@ -1,10 +1,197 @@
 {
- "erzeugt": "2026-12-18T11:26:30Z",
+ "erzeugt": "2026-12-19T10:51:14Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 55,
- "neu": 3,
+ "anzahl": 58,
+ "neu": 6,
  "ideen": [
+  {
+   "id": "idee-cbad91d7",
+   "bereich": "ranking",
+   "titel": "Die größten Auslegerbrücken im Überblick",
+   "thema": "Eine Übersicht der größten Auslegerbrücken weltweit nach ihren Spannweiten und Maßen.",
+   "begruendung": "Bezieht sich auf den Wikipedia-Trend 'Liste der größten Auslegerbrücken', der auf Platz 4 der meistgelesenen deutschsprachigen Wikipedia-Seiten lag.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12281 heißt 'Molló', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Eine Übersicht der größten Auslegerbrücken weltweit nach ihren Spannweiten und Maßen."
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-19T10:50:29Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-5c903e6e",
+   "bereich": "fakten",
+   "titel": "Was hinter der Methode 'Harvest now, decrypt later' steckt",
+   "thema": "Fakten und Hintergründe zur Datenspeicherung für zukünftige Entschlüsselung.",
+   "begruendung": "Basiert auf dem Wikipedia-Trend 'Harvest now, decrypt later', der auf Platz 8 der englischsprachigen Wikipedia-Seiten stand.",
+   "quelle": {
+    "name": "Harvest now, decrypt later",
+    "typ": "trend",
+    "score": 74.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten und Hintergründe zur Datenspeicherung für zukünftige Entschlüsselung.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-19T10:50:29Z",
+   "recherche": [
+    {
+     "text": "Harvest Now, Decrypt Later, October 2026",
+     "status": "bestaetigt",
+     "datum": "2026-12-12",
+     "quellen": [
+      {
+       "quelle": "brandefense.io",
+       "url": "https://brandefense.io/pqc/threats/harvest-now-decrypt-later/",
+       "datum": "2026-12-12"
+      },
+      {
+       "quelle": "ibm.com",
+       "url": "https://www.ibm.com/de-de/think/topics/harvest-now-decrypt-later",
+       "datum": "2026-12-11"
+      }
+     ]
+    },
+    {
+     "text": "Europol and UC3M publish their Harvest Now, Decrypt Later report",
+     "status": "einzeln",
+     "datum": "2026-12-12",
+     "quellen": [
+      {
+       "quelle": "brandefense.io",
+       "url": "https://brandefense.io/pqc/threats/harvest-now-decrypt-later/",
+       "datum": "2026-12-12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-afb9a619",
+   "bereich": "erklaer",
+   "titel": "Wie die Welt von Dune Teil 3 aufgebaut ist",
+   "thema": "Eine Erklärung der Handlungsstränge und des Universums rund um Dune.",
+   "begruendung": "Stützt sich auf den Wikipedia-Trend 'Dune: Part Three', der zu den meistgelesenen Seiten in Deutschland und den USA gehörte.",
+   "quelle": {
+    "name": "Dune: Part Three",
+    "typ": "trend",
+    "score": 90.7,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Eine Erklärung der Handlungsstränge und des Universums rund um Dune."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-19T10:50:29Z"
+  },
+  {
+   "id": "idee-e0b50b4b",
+   "bereich": "reportage",
+   "titel": "Hintergründe zum Brandenburger Tor und dem Jahrestag",
+   "thema": "Eine sachliche Reportage zum zehnten Jahrestag des Anschlags am Breitscheidplatz zwischen Trauer und Wut.",
+   "begruendung": "Stützt sich auf die bestätigte Nachricht 'Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut' der Tagesschau.",
+   "quelle": {
+    "name": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine sachliche Reportage zum zehnten Jahrestag des Anschlags am Breitscheidplatz zwischen Trauer und Wut.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-19T10:50:29Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-770d4702",
+   "bereich": "reportage",
+   "titel": "Bundesrat debattiert über AfD-Prüfverfahren",
+   "thema": "Ein Bericht über die lebhafte Debatte und das klare Ergebnis im Bundesrat bezüglich des Prüfverfahrens.",
+   "begruendung": "Basiert auf der bestätigten Nachricht 'Bundesrat zu AfD-Prüfverfahren: Lebhafte Debatte - klares Ergebnis' von Tagesschau.",
+   "quelle": {
+    "name": "Bundesrat zu AfD-Prüfverfahren: Lebhafte Debatte - klares Ergebnis",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Ein Bericht über die lebhafte Debatte und das klare Ergebnis im Bundesrat bezüglich des Prüfverfahrens.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-19T10:50:29Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-1e7bcec0",
+   "bereich": "reportage",
+   "titel": "Reform der Regionalliga beschlossen",
+   "thema": "Der DFB führt das Kompassmodell ein: Was die Regionalliga-Reform für den Fußball bedeutet.",
+   "begruendung": "Stützt sich auf die bestätigte Meldung 'DFB beschließt Regionalliga-Reform - Kompassmodell kommt' der Tagesschau.",
+   "quelle": {
+    "name": "DFB beschließt Regionalliga-Reform - Kompassmodell kommt",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Der DFB führt das Kompassmodell ein: Was die Regionalliga-Reform für den Fußball bedeutet.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-19T10:50:29Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-c80733d2",
    "bereich": "fakten",
@@ -1154,56 +1341,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-b3b5de59",
-   "bereich": "reportage",
-   "titel": "Expertengruppe fordert strengere Regeln bei Mietwucher",
-   "thema": "Neuregelung von Bußgeldern bei Mietwucher empfohlen",
-   "begruendung": "Der Trend 'mietwucher' verweist auf eine aktuelle Expertengruppe, die neue Bußgeld-Regelungen empfiehlt.",
-   "quelle": {
-    "name": "mietwucher",
-    "typ": "trend",
-    "score": 80.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Neuregelung von Bußgeldern bei Mietwucher empfohlen",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-14T22:51:01Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-23514012",
-   "bereich": "reportage",
-   "titel": "Uhrzeit-Chaos an der Wismarer Marienkirche",
-   "thema": "Schnee auf dem Zeiger sorgt für falsche Uhrzeit in Wismar",
-   "begruendung": "Die Trendmeldung zu 'ndr mecklenburg-vorpommern' berichtet von Schnee auf dem Zeiger der Wismarer Marienkirche.",
-   "quelle": {
-    "name": "ndr mecklenburg-vorpommern",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Schnee auf dem Zeiger sorgt für falsche Uhrzeit in Wismar",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-14T22:51:01Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-b9d26463",
    "bereich": "ranking",
    "titel": "Giganten aus Stahl: Die größten Auslegerbrücken",
@@ -1302,32 +1439,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-13T19:59:53Z"
-  },
-  {
-   "id": "idee-c7457164",
-   "bereich": "reportage",
-   "titel": "Regierungskrise in Belgien nach Haushaltsstreit",
-   "thema": "Rücktrík des belgischen Premierministers nach Budgetverhandlungen",
-   "begruendung": "Belgien: Regierung von De Wever tritt nach Haushaltsstreit zurück (Tagesschau / BBC World).",
-   "quelle": {
-    "name": "Belgien: Regierung von De Wever tritt nach Haushaltsstreit zurück",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Rücktrík des belgischen Premierministers nach Budgetverhandlungen",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-13T19:59:53Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-49a75960",
