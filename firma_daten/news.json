@@ -1,67 +1,12 @@
 {
- "erzeugt": "2026-12-19T19:16:09Z",
+ "erzeugt": "2026-12-19T23:59:04Z",
  "anzahl": 60,
  "bestaetigt": 11,
  "hinweise": [
-  "GDELT: keine Daten erhalten"
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
-  {
-   "titel": "Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO",
-   "kurz": "Before the sentence, Brian Thompson's family offered tearful testimony and Mangione gave a detailed apology in the targeted killing.",
-   "link": "https://www.bbc.co.uk/news/articles/ck1l00re22gyo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-19T00:16:22Z",
-   "status": "bestätigt",
-   "n_quellen": 5,
-   "unabhaengig_n": 5,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Emotional testimony and an apology: Inside Luigi Mangione’s sentencing",
-     "link": "https://www.bbc.co.uk/news/videos/c68x0x8pp517o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Luigi Mangione sentenced to 35 years for health care CEO's killing",
-     "link": "https://www.dw.com/en/luigi-mangione-sentenced-to-35-years-for-health-care-ceo-s-killing/a-80263160?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "A Chilean court sentences seven firefighters and forestry workers to between 21 to 38 years in prison for deadly arson and criminal…",
-     "link": "https://www.aljazeera.com/news/2026/12/19/chile-firefighters-forestry-workers-get-long-jail-terms-for-fatal-arson",
-     "eigentuemer": "staatlich (Katar)",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "Luigi Mangione is sentenced to over 35 years in United States federal prison for the stalking and murder of UnitedHealthcare CEO Brian…",
-     "link": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "The Woolwich Crown Court in the United Kingdom sentences two Iranian men to four and nine years in prison respectively after convicting…",
-     "link": "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694",
-     "eigentuemer": "gehört The Associated Press",
-     "gruppe": 4,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
   {
    "titel": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
    "kurz": "Concern has been growing across Europe over Russian moves against countries backing Ukraine.",
@@ -102,46 +47,15 @@
    ]
   },
   {
-   "titel": "Holger Schmidt, SWR, zu aktueller Gefährdungslage nach Anschlag auf Weihnachtsmarkt vor zehn Jahren in Berlin",
-   "kurz": "Holger Schmidt, SWR, zu aktueller Gefährdungslage nach Anschlag auf Weihnachtsmarkt vor zehn Jahren in Berlin",
-   "link": "https://www.tagesschau.de/video/video-1704062.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T13:47:13+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Holger Schmidt, SWR, zu aktueller Gefährdungslage nach Anschlag auf Weihnachtsmarkt vor zehn Jahren in Berlin",
-     "link": "https://www.tagesschau.de/video/video-1704062.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Weihnachtsmarkt-Attentat 2016 in Berlin: zehn Jahre Trauer",
-     "link": "https://www.dw.com/de/weihnachtsmarkt-attentat-2016-in-berlin-zehn-jahre-trauer/a-80253225?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "US says thousands of Somali refugees could be deported",
    "kurz": "The State Department claims Somali refugees present a \"persistent terrorist threat\" to the US.",
    "link": "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-19T07:27:23Z",
+   "zeit": "2026-12-19T16:00:36-05:00",
    "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -160,16 +74,94 @@
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Rubio says Somali refugees are a 'threat,' moves to deport thousands",
+     "link": "https://www.npr.org/2026/12/19/nx-s1-6086253/rubio-somali-refugees-threat",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial",
-   "kurz": "\"We are standing here, not because of hatred but because of love,\" his cousin told the crowd, which included immigrants and people who'd never met \"Jacky\".",
-   "link": "https://www.bbc.co.uk/news/articles/c6greryl1xlvo?at_medium=RSS&at_campaign=rss",
+   "titel": "Emotional testimony and an apology: Inside Luigi Mangione’s sentencing",
+   "kurz": "Luigi Mangione was sentenced to more than 35 years in prison after admitting to killing healthcare boss Brian Thompson in New York in 2024.",
+   "link": "https://www.bbc.co.uk/news/videos/c68x0x8pp517o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-19T03:22:00Z",
+   "zeit": "2026-12-19T00:16:22Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Emotional testimony and an apology: Inside Luigi Mangione’s sentencing",
+     "link": "https://www.bbc.co.uk/news/videos/c68x0x8pp517o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "Luigi Mangione is sentenced to over 35 years in United States federal prison for the stalking and murder of UnitedHealthcare CEO Brian…",
+     "link": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "The Woolwich Crown Court in the United Kingdom sentences two Iranian men to four and nine years in prison respectively after convicting…",
+     "link": "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694",
+     "eigentuemer": "gehört The Associated Press",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Berlin: Gedenken und Mahnung zehn Jahre nach Attentat am Breitscheidplatz",
+   "kurz": "Beim Gedenken an die Opfer des Anschlags am Berliner Breitscheidplatz haben die Redner berührende Worte gefunden. Der Bundespräsident kritisierte den damaligen…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/gedenken-10-jahre-attentat-breitscheidplatz-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T23:33:41+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Gedenken am Breitscheidplatz: 10 Jahre nach Anschlag auf den Weihnachtsmarkt",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1704286.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Weihnachtsmarkt-Attentat 2016 in Berlin: zehn Jahre Trauer",
+     "link": "https://www.dw.com/de/weihnachtsmarkt-attentat-2016-in-berlin-zehn-jahre-trauer/a-80253225?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Anglo American copper mine in Chile ordered to suspend operations after spill",
+   "kurz": "Chile's environmental watchdog has ordered the mine, east of the capital, to halt work for 10 days.",
+   "link": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-19T21:30:00Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -178,16 +170,16 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial",
-     "link": "https://www.bbc.co.uk/news/articles/c6greryl1xlvo?at_medium=RSS&at_campaign=rss",
+     "titel": "Anglo American copper mine in Chile ordered to suspend operations after spill",
+     "link": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "NYC subway killing: Jacky Liang's family demands tougher juvenile laws",
-     "link": "https://www.dw.com/en/nyc-subway-killing-jacky-liang-s-family-demands-tougher-juvenile-laws/a-80265465?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Chile suspends Anglo American copper mine after pollution spill",
+     "link": "https://www.dw.com/en/chile-suspends-anglo-american-copper-mine-after-pollution-spill/a-80267091?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -288,31 +280,33 @@
    ]
   },
   {
-   "titel": "Krim-Brücke: Ukraine greift offenbar erneut an",
-   "kurz": "Die Ukraine hat nach russischen Angaben erneut die Brücke zur annektierten Halbinsel Krim angegriffen. Der Verkehr wurde eingestellt. Die russische Armee…",
-   "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-krimbruecke-104.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-18T10:14:17+01:00",
+   "titel": "At least seven people are killed and at least 62 others are injured in clashes between Awami League supporters and security forces in…",
+   "kurz": "At least seven people are killed and at least 62 others are injured in clashes between Awami League supporters and security forces in Muksudpur Upazila …",
+   "link": "https://www.reuters.com/world/asia-pacific/five-people-killed-scores-hurt-bangladesh-clashes-ap-reports-2026-12-19/",
+   "quelle": "Wikipedia · Reuters",
+   "sprache": "en",
+   "zeit": "",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [],
+   "eigentuemer_unbekannt": [
+    "unb.com.bd"
+   ],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Krim-Brücke: Ukraine greift offenbar erneut an",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-krimbruecke-104.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "Wikipedia · Reuters",
+     "titel": "At least seven people are killed and at least 62 others are injured in clashes between Awami League supporters and security forces in…",
+     "link": "https://www.reuters.com/world/asia-pacific/five-people-killed-scores-hurt-bangladesh-clashes-ap-reports-2026-12-19/",
+     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Deutsche Welle",
-     "titel": "Russland meldet neuen Angriff der Ukraine auf Krim-Brücke",
-     "link": "https://www.dw.com/de/russland-meldet-neuen-angriff-der-ukraine-auf-krim-brücke/a-80260711?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "Wikipedia · UNB",
+     "titel": "At least five police personnel are injured and four vehicles are vandalized in clashes between Awami League supporters and security forces…",
+     "link": "https://unb.com.bd/category/Bangladesh/five-joint-force-members-injured-in-attack-by-al-activists-in-chapainawabganj/202967",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -383,6 +377,351 @@
    ]
   },
   {
+   "titel": "Die \"Bromigos\" stellen in Kurzvideos Highlights von Dörfern vor",
+   "kurz": "Die \"Bromigos\" stellen in Kurzvideos Highlights von Dörfern vor",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1704292.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T23:43:17+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Die \"Bromigos\" stellen in Kurzvideos Highlights von Dörfern vor",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1704292.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "35 Jahre Haft für Luigi Mangione nach Mord an Krankenversicherungschef in New York",
+   "kurz": "35 Jahre Haft für Luigi Mangione nach Mord an Krankenversicherungschef in New York",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1704290.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T23:40:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Erschossener US-Krankenversicherungschef: Mehr als 35 Jahre Haft für Luigi Mangione",
+     "link": "https://www.tagesschau.de/ausland/amerika/luigi-mangione-haft-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wie die Sorge vor Anschlägen Weihnachtsmärkte verändert hat",
+   "kurz": "Wie die Sorge vor Anschlägen Weihnachtsmärkte verändert hat",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1704288.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T23:37:42+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wie die Sorge vor Anschlägen Weihnachtsmärkte verändert hat",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1704288.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Michael Götschenberg, ARD-Terrorismusexperte, zur Festnahme eines islamistischen Gefährders in Berlin",
+   "kurz": "Michael Götschenberg, ARD-Terrorismusexperte, zur Festnahme eines islamistischen Gefährders in Berlin",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1704284.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T23:33:44+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Michael Götschenberg, ARD-Terrorismusexperte, zur Festnahme eines islamistischen Gefährders in Berlin",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1704284.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+   "kurz": "Study coach Lee Jin-woo's death casts a spotlight on the huge role exams play in determining young Koreans' futures.",
+   "link": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-19T23:05:29Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+     "link": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1704274.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T21:29:40+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1704274.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Borussia Dortmund verliert bei RB Leipzig die Nerven",
+   "kurz": "Zwei Platzverweise und null Chance: Der BVB erlebt bei RB Leipzig einen bitteren Abend und verpasst damit die Wintermeisterschaft.",
+   "link": "https://www.sportschau.de/fussball/bundesliga/leipzig-spielt-mit-harmlosem-bvb-katz-und-maus,spielbericht-rb-leipzig-borussia-dortmund-116.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T21:14:27+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Borussia Dortmund verliert bei RB Leipzig die Nerven",
+     "link": "https://www.sportschau.de/fussball/bundesliga/leipzig-spielt-mit-harmlosem-bvb-katz-und-maus,spielbericht-rb-leipzig-borussia-dortmund-116.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Hunderte Festnahmen bei landesweiten Protesten in Frankreich",
+   "kurz": "Begleitet von einem massiven Polizeiaufgebot haben in Frankreich erneut Tausende Menschen gegen soziale Ungleichheit und hohe Preise demonstriert. Laut…",
+   "link": "https://www.tagesschau.de/ausland/europa/frankreich-proteste-262.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T21:11:20+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Hunderte Festnahmen bei landesweiten Protesten in Frankreich",
+     "link": "https://www.tagesschau.de/ausland/europa/frankreich-proteste-262.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Christmas in Ukraine: Bombarded by Russia and hoping for a miracle",
+   "kurz": "In spite of power outages and the biting winter winds, Ukrainians are doing their best to spread a little holiday cheer. Many find hope in celebrating holiday…",
+   "link": "https://www.dw.com/en/christmas-in-ukraine-bombarded-by-russia-and-hoping-for-a-miracle/a-80256748?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-19T20:47:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Christmas in Ukraine: Bombarded by Russia and hoping for a miracle",
+     "link": "https://www.dw.com/en/christmas-in-ukraine-bombarded-by-russia-and-hoping-for-a-miracle/a-80256748?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau mit Gebärdensprache",
+   "kurz": "tagesschau mit Gebärdensprache",
+   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12442.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T20:38:40+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau mit Gebärdensprache",
+     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12442.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "First Lady Melania Trump calls anti-Trump Republican's Epstein allegations 'lies'",
+   "kurz": "Thomas Massie had accused Donald Trump of resisting allowing files relating to Jeffrey Epstein to become public because they contained embarrassing information…",
+   "link": "https://www.bbc.co.uk/news/articles/c6wy4y2m19vdo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-19T20:38:17Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "First Lady Melania Trump calls anti-Trump Republican's Epstein allegations 'lies'",
+     "link": "https://www.bbc.co.uk/news/articles/c6wy4y2m19vdo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau 20:00 Uhr",
+   "kurz": "Gedenken an Todesopfer am zehnten Jahrestag vom Anschlag auf Weihnachtsmarkt am Breitscheidplatz in Berlin, Festnahme eines Mannes aus der islamistischen Szene…",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704252.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T20:28:04+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau 20:00 Uhr",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704252.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wasserstoff statt Diesel im Bus - rechnet sich das?",
+   "kurz": "Die hohen Spritpreise treiben auch die Kosten im Nahverkehr in die Höhe. Ein Brandenburger Landkreis hofft auf neue, klimafreundliche Wasserstoff-Busse. Doch…",
+   "link": "https://www.tagesschau.de/wirtschaft/energie/oepnv-wasserstoff-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T20:27:47+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wasserstoff statt Diesel im Bus - rechnet sich das?",
+     "link": "https://www.tagesschau.de/wirtschaft/energie/oepnv-wasserstoff-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ukraine greift Ölraffinerie südwestlich der russischen Großstadt Krasnodar an",
+   "kurz": "Ukraine greift Ölraffinerie südwestlich der russischen Großstadt Krasnodar an",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704236.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T20:17:22+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Ukraine greift Ölraffinerie südwestlich der russischen Großstadt Krasnodar an",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704236.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Zwei Tote nach Kollision von Auto und ICE in Brandenburg",
+   "kurz": "Zwei Tote nach Kollision von Auto und ICE in Brandenburg",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704242.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T20:15:48+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Brandenburg: ICE rammt Auto an Bahnübergang - zwei Tote",
+     "link": "https://www.tagesschau.de/inland/regional/bahn-ice-unfall-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
    "kurz": "Samstag ist es in der Westhälfte neben Wolken vor allem von Niedersachsen bis ins nördliche Baden-Württemberg länger sonnig. Im Osten und Südosten fällt…",
    "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
@@ -406,12 +745,12 @@
    ]
   },
   {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1704174.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T19:24:34+01:00",
+   "titel": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
+   "kurz": "The US Department of State says it will sell $7.8bn (£6.1bn) in weapons to four allies.",
+   "link": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-19T19:12:38Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -419,10 +758,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1704174.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "BBC World",
+     "titel": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
+     "link": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -445,52 +784,6 @@
      "quelle": "Tagesschau",
      "titel": "Großeinsatz in Bielefeld: Feuerwehr evakuiert ICE",
      "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-brand-in-ice-bahnstrecke-von-brackwede-bis-bielefeld-gesperrt-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Anglo American copper mine in Chile ordered to suspend operations after spill",
-   "kurz": "Chile's environmental watchdog has ordered the mine, east of the capital, to halt work for 10 days.",
-   "link": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-19T19:07:20Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Anglo American copper mine in Chile ordered to suspend operations after spill",
-     "link": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Brandenburg: ICE rammt Auto an Bahnübergang - zwei Tote",
-   "kurz": "Bei einem Zusammenstoß eines ICE-Zuges mit einem Auto an einem Bahnübergang in Brandenburg sind zwei Menschen ums Leben gekommen. Im Zug wurde laut Polizei…",
-   "link": "https://www.tagesschau.de/inland/regional/bahn-ice-unfall-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T19:02:19+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Brandenburg: ICE rammt Auto an Bahnübergang - zwei Tote",
-     "link": "https://www.tagesschau.de/inland/regional/bahn-ice-unfall-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -613,7 +906,30 @@
    ]
   },
   {
-   "titel": "Bayer Leverkusen setzt Siegesserie fort",
+   "titel": "'Pack your patience,' DOT says, as storms threaten holiday travel",
+   "kurz": "Snow, wind and severe thunderstorms could snarl air and road traffic for millions in central and eastern U.S. starting Tuesday.",
+   "link": "https://www.npr.org/2026/12/19/nx-s1-6086304/storms-holiday-travel-forecast",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-19T17:31:42-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "'Pack your patience,' DOT says, as storms threaten holiday travel",
+     "link": "https://www.npr.org/2026/12/19/nx-s1-6086304/storms-holiday-travel-forecast",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bayer Leverkusen setzt gegen Frankfurt Siegesserie fort",
    "kurz": "Bayer Leverkusen hat seine Siegesserie gegen Eintracht Frankfurt fortgesetzt, profitiert dabei aber auch von einer umstrittenen Elfmeterentscheidung.",
    "link": "https://www.sportschau.de/fussball/bundesliga/leverkusen-setzt-serie-fort,spielbericht-bayer-leverkusen-eintracht-frankfurt-106.html",
    "quelle": "Tagesschau",
@@ -627,7 +943,7 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Bayer Leverkusen setzt Siegesserie fort",
+     "titel": "Bayer Leverkusen setzt gegen Frankfurt Siegesserie fort",
      "link": "https://www.sportschau.de/fussball/bundesliga/leverkusen-setzt-serie-fort,spielbericht-bayer-leverkusen-eintracht-frankfurt-106.html",
      "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
@@ -745,29 +1061,6 @@
      "titel": "US retailers pull sex-talking AI toys before Christmas",
      "link": "https://www.dw.com/en/us-retailers-pull-sex-talking-ai-toys-before-christmas/a-80266736?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Aufruf zu landesweiten Protesten in Frankreich",
-   "kurz": "Aufruf zu landesweiten Protesten in Frankreich",
-   "link": "https://www.tagesschau.de/video/video-1704110.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T16:34:33+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Aufruf zu landesweiten Protesten in Frankreich",
-     "link": "https://www.tagesschau.de/video/video-1704110.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -912,29 +1205,6 @@
    ]
   },
   {
-   "titel": "Auto fährt in Stuttgart über Gleise im Stadtbahntunnel",
-   "kurz": "Auto fährt in Stuttgart über Gleise im Stadtbahntunnel",
-   "link": "https://www.tagesschau.de/video/video-1704080.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T15:19:07+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "39-Jähriger fährt Hunderte Meter mit dem Auto durch den Stadtbahntunnel",
-     "link": "https://www.tagesschau.de/inland/regional/badenwuerttemberg/auto-faehrt-durch-gleisbett-der-stuttgarter-stadtbahn-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Thomas Müller wins 36th career trophy with MLS Cup victory",
    "kurz": "Germany's Thomas Müller won the 36th trophy of his career as the Vancouver Whitecaps beat the New England Revolution 1-0 to claim their first MLS Cup. It was…",
    "link": "https://www.dw.com/en/thomas-müller-wins-36th-career-trophy-with-mls-cup-victory/a-80266482?maca=en-rss-en-all-1573-xml-mrss",
@@ -1004,9 +1274,9 @@
    ]
   },
   {
-   "titel": "Rumänien wirft Russland Drohnenangriffe auf Handelsschiffe vor",
-   "kurz": "Rumänien wirft Russland Drohnenangriffe auf Handelsschiffe vor",
-   "link": "https://www.tagesschau.de/video/video-1703982.html",
+   "titel": "Rumänien wirft Russland Angriffe auf Handelsschiffe vor",
+   "kurz": "Immer wieder werden Schiffe im Schwarzen Meer mit Drohnen attackiert. Beim jüngsten Vorfall vor der Küste Rumäniens sollen gleich drei Schiffe ins Visier…",
+   "link": "https://www.tagesschau.de/ausland/europa/rumaenien-wirft-russland-drohenangriffe-vor-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
    "zeit": "2026-12-19T13:25:03+01:00",
@@ -1067,6 +1337,29 @@
      "titel": "Sydney to host William's environmental Earthshot Prize in 2027",
      "link": "https://www.bbc.co.uk/news/articles/c9m2j2kre53po?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "39-Jähriger fährt Hunderte Meter mit dem Auto durch den Stadtbahntunnel",
+   "kurz": "Ein Mann ist in Stuttgart Hunderte Meter mit dem Auto durchs Gleisbett der Straßenbahn gefahren und schließlich in einem Tunnel steckengeblieben. Ein Video…",
+   "link": "https://www.tagesschau.de/inland/regional/badenwuerttemberg/auto-faehrt-durch-gleisbett-der-stuttgarter-stadtbahn-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T12:45:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "39-Jähriger fährt Hunderte Meter mit dem Auto durch den Stadtbahntunnel",
+     "link": "https://www.tagesschau.de/inland/regional/badenwuerttemberg/auto-faehrt-durch-gleisbett-der-stuttgarter-stadtbahn-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1165,29 +1458,6 @@
    ]
   },
   {
-   "titel": "\"An halbseitiger Schranke passiert\", Sabine Loeprick, RBB, zum Unfall zwischen ICE-Zug und Pkw mit zwei Toten",
-   "kurz": "\"An halbseitiger Schranke passiert\", Sabine Loeprick, RBB, zum Unfall zwischen ICE-Zug und Pkw mit zwei Toten",
-   "link": "https://www.tagesschau.de/video/video-1704030.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T11:13:25+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "\"An halbseitiger Schranke passiert\", Sabine Loeprick, RBB, zum Unfall zwischen ICE-Zug und Pkw mit zwei Toten",
-     "link": "https://www.tagesschau.de/video/video-1704030.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Präsident Trump droht Südkorea mit US-Truppenabzug",
    "kurz": "In seinem Handelsstreit mit zahlreichen Ländern nimmt der US-Präsident jetzt Südkorea ins Visier. Vor Journalisten richtet Trump an den wichtigen Verbündeten…",
    "link": "https://www.dw.com/de/präsident-trump-droht-südkorea-mit-us-truppenabzug/a-80265835?maca=de-rss-de-all-1119-xml-mrss",
@@ -1228,282 +1498,6 @@
      "titel": "Wie die VW-Krise Beschäftigten auch eine Chance bieten kann",
      "link": "https://www.tagesschau.de/wirtschaft/arbeitsmarkt/volkswagen-mitarbeitende-jobsuche-100.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany news: Berlin marks 10 years since Christmas market attack",
-   "kurz": "Germany is honoring the victims of a terror attack on Christmas revelers 10 years ago. Chancellor Friedrich Merz says it \"left deep wounds.\" DW has more.",
-   "link": "https://www.dw.com/en/germany-news-berlin-marks-10-years-since-christmas-market-attack/live-80265925?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T10:48:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Berlin Christmas market attack reshaped how Germany confronts terror",
-     "link": "https://www.dw.com/en/berlin-christmas-market-attack-reshaped-how-germany-confronts-terror/a-80261988?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Fliegender Weihnachtsmann, Pistenraupen bei Nacht, Brot in Kandahar",
-   "kurz": "Fliegender Weihnachtsmann, Pistenraupen bei Nacht, Brot in Kandahar",
-   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10636.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T09:46:31+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Fliegender Weihnachtsmann, Pistenraupen bei Nacht, Brot in Kandahar",
-     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10636.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US-Soldat wegen Insiderwette vor Maduro-Sturz verurteilt",
-   "kurz": "Der Angehörige einer US-Spezialeinheit war selbst an dem Einsatz beteiligt, der zur Gefangennahme des venezolanischen Präsidenten führte. Er hatte zuvor…",
-   "link": "https://www.dw.com/de/us-soldat-wegen-insiderwette-vor-maduro-sturz-verurteilt/a-80265674?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-19T09:40:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "US-Soldat wegen Insiderwette vor Maduro-Sturz verurteilt",
-     "link": "https://www.dw.com/de/us-soldat-wegen-insiderwette-vor-maduro-sturz-verurteilt/a-80265674?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Trump eyes talks with North Korea's Kim Jong Un 'next year'",
-   "kurz": "While hosting South Korea's president, US President Donald Trump said he expected to meet with Kim Jong Un. He also threatened to withdraw US troops from South…",
-   "link": "https://www.dw.com/en/trump-eyes-talks-with-north-korea-s-kim-jong-un-next-year/a-80265667?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T09:22:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Trump eyes talks with North Korea's Kim Jong Un 'next year'",
-     "link": "https://www.dw.com/en/trump-eyes-talks-with-north-korea-s-kim-jong-un-next-year/a-80265667?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"Einfach und wirkungsvoll\" - was die US-Demokraten planen",
-   "kurz": "Wenn sie im US-Kongress Anfang Januar die Macht übernehmen, wollen die Demokraten schnell viele populäre Gesetze auf den Weg bringen. Und selbst wenn Trump…",
-   "link": "https://www.tagesschau.de/ausland/amerika/usa-senat-demokraten-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T09:21:55+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "\"Einfach und wirkungsvoll\" - was die US-Demokraten planen",
-     "link": "https://www.tagesschau.de/ausland/amerika/usa-senat-demokraten-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nach Mord an Chef eines US-Krankenversicherers muss Luigi Mangione mehr als 35 Jahre ins Gefängnis",
-   "kurz": "Nach Mord an Chef eines US-Krankenversicherers muss Luigi Mangione mehr als 35 Jahre ins Gefängnis",
-   "link": "https://www.tagesschau.de/video/video-1703976.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T09:20:42+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Erschossener US-Krankenversicherungschef: Mehr als 35 Jahre Haft für Luigi Mangione",
-     "link": "https://www.tagesschau.de/ausland/amerika/luigi-mangione-haft-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "China 'Dune' premiere canceled amid rumored costume furor",
-   "kurz": "The Chinese premiere of the new \"Dune\" movie has been canceled, according to the film's Weibo account. This comes amid reported displeasure in Beijing over a…",
-   "link": "https://www.dw.com/en/china-dune-premiere-canceled-amid-rumored-costume-furor/a-80265577?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T08:53:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "China 'Dune' premiere canceled amid rumored costume furor",
-     "link": "https://www.dw.com/en/china-dune-premiere-canceled-amid-rumored-costume-furor/a-80265577?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "India news: Watchdog proposes social media curbs for children",
-   "kurz": "The proposed guidelines could force social media platforms to redesign how children access their products in India. DW has more.",
-   "link": "https://www.dw.com/en/india-news-watchdog-proposes-social-media-curbs-for-children/live-80265506?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T08:44:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "India news: Watchdog proposes social media curbs for children",
-     "link": "https://www.dw.com/en/india-news-watchdog-proposes-social-media-curbs-for-children/live-80265506?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "News kompakt: Pariser Stadtrat billigt extreme Parkgebühren",
-   "kurz": "In Paris steigen die Parkgebühren für Besucher drastisch an. Ein US-Elitesoldat verdiente mit Wetten auf Maduros Sturz mehr als 400.000 Dollar und wurde nun…",
-   "link": "https://www.dw.com/de/news-kompakt-pariser-stadtrat-billigt-extreme-parkgebühren/a-80265503?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-19T08:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "News kompakt: Pariser Stadtrat billigt extreme Parkgebühren",
-     "link": "https://www.dw.com/de/news-kompakt-pariser-stadtrat-billigt-extreme-parkgebühren/a-80265503?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Viktor Orban weaved a repressive web of state surveillance in Hungary",
-   "kurz": "According to a recently declassified national security report, Hungary's domestic intelligence service conducted unlawful surveillance on the opposition and…",
-   "link": "https://www.dw.com/en/viktor-orban-weaved-a-repressive-web-of-state-surveillance-in-hungary/a-80234390?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T07:24:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Viktor Orban weaved a repressive web of state surveillance in Hungary",
-     "link": "https://www.dw.com/en/viktor-orban-weaved-a-repressive-web-of-state-surveillance-in-hungary/a-80234390?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "As in-laws take their property, these widows have no time to mourn",
-   "kurz": "In many countries, including Kenya, a woman who loses her husband could also lose her property and face other injustices. Now there's a campaign to protect the…",
-   "link": "https://www.npr.org/2026/12/19/g-s1-156274/widows-property-kenya",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-19T06:58:09-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "As in-laws take their property, these widows have no time to mourn",
-     "link": "https://www.npr.org/2026/12/19/g-s1-156274/widows-property-kenya",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "High fuel costs are eating into city budgets, which has a domino effect",
-   "kurz": "Gas prices are down, but cities are blowing through their fuel budgets. This is hurting their ability to fund other priorities.",
-   "link": "https://www.npr.org/2026/12/19/nx-s1-6047805/diesel-fuel-gas-city-budgets-cities",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-19T06:00:00-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "High fuel costs are eating into city budgets, which has a domino effect",
-     "link": "https://www.npr.org/2026/12/19/nx-s1-6047805/diesel-fuel-gas-city-budgets-cities",
-     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
