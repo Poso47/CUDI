@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-20T05:41:26Z",
+ "erzeugt": "2026-12-20T12:55:28Z",
  "einstellungen": {
   "aktiv": true,
   "max_pro_tag": 3,
@@ -671,7 +671,19 @@
    "fehler": "ClipError: Für ein Ranking gibt es bei flyinguwe im Zeitraum 7d zu wenige verschiedene Clips (0). Anderen Zeitraum (30d) versuchen.",
    "hochgeladen": [],
    "credit": "Original: Flying Uwe – https://www.twitch.tv/flyinguwe"
+  },
+  {
+   "quelle": "https://www.youtube.com/watch?v=UsuO1xKc5Qg",
+   "creator": "Flying Uwe",
+   "titel": "Wir übergeben das Geld ans Tierheim",
+   "zeit": "2026-12-20T12:54:24Z",
+   "ok": false,
+   "fehler": "ClipError: Download fehlgeschlagen (ERROR: [youtube] UsuO1xKc5Qg: This content isn’t available.). Hinweis: YouTube & Co. sperren Cloud-/Rechenzentrums-IPs oft. Bitte später noch einmal versuchen – oder den Clip am eigenen PC erzeugen (Video dort herunterladen, dann `python -m cudi_video clip <datei>",
+   "hochgeladen": [],
+   "credit": "Original: Flying Uwe – https://www.youtube.com/watch?v=UsuO1xKc5Qg"
   }
  ],
- "hinweise": []
+ "hinweise": [
+  "YouTube sperrt den Server (Anmeldung verlangt) – mit Secret CUDI_YT_COOKIES geht es (docs/clip-team.md)."
+ ]
 }
