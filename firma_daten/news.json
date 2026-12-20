@@ -1,12 +1,59 @@
 {
- "erzeugt": "2026-12-20T05:33:39Z",
+ "erzeugt": "2026-12-20T12:47:24Z",
  "anzahl": 60,
- "bestaetigt": 9,
+ "bestaetigt": 13,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
+  {
+   "titel": "Israeli PM Eisenkot says government 'will not surrender' as protests turn violent",
+   "kurz": "Thousands took to the streets in Tel Aviv following calls from the former prime minister Benjamin Netanyahu.",
+   "link": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-20T11:14:22Z",
+   "status": "bestätigt",
+   "n_quellen": 4,
+   "unabhaengig_n": 4,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Israeli PM Eisenkot says government 'will not surrender' as protests turn violent",
+     "link": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Israel protests turn violent as Netanyahu seeks Eisenkot ouster",
+     "link": "https://www.dw.com/en/israel-protests-turn-violent-as-netanyahu-seeks-eisenkot-ouster/a-80267265?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Thousands gather for Israel's biggest protest yet since Prime Minister Eisenkot took office",
+     "link": "https://www.npr.org/2026/12/20/nx-s1-6086718/israels-biggest-protest-eisenkot",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "At least 43 police officers and 24 protesters are injured as thousands of supporters of former Prime Minister Benjamin Netanyahu clash with…",
+     "link": "https://apnews.com/article/israel-government-protest-eisenkot-netanyahu-arabs-e297850b3e5ef2697bd247180a929dd9",
+     "eigentuemer": "gehört The Associated Press",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
    "kurz": "Concern has been growing across Europe over Russian moves against countries backing Ukraine.",
@@ -41,84 +88,6 @@
      "titel": "Unidentified drones attack three merchant ships in the Black Sea off the coast of Sulina , Romania , leaving one ship on fire and its…",
      "link": "https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing",
      "eigentuemer": "staatlich (Katar)",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US says thousands of Somali refugees could be deported",
-   "kurz": "The State Department claims Somali refugees present a \"persistent terrorist threat\" to the US.",
-   "link": "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-19T16:00:36-05:00",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "US says thousands of Somali refugees could be deported",
-     "link": "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Trump administration moves to deport 4,400 Somali refugees",
-     "link": "https://www.dw.com/en/trump-administration-moves-to-deport-4-400-somali-refugees/a-80265534?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Rubio says Somali refugees are a 'threat,' moves to deport thousands",
-     "link": "https://www.npr.org/2026/12/19/nx-s1-6086253/rubio-somali-refugees-threat",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Emotional testimony and an apology: Inside Luigi Mangione’s sentencing",
-   "kurz": "Luigi Mangione was sentenced to more than 35 years in prison after admitting to killing healthcare boss Brian Thompson in New York in 2024.",
-   "link": "https://www.bbc.co.uk/news/videos/c68x0x8pp517o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-19T00:16:22Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Emotional testimony and an apology: Inside Luigi Mangione’s sentencing",
-     "link": "https://www.bbc.co.uk/news/videos/c68x0x8pp517o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "Luigi Mangione is sentenced to over 35 years in United States federal prison for the stalking and murder of UnitedHealthcare CEO Brian…",
-     "link": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "The Woolwich Crown Court in the United Kingdom sentences two Iranian men to four and nine years in prison respectively after convicting…",
-     "link": "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694",
-     "eigentuemer": "gehört The Associated Press",
      "gruppe": 2,
      "zaehlt_nicht": ""
     }
@@ -164,6 +133,138 @@
    ]
   },
   {
+   "titel": "A Chilean court sentences seven firefighters and forestry workers to between 21 to 38 years in prison for deadly arson and criminal…",
+   "kurz": "A Chilean court sentences seven firefighters and forestry workers to between 21 to 38 years in prison for deadly arson and criminal conspiracy after they…",
+   "link": "https://www.aljazeera.com/news/2026/12/19/chile-firefighters-forestry-workers-get-long-jail-terms-for-fatal-arson",
+   "quelle": "Wikipedia · Al Jazeera",
+   "sprache": "en",
+   "zeit": "",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "A Chilean court sentences seven firefighters and forestry workers to between 21 to 38 years in prison for deadly arson and criminal…",
+     "link": "https://www.aljazeera.com/news/2026/12/19/chile-firefighters-forestry-workers-get-long-jail-terms-for-fatal-arson",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "Luigi Mangione is sentenced to over 35 years in United States federal prison for the stalking and murder of UnitedHealthcare CEO Brian…",
+     "link": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "The Woolwich Crown Court in the United Kingdom sentences two Iranian men to four and nine years in prison respectively after convicting…",
+     "link": "https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694",
+     "eigentuemer": "gehört The Associated Press",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Vance calls out hecklers as he's booed at conservative conference",
+   "kurz": "The vice-president was speaking at AmericaFest, put on by Turning Point USA, the organisation previously run by his close friend Charlie Kirk, who was shot and…",
+   "link": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-20T12:02:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Vance calls out hecklers as he's booed at conservative conference",
+     "link": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "JD Vance booed by young conservatives at Turning Point event",
+     "link": "https://www.dw.com/en/jd-vance-booed-by-young-conservatives-at-turning-point-event/a-80267729?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Erneut Proteste gegen neue Regierung in Israel",
+   "kurz": "Erneut Proteste gegen neue Regierung in Israel",
+   "link": "https://www.tagesschau.de/video/video-1704332.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T11:26:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Israel: Proteste gegen Regierung von Eisenkot in Tel Aviv",
+     "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-208.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Israel: Gewaltsame Proteste - Netanjahu fordert Sturz der Regierung",
+     "link": "https://www.dw.com/de/israel-gewaltsame-proteste-netanjahu-fordert-sturz-der-regierung/a-80267689?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
+   "kurz": "A number of organisations have been impacted by a string of cyber-attacks across the country in recent weeks.",
+   "link": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-20T07:13:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
+     "link": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Australia's Home Affairs Department hit in latest cyberattack",
+     "link": "https://www.dw.com/en/australia-s-home-affairs-department-hit-in-latest-cyberattack/a-80267318?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "First Lady Melania Trump calls Republican's Epstein allegations 'lies'",
    "kurz": "Thomas Massie had accused Donald Trump of resisting allowing files relating to Jeffrey Epstein to become public because they contained embarrassing information…",
    "link": "https://www.bbc.co.uk/news/articles/c6wy4y2m19vdo?at_medium=RSS&at_campaign=rss",
@@ -188,37 +289,6 @@
      "quelle": "Deutsche Welle (en)",
      "titel": "Melania Trump accuses lawmaker of 'lies' about Epstein files",
      "link": "https://www.dw.com/en/melania-trump-accuses-lawmaker-of-lies-about-epstein-files/a-80267201?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Gedenken am Breitscheidplatz: 10 Jahre nach Anschlag auf den Weihnachtsmarkt",
-   "kurz": "Gedenken am Breitscheidplatz: 10 Jahre nach Anschlag auf den Weihnachtsmarkt",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1704286.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T23:33:41+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
-     "link": "https://www.tagesschau.de/inland/breitscheidplatz-anschlag-zehn-jahre-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Weihnachtsmarkt-Attentat 2016 in Berlin: zehn Jahre Trauer",
-     "link": "https://www.dw.com/de/weihnachtsmarkt-attentat-2016-in-berlin-zehn-jahre-trauer/a-80253225?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -251,6 +321,68 @@
      "titel": "Chile suspends Anglo American copper mine after pollution spill",
      "link": "https://www.dw.com/en/chile-suspends-anglo-american-copper-mine-after-pollution-spill/a-80267091?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bangladesh: 6 killed in clashes with supporters of ousted PM Hasina",
+   "kurz": "The clashes between security forces and supporters of ousted Prime Minister Sheikh Hasina also injured more than 50 people, as protesters blocked highways…",
+   "link": "https://www.dw.com/en/bangladesh-6-killed-in-clashes-with-supporters-of-ousted-pm-hasina/a-80266899?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-19T18:57:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Bangladesh: 6 killed in clashes with supporters of ousted PM Hasina",
+     "link": "https://www.dw.com/en/bangladesh-6-killed-in-clashes-with-supporters-of-ousted-pm-hasina/a-80266899?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AFP via France 24",
+     "titel": "Border Guard Bangladesh deploys 132 platoons across nine districts amid deadly protests supporting former prime minister Sheikh Hasina 's…",
+     "link": "https://www.france24.com/en/live-news/20261220-bangladesh-deploys-security-personnel-after-protest-deaths",
+     "eigentuemer": "staatlich (Frankreich)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US says thousands of Somali refugees could be deported",
+   "kurz": "The State Department claims Somali refugees present a \"persistent terrorist threat\" to the US.",
+   "link": "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-19T16:00:36-05:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "US says thousands of Somali refugees could be deported",
+     "link": "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Rubio says Somali refugees are a 'threat,' moves to deport thousands",
+     "link": "https://www.npr.org/2026/12/19/nx-s1-6086253/rubio-somali-refugees-threat",
+     "eigentuemer": "gehört NPR",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -312,10 +444,539 @@
     },
     {
      "quelle": "Wikipedia · Al Jazeera",
-     "titel": "Seven seafarers go missing when a Dominica -flagged tanker sinks off Djibouti , near the Strait of Bab al-Mandab , due to an attack…",
-     "link": "https://aje.news/5xvref?update=5252276",
+     "titel": "Iran 's Islamic Revolutionary Guard Corps Navy says that four tankers experienced explosions in the Strait of Hormuz after hitting naval…",
+     "link": "https://aje.news/5xvref?update=5252207",
      "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "USA: Schule der Weihnachtsmänner",
+   "kurz": "Einen richtigen Weihnachtsmann zu spielen, verlangt mehr, als nur ein Kostüm überzuziehen. In den USA wird das seit 90 Jahren an einer Schule gelehrt - und auf…",
+   "link": "https://www.tagesschau.de/ausland/usa-weihnachtsmaenner-ausbildung-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T13:38:56+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "USA: Schule der Weihnachtsmänner",
+     "link": "https://www.tagesschau.de/ausland/usa-weihnachtsmaenner-ausbildung-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bilanz des Einzelhandels: Weihnachtsgeschäft enttäuscht erneut",
+   "kurz": "Für den Einzelhandel ist es die wichtigste Zeit im Jahr - aber auch diesmal sind viele Händler vom Weihnachtsgeschäft enttäuscht. Einige von ihnen hoffen…",
+   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/einzelhandel-weihnachten-geschaeft-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T13:21:16+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bilanz des Einzelhandels: Weihnachtsgeschäft enttäuscht erneut",
+     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/einzelhandel-weihnachten-geschaeft-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
+   "kurz": "Nachdem der Bundesrat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt hat, bremste Innenminister Dobrindt. Ministerpräsident Özdemir…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T12:36:08+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "39-Jähriger fährt Hunderte Meter mit dem Auto durch den Stadtbahntunnel",
+   "kurz": "Ein Mann ist in Stuttgart Hunderte Meter mit dem Auto durchs Gleisbett der Straßenbahn gefahren und schließlich in einem Tunnel steckengeblieben. Ein Video…",
+   "link": "https://www.tagesschau.de/inland/regional/badenwuerttemberg/auto-faehrt-durch-gleisbett-der-stuttgarter-stadtbahn-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T12:25:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "39-Jähriger fährt Hunderte Meter mit dem Auto durch den Stadtbahntunnel",
+     "link": "https://www.tagesschau.de/inland/regional/badenwuerttemberg/auto-faehrt-durch-gleisbett-der-stuttgarter-stadtbahn-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Zweierbob: Nolte verbucht vierten Sieg im vierten Rennen",
+   "kurz": "Auch auf der Bahn ihres zweiten Olympiasieges war Laura Nolte nicht zu schlagen. Die Winterbergerin setzt in Cortina ihre makellose Serie fort.",
+   "link": "https://www.sportschau.de/wintersport/bob/vier-aus-vier-noltes-dominanz-geht-weiter,zweierbob-frauen-cortina-110.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T12:20:57+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Zweierbob: Nolte verbucht vierten Sieg im vierten Rennen",
+     "link": "https://www.sportschau.de/wintersport/bob/vier-aus-vier-noltes-dominanz-geht-weiter,zweierbob-frauen-cortina-110.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Scharfe Kritik an Netanjahu nach Ausschreitungen in Israel",
+   "kurz": "Bei Protesten der rechten Opposition ist es in Israel erneut zu schweren Ausschreitungen gekommen. Der frühere Premier Netanjahu heizt diese an. Experten…",
+   "link": "https://www.tagesschau.de/ausland/europa/israel-eisenkot-ausschreitungen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T12:20:24+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Scharfe Kritik an Netanjahu nach Ausschreitungen in Israel",
+     "link": "https://www.tagesschau.de/ausland/europa/israel-eisenkot-ausschreitungen-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wie wirtschaftlich sind Weihnachtsmärkte noch?",
+   "kurz": "Glühwein, Lebkuchen und Bratwurst lassen auf Weihnachtsmärkten die Kassen klingeln. Doch die Gewinnmargen schrumpfen. Wie rentabel ist das Geschäft noch? Von…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/weihnachtsmarkt-wirtschaftlichkeit-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T11:42:44+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wie wirtschaftlich sind Weihnachtsmärkte noch?",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/weihnachtsmarkt-wirtschaftlichkeit-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Jordan executes three men over deadly church shooting",
+   "kurz": "They were executed alongside six others in what is the country's biggest mass execution in nearly a decade.",
+   "link": "https://www.bbc.co.uk/news/articles/cw144zz42exeo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-20T11:32:25Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Jordan executes three men over deadly church shooting",
+     "link": "https://www.bbc.co.uk/news/articles/cw144zz42exeo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Gedenken am Breitscheidplatz: 10 Jahre nach Anschlag auf den Weihnachtsmarkt",
+   "kurz": "Gedenken am Breitscheidplatz: 10 Jahre nach Anschlag auf den Weihnachtsmarkt",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1704286.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T11:22:20+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Berlin: Gedenken und Mahnung zehn Jahre nach Attentat am Breitscheidplatz",
+     "link": "https://www.tagesschau.de/inland/gesellschaft/gedenken-10-jahre-attentat-breitscheidplatz-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Australien meldet Hackerangriff auf Innenministerium",
+   "kurz": "In Australien wird ausgerechnet das Innenministerium Ziel einer Hackerattacke. Die Behörde ist federführend bei der nationalen Cybersicherheitspolitik.",
+   "link": "https://www.dw.com/de/australien-meldet-hackerangriff-auf-innenministerium/a-80267671?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-20T11:16:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Australien meldet Hackerangriff auf Innenministerium",
+     "link": "https://www.dw.com/de/australien-meldet-hackerangriff-auf-innenministerium/a-80267671?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Pläne des Verkehrsministers zur Ticketschranke für die Bahn",
+   "kurz": "In Ländern wie Frankreich und Großbritannien ist der Zugang zum Bahnsteig nur mit Fahrkarte möglich. In Deutschland wird meist erst im Zug kontrolliert. Der…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/bahn-bilger-ticketschranke-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T10:57:16+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Pläne des Verkehrsministers zur Ticketschranke für die Bahn",
+     "link": "https://www.tagesschau.de/inland/gesellschaft/bahn-bilger-ticketschranke-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Langenhan gewinnt in Tausendstel-Krimi",
+   "kurz": "Die deutschen Rennrodler haben sich beim Weltcup in Yanqing mal wieder einen packenden Schlagabtausch mit den österreichischen Schlitten geliefert.",
+   "link": "https://www.sportschau.de/wintersport/rodeln/langenhan-gewinnt-in-tausendstel-krimi,einsitzer-maenner-yanqing-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T10:50:26+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Langenhan gewinnt in Tausendstel-Krimi",
+     "link": "https://www.sportschau.de/wintersport/rodeln/langenhan-gewinnt-in-tausendstel-krimi,einsitzer-maenner-yanqing-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Anina Pommerenke, ARD-aktuell, zu den ukrainischen Angriffen auf die Krim-Brücke",
+   "kurz": "Anina Pommerenke, ARD-aktuell, zu den ukrainischen Angriffen auf die Krim-Brücke",
+   "link": "https://www.tagesschau.de/video/video-1704364.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T10:43:35+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Neuer ukrainischer Angriff auf Krim-Brücke",
+     "link": "https://www.tagesschau.de/ausland/asien/angriff-ukraine-krim-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany news: Magdeburg marks 2 years since Christmas market attack",
+   "kurz": "This weekend, Germany is honoring the victims of terror attacks on two Christmas markets: ten years ago in Berlin and two years ago in Magdeburg. DW has more.",
+   "link": "https://www.dw.com/en/germany-news-magdeburg-marks-2-years-since-christmas-market-attack/live-80265925?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-20T10:16:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Germany news: Magdeburg marks 2 years since Christmas market attack",
+     "link": "https://www.dw.com/en/germany-news-magdeburg-marks-2-years-since-christmas-market-attack/live-80265925?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wartende Frau in Indien , \"Backyard\"-Rennen in Hongkong, Trauer in Thailand",
+   "kurz": "Wartende Frau in Indien , \"Backyard\"-Rennen in Hongkong, Trauer in Thailand",
+   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10638.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T09:56:26+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wartende Frau in Indien , \"Backyard\"-Rennen in Hongkong, Trauer in Thailand",
+     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10638.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Iran bans sale of GTA 6 over violence and nudity",
+   "kurz": "The country's gaming regulator says it also features \"unconventional relationships\" unsuitable for children.",
+   "link": "https://www.bbc.co.uk/news/articles/ckddd77d0769o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-20T09:37:08Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Iran bans sale of GTA 6 over violence and nudity",
+     "link": "https://www.bbc.co.uk/news/articles/ckddd77d0769o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+   "kurz": "Sonntag in der Osthälfte oft stark bewölkt und gebietsweise Regen. Im Südosten anfangs gefrierender Regen möglich. Sonst nur örtlich etwas Regen und neben…",
+   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T09:36:14+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1704346.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T09:25:53+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1704346.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Neue Welle von Cyberangriffen in Australien",
+   "kurz": "In Australien häufen sich die Cyberattacken. Nach Angriffen auf die Supermarktkette Woolworth und den Discounter Aldi traf es jetzt das Innenministerium. Das…",
+   "link": "https://www.tagesschau.de/ausland/ozeanien/hackerangriff-australiern-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T09:17:01+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Neue Welle von Cyberangriffen in Australien",
+     "link": "https://www.tagesschau.de/ausland/ozeanien/hackerangriff-australiern-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Angriffe auf Ecuadors Fischer: \"Das Meer ist zum Schlachtfeld geworden\"",
+   "kurz": "Als Jimmy Toala Garcia und seine Crew vor der Küste Ecuadors fischten, wurden sie angegriffen und von Uniformierten ins Ausland verschleppt - mutmaßlich durch…",
+   "link": "https://www.tagesschau.de/ausland/amerika/ecuador-fischer-us-kampf-gegen-drogen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-20T08:46:03+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Angriffe auf Ecuadors Fischer: \"Das Meer ist zum Schlachtfeld geworden\"",
+     "link": "https://www.tagesschau.de/ausland/amerika/ecuador-fischer-us-kampf-gegen-drogen-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "USA vermuten Moskau hinter Explosionskatastrophe in Serbien",
+   "kurz": "US-Geheimdienste gehen einem Medienbericht zufolge davon aus, dass Russland hinter der Explosionskatastrophe in Serbien vor einer Woche steckt. Das russische…",
+   "link": "https://www.dw.com/de/usa-vermuten-moskau-hinter-explosionskatastrophe-in-serbien/a-80267405?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-20T08:34:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "USA vermuten Moskau hinter Explosionskatastrophe in Serbien",
+     "link": "https://www.dw.com/de/usa-vermuten-moskau-hinter-explosionskatastrophe-in-serbien/a-80267405?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Austrian aid group supports Romania's poorest children",
+   "kurz": "Romania has largely ended its notorious system of institutional childcare, but poverty and lack of education continue to be a problem for more than a million…",
+   "link": "https://www.dw.com/en/austrian-aid-group-supports-romania-s-poorest-children/a-80266729?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-20T08:07:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Austrian aid group supports Romania's poorest children",
+     "link": "https://www.dw.com/en/austrian-aid-group-supports-romania-s-poorest-children/a-80266729?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "India news: Army divers join rescue efforts at coal mine",
+   "kurz": "Authorities have little hope of finding survivors at the Chinakuri coal mine in West Bengal, which collapsed after a huge blast last week. DW has more.",
+   "link": "https://www.dw.com/en/india-news-army-divers-join-rescue-efforts-at-coal-mine/live-80265506?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-20T06:45:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "India news: Army divers join rescue efforts at coal mine",
+     "link": "https://www.dw.com/en/india-news-army-divers-join-rescue-efforts-at-coal-mine/live-80265506?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
@@ -344,35 +1005,12 @@
    ]
   },
   {
-   "titel": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
-   "kurz": "Nachdem der Bundesrat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt hat, bremste Innenminister Dobrindt. Ministerpräsident Özdemir…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-20T05:40:12+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Dobrindt will Arbeitsgruppe zu AfD-Verbotsverfahren offenbar nicht einberufen",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/dobrindt-afd-verbotsverfahren-104.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
-   "kurz": "A number of organisations have been impacted by a string of cyber-attacks across the country in recent weeks.",
-   "link": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
+   "titel": "4 million Americans have no vote in Congress. Who represents them?",
+   "kurz": "Residents of Guam, American Samoa, Northern Mariana Islands, U.S. Virgin Islands, Puerto Rico and Washington, D.C., contribute to the economy and serve in the…",
+   "link": "https://www.npr.org/2026/12/20/nx-s1-6043192/nonvoting-members-congress",
+   "quelle": "NPR",
    "sprache": "en",
-   "zeit": "2026-12-20T05:26:43Z",
+   "zeit": "2026-12-20T05:00:00-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -380,45 +1018,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
-     "link": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "quelle": "NPR",
+     "titel": "4 million Americans have no vote in Congress. Who represents them?",
+     "link": "https://www.npr.org/2026/12/20/nx-s1-6043192/nonvoting-members-congress",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1704314.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-20T05:06:45+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1704314.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Vance calls out hecklers as he's booed at conservative conference",
-   "kurz": "The vice-president was speaking at AmericaFest, put on by Turning Point USA, the organisation previously run by his close friend Charlie Kirk, who was shot and…",
-   "link": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
+   "titel": "What to know about Trump Accounts — and its $1,000 gift",
+   "kurz": "Some parents are leaving accounts unclaimed because of the association with President Trump and privacy concerns.",
+   "link": "https://www.npr.org/2026/12/20/nx-s1-6082814/what-to-know-about-trump-accounts-and-its-1-000-gift",
+   "quelle": "NPR",
    "sprache": "en",
-   "zeit": "2026-12-20T04:15:07Z",
+   "zeit": "2026-12-20T05:00:00-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -426,45 +1041,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "Vance calls out hecklers as he's booed at conservative conference",
-     "link": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "quelle": "NPR",
+     "titel": "What to know about Trump Accounts — and its $1,000 gift",
+     "link": "https://www.npr.org/2026/12/20/nx-s1-6082814/what-to-know-about-trump-accounts-and-its-1-000-gift",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Israel: Proteste gegen Regierung von Eisenkot in Tel Aviv",
-   "kurz": "Das zweite Wochenende in Folge haben Anhänger von Ex-Regierungschef Netanjahu gegen die neue israelische Regierung demonstriert. Die Demonstranten blockierten…",
-   "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-208.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-20T03:36:21+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Israel: Proteste gegen Regierung von Eisenkot in Tel Aviv",
-     "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-208.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Israel protests turn violent as Netanyahu seeks Eisenkot ouster",
-   "kurz": "Thousands of supporters of former Prime Minister Benjamin Netanyahu took to the streets of Tel Aviv, demanding the removal of Prime Minister Gadi Eisenkot.",
-   "link": "https://www.dw.com/en/israel-protests-turn-violent-as-netanyahu-seeks-eisenkot-ouster/a-80267265?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "Congress approves sweeping overhaul of college sports, sending it to Trump",
+   "kurz": "The Senate has approved a sweeping overhaul of college sports, dramatically reshaping the playing field by establishing national rules governing athlete…",
+   "link": "https://www.npr.org/2026/12/20/nx-s1-6086732/congress-approves-overhaul-college-sports",
+   "quelle": "NPR",
    "sprache": "en",
-   "zeit": "2026-12-20T03:30:00Z",
+   "zeit": "2026-12-20T03:27:10-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -472,10 +1064,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Israel protests turn violent as Netanyahu seeks Eisenkot ouster",
-     "link": "https://www.dw.com/en/israel-protests-turn-violent-as-netanyahu-seeks-eisenkot-ouster/a-80267265?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "NPR",
+     "titel": "Congress approves sweeping overhaul of college sports, sending it to Trump",
+     "link": "https://www.npr.org/2026/12/20/nx-s1-6086732/congress-approves-overhaul-college-sports",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -597,29 +1189,6 @@
    ]
   },
   {
-   "titel": "Police officers injured as Israel anti-government protests turn violent",
-   "kurz": "Thousands took to the streets in Tel Aviv following calls from the former prime minister Benjamin Netanyahu.",
-   "link": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-20T00:05:23Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Police officers injured as Israel anti-government protests turn violent",
-     "link": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Die \"Bromigos\" stellen in Kurzvideos Highlights von Dörfern vor",
    "kurz": "Die \"Bromigos\" stellen in Kurzvideos Highlights von Dörfern vor",
    "link": "https://www.tagesschau.de/tagesthemen/video-1704292.html",
@@ -636,29 +1205,6 @@
      "quelle": "Tagesschau",
      "titel": "Die \"Bromigos\" stellen in Kurzvideos Highlights von Dörfern vor",
      "link": "https://www.tagesschau.de/tagesthemen/video-1704292.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "35 Jahre Haft für Luigi Mangione nach Mord an Krankenversicherungschef in New York",
-   "kurz": "35 Jahre Haft für Luigi Mangione nach Mord an Krankenversicherungschef in New York",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1704290.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T23:40:00+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Erschossener US-Krankenversicherungschef: Mehr als 35 Jahre Haft für Luigi Mangione",
-     "link": "https://www.tagesschau.de/ausland/amerika/luigi-mangione-haft-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -827,29 +1373,6 @@
    ]
   },
   {
-   "titel": "tagesschau 20:00 Uhr",
-   "kurz": "Gedenken an Todesopfer am zehnten Jahrestag vom Anschlag auf Weihnachtsmarkt am Breitscheidplatz in Berlin, Festnahme eines Mannes aus der islamistischen Szene…",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704252.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T20:28:04+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau 20:00 Uhr",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704252.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Wasserstoff statt Diesel im Bus - rechnet sich das?",
    "kurz": "Die hohen Spritpreise treiben auch die Kosten im Nahverkehr in die Höhe. Ein Brandenburger Landkreis hofft auf neue, klimafreundliche Wasserstoff-Busse. Doch…",
    "link": "https://www.tagesschau.de/wirtschaft/energie/oepnv-wasserstoff-100.html",
@@ -866,52 +1389,6 @@
      "quelle": "Tagesschau",
      "titel": "Wasserstoff statt Diesel im Bus - rechnet sich das?",
      "link": "https://www.tagesschau.de/wirtschaft/energie/oepnv-wasserstoff-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ukraine greift Ölraffinerie südwestlich der russischen Großstadt Krasnodar an",
-   "kurz": "Ukraine greift Ölraffinerie südwestlich der russischen Großstadt Krasnodar an",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704236.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T20:17:22+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ukraine greift Ölraffinerie südwestlich der russischen Großstadt Krasnodar an",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704236.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zwei Tote nach Kollision von Auto und ICE in Brandenburg",
-   "kurz": "Zwei Tote nach Kollision von Auto und ICE in Brandenburg",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704242.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T20:15:48+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Brandenburg: ICE rammt Auto an Bahnübergang - zwei Tote",
-     "link": "https://www.tagesschau.de/inland/regional/bahn-ice-unfall-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -942,29 +1419,6 @@
    ]
   },
   {
-   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Samstag ist es in der Westhälfte neben Wolken vor allem von Niedersachsen bis ins nördliche Baden-Württemberg länger sonnig. Im Osten und Südosten fällt…",
-   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T19:28:44+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
    "kurz": "The US Department of State says it will sell $7.8bn (£6.1bn) in weapons to four allies.",
    "link": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss",
@@ -982,52 +1436,6 @@
      "titel": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
      "link": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Großeinsatz in Bielefeld: Feuerwehr evakuiert ICE",
-   "kurz": "Wegen eines Brandes an Bord hat ein ICE kurz vor Bielefeld auf offener Strecke gehalten. Es kam zu zahlreichen Verspätungen und Ausfällen im Bahnverkehr.",
-   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-brand-in-ice-bahnstrecke-von-brackwede-bis-bielefeld-gesperrt-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T19:11:38+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Großeinsatz in Bielefeld: Feuerwehr evakuiert ICE",
-     "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-brand-in-ice-bahnstrecke-von-brackwede-bis-bielefeld-gesperrt-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bangladesh: 6 killed in clashes with supporters of ousted PM Hasina",
-   "kurz": "The clashes between security forces and supporters of ousted Prime Minister Sheikh Hasina also injured more than 50 people, as protesters blocked highways…",
-   "link": "https://www.dw.com/en/bangladesh-6-killed-in-clashes-with-supporters-of-ousted-pm-hasina/a-80266899?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T18:57:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Bangladesh: 6 killed in clashes with supporters of ousted PM Hasina",
-     "link": "https://www.dw.com/en/bangladesh-6-killed-in-clashes-with-supporters-of-ousted-pm-hasina/a-80266899?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1080,6 +1488,29 @@
    ]
   },
   {
+   "titel": "Großeinsatz in Bielefeld: Feuerwehr evakuiert ICE",
+   "kurz": "Wegen eines Brandes an Bord hat ein ICE kurz vor Bielefeld auf offener Strecke gehalten. Es kam zu zahlreichen Verspätungen und Ausfällen im Bahnverkehr.",
+   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-brand-in-ice-bahnstrecke-von-brackwede-bis-bielefeld-gesperrt-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-19T18:27:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Großeinsatz in Bielefeld: Feuerwehr evakuiert ICE",
+     "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-brand-in-ice-bahnstrecke-von-brackwede-bis-bielefeld-gesperrt-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Bayern: Neue Doppelspitze der Freien Wähler",
    "kurz": "Gut sechs Wochen nach dem plötzlichen Tod ihres langjährigen Vorsitzenden Hubert Aiwanger haben die Freien Wähler in Bayern eine neue Landesspitze gewählt…",
    "link": "https://www.tagesschau.de/inland/regional/bayern-freie-waehler-neue-spitze-100.html",
@@ -1096,397 +1527,6 @@
      "quelle": "Tagesschau",
      "titel": "Bayern: Neue Doppelspitze der Freien Wähler",
      "link": "https://www.tagesschau.de/inland/regional/bayern-freie-waehler-neue-spitze-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Steinmeier nach Breitscheidplatz-Anschlag: Der Staat hat versagt",
-   "kurz": "Beim Gedenken an das Berliner Attentat vor zehn Jahren zieht der Bundespräsident eine kritische Bilanz. Wo der Staat Fehler gemacht habe, müsse er sie…",
-   "link": "https://www.dw.com/de/steinmeier-nach-breitscheidplatz-anschlag-der-staat-hat-versagt/a-80266524?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-19T18:05:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Steinmeier nach Breitscheidplatz-Anschlag: Der Staat hat versagt",
-     "link": "https://www.dw.com/de/steinmeier-nach-breitscheidplatz-anschlag-der-staat-hat-versagt/a-80266524?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "'Pack your patience,' DOT says, as storms threaten holiday travel",
-   "kurz": "Snow, wind and severe thunderstorms could snarl air and road traffic for millions in central and eastern U.S. starting Tuesday.",
-   "link": "https://www.npr.org/2026/12/19/nx-s1-6086304/storms-holiday-travel-forecast",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-19T17:31:42-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "'Pack your patience,' DOT says, as storms threaten holiday travel",
-     "link": "https://www.npr.org/2026/12/19/nx-s1-6086304/storms-holiday-travel-forecast",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bayer Leverkusen setzt gegen Frankfurt Siegesserie fort",
-   "kurz": "Bayer Leverkusen hat seine Siegesserie gegen Eintracht Frankfurt fortgesetzt, profitiert dabei aber auch von einer umstrittenen Elfmeterentscheidung.",
-   "link": "https://www.sportschau.de/fussball/bundesliga/leverkusen-setzt-serie-fort,spielbericht-bayer-leverkusen-eintracht-frankfurt-106.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T17:28:22+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Bayer Leverkusen setzt gegen Frankfurt Siegesserie fort",
-     "link": "https://www.sportschau.de/fussball/bundesliga/leverkusen-setzt-serie-fort,spielbericht-bayer-leverkusen-eintracht-frankfurt-106.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "SPD-Präsidium einig bei weiterem Spitzenpersonal",
-   "kurz": "Die SPD soll mit Schwesig und Heil eine neue Führung bekommen. Aber wer wird künftig hinter dieser Doppelspitze stehen? Die Plätze im Präsidium sind umkämpft…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/spd-spitze-personal-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T17:08:54+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "SPD-Präsidium einig bei weiterem Spitzenpersonal",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/spd-spitze-personal-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Doctors, police urge ban on New Year's Eve fireworks in Germany",
-   "kurz": "A Swiss referendum in favor of banning firecrackers is driving calls for a ban on private fireworks displays in Germany. But some Germans, along with the…",
-   "link": "https://www.dw.com/en/doctors-police-urge-ban-on-new-year-s-eve-fireworks-in-germany/a-80262401?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T16:54:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Doctors, police urge ban on New Year's Eve fireworks in Germany",
-     "link": "https://www.dw.com/en/doctors-police-urge-ban-on-new-year-s-eve-fireworks-in-germany/a-80262401?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Proteste gegen hohe Lebenshaltungskosten in Frankreich",
-   "kurz": "Die Sicherheitsvorkehrungen sind immens: In Frankreich sind wegen neuer Proteste gegen soziale Ungleichheit und hohe Preise 70.000 Polizisten im Einsatz. An…",
-   "link": "https://www.tagesschau.de/ausland/europa/frankreich-proteste-256.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T16:53:12+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Proteste gegen hohe Lebenshaltungskosten in Frankreich",
-     "link": "https://www.tagesschau.de/ausland/europa/frankreich-proteste-256.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sudan war still world's largest humanitarian crisis",
-   "kurz": "The war in Sudan looks to be no closer to any sort of peace deal. The humanitarian situation continues to devolve as foreign actors extend their damaging…",
-   "link": "https://www.dw.com/en/sudan-war-still-world-s-largest-humanitarian-crisis/a-80263413?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T16:49:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Sudan war still world's largest humanitarian crisis",
-     "link": "https://www.dw.com/en/sudan-war-still-world-s-largest-humanitarian-crisis/a-80263413?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US retailers pull sex-talking AI toys before Christmas",
-   "kurz": "Amazon, Macy's and Walmart have pulled toys from the shelves this holiday season over safety concerns. The AI-chatbot-equipped toys are said to have engaged in…",
-   "link": "https://www.dw.com/en/us-retailers-pull-sex-talking-ai-toys-before-christmas/a-80266736?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T16:43:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "US retailers pull sex-talking AI toys before Christmas",
-     "link": "https://www.dw.com/en/us-retailers-pull-sex-talking-ai-toys-before-christmas/a-80266736?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ukraine says it has identified suspect in Kyiv car bomb that killed senior general",
-   "kurz": "Ukrainian officials have not released the name of the man they want to charge in absentia with terrorism offences.",
-   "link": "https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-19T15:59:59Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Ukraine says it has identified suspect in Kyiv car bomb that killed senior general",
-     "link": "https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Lithuania: Parked Ryanair jet hit by cigarette-smuggling balloon",
-   "kurz": "Local authorities said boxes of cigarettes carried by balloons that came from Belarus hit a parked plane at Kaunas airport. Ryanair said the plane was not…",
-   "link": "https://www.dw.com/en/lithuania-parked-ryanair-jet-hit-by-cigarette-smuggling-balloon/a-80266622?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T15:37:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Lithuania: Parked Ryanair jet hit by cigarette-smuggling balloon",
-     "link": "https://www.dw.com/en/lithuania-parked-ryanair-jet-hit-by-cigarette-smuggling-balloon/a-80266622?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nach überstimmtem Trump-Veto - Oklahoma klagt wegen Epstein-Akten",
-   "kurz": "Im Streit um die Veröffentlichung weiterer Epstein-Akten wächst auch der juristische Druck auf die Trump-Regierung. Der republikanische Bundesstaat Oklahoma…",
-   "link": "https://www.tagesschau.de/ausland/amerika/oklahoma-reicht-klage-wegen-epstein-akten-an-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T15:36:27+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nach überstimmtem Trump-Veto - Oklahoma klagt wegen Epstein-Akten",
-     "link": "https://www.tagesschau.de/ausland/amerika/oklahoma-reicht-klage-wegen-epstein-akten-an-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "FDA clears cancer blood test, but does it save lives?",
-   "kurz": "The US has approved the first blood test that screens for dozens of cancers at once. It can detect some cancers that aren't routinely screened for, but it…",
-   "link": "https://www.dw.com/en/fda-clears-cancer-blood-test-but-does-it-save-lives/a-80255380?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T15:36:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "FDA clears cancer blood test, but does it save lives?",
-     "link": "https://www.dw.com/en/fda-clears-cancer-blood-test-but-does-it-save-lives/a-80255380?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Kappt Israel die \"Lebensader\" palästinensischer Banken?",
-   "kurz": "Die palästinensischen Gebiete haben keine eigene Währung. Viele Geschäfte werden mit dem israelischen Schekel gemacht - ein spezielles Abkommen ermöglicht das…",
-   "link": "https://www.tagesschau.de/ausland/asien/westjordanland-israel-banken-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T15:31:49+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Kappt Israel die \"Lebensader\" palästinensischer Banken?",
-     "link": "https://www.tagesschau.de/ausland/asien/westjordanland-israel-banken-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Thomas Müller wins 36th career trophy with MLS Cup victory",
-   "kurz": "Germany's Thomas Müller won the 36th trophy of his career as the Vancouver Whitecaps beat the New England Revolution 1-0 to claim their first MLS Cup. It was…",
-   "link": "https://www.dw.com/en/thomas-müller-wins-36th-career-trophy-with-mls-cup-victory/a-80266482?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-19T15:14:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Thomas Müller wins 36th career trophy with MLS Cup victory",
-     "link": "https://www.dw.com/en/thomas-müller-wins-36th-career-trophy-with-mls-cup-victory/a-80266482?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Afrikas Opposition zunehmend unter Druck",
-   "kurz": "Oppositionelle in Afrika sehen sich durch Verhaftungswellen in ihrer Arbeit behindert, politische Aktivitäten sind zunehmend beschränkt. Ein Muster, das sich…",
-   "link": "https://www.dw.com/de/afrikas-opposition-zunehmend-unter-druck/a-80247273?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-19T14:56:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Afrikas Opposition zunehmend unter Druck",
-     "link": "https://www.dw.com/de/afrikas-opposition-zunehmend-unter-druck/a-80247273?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Holodomor: 102 Jahre alter Ukrainer erinnert an Hungersnot von 1933",
-   "kurz": "Der 102-jährige Mychajlo Rudenko berichtet der DW, wie seiner Familie während des Holodomor 1932/33 alle Lebensmittel weggenommen wurden, wie Angehörige…",
-   "link": "https://www.dw.com/de/holodomor-102-jahre-alter-ukrainer-erinnert-an-hungersnot-von-1933/a-80256766?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-19T14:21:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Holodomor: 102 Jahre alter Ukrainer erinnert an Hungersnot von 1933",
-     "link": "https://www.dw.com/de/holodomor-102-jahre-alter-ukrainer-erinnert-an-hungersnot-von-1933/a-80256766?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Rumänien wirft Russland Angriffe auf Handelsschiffe vor",
-   "kurz": "Immer wieder werden Schiffe im Schwarzen Meer mit Drohnen attackiert. Beim jüngsten Vorfall vor der Küste Rumäniens sollen gleich drei Schiffe ins Visier…",
-   "link": "https://www.tagesschau.de/ausland/europa/rumaenien-wirft-russland-drohenangriffe-vor-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-19T13:25:03+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Rumänien wirft Russland Angriffe auf Handelsschiffe vor",
-     "link": "https://www.tagesschau.de/ausland/europa/rumaenien-wirft-russland-drohenangriffe-vor-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
