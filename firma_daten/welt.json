@@ -1,10 +1,8 @@
 {
- "erzeugt": "2026-12-20T05:24:19Z",
- "anzahl": 9,
+ "erzeugt": "2026-12-20T12:42:24Z",
+ "anzahl": 14,
  "nur_ausland": 1,
- "hinweise": [
-  "GDELT: keine Daten erhalten"
- ],
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
@@ -56,6 +54,232 @@
    ]
   },
   {
+   "titel": "Washington’s choice",
+   "kurz": "THERE is much that the countries of the region and Europe agree on where the Iran war is concerned. As was evident from Friday’s meeting in Berlin of the…",
+   "link": "https://www.dawn.com/news/2052464/washingtons-choice",
+   "sprache": "en",
+   "zeit": "2026-12-20T17:26:49+05:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Pakistan"
+   ],
+   "laender_einig": [
+    "Pakistan"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Iran"
+   ],
+   "zusammenfassung": [
+    "Dawn (Pakistan): Washington’s choice"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Dawn",
+     "land": "Pakistan",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Washington’s choice",
+     "link": "https://www.dawn.com/news/2052464/washingtons-choice",
+     "eigentuemer": "gehört Dawn Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Anders als in Deutschland : Feiertage in Spanien über Weihnachten",
+   "kurz": "",
+   "link": "http://www.costanachrichten.com/service/residenten-ratgeber/anders-als-in-deutschland-feiertage-in-spanien-ueber-weihnachten-94646346.html",
+   "sprache": "de",
+   "zeit": "2026-12-20T12:15:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spain"
+   ],
+   "laender_einig": [
+    "Spain"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Spanien"
+   ],
+   "zusammenfassung": [
+    "costanachrichten.com (Spain): Anders als in Deutschland : Feiertage in Spanien über Weihnachten"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "costanachrichten.com",
+     "land": "Spain",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Anders als in Deutschland : Feiertage in Spanien über Weihnachten",
+     "link": "http://www.costanachrichten.com/service/residenten-ratgeber/anders-als-in-deutschland-feiertage-in-spanien-ueber-weihnachten-94646346.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Horror Tattoos - Deutschland , wir retten Deine Haut - Hanau ( Doku - Soap ): Sonntag , 20 . 12 ., 12 : 35 , sixx",
+   "kurz": "",
+   "link": "https://www.tele.at/tv-programm/sendungen/168434/horror-tattoos-deutschland-wir-retten-deine-haut-hanau",
+   "sprache": "de",
+   "zeit": "2026-12-20T12:15:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Austria"
+   ],
+   "laender_einig": [
+    "Austria"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "tele.at (Austria): Horror Tattoos - Deutschland , wir retten Deine Haut - Hanau ( Doku - Soap ): Sonntag , 20 . 12 ., 12 : 35 , sixx"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "tele.at",
+     "land": "Austria",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Horror Tattoos - Deutschland , wir retten Deine Haut - Hanau ( Doku - Soap ): Sonntag , 20 . 12 ., 12 : 35 , sixx",
+     "link": "https://www.tele.at/tv-programm/sendungen/168434/horror-tattoos-deutschland-wir-retten-deine-haut-hanau",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Autorin Sabrina Myriam Mohamed: \"Als Kind dachte ich, Jesus wurde in Deutschland geboren\"",
+   "kurz": "Wie erlebt ein Kind aus einer Familie mit unterschiedlichen religiös-kulturellen Wurzeln Weihnachten? Unsere Autorin gibt augenzwinkernde Einblicke",
+   "link": "https://www.derstandard.at/story/3000000354239/autorin-sabrina-myriam-mohamed-als-kind-dachte-ich-jesus-wurde-in-deutschland-geboren?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-20T10:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Autorin Sabrina Myriam Mohamed: \"Als Kind dachte ich, Jesus wurde in Deutschland geboren\""
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Autorin Sabrina Myriam Mohamed: \"Als Kind dachte ich, Jesus wurde in Deutschland geboren\"",
+     "link": "https://www.derstandard.at/story/3000000354239/autorin-sabrina-myriam-mohamed-als-kind-dachte-ich-jesus-wurde-in-deutschland-geboren?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Tesla plant Tausende neue Mitarbeiter für Werksausbau bei Berlin",
+   "kurz": "2029 möchte man mit der Produktion von Cybercabs starten",
+   "link": "https://www.derstandard.at/story/3000000355200/tesla-plant-tausende-neue-mitarbeiter-fuer-werksausbau-bei-berlin?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-20T09:38:10Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Tesla plant Tausende neue Mitarbeiter für Werksausbau bei Berlin"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Tesla plant Tausende neue Mitarbeiter für Werksausbau bei Berlin",
+     "link": "https://www.derstandard.at/story/3000000355200/tesla-plant-tausende-neue-mitarbeiter-fuer-werksausbau-bei-berlin?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo",
+   "kurz": "Ocho años después de encadenar la vía Artaburu, el alavés logra el merecido reconocimiento gracias al alemán Alex Megos, autor de la primera repetición y…",
+   "link": "https://elpais.com/deportes/el-montanista/2026-12-20/iker-pou-el-escalador-que-hizo-lo-casi-imposible-y-se-revaloriza-con-el-paso-del-tiempo.html",
+   "sprache": "es",
+   "zeit": "2026-12-20T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo",
+     "link": "https://elpais.com/deportes/el-montanista/2026-12-20/iker-pou-el-escalador-que-hizo-lo-casi-imposible-y-se-revaloriza-con-el-paso-del-tiempo.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”",
    "kurz": "Los alemanes Gisela Goppel y Florian Toperngpong son los ganadores del concurso para diseñar el nuevo papel moneda europeo",
    "link": "https://elpais.com/economia/2026-12-20/los-creadores-de-los-nuevos-billetes-del-euro-pertenecemos-a-la-primera-generacion-que-ha-crecido-sin-fronteras-esperamos-transmitir-este-espiritu.html",
@@ -88,83 +312,6 @@
      "titel": "Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”",
      "link": "https://elpais.com/economia/2026-12-20/los-creadores-de-los-nuevos-billetes-del-euro-pertenecemos-a-la-primera-generacion-que-ha-crecido-sin-fronteras-esperamos-transmitir-este-espiritu.html",
      "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Die Frau gegen Merz: Manuela Schwesig will den Kanzler beerben",
-   "kurz": "Die Ministerpräsidentin des nordostdeutschen Bundeslandes Mecklenburg-Vorpommern gilt als ebenso harte wie machtbewusste Politikerin. Jetzt greift sie nach dem…",
-   "link": "https://www.nzz.ch/international/die-frau-gegen-merz-manuela-schwesig-will-den-kanzler-beerben-ld.10095160",
-   "sprache": "de",
-   "zeit": "2026-12-20T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Die Frau gegen Merz: Manuela Schwesig will den Kanzler beerben"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Die Frau gegen Merz: Manuela Schwesig will den Kanzler beerben",
-     "link": "https://www.nzz.ch/international/die-frau-gegen-merz-manuela-schwesig-will-den-kanzler-beerben-ld.10095160",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Islamabad, Riyadh hail ‘special bond’ in Berlin meeting; Dar also meets foreign ministers of UK, France, Italy",
-   "kurz": "Deputy Prime Minister and Foreign Minister Ishaq Dar and Saudi FM Prince Faisal bin Farhan Al Saud on Saturday underscored the special bond between their…",
-   "link": "https://www.dawn.com/news/2052334/islamabad-riyadh-hail-special-bond-in-berlin-meeting-dar-also-meets-foreign-ministers-of-uk-france-italy",
-   "sprache": "en",
-   "zeit": "2026-12-19T21:46:27+05:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Pakistan"
-   ],
-   "laender_einig": [
-    "Pakistan"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Frankreich",
-    "Großbritannien"
-   ],
-   "zusammenfassung": [
-    "Dawn (Pakistan): Islamabad, Riyadh hail ‘special bond’ in Berlin meeting; Dar also meets foreign ministers of UK, France, Italy"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Dawn",
-     "land": "Pakistan",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Islamabad, Riyadh hail ‘special bond’ in Berlin meeting; Dar also meets foreign ministers of UK, France, Italy",
-     "link": "https://www.dawn.com/news/2052334/islamabad-riyadh-hail-special-bond-in-berlin-meeting-dar-also-meets-foreign-ministers-of-uk-france-italy",
-     "eigentuemer": "gehört Dawn Media Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -285,6 +432,43 @@
    ]
   },
   {
+   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Bei einem IT-Angriff im Wallis sollen 20 000 E-Mail-Adressen gestohlen worden sein",
+   "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
+   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+   "sprache": "de",
+   "zeit": "2026-12-20T10:12:36Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Bei einem IT-Angriff im Wallis sollen 20 000 E-Mail-Adressen gestohlen worden sein"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Bei einem IT-Angriff im Wallis sollen 20 000 E-Mail-Adressen gestohlen worden sein",
+     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Türkiye stresses need for joint solutions to Middle East, Europe challenges at Berlin meetings",
    "kurz": "Turkish foreign minister says continued regional consultations will contribute to more secure, stable and prosperous future",
    "link": "https://www.aa.com.tr/en/turkiye/turkiye-stresses-need-for-joint-solutions-to-middle-east-europe-challenges-at-berlin-meetings/4164262",
@@ -366,106 +550,8 @@
    ]
   }
  ],
- "verbindungen": [
-  {
-   "name": "Manuela Schwesig",
-   "wikidata": "https://www.wikidata.org/wiki/Q72845",
-   "beschreibung": "German politician (SPD), Minister President of Mecklenburg-Vorpommern",
-   "verbindungen": [
-    {
-     "eigenschaft": "Amt",
-     "wert": "Bundesministerin für Bildung, Familie, Senioren, Frauen und Jugend",
-     "link": "https://www.wikidata.org/wiki/Q30543531",
-     "beendet": "2017"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Ministerpräsident Mecklenburg-Vorpommerns",
-     "link": "https://www.wikidata.org/wiki/Q14917672",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Parteivorsitzender",
-     "link": "https://www.wikidata.org/wiki/Q1553195",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Bundesrates",
-     "link": "https://www.wikidata.org/wiki/Q15835370",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Stellvertretendes Mitglied des Bundesrates in Deutschland",
-     "link": "https://www.wikidata.org/wiki/Q109393999",
-     "beendet": "2013"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Vorsitzender",
-     "link": "https://www.wikidata.org/wiki/Q140686",
-     "beendet": "2022"
-    },
-    {
-     "eigenschaft": "Partei",
-     "wert": "Sozialdemokratische Partei Deutschlands",
-     "link": "https://www.wikidata.org/wiki/Q49768",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Finanzamt Frankfurt (Oder)",
-     "link": "https://www.wikidata.org/wiki/Q28841458",
-     "beendet": "2000"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Finanzamt Schwerin",
-     "link": "https://www.wikidata.org/wiki/Q28841532",
-     "beendet": "2002"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Finanzministerium des Landes Mecklenburg-Vorpommern",
-     "link": "https://www.wikidata.org/wiki/Q15809677",
-     "beendet": "2008"
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "SPD-Parteivorstand",
-     "link": "https://www.wikidata.org/wiki/Q27652416",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Der Kinderschutzbund",
-     "link": "https://www.wikidata.org/wiki/Q1205011",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "Die Frau gegen Merz: Manuela Schwesig will den Kanzler beerben"
-   ]
-  }
- ],
+ "verbindungen": [],
  "wikidata_cache": {
-  "Quantum Systems": {
-   "keine_treffer": true
-  },
-  "Fuerzas Armadas": {
-   "keine_treffer": true
-  },
-  "Nations League": {
-   "keine_treffer": true
-  },
-  "Große Anteilnahme": {
-   "keine_treffer": true
-  },
-  "Politiker Hubert": {
-   "keine_treffer": true
-  },
   "Hubert Aiwanger": {
    "name": "Hubert Aiwanger",
    "wikidata": "https://www.wikidata.org/wiki/Q1633044",
@@ -1695,6 +1781,21 @@
    "keine_treffer": true
   },
   "Helene Budliger": {
+   "keine_treffer": true
+  },
+  "Horror Tattoos": {
+   "keine_treffer": true
+  },
+  "Deine Haut": {
+   "keine_treffer": true
+  },
+  "Autorin Sabrina": {
+   "keine_treffer": true
+  },
+  "Sabrina Myriam": {
+   "keine_treffer": true
+  },
+  "Myriam Mohamed": {
    "keine_treffer": true
   }
  }
