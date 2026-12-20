@@ -1,54 +1,43 @@
 {
- "erzeugt": "2026-12-20T12:42:24Z",
- "anzahl": 14,
- "nur_ausland": 1,
+ "erzeugt": "2026-12-20T21:48:50Z",
+ "anzahl": 13,
+ "nur_ausland": 0,
  "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "German states back commission to assess possible ban on far-right AfD",
-   "kurz": "Twelve of Germany's 16 states have backed the move to examine whether a ban on the AfD would be possible under the constitution.",
-   "link": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
-   "sprache": "en",
-   "zeit": "2026-12-19T10:16:49Z",
-   "ausland_quellen": 2,
+   "titel": "Frankreichs Handballerinnen erobern mit Machtdemonstration EM-Gold",
+   "kurz": "Der Olympia-Zweite war in Kattowitz gegen Deutschland das überlegene Team und holte den zweiten EM-Titel nach 2018. Bronze sicherte sich Ungarn",
+   "link": "https://www.derstandard.at/story/3000000355248/frankreichs-handballerinnen-erobern-mit-machtdemonstration-em-gold-gegen-deutschland?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-20T18:58:42Z",
+   "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
+    "Österreich"
    ],
    "laender_einig": [
-    "Großbritannien"
+    "Österreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "BBC Europe (Großbritannien): German states back commission to assess possible ban on far-right AfD",
-    "Guardian Germany (Großbritannien): German states appoint working group to examine possible AfD ban"
+    "Der Standard (Österreich): Frankreichs Handballerinnen erobern mit Machtdemonstration EM-Gold"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 2,
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
-     "beteiligt": false,
-     "titel": "German states back commission to assess possible ban on far-right AfD",
-     "link": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
+     "quelle": "Der Standard",
+     "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "German states appoint working group to examine possible AfD ban",
-     "link": "https://www.theguardian.com/world/2026/dec/18/german-states-working-group-ban-the-afd",
-     "eigentuemer": "gehört Guardian Media Group",
+     "titel": "Frankreichs Handballerinnen erobern mit Machtdemonstration EM-Gold",
+     "link": "https://www.derstandard.at/story/3000000355248/frankreichs-handballerinnen-erobern-mit-machtdemonstration-em-gold-gegen-deutschland?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -88,6 +77,43 @@
      "titel": "Washington’s choice",
      "link": "https://www.dawn.com/news/2052464/washingtons-choice",
      "eigentuemer": "gehört Dawn Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Freiburg überwintert als Zweiter, Hoffenheim putzt Union Berlin, Schalke gewinnt Kellerduell",
+   "kurz": "Keisuke Goto köpfelte die Breisgauer in der 94. Minute zum Heimerfolg gegen den VfB Stuttgart. Hoffenheim siegte 5:1",
+   "link": "https://www.derstandard.at/story/3000000355244/fu223ball-freiburg-nach-last-minute-21-gegen-stuttgart-zweiter?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-20T16:43:42Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Freiburg überwintert als Zweiter, Hoffenheim putzt Union Berlin, Schalke gewinnt Kellerduell"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Freiburg überwintert als Zweiter, Hoffenheim putzt Union Berlin, Schalke gewinnt Kellerduell",
+     "link": "https://www.derstandard.at/story/3000000355244/fu223ball-freiburg-nach-last-minute-21-gegen-stuttgart-zweiter?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -354,22 +380,22 @@
    ]
   },
   {
-   "titel": "Trinkgeldvorschläge bei Kartenzahlungen in Deutschland unbeliebt",
-   "kurz": "Laut einer Umfrage von YouGov gibt jeder Vierte wegen der Funktion weniger Trinkgeld. Rund neun Prozent der Befragten geben üblicherweise kein Trinkgeld",
-   "link": "https://www.derstandard.at/story/3000000355120/trinkgeld-vorschl228ge-bei-kartenzahlungen-unbeliebt?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-19T07:58:15Z",
+   "titel": "German states back commission to assess possible ban on far-right AfD",
+   "kurz": "Twelve of Germany's 16 states have backed the move to examine whether a ban on the AfD would be possible under the constitution.",
+   "link": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
+   "sprache": "en",
+   "zeit": "2026-12-19T10:16:49Z",
    "ausland_quellen": 1,
    "laender": [
-    "Österreich"
+    "Großbritannien"
    ],
    "laender_einig": [
-    "Österreich"
+    "Großbritannien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Trinkgeldvorschläge bei Kartenzahlungen in Deutschland unbeliebt"
+    "BBC Europe (Großbritannien): German states back commission to assess possible ban on far-right AfD"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -379,40 +405,36 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
+     "quelle": "BBC Europe",
+     "land": "Großbritannien",
+     "art": "öffentlich-rechtlich",
      "beteiligt": false,
-     "titel": "Trinkgeldvorschläge bei Kartenzahlungen in Deutschland unbeliebt",
-     "link": "https://www.derstandard.at/story/3000000355120/trinkgeld-vorschl228ge-bei-kartenzahlungen-unbeliebt?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
+     "titel": "German states back commission to assess possible ban on far-right AfD",
+     "link": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin",
-   "kurz": "Badr Abdelatty calls R4+E4 meeting timely as foreign ministers address Gaza crisis, stalled US-Iran talks and a new regional security framework",
-   "link": "https://www.aa.com.tr/en/world/european-regional-powers-to-discuss-gaza-peace-efforts-egypts-top-diplomat-says-in-berlin/4164040",
+   "titel": "German knives, English socks: 23 gifts beloved globally that Americans are missing out on",
+   "kurz": "From Guyanese rum to soft Australian bedsheets, you don’t have to buy a plane ticket to enjoy Guardian staff’s international favorites – perfect for holidays…",
+   "link": "https://www.theguardian.com/thefilter-us/2026/nov/11/best-international-gifts",
    "sprache": "en",
-   "zeit": "2026-12-18T18:29:59+03:00",
+   "zeit": "2026-12-20T18:32:20Z",
    "ausland_quellen": 1,
    "laender": [
-    "Türkei"
+    "Großbritannien"
    ],
-   "laender_einig": [
-    "Türkei"
-   ],
+   "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Iran"
+    "Großbritannien"
    ],
    "zusammenfassung": [
-    "Anadolu (Türkei): European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin"
+    "Guardian Germany (Großbritannien): German knives, English socks: 23 gifts beloved globally that Americans are missing out on"
    ],
-   "staatsnah": [
-    "Anadolu"
-   ],
+   "staatsnah": [],
    "deutsch_quellen": [],
    "nur_ausland": false,
    "unabhaengig_n": 1,
@@ -420,13 +442,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin",
-     "link": "https://www.aa.com.tr/en/world/european-regional-powers-to-discuss-gaza-peace-efforts-egypts-top-diplomat-says-in-berlin/4164040",
-     "eigentuemer": "staatlich (Türkei)",
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "German knives, English socks: 23 gifts beloved globally that Americans are missing out on",
+     "link": "https://www.theguardian.com/thefilter-us/2026/nov/11/best-international-gifts",
+     "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -467,152 +489,10 @@
      "zaehlt_nicht": ""
     }
    ]
-  },
-  {
-   "titel": "Türkiye stresses need for joint solutions to Middle East, Europe challenges at Berlin meetings",
-   "kurz": "Turkish foreign minister says continued regional consultations will contribute to more secure, stable and prosperous future",
-   "link": "https://www.aa.com.tr/en/turkiye/turkiye-stresses-need-for-joint-solutions-to-middle-east-europe-challenges-at-berlin-meetings/4164262",
-   "sprache": "en",
-   "zeit": "2026-12-18T23:24:51+03:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Türkei"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Türkei"
-   ],
-   "zusammenfassung": [
-    "Anadolu (Türkei): Türkiye stresses need for joint solutions to Middle East, Europe challenges at Berlin meetings"
-   ],
-   "staatsnah": [
-    "Anadolu"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": true,
-     "titel": "Türkiye stresses need for joint solutions to Middle East, Europe challenges at Berlin meetings",
-     "link": "https://www.aa.com.tr/en/turkiye/turkiye-stresses-need-for-joint-solutions-to-middle-east-europe-challenges-at-berlin-meetings/4164262",
-     "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Türkiye hosts talks with R4 partners, Jordan in Berlin",
-   "kurz": "Foreign Minister Hakan Fidan also meets German, French, British and Pakistani counterparts on sidelines of R4+E4 gathering",
-   "link": "https://www.aa.com.tr/en/world/turkiye-hosts-talks-with-r4-partners-jordan-in-berlin/4163955",
-   "sprache": "en",
-   "zeit": "2026-12-18T17:24:38+03:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Türkei"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Frankreich",
-    "Großbritannien",
-    "Pakistan",
-    "Türkei"
-   ],
-   "zusammenfassung": [
-    "Anadolu (Türkei): Türkiye hosts talks with R4 partners, Jordan in Berlin"
-   ],
-   "staatsnah": [
-    "Anadolu"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": true,
-     "titel": "Türkiye hosts talks with R4 partners, Jordan in Berlin",
-     "link": "https://www.aa.com.tr/en/world/turkiye-hosts-talks-with-r4-partners-jordan-in-berlin/4163955",
-     "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    }
-   ]
   }
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Hubert Aiwanger": {
-   "name": "Hubert Aiwanger",
-   "wikidata": "https://www.wikidata.org/wiki/Q1633044",
-   "beschreibung": "German politician (1971–2026)",
-   "verbindungen": [
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Bayerischen Landtags",
-     "link": "https://www.wikidata.org/wiki/Q17586301",
-     "beendet": "2013"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Bayerischen Landtags",
-     "link": "https://www.wikidata.org/wiki/Q17586301",
-     "beendet": "2018"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Bayerischen Landtags",
-     "link": "https://www.wikidata.org/wiki/Q17586301",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Bayerischer Staatsminister für Wirtschaft, Landesentwicklung und Energie",
-     "link": "https://www.wikidata.org/wiki/Q65350985",
-     "beendet": "2026"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Bundesrates",
-     "link": "https://www.wikidata.org/wiki/Q15835370",
-     "beendet": "2026"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Gemeinderats",
-     "link": "https://www.wikidata.org/wiki/Q96208019",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Partei",
-     "wert": "Freie Wähler",
-     "link": "https://www.wikidata.org/wiki/Q327389",
-     "beendet": "2026"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Bundeswehr",
-     "link": "https://www.wikidata.org/wiki/Q56010",
-     "beendet": "1991"
-    }
-   ]
-  },
-  "Als Bundesrat": {
-   "keine_treffer": true
-  },
-  "Kandidat Thomas": {
-   "keine_treffer": true
-  },
   "Thomas Aeschi": {
    "keine_treffer": true
   },
@@ -1796,6 +1676,15 @@
    "keine_treffer": true
   },
   "Myriam Mohamed": {
+   "keine_treffer": true
+  },
+  "Frankreichs Handballerinnen": {
+   "keine_treffer": true
+  },
+  "Als Kind": {
+   "keine_treffer": true
+  },
+  "Iker Pou": {
    "keine_treffer": true
   }
  }
