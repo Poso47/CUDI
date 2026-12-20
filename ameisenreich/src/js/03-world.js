@@ -1,0 +1,163 @@
+// ---------- freie Grafiken laden (ASSETS kommt aus build.sh) ----------
+const IMG = {};
+const ASSETS_READY = Promise.all(Object.keys(typeof ASSETS === 'object' ? ASSETS : {}).map(k => new Promise(r => {
+  const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = () => r(); i.src = ASSETS[k];
+}))).then(() => { for (const k in SPR) delete SPR[k]; if (G) G.bgKey = -1; });
+const TEX_TILE = 560;   // Weltgröße einer Bodenkachel
+
+// ---------- world graphics: ground, rocks, decoration (cached per season) ----------
+// Licht kommt einheitlich von oben links (LX, LY). Alles hier wird einmal pro Jahreszeit in g.bg gezeichnet.
+const LX = -.6, LY = -.8;
+const GROUND = [ // Frühling, Sommer, Herbst, Winter: Erde dunkel/mittel/hell, Moos, Gras dunkel/hell, Akzent
+  {soil:['#2b2016','#44331f','#5e4a31'], moss:'#3d5a22', g1:'#3f6a24', g2:'#8fbf4a', tint:null},
+  {soil:['#2d2116','#4a3722','#6a5236'], moss:'#4a5a23', g1:'#4d6a22', g2:'#b5c25a', tint:null},
+  {soil:['#2c1f15','#46321f','#644a30'], moss:'#5a4d22', g1:'#6b5a22', g2:'#d0913a', tint:'rgba(150,80,20,.06)'},
+  {soil:['#2a241f','#403a33','#5b544b'], moss:'#3f4a3a', g1:'#4a5446', g2:'#dfe6ea', tint:'rgba(200,215,235,.10)'},
+];
+function hash2(x,y,s){ let h = (x*374761393 + y*668265263 + s*982451653)|0; h = Math.imul(h^(h>>>13),1274126177); return ((h^(h>>>16))>>>0)/4294967296; }
+function vnoise(x,y,s){
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x-xi, yf = y-yi;
+  const u = xf*xf*(3-2*xf), v = yf*yf*(3-2*yf);
+  const a = hash2(xi,yi,s), b = hash2(xi+1,yi,s), c = hash2(xi,yi+1,s), d = hash2(xi+1,yi+1,s);
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;
+}
+function fbm(x,y,s){ return vnoise(x,y,s)*.55+vnoise(x*2.1,y*2.1,s+1)*.28+vnoise(x*4.3,y*4.3,s+2)*.17; }
+function hex(c){ const n = parseInt(c.slice(1),16); return [n>>16&255, n>>8&255, n&255]; }
+function mix(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+
+function renderBackground(){
+  const g = G, si = g.seasons ? season().i : 1, P = GROUND[si], seed = (g.opts.seed|0) || 7;
+  const t0 = performance.now();
+  const R = mulberry32(seed*31+5);
+  if (!g.bg){ g.bg = document.createElement('canvas'); g.bg.width = g.W; g.bg.height = g.H; }
+  const cv = g.bg, x = cv.getContext('2d');
+  // 1) Farbfeld aus Rauschen (klein rechnen, weich hochskalieren)
+  const SW = Math.ceil(g.W/6), SH = Math.ceil(g.H/6);
+  const lo = document.createElement('canvas'); lo.width = SW; lo.height = SH;
+  const lx = lo.getContext('2d'), img = lx.createImageData(SW,SH), d = img.data;
+  const s0 = hex(P.soil[0]), s1 = hex(P.soil[1]), s2 = hex(P.soil[2]), mo = hex(P.moss);
+  for (let j=0;j<SH;j++) for (let i=0;i<SW;i++){
+    const n = fbm(i/38, j/38, seed), m = fbm(i/55+40, j/55, seed+9), q = hash2(i,j,seed+3);
+    let col = n < .5 ? mix(s0,s1,n*2) : mix(s1,s2,(n-.5)*2);
+    if (m > .56) col = mix(col, mo, Math.min(.75,(m-.56)*3.2));
+    const gr = (q-.5)*16, k = (j*SW+i)*4;
+    d[k] = col[0]+gr; d[k+1] = col[1]+gr; d[k+2] = col[2]+gr*.8; d[k+3] = 255;
+  }
+  lx.putImageData(img,0,0);
+  x.imageSmoothingEnabled = true; x.drawImage(lo,0,0,g.W,g.H);
+  // 1b) Foto-Bodentextur (Poly Haven, CC0) – Rauschfeld darüber bricht die Kachel-Wiederholung
+  const tex = IMG[['ground_spring','ground_summer','ground_autumn','ground_summer'][si]];
+  if (tex){
+    const pat = x.createPattern(tex,'repeat'); pat.setTransform(new DOMMatrix().scale(TEX_TILE/tex.width));
+    x.globalAlpha = 1; x.fillStyle = pat; x.fillRect(0,0,g.W,g.H);
+    if (si === 3){ x.globalCompositeOperation = 'saturation'; x.fillStyle = 'rgba(128,128,128,.75)'; x.fillRect(0,0,g.W,g.H); x.globalCompositeOperation = 'source-over'; }
+    x.globalCompositeOperation = 'soft-light'; x.globalAlpha = .55; x.drawImage(lo,0,0,g.W,g.H);
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+    x.fillStyle = 'rgba(20,12,6,.18)'; x.fillRect(0,0,g.W,g.H);
+  }
+  const photo = !!tex;
+  // 2) feine Körnung (Sand und Krümel)
+  const nGrain = photo ? 0 : g.W*g.H/90;
+  for (let i=0;i<nGrain;i++){
+    const px = R()*g.W, py = R()*g.H, s = .6+R()*R()*2.2, l = R();
+    x.fillStyle = l < .5 ? 'rgba(15,9,4,.35)' : 'rgba(230,200,150,.10)';
+    x.fillRect(px,py,s,s);
+  }
+  // 3) Kiesel mit Licht und Schatten
+  const nPeb = photo ? 0 : g.W*g.H/2600;
+  for (let i=0;i<nPeb;i++){
+    const px = R()*g.W, py = R()*g.H, r = 1.4+R()*R()*5, rot = R()*3, v = 95+R()*70|0;
+    x.fillStyle = 'rgba(0,0,0,.32)'; x.beginPath(); x.ellipse(px+r*.35,py+r*.45,r,r*.72,rot,0,6.283); x.fill();
+    const gr = x.createRadialGradient(px+LX*r*.5,py+LY*r*.5,r*.1,px,py,r*1.1);
+    gr.addColorStop(0,`rgb(${v+50},${v+40},${v+28})`); gr.addColorStop(1,`rgb(${v-35},${v-42},${v-50})`);
+    x.fillStyle = gr; x.beginPath(); x.ellipse(px,py,r,r*.72,rot,0,6.283); x.fill();
+  }
+  // 4) Zweige
+  for (let i=0;i<(photo ? 0 : g.W*g.H/90000);i++){
+    let px = R()*g.W, py = R()*g.H, a = R()*6.283; const L = 30+R()*70, w = 2+R()*2.5;
+    x.lineCap = 'round';
+    for (const [col,ox,oy,ww] of [['rgba(0,0,0,.35)',2,3,w],['#4e3a26',0,0,w],['rgba(190,150,100,.35)',-.5,-.7,w*.35]]){
+      x.strokeStyle = col; x.lineWidth = ww; x.beginPath(); x.moveTo(px+ox,py+oy);
+      x.quadraticCurveTo(px+ox+Math.cos(a+.3)*L*.5, py+oy+Math.sin(a+.3)*L*.5, px+ox+Math.cos(a)*L, py+oy+Math.sin(a)*L); x.stroke();
+    }
+  }
+  // 5) Laub (im Herbst viel)
+  const leafCols = si === 2 ? ['#b8562a','#d08a2e','#8f3f22','#c9a23d'] : si === 3 ? ['#6d5a48','#5c4c3e'] : ['#5f7a2e','#7a6a33','#4e6a2a'];
+  const nLeaf = photo ? 0 : g.W*g.H/(si === 2 ? 9000 : 40000);
+  for (let i=0;i<nLeaf;i++) drawLeafShape(x, R()*g.W, R()*g.H, 5+R()*7, R()*6.283, leafCols[(R()*leafCols.length)|0], .9);
+  // 6) Grasbüschel in Moosflächen
+  const c1 = P.g1, c2 = P.g2;
+  for (let i=0;i<g.W*g.H/(photo ? (si > 1 ? 1e9 : 16000) : 7000);i++){
+    const cx = R()*g.W, cy = R()*g.H;
+    if (fbm(cx/6/55+40, cy/6/55, seed+9) < .5 && R() < .75) continue;
+    const blades = 6+(R()*12|0);
+    x.fillStyle = 'rgba(0,0,0,.22)'; x.beginPath(); x.ellipse(cx+3,cy+3,8,4,0,0,6.283); x.fill();
+    for (let b=0;b<blades;b++){
+      const a = -Math.PI/2+(R()-.5)*1.9, L = 7+R()*13, bx = cx+(R()-.5)*7, by = cy+(R()-.5)*4;
+      const ex = bx+Math.cos(a)*L, ey = by+Math.sin(a)*L*.8;
+      const lg = x.createLinearGradient(bx,by,ex,ey); lg.addColorStop(0,c1); lg.addColorStop(1,c2);
+      x.strokeStyle = lg; x.lineWidth = 1.1+R()*.8; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(bx,by); x.quadraticCurveTo(bx+Math.cos(a)*L*.5+(R()-.5)*4, by+Math.sin(a)*L*.4, ex, ey); x.stroke();
+    }
+  }
+  // 7) Blumen im Frühling und Sommer
+  if (si < 2) for (let i=0;i<g.W*g.H/(si ? 60000 : 25000);i++){
+    const px = R()*g.W, py = R()*g.H, r = 2.2+R()*1.6, col = ['#f4f1ea','#f2d04a','#b99be8','#f08aa0'][(R()*4)|0];
+    x.fillStyle = 'rgba(0,0,0,.25)'; x.beginPath(); x.arc(px+1.5,py+2,r*1.6,0,6.283); x.fill();
+    x.fillStyle = col;
+    for (let k=0;k<5;k++){ const a = k*1.2566+R()*.2; x.beginPath(); x.ellipse(px+Math.cos(a)*r,py+Math.sin(a)*r,r*.8,r*.5,a,0,6.283); x.fill(); }
+    x.fillStyle = '#e8a52a'; x.beginPath(); x.arc(px,py,r*.5,0,6.283); x.fill();
+  }
+  // 8) Felsen: Kontaktschatten, Körper mit Licht, Kante, Risse, Moos
+  for (const rk of g.rocks) drawRock(x, rk, si, R);
+  // 9) Jahreszeit-Tönung und Rand-Vignette
+  if (P.tint){ x.fillStyle = P.tint; x.fillRect(0,0,g.W,g.H); }
+  if (si === 3){ // Reif auf dem Boden
+    for (let i=0;i<g.W*g.H/500;i++){ x.fillStyle = 'rgba(240,246,255,'+(.15+R()*.35)+')'; x.fillRect(R()*g.W,R()*g.H,1+R()*1.5,1+R()*1.5); }
+  }
+  const v = x.createRadialGradient(g.W/2,g.H/2,Math.min(g.W,g.H)*.4,g.W/2,g.H/2,Math.max(g.W,g.H)*.75);
+  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.4)');
+  x.fillStyle = v; x.fillRect(0,0,g.W,g.H);
+  g.bgKey = si; g.bgMs = Math.round(performance.now()-t0);
+}
+function drawLeafShape(x, px, py, L, a, col, alpha){
+  x.save(); x.translate(px,py); x.rotate(a); x.globalAlpha = alpha;
+  x.fillStyle = 'rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(1.5,2,L,L*.45,0,0,6.283); x.fill();
+  const lg = x.createLinearGradient(0,-L*.45,0,L*.45); lg.addColorStop(0,col); lg.addColorStop(1,shade(col,-.35));
+  x.fillStyle = lg; x.beginPath(); x.moveTo(-L,0); x.quadraticCurveTo(0,-L*.6,L,0); x.quadraticCurveTo(0,L*.6,-L,0); x.fill();
+  x.strokeStyle = shade(col,.25); x.lineWidth = .6; x.beginPath(); x.moveTo(-L*.9,0); x.lineTo(L*.9,0);
+  for (let k=-2;k<=2;k++){ if (!k) continue; x.moveTo(k*L*.3,0); x.lineTo(k*L*.3+L*.2, (k%2?1:-1)*L*.3); }
+  x.stroke(); x.restore(); x.globalAlpha = 1;
+}
+function shade(c,f){ const [r,g,b] = hex(c); const t = f < 0 ? 0 : 255, k = Math.abs(f);
+  return `rgb(${r+(t-r)*k|0},${g+(t-g)*k|0},${b+(t-b)*k|0})`; }
+function drawRock(x, rk, si, R){
+  x.save(); x.translate(rk.x, rk.y);
+  for (let k=4;k>=1;k--){ x.fillStyle = `rgba(0,0,0,${.07*k/2})`; poly(x, rk.pts.map(p => [p[0]*(1+k*.06), p[1]*(1+k*.06)]), 4+k*1.5, 6+k*2); x.fill(); }
+  const gr = x.createLinearGradient(LX*rk.r,LY*rk.r,-LX*rk.r,-LY*rk.r);
+  gr.addColorStop(0,'#94867a'); gr.addColorStop(.5,'#5f564c'); gr.addColorStop(1,'#2e2924');
+  x.fillStyle = gr; poly(x, rk.pts, 0, 0); x.fill();
+  // obere Facette (heller, kleiner, versetzt zum Licht)
+  const top = rk.pts.map(p => [p[0]*.62+LX*rk.r*.12, p[1]*.62+LY*rk.r*.12]);
+  const tg = x.createLinearGradient(LX*rk.r,LY*rk.r,0,0); tg.addColorStop(0,'rgba(255,240,215,.22)'); tg.addColorStop(1,'rgba(255,240,215,.03)');
+  x.fillStyle = tg; poly(x, top, 0, 0); x.fill();
+  const tx = IMG.ground_summer;
+  if (tx){ // Steinkörnung aus der Fototextur
+    x.save(); poly(x, rk.pts, 0, 0); x.clip();
+    const pat = x.createPattern(tx,'repeat'); pat.setTransform(new DOMMatrix().scale(.5));
+    x.globalCompositeOperation = 'overlay'; x.globalAlpha = .8; x.fillStyle = pat; x.fillRect(-rk.r*1.5,-rk.r*1.5,rk.r*3,rk.r*3);
+    x.globalCompositeOperation = 'saturation'; x.globalAlpha = .7; x.fillStyle = '#888'; x.fillRect(-rk.r*1.5,-rk.r*1.5,rk.r*3,rk.r*3);
+    x.restore(); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  }
+  x.strokeStyle = 'rgba(255,250,240,.18)'; x.lineWidth = 1.2; poly(x, rk.pts, 0, 0); x.stroke();
+  x.strokeStyle = 'rgba(20,15,10,.45)'; x.lineWidth = 1;
+  for (let k=0;k<2;k++){ const a = R()*6.283; x.beginPath(); x.moveTo(Math.cos(a)*rk.r*.15,Math.sin(a)*rk.r*.15);
+    x.lineTo(Math.cos(a+.4)*rk.r*.45,Math.sin(a+.4)*rk.r*.45); x.lineTo(Math.cos(a+.2)*rk.r*.7,Math.sin(a+.2)*rk.r*.7); x.stroke(); }
+  const moss = si === 3 ? 'rgba(235,242,250,' : 'rgba(95,115,55,';
+  for (let k=0;k<rk.r*1.2;k++){
+    const a = -2.2+(R()-.5)*1.6, dd = R()*rk.r*.7;
+    x.fillStyle = moss+(.15+R()*.3)+')'; x.beginPath(); x.arc(Math.cos(a)*dd,Math.sin(a)*dd,1+R()*2.5,0,6.283); x.fill();
+  }
+  x.restore();
+}
+function poly(x, pts, ox, oy){ x.beginPath(); pts.forEach((p,i) => i ? x.lineTo(p[0]+ox,p[1]+oy) : x.moveTo(p[0]+ox,p[1]+oy)); x.closePath(); }

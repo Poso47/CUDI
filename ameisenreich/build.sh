@@ -1,8 +1,22 @@
 #!/bin/sh
-# Builds the standalone web app (index.html) and the Capacitor web bundle (www/) from game.html.
-# game.html is the single source; it is also what gets published as the claude.ai artifact.
+# Baut aus src/ die Artefakt-Datei game.html, die eigenständige index.html und das Capacitor-Bundle www/.
+# Quelle ist NUR src/ (head.html, style.css, body.html, js/*.js in Namensreihenfolge). game.html nie von Hand ändern.
 set -e
 cd "$(dirname "$0")"
+VER=$(date -u +%Y%m%d.%H%M)
+{
+  cat src/head.html
+  printf '<style>\n'; cat src/style.css; printf '</style>\n\n'
+  cat src/body.html
+  printf '\n<script>\n'"const BUILD = '%s';\n" "$VER"
+  # Freie Grafiken (CC0, siehe CREDITS.md) werden eingebettet, damit eine einzige Datei überall läuft
+  printf 'const ASSETS = {\n'
+  for a in assets/gfx/*; do n=$(basename "$a"); n=${n%.*}; case "$a" in *.png) m=image/png;; *) m=image/jpeg;; esac
+    printf '  %s:"data:%s;base64,' "$n" "$m"; base64 -w0 "$a"; printf '",\n'; done
+  printf '};\n'
+  for j in src/js/*.js; do printf '// ==== %s ====\n' "$(basename "$j")"; cat "$j"; done
+  printf '</script>\n'
+} > game.html
 {
   printf '<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
   printf '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">\n'
@@ -21,4 +35,4 @@ cd "$(dirname "$0")"
 rm -rf www && mkdir -p www/assets
 cp index.html manifest.webmanifest sw.js www/
 cp assets/icon-180.png assets/icon-192.png assets/icon-512.png www/assets/
-echo "Built index.html and www/"
+echo "Gebaut: game.html, index.html, www/ ($VER)"

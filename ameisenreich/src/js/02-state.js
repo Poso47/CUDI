@@ -1,0 +1,223 @@
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const rnd = Math.random;
+const M = (c,k) => c.sp.mod[k] ?? 1;
+const costOf = (c,t) => t === 'worker' ? (c.sp.mod.wcost ?? 10) : TYPES[t].cost;
+const chCount = (c,type) => { let n = 0; for (const ch of c.chambers) if (ch && ch.done && ch.type === type) n++; return n; };
+const capOf = c => 40 + 30*chCount(c,'brood') + 20*c.up.brood;
+const storeCap = c => Math.round((150 + 250*chCount(c,'store'))*M(c,'store'));
+const nestMax = c => 1000 + 400*chCount(c,'guard');
+const antMaxHp = (c,t) => TYPES[t].hp*(1+.3*c.up.armor)*M(c,'hp')*(t === 'soldier' ? M(c,'shp') : 1);
+const chamberCost = (c,type) => Math.round(CHAMBERS[type].cost*(1+.25*(c.chambers.filter(Boolean).length-3)));
+const slotOpen = (c,i) => !c.chambers[i] && (SLOTS[i].p < 0 || (c.chambers[SLOTS[i].p] && c.chambers[SLOTS[i].p].done));
+function season(){ const g = G; if (!g || !g.seasons) return NEUTRAL; return SEASONS[Math.floor(g.t/SEASON_LEN)%4]; }
+function hatchTime(c,t){
+  let h = TYPES[t].time*(1-.15*c.up.brood)*M(c,'hatch')/season().hatch/(1+.15*chCount(c,'brood'));
+  if (t === 'soldier' && chCount(c,'guard')) h *= .75;
+  return h*TUNE.hatch;
+}
+
+// ---------- persistence ----------
+const SAVE_KEY = 'ameisenreich.save.v1', PROG_KEY = 'ameisenreich.campaign.v1';
+const store = {
+  get(k){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} },
+};
+const progress = Object.assign({unlocked:0, stars:{}}, store.get(PROG_KEY) || {});
+
+// ---------- state ----------
+let G = null;
+const cam = {x:0,y:0,z:1};
+let speed = 1, tool = 'pan', showPher = true, frameN = 0, modal = null, view = 'surface';
+const settings = Object.assign({diff:'normal', size:'medium', seasons:'on', species:'rufa', mode:'campaign', level:0}, store.get('ameisenreich.settings') || {});
+
+// ---------- world generation ----------
+function buildConfig(opts){
+  if (opts.mode === 'campaign'){
+    const L = LEVELS[opts.level];
+    return {size:L.size, rivals:L.rivals, seasons:!!L.seasons, spiders:L.spiders !== false, firstSpider:L.firstSpider ?? 100,
+      rainEvery:L.rainEvery ?? 170, goals:L.goals, title:'Level '+(opts.level+1)+' · '+L.n};
+  }
+  if (opts.mode === 'demo') return {size:'medium', nRivals:3, lvl:1, seasons:true, spiders:true, firstSpider:60, rainEvery:150, goals:[]};
+  const d = DIFF[opts.diff || 'normal'];
+  return {size:opts.size || 'medium', nRivals:d.rivals, lvl:d.lvl, seasons:opts.seasons !== 'off', spiders:true, firstSpider:100,
+    rainEvery:170, goals:[{k:'conquer'}], title:'Freies Spiel'};
+}
+
+function newGame(opts, saved){
+  opts = {...opts};
+  if (opts.seed == null) opts.seed = (Math.random()*1e9)|0;
+  const cfg = buildConfig(opts), sz = SIZES[cfg.size], R = mulberry32(opts.seed);
+  const W = sz.w, H = sz.h, demo = opts.mode === 'demo';
+  const pSp = demo ? SP_KEYS[(R()*SP_KEYS.length)|0] : (opts.species || 'rufa');
+  const rivals = cfg.rivals || Array.from({length:cfg.nRivals}, () => ({sp:SP_KEYS[(R()*SP_KEYS.length)|0], lvl:cfg.lvl}));
+  const g = G = {
+    W, H, GW:Math.ceil(W/CELL), GH:Math.ceil(H/CELL), FW:Math.ceil(W/FC), FH:Math.ceil(H/FC),
+    HW:Math.ceil(W/HC), HH:Math.ceil(H/HC), demo, opts, cfg, seasons:cfg.seasons, spidersOn:cfg.spiders,
+    goals:cfg.goals, goalDone:cfg.goals.map(() => false), spiderKills:0, stat:{vets:0, events:0}, fx:[], ev:null, nextEv:200+Math.random()*120, seasonIdx:0, minHp:1, S:NEUTRAL,
+    colonies:[], foods:[], spiders:[], rocks:[], t:0, steps:0, over:false,
+    rain:{on:false, end:0, next:cfg.rainEvery*(.6+R()*.4)}, nextSpider:cfg.firstSpider, nextFood:18, lastWarn:-99, lastStarve:-99,
+  };
+  g.obst = new Uint8Array(g.GW*g.GH);
+  g.fog = new Uint8Array(g.FW*g.FH);
+  g.buckets = Array.from({length:g.HW*g.HH}, () => []);
+
+  const n = 1 + rivals.length;
+  const spots = n === 1 ? [[.3,.5]] : n === 2 ? [[.14,.5],[.86,.5]] : n === 3 ? [[.14,.5],[.86,.24],[.86,.76]] : [[.14,.5],[.86,.24],[.86,.76],[.5,.14]];
+  spots.forEach(([fx,fy],i) => {
+    const x = W*fx + (R()-.5)*W*.05, y = H*fy + (R()-.5)*H*.06;
+    const r = i ? rivals[i-1] : null;
+    g.colonies.push(makeColony(i, x, y, {isPlayer:i === 0 && !demo, ai:demo || i > 0, sp:r ? r.sp : pSp, lvl:r ? r.lvl : 1, aggressive:!!(r && r.aggressive)}));
+  });
+
+  const nr = Math.round(W*H/95000);
+  for (let i=0;i<nr;i++){
+    const x = R()*W, y = R()*H, r = 16+R()*40;
+    const pts = []; const k = 7+(R()*5|0);
+    for (let j=0;j<k;j++){ const a = j/k*Math.PI*2; pts.push([Math.cos(a)*r*(.75+R()*.3), Math.sin(a)*r*(.75+R()*.3)]); }
+    if (g.colonies.some(c => Math.hypot(c.x-x,c.y-y) < 150+r)) continue;
+    g.rocks.push({x,y,r,pts});
+  }
+  for (const rk of g.rocks){
+    const r2 = (rk.r*.9)**2;
+    for (let gy=Math.max(0,((rk.y-rk.r)/CELL)|0); gy<=Math.min(g.GH-1,((rk.y+rk.r)/CELL)|0); gy++)
+      for (let gx=Math.max(0,((rk.x-rk.r)/CELL)|0); gx<=Math.min(g.GW-1,((rk.x+rk.r)/CELL)|0); gx++){
+        const cx = gx*CELL+5-rk.x, cy = gy*CELL+5-rk.y;
+        if (cx*cx+cy*cy < r2) g.obst[gy*g.GW+gx] = 1;
+      }
+  }
+  for (let x=0;x<g.GW;x++){ g.obst[x]=1; g.obst[(g.GH-1)*g.GW+x]=1; }
+  for (let y=0;y<g.GH;y++){ g.obst[y*g.GW]=1; g.obst[y*g.GW+g.GW-1]=1; }
+
+  for (const c of g.colonies){
+    for (let k=0;k<2;k++){
+      const p = findFree(R, 50, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); return d>170 && d<260; });
+      if (p) makeFood(p.x,p.y, k ? 'crumb' : 'sugar', null, R);
+    }
+  }
+  const nf = Math.round(W*H/220000)+4;
+  const kinds = ['sugar','crumb','berry','leaf','berry','crumb'];
+  for (let i=0;i<nf;i++){
+    const p = findFree(R, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 260));
+    if (p) makeFood(p.x,p.y, kinds[(R()*kinds.length)|0], null, R);
+  }
+  for (let i=0;i<2+(W>3000?1:0);i++){
+    const p = findFree(R, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 380));
+    if (p) makeFood(p.x,p.y,'aphid', null, R);
+  }
+  g.bg = null; renderBackground();
+
+  for (const c of g.colonies){
+    for (let i=0;i<12;i++) spawnAnt(c,'worker');
+    for (let i=0;i<2;i++) spawnAnt(c,'soldier');
+    spawnAnt(c,'scout');
+  }
+  if (demo) g.fog.fill(1); else reveal(g.colonies[0].x, g.colonies[0].y, 7);
+
+  g.pherCv = document.createElement('canvas'); g.pherCv.width = g.GW; g.pherCv.height = g.GH;
+  g.pherCtx = g.pherCv.getContext('2d'); g.pherImg = g.pherCtx.createImageData(g.GW, g.GH);
+  g.fogCv = document.createElement('canvas'); g.fogCv.width = g.FW; g.fogCv.height = g.FH;
+  g.fogCtx = g.fogCv.getContext('2d'); g.fogImg = g.fogCtx.createImageData(g.FW, g.FH);
+
+  const p = g.colonies[0];
+  if (demo){ cam.z = Math.max(.7, Math.min(VW/W, VH/H)*1.6); cam.x = W/2 - VW/cam.z/2; cam.y = H/2 - VH/cam.z/2; }
+  else { cam.z = VW < 700 ? 1 : 1.25; cam.x = p.x - VW/cam.z/2; cam.y = p.y - VH/cam.z/2; }
+  if (saved) restoreState(saved);
+  g.seasonIdx = g.seasons ? Math.floor(g.t/SEASON_LEN) : 0;
+  g.S = season();
+  g.fogDirty = true;
+  clampCam();
+  const mw = VW < 640 ? 120 : 180;
+  mini.width = mw*2; mini.height = Math.round(mw*H/W)*2;
+  mini.style.width = mw+'px'; mini.style.height = Math.round(mw*H/W)+'px';
+  $('toasts').innerHTML = '';
+  $('app').classList.toggle('demo', demo);
+  $('goals').hidden = demo;
+  setView('surface');
+  updateHud(true);
+}
+
+function makeColony(i,x,y,o){
+  const N = G.GW*G.GH, sp = SPECIES[o.sp], lvl = o.lvl;
+  const c = {id:i, name:o.isPlayer ? 'Dein Volk' : COLS[i].adj+' '+sp.n+'n', color:COLS[i].c, isPlayer:o.isPlayer, ai:o.ai,
+    spKey:o.sp, sp, x, y, food:45, hp:1000, maxHp:1000, lastHit:-99, ants:[], queue:[], hatchT:0, starve:0,
+    up:{jaw:0,armor:0,legs:0,crop:0,scent:0,brood:0},
+    homeP:new Float32Array(N), foodP:new Float32Array(N), rally:null, alive:true, auto:false, aiT:i*.25,
+    lvl, attackAt:Math.round(15/lvl/TUNE.aiAggro), grace:TUNE.aiGrace*(o.aggressive ? 90 : (lvl < .95 ? 360 : lvl < 1.15 ? 240 : 160)), sold:.18+.14*(lvl-.8),
+    chambers:SLOTS.map(() => null), digSlot:-1, n:{worker:0,soldier:0,scout:0},
+    st:{gathered:0,born:0,lost:0,kills:0}};
+  c.chambers[0] = {type:'queen', done:true, prog:0};
+  c.chambers[1] = {type:'store', done:true, prog:0};
+  c.chambers[3] = {type:'brood', done:true, prog:0};
+  return c;
+}
+function findFree(R, tries, test){
+  const g = G;
+  for (let i=0;i<tries;i++){
+    const x = 60+R()*(g.W-120), y = 60+R()*(g.H-120);
+    if (blockedR(x,y,22)) continue;
+    if (test && !test(x,y)) continue;
+    if (g.foods.some(f => Math.hypot(f.x-x,f.y-y) < 70)) continue;
+    return {x,y};
+  }
+  return null;
+}
+function makeFood(x,y,kind,amt,R){
+  R = R || rnd;
+  const F = FOOD[kind];
+  const a = amt ?? Math.round(F.amt*(.8+R()*.5));
+  const f = {x,y,kind,amount:a,max:a,regen:F.regen||0,seed:Math.round(R()*1000),r:5+Math.sqrt(a)*.8};
+  G.foods.push(f);
+  return f;
+}
+function spawnAnt(c,type,x,y){
+  const hp = antMaxHp(c,type), a = rnd()*Math.PI*2;
+  c.ants.push({c,type, x:(x??c.x)+Math.cos(a)*6, y:(y??c.y)+Math.sin(a)*6, a, hp, maxHp:hp,
+    carry:0, ck:null, state:0, str:1, age:0, life:TYPES[type].life*(.85+rnd()*.3), cd:0, dead:false, ph:rnd()*6});
+}
+
+// ---------- save / restore ----------
+const r1 = v => Math.round(v*10)/10;
+function serialize(){
+  const g = G;
+  return {v:1, opts:g.opts, t:g.t, steps:g.steps, rain:g.rain, nextSpider:g.nextSpider, nextFood:g.nextFood,
+    spiderKills:g.spiderKills, stat:g.stat, goalDone:g.goalDone, minHp:g.minHp, cam:{...cam},
+    label:(g.cfg.title || '')+' · '+SPECIES[g.colonies[0].spKey].n, savedAt:Date.now(),
+    fog:Array.from(g.fog).join(''),
+    foods:g.foods.map(f => ({x:r1(f.x),y:r1(f.y),kind:f.kind,amount:r1(f.amount),max:f.max,regen:f.regen,seed:f.seed,r:r1(f.r)})),
+    spiders:g.spiders.map(s => ({x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0})),
+    colonies:g.colonies.map(c => ({food:r1(c.food), hp:r1(c.hp), maxHp:c.maxHp, lastHit:c.lastHit, queue:c.queue, hatchT:c.hatchT,
+      up:c.up, alive:c.alive, auto:c.auto, st:c.st, chambers:c.chambers, digSlot:c.digSlot,
+      rally:c.rally ? {x:r1(c.rally.x), y:r1(c.rally.y), col:c.rally.col ? c.rally.col.id : -1} : null,
+      ants:c.ants.map(a => [TYPE_IDX.indexOf(a.type), r1(a.x), r1(a.y), Math.round(a.a*100)/100, r1(a.hp), r1(a.maxHp), a.carry, a.ck, a.state, Math.round(a.age), Math.round(a.life), a.k||0])}))};
+}
+function restoreState(d){
+  const g = G;
+  Object.assign(g, {t:d.t, steps:d.steps, rain:d.rain, nextSpider:d.nextSpider, nextFood:d.nextFood,
+    spiderKills:d.spiderKills, stat:d.stat||{vets:0,events:0}, goalDone:d.goalDone, minHp:d.minHp});
+  for (let i=0;i<g.fog.length;i++) g.fog[i] = d.fog.charCodeAt(i) === 49 ? 1 : 0;
+  g.foods = d.foods.map(f => ({...f}));
+  g.spiders = d.spiders.map(s => ({...s, lastBy:null}));
+  d.colonies.forEach((s,i) => {
+    const c = g.colonies[i];
+    Object.assign(c, {food:s.food, hp:s.hp, maxHp:s.maxHp, lastHit:s.lastHit, queue:s.queue, hatchT:s.hatchT,
+      up:s.up, alive:s.alive, auto:s.auto, st:s.st, chambers:s.chambers, digSlot:s.digSlot});
+    c.rally = s.rally ? {x:s.rally.x, y:s.rally.y, col:s.rally.col >= 0 ? g.colonies[s.rally.col] : null} : null;
+    c.ants = s.ants.map(r => ({c, type:TYPE_IDX[r[0]], x:r[1], y:r[2], a:r[3], hp:r[4], maxHp:r[5], carry:r[6], ck:r[7],
+      state:r[8], str:.6, age:r[9], life:r[10], cd:0, dead:false, ph:rnd()*6, k:r[11]||0, rk:(r[11]||0) >= 8 ? 2 : (r[11]||0) >= 3 ? 1 : 0}));
+  });
+  Object.assign(cam, d.cam);
+  $('btnAuto').setAttribute('aria-pressed', String(g.colonies[0].auto));
+}
+function saveGame(){
+  if (!G || G.demo || G.over) return;
+  store.set(SAVE_KEY, serialize());
+}
+function loadGame(){
+  const d = store.get(SAVE_KEY);
+  if (!d || d.v !== 1) return false;
+  try { newGame(d.opts, d); } catch(e){ store.del(SAVE_KEY); return false; }
+  return true;
+}
+
+// ---------- background ----------

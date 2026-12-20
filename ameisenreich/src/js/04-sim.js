@@ -1,0 +1,461 @@
+const gi = (x,y) => ((y/CELL)|0)*G.GW + ((x/CELL)|0);
+function blocked(x,y){ if (x<1||y<1||x>=G.W-1||y>=G.H-1) return true; return G.obst[gi(x,y)] === 1; }
+function blockedR(x,y,r){ return blocked(x,y)||blocked(x+r,y)||blocked(x-r,y)||blocked(x,y+r)||blocked(x,y-r); }
+function sample(grid,x,y){ if (x<0||y<0||x>=G.W||y>=G.H) return 0; return grid[gi(x,y)]; }
+function angDiff(a,b){ let d = b-a; while (d>Math.PI) d -= Math.PI*2; while (d<-Math.PI) d += Math.PI*2; return d; }
+function steerTo(a,tx,ty,rate){ const d = angDiff(a.a, Math.atan2(ty-a.y,tx-a.x)); a.a += Math.max(-rate,Math.min(rate,d)); }
+function wander(a,amt){ a.a += (rnd()-.5)*amt; }
+function follow(a,grid){
+  const SD = 16, o = .55;
+  const l = sample(grid, a.x+Math.cos(a.a-o)*SD, a.y+Math.sin(a.a-o)*SD);
+  const c = sample(grid, a.x+Math.cos(a.a)*SD,   a.y+Math.sin(a.a)*SD);
+  const r = sample(grid, a.x+Math.cos(a.a+o)*SD, a.y+Math.sin(a.a+o)*SD);
+  const m = Math.max(l,c,r);
+  if (m < .02) return false;
+  if (c >= l && c >= r) wander(a,.12);
+  else if (l > r) a.a -= .2; else a.a += .2;
+  wander(a,.12);
+  return true;
+}
+function deposit(grid,a,decay){
+  const i = gi(a.x,a.y);
+  if (grid[i] < a.str) grid[i] = a.str;
+  a.str *= decay;
+}
+function move(e,dist){
+  const nx = e.x+Math.cos(e.a)*dist, ny = e.y+Math.sin(e.a)*dist;
+  if (blocked(nx,ny)){ e.a += (rnd()<.5?1:-1)*(.9+rnd()*1.3); return; }
+  e.x = nx; e.y = ny;
+}
+function nearFood(x,y,range){
+  let best = null, bd = range;
+  for (const f of G.foods){
+    if (f.amount < 1) continue;
+    const d = Math.hypot(f.x-x,f.y-y) - f.r;
+    if (d < bd){ bd = d; best = f; }
+  }
+  return best;
+}
+function buildHash(){
+  const g = G;
+  for (const b of g.buckets) b.length = 0;
+  for (const c of g.colonies) for (const a of c.ants){
+    const gx = Math.min(g.HW-1,(a.x/HC)|0), gy = Math.min(g.HH-1,(a.y/HC)|0);
+    g.buckets[gy*g.HW+gx].push(a);
+  }
+}
+function nearestEnemy(a,range,anyColony){
+  const g = G, rc = Math.ceil(range/HC), cx = (a.x/HC)|0, cy = (a.y/HC)|0;
+  let best = null, bd = range*range;
+  for (let gy=Math.max(0,cy-rc); gy<=Math.min(g.HH-1,cy+rc); gy++)
+    for (let gx=Math.max(0,cx-rc); gx<=Math.min(g.HW-1,cx+rc); gx++)
+      for (const o of g.buckets[gy*g.HW+gx]){
+        if (o.dead || (!anyColony && o.c === a.c)) continue;
+        const dx = o.x-a.x, dy = o.y-a.y, d2 = dx*dx+dy*dy;
+        if (d2 < bd){ bd = d2; best = o; }
+      }
+  return best;
+}
+function nearSpider(a,range){
+  let best = null, bd = range;
+  for (const s of G.spiders){ const d = Math.hypot(s.x-a.x,s.y-a.y); if (d < bd){ bd = d; best = s; } }
+  return best;
+}
+function hit(att,e,dmg){
+  e.hp -= dmg*(1+.25*(att.rk||0));
+  if ((G.steps+(e.x|0))%3 === 0) fxHit(e.x,e.y,'#fff1c9');
+  if (e.hp <= 0 && !e.dead){
+    e.dead = true; att.c.st.kills++; e.c.st.lost++;
+    if (e.carry) dropCrumb(e.x,e.y,e.carry);
+    fxDeath(e.x,e.y,e.c.color);
+    if (att.type === 'soldier'){
+      att.k = (att.k||0)+1;
+      const rk = att.k >= 8 ? 2 : att.k >= 3 ? 1 : 0;
+      if (rk > (att.rk||0)){ att.rk = rk; att.maxHp *= 1.25; att.hp = att.maxHp; fxRing(att.x,att.y,'#ffd37a');
+        if (att.c.isPlayer){ G.stat.vets++; if (rk === 2) toast('Eine Soldatin ist jetzt Veteranin ★★ – stärker und zäher.','good'); } }
+    }
+  }
+}
+function hitSpider(att,s,dmg){ s.hp -= dmg*(1+.25*(att.rk||0)); s.lastBy = att.c; if (Math.random() < .3) fxHit(s.x,s.y,'#fff1c9'); }
+function dropCrumb(x,y,amt){
+  const f = G.foods.find(f => f.kind === 'carcass' && Math.hypot(f.x-x,f.y-y) < 25);
+  if (f){ f.amount += amt; f.max = Math.max(f.max,f.amount); }
+  else if (!blocked(x,y)) makeFood(x,y,'carcass',amt+3);
+}
+function reveal(x,y,r){
+  const g = G, cx = (x/FC)|0, cy = (y/FC)|0;
+  for (let gy=Math.max(0,cy-r); gy<=Math.min(g.FH-1,cy+r); gy++)
+    for (let gx=Math.max(0,cx-r); gx<=Math.min(g.FW-1,cx+r); gx++){
+      if ((gx-cx)**2+(gy-cy)**2 > r*r) continue;
+      const i = gy*g.FW+gx;
+      if (!g.fog[i]){ g.fog[i] = 1; g.fogDirty = true; }
+    }
+}
+const seen = (x,y) => { const g = G; const gx = (x/FC)|0, gy = (y/FC)|0; return gx>=0&&gy>=0&&gx<g.FW&&gy<g.FH && g.fog[gy*g.FW+gx] === 1; };
+function addFood(c,amt){ c.food = Math.min(storeCap(c), c.food+amt); }
+
+// ---------- simulation ----------
+function step(dt){
+  const g = G;
+  g.t += dt; g.steps++;
+  if (g.seasons){ const si = Math.floor(g.t/SEASON_LEN); if (si !== g.seasonIdx){ g.seasonIdx = si; onSeason(); } }
+  const S = g.S = season();
+  if (!g.rain.on && g.t >= g.rain.next){
+    if (S.rain > 0){ g.rain.on = true; g.rain.end = g.t+18; toast('Regen setzt ein. Duftspuren werden weggewaschen.','rain'); }
+    else g.rain.next = g.t+30;
+  }
+  if (g.rain.on && g.t >= g.rain.end){
+    g.rain.on = false; g.rain.next = g.t + g.cfg.rainEvery*(.6+rnd()*.8)/Math.max(.3,S.rain);
+    toast('Der Regen hört auf.','rain');
+  }
+  if (g.steps % 3 === 0){
+    for (const c of g.colonies){
+      const hl = g.rain.on ? 2.5 : 28*(1+.5*c.up.scent);
+      const k = Math.pow(.5, dt*3/hl);
+      for (const grid of [c.homeP, c.foodP]){
+        for (let i=0;i<grid.length;i++){ const v = grid[i]; if (v){ const nv = v*k; grid[i] = nv < .004 ? 0 : nv; } }
+      }
+    }
+  }
+  if (g.t >= g.nextFood){
+    g.nextFood = g.t + (16+rnd()*10)/Math.max(.5,S.food || 1)/TUNE.foodRate;
+    if (S.food > 0 && g.foods.filter(f => !f.regen).length < Math.round(g.W*g.H/200000)+8){
+      const p = findFree(rnd, 40, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 160));
+      const kinds = S.i === 2 && g.seasons ? ['berry','berry','crumb','leaf'] : ['sugar','crumb','berry','leaf'];
+      if (p) makeFood(p.x,p.y, kinds[(rnd()*4)|0]);
+    }
+  }
+  if (g.spidersOn && !S.winter && g.t >= g.nextSpider){
+    g.nextSpider = g.t+100+rnd()*80;
+    if (g.spiders.length < (g.W > 3000 ? 2 : 1)){
+      const p = findFree(rnd, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 360));
+      if (p){ g.spiders.push({x:p.x,y:p.y,a:rnd()*6,hp:TUNE.spiderHp,maxHp:TUNE.spiderHp,cd:0,ph:0,lastBy:null}); toast('Eine Wolfsspinne jagt im Revier. Soldatinnen können sie erlegen.','danger'); }
+    }
+  }
+  if (!S.winter) for (const f of g.foods) if (f.regen && f.amount < f.max) f.amount = Math.min(f.max, f.amount+f.regen*dt);
+
+  buildHash();
+  for (const c of g.colonies){
+    if (!c.alive) continue;
+    colonyStep(c,dt);
+    for (const a of c.ants) if (!a.dead) antStep(a,dt);
+  }
+  for (const s of g.spiders) spiderStep(s,dt);
+  eventsStep(dt); fxStep(dt);
+  for (const c of g.colonies) if (c.ants.some(a => a.dead)) c.ants = c.ants.filter(a => !a.dead);
+  if (g.spiders.some(s => s.hp <= 0)){
+    for (const s of g.spiders) if (s.hp <= 0){
+      makeFood(s.x,s.y,'carcass',240);
+      if (s.lastBy && s.lastBy.isPlayer) g.spiderKills++;
+      toast('Die Spinne ist erlegt. Ihr Kadaver ist ein Festmahl.','good');
+    }
+    g.spiders = g.spiders.filter(s => s.hp > 0);
+  }
+  g.foods = g.foods.filter(f => f.amount >= 1 || f.regen);
+  for (const f of g.foods) if (!f.regen) f.r = 4+Math.sqrt(Math.max(f.amount,1))*.8;
+
+  if (!g.demo && g.steps % 8 === 0){
+    for (const a of g.colonies[0].ants) reveal(a.x,a.y, a.type === 'scout' ? 4 : 2);
+  }
+  for (const c of g.colonies) if (c.alive && c.hp <= 0) killColony(c);
+  if (!g.over){
+    if (g.demo){ if (g.colonies.filter(c => c.alive).length <= 1) newGame({mode:'demo'}); }
+    else {
+      const p = g.colonies[0];
+      g.minHp = Math.min(g.minHp, p.hp/p.maxHp);
+      if (!p.alive) endGame(false);
+      else if (g.steps % 15 === 0){ checkGoals(); if (g.goalDone.length && g.goalDone.every(Boolean)) endGame(true); }
+    }
+  }
+}
+
+function onSeason(){
+  const g = G, S = season();
+  if (S.winter){
+    g.rain.on = false;
+    g.rain.next = g.t+SEASON_LEN+10;
+    if (g.spiders.length){ g.spiders = []; toast('Die Spinne verkriecht sich für den Winter.'); }
+    for (const c of g.colonies) if (c.ai) c.rally = null;
+    toast('Der Winter beginnt. Draußen ist es kalt, das Volk zehrt von seinen Vorräten.','rain');
+  }
+  else if (S.i === 0) toast('Frühling. Die Brut schlüpft schneller, neues Futter wächst.','good');
+  else if (S.i === 1) toast('Sommer. Die Ameisen sind flink, Futter ist reichlich.','good');
+  else toast('Herbst. Fallobst liegt überall, aber der Winter naht. Lege Vorräte an.','rain');
+}
+
+function goalInfo(){
+  const g = G, c = g.colonies[0];
+  return g.goals.map((goal,i) => {
+    let cur = 0, tgt = goal.v || 1, label = '', time = false;
+    switch (goal.k){
+      case 'gather':   cur = c.st.gathered; label = 'Futter sammeln'; break;
+      case 'chambers': cur = c.chambers.filter((ch,j) => ch && ch.done && j > 0).length; label = 'Kammern im Bau'; break;
+      case 'pop':      cur = c.ants.length; label = 'Ameisen im Volk'; break;
+      case 'spider':   cur = g.spiderKills; label = 'Wolfsspinne erlegen'; break;
+      case 'conquer':  tgt = g.colonies.length-1; cur = g.colonies.slice(1).filter(o => !o.alive).length; label = 'Rivalen besiegen'; break;
+      case 'survive':  cur = g.t; label = 'Ein Jahr überstehen'; time = true; break;
+    }
+    const done = g.goalDone[i] || cur >= tgt;
+    return {label, cur:done ? tgt : cur, tgt, done, time};
+  });
+}
+function checkGoals(){ goalInfo().forEach((s,i) => { if (s.done) G.goalDone[i] = true; }); }
+
+function colonyStep(c,dt){
+  const g = G, S = g.S, n = c.n;
+  n.worker = n.soldier = n.scout = 0;
+  for (const a of c.ants) n[a.type]++;
+  if (c.queue.length){
+    c.hatchT += dt;
+    if (c.hatchT >= hatchTime(c,c.queue[0]) && c.ants.length < capOf(c)){
+      spawnAnt(c, c.queue.shift()); c.hatchT = 0; c.st.born++;
+    }
+  }
+  if (c.ants.length < 6 && c.queue.length === 0 && c.food < costOf(c,'worker')){
+    c.emerg = (c.emerg || 0) + dt;
+    if (c.emerg >= 12){
+      c.emerg = 0; spawnAnt(c,'worker'); c.st.born++;
+      if (c.isPlayer) toast('Die Königin zieht aus eigenen Reserven eine Arbeiterin auf.');
+    }
+  } else c.emerg = 0;
+  if (c.auto && c.queue.length === 0 && c.food >= costOf(c,'worker')+(S.winter ? 80 : 5) && c.ants.length < capOf(c)) enqueue(c,'worker');
+  if (c.digSlot >= 0){
+    const ch = c.chambers[c.digSlot];
+    ch.prog += dt*(1+Math.min(n.worker,20)*.12);
+    if (ch.prog >= CHAMBERS[ch.type].work){
+      ch.done = true; c.digSlot = -1;
+      if (ch.type === 'guard'){ c.maxHp = nestMax(c); c.hp = Math.min(c.maxHp, c.hp+400); }
+      if (c.isPlayer) toast(CHAMBERS[ch.type].n+' fertig gegraben.','good');
+    }
+  }
+  const fg = chCount(c,'fungus');
+  if (fg) addFood(c, .35*fg*M(c,'fungus')*dt);
+  if (S.winter && c.ants.length){
+    c.food -= c.ants.length*.015*M(c,'winter')*TUNE.winterCost*dt;
+    if (c.food < 0){
+      c.food = 0; c.starve += dt;
+      if (c.starve >= 2){
+        c.starve = 0;
+        const k = Math.max(1, Math.round(c.ants.length*.03));
+        for (let i=0;i<k;i++){ const a = c.ants[(rnd()*c.ants.length)|0]; if (!a.dead){ a.dead = true; c.st.lost++; } }
+        if (c.isPlayer && g.t-g.lastStarve > 15){ g.lastStarve = g.t; toast('Dein Volk hungert! Ameisen sterben, bis wieder Futter da ist.','danger'); }
+      }
+    } else c.starve = 0;
+  }
+  if (c.food > storeCap(c)) c.food = storeCap(c);
+  if (g.t - c.lastHit > 8) c.hp = Math.min(c.maxHp, c.hp+3*dt);
+  if (c.ai){ c.aiT -= dt; if (c.aiT <= 0){ c.aiT = 1; aiThink(c); } }
+}
+
+function enqueue(c,type){
+  const cost = costOf(c,type);
+  if (c.food < cost || c.queue.length >= 12) return false;
+  c.food -= cost; c.queue.push(type); return true;
+}
+function buyUp(c,k){
+  const u = UPS.find(u => u.k === k), l = c.up[k];
+  if (l >= 3) return false;
+  const cost = upCost(u,l);
+  if (c.food < cost) return false;
+  c.food -= cost; c.up[k]++;
+  if (k === 'armor') for (const a of c.ants){ const m = antMaxHp(c,a.type); a.hp *= m/a.maxHp; a.maxHp = m; }
+  return true;
+}
+function startDig(c,i,type){
+  if (c.digSlot >= 0 || !slotOpen(c,i)) return false;
+  const cost = chamberCost(c,type);
+  if (c.food < cost) return false;
+  c.food -= cost; c.chambers[i] = {type, done:false, prog:0}; c.digSlot = i;
+  return true;
+}
+function fillChamber(c,i){
+  const ch = c.chambers[i];
+  if (!ch || ch.type === 'queen') return false;
+  if (SLOTS.some((s,j) => s.p === i && c.chambers[j])) return false;
+  if (!ch.done){ c.digSlot = -1; c.chambers[i] = null; c.food = Math.min(storeCap(c), c.food+Math.round(chamberCost(c,ch.type)*.5)); }
+  else c.chambers[i] = null;
+  c.maxHp = nestMax(c); c.hp = Math.min(c.hp, c.maxHp);
+  return true;
+}
+
+function antStep(a,dt){
+  const c = a.c, T = TYPES[a.type], g = G;
+  a.age += dt;
+  if (a.age > a.life){ a.dead = true; if (a.carry) dropCrumb(a.x,a.y,a.carry); return; }
+  if (a.cd > 0) a.cd -= dt;
+  const spd = T.spd*(1+.12*c.up.legs)*M(c,'spd')*g.S.spd*(g.rain.on ? .75 : 1)*TUNE.antSpeed;
+  const dmg = T.dmg*(1+.35*c.up.jaw)*M(c,'dmg')*(a.type === 'worker' ? M(c,'wdmg') : 1);
+  if (a.type === 'soldier') soldierAI(a,dmg);
+  else {
+    if (a.cd <= 0){
+      const e = nearestEnemy(a,9);
+      if (e){ hit(a,e,dmg); a.cd = .7; }
+      else { const s = nearSpider(a,14); if (s){ hitSpider(a,s,dmg); a.cd = .7; } }
+    }
+    if (a.type === 'worker') workerAI(a); else scoutAI(a);
+  }
+  a.ph += spd*dt*.6;
+  move(a, spd*dt);
+}
+
+function deliver(a){
+  const c = a.c, g = G;
+  if (a.carry){
+    let amt = a.carry*(a.ck === 'leaf' ? M(c,'leaf') : a.ck === 'aphid' ? M(c,'aphid') : 1);
+    if (c.ai && !g.demo) amt *= c.lvl;
+    addFood(c,amt); c.st.gathered += amt; a.carry = 0; a.ck = null;
+  }
+  a.state = 0; a.str = 1; a.a += Math.PI;
+}
+
+function workerAI(a){
+  const c = a.c;
+  if (G.t-c.lastHit < 6 && Math.hypot(c.x-a.x,c.y-a.y) < 160){
+    const e = nearestEnemy(a,60);
+    if (e){ steerTo(a,e.x,e.y,.35); return; }
+  }
+  if (a.state === 0){
+    deposit(c.homeP,a,.9965);
+    const f = nearFood(a.x,a.y,34);
+    if (f){
+      steerTo(a,f.x,f.y,.35);
+      if (Math.hypot(f.x-a.x,f.y-a.y) < f.r+3){
+        const take = Math.min(f.amount, TYPES.worker.carry+c.up.crop);
+        if (take >= 1){ f.amount -= take; a.carry = take; a.ck = f.kind; a.state = 1; a.str = 1; a.a += Math.PI; }
+      }
+    } else if (!follow(a,c.foodP)) wander(a,.5);
+  } else {
+    deposit(c.foodP,a,.9965);
+    const d = Math.hypot(c.x-a.x,c.y-a.y);
+    if (d < 110) steerTo(a,c.x,c.y,.3);
+    else { if (!follow(a,c.homeP)) wander(a,.35); steerTo(a,c.x,c.y,.035); }
+    if (d < NEST_R) deliver(a);
+  }
+}
+
+function scoutAI(a){
+  const c = a.c;
+  if (a.state === 0){
+    deposit(c.homeP,a,.997);
+    const f = nearFood(a.x,a.y,70);
+    if (f && f.amount > 8){
+      steerTo(a,f.x,f.y,.3);
+      if (Math.hypot(f.x-a.x,f.y-a.y) < f.r+4){ a.state = 1; a.str = 1; a.a += Math.PI; }
+    } else {
+      wander(a,.45);
+      if (Math.hypot(c.x-a.x,c.y-a.y) < 220) steerTo(a, a.x*2-c.x, a.y*2-c.y, .03);
+    }
+  } else {
+    deposit(c.foodP,a,.9985);
+    follow(a,c.homeP);
+    steerTo(a,c.x,c.y,.12);
+    if (Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) deliver(a);
+  }
+}
+
+function soldierAI(a,dmg){
+  const c = a.c, g = G;
+  const e = nearestEnemy(a,70), s = nearSpider(a,80);
+  let t = e, td = e ? Math.hypot(e.x-a.x,e.y-a.y) : 1e9;
+  if (s){ const sd = Math.hypot(s.x-a.x,s.y-a.y); if (sd < td){ t = s; td = sd; } }
+  if (t){
+    steerTo(a,t.x,t.y,.4);
+    if (td < (t === s ? 16 : 10) && a.cd <= 0){
+      if (t === s) hitSpider(a,s,dmg); else hit(a,t,dmg);
+      a.cd = .6;
+    }
+    return;
+  }
+  for (const o of g.colonies){
+    if (o === c || !o.alive) continue;
+    const d = Math.hypot(o.x-a.x,o.y-a.y);
+    if (d < NEST_R+10){
+      steerTo(a,o.x,o.y,.3); wander(a,.6);
+      if (a.cd <= 0){
+        o.hp -= dmg*.4*TUNE.nestDmg; o.lastHit = g.t; a.cd = .6;
+        if (o.isPlayer && g.t-g.lastWarn > 12){ g.lastWarn = g.t; toast(c.name+' greifen deinen Bau an!','danger'); }
+      }
+      return;
+    }
+  }
+  if (c.rally){
+    const d = Math.hypot(c.rally.x-a.x,c.rally.y-a.y);
+    if (d > 30){ steerTo(a,c.rally.x,c.rally.y,.15); wander(a,.25); } else wander(a,.9);
+  } else {
+    if (Math.hypot(c.x-a.x,c.y-a.y) > 120) steerTo(a,c.x,c.y,.12);
+    wander(a,.45);
+  }
+}
+
+function spiderStep(s,dt){
+  const g = G;
+  if (s.cd > 0) s.cd -= dt;
+  if (s.eat > 0){ s.eat -= dt; return; }
+  const t = nearestEnemy({x:s.x,y:s.y,c:null},150,true);
+  let spd = 20;
+  if (t){
+    steerTo(s,t.x,t.y,.2); spd = 34;
+    if (Math.hypot(t.x-s.x,t.y-s.y) < 16 && s.cd <= 0){
+      t.hp -= TUNE.spiderBite; s.cd = 1.1; fxHit(t.x,t.y,'#e0573f');
+      if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; s.eat = 3; if (t.carry) dropCrumb(t.x,t.y,t.carry); }
+    }
+  } else wander(s,.3);
+  for (const c of g.colonies){ if (c.alive && Math.hypot(c.x-s.x,c.y-s.y) < 90) steerTo(s, s.x*2-c.x, s.y*2-c.y, .15); }
+  s.ph += spd*dt*.25;
+  move(s, spd*dt);
+}
+
+function killColony(c){
+  const g = G;
+  c.alive = false; c.hp = 0;
+  for (const a of c.ants) a.dead = true;
+  c.ants = []; c.queue = []; c.rally = null;
+  makeFood(c.x+30, c.y, 'carcass', Math.round(150+c.food*.5));
+  for (const o of g.colonies) if (o.rally && o.rally.col === c) o.rally = null;
+  if (!c.isPlayer) toast('Die Königin der '+c.name+' ist gefallen.','good');
+}
+
+function aiThink(c){
+  const g = G, S = g.S;
+  const n = {...c.n};
+  for (const q of c.queue) n[q]++;
+  const pop = c.ants.length + c.queue.length;
+  const reserve = S.winter ? 60 : (S.i === 2 && g.seasons ? 40 : 0);
+  if (c.digSlot < 0 && !c.plan){
+    if (pop >= capOf(c)-6) c.plan = 'brood';
+    else if (c.food >= storeCap(c)*.75) c.plan = 'store';
+    else if (g.t > 120 && chCount(c,'fungus') < 2 && rnd() < .03) c.plan = 'fungus';
+    else if (g.t > 240 && chCount(c,'guard') < 1 && rnd() < .02) c.plan = 'guard';
+  }
+  if (c.plan){
+    const i = c.chambers.findIndex((ch,j) => slotOpen(c,j));
+    if (i < 0 || c.digSlot >= 0) c.plan = null;
+    else if (startDig(c,i,c.plan)) c.plan = null;
+  }
+  const saving = c.plan && g.t-c.lastHit >= 5 && n.worker >= 8;
+  if (!saving && c.queue.length < 2 && pop < capOf(c)){
+    let type = 'worker';
+    if (n.scout < 2) type = 'scout';
+    else if (n.soldier < pop*c.sold || g.t-c.lastHit < 5) type = 'soldier';
+    if (c.food >= costOf(c,type)+reserve) enqueue(c,type);
+  }
+  if (c.food > 140+reserve && rnd() < .3){
+    const opts = UPS.filter(u => c.up[u.k] < 3 && upCost(u,c.up[u.k]) <= c.food-60);
+    if (opts.length) buyUp(c, opts[(rnd()*opts.length)|0].k);
+  }
+  if (c.rally && (n.soldier < 4 || (c.rally.col && !c.rally.col.alive) || g.t-c.lastHit < 3 || S.winter)) c.rally = null;
+  if (!c.rally && !S.winter && n.soldier >= c.attackAt && g.t > (g.demo ? 60 : c.grace) && rnd() < .25){
+    const others = g.colonies.filter(o => o !== c && o.alive);
+    if (!others.length) return;
+    let tgt = others.sort((p,q) => Math.hypot(p.x-c.x,p.y-c.y)-Math.hypot(q.x-c.x,q.y-c.y))[0];
+    const pl = others.find(o => o.isPlayer);
+    if (pl && rnd() < .55) tgt = pl;
+    c.rally = {x:tgt.x, y:tgt.y, col:tgt};
+    if (tgt.isPlayer) toast(c.name+' sammeln Soldatinnen für einen Angriff auf dich.','danger');
+  }
+}
+
+// ---------- rendering: surface ----------
+const $ = id => document.getElementById(id);
+const cv = $('world'), ctx = cv.getContext('2d');
+const mini = $('mini'), mctx = mini.getContext('2d');

@@ -1,0 +1,315 @@
+function updateHud(force){
+  const g = G; if (!g) return;
+  const c = g.colonies[0], S = season();
+  const n = {worker:0,soldier:0,scout:0}; for (const a of c.ants) n[a.type]++;
+  const cap = storeCap(c);
+  $('sFood').textContent = Math.floor(c.food)+' / '+cap;
+  $('sFood').classList.toggle('full', c.food >= cap-1);
+  $('sPop').textContent = c.ants.length+' / '+capOf(c);
+  $('sCaste').textContent = n.worker+' · '+n.soldier+' · '+n.scout;
+  const q = $('sQueen'); q.firstElementChild.style.width = Math.max(0,c.hp/c.maxHp*100)+'%'; q.classList.toggle('low', c.hp/c.maxHp < .35);
+  $('sTime').textContent = fmtT(g.t);
+  $('sYear').textContent = g.seasons ? 'Jahr '+(Math.floor(g.t/(SEASON_LEN*4))+1) : 'Wetter';
+  $('sSeason').textContent = g.seasons ? S.n+(g.rain.on ? ' · Regen' : '') : (g.rain.on ? 'Regen' : 'Trocken');
+  $('sSeason').style.color = S.winter ? '#cfe0f2' : g.rain.on ? 'var(--rain)' : '';
+  $('sSeasonBar').hidden = !g.seasons;
+  $('sSeasonBar').firstElementChild.style.width = ((g.t % SEASON_LEN)/SEASON_LEN*100)+'%';
+  document.querySelectorAll('.brood').forEach(b => {
+    const t = b.dataset.b, cost = costOf(c,t);
+    b.disabled = g.demo || c.food < cost || !c.alive;
+    b.querySelector('small').textContent = cost+' Futter';
+    const k = c.queue.filter(x => x === t).length;
+    b.querySelector('.q').textContent = k ? k : '';
+  });
+  const affordable = UPS.filter(u => c.up[u.k] < 3 && upCost(u,c.up[u.k]) <= c.food).length;
+  $('resHint').textContent = affordable ? affordable+' bezahlbar' : 'Anpassungen';
+  if (!g.demo){
+    $('goalsTitle').textContent = g.cfg.title || 'Ziele';
+    const html = goalInfo().map(s => `<li class="${s.done?'done':''}"><span>${s.done?'✓ ':''}${s.label}</span><span>${s.time ? fmtT(s.cur)+' / '+fmtT(s.tgt) : Math.floor(s.cur)+' / '+s.tgt}</span></li>`).join('');
+    if ($('goalsList').innerHTML !== html) $('goalsList').innerHTML = html;
+  }
+  if (modal === 'sheet' || force) renderUps();
+  if (modal === 'csheet') renderChamberSheet();
+}
+function renderUps(){
+  const c = G.colonies[0];
+  $('rFood').textContent = Math.floor(c.food);
+  const html = UPS.map(u => {
+    const l = c.up[u.k], cost = upCost(u,l), max = l >= 3;
+    return `<div class="up"><h3>${u.n}</h3><p>${u.d}</p>
+      <div class="pips">${[0,1,2].map(i => `<i class="${i<l?'on':''}"></i>`).join('')}</div>
+      <button data-u="${u.k}" ${max||c.food<cost?'disabled':''}>${max ? 'Voll entwickelt' : 'Erforschen · '+cost+' Futter'}</button></div>`;
+  }).join('');
+  if ($('ups').innerHTML !== html) $('ups').innerHTML = html;
+}
+$('ups').addEventListener('click', e => {
+  const b = e.target.closest('button[data-u]'); if (!b) return;
+  const u = UPS.find(u => u.k === b.dataset.u);
+  if (buyUp(G.colonies[0], b.dataset.u)){ toast(u.n+' erforscht.','good'); updateHud(true); }
+});
+let cSel = -1;
+function openChamber(i){ cSel = i; openModal('csheet'); renderChamberSheet(); }
+function renderChamberSheet(){
+  const c = G.colonies[0], ch = c.chambers[cSel];
+  let title, sub, html;
+  if (!ch){
+    title = 'Neue Kammer';
+    sub = c.digSlot >= 0 ? 'Deine Arbeiterinnen graben gerade an einer anderen Kammer. Warte, bis sie fertig ist.' : 'Je mehr Arbeiterinnen du hast, desto schneller wird gegraben. Vorrat: '+Math.floor(c.food)+' Futter.';
+    html = BUILDABLE.map(t => {
+      const d = CHAMBERS[t], cost = chamberCost(c,t), have = chCount(c,t);
+      return `<div class="up"><h3>${d.n}</h3><p>${d.d}</p><p style="flex:0">Vorhanden: ${have}</p>
+        <button data-dig="${t}" ${c.digSlot>=0||c.food<cost?'disabled':''}>Graben · ${cost} Futter</button></div>`;
+    }).join('');
+  } else {
+    const d = CHAMBERS[ch.type];
+    title = d.n;
+    if (!ch.done){
+      sub = 'Wird gegraben: '+Math.floor(ch.prog/d.work*100)+' %. Abbrechen erstattet die Hälfte der Kosten.';
+      html = `<div class="up"><p>${d.d}</p><button class="danger-btn" data-fill>Graben abbrechen</button></div>`;
+    } else {
+      sub = d.d;
+      const locked = SLOTS.some((s,j) => s.p === cSel && c.chambers[j]);
+      html = ch.type === 'queen' ? '' : `<div class="up"><p>${locked ? 'Diese Kammer verbindet tiefere Kammern und kann nicht zugeschüttet werden.' : 'Zuschütten macht den Platz wieder frei. Es gibt keine Erstattung.'}</p>
+        <button class="danger-btn" data-fill ${locked?'disabled':''}>Zuschütten</button></div>`;
+    }
+  }
+  $('cTitle').textContent = title; $('cSub').textContent = sub;
+  if ($('cBody').innerHTML !== html) $('cBody').innerHTML = html;
+}
+$('cBody').addEventListener('click', e => {
+  const c = G.colonies[0];
+  const dig = e.target.closest('button[data-dig]');
+  if (dig){ if (startDig(c, cSel, dig.dataset.dig)){ toast(CHAMBERS[dig.dataset.dig].n+' wird gegraben.'); closeModal(); } return; }
+  if (e.target.closest('button[data-fill]')){ if (fillChamber(c, cSel)) closeModal(); }
+});
+function toast(msg,kind){
+  if (!G || G.demo) return;
+  const el = document.createElement('div');
+  el.className = 'toast '+(kind||''); el.textContent = msg;
+  const box = $('toasts'); box.appendChild(el);
+  while (box.children.length > 4) box.firstChild.remove();
+  setTimeout(() => el.remove(), 4200);
+}
+const HINTS = {
+  pan:'Ziehen bewegt die Karte, zwei Finger oder Mausrad zoomen. Tippe auf die Übersichtskarte, um zu springen.',
+  trail:'Zeichne eine Duftspur vom Bau zum Futter. Suchende Arbeiterinnen folgen ihr.',
+  erase:'Wische über Spuren, um sie zu löschen. Das trifft auch die Spuren der Rivalen.',
+  flag:'Tippe, um die Kampffahne zu setzen. Tippe auf deinen Bau, um die Soldatinnen zurückzurufen.',
+  under:'Tippe auf eine freie Stelle (+), um eine Kammer zu graben, oder auf eine Kammer für Details.',
+};
+function setTool(t){
+  tool = t;
+  document.querySelectorAll('.tool').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+  $('hint').textContent = view === 'under' ? HINTS.under : HINTS[t];
+}
+function setView(v){
+  view = v;
+  $('btnView').setAttribute('aria-pressed', String(v === 'under'));
+  $('btnView').querySelector('b').textContent = v === 'under' ? 'Oberfläche' : 'Bau';
+  $('mini').hidden = v === 'under';
+  document.querySelectorAll('.tool').forEach(b => b.disabled = v === 'under');
+  $('hint').textContent = v === 'under' ? HINTS.under : HINTS[tool];
+}
+function setSpeed(s){
+  speed = s;
+  document.querySelectorAll('#speed button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === s)));
+}
+function openModal(id){ if (modal) $(modal).hidden = true; modal = id; $(id).hidden = false; }
+function closeModal(){ if (modal) $(modal).hidden = true; modal = null; }
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+
+// ---------- input ----------
+const pts = new Map();
+let gesture = 'none', pinch = null, lastW = null, moved = 0;
+const toWorld = (sx,sy) => ({x:cam.x+sx/cam.z, y:cam.y+sy/cam.z});
+function local(e){ const r = cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+
+cv.addEventListener('pointerdown', e => {
+  if (!G) return;
+  cv.setPointerCapture(e.pointerId);
+  const p = local(e); pts.set(e.pointerId,p);
+  if (view === 'under'){ gesture = 'utap'; moved = 0; return; }
+  if (pts.size === 2){
+    const [a,b] = [...pts.values()];
+    pinch = {d:Math.hypot(a.x-b.x,a.y-b.y), z:cam.z, w:toWorld((a.x+b.x)/2,(a.y+b.y)/2)};
+    gesture = 'pinch'; return;
+  }
+  if (pts.size > 2) return;
+  moved = 0; lastW = toWorld(p.x,p.y);
+  const playing = !G.demo && G.colonies[0].alive;
+  if (!playing || tool === 'pan') gesture = 'pan';
+  else if (tool === 'trail' || tool === 'erase'){ gesture = 'paint'; paint(lastW,lastW); }
+  else gesture = 'tap';
+});
+cv.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const prev = pts.get(e.pointerId), p = local(e); pts.set(e.pointerId,p);
+  moved += Math.hypot(p.x-prev.x,p.y-prev.y);
+  if (gesture === 'utap') return;
+  if (gesture === 'pinch' && pts.size >= 2){
+    const [a,b] = [...pts.values()];
+    const d = Math.hypot(a.x-b.x,a.y-b.y), mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
+    cam.z = pinch.z*d/Math.max(1,pinch.d); clampCam();
+    cam.x = pinch.w.x - mx/cam.z; cam.y = pinch.w.y - my/cam.z; clampCam();
+    return;
+  }
+  if (gesture === 'tap' && moved > 12) gesture = 'pan';
+  if (gesture === 'pan'){ cam.x -= (p.x-prev.x)/cam.z; cam.y -= (p.y-prev.y)/cam.z; clampCam(); }
+  else if (gesture === 'paint'){ const w = toWorld(p.x,p.y); paint(lastW,w); lastW = w; }
+});
+function endPointer(e){
+  if (!pts.has(e.pointerId)) return;
+  const p = pts.get(e.pointerId);
+  pts.delete(e.pointerId);
+  if (gesture === 'utap' && moved < 14 && !G.demo) underTap(p.x,p.y);
+  if (gesture === 'tap' && pts.size === 0) tapAt(toWorld(p.x,p.y));
+  if (pts.size === 0 || gesture === 'pinch') gesture = 'none';
+}
+cv.addEventListener('pointerup', endPointer);
+cv.addEventListener('pointercancel', endPointer);
+cv.addEventListener('wheel', e => {
+  if (!G || view === 'under') return; e.preventDefault();
+  const p = local(e), w = toWorld(p.x,p.y);
+  cam.z *= Math.exp(-e.deltaY*.0015); clampCam();
+  cam.x = w.x - p.x/cam.z; cam.y = w.y - p.y/cam.z; clampCam();
+}, {passive:false});
+
+function paint(a,b){
+  const g = G, c = g.colonies[0];
+  const d = Math.hypot(b.x-a.x,b.y-a.y), n = Math.max(1, Math.ceil(d/4));
+  for (let i=0;i<=n;i++){
+    const x = a.x+(b.x-a.x)*i/n, y = a.y+(b.y-a.y)*i/n;
+    const cx = (x/CELL)|0, cy = (y/CELL)|0, r = tool === 'erase' ? 3 : 1;
+    for (let gy=cy-r; gy<=cy+r; gy++) for (let gx=cx-r; gx<=cx+r; gx++){
+      if (gx<0||gy<0||gx>=g.GW||gy>=g.GH) continue;
+      const k = gy*g.GW+gx;
+      if (tool === 'erase'){ for (const o of g.colonies){ o.foodP[k] = 0; o.homeP[k] = 0; } }
+      else if (!g.obst[k]) c.foodP[k] = Math.max(c.foodP[k], .9);
+    }
+  }
+}
+function tapAt(w){
+  const c = G.colonies[0];
+  if (tool !== 'flag') return;
+  if (Math.hypot(w.x-c.x,w.y-c.y) < 45){ c.rally = null; toast('Soldatinnen kehren zum Bau zurück.'); }
+  else if (!blocked(w.x,w.y)){ c.rally = {x:w.x,y:w.y,col:null}; toast('Kampffahne gesetzt. Soldatinnen marschieren los.'); }
+}
+mini.addEventListener('pointerdown', e => {
+  if (!G) return;
+  const jump = ev => { const r = mini.getBoundingClientRect();
+    cam.x = (ev.clientX-r.left)/r.width*G.W - VW/cam.z/2; cam.y = (ev.clientY-r.top)/r.height*G.H - VH/cam.z/2; clampCam(); };
+  jump(e); mini.setPointerCapture(e.pointerId);
+  const mv = ev => jump(ev), up = () => { mini.removeEventListener('pointermove',mv); mini.removeEventListener('pointerup',up); };
+  mini.addEventListener('pointermove',mv); mini.addEventListener('pointerup',up);
+});
+
+// ---------- UI wiring ----------
+document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => setTool(b.dataset.t)));
+document.querySelectorAll('#speed button').forEach(b => b.addEventListener('click', () => setSpeed(+b.dataset.s)));
+document.querySelectorAll('.brood').forEach(b => b.addEventListener('click', () => { if (enqueue(G.colonies[0], b.dataset.b)) updateHud(); }));
+$('btnAuto').addEventListener('click', () => { const c = G.colonies[0]; c.auto = !c.auto; $('btnAuto').setAttribute('aria-pressed', String(c.auto)); });
+$('btnPher').addEventListener('click', () => { showPher = !showPher; $('btnPher').setAttribute('aria-pressed', String(showPher)); });
+$('btnResearch').addEventListener('click', () => { if (G && !G.demo){ openModal('sheet'); renderUps(); } });
+$('btnView').addEventListener('click', () => { if (G && !G.demo) setView(view === 'under' ? 'surface' : 'under'); });
+$('btnMenuTop').addEventListener('click', toMenu);
+
+function saveSettings(){ store.set('ameisenreich.settings', settings); }
+function bindSeg(id,key){
+  document.querySelectorAll('#'+id+' button').forEach(b => b.addEventListener('click', () => {
+    settings[key] = b.dataset.v; saveSettings(); syncMenu();
+  }));
+}
+bindSeg('optDiff','diff'); bindSeg('optSize','size'); bindSeg('optSeasons','seasons'); bindSeg('modeTabs','mode');
+const GOAL_TXT = {gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:() => 'Alle rivalen Königinnen besiegen', survive:() => 'Ein ganzes Jahr überstehen'};
+function syncMenu(){
+  for (const [id,key] of [['optDiff','diff'],['optSize','size'],['optSeasons','seasons'],['modeTabs','mode']])
+    document.querySelectorAll('#'+id+' button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === settings[key])));
+  $('tabCampaign').hidden = settings.mode !== 'campaign';
+  $('tabFree').hidden = settings.mode !== 'free';
+  $('speciesList').innerHTML = SP_KEYS.map(k => { const s = SPECIES[k];
+    return `<button class="sp" data-sp="${k}" aria-pressed="${settings.species === k}"><b>${s.n}</b><i>${s.latin}</i><small>${s.d}</small></button>`; }).join('');
+  $('spDesc').textContent = SPECIES[settings.species].d;
+  if (!(settings.level <= progress.unlocked)) settings.level = progress.unlocked;
+  $('levelList').innerHTML = LEVELS.map((L,i) => { const st = progress.stars[i] || 0, locked = i > progress.unlocked;
+    return `<button class="lv" data-lv="${i}" aria-pressed="${settings.level === i}" ${locked?'disabled':''}><span class="num">${i+1}</span><span class="nm">${L.n}</span><span class="st">${locked ? 'gesperrt' : '★'.repeat(st)+'☆'.repeat(3-st)}</span></button>`; }).join('');
+  const L = LEVELS[settings.level];
+  $('levelBrief').innerHTML = `<h3>${settings.level+1} · ${L.n}</h3><p>${L.story}</p><ul>${L.goals.map(g => '<li>'+GOAL_TXT[g.k](g)+'</li>').join('')}
+    ${L.rivals.length ? '<li>Rivalen: '+L.rivals.map(r => SPECIES[r.sp].n+'n').join(', ')+'</li>' : ''}${L.seasons ? '<li>Mit Jahreszeiten und Winter</li>' : ''}<li>Drei Sterne: Sieg unter ${fmtT(L.par)}, Königin nie unter 50 %</li></ul>`;
+  const best = store.get('ameisenreich.best.'+settings.diff+'.'+settings.size);
+  $('best').textContent = best ? 'Schnellster Sieg mit diesen Regeln: '+fmtT(best) : '';
+  const sv = store.get(SAVE_KEY);
+  $('btnContinue').hidden = !sv;
+  if (sv) $('contInfo').textContent = sv.label+' · '+fmtT(sv.t);
+}
+$('speciesList').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b){ settings.species = b.dataset.sp; saveSettings(); syncMenu(); } });
+$('levelList').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b && !b.disabled){ settings.level = +b.dataset.lv; saveSettings(); syncMenu(); } });
+
+function begin(opts){
+  $('menu').hidden = true; $('end').hidden = true; closeModal();
+  newGame(opts);
+  setSpeed(1); setTool('pan');
+  $('btnAuto').setAttribute('aria-pressed','false');
+  toast(opts.mode === 'campaign' ? LEVELS[opts.level].tip : 'Dein Volk erwacht. Suche Futter und baue die Kolonie aus.','good');
+  saveGame();
+}
+$('btnStart').addEventListener('click', () => begin({mode:'free', diff:settings.diff, size:settings.size, seasons:settings.seasons, species:settings.species}));
+$('btnLevel').addEventListener('click', () => begin({mode:'campaign', level:settings.level, species:settings.species}));
+$('btnContinue').addEventListener('click', () => {
+  if (loadGame()){ $('menu').hidden = true; setSpeed(1); setTool('pan'); toast('Spielstand geladen.','good'); }
+  else syncMenu();
+});
+let endAction = null;
+$('btnAgain').addEventListener('click', () => endAction && endAction());
+$('btnMenu').addEventListener('click', () => { $('end').hidden = true; showMenu(); });
+function showMenu(){ $('menu').hidden = false; closeModal(); newGame({mode:'demo'}); setSpeed(1); syncMenu(); }
+function toMenu(){ saveGame(); showMenu(); }
+
+function endGame(won){
+  const g = G; g.over = true;
+  store.del(SAVE_KEY);
+  const c = g.colonies[0], o = g.opts, camp = o.mode === 'campaign';
+  let stars = 0, record = false;
+  if (won){
+    stars = 1 + (camp && g.t <= LEVELS[o.level].par ? 1 : 0) + (g.minHp >= .5 ? 1 : 0);
+    if (camp){
+      progress.stars[o.level] = Math.max(progress.stars[o.level] || 0, stars);
+      progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length-1, o.level+1));
+      store.set(PROG_KEY, progress);
+    } else {
+      const k = 'ameisenreich.best.'+o.diff+'.'+o.size, v = store.get(k);
+      if (!v || g.t < v){ store.set(k, Math.floor(g.t)); record = true; }
+    }
+  }
+  const last = camp && o.level >= LEVELS.length-1;
+  $('endTitle').textContent = won ? (camp ? (last ? 'Der Waldboden gehört dir' : 'Level geschafft') : 'Das Revier gehört dir') : 'Deine Königin ist gefallen';
+  $('endSub').textContent = won
+    ? (camp ? (last ? 'Du hast die Kampagne abgeschlossen.' : 'Level '+(o.level+2)+' ist freigeschaltet.') : 'Alle rivalen Königinnen sind besiegt'+(record ? '. Neuer Bestwert!' : '.'))
+    : 'Die Rivalen haben deinen Bau eingenommen.';
+  $('endStars').innerHTML = won && camp ? '★'.repeat(stars)+'<span>'+'★'.repeat(3-stars)+'</span>' : '';
+  const ups = Object.values(c.up).reduce((s,v) => s+v, 0);
+  $('endStats').innerHTML = [
+    ['Spielzeit', fmtT(g.t)], ['Futter gesammelt', Math.floor(c.st.gathered)], ['Ameisen geschlüpft', c.st.born],
+    ['Gegner besiegt', c.st.kills], ['Eigene Verluste', c.st.lost], ['Kammern', c.chambers.filter(Boolean).length+' / '+SLOTS.length], ['Forschungsstufen', ups+' / 18'],
+  ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  if (won && camp && !last){ $('btnAgain').textContent = 'Nächstes Level'; endAction = () => { settings.level = o.level+1; saveSettings(); begin({mode:'campaign', level:o.level+1, species:o.species}); }; }
+  else { $('btnAgain').textContent = camp ? 'Level wiederholen' : 'Neue Kolonie, gleiche Regeln'; endAction = () => begin({...o, seed:undefined}); }
+  setTimeout(() => { $('end').hidden = false; }, 900);
+}
+
+document.addEventListener('keydown', e => {
+  if (!G || G.demo) return;
+  const k = e.key.toLowerCase();
+  if (k === ' '){ e.preventDefault(); setSpeed(speed ? 0 : 1); }
+  else if (k === '1' || k === '2' || k === '3') setSpeed(+k);
+  else if (k === 'a') enqueue(G.colonies[0],'worker');
+  else if (k === 's') enqueue(G.colonies[0],'soldier');
+  else if (k === 'd') enqueue(G.colonies[0],'scout');
+  else if (k === 'f'){ if (modal === 'sheet') closeModal(); else { openModal('sheet'); renderUps(); } }
+  else if (k === 'b') setView(view === 'under' ? 'surface' : 'under');
+  else if (k === 'escape') closeModal();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
+window.addEventListener('pagehide', saveGame);
+setInterval(saveGame, 20000);
+
+// ---------- loop ----------

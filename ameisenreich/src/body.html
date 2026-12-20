@@ -1,0 +1,123 @@
+
+<div id="app">
+  <header id="top">
+    <span class="brand">Ameisenreich</span>
+    <div class="stat"><small>Futter</small><b id="sFood">0</b></div>
+    <div class="stat"><small>Volk</small><b id="sPop">0</b></div>
+    <div class="stat opt-m"><small>Kaste A · S · K</small><b id="sCaste">0 · 0 · 0</b></div>
+    <div class="stat"><small>Königin</small><div class="qbar" id="sQueen"><i></i></div></div>
+    <div class="stat"><small id="sYear">Jahr 1</small><b id="sSeason">Frühling</b><div class="sbar" id="sSeasonBar"><i></i></div></div>
+    <div class="stat opt-m"><small>Zeit</small><b id="sTime">0:00</b></div>
+    <span class="spacer"></span>
+    <div class="seg" id="speed" role="group" aria-label="Spielgeschwindigkeit">
+      <button data-s="0" aria-pressed="false" title="Pause (Leertaste)">II</button>
+      <button data-s="1" aria-pressed="true">1×</button>
+      <button data-s="2" aria-pressed="false">2×</button>
+      <button data-s="3" aria-pressed="false">3×</button>
+    </div>
+    <button class="mbtn" id="btnMenuTop" title="Spiel speichern und zum Menü">Menü</button>
+  </header>
+
+  <main id="stage">
+    <canvas id="world"></canvas>
+    <canvas id="mini" width="180" height="120" aria-label="Übersichtskarte"></canvas>
+    <div id="toasts"></div>
+    <div id="goals" hidden><h4 id="goalsTitle">Ziele</h4><ul id="goalsList"></ul></div>
+    <div id="hint"></div>
+
+    <div class="overlay" id="menu">
+      <div class="card menu">
+        <h1>Ameisenreich</h1>
+        <p class="tag">Führe dein Volk vom ersten Krümel bis zur Herrschaft über den Waldboden. Lenke Duftspuren, grabe Kammern, überstehe den Winter und stürze die Königinnen der Rivalen.</p>
+        <button class="go cont" id="btnContinue" hidden>Fortsetzen<small id="contInfo"></small></button>
+        <p class="lbl">Deine Ameisenart</p>
+        <div class="species" id="speciesList"></div>
+        <p id="spDesc"></p>
+        <div class="seg tabs" id="modeTabs">
+          <button data-v="campaign" aria-pressed="true">Kampagne</button>
+          <button data-v="free" aria-pressed="false">Freies Spiel</button>
+        </div>
+        <section id="tabCampaign">
+          <div class="levels" id="levelList"></div>
+          <div class="brief" id="levelBrief"></div>
+          <button class="go" id="btnLevel">Level starten</button>
+        </section>
+        <section id="tabFree" hidden>
+          <div class="opt"><span>Rivalen</span>
+            <div class="seg" id="optDiff">
+              <button data-v="easy" aria-pressed="false">Leicht · 1</button>
+              <button data-v="normal" aria-pressed="true">Normal · 2</button>
+              <button data-v="hard" aria-pressed="false">Schwer · 3</button>
+            </div>
+          </div>
+          <div class="opt"><span>Revier</span>
+            <div class="seg" id="optSize">
+              <button data-v="small" aria-pressed="false">Klein</button>
+              <button data-v="medium" aria-pressed="true">Mittel</button>
+              <button data-v="large" aria-pressed="false">Groß</button>
+            </div>
+          </div>
+          <div class="opt"><span>Jahreszeiten</span>
+            <div class="seg" id="optSeasons">
+              <button data-v="on" aria-pressed="true">Mit Winter</button>
+              <button data-v="off" aria-pressed="false">Ewiger Sommer</button>
+            </div>
+          </div>
+          <button class="go" id="btnStart">Kolonie gründen</button>
+          <div class="best" id="best"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="overlay" id="sheet" hidden>
+      <div class="card sheet" style="max-width:760px">
+        <h2>Forschung</h2>
+        <p class="sub">Anpassungen gelten für das ganze Volk. Das Spiel pausiert, solange dieses Fenster offen ist. Vorrat: <b id="rFood">0</b> Futter</p>
+        <div class="ups" id="ups"></div>
+        <button class="go ghost" data-close>Zurück</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="csheet" hidden>
+      <div class="card sheet" style="max-width:760px">
+        <h2 id="cTitle">Kammer</h2>
+        <p class="sub" id="cSub"></p>
+        <div class="ups" id="cBody"></div>
+        <button class="go ghost" data-close>Zurück</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="end" hidden>
+      <div class="card end">
+        <h2 id="endTitle">Sieg</h2>
+        <p class="sub" id="endSub" style="color:var(--muted);margin:0"></p>
+        <div class="stars" id="endStars"></div>
+        <table id="endStats"></table>
+        <button class="go" id="btnAgain">Nochmal</button>
+        <button class="go ghost" id="btnMenu">Hauptmenü</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="bar">
+    <div class="group" id="tools" role="group" aria-label="Werkzeug">
+      <span class="glabel">Werkzeug</span>
+      <button class="tool" data-t="pan" aria-pressed="true"><b>Bewegen</b><small>Karte ziehen</small></button>
+      <button class="tool" data-t="trail" aria-pressed="false"><b>Spur</b><small>Duft legen</small></button>
+      <button class="tool" data-t="erase" aria-pressed="false"><b>Verwischen</b><small>Spuren löschen</small></button>
+      <button class="tool" data-t="flag" aria-pressed="false"><b>Fahne</b><small>Soldatinnen</small></button>
+    </div>
+    <div class="group">
+      <span class="glabel">Brut</span>
+      <button class="brood" data-b="worker"><b>Arbeiterin</b><small>10 Futter</small><span class="q"></span></button>
+      <button class="brood" data-b="soldier"><b>Soldatin</b><small>28 Futter</small><span class="q"></span></button>
+      <button class="brood" data-b="scout"><b>Späherin</b><small>16 Futter</small><span class="q"></span></button>
+    </div>
+    <div class="group">
+      <button class="act" id="btnView" aria-pressed="false"><b>Bau</b><small>Kammern graben</small></button>
+      <button class="act" id="btnResearch"><b>Forschung</b><small id="resHint">6 Zweige</small></button>
+      <button class="act" id="btnAuto" aria-pressed="false"><b>Auto-Brut</b><small>Arbeiterinnen</small></button>
+      <button class="act" id="btnPher" aria-pressed="true"><b>Duft</b><small>anzeigen</small></button>
+    </div>
+  </footer>
+</div>

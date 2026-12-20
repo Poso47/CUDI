@@ -1,0 +1,26 @@
+let last = performance.now(), acc = 0, fpsAcc = 0, fpsN = 0;
+function frame(t){
+  const dt = Math.min(.1, (t-last)/1000); last = t;
+  try {
+    const t0 = performance.now();
+    if (G && !G.over && !modal && speed > 0){
+      acc += dt*speed; let n = 0;
+      while (acc >= STEP && n < 10){ step(STEP); acc -= STEP; n++; }
+      if (n === 10) acc = 0;
+      if (n) DBG.simMs = DBG.simMs*.9 + (performance.now()-t0)/n*.1;
+    }
+    const t1 = performance.now();
+    frameN++;
+    if (G && view === 'under') renderUnder(); else render();
+    DBG.renMs = DBG.renMs*.9 + (performance.now()-t1)*.1;
+    if (G && view === 'surface' && frameN % 8 === 0) renderMini();
+    if (frameN % 10 === 0) updateHud();
+    fpsAcc += dt; fpsN++; if (fpsAcc > .5){ DBG.fps = fpsN/fpsAcc; fpsAcc = 0; fpsN = 0; }
+    dbgRender();
+  } catch(e){ dbgError(e,'frame'); }
+  requestAnimationFrame(frame);
+}
+resize();
+newGame({mode:'demo'});
+setTool('pan'); syncMenu();
+requestAnimationFrame(frame);
