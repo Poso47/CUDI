@@ -1,9 +1,9 @@
 {
- "erzeugt": "2026-12-19T21:32:05Z",
+ "erzeugt": "2026-12-20T05:24:19Z",
  "anzahl": 9,
  "nur_ausland": 1,
  "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+  "GDELT: keine Daten erhalten"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
@@ -51,6 +51,80 @@
      "titel": "German states appoint working group to examine possible AfD ban",
      "link": "https://www.theguardian.com/world/2026/dec/18/german-states-working-group-ban-the-afd",
      "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”",
+   "kurz": "Los alemanes Gisela Goppel y Florian Toperngpong son los ganadores del concurso para diseñar el nuevo papel moneda europeo",
+   "link": "https://elpais.com/economia/2026-12-20/los-creadores-de-los-nuevos-billetes-del-euro-pertenecemos-a-la-primera-generacion-que-ha-crecido-sin-fronteras-esperamos-transmitir-este-espiritu.html",
+   "sprache": "es",
+   "zeit": "2026-12-20T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”",
+     "link": "https://elpais.com/economia/2026-12-20/los-creadores-de-los-nuevos-billetes-del-euro-pertenecemos-a-la-primera-generacion-que-ha-crecido-sin-fronteras-esperamos-transmitir-este-espiritu.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Die Frau gegen Merz: Manuela Schwesig will den Kanzler beerben",
+   "kurz": "Die Ministerpräsidentin des nordostdeutschen Bundeslandes Mecklenburg-Vorpommern gilt als ebenso harte wie machtbewusste Politikerin. Jetzt greift sie nach dem…",
+   "link": "https://www.nzz.ch/international/die-frau-gegen-merz-manuela-schwesig-will-den-kanzler-beerben-ld.10095160",
+   "sprache": "de",
+   "zeit": "2026-12-20T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Die Frau gegen Merz: Manuela Schwesig will den Kanzler beerben"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Die Frau gegen Merz: Manuela Schwesig will den Kanzler beerben",
+     "link": "https://www.nzz.ch/international/die-frau-gegen-merz-manuela-schwesig-will-den-kanzler-beerben-ld.10095160",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -211,80 +285,6 @@
    ]
   },
   {
-   "titel": "Women’s shelters in AfD-run German state fear for future despite funding U-turn",
-   "kurz": "Some centres in Saxony-Anhalt say they may have to turn away women fleeing violence before Christmas despite assurance from premier Ulrich Siegmund Women’s…",
-   "link": "https://www.theguardian.com/world/2026/dec/18/womens-shelters-afd-state-fear-funding",
-   "sprache": "en",
-   "zeit": "2026-12-18T05:00:03Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Women’s shelters in AfD-run German state fear for future despite funding U-turn"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Women’s shelters in AfD-run German state fear for future despite funding U-turn",
-     "link": "https://www.theguardian.com/world/2026/dec/18/womens-shelters-afd-state-fear-funding",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hacker erbeuten IBAN-Nummern von Galaxus-Kunden",
-   "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
-   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-   "sprache": "de",
-   "zeit": "2026-12-19T16:03:54Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hacker erbeuten IBAN-Nummern von Galaxus-Kunden"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hacker erbeuten IBAN-Nummern von Galaxus-Kunden",
-     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Türkiye stresses need for joint solutions to Middle East, Europe challenges at Berlin meetings",
    "kurz": "Turkish foreign minister says continued regional consultations will contribute to more secure, stable and prosperous future",
    "link": "https://www.aa.com.tr/en/turkiye/turkiye-stresses-need-for-joint-solutions-to-middle-east-europe-challenges-at-berlin-meetings/4164262",
@@ -366,7 +366,90 @@
    ]
   }
  ],
- "verbindungen": [],
+ "verbindungen": [
+  {
+   "name": "Manuela Schwesig",
+   "wikidata": "https://www.wikidata.org/wiki/Q72845",
+   "beschreibung": "German politician (SPD), Minister President of Mecklenburg-Vorpommern",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Bundesministerin für Bildung, Familie, Senioren, Frauen und Jugend",
+     "link": "https://www.wikidata.org/wiki/Q30543531",
+     "beendet": "2017"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Ministerpräsident Mecklenburg-Vorpommerns",
+     "link": "https://www.wikidata.org/wiki/Q14917672",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Parteivorsitzender",
+     "link": "https://www.wikidata.org/wiki/Q1553195",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Bundesrates",
+     "link": "https://www.wikidata.org/wiki/Q15835370",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Stellvertretendes Mitglied des Bundesrates in Deutschland",
+     "link": "https://www.wikidata.org/wiki/Q109393999",
+     "beendet": "2013"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Vorsitzender",
+     "link": "https://www.wikidata.org/wiki/Q140686",
+     "beendet": "2022"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Sozialdemokratische Partei Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49768",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Finanzamt Frankfurt (Oder)",
+     "link": "https://www.wikidata.org/wiki/Q28841458",
+     "beendet": "2000"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Finanzamt Schwerin",
+     "link": "https://www.wikidata.org/wiki/Q28841532",
+     "beendet": "2002"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Finanzministerium des Landes Mecklenburg-Vorpommern",
+     "link": "https://www.wikidata.org/wiki/Q15809677",
+     "beendet": "2008"
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "SPD-Parteivorstand",
+     "link": "https://www.wikidata.org/wiki/Q27652416",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Der Kinderschutzbund",
+     "link": "https://www.wikidata.org/wiki/Q1205011",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "Die Frau gegen Merz: Manuela Schwesig will den Kanzler beerben"
+   ]
+  }
+ ],
  "wikidata_cache": {
   "Quantum Systems": {
    "keine_treffer": true
