@@ -13,6 +13,8 @@ VER=$(date -u +%Y%m%d.%H%M)
   printf 'const ASSETS = {\n'
   for a in assets/gfx/*; do n=$(basename "$a"); n=${n%.*}; case "$a" in *.png) m=image/png;; *) m=image/jpeg;; esac
     printf '  %s:"data:%s;base64,' "$n" "$m"; base64 -w0 "$a"; printf '",\n'; done
+  for a in assets/sfx/*; do n=$(basename "$a"); n=${n%.*}
+    printf '  sfx_%s:"data:audio/mpeg;base64,' "$n"; base64 -w0 "$a"; printf '",\n'; done
   printf '};\n'
   for j in src/js/*.js; do printf '// ==== %s ====\n' "$(basename "$j")"; cat "$j"; done
   printf '</script>\n'

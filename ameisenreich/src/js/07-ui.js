@@ -222,6 +222,7 @@ function bindSeg(id,key){
 bindSeg('optDiff','diff'); bindSeg('optSize','size'); bindSeg('optSeasons','seasons'); bindSeg('modeTabs','mode');
 const GOAL_TXT = {gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:() => 'Alle rivalen Königinnen besiegen', survive:() => 'Ein ganzes Jahr überstehen'};
 function syncMenu(){
+  renderAch();
   for (const [id,key] of [['optDiff','diff'],['optSize','size'],['optSeasons','seasons'],['modeTabs','mode']])
     document.querySelectorAll('#'+id+' button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === settings[key])));
   $('tabCampaign').hidden = settings.mode !== 'campaign';
@@ -266,6 +267,7 @@ function toMenu(){ saveGame(); showMenu(); }
 
 function endGame(won){
   const g = G; g.over = true;
+  if (won && !g.demo){ achGive('sieg'); if (g.opts.mode === 'campaign' && g.opts.level === LEVELS.length-1) achGive('herrscher'); }
   store.del(SAVE_KEY);
   const c = g.colonies[0], o = g.opts, camp = o.mode === 'campaign';
   let stars = 0, record = false;

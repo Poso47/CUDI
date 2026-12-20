@@ -17,7 +17,7 @@ function eventsStep(dt){
         if (dx*dx+dy*dy < (ev.r*1.4)**2) steerTo(a, a.x+dx, a.y+dy, .25);
       }
       if (ev.t >= ev.warn){
-        ev.phase = 'stomp'; ev.t = 0; g.shake = 1; fxDust(ev.x,ev.y,40,ev.r);
+        ev.phase = 'stomp'; ev.t = 0; g.shake = 1; sfx('thud', 1); fxDust(ev.x,ev.y,40,ev.r);
         let dead = 0, mine = 0;
         for (const c of g.colonies) for (const a of c.ants){
           const dx = (a.x-ev.x)/1.35, dy = a.y-ev.y;

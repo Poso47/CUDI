@@ -7,7 +7,7 @@ function underLayout(){
   return {top, rx, ry, pos, ent:{x:VW/2, y:top}};
 }
 function renderUnderBg(S){
-  const key = VW+'x'+VH+'x'+DPR+'x'+S.i;
+  const key = VW+'x'+VH+'x'+DPR+'x'+S.i+'x'+!!IMG.ground_summer;
   if (key === underKey) return;
   underKey = key;
   const c = document.createElement('canvas'); c.width = Math.round(VW*DPR); c.height = Math.round(VH*DPR);
@@ -18,6 +18,21 @@ function renderUnderBg(S){
   x.fillStyle = gr; x.fillRect(0,0,VW,L.top);
   gr = x.createLinearGradient(0,L.top,0,VH); gr.addColorStop(0,'#4d3826'); gr.addColorStop(.5,'#33251a'); gr.addColorStop(1,'#1a110b');
   x.fillStyle = gr; x.fillRect(0,L.top,VW,VH-L.top);
+  const soil = IMG.ground_summer, surf = IMG[['ground_spring','ground_summer','ground_autumn','ground_summer'][S.i]];
+  if (soil){ // Erdreich aus Fototextur, mit der Tiefe dunkler
+    const p = x.createPattern(soil,'repeat'); p.setTransform(new DOMMatrix().scale(.7));
+    x.globalCompositeOperation = 'overlay'; x.globalAlpha = .85; x.fillStyle = p; x.fillRect(0,L.top,VW,VH-L.top);
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+    const dg = x.createLinearGradient(0,L.top,0,VH); dg.addColorStop(0,'rgba(0,0,0,0)'); dg.addColorStop(1,'rgba(0,0,0,.45)');
+    x.fillStyle = dg; x.fillRect(0,L.top,VW,VH-L.top);
+  }
+  if (surf){ // Oberfläche: schmaler Streifen Boden von oben gesehen, perspektivisch gestaucht
+    const p = x.createPattern(surf,'repeat'); p.setTransform(new DOMMatrix().scale(.5,.18));
+    x.fillStyle = p; x.fillRect(0,L.top*.45,VW,L.top*.55);
+    const hz = x.createLinearGradient(0,0,0,L.top); hz.addColorStop(0,'rgba(0,0,0,0)'); hz.addColorStop(.42,'rgba(0,0,0,0)'); hz.addColorStop(.5,'rgba(0,0,0,.15)'); hz.addColorStop(1,'rgba(0,0,0,.35)');
+    x.fillStyle = hz; x.fillRect(0,0,VW,L.top);
+  }
+  x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(0,L.top-1,VW,3);
   x.fillStyle = '#5a4230'; x.beginPath(); x.ellipse(VW/2, L.top+2, 90, 24, 0, Math.PI, 0); x.fill();
   x.lineWidth = 1;
   for (let k=0;k<7;k++){
@@ -53,10 +68,18 @@ function cubicPt(a,b,t){
 function curve(a,b){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.bezierCurveTo(a.x, a.y+(b.y-a.y)*.6, b.x, b.y-(b.y-a.y)*.6, b.x, b.y); }
 function tunnel(a,b,w){
   curve(a,b);
-  ctx.strokeStyle = '#5e4631'; ctx.lineWidth = w+4; ctx.stroke();
-  ctx.strokeStyle = '#140d08'; ctx.lineWidth = w; ctx.stroke();
+  ctx.strokeStyle = 'rgba(150,115,80,.55)'; ctx.lineWidth = w+5; ctx.stroke();
+  ctx.strokeStyle = '#1a1009'; ctx.lineWidth = w; ctx.stroke();
+  ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = w*.45; ctx.stroke();
 }
 function underAnt(x,y,ang,s,col){
+  const set = antSprites(col);
+  if (set.photo){
+    const fr = set.worker[((performance.now()/70)|0 + (x|0)) % set.worker.length], ws = 15*s, k = ws/fr.width;
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    ctx.setTransform(DPR*ca*k, DPR*sa*k, -DPR*sa*k, DPR*ca*k, x*DPR, y*DPR);
+    ctx.drawImage(fr, -fr.width/2, -fr.height/2); ctx.setTransform(DPR,0,0,DPR,0,0); return;
+  }
   const ca = Math.cos(ang), sa = Math.sin(ang);
   ctx.fillStyle = col; ctx.beginPath();
   ctx.moveTo(x+ca*3*s+1.4*s,y+sa*3*s); ctx.arc(x+ca*3*s,y+sa*3*s,1.4*s,0,6.283);
@@ -119,7 +142,7 @@ function renderUnder(){
 function drawChamber(L,p,ch,c,i,tt){
   const {rx,ry} = L, def = CHAMBERS[ch.type];
   const prog = ch.done ? 1 : Math.min(1, ch.prog/def.work);
-  ctx.fillStyle = '#5e4631'; ctx.beginPath(); ctx.ellipse(p.x,p.y,rx+4,ry+4,0,0,6.283); ctx.fill();
+  ctx.fillStyle = 'rgba(150,115,80,.6)'; ctx.beginPath(); ctx.ellipse(p.x,p.y,rx+4,ry+4,0,0,6.283); ctx.fill();
   ctx.save();
   ctx.beginPath(); ctx.ellipse(p.x,p.y,rx,ry,0,0,6.283); ctx.clip();
   ctx.fillStyle = '#3c2b1d'; ctx.fillRect(p.x-rx,p.y-ry,rx*2,ry*2);
@@ -131,12 +154,14 @@ function drawChamber(L,p,ch,c,i,tt){
     if (ch.type === 'queen'){
       const eggs = Math.min(14, 4+c.queue.length*2);
       for (let k=0;k<eggs;k++){ ctx.fillStyle = '#f4efe4'; ctx.beginPath(); ctx.ellipse(p.x+rx*.4+(R()-.5)*rx*.4, p.y+ry*.45+(R()-.5)*ry*.3, 2.6*s, 1.8*s, R()*3, 0, 6.283); ctx.fill(); }
-      ctx.fillStyle = c.color;
-      ctx.beginPath(); ctx.ellipse(p.x-rx*.22, p.y+ry*.15, 15*s, 8*s, 0, 0, 6.283); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(p.x, p.y+ry*.1, 6*s, 4.5*s, 0, 0, 6.283); ctx.fill();
-      ctx.beginPath(); ctx.arc(p.x+9*s, p.y+ry*.05, 4.2*s, 0, 6.283); ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,.25)';
-      for (let k=0;k<3;k++) ctx.fillRect(p.x-rx*.22-9*s+k*6*s, p.y+ry*.15-7*s, 1.5*s, 14*s);
+      // Königin: große Ameise (Sprite), leicht atmend
+      const set = antSprites(c.color);
+      if (set.photo){
+        const fr = set.soldier[0], ws = 66*s*(1+.02*Math.sin(tt*2)), k = ws/fr.width;
+        ctx.save(); ctx.translate(p.x-rx*.12, p.y+ry*.12); ctx.scale(k*1.25, k); ctx.drawImage(fr, -fr.width/2, -fr.height/2); ctx.restore();
+      } else {
+        ctx.fillStyle = c.color; ctx.beginPath(); ctx.ellipse(p.x-rx*.22, p.y+ry*.15, 15*s, 8*s, 0, 0, 6.283); ctx.fill();
+      }
     } else if (ch.type === 'brood'){
       const n = Math.min(14, 6+c.queue.length*2);
       for (let k=0;k<n;k++){

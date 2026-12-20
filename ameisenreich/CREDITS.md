@@ -11,3 +11,13 @@ Wir nennen die Quellen trotzdem gern.
 | `assets/gfx/ground_autumn.jpg` | Poly Haven „Leaves Forest Ground“, polyhaven.com/a/leaves_forest_ground | CC0 |
 
 Alles andere (Nester, Futter, Spinne, Felsen, Licht, Wetter, Effekte) ist eigener Code.
+
+## Töne (alle CC0, opengameart.org)
+
+| Datei | Quelle |
+|---|---|
+| `assets/sfx/amb_birds.mp3` (32-s-Ausschnitt, Mono) | „Park ambiences“ von Thimras, opengameart.org/content/park-ambiences |
+| `assets/sfx/click.mp3` | „10 Clicks and Switches“ von StarNinjas, opengameart.org/content/10-clicks-and-switches |
+| `assets/sfx/thud.mp3` (gekürzt) | „Muffled Distant Explosion“ von NenadSimic, opengameart.org/content/muffled-distant-explosion |
+
+Regen-Rauschen wird im Spiel erzeugt.

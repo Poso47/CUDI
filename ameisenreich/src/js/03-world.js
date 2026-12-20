@@ -1,6 +1,6 @@
 // ---------- freie Grafiken laden (ASSETS kommt aus build.sh) ----------
 const IMG = {};
-const ASSETS_READY = Promise.all(Object.keys(typeof ASSETS === 'object' ? ASSETS : {}).map(k => new Promise(r => {
+const ASSETS_READY = Promise.all(Object.keys(typeof ASSETS === 'object' ? ASSETS : {}).filter(k => !k.startsWith('sfx_')).map(k => new Promise(r => {
   const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = () => r(); i.src = ASSETS[k];
 }))).then(() => { for (const k in SPR) delete SPR[k]; if (G) G.bgKey = -1; });
 const TEX_TILE = 560;   // Weltgröße einer Bodenkachel
@@ -87,7 +87,7 @@ function renderBackground(){
   for (let i=0;i<nLeaf;i++) drawLeafShape(x, R()*g.W, R()*g.H, 5+R()*7, R()*6.283, leafCols[(R()*leafCols.length)|0], .9);
   // 6) Grasbüschel in Moosflächen
   const c1 = P.g1, c2 = P.g2;
-  for (let i=0;i<g.W*g.H/(photo ? (si > 1 ? 1e9 : 16000) : 7000);i++){
+  for (let i=0;i<g.W*g.H/(photo ? 1e12 : 7000);i++){
     const cx = R()*g.W, cy = R()*g.H;
     if (fbm(cx/6/55+40, cy/6/55, seed+9) < .5 && R() < .75) continue;
     const blades = 6+(R()*12|0);
@@ -101,7 +101,7 @@ function renderBackground(){
     }
   }
   // 7) Blumen im Frühling und Sommer
-  if (si < 2) for (let i=0;i<g.W*g.H/(si ? 60000 : 25000);i++){
+  if (si < 2 && !photo) for (let i=0;i<g.W*g.H/(si ? 60000 : 25000);i++){
     const px = R()*g.W, py = R()*g.H, r = 2.2+R()*1.6, col = ['#f4f1ea','#f2d04a','#b99be8','#f08aa0'][(R()*4)|0];
     x.fillStyle = 'rgba(0,0,0,.25)'; x.beginPath(); x.arc(px+1.5,py+2,r*1.6,0,6.283); x.fill();
     x.fillStyle = col;

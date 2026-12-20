@@ -29,3 +29,9 @@ Spiel, kein Nachbau.
 - Öffnen: Taste **F2**, URL mit `?debug`, oder 5× schnell auf „Ameisenreich“ tippen.
 - Regler ändern Werte sofort; „Werte kopieren“ gibt JSON, das in `src/js/01-config.js` → `TUNE` eingetragen wird.
 - „Bericht kopieren“: Version, Seed, Fehler, Zustand – einfach in den Chat einfügen, dann reicht eine gezielte Änderung.
+
+## Gelerntes (für künftige Sitzungen)
+- Quelle nur `src/`; `./build.sh` baut `game.html` (Artefakt `N8U5LXGdHgvt5iS8HPm5ux`), `index.html`, `www/`. Prüfen: `node tools/smoke.mjs <ordner>`.
+- Fehler in `frame()` werden gefangen → Konsole bleibt leer, `AR.DBG.errors` prüfen.
+- Freie Assets: Poly Haven (`api.polyhaven.com/files/<id>`), OpenGameArt-Suche mit `field_art_licenses_tid[]=4` (CC0). kenney.nl ist per Proxy gesperrt (403). Quellen in `CREDITS.md`, Einbettung als Base64 durch `build.sh`.
+- Stolperfallen: `shade()` liefert `rgb(...)`, `hex()` braucht `#rrggbb`. Boden nie aus dem Welt-Zufall `R` zeichnen (verschiebt Spielstände). Original nur als Stilvorbild, keine fremden Bilder.

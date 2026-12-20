@@ -142,11 +142,12 @@ function step(dt){
   }
   for (const s of g.spiders) spiderStep(s,dt);
   eventsStep(dt); fxStep(dt);
+  if (g.steps % 60 === 0) achCheck();
   for (const c of g.colonies) if (c.ants.some(a => a.dead)) c.ants = c.ants.filter(a => !a.dead);
   if (g.spiders.some(s => s.hp <= 0)){
     for (const s of g.spiders) if (s.hp <= 0){
       makeFood(s.x,s.y,'carcass',240);
-      if (s.lastBy && s.lastBy.isPlayer) g.spiderKills++;
+      if (s.lastBy && s.lastBy.isPlayer){ g.spiderKills++; sfx('thud', .5); }
       toast('Die Spinne ist erlegt. Ihr Kadaver ist ein Festmahl.','good');
     }
     g.spiders = g.spiders.filter(s => s.hp > 0);
