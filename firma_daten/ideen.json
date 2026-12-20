@@ -1,10 +1,217 @@
 {
- "erzeugt": "2026-12-19T10:51:14Z",
+ "erzeugt": "2026-12-20T10:54:46Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 49,
- "neu": 6,
+ "anzahl": 53,
+ "neu": 7,
  "ideen": [
+  {
+   "id": "idee-bcac084a",
+   "bereich": "ranking",
+   "titel": "Die gigantischsten Auslegerbrücken der Welt",
+   "thema": "Größte Auslegerbrücken im weltweiten Vergleich",
+   "begruendung": "Basiert auf dem Trend 'Liste der größten Auslegerbrücken', welcher Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-19 war.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q123381 heißt 'Hans-Dieter Loose', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Größte Auslegerbrücken im weltweiten Vergleich"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-20T10:54:09Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-712b150e",
+   "bereich": "fakten",
+   "titel": "Das steckt hinter dem Jahr der Feuerziege",
+   "thema": "Hintergründe zum chinesischen Neujahr und den Tierkreiszeichen",
+   "begruendung": "Stützt sich auf den Google-Trend 'tierkreiszeichen' (Platz 1 in DE) und die Meldung zum Chinesischen Neujahr und der Feuerziege.",
+   "quelle": {
+    "name": "tierkreiszeichen",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Hintergründe zum chinesischen Neujahr und den Tierkreiszeichen",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-20T10:54:09Z",
+   "recherche": [
+    {
+     "text": "Wann war zuletzt ein Jahr der Feuer-Ziege?",
+     "status": "einzeln",
+     "datum": "2026-12-18",
+     "quellen": [
+      {
+       "quelle": "prinz.de",
+       "url": "https://prinz.de/artikel/chinesisches-horoskop-2027-das-jahr-der-feuer-ziege-was-die-zwoelf-tierkreiszeichen-erwartet/",
+       "datum": "2026-12-18"
+      }
+     ]
+    },
+    {
+     "text": "Meist steckt Unsicherheit dahinter, keine böse Absicht.",
+     "status": "einzeln",
+     "datum": "2026-12-18",
+     "quellen": [
+      {
+       "quelle": "prinz.de",
+       "url": "https://prinz.de/artikel/chinesisches-horoskop-2027-das-jahr-der-feuer-ziege-was-die-zwoelf-tierkreiszeichen-erwartet/",
+       "datum": "2026-12-18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-82eadeac",
+   "bereich": "reportage",
+   "titel": "Die überraschende Geschichte von 'O du fröhliche'",
+   "thema": "Wissenswertes über die Entstehung des Weihnachtsliedes",
+   "begruendung": "Basiert auf dem Trend 'mitteldeutscher rundfunk' und der dazugehörigen Meldung, warum das Weihnachtslied ursprünglich keines war.",
+   "quelle": {
+    "name": "mitteldeutscher rundfunk",
+    "typ": "trend",
+    "score": 73.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Wissenswertes über die Entstehung des Weihnachtsliedes",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-20T10:54:09Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-2a016501",
+   "bereich": "story",
+   "titel": "Der endlose Weihnachtsstress kurz vor dem Fest",
+   "thema": "Gefühle und Chaos beim weihnachtlichen Geschenke-Wahnsinn",
+   "begruendung": "Stützt sich auf den Wikipedia-Trend 'Schöne Bescherung' (Platz 4 in DE mit 18.629 Aufrufen).",
+   "quelle": {
+    "name": "Schöne Bescherung",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Gefühle und Chaos beim weihnachtlichen Geschenke-Wahnsinn",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-20T10:54:09Z"
+  },
+  {
+   "id": "idee-348d41c6",
+   "bereich": "erklaer",
+   "titel": "Wie sich schlechte Ernten auf Preise auswirken",
+   "thema": "Zusammenhang zwischen Ernteausfällen und Teuerungen bei Lebensmitteln",
+   "begruendung": "Basiert auf dem Trend 'lebensmittel' (Platz 2 in DE) und der Meldung über teurere Lebensmittel im Jahr 2027 durch schlechte Ernten.",
+   "quelle": {
+    "name": "lebensmittel",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Zusammenhang zwischen Ernteausfällen und Teuerungen bei Lebensmitteln"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-20T10:54:09Z"
+  },
+  {
+   "id": "idee-6e50485f",
+   "bereich": "reportage",
+   "titel": "Spannungen in der Seeschifffahrt nach Angriffen",
+   "thema": "Die aktuelle Situation im Nahen Osten nach Tanker-Angriffen",
+   "begruendung": "Stützt sich auf die bestätigte Nachricht, dass der Iran mehrere Tanker in der Straße von Hormus attackiert hat.",
+   "quelle": {
+    "name": "Iran attacks at least eight tankers transiting the Strait of Hormuz in the past 24 hours, the most in a single day since the start of the…",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · Al Jazeera and AFP",
+     "Wikipedia · Al Jazeera"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die aktuelle Situation im Nahen Osten nach Tanker-Angriffen",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-20T10:54:09Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-43fcd1bc",
+   "bereich": "reportage",
+   "titel": "Umweltschutz-Stopp an Kupfermine in Chile",
+   "thema": "Betriebsstopp nach Havarie an chilenischer Kupfermine",
+   "begruendung": "Basiert auf der bestätigten Meldung, dass eine Anglo-American-Kupfermine in Chile nach einem Spill den Betrieb einstellen musste.",
+   "quelle": {
+    "name": "Anglo American copper mine in Chile ordered to suspend operations after spill",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Betriebsstopp nach Havarie an chilenischer Kupfermine",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-20T10:54:09Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-cbad91d7",
    "bereich": "ranking",
@@ -1051,58 +1258,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-6a4d571c",
-   "bereich": "reportage",
-   "titel": "G20-Gipfel: Debatte um den Ukraine-Krieg",
-   "thema": "Sachliche Berichterstattung über die Diskussionen und die Kritik beim ersten G20-Gipfeltag.",
-   "begruendung": "Basiert direkt auf der bestätigten Nachricht zum Abschluss des ersten G20-Gipfeltages.",
-   "quelle": {
-    "name": "Abschluss des ersten G20-Gipfeltages: Viel Kritik am russischen Angriffskrieg",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Sachliche Berichterstattung über die Diskussionen und die Kritik beim ersten G20-Gipfeltag.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-16T01:18:26Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-5dacf618",
-   "bereich": "reportage",
-   "titel": "Großes Abkommen: Gefangenenaustausch angelaufen",
-   "thema": "Reportage über den Beginn des umfangreichen Gefangenenaustauschs zwischen Russland und der Ukraine.",
-   "begruendung": "Stützt sich auf die bestätigte Nachrichtenmeldung von BBC World.",
-   "quelle": {
-    "name": "Russia and Ukraine begin largest prisoner exchange of the war",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Wikipedia · AP"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Reportage über den Beginn des umfangreichen Gefangenenaustauschs zwischen Russland und der Ukraine.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-16T01:18:26Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-c0a0a995",
    "bereich": "ranking",
    "titel": "Die größten Auslegerbrücken der Welt",
@@ -1314,31 +1469,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-14T22:51:01Z"
-  },
-  {
-   "id": "idee-3c98e6d8",
-   "bereich": "reportage",
-   "titel": "Ermittlungen nach Wasserleiche in Norddeutschland",
-   "thema": "Kriminalpolizei ermittelt nach grausigem Fund in Eutin",
-   "begruendung": "Die Meldung zu 'eutin' bei Google-Trends berichtet von einer Wasserleiche im See und laufenden Ermittlungen der Kriminalpolizei.",
-   "quelle": {
-    "name": "eutin",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Kriminalpolizei ermittelt nach grausigem Fund in Eutin",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-14T22:51:01Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-b9d26463",
