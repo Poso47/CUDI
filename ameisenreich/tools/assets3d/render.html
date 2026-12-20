@@ -1,0 +1,39 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), id = q.get('m'), S = +(q.get('s')||512), split = q.get('split') === '1';
+const R = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
+R.setSize(S,S); R.setClearColor(0x000000,0); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = +(q.get('exp')||1.0); R.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(R.domElement);
+const gltf = await new GLTFLoader().loadAsync(`models/${id}/${id}.gltf`);
+const root = gltf.scene;
+const parts = split ? root.children.filter(c => { const b = new THREE.Box3().setFromObject(c); return !b.isEmpty(); }) : [root];
+const out = [];
+for (const part of parts){
+  const scene = new THREE.Scene();
+  const obj = split ? part.clone() : part;
+  if (split){ obj.position.set(0,0,0); }
+  obj.traverse(o => { if (o.isMesh){ o.castShadow = true; o.receiveShadow = true; if (o.material){ o.material.side = THREE.DoubleSide; } } });
+  scene.add(obj);
+  const box = new THREE.Box3().setFromObject(obj), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+  obj.position.x -= c.x; obj.position.z -= c.z; obj.position.y -= box.min.y;
+  const h = sz.y, ext = Math.max(sz.x, sz.z)/2 + h*.55 + .02*Math.max(sz.x,sz.z);
+  const cam = new THREE.OrthographicCamera(-ext, ext, ext, -ext, .01, h*4+10);
+  cam.position.set(0, h*2+2, 0); cam.up.set(0,0,-1); cam.lookAt(0,0,0);
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x4a3a28, +(q.get('amb')||1.1)));
+  const L = new THREE.DirectionalLight(0xfff1dc, +(q.get('sun')||2.6));
+  const d = Math.max(sz.x,sz.z,h)*3;
+  L.position.set(-d*.55, d, -d*.7); L.castShadow = true;
+  L.shadow.mapSize.set(2048,2048); L.shadow.radius = 6; L.shadow.bias = -.0005; L.shadow.normalBias = .02;
+  const sc = L.shadow.camera; sc.left = sc.bottom = -ext*2; sc.right = sc.top = ext*2; sc.near = .01; sc.far = d*4;
+  scene.add(L);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(ext*6, ext*6), new THREE.ShadowMaterial({opacity:.5}));
+  ground.rotation.x = -Math.PI/2; ground.position.y = 0.0005; ground.receiveShadow = true; scene.add(ground);
+  R.render(scene, cam);
+  out.push({url:R.domElement.toDataURL('image/png'), w:sz.x, d:sz.z, h, ext});
+}
+window.RESULT = out;
+</script></body></html>

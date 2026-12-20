@@ -412,6 +412,11 @@ function drawFood(f, tt){
     }
     return;
   }
+  if ((f.kind === 'crumb' || f.kind === 'cake') && IMG.atlas){
+    const k = .45+.55*Math.sqrt(Math.max(0,f.amount)/f.max);
+    atl(ctx, f.kind === 'cake' ? 'cake' : 'croissant', f.x, f.y, f.r*(f.kind === 'cake' ? 2.2 : 2.6)*k, f.seed);
+    return;
+  }
   ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.beginPath(); ctx.ellipse(f.x+2.5,f.y+3.5,f.r*1.02,f.r*.8,0,0,6.283); ctx.fill();
   if (f.kind === 'sugar'){
     const n = Math.max(1, Math.ceil(f.amount/14));

@@ -35,3 +35,7 @@ Spiel, kein Nachbau.
 - Fehler in `frame()` werden gefangen → Konsole bleibt leer, `AR.DBG.errors` prüfen.
 - Freie Assets: Poly Haven (`api.polyhaven.com/files/<id>`), OpenGameArt-Suche mit `field_art_licenses_tid[]=4` (CC0). kenney.nl ist per Proxy gesperrt (403). Quellen in `CREDITS.md`, Einbettung als Base64 durch `build.sh`.
 - Stolperfallen: `shade()` liefert `rgb(...)`, `hex()` braucht `#rrggbb`. Boden nie aus dem Welt-Zufall `R` zeichnen (verschiebt Spielstände). Original nur als Stilvorbild, keine fremden Bilder.
+
+### 3D-Sprites (v3.2)
+- Neue Grafik aus Poly-Haven-3D-Modellen (CC0): `tools/assets3d/fetch.py <id…>` lädt glTF (1k), `render.mjs <id> <split 0|1> <px>` rendert mit three.js von oben (Licht oben links wie im Spiel, Schatten eingebacken), `OUT=out python3 pack.py assets/gfx/atlas.webp src/js/00-atlas.js` packt den Atlas.
+- Im Spiel: `atl(ctx, name, x, y, größe, drehung)`; Bewuchs je Jahreszeit in `DECOR` (03-world.js), Jahreszeit-Färbung per `SEASON_FX` (ctx.filter, fällt ohne Unterstützung weg).

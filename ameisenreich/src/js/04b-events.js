@@ -50,7 +50,7 @@ function startPicnic(){
   const g = G;
   const p = findFree(rnd, 40, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 200));
   if (!p) return;
-  for (let i=0;i<3;i++){ const a = rnd()*6.283; makeFood(p.x+Math.cos(a)*30*i, p.y+Math.sin(a)*30*i, i ? 'crumb' : 'sugar'); }
+  for (let i=0;i<3;i++){ const a = rnd()*6.283; makeFood(p.x+Math.cos(a)*30*i, p.y+Math.sin(a)*30*i, i ? 'crumb' : 'cake'); }
   g.ev = {k:'picnic', x:p.x, y:p.y, t:0};
   fxText(p.x,p.y-20,'Picknick!','#ffd37a'); fxRing(p.x,p.y,'#ffd37a');
   toast('Picknick-Reste! Jemand hat Kuchenkrümel verloren.','good');

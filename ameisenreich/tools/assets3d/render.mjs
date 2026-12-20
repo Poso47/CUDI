@@ -1,0 +1,13 @@
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
+import fs from 'fs';
+const [,, id, split='0', size='512', extra=''] = process.argv;
+const b = await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const p = await b.newPage(); const errs = [];
+p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type()==='error') errs.push(m.text()); });
+await p.goto(`http://localhost:8811/render.html?m=${id}&split=${split}&s=${size}${extra}`);
+await p.waitForFunction(() => window.RESULT, null, {timeout:120000}).catch(e => errs.push('timeout'));
+const r = await p.evaluate(() => window.RESULT || []);
+fs.mkdirSync('out',{recursive:true});
+r.forEach((o,i) => fs.writeFileSync(`out/${id}${r.length>1?'_'+i:''}.png`, Buffer.from(o.url.split(',')[1],'base64')));
+console.log(id, r.length, 'parts', r.map(o => [o.w,o.d,o.h].map(v=>v.toFixed(2)).join('x')).join(' '), errs.slice(0,3).join(' | '));
+await b.close();

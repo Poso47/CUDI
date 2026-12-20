@@ -3,7 +3,40 @@ const IMG = {};
 const ASSETS_READY = Promise.all(Object.keys(typeof ASSETS === 'object' ? ASSETS : {}).filter(k => !k.startsWith('sfx_')).map(k => new Promise(r => {
   const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = () => r(); i.src = ASSETS[k];
 }))).then(() => { for (const k in SPR) delete SPR[k]; if (G) G.bgKey = -1; });
-const TEX_TILE = 560;   // Weltgröße einer Bodenkachel
+const TEX_TILE = 560;
+// Sprite aus dem Atlas (3D-gerendert, Schatten eingebacken) mittig zeichnen; size = größte Kante in Weltpixeln
+function atl(x, name, cx, cy, size, rot, alpha){
+  const A = IMG.atlas, r = typeof ATLAS === 'object' && ATLAS[name]; if (!A || !r) return false;
+  const s = size/Math.max(r[2],r[3]);
+  x.save(); x.translate(cx,cy); if (rot) x.rotate(rot); if (alpha != null) x.globalAlpha = alpha;
+  x.drawImage(A, r[0],r[1],r[2],r[3], -r[2]*s/2, -r[3]*s/2, r[2]*s, r[3]*s); x.restore(); return true;
+}
+const SEASON_FX = ['saturate(1.15) brightness(1.12)', 'saturate(1.1) brightness(1.1)', 'sepia(.45) saturate(1.2) hue-rotate(-12deg) brightness(.95)', 'saturate(.25) brightness(1.12) contrast(.9)'];
+// Bodenbewuchs je Jahreszeit: [Sprite-Präfix, Anzahl Varianten, Größe min, Größe max, Gewicht]
+const DECOR = [
+  [['dand',4,46,64,3],['cel',4,32,42,4],['fern',4,58,80,2],['grass',2,34,46,4],['twig',3,52,80,1],['bark',4,26,38,1]],
+  [['dand',4,46,64,2],['cel',4,32,42,2],['fern',4,58,80,3],['grass',2,34,46,5],['twig',3,52,80,1.5],['bark',4,26,38,1.5]],
+  [['fern',4,58,80,2],['grass',2,34,46,3],['twig',3,52,80,3],['bark',4,26,38,3],['dand',4,44,58,.6]],
+  [['twig',3,52,80,3],['bark',4,26,38,3],['fern',4,50,66,1],['grass',2,30,40,1]],
+];
+function drawDecor(x, si, R){
+  const g = G, set = DECOR[si], tot = set.reduce((s,d) => s+d[4], 0), n = Math.round(g.W*g.H/16000);
+  const hasF = 'filter' in x; if (hasF) x.filter = SEASON_FX[si];
+  const items = [];
+  for (let i=0;i<n;i++){
+    const px = R()*g.W, py = R()*g.H;
+    let q = R()*tot, d = set[0]; for (const e of set){ q -= e[4]; if (q <= 0){ d = e; break; } }
+    const sz = (d[2]+R()*(d[3]-d[2]))*1.4, v = (R()*d[1])|0, rot = R()*6.283;
+    if (g.colonies.some(c => Math.hypot(c.x-px,c.y-py) < 72+sz*.5)) continue;
+    if (g.rocks.some(rk => Math.hypot(rk.x-px,rk.y-py) < rk.r+sz*.3)) continue;
+    items.push([py, d[0]+v, px, sz, rot]);
+  }
+  items.sort((a,b) => (a[1] < b[1] ? -1 : 1)); // flache Sachen (Rinde, Zweige) zuerst
+  const order = ['bark','twig','grass','cel','dand','fern'];
+  items.sort((a,b) => order.indexOf(a[1].replace(/\d/g,'')) - order.indexOf(b[1].replace(/\d/g,'')) || a[0]-b[0]);
+  for (const [py,name,px,sz,rot] of items) atl(x, name, px, py, sz, rot);
+  if (hasF) x.filter = 'none';
+}   // Weltgröße einer Bodenkachel
 
 // ---------- world graphics: ground, rocks, decoration (cached per season) ----------
 // Licht kommt einheitlich von oben links (LX, LY). Alles hier wird einmal pro Jahreszeit in g.bg gezeichnet.
@@ -109,6 +142,7 @@ function renderBackground(){
     x.fillStyle = '#e8a52a'; x.beginPath(); x.arc(px,py,r*.5,0,6.283); x.fill();
   }
   // 8) Felsen: Kontaktschatten, Körper mit Licht, Kante, Risse, Moos
+  if (IMG.atlas) drawDecor(x, si, R);
   for (const rk of g.rocks) drawRock(x, rk, si, R);
   // 9) Jahreszeit-Tönung und Rand-Vignette
   if (P.tint){ x.fillStyle = P.tint; x.fillRect(0,0,g.W,g.H); }
@@ -132,6 +166,20 @@ function drawLeafShape(x, px, py, L, a, col, alpha){
 function shade(c,f){ const [r,g,b] = hex(c); const t = f < 0 ? 0 : 255, k = Math.abs(f);
   return `rgb(${r+(t-r)*k|0},${g+(t-g)*k|0},${b+(t-b)*k|0})`; }
 function drawRock(x, rk, si, R){
+  if (IMG.atlas){
+    const big = rk.r > 40, v = big && R() < .5 ? 'stump' : 'rock'+((R()*9)|0), rot = R()*6.283;
+    if (v !== 'stump' || si !== 3){ // kein Baumstumpf unter Schnee: dann ein Stein
+      const hasF = 'filter' in x; if (hasF) x.filter = SEASON_FX[si];
+      atl(x, v, rk.x, rk.y, rk.r*(v === 'stump' ? 2.5 : 2.35), rot);
+      if (hasF) x.filter = 'none';
+    } else atl(x, 'rock'+((R()*9)|0), rk.x, rk.y, rk.r*2.35, rot);
+    if (si === 3){ // Schneehaube
+      const cx = rk.x+LX*rk.r*.25, cy = rk.y+LY*rk.r*.25, sg = x.createRadialGradient(cx, cy, 1, cx, cy, rk.r*.6);
+      sg.addColorStop(0,'rgba(240,246,255,.38)'); sg.addColorStop(1,'rgba(240,246,255,0)');
+      x.fillStyle = sg; x.beginPath(); x.arc(cx, cy, rk.r*.6, 0, 6.283); x.fill();
+    }
+    return;
+  }
   x.save(); x.translate(rk.x, rk.y);
   for (let k=4;k>=1;k--){ x.fillStyle = `rgba(0,0,0,${.07*k/2})`; poly(x, rk.pts.map(p => [p[0]*(1+k*.06), p[1]*(1+k*.06)]), 4+k*1.5, 6+k*2); x.fill(); }
   const gr = x.createLinearGradient(LX*rk.r,LY*rk.r,-LX*rk.r,-LY*rk.r);

@@ -45,6 +45,7 @@ const FOOD = {
   berry:  {n:'Beere',     amt:160, c:'#c2304a', c2:'#7d1a2c'},
   leaf:   {n:'Blattstück',amt:100, c:'#7fae4a', c2:'#4d7429'},
   aphid:  {n:'Blattläuse',amt:90,  c:'#b6d86a', c2:'#5f8a2e', regen:0.7},
+  cake:   {n:'Kuchen',    amt:260, c:'#8a5a3a', c2:'#c2304a'},
   carcass:{n:'Kadaver',   amt:200, c:'#6b5a4c', c2:'#3e3229'},
 };
 const SEASONS = [
