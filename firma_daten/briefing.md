@@ -1,124 +1,120 @@
-# CUDI-Briefing 2026-12-19
+# CUDI-Briefing 2026-12-20
 
-Luigi Mangione wurde wegen der Tötung eines Gesundheits-CEO zu mehr als 35 Jahren Haft verurteilt. Der US-Kongress stimmte gegen das Veto von Präsident Donald Trump beim Epstein Files Transparency Act II. Die Chinapremiere von Dune: Part Three wurde abgesagt. Die US-Regierung plant die Abschiebung von Tausenden somalischen Flüchtlingen. Zehn Jahre nach dem Breitscheidplatz-Anschlag wird in Berlin gedacht. In New York fand ein Gedenken für den getöteten Koch Liang Jie Cai statt. Ein US-Soldat wurde wegen Betrugs schuldig gesprochen.
+Rumänien beschuldigt Russland, drei Frachtschiffe in Gewässern des NATO-Landes angegriffen zu haben. Die USA erklären, dass tausende somalische Flüchtlinge abgeschoben werden könnten. Luigi Mangione wurde wegen der Tötung des UnitedHealthcare-CEOs Brian Thompson verurteilt. Die Hutis attackierten drei Kraftwerke in der Provinz Dschasan in Saudi-Arabien. First Lady Melania Trump bezeichnete Epstein-Vorwürfe als Lügen. Eine Kupfermine von Anglo American in Chile wurde nach einem Leck zur Betriebseinstellung aufgefordert. OFFENE FRAGE (unbelegt): Warum berichten ausländische Medien über eine mögliche AfD-Verbotsprüfung, während deutsche Medien nicht passend meldeten?
 
 ## 0. Die wichtigsten Meldungen (je höchstens 5 Zeilen)
 
-- Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO – bestätigt von 5 unabhängigen Quellgruppen.
-    · Wikipedia · BBC News – gehört BBC: The United States Congress votes to override president Donald Trump 's veto of the Epstein Files Transparency Act II . (BBC News)
-    · Deutsche Welle (en) – staatlich (Deutschland): Luigi Mangione sentenced to 35 years for health care CEO's killing
-    · NPR – gehört NPR: Congress overrides Trump's Epstein bill veto. And, Luigi Mangione faces sentencing
-    · Wikipedia · Reuters – gehört Thomson Reuters: Luigi Mangione is sentenced to over 35 years in United States federal prison for the stalking and murder of UnitedHealthcare CEO Brian…
-    · Wikipedia · AP – gehört The Associated Press: The Woolwich Crown Court in the United Kingdom sentences two Iranian men to four and nine years in prison respectively after convicting…
-  Quellen: [Wikipedia · BBC News](https://www.bbc.com/news/articles/cqj9mmre7v1mo) [Deutsche Welle (en)](https://www.dw.com/en/luigi-mangione-sentenced-to-35-years-for-health-care-ceo-s-killing/a-80263160?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/18/g-s1-160229/up-first-newsletter-epstein-bill-veto-luigi-mangione-jacky-liang-lutnick-testimony) [Wikipedia · Reuters](https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/) [Wikipedia · AP](https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694)
-- Chinese premiere of Dune: Part Three cancelled – bestätigt von 2 unabhängigen Quellgruppen.
-    · BBC World – gehört BBC: Chinese premiere of Dune: Part Three cancelled
-    · Deutsche Welle (en) – staatlich (Deutschland): China 'Dune' premier canceled amid rumored costume furore
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/china-dune-premier-canceled-amid-rumored-costume-furore/a-80265577?maca=en-rss-en-all-1573-xml-mrss)
-- US says thousands of Somali refugees could be deported – bestätigt von 2 unabhängigen Quellgruppen.
+- Romania accuses Russia of attacking three cargo ships in Nato country's waters – bestätigt von 3 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: Romania accuses Russia of attacking three cargo ships in Nato country's waters
+    · Deutsche Welle (en) – staatlich (Deutschland): Romania says Russia is targeting ships in Black Sea drone attacks
+    · Wikipedia · Al Jazeera – staatlich (Katar): Unidentified drones attack three merchant ships in the Black Sea off the coast of Sulina , Romania , leaving one ship on fire and its…
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/romania-says-russia-is-targeting-ships-in-black-sea-drone-attacks/a-80266664?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · Al Jazeera](https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing)
+- US says thousands of Somali refugees could be deported – bestätigt von 3 unabhängigen Quellgruppen.
     · BBC World – gehört BBC: US says thousands of Somali refugees could be deported
     · Deutsche Welle (en) – staatlich (Deutschland): Trump administration moves to deport 4,400 Somali refugees
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/trump-administration-moves-to-deport-4-400-somali-refugees/a-80265534?maca=en-rss-en-all-1573-xml-mrss)
-- Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut – bestätigt von 2 unabhängigen Quellgruppen.
-    · Tagesschau – gehört ARD: Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut
-    · Deutsche Welle – staatlich (Deutschland): Weihnachtsmarkt-Attentat 2016 in Berlin: zehn Jahre Trauer
-  Quellen: [Tagesschau](https://www.tagesschau.de/inland/breitscheidplatz-anschlag-zehn-jahre-100.html) [Deutsche Welle](https://www.dw.com/de/weihnachtsmarkt-attentat-2016-in-berlin-zehn-jahre-trauer/a-80253225?maca=de-rss-de-all-1119-xml-mrss)
-- Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial – bestätigt von 2 unabhängigen Quellgruppen.
-    · BBC World – gehört BBC: Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial
-    · Deutsche Welle (en) – staatlich (Deutschland): NYC subway killing: Jacky Liang's family demands tougher juvenile laws
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c6greryl1xlvo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/nyc-subway-killing-jacky-liang-s-family-demands-tougher-juvenile-laws/a-80265465?maca=en-rss-en-all-1573-xml-mrss)
-- Frühere Meldung vom 2026-12-06: „Luigi Mangione's lawyers ask for 25-year maximum prison sentence“ – zu „Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+    · NPR – gehört NPR: Rubio says Somali refugees are a 'threat,' moves to deport thousands
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/trump-administration-moves-to-deport-4-400-somali-refugees/a-80265534?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/19/nx-s1-6086253/rubio-somali-refugees-threat)
+- Emotional testimony and an apology: Inside Luigi Mangione’s sentencing – bestätigt von 2 unabhängigen Quellgruppen.
+    · BBC World – gehört BBC: Emotional testimony and an apology: Inside Luigi Mangione’s sentencing
+    · Wikipedia · Reuters – gehört Thomson Reuters: Luigi Mangione is sentenced to over 35 years in United States federal prison for the stalking and murder of UnitedHealthcare CEO Brian…
+  Quellen: [BBC World](https://www.bbc.co.uk/news/videos/c68x0x8pp517o?at_medium=RSS&at_campaign=rss) [Wikipedia · Reuters](https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/)
+- The Houthis attack three power stations in the Jazan Province , Saudi Arabia , including at Al Madaya . – bestätigt von 3 unabhängigen Quellgruppen.
+    · Wikipedia · Al Jazeera – staatlich (Katar): The Houthis attack three power stations in the Jazan Province , Saudi Arabia , including at Al Madaya .
+    · Wikipedia · Reuters – gehört Thomson Reuters: Saudi Arabia "takes action" against three vessels in Yemeni waters that it accused of smuggling arms to the Houthis.
+    · Wikipedia · Al Arabiya – gehört Middle East Broadcasting Center und Public Investment Fund: The Houthis attack a power station in Jazan Province , Saudi Arabia .
+  Quellen: [Wikipedia · Al Jazeera](https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations) [Wikipedia · Reuters](https://www.reuters.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation-2026-12-19/) [Wikipedia · Al Arabiya](https://english.alarabiya.net/News/middle-east/2026/12/18/houthis-attacked-power-distribution-station-in-jazan-saudiled-coalition-says)
+- First Lady Melania Trump calls Republican's Epstein allegations 'lies' – bestätigt von 2 unabhängigen Quellgruppen.
+    · Wikipedia · BBC News – gehört BBC: The United States Congress votes to override president Donald Trump 's veto of the Epstein Files Transparency Act II . (BBC News)
+    · Deutsche Welle (en) – staatlich (Deutschland): Melania Trump accuses lawmaker of 'lies' about Epstein files
+  Quellen: [Wikipedia · BBC News](https://www.bbc.com/news/articles/cqj9mmre7v1mo) [Deutsche Welle (en)](https://www.dw.com/en/melania-trump-accuses-lawmaker-of-lies-about-epstein-files/a-80267201?maca=en-rss-en-all-1573-xml-mrss)
+- Frühere Meldung vom 2026-12-19: „US says thousands of Somali refugees could be deported“ – zu „US says thousands of Somali refugees could be deported“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss)
+- Frühere Meldung vom 2026-12-06: „Luigi Mangione's lawyers ask for 25-year maximum prison sentence“ – zu „Emotional testimony and an apology: Inside Luigi Mangione’s sentencing“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
   Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/crgj3zn13qy1o?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-12-08: „Charges against teen suspects in NYC killing of Liang Jie Cai upgraded to murder“ – zu „Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-12-17: „Trump vetoes Epstein files bill minutes before deadline“ – zu „What will happen to Epstein files after Congress overrides Trump veto?“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/videos/cv0l33067j22o?at_medium=RSS&at_campaign=rss)
-- Frühere Meldung vom 2026-12-05: „Tunisia: At least 23 people dead after migrant boat capsizes“ – zu „At least 15 people drown after boat capsizes off Italy's Lampedusa“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.dw.com/en/tunisia-at-least-23-people-dead-after-migrant-boat-capsizes/a-80147052?maca=en-rss-en-all-1573-xml-mrss)
-- Frühere Meldung vom 2026-12-17: „Philippine VP Sara Duterte impeached by Senate, ousted from office“ – zu „What Sara Duterte's ouster means for Philippine politics“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
-  Quellen: [frühere Meldung](https://www.dw.com/en/philippine-vp-sara-duterte-impeached-by-senate-ousted-from-office/a-80247305?maca=en-rss-en-all-1573-xml-mrss)
+- Frühere Meldung vom 2026-11-27: „Inside Saudi Arabia, Houthi attacks test kingdom's image of security“ – zu „The Houthis attack three power stations in the Jazan Province , Saudi Arabia , including at Al…“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.bbc.co.uk/news/articles/c6ly7jgv7jzdo?at_medium=RSS&at_campaign=rss)
+- Frühere Meldung vom 2026-12-18: „Iran attacks at least eight tankers in 24 hours, the most in a single day since the start of the war.“ – zu „Iran attacks at least eight tankers transiting the Strait of Hormuz in the past 24 hours, the most…“ gehört möglicherweise eine Fortsetzung oder Korrektur; nicht bewertet.
+  Quellen: [frühere Meldung](https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war)
 
 ## 1. Firma – was lief
 
 - bildlehrer: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-18T13:56:48Z) – ist der Zeitplan aktiv?
-- clipautopilot: 0 Clips geschnitten und veröffentlicht, 1 fehlgeschlagen (Lauf 2026-12-19T05:45:38Z).
-- Clip-Scout: 14 Creator entdeckt, 15 geprüft: 1 erlaubt, 0 geduldet, 14 unklar, 0 gesperrt; 71 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen (Lauf 2026-12-19T05:25:09Z).
+- clipautopilot: 0 Clips geschnitten und veröffentlicht, 1 fehlgeschlagen (Lauf 2026-12-20T05:41:26Z).
+- Clip-Scout: 14 Creator entdeckt, 15 geprüft: 1 erlaubt, 0 geduldet, 14 unklar, 0 gesperrt; 32 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen (Lauf 2026-12-20T05:15:06Z).
 - Hinweis von Clip-Scout: Entdeckung Aufruf-Suche: nicht erreichbar (RuntimeError: YouTube-Suche nicht lesbar)
 - Hinweis von Clip-Scout: Entdeckung YouTube-Trends: keine Daten erhalten
-- Ideen-Entwickler: 3 neue Ideen (llm) (Lauf 2026-12-18T11:26:30Z).
+- Ideen-Entwickler: 6 neue Ideen (llm) (Lauf 2026-12-19T10:51:14Z).
 - Lern-Analyst: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-10T15:13:17Z) – ist der Zeitplan aktiv?
 - Hinweis von Lern-Analyst: Noch keine Uploads in firma_daten/uploads.json – es gibt nichts auszuwerten (Erkundung).
 - Messung: kein Lauf in den letzten 24 Stunden (zuletzt 2026-11-09T14:43:23Z) – ist der Zeitplan aktiv?
 - Hinweis von Messung: Noch keine Post-Links (uploads.json / clip_radar.json clip_posts) – nichts zu messen.
-- News-Reporter: 60 Meldungen, davon 15 bestätigt (Lauf 2026-12-19T09:35:57Z).
+- News-Reporter: 60 Meldungen, davon 9 bestätigt (Lauf 2026-12-20T05:33:39Z).
 - Hinweis von News-Reporter: GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)
-- Putzmann: 40 entfernt (Lauf 2026-12-19T09:37:05Z).
-- recherche: 3 Themen, 11 Seiten gelesen, 2 bestätigte Aussagen (Lauf 2026-12-18T12:59:54Z).
+- Putzmann: 51 entfernt (Lauf 2026-12-20T09:43:20Z).
+- recherche: 3 Themen, 9 Seiten gelesen, 4 bestätigte Aussagen (Lauf 2026-12-19T12:30:38Z).
 - Trend-Scout: 80 Themen aus 2 Quellen (Lauf 2026-12-19T04:57:45Z).
 - Hinweis von Trend-Scout: YouTube DE: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { "error": "invalid_grant", "error_description":…
 - Hinweis von Trend-Scout: YouTube US: nicht erreichbar (UploadError: YouTube-Anmeldung fehlgeschlagen (Token abgelaufen?… neu einloggen): HTTP 400 { "error": "invalid_grant", "error_description":…
-- vorrecherche: 36 Einträge (2 neu, 18 aktuell, 2 aufgeschoben) (Lauf 2026-12-19T09:02:32Z).
+- vorrecherche: 36 Einträge (1 neu, 20 aktuell, 1 aufgeschoben) (Lauf 2026-12-20T09:12:51Z).
 - Hinweis von vorrecherche: hoechste-gebaeude (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt
 - Hinweis von vorrecherche: hoechste-gebaeude (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt
-- Welt-Blick: 11 Themen, 2 nur im Ausland, 1 Verbindungen (Lauf 2026-12-19T05:30:45Z).
-- Hinweis von Welt-Blick: GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)
+- Welt-Blick: 9 Themen, 1 nur im Ausland, 1 Verbindungen (Lauf 2026-12-20T05:24:19Z).
+- Hinweis von Welt-Blick: GDELT: keine Daten erhalten
 - Wissens-Sammler: 28 Quellen gelesen, 4 neue Regeln, 30 gesamt (Lauf 2026-12-14T21:29:39Z).
-- 3 neue Video-Ideen in den letzten 24 Stunden, z. B. „Wie Darmbakterien unser Denken beeinflussen“ und „Die unsichtbare Macht in deinem Bauch“.
+- 6 neue Video-Ideen in den letzten 24 Stunden, z. B. „Die größten Auslegerbrücken im Überblick“ und „Was hinter der Methode 'Harvest now, decrypt later' steckt“.
 - Wissens-Sammler: 4 neue Regeln gelernt.
 
 ## 2. Bestätigte Meldungen (≥ 2 unabhängige Betreiber)
 
-- Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO – bestätigt von 5 unabhängigen Quellgruppen (Wikipedia · BBC News – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); NPR – gehört NPR; Wikipedia · Reuters – gehört Thomson Reuters; Wikipedia · AP – gehört The Associated Press).
-  Quellen: [Wikipedia · BBC News](https://www.bbc.com/news/articles/cqj9mmre7v1mo) [Deutsche Welle (en)](https://www.dw.com/en/luigi-mangione-sentenced-to-35-years-for-health-care-ceo-s-killing/a-80263160?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/18/g-s1-160229/up-first-newsletter-epstein-bill-veto-luigi-mangione-jacky-liang-lutnick-testimony) [Wikipedia · Reuters](https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/) [Wikipedia · AP](https://apnews.com/article/britain-iran-spying-tehran-sepahvand-manesh-journalists-50ed14bae827a5213a9731840204b694)
-- Chinese premiere of Dune: Part Three cancelled – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/china-dune-premier-canceled-amid-rumored-costume-furore/a-80265577?maca=en-rss-en-all-1573-xml-mrss)
-- US says thousands of Somali refugees could be deported – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/trump-administration-moves-to-deport-4-400-somali-refugees/a-80265534?maca=en-rss-en-all-1573-xml-mrss)
-- Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut – bestätigt von 2 unabhängigen Quellgruppen (Tagesschau – gehört ARD; Deutsche Welle – staatlich (Deutschland)).
-  Quellen: [Tagesschau](https://www.tagesschau.de/inland/breitscheidplatz-anschlag-zehn-jahre-100.html) [Deutsche Welle](https://www.dw.com/de/weihnachtsmarkt-attentat-2016-in-berlin-zehn-jahre-trauer/a-80253225?maca=de-rss-de-all-1119-xml-mrss)
-- Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c6greryl1xlvo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/nyc-subway-killing-jacky-liang-s-family-demands-tougher-juvenile-laws/a-80265465?maca=en-rss-en-all-1573-xml-mrss)
-- US soldier found guilty of wire fraud in $400,000 bet on Maduro's ouster – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
-  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/us-soldier-convicted-of-fraud-for-polymarket-bets-on-maduro-s-capture/a-80265434?maca=en-rss-en-all-1573-xml-mrss)
+- Romania accuses Russia of attacking three cargo ships in Nato country's waters – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); Wikipedia · Al Jazeera – staatlich (Katar)).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/romania-says-russia-is-targeting-ships-in-black-sea-drone-attacks/a-80266664?maca=en-rss-en-all-1573-xml-mrss) [Wikipedia · Al Jazeera](https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing)
+- US says thousands of Somali refugees could be deported – bestätigt von 3 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland); NPR – gehört NPR).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/trump-administration-moves-to-deport-4-400-somali-refugees/a-80265534?maca=en-rss-en-all-1573-xml-mrss) [NPR](https://www.npr.org/2026/12/19/nx-s1-6086253/rubio-somali-refugees-threat)
+- Emotional testimony and an apology: Inside Luigi Mangione’s sentencing – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Wikipedia · Reuters – gehört Thomson Reuters).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/videos/c68x0x8pp517o?at_medium=RSS&at_campaign=rss) [Wikipedia · Reuters](https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/)
+- The Houthis attack three power stations in the Jazan Province , Saudi Arabia , including at Al Madaya . – bestätigt von 3 unabhängigen Quellgruppen (Wikipedia · Al Jazeera – staatlich (Katar); Wikipedia · Reuters – gehört Thomson Reuters; Wikipedia · Al Arabiya – gehört Middle East Broadcasting Center und Public Investment Fund).
+  Quellen: [Wikipedia · Al Jazeera](https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations) [Wikipedia · Reuters](https://www.reuters.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation-2026-12-19/) [Wikipedia · Al Arabiya](https://english.alarabiya.net/News/middle-east/2026/12/18/houthis-attacked-power-distribution-station-in-jazan-saudiled-coalition-says)
+- First Lady Melania Trump calls Republican's Epstein allegations 'lies' – bestätigt von 2 unabhängigen Quellgruppen (Wikipedia · BBC News – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
+  Quellen: [Wikipedia · BBC News](https://www.bbc.com/news/articles/cqj9mmre7v1mo) [Deutsche Welle (en)](https://www.dw.com/en/melania-trump-accuses-lawmaker-of-lies-about-epstein-files/a-80267201?maca=en-rss-en-all-1573-xml-mrss)
+- Anglo American copper mine in Chile ordered to suspend operations after spill – bestätigt von 2 unabhängigen Quellgruppen (BBC World – gehört BBC; Deutsche Welle (en) – staatlich (Deutschland)).
+  Quellen: [BBC World](https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&at_campaign=rss) [Deutsche Welle (en)](https://www.dw.com/en/chile-suspends-anglo-american-copper-mine-after-pollution-spill/a-80267091?maca=en-rss-en-all-1573-xml-mrss)
 
 ## 3. Deutschland von außen
 
-- Nur im Ausland gefunden (2 Betreiber: Pakistan, Türkei): European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin – in den ausgewerteten deutschen Medien keine passende Meldung. Hinweis: Anadolu ist staatsnah getragen. Quellen: Anadolu – staatlich (Türkei); Dawn – gehört Dawn Media Group.
-  Quellen: [Anadolu (Türkei)](https://www.aa.com.tr/en/world/european-regional-powers-to-discuss-gaza-peace-efforts-egypts-top-diplomat-says-in-berlin/4164040) [Dawn (Pakistan)](https://www.dawn.com/news/2052106/r4-bloc-european-powers-call-for-end-to-attacks-on-commercial-shipping-in-berlin-talks)
 - Nur im Ausland gefunden (2 Betreiber: Großbritannien): German states back commission to assess possible ban on far-right AfD – in den ausgewerteten deutschen Medien keine passende Meldung. Quellen: BBC Europe – gehört BBC; Guardian Germany – gehört Guardian Media Group.
   Quellen: [BBC Europe (Großbritannien)](https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss) [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/18/german-states-working-group-ban-the-afd)
-- Ausland (Spanien): Despertar y derrota de un monstruo en Alemania Quellen: El País – gehört PRISA.
-  Quellen: [El País (Spanien)](https://elpais.com/opinion/2026-12-19/despertar-y-derrota-de-un-monstruo-en-alemania.html)
-- Ausland (Spanien): La competición de poetas en euskera que fascina al cineasta alemán Werner Herzog Quellen: El País – gehört PRISA.
-  Quellen: [El País (Spanien)](https://elpais.com/espana/2026-12-19/la-competicion-de-poetas-en-euskera-que-fascina-al-cineasta-aleman-werner-herzog.html)
-- Ausland (Spanien): El consumo amarga las fiestas a los mercadillos navideños alemanes Quellen: El País – gehört PRISA.
-  Quellen: [El País (Spanien)](https://elpais.com/economia/negocios/carta-del-corresponsal/2026-12-19/el-consumo-amarga-las-fiestas-a-los-mercadillos-navidenos-alemanes.html)
-- Ausland (Spanien): La Cámara alta del Parlamento alemán aprueba crear un grupo de trabajo que estudie la ilegalización de AfD Quellen: El País – gehört PRISA.
-  Quellen: [El País (Spanien)](https://elpais.com/internacional/2026-12-18/la-camara-alta-del-parlamento-aleman-aprueba-crear-un-grupo-de-trabajo-que-estudie-la-ilegalizacion-de-afd.html)
-- Ausland (Großbritannien): Women’s shelters in AfD-run German state fear for future despite funding U-turn Quellen: Guardian Germany – gehört Guardian Media Group.
-  Quellen: [Guardian Germany (Großbritannien)](https://www.theguardian.com/world/2026/dec/18/womens-shelters-afd-state-fear-funding)
-- Ausland (Österreich): „Arbeitsgruppe zu AfD-Verbotsverfahren offenbar wegen Dobrindt-Veto vor dem Aus“ – Deutschland (Tagesschau): „Dobrindt will Arbeitsgruppe zu AfD-Verbotsverfahren offenbar nicht einberufen“. Beides ist nur nebeneinandergestellt, nicht bewertet. Quellen: Der Standard – gehört Oscar Bronner.
-  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000354906/abstimmung-252ber-pr252fung-von-afd-verbotsantrag-im-deutschen-bundesrat?ref=rss) [Tagesschau](https://www.tagesschau.de/inland/innenpolitik/dobrindt-afd-verbotsverfahren-104.html)
+- Ausland (Spanien): Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión” Quellen: El País – gehört PRISA.
+  Quellen: [El País (Spanien)](https://elpais.com/economia/2026-12-20/los-creadores-de-los-nuevos-billetes-del-euro-pertenecemos-a-la-primera-generacion-que-ha-crecido-sin-fronteras-esperamos-transmitir-este-espiritu.html)
+- Ausland (Schweiz): Die Frau gegen Merz: Manuela Schwesig will den Kanzler beerben Quellen: NZZ – gehört NZZ-Mediengruppe.
+  Quellen: [NZZ (Schweiz)](https://www.nzz.ch/international/die-frau-gegen-merz-manuela-schwesig-will-den-kanzler-beerben-ld.10095160)
+- Ausland (Pakistan): Islamabad, Riyadh hail ‘special bond’ in Berlin meeting; Dar also meets foreign ministers of UK, France, Italy Quellen: Dawn – gehört Dawn Media Group.
+  Quellen: [Dawn (Pakistan)](https://www.dawn.com/news/2052334/islamabad-riyadh-hail-special-bond-in-berlin-meeting-dar-also-meets-foreign-ministers-of-uk-france-italy)
+- Ausland (Spanien): Alemania, frente al dilema de frenar a la extrema derecha de AfD, que ya está en el poder Quellen: El País – gehört PRISA.
+  Quellen: [El País (Spanien)](https://elpais.com/internacional/2026-12-19/alemania-frente-al-dilema-de-frenar-a-la-extrema-derecha-de-afd-ya-en-el-poder.html)
+- Ausland (Österreich): Trinkgeldvorschläge bei Kartenzahlungen in Deutschland unbeliebt Quellen: Der Standard – gehört Oscar Bronner.
+  Quellen: [Der Standard (Österreich)](https://www.derstandard.at/story/3000000355120/trinkgeld-vorschl228ge-bei-kartenzahlungen-unbeliebt?ref=rss)
+- Ausland (Türkei): European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin Hinweis: Anadolu ist staatsnah getragen. Quellen: Anadolu – staatlich (Türkei).
+  Quellen: [Anadolu (Türkei)](https://www.aa.com.tr/en/world/european-regional-powers-to-discuss-gaza-peace-efforts-egypts-top-diplomat-says-in-berlin/4164040)
+- Ausland (Türkei): Türkiye stresses need for joint solutions to Middle East, Europe challenges at Berlin meetings Beteiligte Länder (für die Übereinstimmung nicht gezählt): Türkei. Hinweis: Anadolu ist staatsnah getragen. Quellen: Anadolu – staatlich (Türkei).
+  Quellen: [Anadolu (Türkei)](https://www.aa.com.tr/en/turkiye/turkiye-stresses-need-for-joint-solutions-to-middle-east-europe-challenges-at-berlin-meetings/4164262)
 
 ## 4. Belegte Verbindungen (Wikidata)
 
-- Werner Herzog – laut Wikidata Mitglied von: Directors Guild of America (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „La competición de poetas en euskera que fascina al cineasta alemán Werner Herzog“.
-  Quellen: [Werner Herzog (Wikidata)](https://www.wikidata.org/wiki/Q44131) [Directors Guild of America](https://www.wikidata.org/wiki/Q1227533)
+- Manuela Schwesig – laut Wikidata Amt: Ministerpräsident Mecklenburg-Vorpommerns (kein Enddatum eingetragen – ob noch aktuell, ist offen); Amt: Parteivorsitzender (kein Enddatum eingetragen – ob noch aktuell, ist offen); Amt: Mitglied des Bundesrates (kein Enddatum eingetragen – ob noch aktuell, ist offen); Partei: Sozialdemokratische Partei Deutschlands (kein Enddatum eingetragen – ob noch aktuell, ist offen). Genannt in: „Die Frau gegen Merz: Manuela Schwesig will den Kanzler beerben“.
+  Quellen: [Manuela Schwesig (Wikidata)](https://www.wikidata.org/wiki/Q72845) [Ministerpräsident…](https://www.wikidata.org/wiki/Q14917672) [Parteivorsitzender](https://www.wikidata.org/wiki/Q1553195) [Mitglied des Bundesrates](https://www.wikidata.org/wiki/Q15835370) [Sozialdemokratische Partei Deutschlands](https://www.wikidata.org/wiki/Q49768)
 
 ## 5. Offene Fragen (nicht belegt, nur Fragen)
 
-- OFFENE FRAGE (unbelegt): Warum berichten 2 ausländische Betreiber über „European, regional powers to discuss Gaza, peace efforts, Egypt's top diplomat says in Berlin“, während in den ausgewerteten deutschen Medien keine passende Meldung auftaucht? Eine Erklärung ist nicht belegt.
-  Quellen: [Anadolu](https://www.aa.com.tr/en/world/european-regional-powers-to-discuss-gaza-peace-efforts-egypts-top-diplomat-says-in-berlin/4164040) [Dawn](https://www.dawn.com/news/2052106/r4-bloc-european-powers-call-for-end-to-attacks-on-commercial-shipping-in-berlin-talks)
 - OFFENE FRAGE (unbelegt): Warum berichten 2 ausländische Betreiber über „German states back commission to assess possible ban on far-right AfD“, während in den ausgewerteten deutschen Medien keine passende Meldung auftaucht? Eine Erklärung ist nicht belegt.
   Quellen: [BBC Europe](https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss) [Guardian Germany](https://www.theguardian.com/world/2026/dec/18/german-states-working-group-ban-the-afd)
-- OFFENE FRAGE (unbelegt): Wird „Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
-  Quellen: [Tagesschau](https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html)
-- OFFENE FRAGE (unbelegt): Wird „Fliegender Weihnachtsmann, Pistenraupen bei Nacht, Brot in Kandahar“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
-  Quellen: [Tagesschau](https://www.tagesschau.de/multimedia/bilder/blickpunkte-10636.html)
+- OFFENE FRAGE (unbelegt): Wird „Alarmbereitschaft in Berlin: Polizei nimmt Islamisten fest“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
+  Quellen: [Tagesschau](https://www.tagesschau.de/inland/gesellschaft/festnahme-gefaehrder-islamist-100.html)
+- OFFENE FRAGE (unbelegt): Wird „Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren“ (bisher nur Tagesschau) von einer zweiten unabhängigen Quelle bestätigt?
+  Quellen: [Tagesschau](https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html)
 
 ## 6. Clip-Team (nur Belegtes)
 
-- Im Hype (Top 10 von 14 entdeckten Creatorn): 1. Lara Trautmann (youtube, Erlaubnis offen) · 2. MontanaBlack (twitch, Erlaubnis offen) · 3. Trymacs (twitch, 5 Aufrufe/Stunde, Erlaubnis offen) · 4. Papaplatte (twitch, 1 Aufrufe/Stunde, Erlaubnis offen) · 5. Knossi (twitch, Erlaubnis offen) · 6. HandOfBlood (twitch, 4 Aufrufe/Stunde, Erlaubnis offen) · 7. Reved (twitch, Erlaubnis offen) · 8. Gronkh (twitch, 11 Aufrufe/Stunde, Erlaubnis offen) · 9. EliasN97 (twitch, 28 Aufrufe/Stunde, Erlaubnis offen) · 10. Stegi (twitch, Erlaubnis offen)
+- Im Hype (Top 10 von 14 entdeckten Creatorn): 1. Lara Trautmann (youtube, Erlaubnis offen) · 2. MontanaBlack (twitch, Erlaubnis offen) · 3. Trymacs (twitch, 60 Aufrufe/Stunde, Erlaubnis offen) · 4. Papaplatte (twitch, 1 Aufrufe/Stunde, Erlaubnis offen) · 5. Knossi (twitch, Erlaubnis offen) · 6. HandOfBlood (twitch, 0 Aufrufe/Stunde, Erlaubnis offen) · 7. Reved (twitch, Erlaubnis offen) · 8. Gronkh (twitch, Erlaubnis offen) · 9. EliasN97 (twitch, 27 Aufrufe/Stunde, Erlaubnis offen) · 10. Stegi (twitch, Erlaubnis offen)
   Quellen: [Lara Trautmann](https://de.wikipedia.org/wiki/Lara_Trautmann) [MontanaBlack](https://www.twitch.tv/montanablack88) [Trymacs](https://www.twitch.tv/trymacs) [Papaplatte](https://www.twitch.tv/papaplatte) [Knossi](https://www.twitch.tv/knossi)
 - Im Hype, Erlaubnis offen: Lara Trautmann – Wikipedia-Top Rang 11 (de), Beruf laut Wikidata passt.
   Quellen: [Quelle](https://de.wikipedia.org/wiki/Lara_Trautmann)
