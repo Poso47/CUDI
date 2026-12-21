@@ -1,10 +1,319 @@
 {
- "erzeugt": "2026-12-20T10:54:46Z",
+ "erzeugt": "2026-12-21T13:08:42Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 49,
- "neu": 7,
+ "anzahl": 58,
+ "neu": 12,
  "ideen": [
+  {
+   "id": "idee-ad63b1e7",
+   "bereich": "ranking",
+   "titel": "Riesige Auslegerbrücken im Vergleich",
+   "thema": "Die größten Auslegerbrücken der Welt und ihre Dimensionen",
+   "begruendung": "Bezieht sich auf den Eintrag 'Liste der größten Auslegerbrücken', welcher Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-19 war.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "vorlage",
+   "hinweis": "passende Vorlage „groesste-inseln“",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "vorlage": "groesste-inseln"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-21T13:07:34Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-e620d4cc",
+   "bereich": "erklaer",
+   "titel": "Wie funktionieren Auslegerbrücken?",
+   "thema": "Die Bauweise und Statik von Auslegerbrücken einfach erklärt",
+   "begruendung": "Stützt sich auf 'Liste der größten Auslegerbrücken', die am 2026-12-19 auf Platz 2 der meistgelesenen Wikipedia-Seiten (de) lag.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Bauweise und Statik von Auslegerbrücken einfach erklärt"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-21T13:07:34Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-bbb10eb4",
+   "bereich": "erklaer",
+   "titel": "Was hinter dem Begriff 'Going postal' steckt",
+   "thema": "Die Herkunft und Bedeutung des Begriffs 'Going postal'",
+   "begruendung": "Basiert auf dem Eintrag 'Going postal', der am 2026-12-19 Platz 3 der meistgelesenen Wikipedia-Seiten (en) war.",
+   "quelle": {
+    "name": "Going postal",
+    "typ": "trend",
+    "score": 85.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Herkunft und Bedeutung des Begriffs 'Going postal'"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-21T13:07:34Z"
+  },
+  {
+   "id": "idee-43c385e2",
+   "bereich": "erklaer",
+   "titel": "Die Geschichte hinter der Endung .xxx",
+   "thema": "Hintergrund und Entstehung der Top-Level-Domain .xxx",
+   "begruendung": "Bezieht sich auf '.xxx', das am 2026-12-19 Platz 6 der meistgelesenen Wikipedia-Seiten (en) belegte.",
+   "quelle": {
+    "name": ".xxx",
+    "typ": "trend",
+    "score": 78.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Hintergrund und Entstehung der Top-Level-Domain .xxx"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-21T13:07:34Z"
+  },
+  {
+   "id": "idee-9ab0f342",
+   "bereich": "fakten",
+   "titel": "Fakten über den Flughafen Rostock-Laage",
+   "thema": "Wissenswertes zur Geschichte des Flughafens Rostock-Laage",
+   "begruendung": "Stützt sich auf 'rostock airport' und die Meldung zur Geschichte vom Militärstützpunkt zum Pannen-Airport (Ostsee Zeitung).",
+   "quelle": {
+    "name": "rostock airport",
+    "typ": "trend",
+    "score": 73.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes zur Geschichte des Flughafens Rostock-Laage",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-21T13:07:34Z"
+  },
+  {
+   "id": "idee-74c81fdb",
+   "bereich": "fakten",
+   "titel": "Fakten über die Weihnachtsferien in NRW",
+   "thema": "Wissenswertes rund um die Weihnachtsferien in Nordrhein-Westfalen",
+   "begruendung": "Basiert auf dem Trend 'weihnachtsferien nrw 2026' auf Platz 1 der Google-Trends (DE).",
+   "quelle": {
+    "name": "weihnachtsferien nrw 2026",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes rund um die Weihnachtsferien in Nordrhein-Westfalen",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-21T13:07:34Z"
+  },
+  {
+   "id": "idee-e21fe283",
+   "bereich": "story",
+   "titel": "Wenn die Urlaubspläne für NRW verrückt spielen",
+   "thema": "Der alltägliche Stress bei der Planung von Weihnachtsferien und Urlaub",
+   "begruendung": "Stützt sich auf den Trend 'weihnachtsferien nrw 2026' (Platz 1 der Google-Trends DE).",
+   "quelle": {
+    "name": "weihnachtsferien nrw 2026",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Der alltägliche Stress bei der Planung von Weihnachtsferien und Urlaub",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-21T13:07:34Z"
+  },
+  {
+   "id": "idee-6caf05c8",
+   "bereich": "story",
+   "titel": "Das Chaos am Flughafen vor dem Urlaub",
+   "thema": "Typische Alltagsgeschichten und Nervenkitzel vor dem Abflug am Flughafen",
+   "begruendung": "Bezieht sich auf 'rostock airport' (Platz 5 der Google-Trends DE).",
+   "quelle": {
+    "name": "rostock airport",
+    "typ": "trend",
+    "score": 73.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Typische Alltagsgeschichten und Nervenkitzel vor dem Abflug am Flughafen",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-21T13:07:34Z"
+  },
+  {
+   "id": "idee-cb65c487",
+   "bereich": "story",
+   "titel": "Der Traum vom Lotto-Sechser am Wochenende",
+   "thema": "Die typischen Gedanken und Träume beim Ausfüllen des Lottoscheins",
+   "begruendung": "Basiert auf dem Trend 'ziehung lottozahlen' auf Platz 4 der Google-Trends (DE).",
+   "quelle": {
+    "name": "ziehung lottozahlen",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Die typischen Gedanken und Träume beim Ausfüllen des Lottoscheins",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-21T13:07:34Z"
+  },
+  {
+   "id": "idee-29a8d40f",
+   "bereich": "reportage",
+   "titel": "Hintergründe zum Stopp des Schienenverkehrs auf der Krim-Brücke",
+   "thema": "Auswirkungen von Schlägen auf die Krim-Brücke auf den Bahnverkehr",
+   "begruendung": "Stützt sich auf die bestätigte Meldung 'Ukraine says strikes on Putin's Crimean Bridge halted rail traffic' (BBC World).",
+   "quelle": {
+    "name": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Auswirkungen von Schlägen auf die Krim-Brücke auf den Bahnverkehr",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-21T13:07:34Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-43e35e63",
+   "bereich": "reportage",
+   "titel": "Lage in Beirut nach Massenprotesten von Hisbollah-Anhängern",
+   "thema": "Die aktuelle Situation und Berichte aus Beirut nach den Protesten",
+   "begruendung": "Basiert auf der bestätigten Meldung zu den Protesten in Beirut (BBC World / Tagesschau).",
+   "quelle": {
+    "name": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "Wikipedia · Al Jazeera"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die aktuelle Situation und Berichte aus Beirut nach den Protesten",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-21T13:07:34Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-44f9f388",
+   "bereich": "reportage",
+   "titel": "Rettungsarbeiten nach Kohleminen-Explosion in Asansol",
+   "thema": "Der Stand der Rettungs- und Bergungsarbeiten nach dem Grubenunglück in Indien",
+   "begruendung": "Stützt sich auf die bestätigte Meldung 'The death toll from the explosion in a coal mine in Asansol... rises to 50' (Reuters / Wikipedia).",
+   "quelle": {
+    "name": "The death toll from the explosion in a coal mine in Asansol , West Bengal , India , rises to 50, while around eight others are ‌missing…",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · Reuters",
+     "Wikipedia · Al Jazeera"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Der Stand der Rettungs- und Bergungsarbeiten nach dem Grubenunglück in Indien",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-21T13:07:34Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-bcac084a",
    "bereich": "ranking",
@@ -1030,58 +1339,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-77224de9",
-   "bereich": "reportage",
-   "titel": "Millionen-Investition in Luftverteidigung",
-   "thema": "NATO-Länder tätigen Großeinkauf von Patriot-Raketen im Wert von Milliarden Euro",
-   "begruendung": "Die Nachricht 'NATO-Länder kaufen \"Patriot\"-Raketen für 2,4 Milliarden Euro' ist von 2 Quellen (Tagesschau) bestätigt.",
-   "quelle": {
-    "name": "NATO-Länder kaufen \"Patriot\"-Raketen für 2,4 Milliarden Euro",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "NATO-Länder tätigen Großeinkauf von Patriot-Raketen im Wert von Milliarden Euro",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-16T16:03:31Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-f240f5b4",
-   "bereich": "reportage",
-   "titel": "Zukunft von Reitsport und Hockey unklar",
-   "thema": "Mögliches Olympia-Aus für bestimmte Disziplinen bei den Spielen in Brisbane 2032",
-   "begruendung": "Die Nachricht 'Olympia-Aus in Brisbane 2032? Reitsport und Hockey unter Druck' ist von 2 Quellen (Tagesschau) bestätigt.",
-   "quelle": {
-    "name": "Olympia-Aus in Brisbane 2032? Reitsport und Hockey unter Druck",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Mögliches Olympia-Aus für bestimmte Disziplinen bei den Spielen in Brisbane 2032",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-16T16:03:31Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-a4c640fe",
    "bereich": "satire",
    "titel": "G20-Gipfel: Wer will hier eigentlich welchen Deal?",
@@ -1229,33 +1486,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-16T01:18:26Z"
-  },
-  {
-   "id": "idee-6de275b8",
-   "bereich": "reportage",
-   "titel": "So funktioniert eine Erdbeben-Messung",
-   "thema": "Erklärung, wie die Stärke und die Auswirkungen von Erderschütterungen ermittelt werden.",
-   "begruendung": "Bezieht sich auf die bestätigten Nachrichtenmeldung über das Erdbeben in Xiji County.",
-   "quelle": {
-    "name": "At least 61 people are killed, 121 others are injured, and 44 are reportedly trapped after a M w 5.4 earthquake strikes Xiji County …",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · Reuters",
-     "Wikipedia · KVTN",
-     "Wikipedia · Al Jazeera"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Erklärung, wie die Stärke und die Auswirkungen von Erderschütterungen ermittelt werden.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-16T01:18:26Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-c0a0a995",
