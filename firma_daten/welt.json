@@ -1,27 +1,29 @@
 {
- "erzeugt": "2026-12-20T21:48:50Z",
- "anzahl": 13,
+ "erzeugt": "2026-12-21T05:57:46Z",
+ "anzahl": 11,
  "nur_ausland": 0,
- "hinweise": [],
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Frankreichs Handballerinnen erobern mit Machtdemonstration EM-Gold",
-   "kurz": "Der Olympia-Zweite war in Kattowitz gegen Deutschland das überlegene Team und holte den zweiten EM-Titel nach 2018. Bronze sicherte sich Ungarn",
-   "link": "https://www.derstandard.at/story/3000000355248/frankreichs-handballerinnen-erobern-mit-machtdemonstration-em-gold-gegen-deutschland?ref=rss",
+   "titel": "Die Berliner Linkskoalition in spe nimmt sich die Freiheit, auf Kosten anderer zu regieren",
+   "kurz": "In der Bundeshauptstadt wird eine Politik entworfen, als wären die Kassen voll. Das legt einen Webfehler im deutschen Föderalismus offen: Politische Freiheit…",
+   "link": "https://www.nzz.ch/der-andere-blick/die-berliner-linkskoalition-in-spe-nimmt-sich-die-freiheit-auf-kosten-anderer-zu-regieren-ld.10097951",
    "sprache": "de",
-   "zeit": "2026-12-20T18:58:42Z",
+   "zeit": "2026-12-21T05:44:53Z",
    "ausland_quellen": 1,
    "laender": [
-    "Österreich"
+    "Schweiz"
    ],
    "laender_einig": [
-    "Österreich"
+    "Schweiz"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Frankreichs Handballerinnen erobern mit Machtdemonstration EM-Gold"
+    "NZZ (Schweiz): Die Berliner Linkskoalition in spe nimmt sich die Freiheit, auf Kosten anderer zu regieren"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -31,36 +33,34 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Der Standard",
-     "land": "Österreich",
+     "quelle": "NZZ",
+     "land": "Schweiz",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Frankreichs Handballerinnen erobern mit Machtdemonstration EM-Gold",
-     "link": "https://www.derstandard.at/story/3000000355248/frankreichs-handballerinnen-erobern-mit-machtdemonstration-em-gold-gegen-deutschland?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
+     "titel": "Die Berliner Linkskoalition in spe nimmt sich die Freiheit, auf Kosten anderer zu regieren",
+     "link": "https://www.nzz.ch/der-andere-blick/die-berliner-linkskoalition-in-spe-nimmt-sich-die-freiheit-auf-kosten-anderer-zu-regieren-ld.10097951",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Washington’s choice",
-   "kurz": "THERE is much that the countries of the region and Europe agree on where the Iran war is concerned. As was evident from Friday’s meeting in Berlin of the…",
-   "link": "https://www.dawn.com/news/2052464/washingtons-choice",
+   "titel": "Best of 2026: The girl in the box: the mysterious crime that shocked Germany – podcast",
+   "kurz": "To celebrate the winter edition of the Long Read magazine, every Monday and Friday for the rest of December we’re publishing some of our favourite crime-themed…",
+   "link": "https://www.theguardian.com/news/audio/2026/dec/21/best-of-2026-the-girl-in-the-box-the-mysterious-that-shocked-germany-podcast",
    "sprache": "en",
-   "zeit": "2026-12-20T17:26:49+05:00",
+   "zeit": "2026-12-21T05:00:25Z",
    "ausland_quellen": 1,
    "laender": [
-    "Pakistan"
+    "Großbritannien"
    ],
    "laender_einig": [
-    "Pakistan"
+    "Großbritannien"
    ],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Iran"
-   ],
+   "beteiligte_laender": [],
    "zusammenfassung": [
-    "Dawn (Pakistan): Washington’s choice"
+    "Guardian Germany (Großbritannien): Best of 2026: The girl in the box: the mysterious crime that shocked Germany – podcast"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -70,20 +70,94 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Dawn",
-     "land": "Pakistan",
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Washington’s choice",
-     "link": "https://www.dawn.com/news/2052464/washingtons-choice",
-     "eigentuemer": "gehört Dawn Media Group",
+     "titel": "Best of 2026: The girl in the box: the mysterious crime that shocked Germany – podcast",
+     "link": "https://www.theguardian.com/news/audio/2026/dec/21/best-of-2026-the-girl-in-the-box-the-mysterious-that-shocked-germany-podcast",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Modest memoir written by Angela Merkel's husband becomes instant bestseller in Germany",
+   "kurz": "Two years after former German chancellor Angela Merkel published her memoirs, those of her husband, Joachim Sauer, have topped the bestseller lists in a…",
+   "link": "https://www.lemonde.fr/en/international/article/2026/12/21/modest-memoir-written-by-angela-merkel-s-husband-becomes-instant-bestseller-in-germany_6809233_4.html",
+   "sprache": "en",
+   "zeit": "2026-12-21T04:55:54+01:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Frankreich"
+   ],
+   "laender_einig": [
+    "Frankreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Le Monde (en) (Frankreich): Modest memoir written by Angela Merkel's husband becomes instant bestseller in Germany"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Modest memoir written by Angela Merkel's husband becomes instant bestseller in Germany",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/21/modest-memoir-written-by-angela-merkel-s-husband-becomes-instant-bestseller-in-germany_6809233_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Die Energiewende ist ein Poker auf die Zukunft Europas – die Kosten und Risiken werden sträflich ignoriert",
+   "kurz": "In Deutschland und einigen Nachbarländern sind die Strompreise wegen einer Dunkelflaute kurzzeitig explodiert. Durch die voranschreitende Energiewende nimmt…",
+   "link": "https://www.nzz.ch/pro/die-energiewende-ist-ein-poker-auf-die-zukunft-europas-die-kosten-und-risiken-werden-straeflich-ignoriert-ld.10095782",
+   "sprache": "de",
+   "zeit": "2026-12-21T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Die Energiewende ist ein Poker auf die Zukunft Europas – die Kosten und Risiken werden sträflich ignoriert"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Die Energiewende ist ein Poker auf die Zukunft Europas – die Kosten und Risiken werden sträflich ignoriert",
+     "link": "https://www.nzz.ch/pro/die-energiewende-ist-ein-poker-auf-die-zukunft-europas-die-kosten-und-risiken-werden-straeflich-ignoriert-ld.10095782",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
    "titel": "Freiburg überwintert als Zweiter, Hoffenheim putzt Union Berlin, Schalke gewinnt Kellerduell",
-   "kurz": "Keisuke Goto köpfelte die Breisgauer in der 94. Minute zum Heimerfolg gegen den VfB Stuttgart. Hoffenheim siegte 5:1",
+   "kurz": "Keisuke Goto köpfelte die Breisgauer in der 94. Minute zum Heimerfolg gegen den VfB Stuttgart. Hoffenheim siegte 5:1. Die Bayern-Frauen sind nicht zu stoppen",
    "link": "https://www.derstandard.at/story/3000000355244/fu223ball-freiburg-nach-last-minute-21-gegen-stuttgart-zweiter?ref=rss",
    "sprache": "de",
    "zeit": "2026-12-20T16:43:42Z",
@@ -114,82 +188,6 @@
      "titel": "Freiburg überwintert als Zweiter, Hoffenheim putzt Union Berlin, Schalke gewinnt Kellerduell",
      "link": "https://www.derstandard.at/story/3000000355244/fu223ball-freiburg-nach-last-minute-21-gegen-stuttgart-zweiter?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Anders als in Deutschland : Feiertage in Spanien über Weihnachten",
-   "kurz": "",
-   "link": "http://www.costanachrichten.com/service/residenten-ratgeber/anders-als-in-deutschland-feiertage-in-spanien-ueber-weihnachten-94646346.html",
-   "sprache": "de",
-   "zeit": "2026-12-20T12:15:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spain"
-   ],
-   "laender_einig": [
-    "Spain"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Spanien"
-   ],
-   "zusammenfassung": [
-    "costanachrichten.com (Spain): Anders als in Deutschland : Feiertage in Spanien über Weihnachten"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "costanachrichten.com",
-     "land": "Spain",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Anders als in Deutschland : Feiertage in Spanien über Weihnachten",
-     "link": "http://www.costanachrichten.com/service/residenten-ratgeber/anders-als-in-deutschland-feiertage-in-spanien-ueber-weihnachten-94646346.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Horror Tattoos - Deutschland , wir retten Deine Haut - Hanau ( Doku - Soap ): Sonntag , 20 . 12 ., 12 : 35 , sixx",
-   "kurz": "",
-   "link": "https://www.tele.at/tv-programm/sendungen/168434/horror-tattoos-deutschland-wir-retten-deine-haut-hanau",
-   "sprache": "de",
-   "zeit": "2026-12-20T12:15:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Austria"
-   ],
-   "laender_einig": [
-    "Austria"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "tele.at (Austria): Horror Tattoos - Deutschland , wir retten Deine Haut - Hanau ( Doku - Soap ): Sonntag , 20 . 12 ., 12 : 35 , sixx"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "tele.at",
-     "land": "Austria",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Horror Tattoos - Deutschland , wir retten Deine Haut - Hanau ( Doku - Soap ): Sonntag , 20 . 12 ., 12 : 35 , sixx",
-     "link": "https://www.tele.at/tv-programm/sendungen/168434/horror-tattoos-deutschland-wir-retten-deine-haut-hanau",
-     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
@@ -269,43 +267,6 @@
    ]
   },
   {
-   "titel": "Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo",
-   "kurz": "Ocho años después de encadenar la vía Artaburu, el alavés logra el merecido reconocimiento gracias al alemán Alex Megos, autor de la primera repetición y…",
-   "link": "https://elpais.com/deportes/el-montanista/2026-12-20/iker-pou-el-escalador-que-hizo-lo-casi-imposible-y-se-revaloriza-con-el-paso-del-tiempo.html",
-   "sprache": "es",
-   "zeit": "2026-12-20T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo",
-     "link": "https://elpais.com/deportes/el-montanista/2026-12-20/iker-pou-el-escalador-que-hizo-lo-casi-imposible-y-se-revaloriza-con-el-paso-del-tiempo.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”",
    "kurz": "Los alemanes Gisela Goppel y Florian Toperngpong son los ganadores del concurso para diseñar el nuevo papel moneda europeo",
    "link": "https://elpais.com/economia/2026-12-20/los-creadores-de-los-nuevos-billetes-del-euro-pertenecemos-a-la-primera-generacion-que-ha-crecido-sin-fronteras-esperamos-transmitir-este-espiritu.html",
@@ -343,11 +304,11 @@
    ]
   },
   {
-   "titel": "Alemania, frente al dilema de frenar a la extrema derecha de AfD, que ya está en el poder",
-   "kurz": "El cordón sanitario al partido ultra, que ya lidera un gobierno regional, ha fracasado. Ahora se intenta declararlo inconstitucional",
-   "link": "https://elpais.com/internacional/2026-12-19/alemania-frente-al-dilema-de-frenar-a-la-extrema-derecha-de-afd-ya-en-el-poder.html",
+   "titel": "Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo",
+   "kurz": "Ocho años después de encadenar la vía Artaburu, el alavés logra el merecido reconocimiento gracias al alemán Alex Megos, autor de la primera repetición y…",
+   "link": "https://elpais.com/deportes/el-montanista/2026-12-20/iker-pou-el-escalador-que-hizo-lo-casi-imposible-y-se-revaloriza-con-el-paso-del-tiempo.html",
    "sprache": "es",
-   "zeit": "2026-12-19T17:36:47Z",
+   "zeit": "2026-12-20T04:30:01Z",
    "ausland_quellen": 1,
    "laender": [
     "Spanien"
@@ -358,7 +319,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "El País (Spanien): Alemania, frente al dilema de frenar a la extrema derecha de AfD, que ya está en el poder"
+    "El País (Spanien): Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -372,8 +333,8 @@
      "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Alemania, frente al dilema de frenar a la extrema derecha de AfD, que ya está en el poder",
-     "link": "https://elpais.com/internacional/2026-12-19/alemania-frente-al-dilema-de-frenar-a-la-extrema-derecha-de-afd-ya-en-el-poder.html",
+     "titel": "Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo",
+     "link": "https://elpais.com/deportes/el-montanista/2026-12-20/iker-pou-el-escalador-que-hizo-lo-casi-imposible-y-se-revaloriza-con-el-paso-del-tiempo.html",
      "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
@@ -452,59 +413,93 @@
      "zaehlt_nicht": ""
     }
    ]
-  },
+  }
+ ],
+ "verbindungen": [
   {
-   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Bei einem IT-Angriff im Wallis sollen 20 000 E-Mail-Adressen gestohlen worden sein",
-   "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
-   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-   "sprache": "de",
-   "zeit": "2026-12-20T10:12:36Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Bei einem IT-Angriff im Wallis sollen 20 000 E-Mail-Adressen gestohlen worden sein"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
+   "name": "Angela Merkel",
+   "wikidata": "https://www.wikidata.org/wiki/Q567",
+   "beschreibung": "German stateswoman and retired politician (born 1954)",
+   "verbindungen": [
     {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Bei einem IT-Angriff im Wallis sollen 20 000 E-Mail-Adressen gestohlen worden sein",
-     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
+     "eigenschaft": "Amt",
+     "wert": "Bundeskanzler der Bundesrepublik Deutschland",
+     "link": "https://www.wikidata.org/wiki/Q4970706",
+     "beendet": "2021"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "1994"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "1998"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2002"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2005"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2009"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Demokratischer Aufbruch",
+     "link": "https://www.wikidata.org/wiki/Q677182",
+     "beendet": "1990"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Christlich-Demokratische Union Deutschlands (DDR)",
+     "link": "https://www.wikidata.org/wiki/Q49754",
+     "beendet": "1990"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Christlich Demokratische Union Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49762",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Zentralinstitut für Physikalische Chemie",
+     "link": "https://www.wikidata.org/wiki/Q26882567",
+     "beendet": "1990"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Presse- und Informationsamt der Bundesregierung",
+     "link": "https://www.wikidata.org/wiki/Q869805",
+     "beendet": "1990"
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Atlantik-Brücke",
+     "link": "https://www.wikidata.org/wiki/Q756504",
+     "beendet": null
     }
+   ],
+   "themen": [
+    "Modest memoir written by Angela Merkel's husband becomes instant bestseller in Germany"
    ]
   }
  ],
- "verbindungen": [],
  "wikidata_cache": {
-  "Thomas Aeschi": {
-   "keine_treffer": true
-  },
-  "Comunitat Valenciana": {
-   "keine_treffer": true
-  },
-  "Thomas Hengelbrock": {
-   "name": "Thomas Hengelbrock",
-   "wikidata": "https://www.wikidata.org/wiki/Q87912",
-   "beschreibung": "German conductor",
-   "verbindungen": []
-  },
   "Wadden Sea": {
    "name": "Wadden Sea",
    "wikidata": "https://www.wikidata.org/wiki/Q26080",
@@ -1685,6 +1680,91 @@
    "keine_treffer": true
   },
   "Iker Pou": {
+   "keine_treffer": true
+  },
+  "Berliner Linkskoalition": {
+   "keine_treffer": true
+  },
+  "Angela Merkel": {
+   "name": "Angela Merkel",
+   "wikidata": "https://www.wikidata.org/wiki/Q567",
+   "beschreibung": "German stateswoman and retired politician (born 1954)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Amt",
+     "wert": "Bundeskanzler der Bundesrepublik Deutschland",
+     "link": "https://www.wikidata.org/wiki/Q4970706",
+     "beendet": "2021"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "1994"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "1998"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2002"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2005"
+    },
+    {
+     "eigenschaft": "Amt",
+     "wert": "Mitglied des Deutschen Bundestages",
+     "link": "https://www.wikidata.org/wiki/Q1939555",
+     "beendet": "2009"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Demokratischer Aufbruch",
+     "link": "https://www.wikidata.org/wiki/Q677182",
+     "beendet": "1990"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Christlich-Demokratische Union Deutschlands (DDR)",
+     "link": "https://www.wikidata.org/wiki/Q49754",
+     "beendet": "1990"
+    },
+    {
+     "eigenschaft": "Partei",
+     "wert": "Christlich Demokratische Union Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49762",
+     "beendet": null
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Zentralinstitut für Physikalische Chemie",
+     "link": "https://www.wikidata.org/wiki/Q26882567",
+     "beendet": "1990"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Presse- und Informationsamt der Bundesregierung",
+     "link": "https://www.wikidata.org/wiki/Q869805",
+     "beendet": "1990"
+    },
+    {
+     "eigenschaft": "Mitglied von",
+     "wert": "Atlantik-Brücke",
+     "link": "https://www.wikidata.org/wiki/Q756504",
+     "beendet": null
+    }
+   ]
+  },
+  "Zukunft Europas": {
    "keine_treffer": true
   }
  }
