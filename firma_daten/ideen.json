@@ -2,7 +2,7 @@
  "erzeugt": "2026-12-20T10:54:46Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 53,
+ "anzahl": 49,
  "neu": 7,
  "ideen": [
   {
@@ -1469,133 +1469,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-14T22:51:01Z"
-  },
-  {
-   "id": "idee-b9d26463",
-   "bereich": "ranking",
-   "titel": "Giganten aus Stahl: Die größten Auslegerbrücken",
-   "thema": "Die größten Auslegerbrücken weltweit",
-   "begruendung": "Das Thema war auf Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-12.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 87.8,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12328 heißt 'Template: Location map Cyprus', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Die größten Auslegerbrücken weltweit"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-13T19:59:53Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-ebeae274",
-   "bereich": "erklaer",
-   "titel": "Wie entstehen Schnee und Glätte im Winter?",
-   "thema": "Entstehung von Schnee und Glätte",
-   "begruendung": "Der Deutsche Wetterdienst warnt vor Schnee und Glätte (DIE ZEIT).",
-   "quelle": {
-    "name": "wetter",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Entstehung von Schnee und Glätte"
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-13T19:59:53Z",
-   "recherche": [
-    {
-     "text": "Bereits in der Nacht zum Montag drohen im Norden, Osten und höheren Bergland Frost und Glätte durch überfrierende Nässe und Schnee.",
-     "status": "einzeln",
-     "datum": "2026-12-13",
-     "quellen": [
-      {
-       "quelle": "t-online",
-       "url": "https://www.t-online.de/nachrichten/panorama/wetter/id_101574744/glaettegefahr-zum-wochenstart-vor-allem-im-osten.html",
-       "datum": "2026-12-13"
-      }
-     ]
-    },
-    {
-     "text": "Winterdienst: Wer muss wann Eis und Schnee räumen?",
-     "status": "einzeln",
-     "datum": "2026-12-13",
-     "quellen": [
-      {
-       "quelle": "Tagesschau (ARD)",
-       "url": "https://www.tagesschau.de/inland/regional/viele-glaette-unfaelle-im-norden-toedliches-busunglueck-auf-a24,schnee-und-glaette-100.html",
-       "datum": "2026-12-13"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-da17ec76",
-   "bereich": "erklaer",
-   "titel": "Wie Kaltlufteinbrüche Schnee nach Europa bringen",
-   "thema": "Kaltlufteinbrüche und Schnee",
-   "begruendung": "Ein Kaltlufteinbruch bringt Schnee und Minustemperaturen (EU-Space / Onet).",
-   "quelle": {
-    "name": "pogoda",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Kaltlufteinbrüche und Schnee"
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-13T19:59:53Z"
-  },
-  {
-   "id": "idee-49a75960",
-   "bereich": "satire",
-   "titel": "Wenn der Haushaltsstreit zur ultimativen Stuhlfrage wird",
-   "thema": "Politischer Rücktritt nach gescheiterten Budgetverhandlungen",
-   "begruendung": "Der belgische Premierminister ist nach geplatzten Budgetverhandlungen zurückgetreten.",
-   "quelle": {
-    "name": "Belgium's prime minister resigns after failed budget negotiations",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "Wikipedia · AP"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
-   "auftrag": {
-    "art": "satire",
-    "thema": "Politischer Rücktritt nach gescheiterten Budgetverhandlungen",
-    "sprache": "de",
-    "meldung": "Belgium's prime minister resigns after failed budget negotiations"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-13T19:59:53Z"
   }
  ]
 }
