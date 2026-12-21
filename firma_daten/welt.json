@@ -1,6 +1,6 @@
 {
- "erzeugt": "2026-12-21T05:57:46Z",
- "anzahl": 11,
+ "erzeugt": "2026-12-21T15:53:12Z",
+ "anzahl": 10,
  "nur_ausland": 0,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
@@ -8,22 +8,22 @@
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Die Berliner Linkskoalition in spe nimmt sich die Freiheit, auf Kosten anderer zu regieren",
-   "kurz": "In der Bundeshauptstadt wird eine Politik entworfen, als wären die Kassen voll. Das legt einen Webfehler im deutschen Föderalismus offen: Politische Freiheit…",
-   "link": "https://www.nzz.ch/der-andere-blick/die-berliner-linkskoalition-in-spe-nimmt-sich-die-freiheit-auf-kosten-anderer-zu-regieren-ld.10097951",
+   "titel": "Bericht: Unternehmen aus den Emiraten plant Rechenzentrum in Berlin",
+   "kurz": "Investitionen von 2,4 Milliarden Euro vorgesehen. Das Rechenzentrum hätte in der ersten Ausbaustufe eine Kapazität von 240 Megawatt",
+   "link": "https://www.derstandard.at/story/3000000355398/bericht-unternehmen-aus-den-emiraten-plant-rechenzentrum-in-berlin?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-21T05:44:53Z",
+   "zeit": "2026-12-21T13:17:33Z",
    "ausland_quellen": 1,
    "laender": [
-    "Schweiz"
+    "Österreich"
    ],
    "laender_einig": [
-    "Schweiz"
+    "Österreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "NZZ (Schweiz): Die Berliner Linkskoalition in spe nimmt sich die Freiheit, auf Kosten anderer zu regieren"
+    "Der Standard (Österreich): Bericht: Unternehmen aus den Emiraten plant Rechenzentrum in Berlin"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -33,13 +33,50 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NZZ",
-     "land": "Schweiz",
+     "quelle": "Der Standard",
+     "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Die Berliner Linkskoalition in spe nimmt sich die Freiheit, auf Kosten anderer zu regieren",
-     "link": "https://www.nzz.ch/der-andere-blick/die-berliner-linkskoalition-in-spe-nimmt-sich-die-freiheit-auf-kosten-anderer-zu-regieren-ld.10097951",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "titel": "Bericht: Unternehmen aus den Emiraten plant Rechenzentrum in Berlin",
+     "link": "https://www.derstandard.at/story/3000000355398/bericht-unternehmen-aus-den-emiraten-plant-rechenzentrum-in-berlin?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Zverev y Nico Hulkenberg, entre los posibles estafados por Adrian Sutil, ex piloto de F1",
+   "kurz": "El alemán, que permanece en prisión provisional, está acusado de financiar varias veces los mismos coches de lujo",
+   "link": "https://elpais.com/deportes/formula-1/2026-12-21/zverev-y-nico-hulkenberg-entre-los-posibles-estafados-por-adrian-sutil-ex-piloto-de-f1.html",
+   "sprache": "es",
+   "zeit": "2026-12-21T11:11:43Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Zverev y Nico Hulkenberg, entre los posibles estafados por Adrian Sutil, ex piloto de F1"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Zverev y Nico Hulkenberg, entre los posibles estafados por Adrian Sutil, ex piloto de F1",
+     "link": "https://elpais.com/deportes/formula-1/2026-12-21/zverev-y-nico-hulkenberg-entre-los-posibles-estafados-por-adrian-sutil-ex-piloto-de-f1.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
@@ -82,11 +119,11 @@
    ]
   },
   {
-   "titel": "Modest memoir written by Angela Merkel's husband becomes instant bestseller in Germany",
-   "kurz": "Two years after former German chancellor Angela Merkel published her memoirs, those of her husband, Joachim Sauer, have topped the bestseller lists in a…",
+   "titel": "Modest memoir by the reserved 'Mr. Merkel' becomes instant bestseller in Germany",
+   "kurz": "Two years after former German chancellor Angela Merkel published her memoir, that of her husband, Joachim Sauer, has topped the bestseller lists in a country…",
    "link": "https://www.lemonde.fr/en/international/article/2026/12/21/modest-memoir-written-by-angela-merkel-s-husband-becomes-instant-bestseller-in-germany_6809233_4.html",
    "sprache": "en",
-   "zeit": "2026-12-21T04:55:54+01:00",
+   "zeit": "2026-12-21T04:55:50+01:00",
    "ausland_quellen": 1,
    "laender": [
     "Frankreich"
@@ -97,7 +134,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Le Monde (en) (Frankreich): Modest memoir written by Angela Merkel's husband becomes instant bestseller in Germany"
+    "Le Monde (en) (Frankreich): Modest memoir by the reserved 'Mr. Merkel' becomes instant bestseller in Germany"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -111,83 +148,9 @@
      "land": "Frankreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Modest memoir written by Angela Merkel's husband becomes instant bestseller in Germany",
+     "titel": "Modest memoir by the reserved 'Mr. Merkel' becomes instant bestseller in Germany",
      "link": "https://www.lemonde.fr/en/international/article/2026/12/21/modest-memoir-written-by-angela-merkel-s-husband-becomes-instant-bestseller-in-germany_6809233_4.html",
      "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Die Energiewende ist ein Poker auf die Zukunft Europas – die Kosten und Risiken werden sträflich ignoriert",
-   "kurz": "In Deutschland und einigen Nachbarländern sind die Strompreise wegen einer Dunkelflaute kurzzeitig explodiert. Durch die voranschreitende Energiewende nimmt…",
-   "link": "https://www.nzz.ch/pro/die-energiewende-ist-ein-poker-auf-die-zukunft-europas-die-kosten-und-risiken-werden-straeflich-ignoriert-ld.10095782",
-   "sprache": "de",
-   "zeit": "2026-12-21T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Die Energiewende ist ein Poker auf die Zukunft Europas – die Kosten und Risiken werden sträflich ignoriert"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Die Energiewende ist ein Poker auf die Zukunft Europas – die Kosten und Risiken werden sträflich ignoriert",
-     "link": "https://www.nzz.ch/pro/die-energiewende-ist-ein-poker-auf-die-zukunft-europas-die-kosten-und-risiken-werden-straeflich-ignoriert-ld.10095782",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Freiburg überwintert als Zweiter, Hoffenheim putzt Union Berlin, Schalke gewinnt Kellerduell",
-   "kurz": "Keisuke Goto köpfelte die Breisgauer in der 94. Minute zum Heimerfolg gegen den VfB Stuttgart. Hoffenheim siegte 5:1. Die Bayern-Frauen sind nicht zu stoppen",
-   "link": "https://www.derstandard.at/story/3000000355244/fu223ball-freiburg-nach-last-minute-21-gegen-stuttgart-zweiter?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-20T16:43:42Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Freiburg überwintert als Zweiter, Hoffenheim putzt Union Berlin, Schalke gewinnt Kellerduell"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Freiburg überwintert als Zweiter, Hoffenheim putzt Union Berlin, Schalke gewinnt Kellerduell",
-     "link": "https://www.derstandard.at/story/3000000355244/fu223ball-freiburg-nach-last-minute-21-gegen-stuttgart-zweiter?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -230,7 +193,7 @@
    ]
   },
   {
-   "titel": "Tesla plant Tausende neue Mitarbeiter für Werksausbau bei Berlin",
+   "titel": "Tesla plant tausende neue Mitarbeiter für Werksausbau bei Berlin",
    "kurz": "2029 möchte man mit der Produktion von Cybercabs starten",
    "link": "https://www.derstandard.at/story/3000000355200/tesla-plant-tausende-neue-mitarbeiter-fuer-werksausbau-bei-berlin?ref=rss",
    "sprache": "de",
@@ -245,7 +208,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Tesla plant Tausende neue Mitarbeiter für Werksausbau bei Berlin"
+    "Der Standard (Österreich): Tesla plant tausende neue Mitarbeiter für Werksausbau bei Berlin"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -259,7 +222,7 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Tesla plant Tausende neue Mitarbeiter für Werksausbau bei Berlin",
+     "titel": "Tesla plant tausende neue Mitarbeiter für Werksausbau bei Berlin",
      "link": "https://www.derstandard.at/story/3000000355200/tesla-plant-tausende-neue-mitarbeiter-fuer-werksausbau-bei-berlin?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
@@ -341,22 +304,22 @@
    ]
   },
   {
-   "titel": "German states back commission to assess possible ban on far-right AfD",
-   "kurz": "Twelve of Germany's 16 states have backed the move to examine whether a ban on the AfD would be possible under the constitution.",
-   "link": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
-   "sprache": "en",
-   "zeit": "2026-12-19T10:16:49Z",
+   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackergruppe korrigiert Angaben zu Galaxus-Datendiebstahl deutlich nach unten",
+   "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
+   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+   "sprache": "de",
+   "zeit": "2026-12-21T10:44:29Z",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
+    "Schweiz"
    ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
+   "laender_einig": [],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [],
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
    "zusammenfassung": [
-    "BBC Europe (Großbritannien): German states back commission to assess possible ban on far-right AfD"
+    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackergruppe korrigiert Angaben zu Galaxus-Datendiebstahl deutlich nach unten"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -366,13 +329,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
-     "beteiligt": false,
-     "titel": "German states back commission to assess possible ban on far-right AfD",
-     "link": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackergruppe korrigiert Angaben zu Galaxus-Datendiebstahl deutlich nach unten",
+     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -415,100 +378,8 @@
    ]
   }
  ],
- "verbindungen": [
-  {
-   "name": "Angela Merkel",
-   "wikidata": "https://www.wikidata.org/wiki/Q567",
-   "beschreibung": "German stateswoman and retired politician (born 1954)",
-   "verbindungen": [
-    {
-     "eigenschaft": "Amt",
-     "wert": "Bundeskanzler der Bundesrepublik Deutschland",
-     "link": "https://www.wikidata.org/wiki/Q4970706",
-     "beendet": "2021"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "1994"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "1998"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "2002"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "2005"
-    },
-    {
-     "eigenschaft": "Amt",
-     "wert": "Mitglied des Deutschen Bundestages",
-     "link": "https://www.wikidata.org/wiki/Q1939555",
-     "beendet": "2009"
-    },
-    {
-     "eigenschaft": "Partei",
-     "wert": "Demokratischer Aufbruch",
-     "link": "https://www.wikidata.org/wiki/Q677182",
-     "beendet": "1990"
-    },
-    {
-     "eigenschaft": "Partei",
-     "wert": "Christlich-Demokratische Union Deutschlands (DDR)",
-     "link": "https://www.wikidata.org/wiki/Q49754",
-     "beendet": "1990"
-    },
-    {
-     "eigenschaft": "Partei",
-     "wert": "Christlich Demokratische Union Deutschlands",
-     "link": "https://www.wikidata.org/wiki/Q49762",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Zentralinstitut für Physikalische Chemie",
-     "link": "https://www.wikidata.org/wiki/Q26882567",
-     "beendet": "1990"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Presse- und Informationsamt der Bundesregierung",
-     "link": "https://www.wikidata.org/wiki/Q869805",
-     "beendet": "1990"
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Atlantik-Brücke",
-     "link": "https://www.wikidata.org/wiki/Q756504",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "Modest memoir written by Angela Merkel's husband becomes instant bestseller in Germany"
-   ]
-  }
- ],
+ "verbindungen": [],
  "wikidata_cache": {
-  "Wadden Sea": {
-   "name": "Wadden Sea",
-   "wikidata": "https://www.wikidata.org/wiki/Q26080",
-   "beschreibung": "intertidal zone in the southeastern part of the North Sea (Netherlands, Germany and Denmark)",
-   "verbindungen": []
-  },
-  "Abgelehnte Asylbewerber": {
-   "keine_treffer": true
-  },
   "Mecklemburgo-Pomerania Occidental": {
    "keine_treffer": true
   },
@@ -1766,6 +1637,15 @@
   },
   "Zukunft Europas": {
    "keine_treffer": true
+  },
+  "Nico Hulkenberg": {
+   "keine_treffer": true
+  },
+  "Adrian Sutil": {
+   "name": "Adrian Sutil",
+   "wikidata": "https://www.wikidata.org/wiki/Q49235",
+   "beschreibung": "German racing driver",
+   "verbindungen": []
   }
  }
 }
