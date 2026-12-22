@@ -217,7 +217,7 @@ function checkGoals(){ goalInfo().forEach((s,i) => { if (s.done) G.goalDone[i] =
 
 function colonyStep(c,dt){
   const g = G, S = g.S, n = c.n;
-  n.worker = n.soldier = n.scout = 0;
+  n.worker = n.soldier = n.scout = n.nurse = n.digger = n.honey = 0;
   for (const a of c.ants) n[a.type]++;
   if (c.queue.length){
     c.hatchT += dt;
@@ -235,7 +235,7 @@ function colonyStep(c,dt){
   if (c.auto && c.queue.length === 0 && c.food >= costOf(c,'worker')+(S.winter ? 80 : 5) && c.ants.length < capOf(c)) enqueue(c,'worker');
   if (c.digSlot >= 0){
     const ch = c.chambers[c.digSlot];
-    ch.prog += dt*(1+Math.min(n.worker,20)*.12);
+    ch.prog += dt*(1+Math.min(n.worker,20)*.12+Math.min(n.digger,15)*.35*CM(c,'digger','dig'));
     if (ch.prog >= (ch.upg ? upgWork(ch) : CHAMBERS[ch.type].work)){
       const was = c.maxHp; c.digSlot = -1;
       if (ch.upg){ ch.upg = false; ch.prog = 0; ch.lvl = chLvl(ch)+1; gainXp(c, XP.upgrade);
@@ -247,7 +247,7 @@ function colonyStep(c,dt){
   const fg = chCount(c,'fungus');
   if (fg) addFood(c, .35*fg*M(c,'fungus')*dt);
   if (S.winter && c.ants.length){
-    c.food -= c.ants.length*.015*M(c,'winter')*TUNE.winterCost*dt;
+    c.food -= c.ants.length*.015*M(c,'winter')*Math.max(.4, 1-.03*n.honey*CM(c,'honey','winter'))*TUNE.winterCost*dt;
     if (c.food < 0){
       c.food = 0; c.starve += dt;
       if (c.starve >= 2){
@@ -260,11 +260,18 @@ function colonyStep(c,dt){
   }
   if (c.food > storeCap(c)) c.food = storeCap(c);
   if (g.t - c.lastHit > 8) c.hp = Math.min(c.maxHp, c.hp+3*dt);
+  if (n.digger && c.hp < c.maxHp) c.hp = Math.min(c.maxHp, c.hp+n.digger*.8*CM(c,'digger','repair')*dt);   // Gräberinnen reparieren
+  if (n.honey && CA(c,'honey','nectar')) addFood(c, n.honey*CA(c,'honey','nectar')*dt);
+  if (n.nurse && g.steps % 30 === 0){   // Ammen pflegen Verletzte am Bau
+    const h = .015*Math.min(n.nurse,12)*CM(c,'nurse','heal');
+    for (const a of c.ants) if (a.hp < a.maxHp && Math.abs(a.x-c.x) < NEST_R+40 && Math.abs(a.y-c.y) < NEST_R+40) a.hp = Math.min(a.maxHp, a.hp+a.maxHp*h);
+  }
   rpgStep(c,dt);
   if (c.ai){ c.aiT -= dt; if (c.aiT <= 0){ c.aiT = 1; aiThink(c); } }
 }
 
 function enqueue(c,type){
+  if (TYPES[type].lv && c.lv < TYPES[type].lv) return false;
   const cost = costOf(c,type);
   if (c.food < cost || c.queue.length >= 12) return false;
   c.food -= cost; c.queue.push(type); return true;
@@ -309,7 +316,7 @@ function antStep(a,dt){
       if (e){ hit(a,e,dmg); a.cd = .7; }
       else { const s = nearSpider(a,14); if (s){ hitSpider(a,s,dmg); a.cd = .7; } }
     }
-    if (a.type === 'worker') workerAI(a); else scoutAI(a);
+    if (a.type === 'worker') workerAI(a); else if (a.type === 'scout') scoutAI(a); else homeAI(a, T.home);
   }
   a.ph += spd*dt*.6;
   move(a, spd*dt);
@@ -325,6 +332,11 @@ function deliver(a){
   a.state = 0; a.str = 1; a.a += Math.PI;
 }
 
+// Ammen, Gräberinnen, Honigtöpfe: bleiben in Reichweite des Baus
+function homeAI(a,r){
+  const c = a.c, d = Math.hypot(c.x-a.x, c.y-a.y);
+  if (d > r) steerTo(a, c.x, c.y, .25); else wander(a, a.type === 'honey' ? .15 : .5);
+}
 function workerAI(a){
   const c = a.c;
   if (G.t-c.lastHit < 6 && Math.hypot(c.x-a.x,c.y-a.y) < 160){

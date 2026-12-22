@@ -1,12 +1,14 @@
 function updateHud(force){
   const g = G; if (!g) return;
   const c = g.colonies[0], S = season();
-  const n = {worker:0,soldier:0,scout:0}; for (const a of c.ants) n[a.type]++;
+  const n = {worker:0,soldier:0,scout:0,nurse:0,digger:0,honey:0}; for (const a of c.ants) n[a.type]++;
   const cap = storeCap(c);
   $('sFood').textContent = Math.floor(c.food)+' / '+cap;
   $('sFood').classList.toggle('full', c.food >= cap-1);
   $('sPop').textContent = c.ants.length+' / '+capOf(c);
   $('sCaste').textContent = n.worker+' · '+n.soldier+' · '+n.scout;
+  const ex = c.n.nurse+c.n.digger+c.n.honey; if (ex) $('sCaste').textContent += ' +'+ex;
+  $('sCaste').title = 'Ammen '+c.n.nurse+' · Gräberinnen '+c.n.digger+' · Honigtöpfe '+c.n.honey;
   const q = $('sQueen'); q.firstElementChild.style.width = Math.max(0,c.hp/c.maxHp*100)+'%'; q.classList.toggle('low', c.hp/c.maxHp < .35);
   $('sTime').textContent = fmtT(g.t);
   $('sYear').textContent = g.seasons ? 'Jahr '+(Math.floor(g.t/(SEASON_LEN*4))+1) : 'Wetter';
@@ -16,8 +18,11 @@ function updateHud(force){
   $('sSeasonBar').firstElementChild.style.width = ((g.t % SEASON_LEN)/SEASON_LEN*100)+'%';
   document.querySelectorAll('.brood').forEach(b => {
     const t = b.dataset.b, cost = costOf(c,t);
-    b.disabled = g.demo || c.food < cost || !c.alive;
-    b.querySelector('small').textContent = cost+' Futter';
+    const lock = TYPES[t].lv && c.lv < TYPES[t].lv;
+    b.disabled = g.demo || c.food < cost || !c.alive || lock;
+    b.classList.toggle('locked', !!lock);
+    b.querySelector('small').textContent = lock ? 'ab Stufe '+TYPES[t].lv : cost+' Futter';
+    b.title = TYPES[t].d || '';
     const k = c.queue.filter(x => x === t).length;
     b.querySelector('.q').textContent = k ? k : '';
   });
@@ -121,6 +126,7 @@ function setView(v){
   $('btnView').setAttribute('aria-pressed', String(v === 'under'));
   $('btnView').querySelector('b').textContent = v === 'under' ? 'Oberfläche' : 'Bau';
   $('mini').hidden = v === 'under';
+  $('bar').classList.toggle('under', v === 'under');
   document.querySelectorAll('.tool').forEach(b => b.disabled = v === 'under');
   $('hint').textContent = v === 'under' ? HINTS.under : HINTS[tool];
 }

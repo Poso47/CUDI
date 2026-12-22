@@ -6,16 +6,16 @@ const carryAdd = c => (c.sp.mod.carry || 0) + ((c.qn && c.qn.mod.carry) || 0) + 
 const costOf = (c,t) => Math.max(1, Math.round((t === 'worker' ? (c.sp.mod.wcost ?? 10) : TYPES[t].cost)*CM(c,t,'cost')));
 const chCount = (c,type) => { let n = 0; for (const ch of c.chambers) if (ch && ch.done && ch.type === type) n += ch.lvl || 1; return n; };   // Ausbaustufen zählen mit
 const capOf = c => Math.round((40 + 30*chCount(c,'brood') + 20*c.up.brood)*M(c,'cap'));
-const storeCap = c => Math.round((150 + 250*chCount(c,'store'))*M(c,'store'));
+const storeCap = c => Math.round((150 + 250*chCount(c,'store') + 40*((c.n && c.n.honey) || 0)*CM(c,'honey','store'))*M(c,'store'));
 const nestMax = c => Math.round((1000 + 400*chCount(c,'guard'))*M(c,'qhp'));
 const antMaxHp = (c,t) => TYPES[t].hp*(1+.3*c.up.armor)*M(c,'hp')*CM(c,t,'hp')*(t === 'soldier' ? M(c,'shp') : 1);
-const chamberCost = (c,type) => Math.round(CHAMBERS[type].cost*(1+.25*(c.chambers.filter(Boolean).length-3)));
+const chamberCost = (c,type) => Math.round(CHAMBERS[type].cost*(1+.25*(c.chambers.filter(Boolean).length-3))*M(c,'chcost'));
 const slotOpen = (c,i) => !c.chambers[i] && (SLOTS[i].p < 0 || (c.chambers[SLOTS[i].p] && c.chambers[SLOTS[i].p].done));
 function season(){ const g = G; if (!g || !g.seasons) return NEUTRAL; return SEASONS[Math.floor(g.t/SEASON_LEN)%4]; }
 function hatchTime(c,t){
   let h = TYPES[t].time*(1-.15*c.up.brood)*M(c,'hatch')/season().hatch/(1+.15*chCount(c,'brood'))/(1+.06*(chMaxLvl(c,'queen')-1));
   if (t === 'soldier' && chCount(c,'guard')) h *= .75;
-  h *= CM(c,t,'hatch');
+  h *= CM(c,t,'hatch')/(1+.08*Math.min((c.n && c.n.nurse) || 0, 12)*CM(c,'nurse','care'));
   return h*TUNE.hatch;
 }
 
@@ -156,7 +156,7 @@ function makeColony(i,x,y,o){
     up:{jaw:0,armor:0,legs:0,crop:0,scent:0,brood:0},
     homeP:new Float32Array(N), foodP:new Float32Array(N), rally:null, alive:true, auto:false, aiT:i*.25,
     lvl, attackAt:Math.round(15/lvl/TUNE.aiAggro), grace:TUNE.aiGrace*(o.aggressive ? 90 : (lvl < .95 ? 360 : lvl < 1.15 ? 240 : 160)), sold:.18+.14*(lvl-.8),
-    chambers:SLOTS.map(() => null), digSlot:-1, n:{worker:0,soldier:0,scout:0},
+    chambers:SLOTS.map(() => null), digSlot:-1, n:{worker:0,soldier:0,scout:0,nurse:0,digger:0,honey:0},
     st:{gathered:0,born:0,lost:0,kills:0}};
   c.chambers[0] = {type:'queen', done:true, prog:0};
   c.chambers[1] = {type:'store', done:true, prog:0};

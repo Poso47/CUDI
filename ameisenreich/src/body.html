@@ -62,6 +62,7 @@
             <li><b>Arbeiterinnen</b> sammeln Futter und verteidigen den Bau.</li>
             <li><b>Soldatinnen</b> kämpfen, folgen der Fahne und werden mit Siegen zu Veteraninnen.</li>
             <li><b>Späherinnen</b> laufen schnell, finden neues Futter und legen frische Spuren.</li>
+            <li><b>Ammen</b> (ab Stufe 4) beschleunigen die Brut und heilen Verletzte am Bau. <b>Gräberinnen</b> (ab Stufe 6) graben Kammern schneller und reparieren den Bau. <b>Honigtöpfe</b> (ab Stufe 9) sind lebende Vorratsspeicher und helfen durch den Winter.</li>
             <li><b>Bau</b>: Grabe Brut-, Vorrats-, Wachkammern und Pilzgärten. <b>Forschung</b>: 6 Bereiche mit je 3 Stufen.</li>
           </ul>
           <h3>Stufen, Talente, Fähigkeiten</h3>
@@ -166,11 +167,14 @@
       <button class="tool" data-t="erase" aria-pressed="false"><b>Verwischen</b><small>Spuren löschen</small></button>
       <button class="tool" data-t="flag" aria-pressed="false"><b>Fahne</b><small>Soldatinnen</small></button>
     </div>
-    <div class="group">
+    <div class="group" id="broodG">
       <span class="glabel">Brut</span>
       <button class="brood" data-b="worker"><b>Arbeiterin</b><small>10 Futter</small><span class="q"></span></button>
       <button class="brood" data-b="soldier"><b>Soldatin</b><small>28 Futter</small><span class="q"></span></button>
       <button class="brood" data-b="scout"><b>Späherin</b><small>16 Futter</small><span class="q"></span></button>
+      <button class="brood" data-b="nurse"><b>Amme</b><small>ab Stufe 4</small><span class="q"></span></button>
+      <button class="brood" data-b="digger"><b>Gräberin</b><small>ab Stufe 6</small><span class="q"></span></button>
+      <button class="brood" data-b="honey"><b>Honigtopf</b><small>ab Stufe 9</small><span class="q"></span></button>
     </div>
     <div class="group">
       <button class="act" id="btnView" aria-pressed="false"><b>Bau</b><small>Kammern graben</small></button>

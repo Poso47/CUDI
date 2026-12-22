@@ -12,6 +12,9 @@ const TREES = {
   soldier:{n:'Kriegerinnen', c:'#e0573f', d:'Soldatinnen: Biss, Panzer, Ausbildung, Jagd'},
   scout:  {n:'Späherinnen',  c:'#7fc6e8', d:'Späherinnen: Tempo, Sicht, Ausdauer, Spuren'},
   queen:  {n:'Königin & Bau',c:'#8fd16a', d:'Brut, Platz, Vorräte, Verteidigung des Baus'},
+  nurse:  {n:'Ammen',        c:'#f0a6c8', d:'Brutpflege und Heilung (ab Stufe 4)'},
+  digger: {n:'Gräberinnen',  c:'#c49a6c', d:'Graben, Reparieren, Ausbau (ab Stufe 6)'},
+  honey:  {n:'Honigtöpfe',   c:'#f5c542', d:'Vorrat, Winter, Nektar (ab Stufe 9)'},
 };
 const TIER_REQ = [0,0,2,5,8];
 const TALENTS = [
@@ -42,6 +45,18 @@ const TALENTS = [
   {id:'q_hoard', tree:'queen',  tier:2, max:3, n:'Vorratshüterin',    d:r => '+'+15*r+' % Lagerplatz', mod:{store:.15}},
   {id:'q_fungi', tree:'queen',  tier:3, max:3, n:'Pilzzucht',         d:r => '+'+25*r+' % Pilzertrag', mod:{fungus:.25}},
   {id:'q_winter',tree:'queen',  tier:3, max:3, n:'Winterfett',        d:r => '−'+15*r+' % Futterverbrauch im Winter', mod:{winter:-.15}},
+  {id:'n_care',  tree:'nurse',  tier:1, max:3, n:'Fürsorge',          d:r => 'Ammen beschleunigen die Brut +'+15*r+' % stärker', cm:{nurse:{care:.15}}},
+  {id:'n_milk',  tree:'nurse',  tier:2, max:3, n:'Ammenmilch',        d:r => 'Alle Ameisen +'+6*r+' % Lebenspunkte', mod:{hp:.06}},
+  {id:'n_heal',  tree:'nurse',  tier:3, max:3, n:'Wundpflege',        d:r => 'Ammen heilen +'+40*r+' % mehr', cm:{nurse:{heal:.4}}},
+  {id:'n_nest',  tree:'nurse',  tier:4, max:2, n:'Große Kinderstube', d:r => 'Ammen −'+20*r+' % Kosten und Brutzeit, +'+5*r+' % Platz im Volk', cm:{nurse:{cost:-.2, hatch:-.2}}, mod:{cap:.05}},
+  {id:'d_dig',   tree:'digger', tier:1, max:3, n:'Schaufelkiefer',    d:r => 'Gräberinnen graben +'+25*r+' % schneller', cm:{digger:{dig:.25}}},
+  {id:'d_fix',   tree:'digger', tier:2, max:3, n:'Mörtelspucke',      d:r => 'Gräberinnen reparieren den Bau +'+40*r+' % schneller', cm:{digger:{repair:.4}}},
+  {id:'d_tough', tree:'digger', tier:3, max:3, n:'Grabpanzer',        d:r => 'Gräberinnen +'+30*r+' % Lebenspunkte und +'+50*r+' % Schaden', cm:{digger:{hp:.3, dmg:.5}}},
+  {id:'d_build', tree:'digger', tier:4, max:2, n:'Tunnelbaumeisterin',d:r => 'Kammern und Ausbau −'+12*r+' % Kosten', mod:{chcost:-.12}},
+  {id:'h_store', tree:'honey',  tier:1, max:3, n:'Dehnbarer Kropf',   d:r => 'Jeder Honigtopf speichert +'+25*r+' % mehr', cm:{honey:{store:.25}}},
+  {id:'h_winter',tree:'honey',  tier:2, max:3, n:'Winterhonig',       d:r => 'Honigtöpfe senken den Winterverbrauch +'+35*r+' % stärker', cm:{honey:{winter:.35}}},
+  {id:'h_skin',  tree:'honey',  tier:3, max:2, n:'Zähe Haut',         d:r => 'Honigtöpfe +'+50*r+' % Lebenspunkte und Lebensdauer', cm:{honey:{hp:.5, life:.5}}},
+  {id:'h_nectar',tree:'honey',  tier:4, max:3, n:'Nektarquelle',      d:r => 'Jeder Honigtopf erzeugt '+(.05*r).toFixed(2).replace('.',',')+' Futter pro Sekunde', ca:{honey:{nectar:.05}}},
   {id:'q_crown', tree:'queen',  tier:4, max:2, n:'Ahnenkrone',        d:r => 'Alle aktiven Fähigkeiten laden '+15*r+' % schneller', ca:{queen:{cdr:.15}}},
 ];
 // Aktive Fähigkeiten: schalten sich mit der Volk-Stufe frei. Ihre Stärke wächst mit den Punkten in ihrer Kaste (tree).
@@ -79,7 +94,7 @@ const PERKS = {
 const chLvl = ch => ch.lvl || 1;
 const chMaxLvl = (c,type) => { let m = 0; for (const ch of c.chambers) if (ch && ch.done && ch.type === type) m = Math.max(m, chLvl(ch)); return m; };
 const perkLv = (c,type) => { const l = chMaxLvl(c,type); return l >= 5 ? 2 : l >= 3 ? 1 : 0; };
-const upgCost = (c,ch) => Math.round((CHAMBERS[ch.type].cost || 70)*chLvl(ch)*1.6);
+const upgCost = (c,ch) => Math.round((CHAMBERS[ch.type].cost || 70)*chLvl(ch)*1.6*M(c,'chcost'));
 const upgWork = ch => Math.round((CHAMBERS[ch.type].work || 30)*.7*chLvl(ch));
 
 function rpgInit(c){
@@ -99,7 +114,8 @@ function learn(c,id){
 }
 // Talent- und Kammer-Wirkungen zu Faktoren zusammenrechnen (M() multipliziert sie ein)
 function refreshMods(c){
-  const tm = {}, ta = {}, cm = {worker:{},soldier:{},scout:{},queen:{}}, ca = {worker:{},soldier:{},scout:{},queen:{}};
+  const tm = {}, ta = {}, cm = {}, ca = {};
+  for (const k in TREES){ cm[k] = {}; ca[k] = {}; }
   for (const t of TALENTS){
     const r = talRank(c,t.id); if (!r) continue;
     if (t.mod) for (const k in t.mod) tm[k] = (tm[k] ?? 1)*(1+t.mod[k]*r);
@@ -116,7 +132,8 @@ function gainXp(c,amt){
   c.xp += amt*TUNE.xpGain*(c.ai ? .8 : 1);
   while (c.lv < LV_MAX && c.xp >= xpNeed(c.lv)){
     c.xp -= xpNeed(c.lv); c.lv++; c.tp += (c.lv % 5 === 0) ? 2 : 1;
-    if (c.isPlayer){ levelUp(c); for (const a in ACTS) if (ACTS[a].lv === c.lv) toast('Neue Fähigkeit: '+ACTS[a].n+' (Taste '+ACTS[a].k+')','good'); }
+    if (c.isPlayer){ levelUp(c); for (const a in ACTS) if (ACTS[a].lv === c.lv) toast('Neue Fähigkeit: '+ACTS[a].n+' (Taste '+ACTS[a].k+')','good');
+      for (const t of TYPE_IDX) if (TYPES[t].lv === c.lv) toast('Neue Kaste: '+TYPES[t].n+' – '+TYPES[t].d,'good'); }
     else aiLearn(c);
   }
 }

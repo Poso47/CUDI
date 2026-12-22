@@ -83,3 +83,9 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 - `ACTS[a].lv` = Freischalt-Stufe (3/5/8/10/13/16/20), `ACTS[a].tree` = Kaste, deren Punkte die Fähigkeit stärken (`actPow`). Neu: Späherblick.
 - `TREES` = Kasten: worker, soldier, scout, queen. `TALENTS` mit `cm` (Faktor nur für eine Kaste), `ca` (Zuschlag) oder `mod` (ganzes Volk). Abfrage über `CM(c,typ,k)` / `CA(c,typ,k)` in Tempo, Schaden, Lebenspunkte, Lebensdauer, Brutzeit, Kosten, Traglast, Sicht, Jagdschaden, Veteranen-Rang.
 - Neue Kaste = Eintrag in `TYPES` + `TREES` + Talente; die Formeln greifen automatisch.
+
+### v7.2: Neue Kasten Ammen, Gräberinnen, Honigtöpfe
+- `TYPES.nurse/digger/honey` mit `lv` (Freischaltung 4/6/9), `home` (Radius um den Bau, `homeAI`) und Beschreibung `d`. `TYPE_SZ` = Figurengröße je Kaste.
+- Wirkung in `colonyStep`/Formeln: Ammen → `hatchTime` (−8 % je Amme, max. 12) und Heilung am Bau; Gräberinnen → Grabtempo (+35 % je Gräberin, max. 15) und Bau-Reparatur; Honigtöpfe → `storeCap` (+40 je Topf) und Winterverbrauch (−3 % je Topf, min. 40 %).
+- Je 4 Talente in `TREES.nurse/digger/honey`; Figur in `pixelAnt` (blasse Amme, großköpfige Gräberin, bernsteinfarbener Honigtopf). Bau-Ansicht zeigt sie in Brut-, Vorrats- und Baustellen-Kammern.
+- Handy: Brut-Reihe waagerecht wischbar (`#broodG`), `#app` mit `grid-template-columns:minmax(0,1fr)`.

@@ -18,8 +18,13 @@ const TYPES = {
   worker:  {n:'Arbeiterin', cost:10, hp:10, dmg:1, spd:38, carry:2, life:300, time:3},
   soldier: {n:'Soldatin',   cost:28, hp:42, dmg:6, spd:33, carry:0, life:380, time:6},
   scout:   {n:'Späherin',   cost:16, hp:8,  dmg:1, spd:64, carry:0, life:230, time:4},
+  // Kasten, die die Volk-Stufe freischaltet (lv); sie bleiben am Bau
+  nurse:   {n:'Amme',       cost:14, hp:9,  dmg:.5,spd:30, carry:0, life:340, time:3, lv:4, home:NEST_R+28, d:'Beschleunigt die Brut und pflegt verletzte Ameisen am Bau.'},
+  digger:  {n:'Gräberin',   cost:18, hp:18, dmg:2, spd:28, carry:0, life:360, time:4, lv:6, home:NEST_R+36, d:'Gräbt Kammern schneller und repariert den Bau.'},
+  honey:   {n:'Honigtopf',  cost:26, hp:22, dmg:0, spd:8,  carry:0, life:700, time:6, lv:9, home:NEST_R*.55, d:'Lebender Vorratsspeicher: mehr Lagerplatz, weniger Hunger im Winter.'},
 };
-const TYPE_IDX = ['worker','soldier','scout'];
+const TYPE_IDX = ['worker','soldier','scout','nurse','digger','honey'];
+const TYPE_SZ = {worker:1, soldier:1.3, scout:.88, nurse:.92, digger:1.12, honey:1.3};   // Größe der Figur
 // 20 Ameisenarten: col = Körperfarbe, shape = Körperbau (std/big/slim), sz = Größe, home = Heimat-Biom (+10 % Tempo dort)
 // mod-Schlüssel: dmg hp shp spd hatch store winter aphid fungus leaf wdmg wcost carry(+n) scent cap qhp spdr
 const SPECIES = {

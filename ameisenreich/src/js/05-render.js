@@ -95,7 +95,7 @@ function antSprites(col, spKey){
         x.globalCompositeOperation = 'soft-light'; x.fillStyle = rg; x.fillRect(0,0,fs,fs);
         x.globalCompositeOperation = 'destination-in'; x.drawImage(orig,0,0);
         x.globalCompositeOperation = 'source-over';
-        out[type].push(toonFrame(c, 26*ANT_VIS*(sp.sz||1)*(type === 'soldier' ? 1.3 : type === 'scout' ? .88 : 1)));
+        out[type].push(toonFrame(c, 26*ANT_VIS*(sp.sz||1)*TYPE_SZ[type]));
       }
     }
     out.photo = true;
@@ -117,11 +117,13 @@ function pixelAnt(col, sp){
   const tone = (c) => { const [r,g,b] = hex(c); const t = (k) => k < 0 ? [r*(1+k)|0, g*(1+k)|0, b*(1+k)|0] : [r+(255-r)*k|0, g+(255-g)*k|0, b+(255-b)*k|0]; return [t(.28), t(-.05), t(-.42), t(-.68)]; };
   for (const type of TYPE_IDX){
     out[type] = [];
-    const tm = type === 'soldier' ? 1.3 : type === 'scout' ? .88 : 1, ws = 26*ANT_VIS*(sp.sz||1)*tm;
+    const tm = TYPE_SZ[type], ws = 26*ANT_VIS*(sp.sz||1)*tm;
     const N = Math.max(28, Math.round(ws*pxScale()*2.4)), u = N/24, C = N/2;
     let cc = col; if (type === 'scout') cc = shade(col,.25);
-    const TB = tone(sp.col), TG = tone(cc), OUT = [26,17,10];
-    const big = shape === 'big' || type === 'soldier', slim = shape === 'slim';
+    const bodyCol = type === 'nurse' ? shade(sp.col,.45) : type === 'digger' ? shade(sp.col,-.15) : sp.col;
+    if (type === 'honey') cc = '#e9a23b';   // Honigtopf: prall gefüllter, bernsteinfarbener Hinterleib
+    const TB = tone(bodyCol), TG = tone(cc), OUT = [26,17,10];
+    const big = shape === 'big' || type === 'soldier' || type === 'digger', slim = shape === 'slim';
     for (let f=0; f<4; f++){
       const cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d');
       const img = x.createImageData(N,N), d = img.data, body = new Uint8Array(N*N);
@@ -132,8 +134,9 @@ function pixelAnt(col, sp){
           const l = -(nx*.55+ny*.85); put(px,py, r2 > .72 && l < .1 ? T[3] : l > .62 && r2 < .55 ? T[0] : l > -.3 ? T[1] : T[2], true); } };
       const line = (x0,y0,x1,y1,c) => { x0 = C+x0*u; y0 = C+y0*u; x1 = C+x1*u; y1 = C+y1*u; const n = Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))); for (let i=0;i<=n;i++) put(x0+(x1-x0)*i/n, y0+(y1-y0)*i/n, c); };
       // Körper
-      const gr = type === 'scout' ? [4.0,3.0] : [4.6,3.6];
-      ell(-5.6,0,gr[0]*(slim?.92:1),gr[1]*(slim?.85:1),TG);
+      const gr = type === 'scout' ? [4.0,3.0] : type === 'nurse' ? [4.2,3.4] : [4.6,3.6];
+      if (type === 'honey'){ ell(-4.6,0,6.3,5.6,TG); ell(-6.2,-2.2,1.6,1.1,[[255,236,170],[255,236,170],[255,236,170],[255,236,170]]); }
+      else ell(-5.6,0,gr[0]*(slim?.92:1),gr[1]*(slim?.85:1),TG);
       ell(-1.2,0,1.0,.9,TB);
       ell(1.3,0,2.5*(slim?1.1:1),1.6,TB);
       ell(big ? 5.4 : 5.0, 0, big ? 3.1 : 2.4, big ? 3.0 : 2.3, TB);
@@ -143,7 +146,7 @@ function pixelAnt(col, sp){
         if ((px > 0 && body[py*N+px-1]) || (px < N-1 && body[py*N+px+1]) || (py > 0 && body[(py-1)*N+px]) || (py < N-1 && body[(py+1)*N+px])) ol.push([px,py]); }
       for (const [px,py] of ol){ const o = (py*N+px)*4; d[o]=OUT[0]; d[o+1]=OUT[1]; d[o+2]=OUT[2]; d[o+3]=255; }
       // Beine (Dreifußgang), Fühler, Kiefer – dunkle Pixel-Linien
-      const sw = Math.sin(f*Math.PI/2)*1.6, spread = slim ? 9.2 : 7.6;
+      const sw = Math.sin(f*Math.PI/2)*(type === 'honey' ? .4 : 1.6), spread = slim ? 9.2 : 7.6;
       [[2.3,4.6],[1.3,.6],[.3,-4.2]].forEach(([bx,fx],i) => { for (const side of [-1,1]){
         const setA = (i === 1) === (side > 0), w = setA ? sw : -sw;
         const kx = bx+fx*.45+w*.5, ky = side*(spread*.55), ex = bx+fx+w, ey = side*spread;
@@ -385,11 +388,11 @@ function render(){
   }
   if (sprites){
     ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath();
-    for (const a of vis){ const s = (a.type === 'soldier' ? 1.3 : a.type === 'scout' ? .88 : 1)*ANT_VIS; ctx.moveTo(a.x+1.4+5*s, a.y+1.8); ctx.ellipse(a.x+1.4, a.y+1.8, 5*s, 2.1*s, a.a, 0, 6.283); }
+    for (const a of vis){ const s = TYPE_SZ[a.type]*ANT_VIS; ctx.moveTo(a.x+1.4+5*s, a.y+1.8); ctx.ellipse(a.x+1.4, a.y+1.8, 5*s, 2.1*s, a.a, 0, 6.283); }
     ctx.fill();
     for (const a of vis){
       const set = antSprites(a.c.color, a.c.spKey), frs = set[a.type], fr = frs[(a.ph*(set.photo ? 2 : 1.3)|0) % frs.length];
-      const ws = set.photo ? 26*ANT_VIS*(a.c.sp.sz || 1)*(a.type === 'soldier' ? 1.3 : a.type === 'scout' ? .88 : 1) : SPR_SZ*ANT_VIS;
+      const ws = set.photo ? 26*ANT_VIS*(a.c.sp.sz || 1)*TYPE_SZ[a.type] : SPR_SZ*ANT_VIS;
       const k = ws/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a);
       ctx.setTransform(DPR*z*ca*k, DPR*z*sa*k, -DPR*z*sa*k, DPR*z*ca*k, ((a.x-cam.x)*z+shx)*DPR, ((a.y-cam.y)*z+shy)*DPR);
       ctx.drawImage(fr, -fr.width/2, -fr.height/2);

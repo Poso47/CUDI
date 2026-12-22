@@ -21,7 +21,7 @@ html,body{height:100%;margin:0;}
 body{background:var(--humus);color:var(--text);font-family:var(--f-body);font-size:14px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;}
 button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;}
 button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
-#app{height:100%;display:grid;grid-template-rows:auto 1fr auto;}
+#app{height:100%;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);}
 #app.demo #top,#app.demo #bar{opacity:.35;pointer-events:none;}
 #app.demo #mini,#app.demo #hint,#app.demo #goals{display:none;}
 /* top bar */
@@ -249,3 +249,11 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 .up .perk{color:#8fd16a;}
 .up .perk.off{color:var(--muted);}
 @media (max-width:700px){ #abil{right:8px;bottom:36px;gap:6px;} .ab{width:46px;height:46px;font-size:9.5px;} .xbar{width:60px;} }
+.brood.locked{opacity:.45;border-style:dashed;}
+.brood.locked small{color:#f2d36b;}
+@media (max-width:640px){
+  #broodG{flex-wrap:nowrap;overflow-x:auto;flex:1 1 100%;min-width:0;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  #broodG::-webkit-scrollbar{display:none;}
+  #broodG .brood{flex:none;}
+  #bar.under #tools{display:none;}
+}
