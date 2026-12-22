@@ -1,0 +1,152 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search), W = q.get('w'), S = +(q.get('s')||256), N = +(q.get('n')||8);
+const R = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
+R.setSize(S,S); R.setClearColor(0,0); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(R.domElement);
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+function rnd(s){ return () => (s = (s*16807)%2147483647)/2147483647; }
+// Canvas-Texturen
+function tex(w,h,draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+function ell(r, sx, sy, sz, mat, seg=48){ const g = new THREE.SphereGeometry(r, seg, seg/2|0); g.rotateX(Math.PI/2); const m = new THREE.Mesh(g, mat); m.scale.set(sx,sy,sz); return m; } // Pole entlang z
+function tube(pts, r0, r1, mat){
+  const cur = new THREE.CatmullRomCurve3(pts, false, 'centripetal'), g = new THREE.TubeGeometry(cur, 24, 1, 8, false);
+  const p = g.attributes.position, n = g.attributes.normal, segs = 25;
+  for (let i=0;i<p.count;i++){ const t = Math.floor(i/9)/(segs-1), c = cur.getPointAt(Math.min(1,t)), r = r0+(r1-r0)*t;
+    p.setXYZ(i, c.x+(p.getX(i)-c.x)*r, c.y+(p.getY(i)-c.y)*r, c.z+(p.getZ(i)-c.z)*r); }
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); return m;
+}
+function stage(ext, h){
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x4a3a28, 1.1));
+  const L = new THREE.DirectionalLight(0xfff1dc, 2.7), d = ext*6;
+  L.position.set(-d*.55, d, -d*.7); L.castShadow = true; L.shadow.mapSize.set(2048,2048); L.shadow.radius = 5; L.shadow.bias = -.0004; L.shadow.normalBias = .01;
+  const sc = L.shadow.camera; sc.left = sc.bottom = -ext*2; sc.right = sc.top = ext*2; sc.near = .01; sc.far = d*4; scene.add(L);
+  const gr = new THREE.Mesh(new THREE.PlaneGeometry(ext*8, ext*8), new THREE.ShadowMaterial({opacity:.45}));
+  gr.rotation.x = -Math.PI/2; gr.receiveShadow = true; scene.add(gr);
+  const cam = new THREE.OrthographicCamera(-ext, ext, ext, -ext, .01, 200); cam.position.set(0, 50, 0); cam.up.set(0,0,-1); cam.lookAt(0,0,0);
+  return {scene, cam};
+}
+const shadowAll = o => o.traverse(m => { if (m.isMesh){ m.castShadow = true; m.receiveShadow = true; } });
+const out = [];
+
+// ---------------- Ameise (Kopf zeigt nach -z = Bildoben) ----------------
+function ant(ph){
+  const g = new THREE.Group();
+  const chit = new THREE.MeshPhysicalMaterial({color:0x4a3222, roughness:.34, clearcoat:1, clearcoatRoughness:.18, sheen:.3, sheenColor:0x886655});
+  const gasterTex = tex(64,256,(x,w,h) => { x.fillStyle = '#6e5e52'; x.fillRect(0,0,w,h);
+    for (const v of [.30,.47,.62,.76]){ const y = v*h; const lg = x.createLinearGradient(0,y-10,0,y+6); lg.addColorStop(0,'rgba(40,28,20,0)'); lg.addColorStop(.7,'rgba(40,28,20,.5)'); lg.addColorStop(1,'rgba(150,135,120,.25)'); x.fillStyle = lg; x.fillRect(0,y-10,w,16); }
+    x.fillStyle = 'rgba(40,28,20,.9)'; x.fillRect(0,0,w,h*.1); x.fillRect(0,h*.92,w,h*.08); });
+  const gast = new THREE.MeshPhysicalMaterial({color:0xffffff, map:gasterTex, roughness:.32, clearcoat:1, clearcoatRoughness:.12});
+  const legM = new THREE.MeshPhysicalMaterial({color:0x5a3d28, roughness:.45, clearcoat:.6, clearcoatRoughness:.3});
+  const y0 = .55;
+  // Körper
+  const head = ell(1, .58, .42, .62, chit); head.position.set(0, y0+.12, -2.05); g.add(head);
+  for (const s of [-1,1]){ const e = new THREE.Mesh(new THREE.SphereGeometry(.13,16,12), new THREE.MeshPhysicalMaterial({color:0x080605, roughness:.15, clearcoat:1})); e.position.set(s*.5, y0+.22, -2.05); g.add(e); }
+  for (const s of [-1,1]){ g.add(tube([V(s*.2,y0,-2.55),V(s*.32,y0-.05,-2.9),V(s*.12,y0-.08,-3.1)], .1, .03, chit)); }
+  const pro = ell(1, .4, .36, .48, chit); pro.position.set(0, y0+.08, -1.15); g.add(pro);
+  const meso = ell(1, .3, .3, .5, chit); meso.position.set(0, y0+.05, -.55); g.add(meso);
+  const prop = ell(1, .26, .25, .3, chit); prop.position.set(0, y0+.02, -.05); g.add(prop);
+  const pet = ell(1, .17, .24, .16, chit); pet.position.set(0, y0+.12, .32); g.add(pet);
+  const gaster = ell(1, .78, .62, 1.05, gast); gaster.rotation.x = -.12; gaster.position.set(0, y0+.2, 1.45); g.add(gaster);
+  // Fühler (geknickt), schwingen leicht
+  for (const s of [-1,1]){ const w = Math.sin(ph*2+s)*.12;
+    g.add(tube([V(s*.25,y0+.3,-2.45), V(s*.7,y0+.55,-2.9), V(s*1.05,y0+.6,-3.2+w), V(s*1.25,y0+.45,-3.75+w), V(s*1.45+w,y0+.3,-4.2)], .05, .04, legM)); }
+  // Beine: Dreifußgang
+  const hips = [-1.2, -.6, -.05];
+  for (let k=0;k<3;k++) for (const s of [-1,1]){
+    const setA = (k === 1) === (s > 0), p = ph + (setA ? 0 : Math.PI);
+    const sw = Math.sin(p), lift = Math.max(0, Math.cos(p))*.35;
+    const hip = V(s*.28, y0, hips[k]);
+    const baseZ = [-1.9, -.5, 1.0][k], spread = [1.9, 2.15, 2.05][k];
+    const foot = V(s*spread, 0, baseZ + sw*.45);
+    const knee = V(s*(spread*.55), y0+.75+lift, (hip.z+foot.z)/2 + (k-1)*.2);
+    const ankle = V(s*(spread*.88), .25+lift*.6, foot.z + (k-1)*.15);
+    g.add(tube([hip, V(s*.4,y0+.2,hip.z), knee], .12, .1, legM));
+    g.add(tube([knee, ankle], .09, .07, legM));
+    g.add(tube([ankle, V(foot.x, foot.y+lift*.4+.03, foot.z)], .065, .045, legM));
+  }
+  shadowAll(g); return g;
+}
+
+// ---------------- Wolfsspinne (Kopf zeigt nach -z) ----------------
+function spider(ph){
+  const g = new THREE.Group();
+  const hair = (base, band) => tex(256,256,(x,w,h) => { const r = rnd(7); x.fillStyle = base; x.fillRect(0,0,w,h);
+    if (band){ const lg = x.createLinearGradient(w*.35,0,w*.65,0); lg.addColorStop(0,'rgba(200,170,120,0)'); lg.addColorStop(.3,'rgba(205,175,125,.85)'); lg.addColorStop(.7,'rgba(205,175,125,.85)'); lg.addColorStop(1,'rgba(200,170,120,0)'); x.fillStyle = lg; x.fillRect(0,0,w,h); }
+    for (let i=0;i<9000;i++){ const v = r(); x.strokeStyle = v < .5 ? 'rgba(20,14,10,.35)' : 'rgba(190,160,115,.3)'; x.lineWidth = 1; const px = r()*w, py = r()*h; x.beginPath(); x.moveTo(px,py); x.lineTo(px+(r()-.5)*3, py+3+r()*4); x.stroke(); } });
+  const bodyM = new THREE.MeshStandardMaterial({map:hair('#4a3727', true), roughness:.85});
+  const abdM = new THREE.MeshStandardMaterial({map:hair('#3e2e21', true), roughness:.9});
+  const legTex = tex(32,256,(x,w,h) => { x.fillStyle = '#5a4430'; x.fillRect(0,0,w,h); for (let i=0;i<7;i++){ x.fillStyle = 'rgba(25,17,11,.85)'; x.fillRect(0,i*h/7+h/14,w,h/18); } });
+  const legM = new THREE.MeshStandardMaterial({map:legTex, roughness:.8});
+  const y0 = 1.1;
+  const ceph = ell(1, 1.25, .85, 1.55, bodyM); ceph.position.set(0, y0+.25, -1.0); g.add(ceph);
+  const abd = ell(1, 1.5, 1.1, 2.0, abdM); abd.position.set(0, y0+.3, 1.95); g.add(abd);
+  const eyeM = new THREE.MeshPhysicalMaterial({color:0x050404, roughness:.05, clearcoat:1});
+  for (const [ex,ez,er] of [[-.35,-2.1,.22],[.35,-2.1,.22],[-.55,-1.7,.16],[.55,-1.7,.16],[-.2,-2.3,.1],[.2,-2.3,.1]]){ const e = new THREE.Mesh(new THREE.SphereGeometry(er,16,12), eyeM); e.position.set(ex, y0+.75, ez); g.add(e); }
+  for (const s of [-1,1]){ const c = ell(1,.28,.28,.4, bodyM); c.position.set(s*.3, y0-.1, -2.35); g.add(c); }  // Cheliceren
+  for (const s of [-1,1]) g.add(tube([V(s*.5,y0,-2.2), V(s*.9,y0+.3,-2.7), V(s*.8,.3,-3.1)], .14, .1, legM)); // Taster
+  for (let k=0;k<4;k++) for (const s of [-1,1]){
+    const alt = (k%2 === 0) === (s > 0) ? 0 : Math.PI, p = ph+alt, sw = Math.sin(p), lift = Math.max(0,Math.cos(p))*.5;
+    const ang = [-.75,-.25,.25,.8][k], L = [4.6,4.0,4.0,4.9][k];
+    const hip = V(s*.7, y0, -1.0 + (k-1.5)*.35);
+    const dir = V(s*Math.cos(ang), 0, Math.sin(ang)).normalize();
+    const foot = hip.clone().add(dir.clone().multiplyScalar(L)); foot.y = 0; foot.z += sw*.55*(k<2?1:1);
+    const knee = hip.clone().add(dir.clone().multiplyScalar(L*.42)); knee.y = y0+1.3+lift; knee.z += sw*.2;
+    const ank = hip.clone().add(dir.clone().multiplyScalar(L*.8)); ank.y = .6+lift*.6; ank.z = foot.z - dir.z*L*.12;
+    g.add(tube([hip, knee], .34, .28, legM)); g.add(tube([knee, ank], .27, .2, legM)); g.add(tube([ank, V(foot.x,.05+lift*.3,foot.z)], .19, .12, legM));
+  }
+  shadowAll(g); return g;
+}
+
+// ---------------- Ameisenhügel (Waldameisen-Art: Nadeln, Erde, Zweige) ----------------
+function nest(dead){
+  const g = new THREE.Group(), r = rnd(11), RAD = 10;
+  const soil = tex(512,512,(x,w,h) => { x.fillStyle = dead ? '#3a3028' : '#5a422c'; x.fillRect(0,0,w,h);
+    for (let i=0;i<26000;i++){ const v = r(); x.fillStyle = `rgba(${v<.5?30:150},${v<.5?20:115},${v<.5?12:80},${.15+r()*.3})`; x.fillRect(r()*w,r()*h,1+r()*2.5,1+r()*2.5); } });
+  const geo = new THREE.CircleGeometry(RAD, 160, 0, Math.PI*2); geo.rotateX(-Math.PI/2);
+  const hgt = (x,z) => { const d = Math.hypot(x,z)/RAD; let h = Math.max(0, 1-d*d)**1.6*4.6; const cr = Math.hypot(x,z);
+    h -= Math.exp(-(cr*cr)/1.6)*1.6; h += (Math.sin(x*3.1+z*1.7)*.05+Math.sin(z*4.3-x*2.2)*.04)*(1-d); return h; };
+  const p = geo.attributes.position; for (let i=0;i<p.count;i++) p.setY(i, hgt(p.getX(i), p.getZ(i)));
+  geo.computeVertexNormals();
+  const am = tex(256,256,(x,w,h) => { const gr = x.createRadialGradient(w/2,h/2,w*.3,w/2,h/2,w*.5); gr.addColorStop(0,'#fff'); gr.addColorStop(1,'#000'); x.fillStyle = gr; x.fillRect(0,0,w,h); }); am.colorSpace = THREE.NoColorSpace;
+  const mound = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map:soil, roughness:.95, alphaMap:am, transparent:true})); g.add(mound);
+  // Nadeln, Zweigstücke, Erdkrümel
+  const needleG = new THREE.CylinderGeometry(.035,.035,1,5); needleG.rotateZ(Math.PI/2);
+  const nCols = dead ? [0x4a3d30,0x3a3027,0x5a4a3a] : [0x8a5a2c,0x6e4422,0xa06a34,0x5a3a1c,0x9a7a4a];
+  const nm = nCols.map(c => new THREE.MeshStandardMaterial({color:c, roughness:.8}));
+  const IM = nm.map(m => new THREE.InstancedMesh(needleG, m, 1600)); const cnt = nm.map(() => 0);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler();
+  for (let i=0;i<7000;i++){
+    const a = r()*6.283, d = Math.sqrt(r())*RAD*.95; if (r() < Math.pow(d/RAD,3)*1.4) continue; const x = Math.cos(a)*d, z = Math.sin(a)*d;
+    if (Math.hypot(x,z) < .9) continue; const k = (r()*nm.length)|0; if (cnt[k] >= 1600) continue;
+    E.set((r()-.5)*.5, r()*6.283, (r()-.5)*.5); Q.setFromEuler(E); const L = .5+r()*.6;
+    M.compose(V(x, hgt(x,z)+.03, z), Q, V(L,1,1)); IM[k].setMatrixAt(cnt[k]++, M);
+  }
+  IM.forEach((im,k) => { im.count = cnt[k]; g.add(im); });
+  const crumbG = new THREE.IcosahedronGeometry(.12, 0), cm = new THREE.MeshStandardMaterial({color: dead ? 0x50463c : 0x6d5236, roughness:.9});
+  const CI = new THREE.InstancedMesh(crumbG, cm, 1500);
+  for (let i=0;i<1500;i++){ const a = r()*6.283, d = .5+Math.pow(r(),1.6)*RAD*.7, x = Math.cos(a)*d, z = Math.sin(a)*d;
+    E.set(r()*6,r()*6,r()*6); Q.setFromEuler(E); const s = .6+r()*1.2; M.compose(V(x,hgt(x,z)+.05,z),Q,V(s,s*.8,s)); CI.setMatrixAt(i,M); }
+  g.add(CI);
+  const twigM = new THREE.MeshStandardMaterial({color: dead ? 0x3d342c : 0x5e4632, roughness:.85});
+  for (let i=0;i<34;i++){ const a = r()*6.283, d = 1.2+r()*RAD*.75, x = Math.cos(a)*d, z = Math.sin(a)*d, L = 1+r()*2.2;
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,L,6), twigM); t.rotation.set(Math.PI/2+(r()-.5)*.3, 0, r()*6.283); t.rotation.order = 'YXZ'; t.rotation.y = r()*6.283;
+    t.position.set(x, hgt(x,z)+.08, z); g.add(t); }
+  // Eingänge: dunkle Löcher
+  const holeM = new THREE.MeshBasicMaterial({color:0x0b0705});
+  for (const [hx,hz,hr] of [[0,0,1.05],[2.4,-1.3,.6],[-2.0,1.8,.55],[-1.1,-2.6,.45]]){ const h = new THREE.Mesh(new THREE.CircleGeometry(hr,24), holeM); h.rotation.x = -Math.PI/2; h.position.set(hx, hgt(hx,hz)+.09, hz); g.add(h); }
+  shadowAll(g); return g;
+}
+
+if (W === 'nest'){
+  for (const dead of [false, true]){ const {scene, cam} = stage(11.5); scene.add(nest(dead)); R.render(scene, cam); out.push(R.domElement.toDataURL('image/png')); }
+} else for (let f=0; f<N; f++){
+  const ph = f/N*Math.PI*2, {scene, cam} = stage(W === 'ant' ? 4.6 : 7.6);
+  scene.add(W === 'ant' ? ant(ph) : spider(ph)); R.render(scene, cam); out.push(R.domElement.toDataURL('image/png'));
+}
+window.RESULT = out;
+</script></body></html>

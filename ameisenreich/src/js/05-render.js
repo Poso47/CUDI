@@ -75,7 +75,7 @@ const SPR = {}, SPR_K = 5, SPR_SZ = 22, ANT_VIS = 1.3;   // ANT_VIS: Ameisen gr�
 function antSprites(col){
   if (SPR[col]) return SPR[col];
   const out = {};
-  if (IMG.ant_walk){   // freie Ameise (OpenGameArt, CC0), Laufzyklus 8 Bilder, Kopf oben
+  if (IMG.ant_walk){   // eigene 3D-Ameise (tools/assets3d/creatures.html), Laufzyklus 8 Bilder, Kopf oben
     const im = IMG.ant_walk, fs = im.height, n = Math.round(im.width/fs);
     for (const type of TYPE_IDX){
       out[type] = [];
@@ -84,12 +84,14 @@ function antSprites(col){
         const x = c.getContext('2d');
         x.translate(fs/2,fs/2); x.rotate(Math.PI/2); x.drawImage(im, f*fs, 0, fs, fs, -fs/2, -fs/2, fs, fs);
         x.setTransform(1,0,0,1,0,0);
-        x.globalCompositeOperation = 'source-atop';
-        // Hinterleib kräftig in Volksfarbe (wie markierte Ameisen), Kopf bleibt dunkel
+        // nur der Hinterleib in Volksfarbe (Form und Glanz bleiben), Kopf und Brust dunkel
         let [r,g,b] = hex(col); if (type === 'scout'){ r += (255-r)*.25|0; g += (255-g)*.25|0; b += (255-b)*.25|0; }
-        const lg = x.createLinearGradient(fs*.2,0,fs*.62,0);
-        lg.addColorStop(0,`rgba(${r},${g},${b},.82)`); lg.addColorStop(.55,`rgba(${r},${g},${b},.5)`); lg.addColorStop(1,`rgba(${r},${g},${b},.18)`);
-        x.fillStyle = lg; x.fillRect(0,0,fs,fs);
+        const orig = document.createElement('canvas'); orig.width = orig.height = fs; orig.getContext('2d').drawImage(c,0,0);
+        const gx = fs*.3, rg = x.createRadialGradient(gx, fs/2, 0, gx, fs/2, fs*.2);
+        rg.addColorStop(0,`rgba(${r},${g},${b},1)`); rg.addColorStop(.7,`rgba(${r},${g},${b},.9)`); rg.addColorStop(1,`rgba(${r},${g},${b},0)`);
+        x.globalCompositeOperation = 'color'; x.fillStyle = rg; x.fillRect(0,0,fs,fs);
+        x.globalCompositeOperation = 'soft-light'; x.fillStyle = rg; x.fillRect(0,0,fs,fs);
+        x.globalCompositeOperation = 'destination-in'; x.drawImage(orig,0,0);
         x.globalCompositeOperation = 'source-over';
         out[type].push(c);
       }
@@ -296,7 +298,7 @@ function render(){
     ctx.fill();
     for (const a of vis){
       const set = antSprites(a.c.color), frs = set[a.type], fr = frs[(a.ph*(set.photo ? 2 : 1.3)|0) % frs.length];
-      const ws = set.photo ? 18*ANT_VIS*(a.type === 'soldier' ? 1.3 : a.type === 'scout' ? .88 : 1) : SPR_SZ*ANT_VIS;
+      const ws = set.photo ? 23*ANT_VIS*(a.type === 'soldier' ? 1.3 : a.type === 'scout' ? .88 : 1) : SPR_SZ*ANT_VIS;
       const k = ws/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a);
       ctx.setTransform(DPR*z*ca*k, DPR*z*sa*k, -DPR*z*sa*k, DPR*z*ca*k, ((a.x-cam.x)*z+shx)*DPR, ((a.y-cam.y)*z+shy)*DPR);
       ctx.drawImage(fr, -fr.width/2, -fr.height/2);
@@ -460,6 +462,13 @@ function nestSprite(c){
   if (c.spr && c.sprAlive === c.alive) return c.spr;
   const S = 200, k = 2, cvs = document.createElement('canvas'); cvs.width = cvs.height = S*k;
   const x = cvs.getContext('2d'); x.scale(k,k); x.translate(S/2,S/2);
+  const nim = c.alive ? IMG.nest : IMG.nest_dead;
+  if (nim){ // eigener 3D-Ameisenhügel (Nadeln, Erde, Zweige)
+    x.drawImage(nim, -S*.42, -S*.42, S*.84, S*.84);
+    const hg = x.createRadialGradient(1,1,0,0,0,10); hg.addColorStop(0,'#040201'); hg.addColorStop(.75,'#160d06'); hg.addColorStop(1,'rgba(30,20,10,0)');
+    x.fillStyle = hg; x.beginPath(); x.ellipse(0,0,10,8,0,0,6.283); x.fill();
+    c.sprAlive = c.alive; return c.spr = cvs;
+  }
   const R = mulberry32(((c.x*7+c.y*13)|0) + 3);
   // Erdhügel aus ausgegrabenen Erdkrümeln: Schatten, dunkler Körper, Körner mit Licht
   const sg = x.createRadialGradient(6,8,25,6,8,80); sg.addColorStop(0,'rgba(0,0,0,.4)'); sg.addColorStop(1,'rgba(0,0,0,0)');
@@ -514,6 +523,12 @@ let SPIDER = null;
 function spiderSprites(){
   if (SPIDER) return SPIDER;
   SPIDER = [];
+  if (IMG.spider_walk){ // eigene 3D-Wolfsspinne, 8 Bilder, Kopf oben → nach +x drehen
+    const im = IMG.spider_walk, fs = im.height;
+    for (let f=0; f<8; f++){ const c = document.createElement('canvas'); c.width = c.height = fs; const x = c.getContext('2d');
+      x.translate(fs/2,fs/2); x.rotate(Math.PI/2); x.drawImage(im, f*fs, 0, fs, fs, -fs/2, -fs/2, fs, fs); SPIDER.push(c); }
+    SPIDER.photo = true; return SPIDER;
+  }
   const K = 4, SZ = 80;
   for (let f=0; f<8; f++){
     const c = document.createElement('canvas'); c.width = c.height = SZ*K;
@@ -556,8 +571,9 @@ function spiderSprites(){
   return SPIDER;
 }
 function drawSpider(s){
-  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(s.x+5,s.y+7,26,19,s.a,0,6.283); ctx.fill();
-  const fr = spiderSprites()[((s.ph*1.6)|0)&7], k = 80/fr.width*1.15;
+  const sp = spiderSprites();
+  if (!sp.photo){ ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(s.x+5,s.y+7,26,19,s.a,0,6.283); ctx.fill(); }
+  const fr = sp[((s.ph*1.6)|0)&7], k = 80/fr.width*(sp.photo ? 1.3 : 1.15);
   ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.a); ctx.scale(k,k); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore();
   if (s.hp < s.maxHp){
     ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-30,34,5,2.5); ctx.fill();

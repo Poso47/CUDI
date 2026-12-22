@@ -39,3 +39,5 @@ Spiel, kein Nachbau.
 ### 3D-Sprites (v3.2)
 - Neue Grafik aus Poly-Haven-3D-Modellen (CC0): `tools/assets3d/fetch.py <id…>` lädt glTF (1k), `render.mjs <id> <split 0|1> <px>` rendert mit three.js von oben (Licht oben links wie im Spiel, Schatten eingebacken), `OUT=out python3 pack.py assets/gfx/atlas.webp src/js/00-atlas.js` packt den Atlas.
 - Im Spiel: `atl(ctx, name, x, y, größe, drehung)`; Bewuchs je Jahreszeit in `DECOR` (03-world.js), Jahreszeit-Färbung per `SEASON_FX` (ctx.filter, fällt ohne Unterstützung weg).
+- Ameise, Wolfsspinne, Ameisenhügel: eigene prozedurale 3D-Modelle in `tools/assets3d/creatures.html` (`node creatures.mjs ant|spider|nest`), 8 Laufbilder, Kopf oben. Volksfarbe färbt nur den Hinterleib (Blend „color“ + „soft-light“).
+- Fremde Repos ohne Lizenzdatei (z. B. TmoneyMKII/Ant-Colony-Simulator) nicht einbauen: alle Rechte beim Urheber.

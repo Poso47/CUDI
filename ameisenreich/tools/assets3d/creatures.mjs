@@ -1,0 +1,12 @@
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
+import fs from 'fs';
+const [,, w, s='256', n='8'] = process.argv;
+const b = await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const p = await b.newPage(); const errs = [];
+p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type()==='error') errs.push(m.text()); });
+await p.goto(`http://localhost:8811/creatures.html?w=${w}&s=${s}&n=${n}`);
+await p.waitForFunction(() => window.RESULT, null, {timeout:180000}).catch(() => errs.push('timeout'));
+const r = await p.evaluate(() => window.RESULT || []);
+fs.mkdirSync('cr',{recursive:true});
+r.forEach((u,i) => fs.writeFileSync(`cr/${w}_${i}.png`, Buffer.from(u.split(',')[1],'base64')));
+console.log(w, r.length, errs.slice(0,3).join(' | ')); await b.close();

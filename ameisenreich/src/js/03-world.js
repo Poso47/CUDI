@@ -2,7 +2,7 @@
 const IMG = {};
 const ASSETS_READY = Promise.all(Object.keys(typeof ASSETS === 'object' ? ASSETS : {}).filter(k => !k.startsWith('sfx_')).map(k => new Promise(r => {
   const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = () => r(); i.src = ASSETS[k];
-}))).then(() => { for (const k in SPR) delete SPR[k]; if (G) G.bgKey = -1; });
+}))).then(() => { for (const k in SPR) delete SPR[k]; SPIDER = null; if (G){ G.bgKey = -1; for (const c of G.colonies) c.spr = null; } });
 const TEX_TILE = 560;
 // Sprite aus dem Atlas (3D-gerendert, Schatten eingebacken) mittig zeichnen; size = größte Kante in Weltpixeln
 function atl(x, name, cx, cy, size, rot, alpha){
