@@ -34,24 +34,25 @@ const shadowAll = o => o.traverse(m => { if (m.isMesh){ m.castShadow = true; m.r
 const out = [];
 
 // ---------------- Ameise (Kopf zeigt nach -z = Bildoben) ----------------
-function ant(ph){
+function ant(ph, shape){
+  const big = shape === 'big', slim = shape === 'slim';
   const g = new THREE.Group();
-  const chit = new THREE.MeshPhysicalMaterial({color:0x4a3222, roughness:.34, clearcoat:1, clearcoatRoughness:.18, sheen:.3, sheenColor:0x886655});
-  const gasterTex = tex(64,256,(x,w,h) => { x.fillStyle = '#6e5e52'; x.fillRect(0,0,w,h);
+  const chit = new THREE.MeshPhysicalMaterial({color:0xc4bcb4, roughness:.34, clearcoat:1, clearcoatRoughness:.18, sheen:.3, sheenColor:0x886655});
+  const gasterTex = tex(64,256,(x,w,h) => { x.fillStyle = '#c8c0b8'; x.fillRect(0,0,w,h);
     for (const v of [.30,.47,.62,.76]){ const y = v*h; const lg = x.createLinearGradient(0,y-10,0,y+6); lg.addColorStop(0,'rgba(40,28,20,0)'); lg.addColorStop(.7,'rgba(40,28,20,.5)'); lg.addColorStop(1,'rgba(150,135,120,.25)'); x.fillStyle = lg; x.fillRect(0,y-10,w,16); }
     x.fillStyle = 'rgba(40,28,20,.9)'; x.fillRect(0,0,w,h*.1); x.fillRect(0,h*.92,w,h*.08); });
   const gast = new THREE.MeshPhysicalMaterial({color:0xffffff, map:gasterTex, roughness:.32, clearcoat:1, clearcoatRoughness:.12});
-  const legM = new THREE.MeshPhysicalMaterial({color:0x5a3d28, roughness:.45, clearcoat:.6, clearcoatRoughness:.3});
+  const legM = new THREE.MeshPhysicalMaterial({color:0xa8a098, roughness:.45, clearcoat:.6, clearcoatRoughness:.3});
   const y0 = .55;
   // Körper
-  const head = ell(1, .58, .42, .62, chit); head.position.set(0, y0+.12, -2.05); g.add(head);
-  for (const s of [-1,1]){ const e = new THREE.Mesh(new THREE.SphereGeometry(.13,16,12), new THREE.MeshPhysicalMaterial({color:0x080605, roughness:.15, clearcoat:1})); e.position.set(s*.5, y0+.22, -2.05); g.add(e); }
-  for (const s of [-1,1]){ g.add(tube([V(s*.2,y0,-2.55),V(s*.32,y0-.05,-2.9),V(s*.12,y0-.08,-3.1)], .1, .03, chit)); }
+  const hs = big ? 1.4 : slim ? .85 : 1; const head = ell(1, .58*hs, .42*hs, .62*hs, chit); head.position.set(0, y0+.12, -2.05-(hs-1)*.5); g.add(head);
+  for (const s of [-1,1]){ const e = new THREE.Mesh(new THREE.SphereGeometry(.13,16,12), new THREE.MeshPhysicalMaterial({color:0x080605, roughness:.15, clearcoat:1})); e.position.set(s*.5*hs, y0+.22, -2.05-(hs-1)*.5); g.add(e); }
+  for (const s of [-1,1]){ { const mz = -2.55-(hs-1)*.95, ml = big ? 1.9 : 1; g.add(tube([V(s*.2*hs,y0,mz),V(s*.36*hs,y0-.05,mz-.35*ml),V(s*.12,y0-.08,mz-.6*ml)], .1*hs, .03, chit)); } }
   const pro = ell(1, .4, .36, .48, chit); pro.position.set(0, y0+.08, -1.15); g.add(pro);
   const meso = ell(1, .3, .3, .5, chit); meso.position.set(0, y0+.05, -.55); g.add(meso);
   const prop = ell(1, .26, .25, .3, chit); prop.position.set(0, y0+.02, -.05); g.add(prop);
   const pet = ell(1, .17, .24, .16, chit); pet.position.set(0, y0+.12, .32); g.add(pet);
-  const gaster = ell(1, .78, .62, 1.05, gast); gaster.rotation.x = -.12; gaster.position.set(0, y0+.2, 1.45); g.add(gaster);
+  const gaster = ell(1, slim ? .62 : .78, slim ? .5 : .62, slim ? 1.15 : 1.05, gast); gaster.rotation.x = -.12; gaster.position.set(0, y0+.2, 1.45); g.add(gaster);
   // Fühler (geknickt), schwingen leicht
   for (const s of [-1,1]){ const w = Math.sin(ph*2+s)*.12;
     g.add(tube([V(s*.25,y0+.3,-2.45), V(s*.7,y0+.55,-2.9), V(s*1.05,y0+.6,-3.2+w), V(s*1.25,y0+.45,-3.75+w), V(s*1.45+w,y0+.3,-4.2)], .05, .04, legM)); }
@@ -61,7 +62,7 @@ function ant(ph){
     const setA = (k === 1) === (s > 0), p = ph + (setA ? 0 : Math.PI);
     const sw = Math.sin(p), lift = Math.max(0, Math.cos(p))*.35;
     const hip = V(s*.28, y0, hips[k]);
-    const baseZ = [-1.9, -.5, 1.0][k], spread = [1.9, 2.15, 2.05][k];
+    const baseZ = [-1.9, -.5, 1.0][k], spread = [1.9, 2.15, 2.05][k]*(slim ? 1.3 : big ? 1.05 : 1);
     const foot = V(s*spread, 0, baseZ + sw*.45);
     const knee = V(s*(spread*.55), y0+.75+lift, (hip.z+foot.z)/2 + (k-1)*.2);
     const ankle = V(s*(spread*.88), .25+lift*.6, foot.z + (k-1)*.15);
@@ -142,11 +143,39 @@ function nest(dead){
   shadowAll(g); return g;
 }
 
-if (W === 'nest'){
+
+// ---------------- Leuchtpilze und Kristalle (Pilzhöhle) ----------------
+function shroom(v){
+  const g = new THREE.Group(), r = rnd(31+v*17), hues = [[0x39f0ff,0x0f6a80],[0xff4fd8,0x7a1a66],[0x9dff3a,0x3d7a12],[0xffb43a,0x8a4a10]][v%4];
+  const stemM = new THREE.MeshStandardMaterial({color:0xe8e0d0, roughness:.6, emissive:hues[1], emissiveIntensity:.25});
+  const capM = new THREE.MeshPhysicalMaterial({color:hues[0], emissive:hues[0], emissiveIntensity:.42, roughness:.3, clearcoat:.6});
+  const n = 3+(r()*4|0);
+  for (let i=0;i<n;i++){
+    const a = r()*6.283, d = i ? .3+r()*1.1 : 0, h = .5+r()*1.1, cr = .35+r()*.45;
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(cr*.25, cr*.35, h, 10), stemM); st.position.set(Math.cos(a)*d, h/2, Math.sin(a)*d); st.rotation.z = (r()-.5)*.4; g.add(st);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(cr, 24, 12, 0, 6.283, 0, Math.PI/2), capM); cap.scale.y = .6; cap.position.set(st.position.x, h, st.position.z); g.add(cap);
+    for (let k=0;k<5;k++){ const dot = new THREE.Mesh(new THREE.SphereGeometry(cr*.09,8,6), new THREE.MeshBasicMaterial({color:0xffffff})); const b = r()*6.283, e = r()*cr*.7;
+      dot.position.set(cap.position.x+Math.cos(b)*e, h+cr*.55*Math.sqrt(1-(e/cr)**2), cap.position.z+Math.sin(b)*e); g.add(dot); }
+  }
+  shadowAll(g); return g;
+}
+function crystal(v){
+  const g = new THREE.Group(), r = rnd(91+v*13), col = [0x8a5cff,0x3ad7ff,0xff3a7a][v%3];
+  const m = new THREE.MeshPhysicalMaterial({color:col, emissive:col, emissiveIntensity:.55, roughness:.08, metalness:0, transmission:.2, clearcoat:1, flatShading:true});
+  const n = 4+(r()*5|0);
+  for (let i=0;i<n;i++){ const h = .8+r()*1.8, w = .18+r()*.22;
+    const c = new THREE.Mesh(new THREE.ConeGeometry(w, h, 6), m); const a = r()*6.283, d = i ? r()*.6 : 0;
+    c.position.set(Math.cos(a)*d, h*.4, Math.sin(a)*d); c.rotation.set((r()-.5)*1.1, r()*6, (r()-.5)*1.1); g.add(c); }
+  shadowAll(g); return g;
+}
+
+if (W === 'shroom' || W === 'crystal'){
+  for (let v=0; v<N; v++){ const {scene, cam} = stage(2.4); scene.add(W === 'shroom' ? shroom(v) : crystal(v)); R.render(scene, cam); out.push(R.domElement.toDataURL('image/png')); }
+} else if (W === 'nest'){
   for (const dead of [false, true]){ const {scene, cam} = stage(11.5); scene.add(nest(dead)); R.render(scene, cam); out.push(R.domElement.toDataURL('image/png')); }
 } else for (let f=0; f<N; f++){
-  const ph = f/N*Math.PI*2, {scene, cam} = stage(W === 'ant' ? 4.6 : 7.6);
-  scene.add(W === 'ant' ? ant(ph) : spider(ph)); R.render(scene, cam); out.push(R.domElement.toDataURL('image/png'));
+  const ph = f/N*Math.PI*2, {scene, cam} = stage(W.startsWith('ant') ? 5.4 : 7.6);
+  scene.add(W.startsWith('ant') ? ant(ph, W.split('_')[1] || 'std') : spider(ph)); R.render(scene, cam); out.push(R.domElement.toDataURL('image/png'));
 }
 window.RESULT = out;
 </script></body></html>

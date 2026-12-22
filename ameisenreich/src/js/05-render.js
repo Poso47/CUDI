@@ -72,11 +72,13 @@ function drawTrails(x0,y0,x1,y1){
 
 // ---------- ant sprites (einmal je Farbe, Kaste und Beinstellung gerendert) ----------
 const SPR = {}, SPR_K = 5, SPR_SZ = 22, ANT_VIS = 1.3;   // ANT_VIS: Ameisen größer zeichnen als ihr Sim-Radius   // 22 Welt-Einheiten, 5 px je Einheit
-function antSprites(col){
-  if (SPR[col]) return SPR[col];
+function antSprites(col, spKey){
+  const sp = SPECIES[spKey] || SPECIES.rufa, key = col+'|'+(spKey || 'rufa');
+  if (SPR[key]) return SPR[key];
   const out = {};
-  if (IMG.ant_walk){   // eigene 3D-Ameise (tools/assets3d/creatures.html), Laufzyklus 8 Bilder, Kopf oben
-    const im = IMG.ant_walk, fs = im.height, n = Math.round(im.width/fs);
+  const im = IMG['ant_'+(sp.shape || 'std')] || IMG.ant_std;
+  if (im){   // eigene 3D-Ameise (tools/assets3d/creatures.html), 3 Körperformen, Laufzyklus 8 Bilder, Kopf oben
+    const fs = im.height, n = Math.round(im.width/fs);
     for (const type of TYPE_IDX){
       out[type] = [];
       for (let f=0; f<n; f++){
@@ -84,9 +86,13 @@ function antSprites(col){
         const x = c.getContext('2d');
         x.translate(fs/2,fs/2); x.rotate(Math.PI/2); x.drawImage(im, f*fs, 0, fs, fs, -fs/2, -fs/2, fs, fs);
         x.setTransform(1,0,0,1,0,0);
-        // nur der Hinterleib in Volksfarbe (Form und Glanz bleiben), Kopf und Brust dunkel
-        let [r,g,b] = hex(col); if (type === 'scout'){ r += (255-r)*.25|0; g += (255-g)*.25|0; b += (255-b)*.25|0; }
         const orig = document.createElement('canvas'); orig.width = orig.height = fs; orig.getContext('2d').drawImage(c,0,0);
+        // 1) Körperfarbe der Art (Multiplizieren erhält Form), Glanzlichter zurückholen
+        x.globalCompositeOperation = 'multiply'; x.fillStyle = sp.col; x.fillRect(0,0,fs,fs);
+        x.globalCompositeOperation = 'soft-light'; x.globalAlpha = .45; x.drawImage(orig,0,0); x.globalAlpha = 1;
+        x.globalCompositeOperation = 'destination-in'; x.drawImage(orig,0,0);
+        // 2) Hinterleib in Volksfarbe, damit man die Völker auseinanderhält
+        let [r,g,b] = hex(col); if (type === 'scout'){ r += (255-r)*.25|0; g += (255-g)*.25|0; b += (255-b)*.25|0; }
         const gx = fs*.3, rg = x.createRadialGradient(gx, fs/2, 0, gx, fs/2, fs*.2);
         rg.addColorStop(0,`rgba(${r},${g},${b},1)`); rg.addColorStop(.7,`rgba(${r},${g},${b},.9)`); rg.addColorStop(1,`rgba(${r},${g},${b},0)`);
         x.globalCompositeOperation = 'color'; x.fillStyle = rg; x.fillRect(0,0,fs,fs);
@@ -97,7 +103,7 @@ function antSprites(col){
       }
     }
     out.photo = true;
-    return SPR[col] = out;
+    return SPR[key] = out;
   }
   for (const type of TYPE_IDX){
     out[type] = [];
@@ -107,7 +113,7 @@ function antSprites(col){
       drawAntBody(x, type, f, col); out[type].push(c);
     }
   }
-  return SPR[col] = out;
+  return SPR[key] = out;
 }
 function drawAntBody(x, type, f, col){
   const sol = type === 'soldier', sc = type === 'scout';
@@ -212,17 +218,35 @@ function nightAmount(){
   return 1-(p-.9)/.1;
 }
 let lightCv = null, lightCtx = null, vignette = null;
+const hex2a = a => Math.round(Math.max(0, Math.min(1, a))*255).toString(16).padStart(2,'0');
+// Biom-Luft: Glut (Vulkan), Sporen (Höhle), Nebel (Sumpf) – Bildschirmpartikel, kostet fast nichts
+function drawBiomeAir(B, z){
+  const tt = performance.now()/1000;
+  if (B.embers){ ctx.globalCompositeOperation = 'lighter';
+    for (let i=0;i<46;i++){ const sp = 18+(i*7)%23, x = (i*97.3 + Math.sin(tt*.7+i)*30) % VW, y = VH - ((tt*sp + i*53.7) % (VH+40)) + 20, f = .5+.5*Math.sin(tt*5+i);
+      ctx.fillStyle = `rgba(255,${120+(i*13)%90|0},40,${.35+.5*f})`; ctx.beginPath(); ctx.arc(x, y, 1.2+(i%3)*.6, 0, 6.283); ctx.fill(); }
+    ctx.globalCompositeOperation = 'source-over'; }
+  if (B.spores){ ctx.globalCompositeOperation = 'lighter';
+    for (let i=0;i<40;i++){ const x = (i*137.1 + Math.sin(tt*.2+i)*60 + tt*6) % VW, y = (i*89.7 + Math.cos(tt*.17+i*1.4)*50) % VH, f = .5+.5*Math.sin(tt*1.5+i*2.3);
+      ctx.fillStyle = ['rgba(90,240,255,','rgba(255,110,230,','rgba(170,255,90,'][i%3]+(.25+.45*f)+')'; ctx.beginPath(); ctx.arc(x, y, 1.4+f, 0, 6.283); ctx.fill(); }
+    ctx.globalCompositeOperation = 'source-over'; }
+  if (B.pools){ for (let i=0;i<5;i++){ const x = ((i*311 + tt*8) % (VW+400)) - 200, y = (i*173) % VH, r = 220+i*30;
+      const gr = ctx.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,'rgba(170,210,190,.07)'); gr.addColorStop(1,'rgba(170,210,190,0)'); ctx.fillStyle = gr; ctx.fillRect(x-r,y-r,r*2,r*2); } }
+}
 function drawLighting(night){
-  const g = G, z = cam.z, S = g.S || NEUTRAL;
+  const g = G, z = cam.z, S = g.S || NEUTRAL, B = BIOMES[g.biome] || BIOMES.forest;
   // Abend- und Morgenrot
   if (night > 0 && night < 1){ ctx.fillStyle = `rgba(255,120,40,${.10*Math.sin(night*Math.PI)})`; ctx.fillRect(0,0,VW,VH); }
-  if (night <= 0) return;
+  const dark = Math.max(.58*night, B.dark), glowK = Math.min(1, dark*1.6+.15);
+  drawBiomeAir(B, z);
+  if (dark <= 0) return;
+  night = Math.max(night, B.dark/.58*.8);
   const lw = Math.ceil(VW/3), lh = Math.ceil(VH/3);
   if (!lightCv){ lightCv = document.createElement('canvas'); lightCtx = lightCv.getContext('2d'); }
   if (lightCv.width !== lw || lightCv.height !== lh){ lightCv.width = lw; lightCv.height = lh; }
   const L = lightCtx;
   L.globalCompositeOperation = 'source-over'; L.clearRect(0,0,lw,lh);
-  L.fillStyle = `rgba(6,10,28,${.58*night})`; L.fillRect(0,0,lw,lh);
+  L.fillStyle = `rgba(${B.amb[0]},${B.amb[1]},${B.amb[2]},${dark})`; L.fillRect(0,0,lw,lh);
   L.globalCompositeOperation = 'destination-out';
   const hole = (wx,wy,r,a) => {
     const sx = (wx-cam.x)*z/3, sy = (wy-cam.y)*z/3, rr = r*z/3;
@@ -231,8 +255,15 @@ function drawLighting(night){
     L.fillStyle = gr; L.beginPath(); L.arc(sx,sy,rr,0,6.283); L.fill();
   };
   for (const c of g.colonies) if (c.alive) hole(c.x,c.y,150,.9);
-  const flies = !S.winter && S.i !== 2;
   const tt = performance.now()/1000;
+  const vx0 = cam.x-120, vy0 = cam.y-120, vx1 = cam.x+VW/z+120, vy1 = cam.y+VH/z+120;
+  const gl = (g.glows || []).filter(o => o.x > vx0 && o.x < vx1 && o.y > vy0 && o.y < vy1);
+  for (const o of gl) hole(o.x, o.y, o.r*(1+.08*Math.sin(tt*2+o.x)), .85);
+  if (B.dapple) for (let i=0;i<14;i++){ // Sonnenflecken durchs Blätterdach
+    const wx = cam.x + ((i*331.7 + Math.sin(tt*.12+i)*40) % (VW/z)), wy = cam.y + ((i*211.3 + Math.cos(tt*.1+i*1.3)*30) % (VH/z));
+    hole(wx, wy, 70+30*Math.sin(i*2.1), .75);
+  }
+  const flies = !S.winter && S.i !== 2 && B.lava !== true;
   if (flies) for (let i=0;i<18;i++){
     const wx = cam.x + ((i*271.3 + Math.sin(tt*.3+i)*60) % (VW/z)), wy = cam.y + ((i*157.9 + Math.cos(tt*.27+i*1.7)*50) % (VH/z));
     const on = .5+.5*Math.sin(tt*2.3+i*4.1); if (on > .3) hole(wx,wy,28,on*.8);
@@ -244,6 +275,17 @@ function drawLighting(night){
     if (!c.alive) continue;
     const sx = (c.x-cam.x)*z, sy = (c.y-cam.y)*z, r = 60*z;
     const gr = ctx.createRadialGradient(sx,sy,0,sx,sy,r); gr.addColorStop(0,`rgba(255,170,70,${.35*night})`); gr.addColorStop(1,'rgba(255,140,40,0)');
+    ctx.fillStyle = gr; ctx.fillRect(sx-r,sy-r,r*2,r*2);
+  }
+  for (const o of gl){ // farbiges Leuchten von Pilzen, Kristallen und Lava
+    const sx = (o.x-cam.x)*z, sy = (o.y-cam.y)*z, r = o.r*z*.75*(1+.1*Math.sin(tt*2.2+o.y));
+    const gr = ctx.createRadialGradient(sx,sy,0,sx,sy,r); gr.addColorStop(0, o.c+hex2a(.2*glowK)); gr.addColorStop(1, o.c+'00');
+    ctx.fillStyle = gr; ctx.fillRect(sx-r,sy-r,r*2,r*2);
+  }
+  if (B.dapple) for (let i=0;i<14;i++){
+    const wx = cam.x + ((i*331.7 + Math.sin(tt*.12+i)*40) % (VW/z)), wy = cam.y + ((i*211.3 + Math.cos(tt*.1+i*1.3)*30) % (VH/z));
+    const sx = (wx-cam.x)*z, sy = (wy-cam.y)*z, r = (70+30*Math.sin(i*2.1))*z*.8;
+    const gr = ctx.createRadialGradient(sx,sy,0,sx,sy,r); gr.addColorStop(0,'rgba(255,240,170,.16)'); gr.addColorStop(1,'rgba(255,240,170,0)');
     ctx.fillStyle = gr; ctx.fillRect(sx-r,sy-r,r*2,r*2);
   }
   if (flies) for (let i=0;i<18;i++){
@@ -297,8 +339,8 @@ function render(){
     for (const a of vis){ const s = (a.type === 'soldier' ? 1.3 : a.type === 'scout' ? .88 : 1)*ANT_VIS; ctx.moveTo(a.x+1.4+5*s, a.y+1.8); ctx.ellipse(a.x+1.4, a.y+1.8, 5*s, 2.1*s, a.a, 0, 6.283); }
     ctx.fill();
     for (const a of vis){
-      const set = antSprites(a.c.color), frs = set[a.type], fr = frs[(a.ph*(set.photo ? 2 : 1.3)|0) % frs.length];
-      const ws = set.photo ? 23*ANT_VIS*(a.type === 'soldier' ? 1.3 : a.type === 'scout' ? .88 : 1) : SPR_SZ*ANT_VIS;
+      const set = antSprites(a.c.color, a.c.spKey), frs = set[a.type], fr = frs[(a.ph*(set.photo ? 2 : 1.3)|0) % frs.length];
+      const ws = set.photo ? 26*ANT_VIS*(a.c.sp.sz || 1)*(a.type === 'soldier' ? 1.3 : a.type === 'scout' ? .88 : 1) : SPR_SZ*ANT_VIS;
       const k = ws/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a);
       ctx.setTransform(DPR*z*ca*k, DPR*z*sa*k, -DPR*z*sa*k, DPR*z*ca*k, ((a.x-cam.x)*z+shx)*DPR, ((a.y-cam.y)*z+shy)*DPR);
       ctx.drawImage(fr, -fr.width/2, -fr.height/2);

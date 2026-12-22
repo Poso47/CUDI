@@ -19,9 +19,12 @@ const DECOR = [
   [['fern',4,58,80,2],['grass',2,34,46,3],['twig',3,52,80,3],['bark',4,26,38,3],['dand',4,44,58,.6]],
   [['twig',3,52,80,3],['bark',4,26,38,3],['fern',4,50,66,1],['grass',2,30,40,1]],
 ];
+const TEMPERATE = {forest:1, meadow:1, swamp:1};
+const GLOW_COL = {shr:['#39f0ff','#ff4fd8','#9dff3a','#ffb43a'], cry:['#8a5cff','#3ad7ff','#ff3a7a']};
 function drawDecor(x, si, R){
-  const g = G, set = DECOR[si], tot = set.reduce((s,d) => s+d[4], 0), n = Math.round(g.W*g.H/16000);
-  const hasF = 'filter' in x; if (hasF) x.filter = SEASON_FX[si];
+  const g = G, B = BIOMES[g.biome] || BIOMES.forest, set = B.decor || DECOR[si], tot = set.reduce((s,d) => s+d[4], 0);
+  const n = Math.round(g.W*g.H/(B.decor ? 13000 : 16000));
+  const hasF = 'filter' in x; if (hasF) x.filter = TEMPERATE[g.biome] ? SEASON_FX[si] : 'saturate(1.2) contrast(1.05)';
   const items = [];
   for (let i=0;i<n;i++){
     const px = R()*g.W, py = R()*g.H;
@@ -32,9 +35,13 @@ function drawDecor(x, si, R){
     items.push([py, d[0]+v, px, sz, rot]);
   }
   items.sort((a,b) => (a[1] < b[1] ? -1 : 1)); // flache Sachen (Rinde, Zweige) zuerst
-  const order = ['bark','twig','grass','cel','dand','fern'];
-  items.sort((a,b) => order.indexOf(a[1].replace(/\d/g,'')) - order.indexOf(b[1].replace(/\d/g,'')) || a[0]-b[0]);
-  for (const [py,name,px,sz,rot] of items) atl(x, name, px, py, sz, rot);
+  const order = ['bark','twig','qlf','qbr','shell','root','proot','grass','clov','cel','ice','dand','peri','urs','gaz','emp','heli','net','succ','leip','weed','cal','fern','ant','shr','cry'];
+  const oi = n => { const k = order.indexOf(n.replace(/\d/g,'')); return k < 0 ? 99 : k; };
+  items.sort((a,b) => oi(a[1]) - oi(b[1]) || a[0]-b[0]);
+  for (const [py,name,px,sz,rot] of items){
+    atl(x, name, px, py, sz, rot);
+    const gk = name.slice(0,3); if (GLOW_COL[gk]) g.glows.push({x:px, y:py, r:sz*1.7, c:GLOW_COL[gk][+name[3] || 0]});
+  }
   if (hasF) x.filter = 'none';
 }   // Weltgröße einer Bodenkachel
 
@@ -79,11 +86,15 @@ function renderBackground(){
   lx.putImageData(img,0,0);
   x.imageSmoothingEnabled = true; x.drawImage(lo,0,0,g.W,g.H);
   // 1b) Foto-Bodentextur (Poly Haven, CC0) – Rauschfeld darüber bricht die Kachel-Wiederholung
-  const tex = IMG[['ground_spring','ground_summer','ground_autumn','ground_summer'][si]];
+  const B = BIOMES[g.biome] || BIOMES.forest; g.glows = [];
+  const tex = B.tex ? IMG[B.tex] : IMG[['ground_spring','ground_summer','ground_autumn','ground_summer'][si]];
   if (tex){
     const pat = x.createPattern(tex,'repeat'); pat.setTransform(new DOMMatrix().scale(TEX_TILE/tex.width));
+    const hasF = 'filter' in x; if (hasF) x.filter = B.grade;
     x.globalAlpha = 1; x.fillStyle = pat; x.fillRect(0,0,g.W,g.H);
-    if (si === 3){ x.globalCompositeOperation = 'saturation'; x.fillStyle = 'rgba(128,128,128,.75)'; x.fillRect(0,0,g.W,g.H); x.globalCompositeOperation = 'source-over'; }
+    if (hasF) x.filter = 'none';
+    if (B.wash){ x.globalCompositeOperation = 'soft-light'; x.fillStyle = B.wash.replace(/[\d.]+\)$/, m => Math.min(1, parseFloat(m)*3)+')'); x.fillRect(0,0,g.W,g.H); x.globalCompositeOperation = 'source-over'; }
+    if (si === 3 && TEMPERATE[g.biome]){ x.globalCompositeOperation = 'saturation'; x.fillStyle = 'rgba(128,128,128,.75)'; x.fillRect(0,0,g.W,g.H); x.globalCompositeOperation = 'source-over'; }
     x.globalCompositeOperation = 'soft-light'; x.globalAlpha = .55; x.drawImage(lo,0,0,g.W,g.H);
     x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
     x.fillStyle = 'rgba(20,12,6,.18)'; x.fillRect(0,0,g.W,g.H);
@@ -142,17 +153,48 @@ function renderBackground(){
     x.fillStyle = '#e8a52a'; x.beginPath(); x.arc(px,py,r*.5,0,6.283); x.fill();
   }
   // 8) Felsen: Kontaktschatten, Körper mit Licht, Kante, Risse, Moos
+  if (B.pools) drawPools(x, R);
+  if (B.lava) drawLava(x, R);
   if (IMG.atlas) drawDecor(x, si, R);
   for (const rk of g.rocks) drawRock(x, rk, si, R);
   // 9) Jahreszeit-Tönung und Rand-Vignette
   if (P.tint){ x.fillStyle = P.tint; x.fillRect(0,0,g.W,g.H); }
-  if (si === 3){ // Reif auf dem Boden
+  if (si === 3 && TEMPERATE[g.biome]){ // Reif auf dem Boden
     for (let i=0;i<g.W*g.H/500;i++){ x.fillStyle = 'rgba(240,246,255,'+(.15+R()*.35)+')'; x.fillRect(R()*g.W,R()*g.H,1+R()*1.5,1+R()*1.5); }
   }
   const v = x.createRadialGradient(g.W/2,g.H/2,Math.min(g.W,g.H)*.4,g.W/2,g.H/2,Math.max(g.W,g.H)*.75);
-  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.4)');
+  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,`rgba(0,0,0,${.4+B.dark*.4})`);
   x.fillStyle = v; x.fillRect(0,0,g.W,g.H);
   g.bgKey = si; g.bgMs = Math.round(performance.now()-t0);
+}
+// Sumpf: dunkle Tümpel mit Algenrand und Spiegelung (nur Optik)
+function drawPools(x, R){
+  const g = G, n = Math.round(g.W*g.H/260000);
+  for (let i=0;i<n;i++){
+    const cx = R()*g.W, cy = R()*g.H, r = 40+R()*70;
+    if (g.colonies.some(c => Math.hypot(c.x-cx,c.y-cy) < 120+r)) continue;
+    const pts = []; for (let k=0;k<12;k++){ const a = k/12*6.283; pts.push([Math.cos(a)*r*(.75+R()*.35), Math.sin(a)*r*(.6+R()*.3)]); }
+    x.save(); x.translate(cx,cy);
+    x.fillStyle = 'rgba(40,70,30,.55)'; poly(x, pts.map(p => [p[0]*1.12,p[1]*1.12]), 0, 0); x.fill();
+    const wg = x.createRadialGradient(-r*.2,-r*.2,2,0,0,r); wg.addColorStop(0,'#1f4a48'); wg.addColorStop(.7,'#0f2626'); wg.addColorStop(1,'#09160f');
+    x.fillStyle = wg; poly(x, pts, 0, 0); x.fill();
+    x.strokeStyle = 'rgba(180,230,210,.22)'; x.lineWidth = 2; x.beginPath(); x.ellipse(-r*.25,-r*.18,r*.35,r*.12,-.3,0,6.283); x.stroke();
+    for (let k=0;k<6;k++){ const a = R()*6.283, d = R()*r*.6; x.fillStyle = 'rgba(80,150,60,.8)'; x.beginPath(); x.ellipse(Math.cos(a)*d, Math.sin(a)*d*.7, 6+R()*6, 5+R()*4, R()*3, 0, 6.283); x.fill(); }
+    x.restore();
+  }
+}
+// Vulkanland: glühende Lavaspalten, merken sich Leuchtpunkte fürs Licht
+function drawLava(x, R){
+  const g = G, n = Math.round(g.W*g.H/180000);
+  for (let i=0;i<n;i++){
+    let px = R()*g.W, py = R()*g.H, a = R()*6.283;
+    if (g.colonies.some(c => Math.hypot(c.x-px,c.y-py) < 140)) continue;
+    const pts = [[px,py]]; for (let k=0;k<6+R()*6;k++){ a += (R()-.5)*1.2; px += Math.cos(a)*(18+R()*22); py += Math.sin(a)*(18+R()*22); pts.push([px,py]); }
+    for (const [w,col] of [[14,'rgba(255,60,10,.18)'],[7,'rgba(255,90,20,.55)'],[3.2,'#ffb02a'],[1.2,'#fff1b0']]){
+      x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); pts.forEach((p,k) => k ? x.lineTo(p[0],p[1]) : x.moveTo(p[0],p[1])); x.stroke();
+    }
+    for (let k=0;k<pts.length;k+=2) g.glows.push({x:pts[k][0], y:pts[k][1], r:70, c:'#ff5a1a'});
+  }
 }
 function drawLeafShape(x, px, py, L, a, col, alpha){
   x.save(); x.translate(px,py); x.rotate(a); x.globalAlpha = alpha;
@@ -167,13 +209,14 @@ function shade(c,f){ const [r,g,b] = hex(c); const t = f < 0 ? 0 : 255, k = Math
   return `rgb(${r+(t-r)*k|0},${g+(t-g)*k|0},${b+(t-b)*k|0})`; }
 function drawRock(x, rk, si, R){
   if (IMG.atlas){
-    const big = rk.r > 40, v = big && R() < .5 ? 'stump' : 'rock'+((R()*9)|0), rot = R()*6.283;
+    const B = BIOMES[G.biome] || BIOMES.forest, pick = () => B.rocks[(R()*B.rocks.length)|0];
+    const big = rk.r > 40, v = B.stump && big && R() < .5 ? 'stump' : pick(), rot = R()*6.283;
     if (v !== 'stump' || si !== 3){ // kein Baumstumpf unter Schnee: dann ein Stein
-      const hasF = 'filter' in x; if (hasF) x.filter = SEASON_FX[si];
+      const hasF = 'filter' in x; if (hasF) x.filter = B.rockFx || (TEMPERATE[G.biome] ? SEASON_FX[si] : 'saturate(1.15)');
       atl(x, v, rk.x, rk.y, rk.r*(v === 'stump' ? 2.5 : 2.35), rot);
       if (hasF) x.filter = 'none';
-    } else atl(x, 'rock'+((R()*9)|0), rk.x, rk.y, rk.r*2.35, rot);
-    if (si === 3){ // Schneehaube
+    } else atl(x, pick(), rk.x, rk.y, rk.r*2.35, rot);
+    if (si === 3 && TEMPERATE[G.biome]){ // Schneehaube
       const cx = rk.x+LX*rk.r*.25, cy = rk.y+LY*rk.r*.25, sg = x.createRadialGradient(cx, cy, 1, cx, cy, rk.r*.6);
       sg.addColorStop(0,'rgba(240,246,255,.38)'); sg.addColorStop(1,'rgba(240,246,255,0)');
       x.fillStyle = sg; x.beginPath(); x.arc(cx, cy, rk.r*.6, 0, 6.283); x.fill();

@@ -41,3 +41,9 @@ Spiel, kein Nachbau.
 - Im Spiel: `atl(ctx, name, x, y, größe, drehung)`; Bewuchs je Jahreszeit in `DECOR` (03-world.js), Jahreszeit-Färbung per `SEASON_FX` (ctx.filter, fällt ohne Unterstützung weg).
 - Ameise, Wolfsspinne, Ameisenhügel: eigene prozedurale 3D-Modelle in `tools/assets3d/creatures.html` (`node creatures.mjs ant|spider|nest`), 8 Laufbilder, Kopf oben. Volksfarbe färbt nur den Hinterleib (Blend „color“ + „soft-light“).
 - Fremde Repos ohne Lizenzdatei (z. B. TmoneyMKII/Ant-Colony-Simulator) nicht einbauen: alle Rechte beim Urheber.
+
+### v4: Biome, 20 Arten, 7 Königinnen
+- `BIOMES` (01-config.js): Boden (`tex`), Farbstimmung (`grade` = ctx.filter, `wash`), Dunkelheit (`dark`, Farbe `amb`), Bewuchs (`decor`), Steine (`rocks`), Extras (`pools`, `lava`, `dapple`, `embers`, `spores`). Neues Biom = ein Eintrag + Bodentextur + Sprites im Atlas.
+- `SPECIES`: `col` (Körperfarbe, per multiply auf helle 3D-Ameise), `shape` std/big/slim (`ant_<shape>.png`), `sz`, `home` (+10 % Tempo im Heimat-Biom), `mod`.
+- `QUEENS`: `mod` wirkt zusätzlich zur Art (`M(c,k)` multipliziert beide; `carry` addiert). Neue mod-Schlüssel: carry, scent, cap, qhp, spdr.
+- Rivalen-Arten und -Königinnen nutzen eigenen Zufall (seed+7771), damit die Welt eines Spielstands gleich bleibt.

@@ -21,6 +21,6 @@ function frame(t){
   requestAnimationFrame(frame);
 }
 resize();
-newGame({mode:'demo'});
+newGame({mode:'demo', biome:settings.biome});
 setTool('pan'); syncMenu();
 requestAnimationFrame(frame);

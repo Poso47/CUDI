@@ -227,14 +227,24 @@ function syncMenu(){
     document.querySelectorAll('#'+id+' button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === settings[key])));
   $('tabCampaign').hidden = settings.mode !== 'campaign';
   $('tabFree').hidden = settings.mode !== 'free';
+  if (!SPECIES[settings.species]) settings.species = 'rufa';
+  if (!QUEENS[settings.queen]) settings.queen = 'fertile';
+  if (!BIOMES[settings.biome]) settings.biome = 'forest';
+  const SHAPE = {std:'', big:'Großkopf', slim:'Langbein'};
   $('speciesList').innerHTML = SP_KEYS.map(k => { const s = SPECIES[k];
-    return `<button class="sp" data-sp="${k}" aria-pressed="${settings.species === k}"><b>${s.n}</b><i>${s.latin}</i><small>${s.d}</small></button>`; }).join('');
-  $('spDesc').textContent = SPECIES[settings.species].d;
+    return `<button class="sp" data-sp="${k}" aria-pressed="${settings.species === k}"><b><span class="sw" style="background:${s.col};color:${s.col}"></span>${s.n}</b><i>${s.latin}</i><span class="tag2">Heimat: ${BIOMES[s.home].n}${SHAPE[s.shape] ? ' · '+SHAPE[s.shape] : ''}</span></button>`; }).join('');
+  { const s = SPECIES[settings.species]; $('spDesc').textContent = s.n+': '+s.d+' Heimat '+BIOMES[s.home].n+' (+10 % Tempo dort).'; }
+  $('queenList').innerHTML = Q_KEYS.map(k => { const q = QUEENS[k];
+    return `<button class="sp" data-q="${k}" aria-pressed="${settings.queen === k}"><b><span class="sw" style="background:${q.c};color:${q.c}"></span>${q.n}</b></button>`; }).join('');
+  $('qDesc').textContent = QUEENS[settings.queen].n+': '+QUEENS[settings.queen].d;
+  $('biomeList').innerHTML = BIOME_KEYS.map(k => { const b = BIOMES[k], src = ASSETS[b.tex || 'ground_summer'];
+    return `<button class="bio" data-bio="${k}" aria-pressed="${settings.biome === k}" title="${b.d}" style="background-image:url(${src});filter:${b.grade}"><span>${b.n}</span></button>`; }).join('');
   if (!(settings.level <= progress.unlocked)) settings.level = progress.unlocked;
   $('levelList').innerHTML = LEVELS.map((L,i) => { const st = progress.stars[i] || 0, locked = i > progress.unlocked;
     return `<button class="lv" data-lv="${i}" aria-pressed="${settings.level === i}" ${locked?'disabled':''}><span class="num">${i+1}</span><span class="nm">${L.n}</span><span class="st">${locked ? 'gesperrt' : '★'.repeat(st)+'☆'.repeat(3-st)}</span></button>`; }).join('');
   const L = LEVELS[settings.level];
-  $('levelBrief').innerHTML = `<h3>${settings.level+1} · ${L.n}</h3><p>${L.story}</p><ul>${L.goals.map(g => '<li>'+GOAL_TXT[g.k](g)+'</li>').join('')}
+  const LB = BIOMES[L.biome || LEVEL_BIOMES[settings.level]] || BIOMES.forest;
+  $('levelBrief').innerHTML = `<h3>${settings.level+1} · ${L.n}</h3><p>${L.story}</p><ul><li>Welt: ${LB.n} – ${LB.d}</li>${L.goals.map(g => '<li>'+GOAL_TXT[g.k](g)+'</li>').join('')}
     ${L.rivals.length ? '<li>Rivalen: '+L.rivals.map(r => SPECIES[r.sp].n+'n').join(', ')+'</li>' : ''}${L.seasons ? '<li>Mit Jahreszeiten und Winter</li>' : ''}<li>Drei Sterne: Sieg unter ${fmtT(L.par)}, Königin nie unter 50 %</li></ul>`;
   const best = store.get('ameisenreich.best.'+settings.diff+'.'+settings.size);
   $('best').textContent = best ? 'Schnellster Sieg mit diesen Regeln: '+fmtT(best) : '';
@@ -243,6 +253,8 @@ function syncMenu(){
   if (sv) $('contInfo').textContent = sv.label+' · '+fmtT(sv.t);
 }
 $('speciesList').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b){ settings.species = b.dataset.sp; saveSettings(); syncMenu(); } });
+$('queenList').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b){ settings.queen = b.dataset.q; saveSettings(); syncMenu(); } });
+$('biomeList').addEventListener('click', e => { const b = e.target.closest('[data-bio]'); if (b){ settings.biome = b.dataset.bio; saveSettings(); syncMenu(); if (G && G.demo) newGame({mode:'demo', biome:settings.biome}); } });
 $('levelList').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b && !b.disabled){ settings.level = +b.dataset.lv; saveSettings(); syncMenu(); } });
 
 function begin(opts){
@@ -253,8 +265,8 @@ function begin(opts){
   toast(opts.mode === 'campaign' ? LEVELS[opts.level].tip : 'Dein Volk erwacht. Suche Futter und baue die Kolonie aus.','good');
   saveGame();
 }
-$('btnStart').addEventListener('click', () => begin({mode:'free', diff:settings.diff, size:settings.size, seasons:settings.seasons, species:settings.species}));
-$('btnLevel').addEventListener('click', () => begin({mode:'campaign', level:settings.level, species:settings.species}));
+$('btnStart').addEventListener('click', () => begin({mode:'free', diff:settings.diff, size:settings.size, seasons:settings.seasons, species:settings.species, queen:settings.queen, biome:settings.biome}));
+$('btnLevel').addEventListener('click', () => begin({mode:'campaign', level:settings.level, species:settings.species, queen:settings.queen}));
 $('btnContinue').addEventListener('click', () => {
   if (loadGame()){ $('menu').hidden = true; setSpeed(1); setTool('pan'); toast('Spielstand geladen.','good'); }
   else syncMenu();
@@ -262,7 +274,7 @@ $('btnContinue').addEventListener('click', () => {
 let endAction = null;
 $('btnAgain').addEventListener('click', () => endAction && endAction());
 $('btnMenu').addEventListener('click', () => { $('end').hidden = true; showMenu(); });
-function showMenu(){ $('menu').hidden = false; closeModal(); newGame({mode:'demo'}); setSpeed(1); syncMenu(); }
+function showMenu(){ $('menu').hidden = false; closeModal(); newGame({mode:'demo', biome:settings.biome}); setSpeed(1); syncMenu(); }
 function toMenu(){ saveGame(); showMenu(); }
 
 function endGame(won){

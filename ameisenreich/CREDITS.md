@@ -5,7 +5,7 @@ Wir nennen die Quellen trotzdem gern.
 
 | Datei | Quelle | Lizenz |
 |---|---|---|
-| `assets/gfx/ant_walk.png`, `spider_walk.webp`, `nest.webp`, `nest_dead.webp` | eigene 3D-Modelle (three.js, `tools/assets3d/creatures.html`), von oben gerendert | eigenes Werk |
+| `assets/gfx/ant_std.png`, `ant_big.png`, `ant_slim.png`, `spider_walk.webp`, `nest.webp`, `nest_dead.webp`, Leuchtpilze und Kristalle im Atlas | eigene 3D-Modelle (three.js, `tools/assets3d/creatures.html`), von oben gerendert | eigenes Werk |
 | `assets/gfx/ground_spring.jpg` | Poly Haven „Brown Mud Leaves 01“, polyhaven.com/a/brown_mud_leaves_01 | CC0 |
 | `assets/gfx/ground_summer.jpg` | Poly Haven „Forest Ground 04“, polyhaven.com/a/forest_ground_04 | CC0 |
 | `assets/gfx/ground_autumn.jpg` | Poly Haven „Leaves Forest Ground“, polyhaven.com/a/leaves_forest_ground | CC0 |
@@ -22,3 +22,14 @@ Alles andere (Nester, Futter, Spinne, Felsen, Licht, Wetter, Effekte) ist eigene
 | `assets/sfx/thud.mp3` (gekürzt) | „Muffled Distant Explosion“ von NenadSimic, opengameart.org/content/muffled-distant-explosion |
 
 Regen-Rauschen wird im Spiel erzeugt.
+
+## Biome (v4)
+| Datei | Quelle | Lizenz |
+|---|---|---|
+| `assets/gfx/ground_meadow.jpg` | Poly Haven „Aerial Grass Rock“ | CC0 |
+| `assets/gfx/ground_desert.jpg` | Poly Haven „Coast Sand 02“ | CC0 |
+| `assets/gfx/ground_jungle.jpg` | Poly Haven „Forest Leaves 02“ | CC0 |
+| `assets/gfx/ground_swamp.jpg` | Poly Haven „Brown Mud 02“ | CC0 |
+| `assets/gfx/ground_volcano.jpg` | Poly Haven „Rock Ground“ | CC0 |
+| `assets/gfx/ground_cave.jpg` | Poly Haven „Rock Ground 02“ | CC0 |
+| `assets/gfx/atlas.webp` (Biom-Bewuchs) | Poly-Haven-Modelle: flower_gazania, flower_ursinia, flower_heliophila, flower_empodium, nettle_plant, shrub_sorrel_01, periwinkle_plant, cheiridopsis_succulent, crystalline_iceplant, leipoldtia_schultzei, namaqualand_stones_01, namaqualand_boulder_02, dead_quiver_branch_01, dry_quiver_leaf, lambis_shell, calathea_orbifolia_01, anthurium_botany_01, weed_plant_02, root_cluster_02, single_root, pine_roots, rock_moss_set_02, moon_rock_01/03/05 – je polyhaven.com/a/<name> | CC0 |

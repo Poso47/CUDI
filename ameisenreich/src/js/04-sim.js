@@ -110,7 +110,7 @@ function step(dt){
   }
   if (g.steps % 3 === 0){
     for (const c of g.colonies){
-      const hl = g.rain.on ? 2.5 : 28*(1+.5*c.up.scent);
+      const hl = g.rain.on ? 2.5 : 28*(1+.5*c.up.scent)*M(c,'scent');
       const k = Math.pow(.5, dt*3/hl);
       for (const grid of [c.homeP, c.foodP]){
         for (let i=0;i<grid.length;i++){ const v = grid[i]; if (v){ const nv = v*k; grid[i] = nv < .004 ? 0 : nv; } }
@@ -160,7 +160,7 @@ function step(dt){
   }
   for (const c of g.colonies) if (c.alive && c.hp <= 0) killColony(c);
   if (!g.over){
-    if (g.demo){ if (g.colonies.filter(c => c.alive).length <= 1) newGame({mode:'demo'}); }
+    if (g.demo){ if (g.colonies.filter(c => c.alive).length <= 1) newGame({mode:'demo', biome:G.biome}); }
     else {
       const p = g.colonies[0];
       g.minHp = Math.min(g.minHp, p.hp/p.maxHp);
@@ -321,7 +321,7 @@ function workerAI(a){
     if (f){
       steerTo(a,f.x,f.y,.35);
       if (Math.hypot(f.x-a.x,f.y-a.y) < f.r+3){
-        const take = Math.min(f.amount, TYPES.worker.carry+c.up.crop);
+        const take = Math.min(f.amount, TYPES.worker.carry+c.up.crop+carryAdd(c));
         if (take >= 1){ f.amount -= take; a.carry = take; a.ck = f.kind; a.state = 1; a.str = 1; a.a += Math.PI; }
       }
     } else if (!follow(a,c.foodP)) wander(a,.5);
@@ -397,7 +397,7 @@ function spiderStep(s,dt){
   if (t){
     steerTo(s,t.x,t.y,.2); spd = 34;
     if (Math.hypot(t.x-s.x,t.y-s.y) < 16 && s.cd <= 0){
-      t.hp -= TUNE.spiderBite; s.cd = 1.1; fxHit(t.x,t.y,'#e0573f');
+      t.hp -= TUNE.spiderBite*(t.c ? M(t.c,'spdr') : 1); s.cd = 1.1; fxHit(t.x,t.y,'#e0573f');
       if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; s.eat = 3; if (t.carry) dropCrumb(t.x,t.y,t.carry); }
     }
   } else wander(s,.3);

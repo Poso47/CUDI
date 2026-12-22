@@ -20,13 +20,60 @@ const TYPES = {
   scout:   {n:'Späherin',   cost:16, hp:8,  dmg:1, spd:64, carry:0, life:230, time:4},
 };
 const TYPE_IDX = ['worker','soldier','scout'];
+// 20 Ameisenarten: col = Körperfarbe, shape = Körperbau (std/big/slim), sz = Größe, home = Heimat-Biom (+10 % Tempo dort)
+// mod-Schlüssel: dmg hp shp spd hatch store winter aphid fungus leaf wdmg wcost carry(+n) scent cap qhp spdr
 const SPECIES = {
-  rufa:    {n:'Waldameise',           latin:'Formica rufa',             d:'Ausgewogen und robust. Ideal für den Einstieg.', mod:{}},
-  atta:    {n:'Blattschneiderameise', latin:'Atta cephalotes',          d:'Pilzgärten liefern doppelt, Blätter +50 %. Zähe, aber langsame Soldatinnen.', mod:{fungus:2, leaf:1.5, spd:.9, shp:1.25}},
-  eciton:  {n:'Wanderameise',         latin:'Eciton burchellii',        d:'+30 % Schaden, schnellere Brut und Beine. Kleinere Vorratskammern.', mod:{dmg:1.3, hatch:.8, spd:1.08, store:.6}},
-  myrmeco: {n:'Honigtopfameise',      latin:'Myrmecocystus mexicanus',  d:'Doppelte Vorräte, halber Winterverbrauch, Blattläuse ×2. Schwächer im Kampf.', mod:{store:2, winter:.5, aphid:2, dmg:.85}},
-  solen:   {n:'Feuerameise',          latin:'Solenopsis invicta',       d:'Arbeiterinnen stechen kräftig und kosten nur 8 Futter. Weniger Lebenspunkte.', mod:{wdmg:2.5, wcost:8, hp:.85, dmg:1.1}},
+  rufa:    {n:'Rote Waldameise',      latin:'Formica rufa',             col:'#8a3a1e', shape:'std',  sz:1,    home:'forest',  d:'Ausgewogen und robust. Ideal für den Einstieg.', mod:{}},
+  atta:    {n:'Blattschneiderameise', latin:'Atta cephalotes',          col:'#a5521f', shape:'big',  sz:1.1,  home:'jungle',  d:'Pilzgärten liefern doppelt, Blätter +50 %. Zähe, aber langsame Soldatinnen.', mod:{fungus:2, leaf:1.5, spd:.9, shp:1.25}},
+  eciton:  {n:'Wanderameise',         latin:'Eciton burchellii',        col:'#7a4b2a', shape:'slim', sz:1.05, home:'jungle',  d:'+30 % Schaden, schnellere Brut und Beine. Kleinere Vorratskammern.', mod:{dmg:1.3, hatch:.8, spd:1.08, store:.6}},
+  myrmeco: {n:'Honigtopfameise',      latin:'Myrmecocystus mexicanus',  col:'#d6a24a', shape:'std',  sz:1,    home:'desert',  d:'Doppelte Vorräte, halber Winterverbrauch, Blattläuse ×2. Schwächer im Kampf.', mod:{store:2, winter:.5, aphid:2, dmg:.85}},
+  solen:   {n:'Feuerameise',          latin:'Solenopsis invicta',       col:'#d2361a', shape:'std',  sz:.85,  home:'meadow',  d:'Arbeiterinnen stechen kräftig und kosten nur 8 Futter. Weniger Lebenspunkte.', mod:{wdmg:2.5, wcost:8, hp:.85, dmg:1.1}},
+  lasius:  {n:'Schwarze Wegameise',   latin:'Lasius niger',             col:'#1d1916', shape:'std',  sz:.9,   home:'meadow',  d:'Vermehrt sich rasant (+15 % Brut), aber zierlich gebaut.', mod:{hatch:.85, hp:.9, cap:1.15}},
+  flavus:  {n:'Gelbe Wiesenameise',   latin:'Lasius flavus',            col:'#e0b43a', shape:'std',  sz:.85,  home:'meadow',  d:'Meisterin der Blattlauszucht (×2,5). Meidet den Kampf.', mod:{aphid:2.5, dmg:.8, winter:.8}},
+  campo:   {n:'Rossameise',           latin:'Camponotus ligniperda',    col:'#141110', shape:'big',  sz:1.3,  home:'forest',  d:'Große, zähe Holzameise: +35 % Leben, trägt mehr. Teure Arbeiterinnen.', mod:{hp:1.35, carry:1, spd:.92, wcost:13}},
+  oeco:    {n:'Weberameise',          latin:'Oecophylla smaragdina',    col:'#e2862a', shape:'slim', sz:1.05, home:'jungle',  d:'Flink und angriffslustig: +12 % Tempo, +10 % Schaden.', mod:{spd:1.12, dmg:1.1, hp:.95}},
+  cata:    {n:'Silberameise',         latin:'Cataglyphis bombycina',    col:'#cfd4da', shape:'slim', sz:1,    home:'desert',  d:'Schnellste Ameise der Wüste (+30 % Tempo), aber zerbrechlich.', mod:{spd:1.3, hp:.8, carry:1}},
+  myrmecia:{n:'Bulldoggenameise',     latin:'Myrmecia gulosa',          col:'#b5381c', shape:'big',  sz:1.35, home:'desert',  d:'Riesige Kiefer: +60 % Schaden. Langsame Brut.', mod:{dmg:1.6, hp:1.2, hatch:1.3, cap:.85}},
+  parapo:  {n:'Patronenameise',       latin:'Paraponera clavata',       col:'#2a1912', shape:'big',  sz:1.45, home:'jungle',  d:'Der schmerzhafteste Stich der Welt: Arbeiterinnen und Soldatinnen beißen hart. Sehr teuer.', mod:{dmg:1.7, wdmg:2, hatch:1.45, wcost:14, cap:.8}},
+  odonto:  {n:'Schnappkieferameise',  latin:'Odontomachus bauri',       col:'#8a5a30', shape:'big',  sz:1.1,  home:'jungle',  d:'Blitzschnelle Kiefer: +35 % Schaden, flinke Beine.', mod:{dmg:1.35, spd:1.05, hp:.9}},
+  rhyti:   {n:'Grüne Metallameise',   latin:'Rhytidoponera metallica',  col:'#2f9a62', shape:'std',  sz:.95,  home:'swamp',   d:'Schillernder Panzer (+15 % Leben), Duftspuren halten 40 % länger.', mod:{hp:1.15, scent:1.4}},
+  pogono:  {n:'Ernteameise',          latin:'Pogonomyrmex barbatus',    col:'#a3401c', shape:'std',  sz:1.05, home:'desert',  d:'Sammelt Samen für schlechte Zeiten: +60 % Lager, weniger Winterhunger.', mod:{store:1.6, winter:.7}},
+  lino:    {n:'Argentinische Ameise', latin:'Linepithema humile',       col:'#5e4a38', shape:'slim', sz:.8,   home:'meadow',  d:'Superkolonie: viel mehr Platz (+30 %) und schnelle Brut, aber winzig.', mod:{hatch:.75, hp:.75, cap:1.3}},
+  tapino:  {n:'Geisterameise',        latin:'Tapinoma melanocephalum',  col:'#e8dcc0', shape:'slim', sz:.75,  home:'cave',    d:'Fast durchsichtig und flink. Spinnen finden sie schwer (−40 % Biss).', mod:{spd:1.15, hp:.8, spdr:.6, cap:1.2}},
+  cephal:  {n:'Schildkrötenameise',   latin:'Cephalotes atratus',       col:'#1f2e22', shape:'big',  sz:1.15, home:'swamp',   d:'Lebende Panzer: +50 % Leben, Bau hält mehr aus. Gemächlich.', mod:{hp:1.5, shp:1.3, spd:.85, qhp:1.3}},
+  dorylus: {n:'Treiberameise',        latin:'Dorylus wilverthi',        col:'#94401a', shape:'big',  sz:1.05, home:'volcano', d:'Wanderhorden: starke Kiefer, schnelle Brut, kaum Vorräte.', mod:{dmg:1.25, hatch:.85, store:.6, spd:1.05}},
+  polyrh:  {n:'Goldene Dornameise',   latin:'Polyrhachis ammon',        col:'#d4a62a', shape:'std',  sz:1,    home:'cave',    d:'Goldene Dornen schützen: Spinnen beißen 40 % schwächer, +10 % Leben.', mod:{spdr:.6, hp:1.1, scent:1.2}},
 };
+// 7 Königinnen: wirken zusätzlich zur Art
+const QUEENS = {
+  fertile: {n:'Mutterkönigin',  c:'#ff8fb8', d:'Legt schneller (+20 % Brut) und hält ein größeres Volk (+15 %).', mod:{hatch:.8, cap:1.15}},
+  warrior: {n:'Kriegerkönigin', c:'#ff4a3a', d:'Ihre Töchter kämpfen härter: +20 % Schaden, Soldatinnen +25 % Leben.', mod:{dmg:1.2, shp:1.25}},
+  gather:  {n:'Sammlerkönigin', c:'#ffd23a', d:'Jede Arbeiterin trägt 1 Futter mehr, +6 % Tempo.', mod:{carry:1, spd:1.06}},
+  armor:   {n:'Panzerkönigin',  c:'#9aa6b4', d:'Der Bau hält 60 % mehr aus, alle Ameisen +10 % Leben.', mod:{qhp:1.6, hp:1.1}},
+  scent:   {n:'Duftkönigin',    c:'#b36bff', d:'Duftspuren halten 70 % länger, Blattläuse geben +50 %.', mod:{scent:1.7, aphid:1.5}},
+  frost:   {n:'Frostkönigin',   c:'#6fd8ff', d:'Kaum Winterhunger (−55 %), Lager +40 %.', mod:{winter:.45, store:1.4}},
+  shadow:  {n:'Schattenkönigin',c:'#3ad7a0', d:'Spinnen beißen nur halb so stark, Ameisen +4 % Tempo.', mod:{spdr:.5, spd:1.04}},
+};
+const Q_KEYS = Object.keys(QUEENS);
+// 7 Biome (Welten): Boden, Bewuchs, Steine, Farbstimmung, Dunkelheit, Besonderheiten
+const BIOMES = {
+  forest: {n:'Mischwald',   d:'Moos, Farne und Laub. Vier Jahreszeiten im Wechsel.', tex:null, grade:'saturate(1.3) contrast(1.08)', wash:null, dark:0, amb:[6,10,28],
+    rocks:['rock0','rock1','rock2','rock3','rock4','rock5','rock6','rock7','rock8'], stump:true, decor:null},
+  meadow: {n:'Blumenwiese', d:'Bunt und hell: Blüten überall, viele Blattläuse.', tex:'ground_meadow', grade:'saturate(1.6) hue-rotate(22deg) brightness(1.04) contrast(1.06)', wash:'rgba(110,210,70,.12)', dark:0, amb:[10,14,40],
+    rocks:['rock6','rock7','rock8'], decor:[['urs',3,44,60,3],['peri',4,40,54,3],['gaz',1,48,60,1.5],['emp',2,42,56,1.5],['heli',1,54,70,1],['net',2,38,50,1.5],['clov',1,34,44,2],['dand',4,46,64,2.5],['grass',2,34,46,3]]},
+  desert: {n:'Wüste',       d:'Gleißender Sand, Sukkulenten und Steinplatten. Wenig Futter, schnelle Beine.', tex:'ground_desert', grade:'saturate(1.45) sepia(.12) contrast(1.12) brightness(1.03)', wash:'rgba(255,150,40,.10)', dark:0, amb:[30,12,40],
+    rocks:['dst0','dst1','dst2','dst3','dst4'], decor:[['succ',4,40,58,3],['ice',3,36,48,2],['leip',2,46,62,1.5],['qbr',1,40,56,1.5],['qlf',1,34,44,1],['shell',1,24,30,.6]]},
+  jungle: {n:'Dschungel',   d:'Dichtes Blätterdach, sattes Grün, Sonnenflecken im Schatten.', tex:'ground_jungle', grade:'saturate(1.7) hue-rotate(18deg) contrast(1.15) brightness(.85)', wash:'rgba(20,120,60,.14)', dark:.28, amb:[2,24,14], dapple:true,
+    rocks:['mrock0','mrock1','mrock2','mrock3'], decor:[['cal',4,56,76,3],['ant',4,60,84,3],['weed',4,44,60,3],['fern',4,64,86,2],['root',3,54,74,1.5]]},
+  swamp:  {n:'Sumpf',       d:'Moderige Tümpel, Wurzeln und Nebel. Düster und feucht.', tex:'ground_swamp', grade:'saturate(1.35) hue-rotate(28deg) brightness(.8) contrast(1.12)', wash:'rgba(40,110,90,.16)', dark:.34, amb:[4,22,22], pools:true,
+    rocks:['mrock0','mrock1','mrock2','mrock3'], decor:[['proot',2,70,96,2],['root',3,54,74,2],['net',2,38,50,2],['weed',4,44,58,1.5],['fern',4,58,76,2],['grass',2,36,48,3]]},
+  volcano:{n:'Vulkanland',  d:'Schwarze Asche und glühende Lavaspalten. Hitze und Funkenregen.', tex:'ground_volcano', grade:'saturate(.7) brightness(.55) contrast(1.35)', wash:'rgba(120,30,10,.18)', dark:.42, amb:[22,4,2], lava:true, embers:true,
+    rocks:['moon0','moon1','moon2'], rockFx:'brightness(.45) contrast(1.2) sepia(.3)', decor:[['twig',3,52,80,2],['qbr',1,40,56,2],['bark',4,26,38,1]]},
+  cave:   {n:'Pilzhöhle',   d:'Ewige Nacht. Leuchtpilze und Kristalle spenden buntes Licht.', tex:'ground_cave', grade:'saturate(.9) brightness(.55) hue-rotate(195deg) contrast(1.2)', wash:'rgba(60,30,120,.2)', dark:.66, amb:[8,4,22], spores:true,
+    rocks:['moon0','moon1','moon2'], rockFx:'brightness(.5) hue-rotate(200deg) saturate(.6)', decor:[['shr',4,24,36,4],['cry',3,24,34,2.5],['root',3,50,70,1.5]]},
+};
+const BIOME_KEYS = Object.keys(BIOMES);
+const LEVEL_BIOMES = ['forest','meadow','forest','desert','jungle','swamp','meadow','volcano','cave'];
 const SP_KEYS = Object.keys(SPECIES);
 const DIFF = {easy:{rivals:1,lvl:.8}, normal:{rivals:2,lvl:1}, hard:{rivals:3,lvl:1.25}};
 const SIZES = {small:{w:1800,h:1200}, medium:{w:2400,h:1600}, large:{w:3200,h:2200}};

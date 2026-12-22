@@ -7,7 +7,7 @@ function underLayout(){
   return {top, rx, ry, pos, ent:{x:VW/2, y:top}};
 }
 function renderUnderBg(S){
-  const key = VW+'x'+VH+'x'+DPR+'x'+S.i+'x'+!!IMG.ground_summer;
+  const B = BIOMES[G.biome] || BIOMES.forest, key = VW+'x'+VH+'x'+DPR+'x'+S.i+'x'+!!IMG.ground_summer+G.biome;
   if (key === underKey) return;
   underKey = key;
   const c = document.createElement('canvas'); c.width = Math.round(VW*DPR); c.height = Math.round(VH*DPR);
@@ -18,7 +18,7 @@ function renderUnderBg(S){
   x.fillStyle = gr; x.fillRect(0,0,VW,L.top);
   gr = x.createLinearGradient(0,L.top,0,VH); gr.addColorStop(0,'#4d3826'); gr.addColorStop(.5,'#33251a'); gr.addColorStop(1,'#1a110b');
   x.fillStyle = gr; x.fillRect(0,L.top,VW,VH-L.top);
-  const soil = IMG.ground_summer, surf = IMG[['ground_spring','ground_summer','ground_autumn','ground_summer'][S.i]];
+  const soil = IMG.ground_summer, surf = B.tex ? IMG[B.tex] : IMG[['ground_spring','ground_summer','ground_autumn','ground_summer'][S.i]];
   if (soil){ // Erdreich aus Fototextur, mit der Tiefe dunkler
     const p = x.createPattern(soil,'repeat'); p.setTransform(new DOMMatrix().scale(.7));
     x.globalCompositeOperation = 'overlay'; x.globalAlpha = .85; x.fillStyle = p; x.fillRect(0,L.top,VW,VH-L.top);
@@ -72,8 +72,8 @@ function tunnel(a,b,w){
   ctx.strokeStyle = '#1a1009'; ctx.lineWidth = w; ctx.stroke();
   ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = w*.45; ctx.stroke();
 }
-function underAnt(x,y,ang,s,col){
-  const set = antSprites(col);
+function underAnt(x,y,ang,s,col,spKey){
+  const set = antSprites(col, spKey);
   if (set.photo){
     const fr = set.worker[((performance.now()/70)|0 + (x|0)) % set.worker.length], ws = 15*s, k = ws/fr.width;
     const ca = Math.cos(ang), sa = Math.sin(ang);
@@ -117,7 +117,7 @@ function renderUnder(){
     if (speed > 0 && !modal) u.t += u.d*u.v*speed/60;
     if (u.t > 1 || u.t < 0){ u.e = (rnd()*edges.length)|0; u.d = rnd()<.5?1:-1; u.t = u.d > 0 ? 0 : 1; }
     const e = edges[u.e], p = cubicPt(e.a,e.b,u.t), p2 = cubicPt(e.a,e.b,Math.min(1,Math.max(0,u.t+u.d*.02)));
-    underAnt(p.x, p.y, Math.atan2(p2.y-p.y, p2.x-p.x), 1.3, c.color);
+    underAnt(p.x, p.y, Math.atan2(p2.y-p.y, p2.x-p.x), 1.3, c.color, c.spKey);
   }
   const fmt = v => v.toFixed(2).replace('.',',');
   const lines = [
@@ -155,9 +155,11 @@ function drawChamber(L,p,ch,c,i,tt){
       const eggs = Math.min(14, 4+c.queue.length*2);
       for (let k=0;k<eggs;k++){ ctx.fillStyle = '#f4efe4'; ctx.beginPath(); ctx.ellipse(p.x+rx*.4+(R()-.5)*rx*.4, p.y+ry*.45+(R()-.5)*ry*.3, 2.6*s, 1.8*s, R()*3, 0, 6.283); ctx.fill(); }
       // Königin: große Ameise (Sprite), leicht atmend
-      const set = antSprites(c.color);
+      const set = antSprites(c.color, c.spKey);
       if (set.photo){
-        const fr = set.soldier[0], ws = 66*s*(1+.02*Math.sin(tt*2)), k = ws/fr.width;
+        const fr = set.soldier[0], ws = 66*s*(1+.02*Math.sin(tt*2)), k = ws/fr.width, qc = (c.qn || QUEENS.fertile).c;
+        const qg = ctx.createRadialGradient(p.x-rx*.12, p.y+ry*.12, 0, p.x-rx*.12, p.y+ry*.12, 40*s); qg.addColorStop(0, qc+'88'); qg.addColorStop(1, qc+'00');
+        ctx.fillStyle = qg; ctx.fillRect(p.x-rx*.12-40*s, p.y+ry*.12-40*s, 80*s, 80*s);
         ctx.save(); ctx.translate(p.x-rx*.12, p.y+ry*.12); ctx.scale(k*1.25, k); ctx.drawImage(fr, -fr.width/2, -fr.height/2); ctx.restore();
       } else {
         ctx.fillStyle = c.color; ctx.beginPath(); ctx.ellipse(p.x-rx*.22, p.y+ry*.15, 15*s, 8*s, 0, 0, 6.283); ctx.fill();
@@ -182,7 +184,7 @@ function drawChamber(L,p,ch,c,i,tt){
         ctx.fillStyle = k%4 === 0 ? '#7fae4a' : '#d6d0c2'; ctx.beginPath(); ctx.arc(px,py,r,0,6.283); ctx.fill();
       }
     } else if (ch.type === 'guard'){
-      for (let k=0;k<3;k++) underAnt(p.x-rx*.45+k*rx*.45, p.y+ry*.2, -Math.PI/2+Math.sin(tt+k)*.2, 2.4*s+.6, c.color);
+      for (let k=0;k<3;k++) underAnt(p.x-rx*.45+k*rx*.45, p.y+ry*.2, -Math.PI/2+Math.sin(tt+k)*.2, 2.4*s+.6, c.color, c.spKey);
     }
   }
   ctx.restore();

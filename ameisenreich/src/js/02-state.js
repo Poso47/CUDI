@@ -1,11 +1,12 @@
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const rnd = Math.random;
-const M = (c,k) => c.sp.mod[k] ?? 1;
+const M = (c,k) => (c.sp.mod[k] ?? 1)*((c.qn && c.qn.mod[k]) ?? 1)*(k === 'spd' && G && c.sp.home === G.biome ? 1.1 : 1);
+const carryAdd = c => (c.sp.mod.carry || 0) + ((c.qn && c.qn.mod.carry) || 0);
 const costOf = (c,t) => t === 'worker' ? (c.sp.mod.wcost ?? 10) : TYPES[t].cost;
 const chCount = (c,type) => { let n = 0; for (const ch of c.chambers) if (ch && ch.done && ch.type === type) n++; return n; };
-const capOf = c => 40 + 30*chCount(c,'brood') + 20*c.up.brood;
+const capOf = c => Math.round((40 + 30*chCount(c,'brood') + 20*c.up.brood)*M(c,'cap'));
 const storeCap = c => Math.round((150 + 250*chCount(c,'store'))*M(c,'store'));
-const nestMax = c => 1000 + 400*chCount(c,'guard');
+const nestMax = c => Math.round((1000 + 400*chCount(c,'guard'))*M(c,'qhp'));
 const antMaxHp = (c,t) => TYPES[t].hp*(1+.3*c.up.armor)*M(c,'hp')*(t === 'soldier' ? M(c,'shp') : 1);
 const chamberCost = (c,type) => Math.round(CHAMBERS[type].cost*(1+.25*(c.chambers.filter(Boolean).length-3)));
 const slotOpen = (c,i) => !c.chambers[i] && (SLOTS[i].p < 0 || (c.chambers[SLOTS[i].p] && c.chambers[SLOTS[i].p].done));
@@ -29,19 +30,19 @@ const progress = Object.assign({unlocked:0, stars:{}}, store.get(PROG_KEY) || {}
 let G = null;
 const cam = {x:0,y:0,z:1};
 let speed = 1, tool = 'pan', showPher = true, frameN = 0, modal = null, view = 'surface';
-const settings = Object.assign({diff:'normal', size:'medium', seasons:'on', species:'rufa', mode:'campaign', level:0}, store.get('ameisenreich.settings') || {});
+const settings = Object.assign({diff:'normal', size:'medium', seasons:'on', species:'rufa', queen:'fertile', biome:'forest', mode:'campaign', level:0}, store.get('ameisenreich.settings') || {});
 
 // ---------- world generation ----------
 function buildConfig(opts){
   if (opts.mode === 'campaign'){
     const L = LEVELS[opts.level];
     return {size:L.size, rivals:L.rivals, seasons:!!L.seasons, spiders:L.spiders !== false, firstSpider:L.firstSpider ?? 100,
-      rainEvery:L.rainEvery ?? 170, goals:L.goals, title:'Level '+(opts.level+1)+' · '+L.n};
+      rainEvery:L.rainEvery ?? 170, goals:L.goals, title:'Level '+(opts.level+1)+' · '+L.n, biome:L.biome || LEVEL_BIOMES[opts.level] || 'forest'};
   }
-  if (opts.mode === 'demo') return {size:'medium', nRivals:3, lvl:1, seasons:true, spiders:true, firstSpider:60, rainEvery:150, goals:[]};
+  if (opts.mode === 'demo') return {size:'medium', nRivals:3, lvl:1, seasons:true, spiders:true, firstSpider:60, rainEvery:150, goals:[], biome:opts.biome || 'forest'};
   const d = DIFF[opts.diff || 'normal'];
   return {size:opts.size || 'medium', nRivals:d.rivals, lvl:d.lvl, seasons:opts.seasons !== 'off', spiders:true, firstSpider:100,
-    rainEvery:170, goals:[{k:'conquer'}], title:'Freies Spiel'};
+    rainEvery:170, goals:[{k:'conquer'}], title:'Freies Spiel', biome:opts.biome || 'forest'};
 }
 
 function newGame(opts, saved){
@@ -50,11 +51,15 @@ function newGame(opts, saved){
   const cfg = buildConfig(opts), sz = SIZES[cfg.size], R = mulberry32(opts.seed);
   const W = sz.w, H = sz.h, demo = opts.mode === 'demo';
   const pSp = demo ? SP_KEYS[(R()*SP_KEYS.length)|0] : (opts.species || 'rufa');
-  const rivals = cfg.rivals || Array.from({length:cfg.nRivals}, () => ({sp:SP_KEYS[(R()*SP_KEYS.length)|0], lvl:cfg.lvl}));
+  const rivals = cfg.rivals ? cfg.rivals.map(r => ({...r})) : Array.from({length:cfg.nRivals}, () => ({sp:SP_KEYS[(R()*5)|0], lvl:cfg.lvl}));
+  const RQ = mulberry32((opts.seed|0)+7771); // eigener Zufall: Königinnen und Arten der Rivalen, ohne die Weltgenerierung zu verschieben
+  const pQ = demo ? Q_KEYS[(RQ()*Q_KEYS.length)|0] : (QUEENS[opts.queen] ? opts.queen : 'fertile');
+  for (const r of rivals){ if (!cfg.rivals) r.sp = SP_KEYS[(RQ()*SP_KEYS.length)|0]; r.q = Q_KEYS[(RQ()*Q_KEYS.length)|0]; }
+  const biome = BIOMES[cfg.biome] ? cfg.biome : 'forest';
   const g = G = {
     W, H, GW:Math.ceil(W/CELL), GH:Math.ceil(H/CELL), FW:Math.ceil(W/FC), FH:Math.ceil(H/FC),
     HW:Math.ceil(W/HC), HH:Math.ceil(H/HC), demo, opts, cfg, seasons:cfg.seasons, spidersOn:cfg.spiders,
-    goals:cfg.goals, goalDone:cfg.goals.map(() => false), spiderKills:0, stat:{vets:0, events:0}, fx:[], ev:null, nextEv:200+Math.random()*120, seasonIdx:0, minHp:1, S:NEUTRAL,
+    goals:cfg.goals, goalDone:cfg.goals.map(() => false), spiderKills:0, stat:{vets:0, events:0}, fx:[], ev:null, nextEv:200+Math.random()*120, seasonIdx:0, minHp:1, S:NEUTRAL, biome, glows:[],
     colonies:[], foods:[], spiders:[], rocks:[], t:0, steps:0, over:false,
     rain:{on:false, end:0, next:cfg.rainEvery*(.6+R()*.4)}, nextSpider:cfg.firstSpider, nextFood:18, lastWarn:-99, lastStarve:-99,
   };
@@ -67,7 +72,7 @@ function newGame(opts, saved){
   spots.forEach(([fx,fy],i) => {
     const x = W*fx + (R()-.5)*W*.05, y = H*fy + (R()-.5)*H*.06;
     const r = i ? rivals[i-1] : null;
-    g.colonies.push(makeColony(i, x, y, {isPlayer:i === 0 && !demo, ai:demo || i > 0, sp:r ? r.sp : pSp, lvl:r ? r.lvl : 1, aggressive:!!(r && r.aggressive)}));
+    g.colonies.push(makeColony(i, x, y, {isPlayer:i === 0 && !demo, ai:demo || i > 0, sp:r ? r.sp : pSp, q:r ? r.q : pQ, lvl:r ? r.lvl : 1, aggressive:!!(r && r.aggressive)}));
   });
 
   const nr = Math.round(W*H/95000);
@@ -138,9 +143,9 @@ function newGame(opts, saved){
 }
 
 function makeColony(i,x,y,o){
-  const N = G.GW*G.GH, sp = SPECIES[o.sp], lvl = o.lvl;
+  const N = G.GW*G.GH, sp = SPECIES[o.sp] || SPECIES.rufa, qn = QUEENS[o.q] || QUEENS.fertile, lvl = o.lvl;
   const c = {id:i, name:o.isPlayer ? 'Dein Volk' : COLS[i].adj+' '+sp.n+'n', color:COLS[i].c, isPlayer:o.isPlayer, ai:o.ai,
-    spKey:o.sp, sp, x, y, food:45, hp:1000, maxHp:1000, lastHit:-99, ants:[], queue:[], hatchT:0, starve:0,
+    spKey:o.sp, sp, qKey:o.q, qn, x, y, food:45, hp:1000, maxHp:1000, lastHit:-99, ants:[], queue:[], hatchT:0, starve:0,
     up:{jaw:0,armor:0,legs:0,crop:0,scent:0,brood:0},
     homeP:new Float32Array(N), foodP:new Float32Array(N), rally:null, alive:true, auto:false, aiT:i*.25,
     lvl, attackAt:Math.round(15/lvl/TUNE.aiAggro), grace:TUNE.aiGrace*(o.aggressive ? 90 : (lvl < .95 ? 360 : lvl < 1.15 ? 240 : 160)), sold:.18+.14*(lvl-.8),
@@ -149,6 +154,7 @@ function makeColony(i,x,y,o){
   c.chambers[0] = {type:'queen', done:true, prog:0};
   c.chambers[1] = {type:'store', done:true, prog:0};
   c.chambers[3] = {type:'brood', done:true, prog:0};
+  c.hp = c.maxHp = nestMax(c);
   return c;
 }
 function findFree(R, tries, test){
@@ -182,7 +188,7 @@ function serialize(){
   const g = G;
   return {v:1, opts:g.opts, t:g.t, steps:g.steps, rain:g.rain, nextSpider:g.nextSpider, nextFood:g.nextFood,
     spiderKills:g.spiderKills, stat:g.stat, goalDone:g.goalDone, minHp:g.minHp, cam:{...cam},
-    label:(g.cfg.title || '')+' · '+SPECIES[g.colonies[0].spKey].n, savedAt:Date.now(),
+    label:(g.cfg.title || '')+' · '+(BIOMES[g.biome] || BIOMES.forest).n+' · '+SPECIES[g.colonies[0].spKey].n, savedAt:Date.now(),
     fog:Array.from(g.fog).join(''),
     foods:g.foods.map(f => ({x:r1(f.x),y:r1(f.y),kind:f.kind,amount:r1(f.amount),max:f.max,regen:f.regen,seed:f.seed,r:r1(f.r)})),
     spiders:g.spiders.map(s => ({x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0})),
