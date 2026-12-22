@@ -4,6 +4,8 @@ function updateHud(force){
   const n = {worker:0,soldier:0,scout:0,nurse:0,digger:0,honey:0}; for (const a of c.ants) n[a.type]++;
   const cap = storeCap(c);
   $('sFood').textContent = Math.floor(c.food)+' / '+cap;
+  if (c.mat) $('sMat').textContent = Math.floor(c.mat.soil)+' · '+Math.floor(c.mat.chit);
+  tutCheck();
   $('sFood').classList.toggle('full', c.food >= cap-1);
   $('sPop').textContent = c.ants.length+' / '+capOf(c);
   $('sCaste').textContent = n.worker+' · '+n.soldier+' · '+n.scout;
@@ -41,10 +43,10 @@ function renderUps(){
   const c = G.colonies[0];
   $('rFood').textContent = Math.floor(c.food);
   const html = UPS.map(u => {
-    const l = c.up[u.k], cost = upCost(u,l), max = l >= 3;
+    const l = c.up[u.k], cost = upCost(u,l), max = l >= 3, chit = c.mat ? upChit(l) : 0;
     return `<div class="up"><h3>${u.n}</h3><p>${u.d}</p>
       <div class="pips">${[0,1,2].map(i => `<i class="${i<l?'on':''}"></i>`).join('')}</div>
-      <button data-u="${u.k}" ${max||c.food<cost?'disabled':''}>${max ? 'Voll entwickelt' : 'Erforschen · '+cost+' Futter'}</button></div>`;
+      <button data-u="${u.k}" ${max||c.food<cost||(c.mat&&c.mat.chit<chit)?'disabled':''}>${max ? 'Voll entwickelt' : 'Erforschen · '+cost+' Futter'+(chit ? ' · '+chit+' Chitin' : '')}</button></div>`;
   }).join('');
   if ($('ups').innerHTML !== html) $('ups').innerHTML = html;
 }
@@ -53,12 +55,21 @@ $('ups').addEventListener('click', e => {
   const u = UPS.find(u => u.k === b.dataset.u);
   if (buyUp(G.colonies[0], b.dataset.u)){ toast(u.n+' erforscht.','good'); updateHud(true); }
 });
-let cSel = -1;
+let cSel = -1, uTile = null;
 function openChamber(i){ cSel = i; openModal('csheet'); renderChamberSheet(); }
 function renderChamberSheet(){
   const c = G.colonies[0], ch = c.chambers[cSel];
   let title, sub, html;
-  if (!ch){
+  if (!ch && c.nest){
+    title = 'Kammer bauen';
+    sub = c.digSlot >= 0 ? 'Deine Arbeiterinnen bauen gerade an einer anderen Kammer. Warte, bis sie fertig ist.' : 'Eine Kammer braucht einen frei gegrabenen Bereich, der das angetippte Feld enthält. Vorrat: '+Math.floor(c.food)+' Futter · '+Math.floor(c.mat.soil)+' Erde.';
+    html = BUILDABLE.map(t => {
+      const d = CHAMBERS[t], cost = chamberCost(c,t), soil = roomSoil(c,t), r = ROOM[t], sp = uTile && roomSpot(c,t,uTile.x,uTile.y);
+      const why = !sp ? 'Zu wenig Platz – grabe '+r.w+' × '+r.h+' Felder frei' : c.digSlot >= 0 ? 'Es wird schon gebaut' : c.food < cost ? 'Zu wenig Futter' : c.mat.soil < soil ? 'Zu wenig Erde – grabe weiter' : '';
+      return `<div class="up"><h3>${d.n}</h3><p>${d.d}</p><p style="flex:0">Größe ${r.w} × ${r.h} · vorhanden: ${chCount(c,t)}</p>
+        <button data-build="${t}" ${why?'disabled':''}>${why || 'Bauen · '+cost+' Futter · '+soil+' Erde'}</button></div>`;
+    }).join('');
+  } else if (!ch){
     title = 'Neue Kammer';
     sub = c.digSlot >= 0 ? 'Deine Arbeiterinnen graben gerade an einer anderen Kammer. Warte, bis sie fertig ist.' : 'Je mehr Arbeiterinnen du hast, desto schneller wird gegraben. Vorrat: '+Math.floor(c.food)+' Futter.';
     html = BUILDABLE.map(t => {
@@ -81,10 +92,11 @@ function renderChamberSheet(){
       let up;
       if (ch.upg) up = `<p class="lvl">Wird auf Stufe ${L+1} ausgebaut: ${Math.floor(ch.prog/upgWork(ch)*100)} %</p><button class="danger-btn" data-cancelup>Ausbau abbrechen</button>`;
       else if (L >= CH_MAX) up = `<p class="lvl">Höchste Stufe erreicht.</p>`;
-      else { const cost = upgCost(c,ch); up = `<p class="lvl">Stufe ${L} → ${L+1}</p><button data-upg ${c.digSlot>=0||c.food<cost?'disabled':''}>${c.digSlot>=0 ? 'Arbeiterinnen graben gerade' : 'Ausbauen · '+cost+' Futter'}</button>`; }
+      else { const cost = upgCost(c,ch), chit = c.mat ? chUpChit(ch) : 0, lack = c.mat && c.mat.chit < chit;
+        up = `<p class="lvl">Stufe ${L} → ${L+1}</p><button data-upg ${c.digSlot>=0||c.food<cost||lack?'disabled':''}>${c.digSlot>=0 ? 'Arbeiterinnen graben gerade' : lack ? 'Zu wenig Chitin ('+Math.floor(c.mat.chit)+' / '+chit+')' : 'Ausbauen · '+cost+' Futter'+(chit ? ' · '+chit+' Chitin' : '')}</button>`; }
       html = `<div class="up"><h3>Ausbau</h3>${pk || '<p>Mehr Wirkung je Stufe.</p>'}${up}</div>`;
       if (ch.type !== 'queen' && !ch.upg){
-        const locked = SLOTS.some((s,j) => s.p === cSel && c.chambers[j]);
+        const locked = !c.nest && SLOTS.some((s,j) => s.p === cSel && c.chambers[j]);
         html += `<div class="up"><h3>Zuschütten</h3><p>${locked ? 'Diese Kammer verbindet tiefere Kammern und kann nicht zugeschüttet werden.' : 'Macht den Platz wieder frei. Es gibt kein Futter zurück.'}</p>
         <button class="danger-btn" data-fill ${locked?'disabled':''}>Zuschütten</button></div>`;
       }
@@ -96,10 +108,12 @@ function renderChamberSheet(){
 $('cBody').addEventListener('click', e => {
   const c = G.colonies[0];
   const dig = e.target.closest('button[data-dig]');
+  const bld = e.target.closest('button[data-build]');
+  if (bld && uTile){ if (buildRoom(c, bld.dataset.build, uTile.x, uTile.y)){ toast(CHAMBERS[bld.dataset.build].n+' wird gebaut.'); closeModal(); tutCheck(); } return; }
   if (dig){ if (startDig(c, cSel, dig.dataset.dig)){ toast(CHAMBERS[dig.dataset.dig].n+' wird gegraben.'); closeModal(); } return; }
   if (e.target.closest('button[data-fill]')){ if (fillChamber(c, cSel)) closeModal(); return; }
   if (e.target.closest('button[data-upg]')){ if (upgradeChamber(c, cSel)){ toast(CHAMBERS[c.chambers[cSel].type].n+' wird ausgebaut.'); closeModal(); } return; }
-  if (e.target.closest('button[data-cancelup]')){ const ch = c.chambers[cSel]; ch.upg = false; ch.prog = 0; c.digSlot = -1; c.food = Math.min(storeCap(c), c.food+Math.round(upgCost(c,ch)*.5)); renderChamberSheet(); }
+  if (e.target.closest('button[data-cancelup]')){ const ch = c.chambers[cSel]; ch.upg = false; ch.prog = 0; c.digSlot = -1; c.food = Math.min(storeCap(c), c.food+Math.round(upgCost(c,ch)*.5)); if (c.mat) c.mat.chit += Math.round(chUpChit(ch)*.5); renderChamberSheet(); }
 });
 function toast(msg,kind){
   if (!G || G.demo) return;
@@ -114,7 +128,7 @@ const HINTS = {
   trail:'Zeichne eine Duftspur vom Bau zum Futter. Suchende Arbeiterinnen folgen ihr.',
   erase:'Wische über Spuren, um sie zu löschen. Das trifft auch die Spuren der Rivalen.',
   flag:'Tippe, um die Kampffahne zu setzen. Tippe auf deinen Bau, um die Soldatinnen zurückzurufen.',
-  under:'Tippe auf eine freie Stelle (+), um eine Kammer zu graben, oder auf eine Kammer, um sie bis Stufe 5 auszubauen.',
+  under:'Ziehen: Gänge markieren · Tippen auf einen Gang: Kammer bauen · Tippen auf eine Kammer: ausbauen',
 };
 function setTool(t){
   tool = t;
@@ -122,7 +136,7 @@ function setTool(t){
   $('hint').textContent = view === 'under' ? HINTS.under : HINTS[t];
 }
 function setView(v){
-  view = v;
+  view = v; if (G) tutCheck();
   $('btnView').setAttribute('aria-pressed', String(v === 'under'));
   $('btnView').querySelector('b').textContent = v === 'under' ? 'Oberfläche' : 'Bau';
   $('mini').hidden = v === 'under';
@@ -140,7 +154,7 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 
 // ---------- input ----------
 const pts = new Map();
-let gesture = 'none', pinch = null, lastW = null, moved = 0;
+let gesture = 'none', pinch = null, lastW = null, moved = 0, markOn = true, lastU = null;
 const toWorld = (sx,sy) => ({x:cam.x+sx/cam.z, y:cam.y+sy/cam.z});
 function local(e){ const r = cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
 
@@ -148,7 +162,12 @@ cv.addEventListener('pointerdown', e => {
   if (!G) return;
   cv.setPointerCapture(e.pointerId);
   const p = local(e); pts.set(e.pointerId,p);
-  if (view === 'under'){ gesture = 'utap'; moved = 0; return; }
+  if (view === 'under'){
+    moved = 0; gesture = 'utap'; lastU = p; markOn = true;
+    const t = !G.demo && nestPick(p.x,p.y), N = G.colonies[0].nest;
+    if (t && N && diggable(N.t[nIdx(t.x,t.y)])){ gesture = 'umark'; markOn = !N.mk[nIdx(t.x,t.y)]; markTile(G.colonies[0],t.x,t.y,markOn); lastU = p; }
+    return;
+  }
   if (pts.size === 2){
     const [a,b] = [...pts.values()];
     pinch = {d:Math.hypot(a.x-b.x,a.y-b.y), z:cam.z, w:toWorld((a.x+b.x)/2,(a.y+b.y)/2)};
@@ -165,7 +184,11 @@ cv.addEventListener('pointermove', e => {
   if (!pts.has(e.pointerId)) return;
   const prev = pts.get(e.pointerId), p = local(e); pts.set(e.pointerId,p);
   moved += Math.hypot(p.x-prev.x,p.y-prev.y);
+  if (gesture === 'utap' && moved > 10 && !G.demo && G.colonies[0].nest) gesture = 'umark';
   if (gesture === 'utap') return;
+  if (gesture === 'umark'){ const L = nestLayout(), n = Math.ceil(Math.hypot(p.x-lastU.x,p.y-lastU.y)/(L.ts*.4))+1;
+    for (let k=1;k<=n;k++){ const t = nestPick(lastU.x+(p.x-lastU.x)*k/n, lastU.y+(p.y-lastU.y)*k/n); if (t) markTile(G.colonies[0],t.x,t.y,markOn); }
+    lastU = p; return; }
   if (gesture === 'pinch' && pts.size >= 2){
     const [a,b] = [...pts.values()];
     const d = Math.hypot(a.x-b.x,a.y-b.y), mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
@@ -284,20 +307,21 @@ function begin(opts){
   $('menu').hidden = true; $('end').hidden = true; closeModal();
   newGame(opts);
   setSpeed(1); setTool('pan');
+  G.tut = 0; setView('under');   // Start wie bei einer neuen Kolonie: im Bau bei der Königin
   $('btnAuto').setAttribute('aria-pressed','false');
-  toast(opts.mode === 'campaign' ? LEVELS[opts.level].tip : 'Dein Volk erwacht. Suche Futter und baue die Kolonie aus.','good');
+  if (opts.mode === 'campaign') toast(LEVELS[opts.level].tip,'good');
   saveGame();
 }
 $('btnStart').addEventListener('click', () => begin({mode:'free', diff:settings.diff, size:settings.size, seasons:settings.seasons, species:settings.species, queen:settings.queen, biome:settings.biome}));
 $('btnLevel').addEventListener('click', () => begin({mode:'campaign', level:settings.level, species:settings.species, queen:settings.queen}));
 $('btnContinue').addEventListener('click', () => {
-  if (loadGame()){ $('menu').hidden = true; setSpeed(1); setTool('pan'); toast('Spielstand geladen.','good'); }
+  if (loadGame()){ $('menu').hidden = true; setSpeed(1); setTool('pan'); G.tut = null; toast('Spielstand geladen.','good'); }
   else syncMenu();
 });
 let endAction = null;
 $('btnAgain').addEventListener('click', () => endAction && endAction());
 $('btnMenu').addEventListener('click', () => { $('end').hidden = true; showMenu(); });
-function showMenu(){ $('menu').hidden = false; closeModal(); newGame({mode:'demo', biome:settings.biome}); setSpeed(1); syncMenu(); }
+function showMenu(){ $('menu').hidden = false; closeModal(); setView('surface'); newGame({mode:'demo', biome:settings.biome}); setSpeed(1); syncMenu(); }
 function toMenu(){ saveGame(); showMenu(); }
 
 function endGame(won){
@@ -326,7 +350,7 @@ function endGame(won){
   const ups = Object.values(c.up).reduce((s,v) => s+v, 0);
   $('endStats').innerHTML = [
     ['Spielzeit', fmtT(g.t)], ['Futter gesammelt', Math.floor(c.st.gathered)], ['Ameisen geschlüpft', c.st.born],
-    ['Gegner besiegt', c.st.kills], ['Eigene Verluste', c.st.lost], ['Kammern', c.chambers.filter(Boolean).length+' / '+SLOTS.length], ['Forschungsstufen', ups+' / 18'],
+    ['Gegner besiegt', c.st.kills], ['Eigene Verluste', c.st.lost], ['Kammern', c.chambers.filter(Boolean).length], ['Forschungsstufen', ups+' / 18'],
   ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
   if (won && camp && !last){ $('btnAgain').textContent = 'Nächstes Level'; endAction = () => { settings.level = o.level+1; saveSettings(); begin({mode:'campaign', level:o.level+1, species:o.species}); }; }
   else { $('btnAgain').textContent = camp ? 'Level wiederholen' : 'Neue Kolonie, gleiche Regeln'; endAction = () => begin({...o, seed:undefined}); }

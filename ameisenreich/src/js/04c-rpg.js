@@ -182,8 +182,9 @@ function rpgStep(c,dt){
 function upgradeChamber(c,i){
   const ch = c.chambers[i];
   if (!ch || !ch.done || chLvl(ch) >= CH_MAX || c.digSlot >= 0) return false;
-  const cost = upgCost(c,ch); if (c.food < cost) return false;
-  c.food -= cost; ch.upg = true; ch.prog = 0; c.digSlot = i; return true;
+  const cost = upgCost(c,ch), chit = c.mat ? chUpChit(ch) : 0;
+  if (c.food < cost || (c.mat && c.mat.chit < chit)) return false;
+  c.food -= cost; if (c.mat) c.mat.chit -= chit; ch.upg = true; ch.prog = 0; c.digSlot = i; return true;
 }
 // Kasten-Wirkungen: Faktor bzw. Zuschlag für eine Kaste (fehlt etwas, gilt 1 bzw. 0)
 const CM = (c,t,k) => (c.cm && c.cm[t] && c.cm[t][k]) ?? 1;

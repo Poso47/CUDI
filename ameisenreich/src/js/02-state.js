@@ -9,7 +9,7 @@ const capOf = c => Math.round((40 + 30*chCount(c,'brood') + 20*c.up.brood)*M(c,'
 const storeCap = c => Math.round((150 + 250*chCount(c,'store') + 40*((c.n && c.n.honey) || 0)*CM(c,'honey','store'))*M(c,'store'));
 const nestMax = c => Math.round((1000 + 400*chCount(c,'guard'))*M(c,'qhp'));
 const antMaxHp = (c,t) => TYPES[t].hp*(1+.3*c.up.armor)*M(c,'hp')*CM(c,t,'hp')*(t === 'soldier' ? M(c,'shp') : 1);
-const chamberCost = (c,type) => Math.round(CHAMBERS[type].cost*(1+.25*(c.chambers.filter(Boolean).length-3))*M(c,'chcost'));
+const chamberCost = (c,type) => Math.round(CHAMBERS[type].cost*Math.max(1, 1+.25*(c.chambers.filter(Boolean).length-3))*M(c,'chcost'));
 const slotOpen = (c,i) => !c.chambers[i] && (SLOTS[i].p < 0 || (c.chambers[SLOTS[i].p] && c.chambers[SLOTS[i].p].done));
 function season(){ const g = G; if (!g || !g.seasons) return NEUTRAL; return SEASONS[Math.floor(g.t/SEASON_LEN)%4]; }
 function hatchTime(c,t){
@@ -158,9 +158,14 @@ function makeColony(i,x,y,o){
     lvl, attackAt:Math.round(15/lvl/TUNE.aiAggro), grace:TUNE.aiGrace*(o.aggressive ? 90 : (lvl < .95 ? 360 : lvl < 1.15 ? 240 : 160)), sold:.18+.14*(lvl-.8),
     chambers:SLOTS.map(() => null), digSlot:-1, n:{worker:0,soldier:0,scout:0,nurse:0,digger:0,honey:0},
     st:{gathered:0,born:0,lost:0,kills:0}};
-  c.chambers[0] = {type:'queen', done:true, prog:0};
-  c.chambers[1] = {type:'store', done:true, prog:0};
-  c.chambers[3] = {type:'brood', done:true, prog:0};
+  if (o.isPlayer){   // Spieler: Ameisenfarm-Kasten, Start nur mit der Königinnenkammer
+    const q = initNest(c, (Math.random()*1e9)|0);
+    c.chambers = [{type:'queen', done:true, prog:0, gx:q.gx, gy:q.gy}];
+  } else {
+    c.chambers[0] = {type:'queen', done:true, prog:0};
+    c.chambers[1] = {type:'store', done:true, prog:0};
+    c.chambers[3] = {type:'brood', done:true, prog:0};
+  }
   rpgInit(c);
   c.hp = c.maxHp = nestMax(c);
   return c;
@@ -201,7 +206,7 @@ function serialize(){
     foods:g.foods.map(f => ({x:r1(f.x),y:r1(f.y),kind:f.kind,amount:r1(f.amount),max:f.max,regen:f.regen,seed:f.seed,r:r1(f.r)})),
     spiders:g.spiders.map(s => ({kind:s.kind,x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0})), nextBeetle:g.nextBeetle,
     colonies:g.colonies.map(c => ({food:r1(c.food), hp:r1(c.hp), maxHp:c.maxHp, lastHit:c.lastHit, queue:c.queue, hatchT:c.hatchT,
-      up:c.up, alive:c.alive, auto:c.auto, st:c.st, chambers:c.chambers, digSlot:c.digSlot, xp:r1(c.xp), lv:c.lv, tp:c.tp, tal:c.tal, cd:c.cd, buff:c.buff,
+      up:c.up, alive:c.alive, auto:c.auto, st:c.st, chambers:c.chambers, digSlot:c.digSlot, nest:c.nest ? packNest(c.nest) : null, mat:c.mat ? {soil:r1(c.mat.soil), chit:r1(c.mat.chit)} : null, xp:r1(c.xp), lv:c.lv, tp:c.tp, tal:c.tal, cd:c.cd, buff:c.buff,
       rally:c.rally ? {x:r1(c.rally.x), y:r1(c.rally.y), col:c.rally.col ? c.rally.col.id : -1} : null,
       ants:c.ants.map(a => [TYPE_IDX.indexOf(a.type), r1(a.x), r1(a.y), Math.round(a.a*100)/100, r1(a.hp), r1(a.maxHp), a.carry, a.ck, a.state, Math.round(a.age), Math.round(a.life), a.k||0])}))};
 }
@@ -217,6 +222,8 @@ function restoreState(d){
     Object.assign(c, {food:s.food, hp:s.hp, maxHp:s.maxHp, lastHit:s.lastHit, queue:s.queue, hatchT:s.hatchT,
       up:s.up, alive:s.alive, auto:s.auto, st:s.st, chambers:s.chambers, digSlot:s.digSlot,
       xp:s.xp||0, lv:s.lv||1, tp:s.tp||0, tal:s.tal||{}, cd:s.cd||{}, buff:s.buff||{}});
+    if (s.nest){ c.nest = unpackNest(s.nest); c.mat = s.mat || {soil:0, chit:0}; }
+    else if (c.isPlayer) migrateNest(c);
     refreshMods(c);
     c.rally = s.rally ? {x:s.rally.x, y:s.rally.y, col:s.rally.col >= 0 ? g.colonies[s.rally.col] : null} : null;
     c.ants = s.ants.map(r => ({c, type:TYPE_IDX[r[0]], x:r[1], y:r[2], a:r[3], hp:r[4], maxHp:r[5], carry:r[6], ck:r[7],

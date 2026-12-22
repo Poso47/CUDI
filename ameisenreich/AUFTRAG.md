@@ -89,3 +89,10 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 - Wirkung in `colonyStep`/Formeln: Ammen → `hatchTime` (−8 % je Amme, max. 12) und Heilung am Bau; Gräberinnen → Grabtempo (+35 % je Gräberin, max. 15) und Bau-Reparatur; Honigtöpfe → `storeCap` (+40 je Topf) und Winterverbrauch (−3 % je Topf, min. 40 %).
 - Je 4 Talente in `TREES.nurse/digger/honey`; Figur in `pixelAnt` (blasse Amme, großköpfige Gräberin, bernsteinfarbener Honigtopf). Bau-Ansicht zeigt sie in Brut-, Vorrats- und Baustellen-Kammern.
 - Handy: Brut-Reihe waagerecht wischbar (`#broodG`), `#app` mit `grid-template-columns:minmax(0,1fr)`.
+
+### v8: Der Bau als Ameisenfarm-Kasten
+- Auftrag: Nest als ganzer Kasten, Erde muss weggegraben werden, Kammern brauchen Material, Chitin zum Aufrüsten; Einstieg wie beim Start einer neuen Kolonie.
+- `04d-nest.js`: Raster 26 × 24 (Erde, Lehm, Stein, Wurzel), Fundstücke (Chitin, Samen), Markieren → `nestStep` gräbt das nächste erreichbare Feld (Tempo `digRate`), jedes Feld gibt Erde. Kammern (`ROOM` = Größe + Erdkosten) frei auf gegrabener Fläche (`roomSpot`, `buildRoom`). Chitin: Forschung `upChit`, Kammer-Ausbau `chUpChit`. Quellen: Fundstücke, Kämpfe (+0,5), Spinne/Käfer/Ameisenlöwe, 5 % je Futterlieferung.
+- Nur der Spieler hat den Kasten (`c.nest`, `c.mat`); KI behält das abstrakte Platzmodell. Alte Spielstände werden mit `migrateNest` übertragen.
+- `06-under.js`: Holzrahmen, Glas, Himmel, weiche Erdschichten, Felsbrocken, Wurzeln, Gänge mit Kontur; Ameisen laufen durch die Gänge; Anleitung „Erste Schritte“ (3 Schritte, `TUT`).
+- Neues Spiel startet im Bau bei der Königin, nur mit Königinnenkammer.

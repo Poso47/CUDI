@@ -65,7 +65,7 @@ function hit(att,e,dmg){
   e.hp -= dmg*(1+.25*(att.rk||0));
   if ((G.steps+(e.x|0))%3 === 0) fxHit(e.x,e.y,'#fff1c9');
   if (e.hp <= 0 && !e.dead){
-    e.dead = true; att.c.st.kills++; e.c.st.lost++; gainXp(att.c, XP.kill);
+    e.dead = true; att.c.st.kills++; e.c.st.lost++; gainXp(att.c, XP.kill); if (att.c.mat) att.c.mat.chit += .5;
     if (e.carry) dropCrumb(e.x,e.y,e.carry);
     fxDeath(e.x,e.y,e.c.color,e.c.spKey,e.type);
     if (att.type === 'soldier'){
@@ -155,6 +155,7 @@ function step(dt){
     for (const s of g.spiders) if (s.hp <= 0){
       makeFood(s.x,s.y,'carcass',s.kind === 'beetle' ? 380 : s.kind === 'pit' ? 160 : 240);
       if (s.lastBy) gainXp(s.lastBy, XP.beast);
+      if (s.lastBy && s.lastBy.mat){ const ch = s.kind === 'beetle' ? 12 : s.kind === 'pit' ? 6 : 8; s.lastBy.mat.chit += ch; if (s.lastBy.isPlayer) toast('+'+ch+' Chitin aus dem Panzer','good'); }
       if (s.lastBy && s.lastBy.isPlayer){ if (!s.kind) g.spiderKills++; else g.bugKills = (g.bugKills||0)+1; sfx('thud', .5); }
       toast(s.kind === 'beetle' ? 'Der Laufkäfer ist erlegt – ein riesiger Vorrat.' : s.kind === 'pit' ? 'Der Ameisenlöwe ist besiegt. Die Falle ist entschärft.' : 'Die Spinne ist erlegt. Ihr Kadaver ist ein Festmahl.','good');
     }
@@ -233,6 +234,7 @@ function colonyStep(c,dt){
     }
   } else c.emerg = 0;
   if (c.auto && c.queue.length === 0 && c.food >= costOf(c,'worker')+(S.winter ? 80 : 5) && c.ants.length < capOf(c)) enqueue(c,'worker');
+  if (c.nest) nestStep(c,dt);
   if (c.digSlot >= 0){
     const ch = c.chambers[c.digSlot];
     ch.prog += dt*(1+Math.min(n.worker,20)*.12+Math.min(n.digger,15)*.35*CM(c,'digger','dig'));
@@ -279,9 +281,9 @@ function enqueue(c,type){
 function buyUp(c,k){
   const u = UPS.find(u => u.k === k), l = c.up[k];
   if (l >= 3) return false;
-  const cost = upCost(u,l);
-  if (c.food < cost) return false;
-  c.food -= cost; c.up[k]++;
+  const cost = upCost(u,l), chit = c.mat ? upChit(l) : 0;
+  if (c.food < cost || (c.mat && c.mat.chit < chit)) return false;
+  c.food -= cost; if (c.mat) c.mat.chit -= chit; c.up[k]++;
   if (k === 'armor') for (const a of c.ants){ const m = antMaxHp(c,a.type); a.hp *= m/a.maxHp; a.maxHp = m; }
   return true;
 }
@@ -295,8 +297,8 @@ function startDig(c,i,type){
 function fillChamber(c,i){
   const ch = c.chambers[i];
   if (!ch || ch.type === 'queen') return false;
-  if (SLOTS.some((s,j) => s.p === i && c.chambers[j])) return false;
-  if (!ch.done){ c.digSlot = -1; c.chambers[i] = null; c.food = Math.min(storeCap(c), c.food+Math.round(chamberCost(c,ch.type)*.5)); }
+  if (!c.nest && SLOTS.some((s,j) => s.p === i && c.chambers[j])) return false;
+  if (!ch.done){ c.digSlot = -1; c.chambers[i] = null; c.food = Math.min(storeCap(c), c.food+Math.round(chamberCost(c,ch.type)*.5)); if (c.mat) c.mat.soil += Math.round(roomSoil(c,ch.type)*.5); }
   else c.chambers[i] = null;
   c.maxHp = nestMax(c); c.hp = Math.min(c.hp, c.maxHp);
   return true;
@@ -327,7 +329,7 @@ function deliver(a){
   if (a.carry){
     let amt = a.carry*(a.ck === 'leaf' ? M(c,'leaf') : a.ck === 'aphid' ? M(c,'aphid') : 1);
     if (c.ai && !g.demo) amt *= c.lvl;
-    addFood(c,amt); c.st.gathered += amt; gainXp(c, amt*XP.food); a.carry = 0; a.ck = null;
+    addFood(c,amt); c.st.gathered += amt; gainXp(c, amt*XP.food); if (c.mat && rnd() < .05) c.mat.chit += 1; a.carry = 0; a.ck = null;
   }
   a.state = 0; a.str = 1; a.a += Math.PI;
 }
