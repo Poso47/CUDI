@@ -59,6 +59,7 @@ function nestStep(c,dt){
   if (N.cp < TILE_WORK[N.t[N.cur]]) return;
   const i = N.cur, v = N.t[i], f = N.it[i];
   N.t[i] = 0; N.mk[i] = 0; N.it[i] = 0; N.cur = -1; N.cp = 0; N.last = i; N.ver++; N.dug++;
+  if (c.isPlayer){ N.ev = N.ev || []; if (N.ev.length < 20) N.ev.push(i); }
   c.mat.soil += TILE_SOIL[v]; gainXp(c, 1);
   if (f === 1){ c.mat.chit += FIND[1].chit*CM(c,'digger','find'); if (c.isPlayer) toast('Chitinstück ausgegraben: +'+Math.round(FIND[1].chit*CM(c,'digger','find'))+' Chitin','good'); }
   if (f === 2){ addFood(c, FIND[2].food); if (c.isPlayer) toast('Samenvorrat ausgegraben: +'+FIND[2].food+' Futter','good'); }

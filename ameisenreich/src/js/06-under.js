@@ -1,5 +1,5 @@
 // ---------- Bau-Ansicht: Ameisenfarm-Kasten mit Erde, Gängen und Kammern ----------
-let underBg = null, underKey = '', underAnts = [];
+let underBg = null, underKey = '', underAnts = [], carriers = [], worms = null, distCache = {};
 function nestLayout(){
   const side = VW >= 760 ? 300 : 0, pad = 10;
   const ts = Math.max(8, Math.floor(Math.min((VW-side-2*pad)/(NW+1.4), (VH-2*pad)/(NH+3.6))));
@@ -34,8 +34,6 @@ function renderUnderBg(c,S){
   gr = x.createLinearGradient(0, oy-sky, 0, oy); gr.addColorStop(0, skyC[0]); gr.addColorStop(1, skyC[1]);
   x.fillStyle = gr; x.fillRect(ox, oy-sky, W, sky);
   const cx = NW>>1, mx = ox+(cx+.5)*ts;
-  x.fillStyle = '#7a5434'; x.beginPath(); x.ellipse(mx, oy, ts*2.4, ts*.95, 0, Math.PI, 0); x.fill();
-  x.fillStyle = '#5d3e25'; for (let k=0;k<40;k++){ const a = Math.PI+R()*Math.PI, r = R()*.9; x.fillRect(mx+Math.cos(a)*ts*2.3*r, oy+Math.sin(a)*ts*.9*r, 2, 2); }
   // Erde: Schichten, Fototextur, Krümel
   { // Erdfarben je Feld in ein Mini-Bild, weich hochskaliert: fließende Schichten statt Kacheln
     const m = document.createElement('canvas'); m.width = NW; m.height = NH; const mx2 = m.getContext('2d'), img = mx2.createImageData(NW,NH);
@@ -92,21 +90,19 @@ function renderUnderBg(c,S){
     else { x.fillStyle = '#e6d3a3'; x.strokeStyle = '#4a3418'; x.lineWidth = 1;
       for (let k=0;k<3;k++){ x.beginPath(); x.ellipse(a.x+(k-1)*4*s, a.y+(k%2)*3*s-1, 3*s, 2*s, k, 0, 6.283); x.fill(); x.stroke(); } }
   }
-  // Gänge: heller Rand, dunkle Kontur, Innenraum
-  const free = (xx,y) => inNest(xx,y) ? t[nIdx(xx,y)] === 0 : (y < 0 && xx === cx);
-  const shape = (i,e) => { const xx = i%NW, y = (i/NW)|0, px = ox+xx*ts, py = oy+y*ts, r = ts*.48;
-    const L_ = free(xx-1,y), R_ = free(xx+1,y), U = free(xx,y-1), D = free(xx,y+1);
-    x.roundRect(px-e, py-e, ts+e*2, ts+e*2, [(!L_&&!U)?r:0, (!R_&&!U)?r:0, (!R_&&!D)?r:0, (!L_&&!D)?r:0]); };
-  for (const [e,col] of [[3,'#a07d58'],[1.3,'#120b06'],[0,'#2a1c12']]){
-    x.fillStyle = col; x.beginPath();
-    for (let i=0;i<t.length;i++) if (t[i] === 0) shape(i,e);
-    x.fill();
-  }
-  x.fillStyle = 'rgba(160,124,88,.35)';   // festgetretener Boden
-  for (let i=0;i<t.length;i++) if (t[i] === 0 && !free(i%NW, ((i/NW)|0)+1)){ const a = tileC(L,i); x.fillRect(a.x-ts/2, a.y+ts*.34, ts, ts*.16); }
+  // Gänge: organische Röhren (Kreise je Feld + Verbindungen), heller Rand, dunkle Kontur, Innenraum
+  const free = (xx,y) => inNest(xx,y) && t[nIdx(xx,y)] === 0;
+  const rad = i => ts*(.44+.12*((Math.sin(i*12.9898)*43758.5453)%1+1)%1);
+  const tube = (e,col) => { x.fillStyle = col; x.strokeStyle = col; x.lineCap = 'round';
+    x.beginPath(); for (let i=0;i<t.length;i++) if (t[i] === 0){ const a = tileC(L,i), r = rad(i)+e; x.moveTo(a.x+r,a.y); x.arc(a.x,a.y,r,0,6.283); } x.fill();
+    for (let i=0;i<t.length;i++) if (t[i] === 0){ const xx = i%NW, y = (i/NW)|0, a = tileC(L,i);
+      for (const [dx,dy] of [[1,0],[0,1]]) if (free(xx+dx,y+dy)){ const j = nIdx(xx+dx,y+dy), b = tileC(L,j);
+        x.lineWidth = (Math.min(rad(i),rad(j))*1.85+e*2); x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke(); } }
+    const top = tileC(L,nIdx(cx,0)); x.lineWidth = rad(nIdx(cx,0))*1.8+e*2; x.beginPath(); x.moveTo(top.x,top.y); x.lineTo(top.x,oy-2); x.stroke(); };
+  tube(3.5,'#a7835c'); tube(1.4,'#120b06'); tube(0,'#2c1d13');
+  x.save(); x.translate(0,-1.6); tube(-1.6,'#21160e'); x.restore();   // Boden bleibt heller: Innenraum nach oben versetzt
   const sh = x.createLinearGradient(0,oy,0,oy+H); sh.addColorStop(0,'rgba(0,0,0,0)'); sh.addColorStop(1,'rgba(0,0,0,.35)');
   x.fillStyle = sh; x.fillRect(ox,oy,W,H);
-  x.fillStyle = '#2a1c12'; x.fillRect(mx-ts*.5, oy-3, ts, 4);   // Eingang
   underBg = cv2;
 }
 function underAnt(x,y,ang,s,col,spKey,type){
@@ -138,9 +134,13 @@ function renderUnder(){
     ctx.strokeStyle = ok ? 'rgba(255,210,110,.75)' : 'rgba(255,210,110,.35)'; ctx.lineWidth = 1.2; ctx.beginPath();
     ctx.moveTo(a.x-ts*.3, a.y+ts*.3); ctx.lineTo(a.x+ts*.3, a.y-ts*.3); ctx.stroke();
   }
-  if (N.cur >= 0){   // Grabstelle: Risse, Krümel, Grabende
+  if (N.cur >= 0){   // Grabstelle: das Loch wächst sichtbar in die Erde
     const a = tileC(L,N.cur), p = Math.min(1, N.cp/TILE_WORK[N.t[N.cur]]);
-    ctx.fillStyle = 'rgba(16,10,6,'+(.2+p*.6)+')'; ctx.beginPath(); ctx.arc(a.x, a.y, ts*.45*p+2, 0, 6.283); ctx.fill();
+    const xi0 = N.cur%NW, yi0 = (N.cur/NW)|0, nb0 = [[-1,0],[1,0],[0,-1],[0,1]].find(([dx,dy]) => tileFree(c,xi0+dx,yi0+dy)) || [0,-1];
+    const hx = a.x+nb0[0]*ts*.5*(1-p), hy = a.y+nb0[1]*ts*.5*(1-p), hr = ts*(.2+.32*p);
+    ctx.fillStyle = '#a7835c'; ctx.beginPath(); ctx.arc(hx,hy,hr+3,0,6.283); ctx.fill();
+    ctx.fillStyle = '#120b06'; ctx.beginPath(); ctx.arc(hx,hy,hr+1.3,0,6.283); ctx.fill();
+    ctx.fillStyle = '#2c1d13'; ctx.beginPath(); ctx.arc(hx,hy,hr,0,6.283); ctx.fill();
     const xi = N.cur%NW, yi = (N.cur/NW)|0;
     const nb = [[-1,0],[1,0],[0,-1],[0,1]].find(([dx,dy]) => tileFree(c,xi+dx,yi+dy)) || [0,-1];
     const dn = Math.max(1, Math.min(3, 1+(c.n.digger>0)+(c.n.worker>8)));
@@ -153,20 +153,7 @@ function renderUnder(){
   // Kammern
   c.chambers.forEach((ch,i) => { if (!ch || ch.gx === undefined) return; const r = ROOM[ch.type];
     drawChamber({rx:r.w*ts/2-2, ry:r.h*ts/2-2, ts}, {x:ox+(ch.gx+r.w/2)*ts, y:oy+(ch.gy+r.h/2)*ts}, ch, c, i, tt); });
-  // Ameisen laufen durch die Gänge
-  const freeT = []; for (let i=0;i<N.t.length;i++) if (!N.t[i]) freeT.push(i);
-  const want = Math.min(36, Math.ceil(c.ants.length/3));
-  while (underAnts.length < want){ const s = freeT[(rnd()*freeT.length)|0]; underAnts.push({a:s, b:s, t:1, v:1.2+rnd()*1.4}); }
-  underAnts.length = want;
-  for (const u of underAnts){
-    if (N.t[u.a] || N.t[u.b]){ u.a = u.b = freeT[(rnd()*freeT.length)|0]; u.t = 1; }
-    if (speed > 0 && !modal) u.t += u.v*speed/60;
-    if (u.t >= 1){ const xi = u.b%NW, yi = (u.b/NW)|0, opts = [];
-      for (const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]) if (tileFree(c,xi+dx,yi+dy) && nIdx(xi+dx,yi+dy) !== u.a) opts.push(nIdx(xi+dx,yi+dy));
-      u.a = u.b; u.b = opts.length ? opts[(rnd()*opts.length)|0] : u.a; u.t = 0; }
-    const p = tileC(L,u.a), q = tileC(L,u.b), k = Math.min(1,u.t);
-    underAnt(p.x+(q.x-p.x)*k, p.y+(q.y-p.y)*k+ts*.12, u.a === u.b ? 0 : Math.atan2(q.y-p.y, q.x-p.x), ts/17, c.color, c.spKey);
-  }
+  nestLife(c, L, tt);
   // Glasscheibe
   ctx.save(); ctx.beginPath(); ctx.rect(ox, oy-sky, W, H+sky); ctx.clip();
   const gl = ctx.createLinearGradient(ox, oy-sky, ox+W*.6, oy+H); gl.addColorStop(0,'rgba(255,255,255,.10)'); gl.addColorStop(.25,'rgba(255,255,255,0)'); gl.addColorStop(.55,'rgba(255,255,255,0)'); gl.addColorStop(.62,'rgba(255,255,255,.07)'); gl.addColorStop(.7,'rgba(255,255,255,0)');
@@ -197,6 +184,86 @@ function renderUnder(){
     ctx.fillText(String(l[1]), px+pw-10, py+16+k*19);
   });
   tutDraw(L, {x:px, y:py+ph+10, w:pw});
+}
+// Wegekarten durch die Gänge (Breitensuche ab Zielfeldern), je Grabstand zwischengespeichert
+function distMap(c, key, seeds){
+  const N = c.nest, k = key+'|'+N.ver;
+  if (distCache[key] && distCache[key].k === k) return distCache[key].d;
+  const d = new Int16Array(N.t.length).fill(-1), q = [];
+  for (const s of seeds) if (N.t[s] === 0){ d[s] = 0; q.push(s); }
+  for (let h=0; h<q.length; h++){ const i = q[h], x = i%NW, y = (i/NW)|0;
+    for (const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]){ if (!inNest(x+dx,y+dy)) continue; const j = nIdx(x+dx,y+dy); if (N.t[j] === 0 && d[j] < 0){ d[j] = d[i]+1; q.push(j); } } }
+  distCache[key] = {k, d}; return d;
+}
+function roomTiles(c,type){ const out = []; for (const ch of c.chambers) if (ch && ch.done && ch.type === type && ch.gx !== undefined){ const r = ROOM[type]; for (let y=ch.gy;y<ch.gy+r.h;y++) for (let x=ch.gx;x<ch.gx+r.w;x++) out.push(nIdx(x,y)); } return out; }
+const ENT = () => nIdx(NW>>1, 0);
+function spawnCarrier(c, from, dest, carry){ if (carriers.length < 40 && from >= 0) carriers.push({a:from, b:from, t:1, v:1.6+rnd()*.8, dest, carry, up:0}); }
+function nestLife(c, L, tt){
+  const N = c.nest, {ts, ox, oy} = L, run = speed > 0 && !modal, dts = run ? speed/60 : 0;
+  // Ereignisse aus der Simulation: ausgegrabene Felder → Erde nach oben tragen
+  N.ev = N.ev || []; while (N.ev.length){ const i = N.ev.shift(); spawnCarrier(c, i, 'ent', 'soil'); }
+  // Futter nach unten, Eier von der Königin in die Brutkammer
+  c.uiT = (c.uiT || 0) + dts;
+  if (c.uiT > 1.4){ c.uiT = 0;
+    if (c.st.gathered > (c.uiG || 0)+3 && roomTiles(c,'store').length){ c.uiG = c.st.gathered; spawnCarrier(c, ENT(), 'store', 'food'); }
+    const qt = roomTiles(c,'queen'); if (qt.length && roomTiles(c,'brood').length && rnd() < .5) spawnCarrier(c, qt[(rnd()*qt.length)|0], 'brood', 'egg');
+  }
+  const maps = {ent:distMap(c,'ent',[ENT()]), store:distMap(c,'store',roomTiles(c,'store')), brood:distMap(c,'brood',roomTiles(c,'brood'))};
+  // Erdhügel wächst mit jedem ausgegrabenen Feld
+  const mx = ox+((NW>>1)+.5)*ts, mh = ts*(.7+Math.min(2.2, Math.sqrt(N.dug)*.16)), mw = ts*(2+Math.min(3.5, Math.sqrt(N.dug)*.28));
+  const hg = ctx.createLinearGradient(0,oy-mh,0,oy); hg.addColorStop(0,'#8c6440'); hg.addColorStop(1,'#5e3f24');
+  ctx.fillStyle = '#2a180b'; ctx.beginPath(); ctx.ellipse(mx, oy, mw+1.5, mh+1.5, 0, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(mx, oy, mw, mh, 0, Math.PI, 0); ctx.fill();
+  const Rm = mulberry32(5); ctx.fillStyle = 'rgba(40,24,12,.55)';
+  for (let k=0;k<Math.min(160, 20+N.dug*2);k++){ const a = Math.PI+Rm()*Math.PI, r = Math.sqrt(Rm()); ctx.beginPath(); ctx.arc(mx+Math.cos(a)*mw*r*.95, oy+Math.sin(a)*mh*r*.95, 1+Rm()*1.2, 0, 6.283); ctx.fill(); }
+  ctx.fillStyle = '#120b06'; ctx.beginPath(); ctx.ellipse(mx, oy-1, ts*.42, ts*.2, 0, 0, 6.283); ctx.fill();
+  // Würmer ziehen langsam durch die Erde
+  if (!worms){ worms = []; for (let k=0;k<3;k++){ const s = []; const x0 = 2+rnd()*(NW-4), y0 = 6+rnd()*(NH-8); for (let q=0;q<10;q++) s.push({x:x0, y:y0}); worms.push({s, a:rnd()*6.28, v:.25+rnd()*.2}); } }
+  for (const w of worms){
+    const h = w.s[0];
+    if (run){ w.a += (Math.sin(tt*.7+w.v*9)*.6)*dts*2; h.x += Math.cos(w.a)*w.v*dts*2; h.y += Math.sin(w.a)*w.v*dts*2;
+      if (h.x < 1 || h.x > NW-1 || h.y < 3 || h.y > NH-1){ w.a += Math.PI; h.x = Math.max(1,Math.min(NW-1,h.x)); h.y = Math.max(3,Math.min(NH-1,h.y)); }
+      for (let q=1;q<w.s.length;q++){ const p = w.s[q-1], s2 = w.s[q], d = Math.hypot(p.x-s2.x,p.y-s2.y), L0 = .16; if (d > L0){ s2.x = p.x+(s2.x-p.x)*L0/d; s2.y = p.y+(s2.y-p.y)*L0/d; } } }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const [lw,col] of [[ts*.34,'#3a1d1a'],[ts*.24,'#d98a86']]){ ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); w.s.forEach((p,q) => q ? ctx.lineTo(ox+p.x*ts, oy+p.y*ts) : ctx.moveTo(ox+p.x*ts, oy+p.y*ts)); ctx.stroke(); }
+    ctx.fillStyle = '#c06f6a'; const b2 = w.s[3]; ctx.beginPath(); ctx.arc(ox+b2.x*ts, oy+b2.y*ts, ts*.15, 0, 6.283); ctx.fill();
+  }
+  // Träger: folgen der Wegekarte zum Ziel
+  for (const u of carriers){
+    const d = maps[u.dest];
+    if (u.up){ u.up += dts*1.2; const k = Math.min(1,u.up), sx = mx+(u.side||1)*k*mw*.6, sy = oy-ts*.3-Math.sin(k*Math.PI)*mh*.6;
+      underAnt(sx, sy, u.side > 0 ? 0 : Math.PI, ts/13, c.color, c.spKey);
+      if (k >= 1) u.done = true; continue; }
+    if (run) u.t += u.v*dts*1.4;
+    if (u.t >= 1){
+      if (!d || d[u.b] < 0){ u.done = true; continue; }
+      if (d[u.b] === 0){ if (u.dest === 'ent'){ u.up = .001; u.side = rnd() < .5 ? -1 : 1; continue; } u.done = true; continue; }
+      const x = u.b%NW, y = (u.b/NW)|0, nx = [];
+      for (const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]) if (inNest(x+dx,y+dy) && d[nIdx(x+dx,y+dy)] === d[u.b]-1) nx.push(nIdx(x+dx,y+dy));
+      if (!nx.length){ u.done = true; continue; }
+      u.a = u.b; u.b = nx[(rnd()*nx.length)|0]; u.t = 0;
+    }
+    const p = tileC(L,u.a), q = tileC(L,u.b), k = Math.min(1,u.t), px = p.x+(q.x-p.x)*k, py = p.y+(q.y-p.y)*k+ts*.12, ang = u.a === u.b ? -Math.PI/2 : Math.atan2(q.y-p.y, q.x-p.x);
+    underAnt(px, py, ang, ts/13, c.color, c.spKey);
+    const hx = px+Math.cos(ang)*ts*.42, hy = py+Math.sin(ang)*ts*.42;
+    ctx.fillStyle = u.carry === 'soil' ? '#8a6440' : u.carry === 'egg' ? '#f6f1e6' : '#efa63c'; ctx.strokeStyle = '#1a0f07'; ctx.lineWidth = 1;
+    ctx.beginPath(); if (u.carry === 'egg') ctx.ellipse(hx,hy,ts*.17,ts*.11,ang,0,6.283); else ctx.arc(hx,hy,ts*.14,0,6.283); ctx.fill(); ctx.stroke();
+  }
+  carriers = carriers.filter(u => !u.done);
+  // ein paar Ameisen streifen durch die Gänge
+  const freeT = []; for (let i=0;i<N.t.length;i++) if (!N.t[i]) freeT.push(i);
+  const want = Math.min(18, Math.ceil(c.ants.length/5));
+  while (underAnts.length < want){ const s = freeT[(rnd()*freeT.length)|0]; underAnts.push({a:s, b:s, t:1, v:1.2+rnd()*1.4}); }
+  underAnts.length = want;
+  for (const u of underAnts){
+    if (N.t[u.a] || N.t[u.b]){ u.a = u.b = freeT[(rnd()*freeT.length)|0]; u.t = 1; }
+    if (run) u.t += u.v*dts;
+    if (u.t >= 1){ const xi = u.b%NW, yi = (u.b/NW)|0, opts = [];
+      for (const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]) if (tileFree(c,xi+dx,yi+dy) && nIdx(xi+dx,yi+dy) !== u.a) opts.push(nIdx(xi+dx,yi+dy));
+      u.a = u.b; u.b = opts.length ? opts[(rnd()*opts.length)|0] : u.a; u.t = 0; }
+    const p = tileC(L,u.a), q = tileC(L,u.b), k = Math.min(1,u.t);
+    underAnt(p.x+(q.x-p.x)*k, p.y+(q.y-p.y)*k+ts*.12, u.a === u.b ? 0 : Math.atan2(q.y-p.y, q.x-p.x), ts/13, c.color, c.spKey);
+  }
 }
 // Erste Schritte (wie beim Start einer neuen Kolonie)
 const TUT = [
