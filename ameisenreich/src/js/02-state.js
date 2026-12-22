@@ -10,7 +10,7 @@ const storeCap = c => Math.round((150 + 250*chCount(c,'store') + 40*((c.n && c.n
 const nestMax = c => Math.round((1000 + 400*chCount(c,'guard'))*M(c,'qhp'));
 const antMaxHp = (c,t) => TYPES[t].hp*(1+.3*c.up.armor)*M(c,'hp')*CM(c,t,'hp')*(t === 'soldier' ? M(c,'shp') : 1);
 const chamberCost = (c,type) => Math.round(CHAMBERS[type].cost*Math.max(1, 1+.25*(c.chambers.filter(Boolean).length-3))*M(c,'chcost'));
-const slotOpen = (c,i) => !c.chambers[i] && (SLOTS[i].p < 0 || (c.chambers[SLOTS[i].p] && c.chambers[SLOTS[i].p].done));
+const slotOpen = (c,i) => !c.nest && !!SLOTS[i] && !c.chambers[i] && (SLOTS[i].p < 0 || (c.chambers[SLOTS[i].p] && c.chambers[SLOTS[i].p].done));
 function season(){ const g = G; if (!g || !g.seasons) return NEUTRAL; return SEASONS[Math.floor(g.t/SEASON_LEN)%4]; }
 function hatchTime(c,t){
   let h = TYPES[t].time*(1-.15*c.up.brood)*M(c,'hatch')/season().hatch/(1+.15*chCount(c,'brood'))/(1+.06*(chMaxLvl(c,'queen')-1));
