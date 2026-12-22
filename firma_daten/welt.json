@@ -1,6 +1,6 @@
 {
- "erzeugt": "2026-12-22T00:52:27Z",
- "anzahl": 12,
+ "erzeugt": "2026-12-22T14:26:25Z",
+ "anzahl": 10,
  "nur_ausland": 0,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
@@ -8,22 +8,22 @@
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Germany's Baltic Sea still holds tonnes of World War II ammunition, study finds",
-   "kurz": "",
-   "link": "https://timesofindia.indiatimes.com/science/archaeology/more-than-60000-tonnes-of-world-war-ii-ammunition-were-dumped-in-germanys-baltic-waters-after-1945-scientists-detected-explosive-chemicals-in-the-sea-even-before-a-major-cleanup-programme-began/articleshow/136917106.cms",
+   "titel": "Germany's Merz rejects study group on banning far-right AfD",
+   "kurz": "The initiative was launched last week by Germany's upper house of parliament days after the AfD's Ulrich Siegmund was elected premier in Saxony-Anhalt. But…",
+   "link": "https://www.lemonde.fr/en/international/article/2026/12/22/germany-s-merz-rejects-study-group-on-banning-far-right-afd_6810685_4.html",
    "sprache": "en",
-   "zeit": "2026-12-22T02:48:00+05:30",
+   "zeit": "2026-12-22T14:18:11+01:00",
    "ausland_quellen": 1,
    "laender": [
-    "Indien"
+    "Frankreich"
    ],
    "laender_einig": [
-    "Indien"
+    "Frankreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Times of India (Indien): Germany's Baltic Sea still holds tonnes of World War II ammunition, study finds"
+    "Le Monde (en) (Frankreich): Germany's Merz rejects study group on banning far-right AfD"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -33,34 +33,34 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Times of India",
-     "land": "Indien",
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Germany's Baltic Sea still holds tonnes of World War II ammunition, study finds",
-     "link": "https://timesofindia.indiatimes.com/science/archaeology/more-than-60000-tonnes-of-world-war-ii-ammunition-were-dumped-in-germanys-baltic-waters-after-1945-scientists-detected-explosive-chemicals-in-the-sea-even-before-a-major-cleanup-programme-began/articleshow/136917106.cms",
-     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "titel": "Germany's Merz rejects study group on banning far-right AfD",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/22/germany-s-merz-rejects-study-group-on-banning-far-right-afd_6810685_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Sydney Roosters captain James Tedesco signs contract extension",
-   "kurz": "Sydney Roosters captain James Tedesco has signalled his intent to play on until at least age 35, signing a one-year contract extension. The post Sydney…",
-   "link": "https://www.postcourier.com.pg/sydney-roosters-captain-james-tedesco-signs-contract-extension/",
-   "sprache": "en",
-   "zeit": "2026-12-22T00:44:41Z",
+   "titel": "Merz se opone a crear un grupo que analice la ilegalización de AfD",
+   "kurz": "El canciller no considera que su Gobierno tenga la responsabilidad de iniciar el proceso contra el partido ultra y lo deja en manos de los Estados",
+   "link": "https://elpais.com/internacional/2026-12-22/merz-se-opone-a-crear-un-grupo-que-analice-la-ilegalizacion-de-afd.html",
+   "sprache": "es",
+   "zeit": "2026-12-22T12:23:31Z",
    "ausland_quellen": 1,
    "laender": [
-    "Papua-Neuguinea"
+    "Spanien"
    ],
    "laender_einig": [
-    "Papua-Neuguinea"
+    "Spanien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Post-Courier (Papua-Neuguinea): Sydney Roosters captain James Tedesco signs contract extension"
+    "El País (Spanien): Merz se opone a crear un grupo que analice la ilegalización de AfD"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -70,23 +70,62 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Post-Courier",
-     "land": "Papua-Neuguinea",
+     "quelle": "El País",
+     "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Sydney Roosters captain James Tedesco signs contract extension",
-     "link": "https://www.postcourier.com.pg/sydney-roosters-captain-james-tedesco-signs-contract-extension/",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Merz se opone a crear un grupo que analice la ilegalización de AfD",
+     "link": "https://elpais.com/internacional/2026-12-22/merz-se-opone-a-crear-un-grupo-que-analice-la-ilegalizacion-de-afd.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Bericht: Unternehmen aus den Emiraten plant Rechenzentrum in Berlin",
-   "kurz": "Investitionen von 2,4 Milliarden Euro sind vorgesehen. Das Rechenzentrum hätte in der ersten Ausbaustufe eine Kapazität von 240 Megawatt",
-   "link": "https://www.derstandard.at/story/3000000355398/bericht-unternehmen-aus-den-emiraten-plant-rechenzentrum-in-berlin?ref=rss",
+   "titel": "German chancellor calls AfD's remigration plans in Saxony-Anhalt 'ethnic cleansing'",
+   "kurz": "'Deporting foreigners based on their origin and skin color is nothing less than ethnic cleansing,' Merz says",
+   "link": "https://www.aa.com.tr/en/europe/german-chancellor-calls-afds-remigration-plans-in-saxony-anhalt-ethnic-cleansing/4166922",
+   "sprache": "en",
+   "zeit": "2026-12-22T11:13:04+03:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Türkei"
+   ],
+   "laender_einig": [
+    "Türkei"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Anadolu (Türkei): German chancellor calls AfD's remigration plans in Saxony-Anhalt 'ethnic cleansing'"
+   ],
+   "staatsnah": [
+    "Anadolu"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "German chancellor calls AfD's remigration plans in Saxony-Anhalt 'ethnic cleansing'",
+     "link": "https://www.aa.com.tr/en/europe/german-chancellor-calls-afds-remigration-plans-in-saxony-anhalt-ethnic-cleansing/4166922",
+     "eigentuemer": "staatlich (Türkei)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Charité 1831\": Zwischen Seuche und männlichem Größenwahn",
+   "kurz": "Emanzipationsgeschichte und Umgang mit Cholera-Epidemie in 5. Staffel über das Berliner Vorzeigekrankenhaus – Ab 22. Dezember in ORF 2 und in der ARD",
+   "link": "https://www.derstandard.at/story/3000000354119/charite-1831-zwischen-seuche-und-maennlichem-groessenwahn?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-21T13:17:33Z",
+   "zeit": "2026-12-22T09:00:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
@@ -97,7 +136,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Bericht: Unternehmen aus den Emiraten plant Rechenzentrum in Berlin"
+    "Der Standard (Österreich): \"Charité 1831\": Zwischen Seuche und männlichem Größenwahn"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -111,9 +150,85 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Bericht: Unternehmen aus den Emiraten plant Rechenzentrum in Berlin",
-     "link": "https://www.derstandard.at/story/3000000355398/bericht-unternehmen-aus-den-emiraten-plant-rechenzentrum-in-berlin?ref=rss",
+     "titel": "\"Charité 1831\": Zwischen Seuche und männlichem Größenwahn",
+     "link": "https://www.derstandard.at/story/3000000354119/charite-1831-zwischen-seuche-und-maennlichem-groessenwahn?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The German government risks losing the public on foreign policy",
+   "kurz": "The political centre has lost the language of peace to the fringes on the right and left.",
+   "link": "https://www.aljazeera.com/opinions/2026/12/22/the-german-government-risks-losing-the-public-on-foreign-policy?traffic_source=rss",
+   "sprache": "en",
+   "zeit": "2026-12-22T08:18:29Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Katar"
+   ],
+   "laender_einig": [
+    "Katar"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Al Jazeera (Katar): The German government risks losing the public on foreign policy"
+   ],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "The German government risks losing the public on foreign policy",
+     "link": "https://www.aljazeera.com/opinions/2026/12/22/the-german-government-risks-losing-the-public-on-foreign-policy?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
+   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+   "sprache": "de",
+   "zeit": "2026-12-22T08:06:54Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -230,191 +345,6 @@
    ]
   },
   {
-   "titel": "Modest memoir by the reserved 'Mr. Merkel' becomes instant bestseller in Germany",
-   "kurz": "Two years after former German chancellor Angela Merkel published her memoir, that of her husband, Joachim Sauer, has topped the bestseller lists in a country…",
-   "link": "https://www.lemonde.fr/en/international/article/2026/12/21/modest-memoir-written-by-angela-merkel-s-husband-becomes-instant-bestseller-in-germany_6809233_4.html",
-   "sprache": "en",
-   "zeit": "2026-12-21T04:55:50+01:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Le Monde (en) (Frankreich): Modest memoir by the reserved 'Mr. Merkel' becomes instant bestseller in Germany"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Modest memoir by the reserved 'Mr. Merkel' becomes instant bestseller in Germany",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/21/modest-memoir-written-by-angela-merkel-s-husband-becomes-instant-bestseller-in-germany_6809233_4.html",
-     "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Tesla plant tausende neue Mitarbeiter für Werksausbau bei Berlin",
-   "kurz": "2029 möchte man mit der Produktion von Cybercabs starten",
-   "link": "https://www.derstandard.at/story/3000000355200/tesla-plant-tausende-neue-mitarbeiter-fuer-werksausbau-bei-berlin?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-20T09:38:10Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Tesla plant tausende neue Mitarbeiter für Werksausbau bei Berlin"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Tesla plant tausende neue Mitarbeiter für Werksausbau bei Berlin",
-     "link": "https://www.derstandard.at/story/3000000355200/tesla-plant-tausende-neue-mitarbeiter-fuer-werksausbau-bei-berlin?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”",
-   "kurz": "Los alemanes Gisela Goppel y Florian Toperngpong son los ganadores del concurso para diseñar el nuevo papel moneda europeo",
-   "link": "https://elpais.com/economia/2026-12-20/los-creadores-de-los-nuevos-billetes-del-euro-pertenecemos-a-la-primera-generacion-que-ha-crecido-sin-fronteras-esperamos-transmitir-este-espiritu.html",
-   "sprache": "es",
-   "zeit": "2026-12-20T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”",
-     "link": "https://elpais.com/economia/2026-12-20/los-creadores-de-los-nuevos-billetes-del-euro-pertenecemos-a-la-primera-generacion-que-ha-crecido-sin-fronteras-esperamos-transmitir-este-espiritu.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo",
-   "kurz": "Ocho años después de encadenar la vía Artaburu, el alavés logra el merecido reconocimiento gracias al alemán Alex Megos, autor de la primera repetición y…",
-   "link": "https://elpais.com/deportes/el-montanista/2026-12-20/iker-pou-el-escalador-que-hizo-lo-casi-imposible-y-se-revaloriza-con-el-paso-del-tiempo.html",
-   "sprache": "es",
-   "zeit": "2026-12-20T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Iker Pou, el escalador que hizo lo casi imposible y se revaloriza con el paso del tiempo",
-     "link": "https://elpais.com/deportes/el-montanista/2026-12-20/iker-pou-el-escalador-que-hizo-lo-casi-imposible-y-se-revaloriza-con-el-paso-del-tiempo.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackergruppe korrigiert Angaben zu Galaxus-Datendiebstahl deutlich nach unten",
-   "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
-   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-   "sprache": "de",
-   "zeit": "2026-12-21T16:06:15Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackergruppe korrigiert Angaben zu Galaxus-Datendiebstahl deutlich nach unten"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackergruppe korrigiert Angaben zu Galaxus-Datendiebstahl deutlich nach unten",
-     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "German knives, English socks: 23 gifts beloved globally that Americans are missing out on",
    "kurz": "From Guyanese rum to soft Australian bedsheets, you don’t have to buy a plane ticket to enjoy Guardian staff’s international favorites – perfect for holidays…",
    "link": "https://www.theguardian.com/thefilter-us/2026/nov/11/best-international-gifts",
@@ -454,9 +384,6 @@
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Ihr Motiv": {
-   "keine_treffer": true
-  },
   "Julian Reichelts": {
    "keine_treffer": true
   },
@@ -1719,6 +1646,9 @@
    "keine_treffer": true
   },
   "James Tedesco": {
+   "keine_treffer": true
+  },
+  "Zwischen Seuche": {
    "keine_treffer": true
   }
  }
