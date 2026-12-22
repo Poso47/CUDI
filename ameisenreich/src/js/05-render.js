@@ -3,9 +3,8 @@ let VW = 800, VH = 600, DPR = Math.min(2, window.devicePixelRatio||1);
 function resize(){
   const r = cv.getBoundingClientRect();
   VW = Math.max(1,r.width); VH = Math.max(1,r.height);
-  DPR = PIX_ON() ? 1/pixSize() : Math.min(2, window.devicePixelRatio||1);
+  DPR = Math.min(2, window.devicePixelRatio||1);
   cv.width = Math.round(VW*DPR); cv.height = Math.round(VH*DPR);
-  cv.classList.toggle('pixel', PIX_ON());
   vignette = null;
   if (G) clampCam();
 }
@@ -62,7 +61,7 @@ function drawTrails(x0,y0,x1,y1){ // weiche, dezente Duftbahn (Gitter → Bild, 
     } }
   if (!any) return;
   TRC.getContext('2d').putImageData(TRD,0,0);
-  ctx.imageSmoothingEnabled = !PIX_ON(); ctx.imageSmoothingQuality = 'high';
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(TRC, gx0*CELL, gy0*CELL, w*CELL, h*CELL);
 }
 
@@ -119,7 +118,7 @@ function pixelAnt(col, sp){
   for (const type of TYPE_IDX){
     out[type] = [];
     const tm = type === 'soldier' ? 1.3 : type === 'scout' ? .88 : 1, ws = 26*ANT_VIS*(sp.sz||1)*tm;
-    const N = Math.max(14, Math.round(ws*pxScale()*1.6)), u = N/24, C = N/2;
+    const N = Math.max(28, Math.round(ws*pxScale()*2.4)), u = N/24, C = N/2;
     let cc = col; if (type === 'scout') cc = shade(col,.25);
     const TB = tone(sp.col), TG = tone(cc), OUT = [26,17,10];
     const big = shape === 'big' || type === 'soldier', slim = shape === 'slim';
@@ -249,7 +248,7 @@ function fxDraw(layer){
     else if (p.k === 'ring'){ ctx.globalAlpha = (1-u)*.9; ctx.strokeStyle = p.c; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x,p.y,6+u*26,0,6.283); ctx.stroke(); }
     else if (p.k === 'dust'){ ctx.globalAlpha = (1-u)*.45; ctx.fillStyle = '#b59a78'; ctx.beginPath(); ctx.arc(p.x,p.y,p.s*(.6+u),0,6.283); ctx.fill(); }
     else if (p.k === 'text'){
-      ctx.globalAlpha = Math.min(1,(1-u)*2); ctx.font = PIX_ON() ? '700 20px "Pixelify Sans", monospace' : '800 13px "Pixelify Sans", monospace'; ctx.textAlign = 'center';
+      ctx.globalAlpha = Math.min(1,(1-u)*2); ctx.font = PIX_ON() ? '700 15px "Fredoka", system-ui, sans-serif' : '800 13px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillText(p.txt,p.x+1,p.y-u*30+1); ctx.fillStyle = p.c; ctx.fillText(p.txt,p.x,p.y-u*30);
     }
   }
@@ -359,7 +358,7 @@ function render(){
   if (g.shake > 0){ shx = (Math.random()-.5)*g.shake*14; shy = (Math.random()-.5)*g.shake*14; }
   ctx.setTransform(DPR*z,0,0,DPR*z,(-cam.x*z+shx)*DPR,(-cam.y*z+shy)*DPR);
   ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingEnabled = !PIX_ON(); ctx.drawImage(g.bg,0,0,g.W,g.H);
+  ctx.imageSmoothingEnabled = true; ctx.drawImage(g.bg,0,0,g.W,g.H);
   const x0 = cam.x-30, y0 = cam.y-30, x1 = cam.x+VW/z+30, y1 = cam.y+VH/z+30;
   const inView = (x,y) => x>x0 && x<x1 && y>y0 && y<y1;
   const fogOn = !g.demo;
@@ -626,7 +625,7 @@ function drawNest(c, tt){
   ctx.fillStyle = 'rgba(10,6,3,.7)'; roundRect(c.x-w/2-2,by-1,w+4,7,3.5); ctx.fill();
   ctx.fillStyle = frac > .35 ? '#93c45d' : '#e0573f'; roundRect(c.x-w/2,by,Math.max(2,w*frac),5,2.5); ctx.fill();
   if (cam.z > .7){
-    ctx.font = PIX_ON() ? '700 18px "Pixelify Sans", monospace' : '800 12px "Pixelify Sans", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = PIX_ON() ? '700 13px "Fredoka", system-ui, sans-serif' : '800 12px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillText(c.name, c.x+1, c.y+r+27);
     ctx.fillStyle = c.color; ctx.fillText(c.name, c.x, c.y+r+26);
   }

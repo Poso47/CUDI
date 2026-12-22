@@ -61,3 +61,9 @@ Spiel, kein Nachbau.
 - Boden wird direkt in Pixelauflösung gezeichnet und mit `toonGround()` in Farbflächen gestuft.
 - Ameisen sind echte Pixel-Art (`pixelAnt()` in 05-render.js): 3 Körperformen, 4 Laufbilder, Hinterleib in Volksfarbe.
 - Schrift überall Pixelify Sans (OFL, eingebettet), UI eckig mit harten Schatten.
+
+### v6.1: abgerundet statt grob-pixelig (Wunsch: „besser abrunden, nicht so 100 % pixelig")
+- Welt wieder in voller Auflösung mit Glättung; `pixSize() = 1`. Sprites behalten Cel-Shading, kräftige Farben und dunklen Umriss (`toonize`).
+- Boden weicher gestuft (Unschärfe 2,2 px, 10 Farbstufen).
+- Ameisen (`pixelAnt`) in 2,4-facher Dichte gezeichnet → runde Kanten.
+- Schrift Fredoka (rund, OFL, eingebettet), UI mit runden Ecken und weichem Bodenschatten.

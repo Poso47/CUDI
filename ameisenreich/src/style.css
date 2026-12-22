@@ -12,8 +12,8 @@
   --leaf:#93c45d;
   --danger:#e0573f;
   --rain:#7fa8d6;
-  --f-display:"Pixelify Sans", ui-monospace, monospace;
-  --f-body:"Pixelify Sans", ui-monospace, monospace;
+  --f-display:"Fredoka", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Fredoka", "Avenir Next", system-ui, sans-serif;
   color-scheme:dark;
 }
 html,body{height:100%;margin:0;}
@@ -191,14 +191,12 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
 .help h3{font-family:var(--f-display);font-size:15px;margin:14px 0 4px;color:var(--amber);}
 .help ul{margin:0;padding-left:18px;} .help li{margin:3px 0;} .help p{margin:0 0 6px;}
 
-#world.pixel{image-rendering:pixelated;image-rendering:crisp-edges;}
 
-/* ---------- Pixel-Engine: eckige Rahmen, harte Schatten, pixelige Bilder ---------- */
-*{border-radius:0 !important;}
-canvas,img{image-rendering:pixelated;image-rendering:crisp-edges;}
-body{font-size:15px;-webkit-font-smoothing:none;font-smooth:never;}
-.card,.brief,.sp,.lv,.bio,.seg,.go,#goals,#hint,.toast,button{box-shadow:3px 3px 0 rgba(0,0,0,.55);}
+/* ---------- Cartoon-Stil: weiche Ecken, kräftige Konturen, satte Schatten ---------- */
+body{font-size:15px;font-weight:500;}
+.card{border-radius:18px;} .brief,.sp,.lv,.bio,.go{border-radius:12px;} .seg{border-radius:12px;overflow:hidden;}
+.card,.brief,.sp,.lv,.bio,.seg,.go,#goals,#hint,.toast{box-shadow:0 4px 0 rgba(0,0,0,.45);}
 .seg button,.sp,.lv,.bio,.go{border-width:2px;}
 .go{letter-spacing:.02em;}
-.menu h1{letter-spacing:0;text-shadow:4px 4px 0 #5a2f0e;}
-.sp[aria-pressed="true"],.lv[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--amber),3px 3px 0 rgba(0,0,0,.55);}
+.menu h1{letter-spacing:0;text-shadow:0 5px 0 #5a2f0e;}
+.sp[aria-pressed="true"],.lv[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--amber),0 4px 0 rgba(0,0,0,.45);}

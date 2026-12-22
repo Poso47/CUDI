@@ -105,7 +105,7 @@ function renderUnder(){
     ctx.setLineDash([5,6]); ctx.lineWidth = 2;
     ctx.strokeStyle = 'rgba(239,166,60,.3)'; curve(L.pos[s.p], p); ctx.stroke();
     ctx.strokeStyle = ghost; ctx.beginPath(); ctx.ellipse(p.x,p.y,L.rx,L.ry,0,0,6.283); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = ghost; ctx.font = '700 30px "Pixelify Sans", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = ghost; ctx.font = '700 26px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('+', p.x, p.y);
   });
   c.chambers.forEach((ch,i) => { if (ch) drawChamber(L, L.pos[i], ch, c, i, tt); });
@@ -128,15 +128,15 @@ function renderUnder(){
   ];
   if (S.winter) lines.push(['Winterbedarf', '−'+fmt(c.ants.length*.015*M(c,'winter'))+' /s']);
   if (VW < 700) return;
-  const pw = 270, ph = 16+lines.length*22, px = VW-pw-10, py = 10;
+  const pw = 230, ph = 14+lines.length*19, px = VW-pw-10, py = 10;
   ctx.fillStyle = 'rgba(30,22,15,.9)'; ctx.strokeStyle = '#4b3a28'; ctx.lineWidth = 1;
-  ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(px,py,pw,ph,0); else ctx.rect(px,py,pw,ph); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(px,py,pw,ph,10); else ctx.rect(px,py,pw,ph); ctx.fill(); ctx.stroke();
   ctx.textBaseline = 'middle';
   lines.forEach((l,k) => {
-    ctx.font = '400 18px "Pixelify Sans", monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#b5a187';
-    ctx.fillText(l[0], px+10, py+18+k*22);
-    ctx.font = '700 18px "Pixelify Sans", monospace'; ctx.textAlign = 'right'; ctx.fillStyle = '#f3e7d3';
-    ctx.fillText(l[1], px+pw-10, py+18+k*22);
+    ctx.font = '500 13px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#b5a187';
+    ctx.fillText(l[0], px+10, py+16+k*19);
+    ctx.font = '700 13px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.fillStyle = '#f3e7d3';
+    ctx.fillText(l[1], px+pw-10, py+16+k*19);
   });
 }
 function drawChamber(L,p,ch,c,i,tt){
@@ -189,7 +189,7 @@ function drawChamber(L,p,ch,c,i,tt){
   }
   ctx.restore();
   const label = ch.done ? def.n : def.n+' · '+Math.floor(prog*100)+' %';
-  ctx.font = '700 17px "Pixelify Sans", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.font = '700 12.5px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillText(label, p.x+1, p.y+ry+7);
   ctx.fillStyle = ch.done ? '#f3e7d3' : '#efa63c'; ctx.fillText(label, p.x, p.y+ry+6);
 }

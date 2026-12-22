@@ -6,8 +6,8 @@ const ASSETS_READY = Promise.all(Object.keys(typeof ASSETS === 'object' ? ASSETS
 const TEX_TILE = 560;
 // Sprite aus dem Atlas (3D-gerendert, Schatten eingebacken) mittig zeichnen; size = größte Kante in Weltpixeln
 // ---------- Pixel-Cartoon-Stil: grobe Pixel, Cel-Shading, dunkle Umrisse ----------
-const PIX_ON = () => true;   // Pixel-Cartoon ist die Grafik-Engine
-const pixSize = () => 2;   // ein Spielpixel = 2 Bildschirmpunkte
+const PIX_ON = () => true;   // Cartoon-Stil (Umriss, Cel-Shading) ist die Grafik-Engine
+const pixSize = () => 1;   // Sprites mit 1 Bildpunkt je Welt-Einheit gebacken (weich, nicht grob)
 const OUTLINE = [26,17,10];
 let TOON = {};
 function toonize(img, sx, sy, sw, sh, ol, keep){
@@ -36,8 +36,8 @@ function shrink(img, sx, sy, sw, sh, tw, th){ const t = document.createElement('
 const toonFrame = (cvs, worldSize) => { if (!PIX_ON()) return cvs; const t = Math.max(8, Math.round(worldSize*pxScale()*1.5)); return toonize(shrink(cvs, 0, 0, cvs.width, cvs.height, t, t), 0, 0, t, t, 1, true); };
 function toonGround(cv){   // Boden in Pixelauflösung: weich, kräftig, in flache Farbflächen gestuft
   const W = cv.width, H = cv.height, t = document.createElement('canvas'); t.width = W; t.height = H; const x = t.getContext('2d', {willReadFrequently:true});
-  if ('filter' in x) x.filter = 'blur(1.1px) saturate(1.35) contrast(1.12)'; x.drawImage(cv,0,0); x.filter = 'none';
-  const id = x.getImageData(0,0,W,H), d = id.data, L = 6;
+  if ('filter' in x) x.filter = 'blur(2.2px) saturate(1.35) contrast(1.1)'; x.drawImage(cv,0,0); x.filter = 'none';
+  const id = x.getImageData(0,0,W,H), d = id.data, L = 10;
   for (let i=0;i<d.length;i+=4){ d[i] = Math.round(d[i]/255*L)/L*255; d[i+1] = Math.round(d[i+1]/255*L)/L*255; d[i+2] = Math.round(d[i+2]/255*L)/L*255; }
   cv.getContext('2d').putImageData(id,0,0);
 }
@@ -48,7 +48,7 @@ function atl(x, name, cx, cy, size, rot, alpha){
     if (!t){ const sc = size/Math.max(r[2],r[3])*pxScale(), tw = Math.max(2, Math.round(r[2]*sc)), th = Math.max(2, Math.round(r[3]*sc));
       t = TOON[key] = toonize(shrink(A, r[0], r[1], r[2], r[3], tw, th), 0, 0, tw, th, 1); }
     const k = 1/pxScale();
-    x.save(); x.imageSmoothingEnabled = false; x.translate(cx,cy); if (rot) x.rotate(rot); if (alpha != null) x.globalAlpha = alpha;
+    x.save(); x.imageSmoothingEnabled = true; x.translate(cx,cy); if (rot) x.rotate(rot); if (alpha != null) x.globalAlpha = alpha;
     x.drawImage(t, -t.width*k/2, -t.height*k/2, t.width*k, t.height*k); x.restore(); return true;
   }
   const s = size/Math.max(r[2],r[3]);

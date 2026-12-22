@@ -41,7 +41,7 @@ Regen-Rauschen wird im Spiel erzeugt.
 | `assets/gfx/atlas.webp` (Zucker, Beeren, Blätter, Blattläuse, Käferkadaver) | eigene 3D-Modelle (`tools/assets3d/creatures.html`) | Teil dieses Projekts |
 | `assets/gfx/beetle_walk.webp` | eigener 3D-Laufkäfer, 8 Laufbilder | Teil dieses Projekts |
 
-## Schrift (v6, Pixel-Engine)
+## Schrift (v6.1, Cartoon-Stil)
 | Datei | Quelle | Lizenz |
 |---|---|---|
-| `assets/fonts/pixelify-sans-latin-400/700-normal.woff2` | Pixelify Sans, The Pixelify Sans Project Authors (github.com/eifetx/Pixelify-Sans), über @fontsource | SIL Open Font License 1.1 (`assets/fonts/OFL-PixelifySans.txt`) |
+| `assets/fonts/fredoka-latin-500/700-normal.woff2` | Fredoka, The Fredoka Project Authors (github.com/hafontia/Fredoka-One), über @fontsource | SIL Open Font License 1.1 (`assets/fonts/OFL-Fredoka.txt`) |
