@@ -1,12 +1,54 @@
 {
- "erzeugt": "2026-12-22T14:26:25Z",
- "anzahl": 10,
+ "erzeugt": "2026-12-22T23:23:51Z",
+ "anzahl": 8,
  "nur_ausland": 0,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "More than 70 quarantined in Swiss border city after measles outbreak",
+   "kurz": "More than 350 people across Switzerland, France and Germany traced after three cases were identified in Basel last week.",
+   "link": "https://www.aljazeera.com/news/2026/12/22/more-than-70-quarantined-in-swiss-border-city-after-measles-outbreak?traffic_source=rss",
+   "sprache": "en",
+   "zeit": "2026-12-22T22:06:12Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Katar"
+   ],
+   "laender_einig": [
+    "Katar"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Frankreich",
+    "Schweiz"
+   ],
+   "zusammenfassung": [
+    "Al Jazeera (Katar): More than 70 quarantined in Swiss border city after measles outbreak"
+   ],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "More than 70 quarantined in Swiss border city after measles outbreak",
+     "link": "https://www.aljazeera.com/news/2026/12/22/more-than-70-quarantined-in-swiss-border-city-after-measles-outbreak?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Germany's Merz rejects study group on banning far-right AfD",
    "kurz": "The initiative was launched last week by Germany's upper house of parliament days after the AfD's Ulrich Siegmund was elected premier in Saxony-Anhalt. But…",
@@ -158,87 +200,11 @@
    ]
   },
   {
-   "titel": "The German government risks losing the public on foreign policy",
-   "kurz": "The political centre has lost the language of peace to the fringes on the right and left.",
-   "link": "https://www.aljazeera.com/opinions/2026/12/22/the-german-government-risks-losing-the-public-on-foreign-policy?traffic_source=rss",
-   "sprache": "en",
-   "zeit": "2026-12-22T08:18:29Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Katar"
-   ],
-   "laender_einig": [
-    "Katar"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Al Jazeera (Katar): The German government risks losing the public on foreign policy"
-   ],
-   "staatsnah": [
-    "Al Jazeera"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Al Jazeera",
-     "land": "Katar",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "The German government risks losing the public on foreign policy",
-     "link": "https://www.aljazeera.com/opinions/2026/12/22/the-german-government-risks-losing-the-public-on-foreign-policy?traffic_source=rss",
-     "eigentuemer": "staatlich (Katar)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
-   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+   "titel": "Merz erteilt Bund-Länder-Arbeitsgruppe zur AfD eine Absage",
+   "kurz": "Der deutsche Kanzler begründet das damit, dass die Länder eigenständig in dieser Frage handeln könnten",
+   "link": "https://www.derstandard.at/story/3000000355456/merz-erteilt-bund-l228nder-arbeitsgruppe-zur-afd-eine-absage?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-22T08:06:54Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zalando scheitert mit Beschwerde gegen Paketsteuer vor VfGH",
-   "kurz": "Der Berliner Online-Versandhändler hatte einen Antrag auf Aufhebung des Gesetzes eingebracht, mit dem seit Oktober eine Steuer pro Paket in Höhe von zwei Euro…",
-   "link": "https://www.derstandard.at/story/3000000355351/zalando-scheitert-mit-beschwerde-gegen-paketsteuer-vor-vfgh?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-21T11:40:06Z",
+   "zeit": "2026-12-22T05:06:46Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
@@ -249,10 +215,26 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Zalando scheitert mit Beschwerde gegen Paketsteuer vor VfGH"
+    "Der Standard (Österreich): Merz erteilt Bund-Länder-Arbeitsgruppe zur AfD eine Absage"
    ],
    "staatsnah": [],
-   "deutsch_quellen": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-bund-laender-100.html"
+    },
+    {
+     "quelle": "Tagesschau",
+     "titel": "Alexander Budweg, ARD Berlin, über die Meinung von Kanzler Merz zur Bund-Länder-AG",
+     "link": "https://www.tagesschau.de/video/video-1705564.html"
+    },
+    {
+     "quelle": "Tagesschau",
+     "titel": "Kommentar: Merz sagt das Falsche zur falschen Zeit am falschen Ort",
+     "link": "https://www.tagesschau.de/kommentar/merz-bund-laender-gruppe-100.html"
+    }
+   ],
    "nur_ausland": false,
    "unabhaengig_n": 1,
    "abhaengig": [],
@@ -263,8 +245,8 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Zalando scheitert mit Beschwerde gegen Paketsteuer vor VfGH",
-     "link": "https://www.derstandard.at/story/3000000355351/zalando-scheitert-mit-beschwerde-gegen-paketsteuer-vor-vfgh?ref=rss",
+     "titel": "Merz erteilt Bund-Länder-Arbeitsgruppe zur AfD eine Absage",
+     "link": "https://www.derstandard.at/story/3000000355456/merz-erteilt-bund-l228nder-arbeitsgruppe-zur-afd-eine-absage?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
@@ -339,43 +321,6 @@
      "beteiligt": false,
      "titel": "Best of 2026: The girl in the box: the mysterious crime that shocked Germany – podcast",
      "link": "https://www.theguardian.com/news/audio/2026/dec/21/best-of-2026-the-girl-in-the-box-the-mysterious-that-shocked-germany-podcast",
-     "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "German knives, English socks: 23 gifts beloved globally that Americans are missing out on",
-   "kurz": "From Guyanese rum to soft Australian bedsheets, you don’t have to buy a plane ticket to enjoy Guardian staff’s international favorites – perfect for holidays…",
-   "link": "https://www.theguardian.com/thefilter-us/2026/nov/11/best-international-gifts",
-   "sprache": "en",
-   "zeit": "2026-12-20T18:32:20Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Großbritannien"
-   ],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): German knives, English socks: 23 gifts beloved globally that Americans are missing out on"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "German knives, English socks: 23 gifts beloved globally that Americans are missing out on",
-     "link": "https://www.theguardian.com/thefilter-us/2026/nov/11/best-international-gifts",
      "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     }
