@@ -40,3 +40,8 @@ Regen-Rauschen wird im Spiel erzeugt.
 | `assets/gfx/atlas.webp` (Futter) | Poly-Haven-Modelle: food_apple_01, food_kiwi_01, food_lime_01, food_lychee_01, food_pomegranate_01, lemon, bananas, carrot_cake – je polyhaven.com/a/<name> | CC0 |
 | `assets/gfx/atlas.webp` (Zucker, Beeren, Blätter, Blattläuse, Käferkadaver) | eigene 3D-Modelle (`tools/assets3d/creatures.html`) | Teil dieses Projekts |
 | `assets/gfx/beetle_walk.webp` | eigener 3D-Laufkäfer, 8 Laufbilder | Teil dieses Projekts |
+
+## Schrift (v6, Pixel-Engine)
+| Datei | Quelle | Lizenz |
+|---|---|---|
+| `assets/fonts/pixelify-sans-latin-400/700-normal.woff2` | Pixelify Sans, The Pixelify Sans Project Authors (github.com/eifetx/Pixelify-Sans), über @fontsource | SIL Open Font License 1.1 (`assets/fonts/OFL-PixelifySans.txt`) |

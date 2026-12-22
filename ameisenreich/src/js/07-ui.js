@@ -220,6 +220,7 @@ function bindSeg(id,key){
   }));
 }
 bindSeg('optDiff','diff'); bindSeg('optSize','size'); bindSeg('optSeasons','seasons'); bindSeg('modeTabs','mode');
+function applyGfx(){ TOON = {}; for (const k in SPR) delete SPR[k]; SPIDER = null; BEETLE = null; underKey = null; resize(); if (G){ for (const c of G.colonies) c.spr = null; G.bgKey = -1; } }
 const GOAL_TXT = {gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:() => 'Alle rivalen Königinnen besiegen', survive:() => 'Ein ganzes Jahr überstehen', bugs:g => g.v+' Käfer oder Ameisenlöwen erlegen', kills:g => g.v+' feindliche Ameisen besiegen', stock:g => g.v+' Futter auf Vorrat haben', research:g => g.v+' Forschungsstufen erreichen'};
 function syncMenu(){
   renderAch();

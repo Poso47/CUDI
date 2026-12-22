@@ -3,8 +3,9 @@ let VW = 800, VH = 600, DPR = Math.min(2, window.devicePixelRatio||1);
 function resize(){
   const r = cv.getBoundingClientRect();
   VW = Math.max(1,r.width); VH = Math.max(1,r.height);
-  DPR = Math.min(2, window.devicePixelRatio||1);
+  DPR = PIX_ON() ? 1/pixSize() : Math.min(2, window.devicePixelRatio||1);
   cv.width = Math.round(VW*DPR); cv.height = Math.round(VH*DPR);
+  cv.classList.toggle('pixel', PIX_ON());
   vignette = null;
   if (G) clampCam();
 }
@@ -61,7 +62,7 @@ function drawTrails(x0,y0,x1,y1){ // weiche, dezente Duftbahn (Gitter → Bild, 
     } }
   if (!any) return;
   TRC.getContext('2d').putImageData(TRD,0,0);
-  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.imageSmoothingEnabled = !PIX_ON(); ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(TRC, gx0*CELL, gy0*CELL, w*CELL, h*CELL);
 }
 
@@ -70,6 +71,7 @@ const SPR = {}, SPR_K = 5, SPR_SZ = 22, ANT_VIS = 1.3;   // ANT_VIS: Ameisen gr�
 function antSprites(col, spKey){
   const sp = SPECIES[spKey] || SPECIES.rufa, key = col+'|'+(spKey || 'rufa');
   if (SPR[key]) return SPR[key];
+  if (PIX_ON()) return SPR[key] = pixelAnt(col, sp);
   const out = {};
   const im = IMG['ant_'+(sp.shape || 'std')] || IMG.ant_std;
   if (im){   // eigene 3D-Ameise (tools/assets3d/creatures.html), 3 Körperformen, Laufzyklus 8 Bilder, Kopf oben
@@ -94,7 +96,7 @@ function antSprites(col, spKey){
         x.globalCompositeOperation = 'soft-light'; x.fillStyle = rg; x.fillRect(0,0,fs,fs);
         x.globalCompositeOperation = 'destination-in'; x.drawImage(orig,0,0);
         x.globalCompositeOperation = 'source-over';
-        out[type].push(c);
+        out[type].push(toonFrame(c, 26*ANT_VIS*(sp.sz||1)*(type === 'soldier' ? 1.3 : type === 'scout' ? .88 : 1)));
       }
     }
     out.photo = true;
@@ -109,6 +111,51 @@ function antSprites(col, spKey){
     }
   }
   return SPR[key] = out;
+}
+// Pixel-Art-Ameise: Kopf (+x), Brust, Stielchen, Hinterleib in Volksfarbe, 6 Beine im Dreifußgang, Fühler, 1-Pixel-Umriss
+function pixelAnt(col, sp){
+  const out = {photo:true}, shape = sp.shape || 'std';
+  const tone = (c) => { const [r,g,b] = hex(c); const t = (k) => k < 0 ? [r*(1+k)|0, g*(1+k)|0, b*(1+k)|0] : [r+(255-r)*k|0, g+(255-g)*k|0, b+(255-b)*k|0]; return [t(.28), t(-.05), t(-.42), t(-.68)]; };
+  for (const type of TYPE_IDX){
+    out[type] = [];
+    const tm = type === 'soldier' ? 1.3 : type === 'scout' ? .88 : 1, ws = 26*ANT_VIS*(sp.sz||1)*tm;
+    const N = Math.max(14, Math.round(ws*pxScale()*1.6)), u = N/24, C = N/2;
+    let cc = col; if (type === 'scout') cc = shade(col,.25);
+    const TB = tone(sp.col), TG = tone(cc), OUT = [26,17,10];
+    const big = shape === 'big' || type === 'soldier', slim = shape === 'slim';
+    for (let f=0; f<4; f++){
+      const cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d');
+      const img = x.createImageData(N,N), d = img.data, body = new Uint8Array(N*N);
+      const put = (px,py,c,isBody) => { px = Math.round(px); py = Math.round(py); if (px < 0 || py < 0 || px >= N || py >= N) return; const o = (py*N+px)*4; d[o]=c[0]; d[o+1]=c[1]; d[o+2]=c[2]; d[o+3]=255; if (isBody) body[py*N+px] = 1; };
+      const ell = (cx,cy,rx,ry,T) => { cx = C+cx*u; cy = C+cy*u; rx *= u; ry *= u;
+        for (let py=Math.floor(cy-ry); py<=Math.ceil(cy+ry); py++) for (let px=Math.floor(cx-rx); px<=Math.ceil(cx+rx); px++){
+          const nx = (px+.5-cx)/rx, ny = (py+.5-cy)/ry, r2 = nx*nx+ny*ny; if (r2 > 1) continue;
+          const l = -(nx*.55+ny*.85); put(px,py, r2 > .72 && l < .1 ? T[3] : l > .62 && r2 < .55 ? T[0] : l > -.3 ? T[1] : T[2], true); } };
+      const line = (x0,y0,x1,y1,c) => { x0 = C+x0*u; y0 = C+y0*u; x1 = C+x1*u; y1 = C+y1*u; const n = Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))); for (let i=0;i<=n;i++) put(x0+(x1-x0)*i/n, y0+(y1-y0)*i/n, c); };
+      // Körper
+      const gr = type === 'scout' ? [4.0,3.0] : [4.6,3.6];
+      ell(-5.6,0,gr[0]*(slim?.92:1),gr[1]*(slim?.85:1),TG);
+      ell(-1.2,0,1.0,.9,TB);
+      ell(1.3,0,2.5*(slim?1.1:1),1.6,TB);
+      ell(big ? 5.4 : 5.0, 0, big ? 3.1 : 2.4, big ? 3.0 : 2.3, TB);
+      // Umriss um den Körper
+      const ol = [];
+      for (let py=0;py<N;py++) for (let px=0;px<N;px++){ if (body[py*N+px]) continue;
+        if ((px > 0 && body[py*N+px-1]) || (px < N-1 && body[py*N+px+1]) || (py > 0 && body[(py-1)*N+px]) || (py < N-1 && body[(py+1)*N+px])) ol.push([px,py]); }
+      for (const [px,py] of ol){ const o = (py*N+px)*4; d[o]=OUT[0]; d[o+1]=OUT[1]; d[o+2]=OUT[2]; d[o+3]=255; }
+      // Beine (Dreifußgang), Fühler, Kiefer – dunkle Pixel-Linien
+      const sw = Math.sin(f*Math.PI/2)*1.6, spread = slim ? 9.2 : 7.6;
+      [[2.3,4.6],[1.3,.6],[.3,-4.2]].forEach(([bx,fx],i) => { for (const side of [-1,1]){
+        const setA = (i === 1) === (side > 0), w = setA ? sw : -sw;
+        const kx = bx+fx*.45+w*.5, ky = side*(spread*.55), ex = bx+fx+w, ey = side*spread;
+        if (!body[Math.round(C+ky*u)*N+Math.round(C+kx*u)]) {} line(bx, side*1.2, kx, ky, OUT); line(kx, ky, ex, ey, OUT); } });
+      const hx = big ? 7.6 : 6.6;
+      for (const side of [-1,1]){ line(hx, side*1.1, hx+1.8, side*2.9, OUT); line(hx+1.8, side*2.9, hx+3.2+Math.sin(f)*.3, side*2.2, OUT);
+        if (big) line(hx+.4, side*1.3, hx+1.9, side*.3, OUT); }
+      x.putImageData(img,0,0); out[type].push(cv);
+    }
+  }
+  return out;
 }
 function drawAntBody(x, type, f, col){
   const sol = type === 'soldier', sc = type === 'scout';
@@ -202,7 +249,7 @@ function fxDraw(layer){
     else if (p.k === 'ring'){ ctx.globalAlpha = (1-u)*.9; ctx.strokeStyle = p.c; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x,p.y,6+u*26,0,6.283); ctx.stroke(); }
     else if (p.k === 'dust'){ ctx.globalAlpha = (1-u)*.45; ctx.fillStyle = '#b59a78'; ctx.beginPath(); ctx.arc(p.x,p.y,p.s*(.6+u),0,6.283); ctx.fill(); }
     else if (p.k === 'text'){
-      ctx.globalAlpha = Math.min(1,(1-u)*2); ctx.font = '800 13px "Bricolage Grotesque", system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.globalAlpha = Math.min(1,(1-u)*2); ctx.font = PIX_ON() ? '700 20px "Pixelify Sans", monospace' : '800 13px "Pixelify Sans", monospace'; ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillText(p.txt,p.x+1,p.y-u*30+1); ctx.fillStyle = p.c; ctx.fillText(p.txt,p.x,p.y-u*30);
     }
   }
@@ -312,7 +359,7 @@ function render(){
   if (g.shake > 0){ shx = (Math.random()-.5)*g.shake*14; shy = (Math.random()-.5)*g.shake*14; }
   ctx.setTransform(DPR*z,0,0,DPR*z,(-cam.x*z+shx)*DPR,(-cam.y*z+shy)*DPR);
   ctx.imageSmoothingEnabled = true;
-  ctx.drawImage(g.bg,0,0);
+  ctx.imageSmoothingEnabled = !PIX_ON(); ctx.drawImage(g.bg,0,0,g.W,g.H);
   const x0 = cam.x-30, y0 = cam.y-30, x1 = cam.x+VW/z+30, y1 = cam.y+VH/z+30;
   const inView = (x,y) => x>x0 && x<x1 && y>y0 && y<y1;
   const fogOn = !g.demo;
@@ -535,7 +582,7 @@ function nestSprite(c){
     x.drawImage(nim, -S*.42, -S*.42, S*.84, S*.84);
     const hg = x.createRadialGradient(1,1,0,0,0,10); hg.addColorStop(0,'#040201'); hg.addColorStop(.75,'#160d06'); hg.addColorStop(1,'rgba(30,20,10,0)');
     x.fillStyle = hg; x.beginPath(); x.ellipse(0,0,10,8,0,0,6.283); x.fill();
-    c.sprAlive = c.alive; return c.spr = cvs;
+    c.sprAlive = c.alive; return c.spr = toonFrame(cvs, 200);
   }
   const R = mulberry32(((c.x*7+c.y*13)|0) + 3);
   // Erdhügel aus ausgegrabenen Erdkrümeln: Schatten, dunkler Körper, Körner mit Licht
@@ -579,7 +626,7 @@ function drawNest(c, tt){
   ctx.fillStyle = 'rgba(10,6,3,.7)'; roundRect(c.x-w/2-2,by-1,w+4,7,3.5); ctx.fill();
   ctx.fillStyle = frac > .35 ? '#93c45d' : '#e0573f'; roundRect(c.x-w/2,by,Math.max(2,w*frac),5,2.5); ctx.fill();
   if (cam.z > .7){
-    ctx.font = '800 12px "Bricolage Grotesque", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = PIX_ON() ? '700 18px "Pixelify Sans", monospace' : '800 12px "Pixelify Sans", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillText(c.name, c.x+1, c.y+r+27);
     ctx.fillStyle = c.color; ctx.fillText(c.name, c.x, c.y+r+26);
   }
@@ -594,7 +641,7 @@ function spiderSprites(){
   if (IMG.spider_walk){ // eigene 3D-Wolfsspinne, 8 Bilder, Kopf oben → nach +x drehen
     const im = IMG.spider_walk, fs = im.height;
     for (let f=0; f<8; f++){ const c = document.createElement('canvas'); c.width = c.height = fs; const x = c.getContext('2d');
-      x.translate(fs/2,fs/2); x.rotate(Math.PI/2); x.drawImage(im, f*fs, 0, fs, fs, -fs/2, -fs/2, fs, fs); SPIDER.push(c); }
+      x.translate(fs/2,fs/2); x.rotate(Math.PI/2); x.drawImage(im, f*fs, 0, fs, fs, -fs/2, -fs/2, fs, fs); SPIDER.push(toonFrame(c, 104)); }
     SPIDER.photo = true; return SPIDER;
   }
   const K = 4, SZ = 80;
@@ -652,7 +699,7 @@ function drawSpider(s){
 let BEETLE = null;
 function drawBeetle(s){
   if (!BEETLE && IMG.beetle_walk){ const im = IMG.beetle_walk, fs = im.height; BEETLE = [];
-    for (let f=0; f<8; f++){ const c = document.createElement('canvas'); c.width = c.height = fs; const x = c.getContext('2d'); x.translate(fs/2,fs/2); x.rotate(Math.PI/2); x.drawImage(im, f*fs, 0, fs, fs, -fs/2, -fs/2, fs, fs); BEETLE.push(c); } }
+    for (let f=0; f<8; f++){ const c = document.createElement('canvas'); c.width = c.height = fs; const x = c.getContext('2d'); x.translate(fs/2,fs/2); x.rotate(Math.PI/2); x.drawImage(im, f*fs, 0, fs, fs, -fs/2, -fs/2, fs, fs); BEETLE.push(toonFrame(c, 64)); } }
   if (BEETLE){ const fr = BEETLE[((s.ph*1.6)|0)&7], k = 64/fr.width; ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.a); ctx.scale(k,k); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); }
   else { ctx.fillStyle = '#241c33'; ctx.beginPath(); ctx.ellipse(s.x,s.y,16,10,s.a,0,6.283); ctx.fill(); }
   if (s.hp < s.maxHp){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-26,34,5,2.5); ctx.fill(); ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-25,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill(); }

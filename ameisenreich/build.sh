@@ -6,7 +6,9 @@ cd "$(dirname "$0")"
 VER=$(date -u +%Y%m%d.%H%M)
 {
   cat src/head.html
-  printf '<style>\n'; cat src/style.css; printf '</style>\n\n'
+  printf '<style>\n'
+  for w in 400 700; do printf '@font-face{font-family:"Pixelify Sans";font-weight:%s;font-display:block;src:url(data:font/woff2;base64,' "$w"; base64 -w0 assets/fonts/pixelify-sans-latin-$w-normal.woff2; printf ') format("woff2");}\n'; done
+  cat src/style.css; printf '</style>\n\n'
   cat src/body.html
   printf '\n<script>\n'"const BUILD = '%s';\n" "$VER"
   # Freie Grafiken (CC0, siehe CREDITS.md) werden eingebettet, damit eine einzige Datei überall läuft

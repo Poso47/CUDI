@@ -54,3 +54,10 @@ Spiel, kein Nachbau.
 - Duftspur = weiche Fläche (Gitter → ImageData → geglättet), keine Leuchtpunkte. Tote Ameisen = abgedunkelter 3D-Körper.
 - Gegner liegen alle in `G.spiders` mit `kind`: undefined = Wolfsspinne, `beetle` = Laufkäfer (frisst Futter), `pit` = Ameisenlöwe (Falle, fest). Ziel `bugs` zählt Käfer und Ameisenlöwen.
 - Neue Ziele: `bugs`, `kills`, `stock`, `research`.
+
+### v6: Pixel-Cartoon ist die Grafik-Engine (kein Umschalter)
+- Welt wird in halber Auflösung gerendert (`pixSize() = 2`, DPR = 1/2) und mit `image-rendering: pixelated` hochskaliert.
+- Alle Sprites laufen durch `toonize()` (03-world.js): auf echte Pixelgröße verkleinert, Licht in 4 Stufen, Farben ×1,4, 1-Pixel-Umriss, weiche Schatten → flache Cartoon-Schatten. Cache `TOON[name|größe]`.
+- Boden wird direkt in Pixelauflösung gezeichnet und mit `toonGround()` in Farbflächen gestuft.
+- Ameisen sind echte Pixel-Art (`pixelAnt()` in 05-render.js): 3 Körperformen, 4 Laufbilder, Hinterleib in Volksfarbe.
+- Schrift überall Pixelify Sans (OFL, eingebettet), UI eckig mit harten Schatten.

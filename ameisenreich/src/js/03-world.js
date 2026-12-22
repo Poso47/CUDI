@@ -2,11 +2,55 @@
 const IMG = {};
 const ASSETS_READY = Promise.all(Object.keys(typeof ASSETS === 'object' ? ASSETS : {}).filter(k => !k.startsWith('sfx_')).map(k => new Promise(r => {
   const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = () => r(); i.src = ASSETS[k];
-}))).then(() => { for (const k in SPR) delete SPR[k]; SPIDER = null; if (G){ G.bgKey = -1; for (const c of G.colonies) c.spr = null; } });
+}))).then(() => { for (const k in SPR) delete SPR[k]; SPIDER = null; TOON = {}; if (G){ G.bgKey = -1; for (const c of G.colonies) c.spr = null; } });
 const TEX_TILE = 560;
 // Sprite aus dem Atlas (3D-gerendert, Schatten eingebacken) mittig zeichnen; size = größte Kante in Weltpixeln
+// ---------- Pixel-Cartoon-Stil: grobe Pixel, Cel-Shading, dunkle Umrisse ----------
+const PIX_ON = () => true;   // Pixel-Cartoon ist die Grafik-Engine
+const pixSize = () => 2;   // ein Spielpixel = 2 Bildschirmpunkte
+const OUTLINE = [26,17,10];
+let TOON = {};
+function toonize(img, sx, sy, sw, sh, ol, keep){
+  const pad = keep ? 0 : ol+1, W = sw+pad*2, H = sh+pad*2;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', {willReadFrequently:true});
+  x.drawImage(img, sx, sy, sw, sh, pad, pad, sw, sh);
+  const id = x.getImageData(0,0,W,H), d = id.data, n = W*H, m = new Uint8Array(n), T = 4;
+  for (let i=0;i<n;i++){ const o = i*4, a = d[o+3]; if (!a) continue;
+    let r = d[o], g = d[o+1], b = d[o+2]; const l = .3*r+.59*g+.11*b;
+    if (a < 225 && l < 60){ d[o] = 20; d[o+1] = 12; d[o+2] = 6; d[o+3] = a < 40 ? 0 : 92; continue; }   // weicher Schatten → flacher Cartoon-Schatten
+    if (a < 100){ d[o+3] = 0; continue; }
+    const lq = (Math.min(T-1, Math.floor(l/256*T))+.62)/T*256, k = (.35*l+.65*lq)/(l||1);   // Licht in wenige Stufen
+    r *= k; g *= k; b *= k; const av = (r+g+b)/3; r = av+(r-av)*1.4; g = av+(g-av)*1.4; b = av+(b-av)*1.4;   // kräftigere Farben
+    d[o] = r < 0 ? 0 : r > 255 ? 255 : r; d[o+1] = g < 0 ? 0 : g > 255 ? 255 : g; d[o+2] = b < 0 ? 0 : b > 255 ? 255 : b; d[o+3] = 255; m[i] = 1;
+  }
+  if (ol > 0){ const h = new Uint8Array(n);
+    for (let y=0;y<H;y++){ let run = -1e9; for (let x0=0;x0<W;x0++){ if (m[y*W+x0]) run = x0; if (x0-run <= ol) h[y*W+x0] = 1; } run = 1e9; for (let x0=W-1;x0>=0;x0--){ if (m[y*W+x0]) run = x0; if (run-x0 <= ol) h[y*W+x0] = 1; } }
+    for (let x0=0;x0<W;x0++){ let run = -1e9; for (let y=0;y<H;y++){ if (h[y*W+x0]) run = y; if (y-run <= ol && !m[y*W+x0]){ const o = (y*W+x0)*4; d[o] = OUTLINE[0]; d[o+1] = OUTLINE[1]; d[o+2] = OUTLINE[2]; d[o+3] = 255; } }
+      run = 1e9; for (let y=H-1;y>=0;y--){ if (h[y*W+x0]) run = y; if (run-y <= ol && !m[y*W+x0]){ const o = (y*W+x0)*4; d[o] = OUTLINE[0]; d[o+1] = OUTLINE[1]; d[o+2] = OUTLINE[2]; d[o+3] = 255; } } }
+  }
+  x.putImageData(id,0,0); c.pad = pad; return c;
+}
+const pxScale = () => 1/pixSize();   // Bildpunkte je Welt-Einheit bei Zoom 1
+function shrink(img, sx, sy, sw, sh, tw, th){ const t = document.createElement('canvas'); t.width = tw; t.height = th; const x = t.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(img, sx, sy, sw, sh, 0, 0, tw, th); return t; }
+// Tierbilder: auf echte Pixelgröße verkleinern (1,5× Dichte für die Hauptfiguren), 1-Pixel-Umriss
+const toonFrame = (cvs, worldSize) => { if (!PIX_ON()) return cvs; const t = Math.max(8, Math.round(worldSize*pxScale()*1.5)); return toonize(shrink(cvs, 0, 0, cvs.width, cvs.height, t, t), 0, 0, t, t, 1, true); };
+function toonGround(cv){   // Boden in Pixelauflösung: weich, kräftig, in flache Farbflächen gestuft
+  const W = cv.width, H = cv.height, t = document.createElement('canvas'); t.width = W; t.height = H; const x = t.getContext('2d', {willReadFrequently:true});
+  if ('filter' in x) x.filter = 'blur(1.1px) saturate(1.35) contrast(1.12)'; x.drawImage(cv,0,0); x.filter = 'none';
+  const id = x.getImageData(0,0,W,H), d = id.data, L = 6;
+  for (let i=0;i<d.length;i+=4){ d[i] = Math.round(d[i]/255*L)/L*255; d[i+1] = Math.round(d[i+1]/255*L)/L*255; d[i+2] = Math.round(d[i+2]/255*L)/L*255; }
+  cv.getContext('2d').putImageData(id,0,0);
+}
 function atl(x, name, cx, cy, size, rot, alpha){
   const A = IMG.atlas, r = typeof ATLAS === 'object' && ATLAS[name]; if (!A || !r) return false;
+  if (PIX_ON()){   // als Pixel-Sprite in echter Bildpunktgröße, mit 1-Pixel-Umriss
+    const key = name+'|'+Math.round(size); let t = TOON[key];
+    if (!t){ const sc = size/Math.max(r[2],r[3])*pxScale(), tw = Math.max(2, Math.round(r[2]*sc)), th = Math.max(2, Math.round(r[3]*sc));
+      t = TOON[key] = toonize(shrink(A, r[0], r[1], r[2], r[3], tw, th), 0, 0, tw, th, 1); }
+    const k = 1/pxScale();
+    x.save(); x.imageSmoothingEnabled = false; x.translate(cx,cy); if (rot) x.rotate(rot); if (alpha != null) x.globalAlpha = alpha;
+    x.drawImage(t, -t.width*k/2, -t.height*k/2, t.width*k, t.height*k); x.restore(); return true;
+  }
   const s = size/Math.max(r[2],r[3]);
   x.save(); x.translate(cx,cy); if (rot) x.rotate(rot); if (alpha != null) x.globalAlpha = alpha;
   x.drawImage(A, r[0],r[1],r[2],r[3], -r[2]*s/2, -r[3]*s/2, r[2]*s, r[3]*s); x.restore(); return true;
@@ -69,8 +113,9 @@ function renderBackground(){
   const g = G, si = g.seasons ? season().i : 1, P = GROUND[si], seed = (g.opts.seed|0) || 7;
   const t0 = performance.now();
   const R = mulberry32(seed*31+5);
-  if (!g.bg){ g.bg = document.createElement('canvas'); g.bg.width = g.W; g.bg.height = g.H; }
-  const cv = g.bg, x = cv.getContext('2d');
+  const SCL = PIX_ON() ? pxScale() : 1;   // Pixel-Stil: Boden direkt in Pixelauflösung zeichnen
+  if (!g.bg || g.bg.scl !== SCL){ g.bg = document.createElement('canvas'); g.bg.width = Math.ceil(g.W*SCL); g.bg.height = Math.ceil(g.H*SCL); g.bg.scl = SCL; }
+  const cv = g.bg, x = cv.getContext('2d', {willReadFrequently:true}); x.setTransform(SCL,0,0,SCL,0,0);
   // 1) Farbfeld aus Rauschen (klein rechnen, weich hochskalieren)
   const SW = Math.ceil(g.W/6), SH = Math.ceil(g.H/6);
   const lo = document.createElement('canvas'); lo.width = SW; lo.height = SH;
@@ -153,6 +198,7 @@ function renderBackground(){
     x.fillStyle = '#e8a52a'; x.beginPath(); x.arc(px,py,r*.5,0,6.283); x.fill();
   }
   // 8) Felsen: Kontaktschatten, Körper mit Licht, Kante, Risse, Moos
+  if (PIX_ON()) toonGround(cv);
   if (B.pools) drawPools(x, R);
   if (B.lava) drawLava(x, R);
   if (IMG.atlas) drawDecor(x, si, R);
