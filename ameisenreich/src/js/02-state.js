@@ -1,20 +1,21 @@
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const rnd = Math.random;
 const M = (c,k) => (c.sp.mod[k] ?? 1)*((c.qn && c.qn.mod[k]) ?? 1)*((c.tm && c.tm[k]) ?? 1)*(k === 'spd' && G && c.sp.home === G.biome ? 1.1 : 1)
-  *(c.buff ? (k === 'dmg' && c.buff.war > 0 ? 1.6 : k === 'spd' && c.buff.rush > 0 ? 1.5 : 1) : 1);
+  *(c.buff ? (k === 'dmg' && c.buff.war > 0 ? actPow(c,'war') : k === 'spd' && c.buff.rush > 0 ? actPow(c,'rush') : 1) : 1);
 const carryAdd = c => (c.sp.mod.carry || 0) + ((c.qn && c.qn.mod.carry) || 0) + ((c.ta && c.ta.carry) || 0);
-const costOf = (c,t) => t === 'worker' ? (c.sp.mod.wcost ?? 10) : TYPES[t].cost;
+const costOf = (c,t) => Math.max(1, Math.round((t === 'worker' ? (c.sp.mod.wcost ?? 10) : TYPES[t].cost)*CM(c,t,'cost')));
 const chCount = (c,type) => { let n = 0; for (const ch of c.chambers) if (ch && ch.done && ch.type === type) n += ch.lvl || 1; return n; };   // Ausbaustufen zählen mit
 const capOf = c => Math.round((40 + 30*chCount(c,'brood') + 20*c.up.brood)*M(c,'cap'));
 const storeCap = c => Math.round((150 + 250*chCount(c,'store'))*M(c,'store'));
 const nestMax = c => Math.round((1000 + 400*chCount(c,'guard'))*M(c,'qhp'));
-const antMaxHp = (c,t) => TYPES[t].hp*(1+.3*c.up.armor)*M(c,'hp')*(t === 'soldier' ? M(c,'shp') : 1);
+const antMaxHp = (c,t) => TYPES[t].hp*(1+.3*c.up.armor)*M(c,'hp')*CM(c,t,'hp')*(t === 'soldier' ? M(c,'shp') : 1);
 const chamberCost = (c,type) => Math.round(CHAMBERS[type].cost*(1+.25*(c.chambers.filter(Boolean).length-3)));
 const slotOpen = (c,i) => !c.chambers[i] && (SLOTS[i].p < 0 || (c.chambers[SLOTS[i].p] && c.chambers[SLOTS[i].p].done));
 function season(){ const g = G; if (!g || !g.seasons) return NEUTRAL; return SEASONS[Math.floor(g.t/SEASON_LEN)%4]; }
 function hatchTime(c,t){
   let h = TYPES[t].time*(1-.15*c.up.brood)*M(c,'hatch')/season().hatch/(1+.15*chCount(c,'brood'))/(1+.06*(chMaxLvl(c,'queen')-1));
   if (t === 'soldier' && chCount(c,'guard')) h *= .75;
+  h *= CM(c,t,'hatch');
   return h*TUNE.hatch;
 }
 
@@ -186,7 +187,7 @@ function makeFood(x,y,kind,amt,R){
 function spawnAnt(c,type,x,y){
   const hp = antMaxHp(c,type), a = rnd()*Math.PI*2;
   c.ants.push({c,type, x:(x??c.x)+Math.cos(a)*6, y:(y??c.y)+Math.sin(a)*6, a, hp, maxHp:hp,
-    carry:0, ck:null, state:0, str:1, age:0, life:TYPES[type].life*(.85+rnd()*.3), cd:0, dead:false, ph:rnd()*6});
+    carry:0, ck:null, state:0, str:1, age:0, life:TYPES[type].life*CM(c,type,'life')*(.85+rnd()*.3), cd:0, dead:false, ph:rnd()*6});
 }
 
 // ---------- save / restore ----------

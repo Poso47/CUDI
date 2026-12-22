@@ -70,13 +70,13 @@ function hit(att,e,dmg){
     fxDeath(e.x,e.y,e.c.color,e.c.spKey,e.type);
     if (att.type === 'soldier'){
       att.k = (att.k||0)+1;
-      const rk = att.k >= 8 ? 2 : att.k >= 3 ? 1 : 0;
+      const kk = att.k*(1+CA(att.c,'soldier','drill')), rk = kk >= 8 ? 2 : kk >= 3 ? 1 : 0;
       if (rk > (att.rk||0)){ att.rk = rk; att.maxHp *= 1.25; att.hp = att.maxHp; fxRing(att.x,att.y,'#ffd37a');
         if (att.c.isPlayer){ G.stat.vets++; if (rk === 2) toast('Eine Soldatin ist jetzt Veteranin ★★ – stärker und zäher.','good'); } }
     }
   }
 }
-function hitSpider(att,s,dmg){ s.hp -= dmg*(1+.25*(att.rk||0)); s.lastBy = att.c; if (Math.random() < .3) fxHit(s.x,s.y,'#fff1c9'); }
+function hitSpider(att,s,dmg){ s.hp -= dmg*(1+.25*(att.rk||0))*(att.c ? CM(att.c, att.type, 'beast') : 1); s.lastBy = att.c; if (Math.random() < .3) fxHit(s.x,s.y,'#fff1c9'); }
 function dropCrumb(x,y,amt){
   const f = G.foods.find(f => f.kind === 'carcass' && Math.hypot(f.x-x,f.y-y) < 25);
   if (f){ f.amount += amt; f.max = Math.max(f.max,f.amount); }
@@ -164,7 +164,7 @@ function step(dt){
   for (const f of g.foods) if (!f.regen) f.r = 4+Math.sqrt(Math.max(f.amount,1))*.8;
 
   if (!g.demo && g.steps % 8 === 0){
-    for (const a of g.colonies[0].ants) reveal(a.x,a.y, a.type === 'scout' ? 4 : 2);
+    for (const a of g.colonies[0].ants) reveal(a.x,a.y, a.type === 'scout' ? 4+CA(a.c,'scout','sight') : 2);
   }
   for (const c of g.colonies) if (c.alive && c.hp <= 0) killColony(c);
   if (!g.over){
@@ -300,8 +300,8 @@ function antStep(a,dt){
   a.age += dt;
   if (a.age > a.life){ a.dead = true; if (a.carry) dropCrumb(a.x,a.y,a.carry); return; }
   if (a.cd > 0) a.cd -= dt;
-  const spd = T.spd*(1+.12*c.up.legs)*M(c,'spd')*g.S.spd*(g.rain.on ? .75 : 1)*TUNE.antSpeed;
-  const dmg = T.dmg*(1+.35*c.up.jaw)*M(c,'dmg')*(a.type === 'worker' ? M(c,'wdmg') : 1);
+  const spd = T.spd*(1+.12*c.up.legs)*M(c,'spd')*CM(c,a.type,'spd')*(a.type === 'scout' && c.buff && c.buff.scout > 0 ? actPow(c,'scout') : 1)*g.S.spd*(g.rain.on ? .75 : 1)*TUNE.antSpeed;
+  const dmg = T.dmg*(1+.35*c.up.jaw)*M(c,'dmg')*CM(c,a.type,'dmg')*(1+CA(c,a.type,'vet')*(a.rk||0))*(a.type === 'worker' ? M(c,'wdmg') : 1);
   if (a.type === 'soldier') soldierAI(a,dmg);
   else {
     if (a.cd <= 0){
@@ -337,7 +337,7 @@ function workerAI(a){
     if (f){
       steerTo(a,f.x,f.y,.35);
       if (Math.hypot(f.x-a.x,f.y-a.y) < f.r+3){
-        const take = Math.min(f.amount, TYPES.worker.carry+c.up.crop+carryAdd(c));
+        const take = Math.min(f.amount, TYPES.worker.carry+c.up.crop+carryAdd(c)+CA(c,'worker','carry'));
         if (take >= 1){ f.amount -= take; a.carry = take; a.ck = f.kind; a.state = 1; a.str = 1; a.a += Math.PI; }
       }
     } else if (!follow(a,c.foodP)) wander(a,.5);

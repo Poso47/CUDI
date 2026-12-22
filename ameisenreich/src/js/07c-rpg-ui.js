@@ -38,26 +38,32 @@ function renderAbil(){
 $('abil').addEventListener('click', e => { const b = e.target.closest('.ab'); if (b && useAct(G.colonies[0], b.dataset.a)) renderAbil(); });
 function renderTalents(){
   const c = G.colonies[0];
-  $('tSub').innerHTML = `Volk-Stufe <b>${c.lv}</b> · <b>${c.tp}</b> Talentpunkt${c.tp === 1 ? '' : 'e'} frei. Erfahrung gibt es für Futter, Brut, Kämpfe, erlegte Tiere und neue Kammern. Jede 5. Stufe bringt 2 Punkte. Das Spiel pausiert hier.`;
-  const html = Object.keys(TREES).map(tr => {
+  $('tSub').innerHTML = `Volk-Stufe <b>${c.lv}</b> · <b>${c.tp}</b> Talentpunkt${c.tp === 1 ? '' : 'e'} frei. Verteile die Punkte auf die Kasten, die du stärken willst. Fähigkeiten schaltet die Volk-Stufe frei – sie werden stärker, je mehr Punkte ihre Kaste hat. Das Spiel pausiert hier.`;
+  const acts = Object.keys(ACTS).sort((a,b) => ACTS[a].lv-ACTS[b].lv).map(a => {
+    const A = ACTS[a], on = c.lv >= A.lv, T = TREES[A.tree];
+    return `<div class="actc ${on?'on':''}" style="--tc:${A.c}"><b>${A.n}</b><span class="lvtag">${on ? 'Taste '+A.k : 'ab Stufe '+A.lv}</span>
+      <small>${A.d(c)} Abklingzeit ${Math.round(A.cd*(1-CA(c,'queen','cdr')))} s.</small><i style="color:${T.c}">wächst mit: ${T.n}</i></div>`;
+  }).join('');
+  const html = `<h3 class="sec">Fähigkeiten des Volkes</h3><div class="acts">${acts}</div><h3 class="sec">Kasten verbessern</h3><div class="trees">` + Object.keys(TREES).map(tr => {
     const T = TREES[tr], pts = treePts(c,tr);
     let rows = '';
     for (let tier=1; tier<=4; tier++){
       const ts = TALENTS.filter(t => t.tree === tr && t.tier === tier);
+      if (!ts.length) continue;
       rows += `<div class="tier">${TIER_REQ[tier] ? `<span class="req">ab ${TIER_REQ[tier]} Punkten</span>` : ''}${ts.map(t => {
         const r = talRank(c,t.id), can = canLearn(c,t), locked = pts < TIER_REQ[t.tier];
-        return `<button class="tal ${t.act?'tact':''} ${can?'can':''} ${locked?'locked':''} ${r>=t.max?'max':''}" data-tal="${t.id}" style="--tc:${T.c}">
+        return `<button class="tal ${can?'can':''} ${locked?'locked':''} ${r>=t.max?'max':''}" data-tal="${t.id}" style="--tc:${T.c}">
           <b>${t.n}</b><small>${t.d(Math.max(1,r))}</small><span class="pips">${Array.from({length:t.max},(_,i) => `<i class="${i<r?'on':''}"></i>`).join('')}</span></button>`;
       }).join('')}</div>`;
     }
-    return `<div class="tree"><h3 style="color:${T.c}">${T.n}<span>${pts} Punkte</span></h3><p class="td">${T.d}</p>${rows}</div>`;
-  }).join('');
+    return `<div class="tree"><h3 style="color:${T.c}">${T.n}<span>Rang ${pts}</span></h3><p class="td">${T.d}</p>${rows}</div>`;
+  }).join('')+'</div>';
   if ($('trees').innerHTML !== html) $('trees').innerHTML = html;
 }
 $('trees').addEventListener('click', e => {
   const b = e.target.closest('.tal'); if (!b) return;
   const c = G.colonies[0], t = TALENTS.find(t => t.id === b.dataset.tal);
-  if (learn(c, t.id)){ toast(t.n+(t.max > 1 ? ' Rang '+talRank(c,t.id) : '')+' gelernt.','good'); if (t.act) toast('Neue Fähigkeit rechts am Rand, Taste '+ACTS[t.act].k+'.'); updateHud(true); renderTalents(); }
+  if (learn(c, t.id)){ toast(t.n+(t.max > 1 ? ' Rang '+talRank(c,t.id) : '')+' gelernt.','good'); updateHud(true); renderTalents(); }
 });
 function openTalents(){ if (!G || G.demo) return; openModal('tsheet'); renderTalents(); }
 $('btnTal').addEventListener('click', openTalents);

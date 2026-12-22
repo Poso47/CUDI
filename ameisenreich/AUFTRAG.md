@@ -77,3 +77,9 @@ Selbst-Auftrag: Gib dem Spiel echten Charakter-Fortschritt wie in einem Rollensp
 - **Kammer-Ausbau** bis Stufe 5 (`upgradeChamber`, `chLvl`), `chCount` zählt Stufen. Sonderboni `PERKS` ab Stufe 3/5 (Königliches Gelee, Zwillinge, Vorratspflege, Sporenregen, Gegenwehr).
 - KI-Völker steigen ebenfalls auf und lernen zufällige passive Talente.
 - Neue Ziele `level`, Erfolge „Aufstrebendes Reich“ und „Meisterbaumeisterin“, Cheats für Stufe/Punkte/Abklingzeit.
+
+### v7.1: Fähigkeiten über die Volk-Stufe, Talente pro Kaste
+Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Kasten (Sammlerinnen, Kriegerinnen, Späherinnen …) gezielt verbessern.
+- `ACTS[a].lv` = Freischalt-Stufe (3/5/8/10/13/16/20), `ACTS[a].tree` = Kaste, deren Punkte die Fähigkeit stärken (`actPow`). Neu: Späherblick.
+- `TREES` = Kasten: worker, soldier, scout, queen. `TALENTS` mit `cm` (Faktor nur für eine Kaste), `ca` (Zuschlag) oder `mod` (ganzes Volk). Abfrage über `CM(c,typ,k)` / `CA(c,typ,k)` in Tempo, Schaden, Lebenspunkte, Lebensdauer, Brutzeit, Kosten, Traglast, Sicht, Jagdschaden, Veteranen-Rang.
+- Neue Kaste = Eintrag in `TYPES` + `TREES` + Talente; die Formeln greifen automatisch.

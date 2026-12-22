@@ -4,41 +4,69 @@ const LV_MAX = 30;
 const xpNeed = l => Math.round(40*Math.pow(l,1.35)*TUNE.xpCurve);
 const XP = {food:.6, born:4, kill:8, beast:80, chamber:60, upgrade:40};
 
-// Talente: tree = Zweig, tier 1–4 (braucht 0/2/5/8 Punkte im Zweig), max = Ränge, mod = Wirkung je Rang
+// Kasten-Talente: Jede Volk-Stufe gibt Punkte, die gezielt einer Kaste zugutekommen.
+// tree = Kaste, tier 1–4 (braucht 0/2/5/8 Punkte in dieser Kaste), max = Ränge.
+// cm = Faktor nur für diese Kaste (je Rang), ca = Zuschlag nur für diese Kaste, mod = Faktor fürs ganze Volk.
 const TREES = {
-  war:  {n:'Krieg',         c:'#e0573f', d:'Kampfkraft, Panzer und Verteidigung'},
-  gath: {n:'Sammeln',       c:'#efa63c', d:'Tempo, Traglast und Vorräte'},
-  brood:{n:'Brut & Bau',    c:'#8fd16a', d:'Wachstum, Pilze und Überleben'},
+  worker: {n:'Sammlerinnen', c:'#efa63c', d:'Arbeiterinnen: Tempo, Traglast, Ausdauer, Ertrag'},
+  soldier:{n:'Kriegerinnen', c:'#e0573f', d:'Soldatinnen: Biss, Panzer, Ausbildung, Jagd'},
+  scout:  {n:'Späherinnen',  c:'#7fc6e8', d:'Späherinnen: Tempo, Sicht, Ausdauer, Spuren'},
+  queen:  {n:'Königin & Bau',c:'#8fd16a', d:'Brut, Platz, Vorräte, Verteidigung des Baus'},
 };
 const TIER_REQ = [0,0,2,5,8];
 const TALENTS = [
-  {id:'jaw',    tree:'war',  tier:1, max:3, n:'Scharfe Kiefer',   d:r => '+'+8*r+' % Schaden aller Ameisen', mod:{dmg:.08}},
-  {id:'chitin', tree:'war',  tier:1, max:3, n:'Chitinpanzer',     d:r => '+'+10*r+' % Lebenspunkte', mod:{hp:.10}},
-  {id:'fort',   tree:'war',  tier:2, max:3, n:'Wehrhafter Bau',   d:r => '+'+12*r+' % Lebenspunkte des Baus', mod:{qhp:.12}},
-  {id:'a_war',  tree:'war',  tier:2, max:1, n:'Kriegsruf',        act:'war',  d:() => 'Aktiv: 20 s lang +60 % Schaden für alle. Abklingzeit 90 s.'},
-  {id:'hunter', tree:'war',  tier:3, max:3, n:'Bestienjägerin',   d:r => '−'+15*r+' % Schaden durch Spinnen, Käfer und Ameisenlöwen', mod:{spdr:-.15}},
-  {id:'a_wall', tree:'war',  tier:4, max:1, n:'Erdwall',          act:'wall', d:() => 'Aktiv: Der Bau ist 12 s unverwundbar und heilt 25 %. Abklingzeit 150 s.'},
-  {id:'legs',   tree:'gath', tier:1, max:3, n:'Flinke Beine',     d:r => '+'+6*r+' % Lauftempo', mod:{spd:.06}},
-  {id:'crop',   tree:'gath', tier:1, max:2, n:'Großer Kropf',     d:r => '+'+r+' Futter Traglast je Ameise', add:{carry:1}},
-  {id:'scent',  tree:'gath', tier:2, max:3, n:'Spurenleger',      d:r => '+'+15*r+' % Haltbarkeit der Duftspuren', mod:{scent:.15}},
-  {id:'a_rush', tree:'gath', tier:2, max:1, n:'Duftsturm',        act:'rush', d:() => 'Aktiv: 15 s lang +50 % Tempo für alle. Abklingzeit 90 s.'},
-  {id:'hoard',  tree:'gath', tier:3, max:3, n:'Vorratshüterin',   d:r => '+'+15*r+' % Lagerplatz', mod:{store:.15}},
-  {id:'a_feast',tree:'gath', tier:4, max:1, n:'Erntefest',        act:'feast',d:() => 'Aktiv: Sofort Futter in Höhe von 30 % des Lagers. Abklingzeit 180 s.'},
-  {id:'fert',   tree:'brood',tier:1, max:3, n:'Fruchtbarkeit',    d:r => '−'+8*r+' % Brutzeit', mod:{hatch:-.08}},
-  {id:'nest',   tree:'brood',tier:1, max:3, n:'Großes Nest',      d:r => '+'+10*r+' % Platz im Volk', mod:{cap:.10}},
-  {id:'fungi',  tree:'brood',tier:2, max:3, n:'Pilzzucht',        d:r => '+'+25*r+' % Pilzertrag', mod:{fungus:.25}},
-  {id:'a_brood',tree:'brood',tier:2, max:1, n:'Brutschub',        act:'brood',d:() => 'Aktiv: Bis zu 5 Ameisen aus der Warteschlange schlüpfen sofort. Abklingzeit 120 s.'},
-  {id:'winter', tree:'brood',tier:3, max:3, n:'Winterfett',       d:r => '−'+15*r+' % Futterverbrauch im Winter', mod:{winter:-.15}},
-  {id:'a_heal', tree:'brood',tier:4, max:1, n:'Heilpheromon',     act:'heal', d:() => 'Aktiv: Alle Ameisen voll geheilt, der Bau +20 %. Abklingzeit 120 s.'},
+  {id:'w_legs',  tree:'worker', tier:1, max:3, n:'Flinke Füße',       d:r => 'Arbeiterinnen +'+8*r+' % Tempo', cm:{worker:{spd:.08}}},
+  {id:'w_crop',  tree:'worker', tier:1, max:3, n:'Großer Kropf',      d:r => 'Arbeiterinnen tragen +'+r+' Futter', ca:{worker:{carry:1}}},
+  {id:'w_tough', tree:'worker', tier:2, max:3, n:'Zähe Sammlerinnen', d:r => 'Arbeiterinnen +'+20*r+' % Lebenspunkte und Lebensdauer', cm:{worker:{hp:.2, life:.2}}},
+  {id:'w_leaf',  tree:'worker', tier:2, max:2, n:'Blattkunde',        d:r => '+'+20*r+' % Ertrag aus Blättern und Blattläusen', mod:{leaf:.2, aphid:.2}},
+  {id:'w_bite',  tree:'worker', tier:3, max:3, n:'Wehrhafte Sammlerinnen', d:r => 'Arbeiterinnen +'+40*r+' % Schaden', cm:{worker:{dmg:.4}}},
+  {id:'w_scent', tree:'worker', tier:3, max:2, n:'Spurenmeisterin',   d:r => 'Duftspuren halten +'+20*r+' % länger', mod:{scent:.2}},
+  {id:'w_breed', tree:'worker', tier:4, max:3, n:'Fleißige Brut',     d:r => 'Arbeiterinnen −'+15*r+' % Brutzeit und −'+10*r+' % Kosten', cm:{worker:{hatch:-.15, cost:-.1}}},
+  {id:'s_jaw',   tree:'soldier',tier:1, max:3, n:'Scharfe Kiefer',    d:r => 'Soldatinnen +'+12*r+' % Schaden', cm:{soldier:{dmg:.12}}},
+  {id:'s_armor', tree:'soldier',tier:1, max:3, n:'Chitinpanzer',      d:r => 'Soldatinnen +'+15*r+' % Lebenspunkte', cm:{soldier:{hp:.15}}},
+  {id:'s_run',   tree:'soldier',tier:2, max:3, n:'Sturmlauf',         d:r => 'Soldatinnen +'+8*r+' % Tempo', cm:{soldier:{spd:.08}}},
+  {id:'s_hunt',  tree:'soldier',tier:2, max:3, n:'Bestienjägerin',    d:r => 'Soldatinnen +'+20*r+' % Schaden gegen Spinnen, Käfer, Ameisenlöwen', cm:{soldier:{beast:.2}}},
+  {id:'s_train', tree:'soldier',tier:3, max:3, n:'Schnelle Ausbildung',d:r => 'Soldatinnen −'+12*r+' % Brutzeit und −'+8*r+' % Kosten', cm:{soldier:{hatch:-.12, cost:-.08}}},
+  {id:'s_drill', tree:'soldier',tier:3, max:2, n:'Veteraninnen-Drill',d:r => 'Ränge werden '+50*r+' % schneller erreicht', ca:{soldier:{drill:.5}}},
+  {id:'s_elite', tree:'soldier',tier:4, max:3, n:'Elitegarde',        d:r => 'Soldatinnen leben '+25*r+' % länger, Veteraninnen-Bonus +'+10*r+' %', cm:{soldier:{life:.25}}, ca:{soldier:{vet:.1}}},
+  {id:'c_wind',  tree:'scout',  tier:1, max:3, n:'Windläuferin',      d:r => 'Späherinnen +'+10*r+' % Tempo', cm:{scout:{spd:.1}}},
+  {id:'c_eye',   tree:'scout',  tier:1, max:3, n:'Weite Sicht',       d:r => 'Späherinnen decken +'+r+' Felder weiter auf', ca:{scout:{sight:1}}},
+  {id:'c_shell', tree:'scout',  tier:2, max:3, n:'Leichter Panzer',   d:r => 'Späherinnen +'+30*r+' % Lebenspunkte', cm:{scout:{hp:.3}}},
+  {id:'c_long',  tree:'scout',  tier:2, max:2, n:'Lange Wege',        d:r => 'Späherinnen leben +'+30*r+' % länger', cm:{scout:{life:.3}}},
+  {id:'c_mark',  tree:'scout',  tier:3, max:3, n:'Fährtenleserin',    d:r => 'Ameisen weichen Spinnen besser aus: −'+12*r+' % Schaden durch Tiere', mod:{spdr:-.12}},
+  {id:'c_cheap', tree:'scout',  tier:3, max:2, n:'Kundschafter-Netz', d:r => 'Späherinnen −'+20*r+' % Kosten und Brutzeit', cm:{scout:{cost:-.2, hatch:-.2}}},
+  {id:'c_bite',  tree:'scout',  tier:4, max:3, n:'Giftige Späherin',  d:r => 'Späherinnen +'+80*r+' % Schaden', cm:{scout:{dmg:.8}}},
+  {id:'q_fert',  tree:'queen',  tier:1, max:3, n:'Fruchtbarkeit',     d:r => 'Alle Ameisen −'+8*r+' % Brutzeit', mod:{hatch:-.08}},
+  {id:'q_nest',  tree:'queen',  tier:1, max:3, n:'Großes Nest',       d:r => '+'+10*r+' % Platz im Volk', mod:{cap:.10}},
+  {id:'q_fort',  tree:'queen',  tier:2, max:3, n:'Wehrhafter Bau',    d:r => '+'+12*r+' % Lebenspunkte des Baus', mod:{qhp:.12}},
+  {id:'q_hoard', tree:'queen',  tier:2, max:3, n:'Vorratshüterin',    d:r => '+'+15*r+' % Lagerplatz', mod:{store:.15}},
+  {id:'q_fungi', tree:'queen',  tier:3, max:3, n:'Pilzzucht',         d:r => '+'+25*r+' % Pilzertrag', mod:{fungus:.25}},
+  {id:'q_winter',tree:'queen',  tier:3, max:3, n:'Winterfett',        d:r => '−'+15*r+' % Futterverbrauch im Winter', mod:{winter:-.15}},
+  {id:'q_crown', tree:'queen',  tier:4, max:2, n:'Ahnenkrone',        d:r => 'Alle aktiven Fähigkeiten laden '+15*r+' % schneller', ca:{queen:{cdr:.15}}},
 ];
+// Aktive Fähigkeiten: schalten sich mit der Volk-Stufe frei. Ihre Stärke wächst mit den Punkten in ihrer Kaste (tree).
 const ACTS = {
-  war:  {s:'Krieg', n:'Kriegsruf',    k:'4', cd:90,  dur:20, c:'#e0573f'},
-  rush: {s:'Sturm', n:'Duftsturm',    k:'5', cd:90,  dur:15, c:'#efa63c'},
-  brood:{s:'Brut', n:'Brutschub',    k:'6', cd:120, dur:0,  c:'#8fd16a'},
-  wall: {s:'Wall', n:'Erdwall',      k:'7', cd:150, dur:12, c:'#b08a5a'},
-  feast:{s:'Ernte', n:'Erntefest',    k:'8', cd:180, dur:0,  c:'#f2d36b'},
-  heal: {s:'Heilen', n:'Heilpheromon', k:'9', cd:120, dur:0,  c:'#7fd4c8'},
+  rush: {lv:3,  tree:'worker', s:'Sturm',  n:'Duftsturm',     k:'4', cd:90,  dur:15, c:'#efa63c', d:c => `15 s lang +${Math.round((actPow(c,'rush')-1)*100)} % Tempo für alle.`},
+  brood:{lv:5,  tree:'queen',  s:'Brut',   n:'Brutschub',     k:'5', cd:120, dur:0,  c:'#8fd16a', d:c => `Bis zu ${actPow(c,'brood')} Ameisen aus der Warteschlange schlüpfen sofort.`},
+  war:  {lv:8,  tree:'soldier',s:'Krieg',  n:'Kriegsruf',     k:'6', cd:90,  dur:20, c:'#e0573f', d:c => `20 s lang +${Math.round((actPow(c,'war')-1)*100)} % Schaden für alle.`},
+  scout:{lv:10, tree:'scout',  s:'Blick',  n:'Späherblick',   k:'7', cd:100, dur:15, c:'#7fc6e8', d:c => `Jede Späherin deckt sofort ein großes Gebiet auf und läuft 15 s lang ${actPow(c,'scout')}× so schnell.`},
+  feast:{lv:13, tree:'worker', s:'Ernte',  n:'Erntefest',     k:'8', cd:180, dur:0,  c:'#f2d36b', d:c => `Sofort Futter in Höhe von ${Math.round(actPow(c,'feast')*100)} % des Lagers.`},
+  heal: {lv:16, tree:'queen',  s:'Heilen', n:'Heilpheromon',  k:'9', cd:120, dur:0,  c:'#7fd4c8', d:c => `Alle Ameisen voll geheilt, der Bau +${Math.round(actPow(c,'heal')*100)} %.`},
+  wall: {lv:20, tree:'soldier',s:'Wall',   n:'Erdwall',       k:'0', cd:150, dur:12, c:'#b08a5a', d:c => `Der Bau ist ${actPow(c,'wall')} s unverwundbar und heilt 25 %.`},
 };
+function actPow(c,a){
+  const p = treePts(c, ACTS[a].tree);
+  switch (a){
+    case 'rush': return 1.5+.03*p;
+    case 'brood': return 5+Math.floor(p/3);
+    case 'war': return 1.6+.04*p;
+    case 'scout': return Math.round((2+.1*p)*10)/10;
+    case 'feast': return .3+.02*p;
+    case 'heal': return .2+.02*p;
+    case 'wall': return 12+Math.floor(p/2);
+  }
+  return 1;
+}
 // Kammer-Ausbau: Stufe 1–5, besondere Boni ab Stufe 3 und 5
 const CH_MAX = 5;
 const PERKS = {
@@ -66,17 +94,19 @@ function learn(c,id){
   if (!t || !canLearn(c,t)) return false;
   c.tp--; c.tal[id] = talRank(c,id)+1; refreshMods(c);
   if (t.mod && t.mod.qhp){ const r = c.hp/c.maxHp; c.maxHp = nestMax(c); c.hp = c.maxHp*r; }
-  if (t.mod && t.mod.hp) for (const a of c.ants){ const m = antMaxHp(c,a.type); a.hp *= m/a.maxHp; a.maxHp = m; }
+  if ((t.mod && t.mod.hp) || (t.cm && Object.values(t.cm).some(m => m.hp))) for (const a of c.ants){ const m = antMaxHp(c,a.type); a.hp *= m/a.maxHp; a.maxHp = m; }
   return true;
 }
 // Talent- und Kammer-Wirkungen zu Faktoren zusammenrechnen (M() multipliziert sie ein)
 function refreshMods(c){
-  const tm = {}, ta = {};
+  const tm = {}, ta = {}, cm = {worker:{},soldier:{},scout:{},queen:{}}, ca = {worker:{},soldier:{},scout:{},queen:{}};
   for (const t of TALENTS){
     const r = talRank(c,t.id); if (!r) continue;
     if (t.mod) for (const k in t.mod) tm[k] = (tm[k] ?? 1)*(1+t.mod[k]*r);
-    if (t.add) for (const k in t.add) ta[k] = (ta[k] || 0)+t.add[k]*r;
+    if (t.cm) for (const ty in t.cm) for (const k in t.cm[ty]) cm[ty][k] = (cm[ty][k] ?? 1)*(1+t.cm[ty][k]*r);
+    if (t.ca) for (const ty in t.ca) for (const k in t.ca[ty]) ca[ty][k] = (ca[ty][k] || 0)+t.ca[ty][k]*r;
   }
+  c.cm = cm; c.ca = ca;
   const q = perkLv(c,'queen'); if (q) tm.hp = (tm.hp ?? 1)*(1+.1*q);
   const s = perkLv(c,'store'); if (s) tm.winter = (tm.winter ?? 1)*(1-.2*s);
   c.tm = tm; c.ta = ta;
@@ -86,27 +116,28 @@ function gainXp(c,amt){
   c.xp += amt*TUNE.xpGain*(c.ai ? .8 : 1);
   while (c.lv < LV_MAX && c.xp >= xpNeed(c.lv)){
     c.xp -= xpNeed(c.lv); c.lv++; c.tp += (c.lv % 5 === 0) ? 2 : 1;
-    if (c.isPlayer) levelUp(c);
+    if (c.isPlayer){ levelUp(c); for (const a in ACTS) if (ACTS[a].lv === c.lv) toast('Neue Fähigkeit: '+ACTS[a].n+' (Taste '+ACTS[a].k+')','good'); }
     else aiLearn(c);
   }
 }
 function aiLearn(c){
   for (let k=0;k<4 && c.tp > 0;k++){
-    const opts = TALENTS.filter(t => !t.act && canLearn(c,t));
+    const opts = TALENTS.filter(t => canLearn(c,t));
     if (!opts.length) break;
     learn(c, opts[(rnd()*opts.length)|0].id);
   }
 }
 function actReady(c,a){ return !c.cd[a] || c.cd[a] <= 0; }
-function hasAct(c,a){ return TALENTS.some(t => t.act === a && talRank(c,t.id)); }
-function useAct(c,a){
+function hasAct(c,a){ return c.lv >= ACTS[a].lv; }
+function useAct(c,a){   // Fähigkeit auslösen (Spieler oder KI)
   if (!hasAct(c,a) || !actReady(c,a) || !c.alive || G.over) return false;
   const A = ACTS[a];
-  c.cd[a] = A.cd; if (A.dur) c.buff[a] = A.dur;
-  if (a === 'brood'){ let k = 0; while (c.queue.length && k < 5 && c.ants.length < capOf(c)){ hatchOne(c); k++; } if (c.isPlayer) toast(k ? k+' Ameisen schlüpfen sofort!' : 'Keine Brut in der Warteschlange.', k ? 'good' : ''); if (!k) c.cd[a] = 5; }
-  else if (a === 'feast'){ const f = Math.round(storeCap(c)*.3); addFood(c,f); if (c.isPlayer){ toast('Erntefest: +'+f+' Futter','good'); fxText(c.x, c.y-46, '+'+f, '#f2d36b'); } }
-  else if (a === 'heal'){ for (const a2 of c.ants) a2.hp = a2.maxHp; c.hp = Math.min(c.maxHp, c.hp+c.maxHp*.2); if (c.isPlayer) toast('Heilpheromon: Das Volk ist geheilt.','good'); }
-  else if (a === 'wall'){ c.hp = Math.min(c.maxHp, c.hp+c.maxHp*.25); if (c.isPlayer) toast('Erdwall! Der Bau ist für 12 Sekunden unverwundbar.','good'); }
+  c.cd[a] = A.cd*(1-CA(c,'queen','cdr')); if (A.dur) c.buff[a] = a === 'wall' ? actPow(c,'wall') : A.dur;
+  if (a === 'brood'){ let k = 0; const mx = actPow(c,'brood'); while (c.queue.length && k < mx && c.ants.length < capOf(c)){ hatchOne(c); k++; } if (c.isPlayer) toast(k ? k+' Ameisen schlüpfen sofort!' : 'Keine Brut in der Warteschlange.', k ? 'good' : ''); if (!k) c.cd[a] = 5; }
+  else if (a === 'feast'){ const f = Math.round(storeCap(c)*actPow(c,'feast')); addFood(c,f); if (c.isPlayer){ toast('Erntefest: +'+f+' Futter','good'); fxText(c.x, c.y-46, '+'+f, '#f2d36b'); } }
+  else if (a === 'heal'){ for (const a2 of c.ants) a2.hp = a2.maxHp; c.hp = Math.min(c.maxHp, c.hp+c.maxHp*actPow(c,'heal')); if (c.isPlayer) toast('Heilpheromon: Das Volk ist geheilt.','good'); }
+  else if (a === 'wall'){ c.hp = Math.min(c.maxHp, c.hp+c.maxHp*.25); if (c.isPlayer) toast('Erdwall! Der Bau ist für '+actPow(c,'wall')+' Sekunden unverwundbar.','good'); }
+  else if (a === 'scout'){ let n = 0; for (const s2 of c.ants) if (s2.type === 'scout'){ reveal(s2.x, s2.y, 14); n++; } if (c.isPlayer) toast(n ? 'Späherblick: '+n+' Späherinnen erkunden das Land.' : 'Späherblick: Du hast keine Späherinnen.', n ? 'good' : ''); if (!n) c.cd[a] = 5; }
   else if (c.isPlayer) toast(A.n+' aktiv!','good');
   if (c.isPlayer){ sfx('thud', .35); fxRing && fxRing(c.x, c.y, A.c); }
   return true;
@@ -137,3 +168,6 @@ function upgradeChamber(c,i){
   const cost = upgCost(c,ch); if (c.food < cost) return false;
   c.food -= cost; ch.upg = true; ch.prog = 0; c.digSlot = i; return true;
 }
+// Kasten-Wirkungen: Faktor bzw. Zuschlag für eine Kaste (fehlt etwas, gilt 1 bzw. 0)
+const CM = (c,t,k) => (c.cm && c.cm[t] && c.cm[t][k]) ?? 1;
+const CA = (c,t,k) => (c.ca && c.ca[t] && c.ca[t][k]) || 0;
