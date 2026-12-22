@@ -1,6 +1,6 @@
 {
- "erzeugt": "2026-12-21T15:53:12Z",
- "anzahl": 10,
+ "erzeugt": "2026-12-22T00:52:27Z",
+ "anzahl": 12,
  "nur_ausland": 0,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
@@ -8,8 +8,82 @@
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
+   "titel": "Germany's Baltic Sea still holds tonnes of World War II ammunition, study finds",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/science/archaeology/more-than-60000-tonnes-of-world-war-ii-ammunition-were-dumped-in-germanys-baltic-waters-after-1945-scientists-detected-explosive-chemicals-in-the-sea-even-before-a-major-cleanup-programme-began/articleshow/136917106.cms",
+   "sprache": "en",
+   "zeit": "2026-12-22T02:48:00+05:30",
+   "ausland_quellen": 1,
+   "laender": [
+    "Indien"
+   ],
+   "laender_einig": [
+    "Indien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Times of India (Indien): Germany's Baltic Sea still holds tonnes of World War II ammunition, study finds"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Times of India",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Germany's Baltic Sea still holds tonnes of World War II ammunition, study finds",
+     "link": "https://timesofindia.indiatimes.com/science/archaeology/more-than-60000-tonnes-of-world-war-ii-ammunition-were-dumped-in-germanys-baltic-waters-after-1945-scientists-detected-explosive-chemicals-in-the-sea-even-before-a-major-cleanup-programme-began/articleshow/136917106.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Sydney Roosters captain James Tedesco signs contract extension",
+   "kurz": "Sydney Roosters captain James Tedesco has signalled his intent to play on until at least age 35, signing a one-year contract extension. The post Sydney…",
+   "link": "https://www.postcourier.com.pg/sydney-roosters-captain-james-tedesco-signs-contract-extension/",
+   "sprache": "en",
+   "zeit": "2026-12-22T00:44:41Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Papua-Neuguinea"
+   ],
+   "laender_einig": [
+    "Papua-Neuguinea"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Post-Courier (Papua-Neuguinea): Sydney Roosters captain James Tedesco signs contract extension"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Post-Courier",
+     "land": "Papua-Neuguinea",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Sydney Roosters captain James Tedesco signs contract extension",
+     "link": "https://www.postcourier.com.pg/sydney-roosters-captain-james-tedesco-signs-contract-extension/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Bericht: Unternehmen aus den Emiraten plant Rechenzentrum in Berlin",
-   "kurz": "Investitionen von 2,4 Milliarden Euro vorgesehen. Das Rechenzentrum hätte in der ersten Ausbaustufe eine Kapazität von 240 Megawatt",
+   "kurz": "Investitionen von 2,4 Milliarden Euro sind vorgesehen. Das Rechenzentrum hätte in der ersten Ausbaustufe eine Kapazität von 240 Megawatt",
    "link": "https://www.derstandard.at/story/3000000355398/bericht-unternehmen-aus-den-emiraten-plant-rechenzentrum-in-berlin?ref=rss",
    "sprache": "de",
    "zeit": "2026-12-21T13:17:33Z",
@@ -39,6 +113,43 @@
      "beteiligt": false,
      "titel": "Bericht: Unternehmen aus den Emiraten plant Rechenzentrum in Berlin",
      "link": "https://www.derstandard.at/story/3000000355398/bericht-unternehmen-aus-den-emiraten-plant-rechenzentrum-in-berlin?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Zalando scheitert mit Beschwerde gegen Paketsteuer vor VfGH",
+   "kurz": "Der Berliner Online-Versandhändler hatte einen Antrag auf Aufhebung des Gesetzes eingebracht, mit dem seit Oktober eine Steuer pro Paket in Höhe von zwei Euro…",
+   "link": "https://www.derstandard.at/story/3000000355351/zalando-scheitert-mit-beschwerde-gegen-paketsteuer-vor-vfgh?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-21T11:40:06Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Zalando scheitert mit Beschwerde gegen Paketsteuer vor VfGH"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Zalando scheitert mit Beschwerde gegen Paketsteuer vor VfGH",
+     "link": "https://www.derstandard.at/story/3000000355351/zalando-scheitert-mit-beschwerde-gegen-paketsteuer-vor-vfgh?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
@@ -151,43 +262,6 @@
      "titel": "Modest memoir by the reserved 'Mr. Merkel' becomes instant bestseller in Germany",
      "link": "https://www.lemonde.fr/en/international/article/2026/12/21/modest-memoir-written-by-angela-merkel-s-husband-becomes-instant-bestseller-in-germany_6809233_4.html",
      "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Autorin Sabrina Myriam Mohamed: \"Als Kind dachte ich, Jesus wurde in Deutschland geboren\"",
-   "kurz": "Wie erlebt ein Kind aus einer Familie mit unterschiedlichen religiös-kulturellen Wurzeln Weihnachten? Unsere Autorin gibt augenzwinkernde Einblicke",
-   "link": "https://www.derstandard.at/story/3000000354239/autorin-sabrina-myriam-mohamed-als-kind-dachte-ich-jesus-wurde-in-deutschland-geboren?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-20T10:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Autorin Sabrina Myriam Mohamed: \"Als Kind dachte ich, Jesus wurde in Deutschland geboren\""
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Autorin Sabrina Myriam Mohamed: \"Als Kind dachte ich, Jesus wurde in Deutschland geboren\"",
-     "link": "https://www.derstandard.at/story/3000000354239/autorin-sabrina-myriam-mohamed-als-kind-dachte-ich-jesus-wurde-in-deutschland-geboren?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -308,7 +382,7 @@
    "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
    "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
    "sprache": "de",
-   "zeit": "2026-12-21T10:44:29Z",
+   "zeit": "2026-12-21T16:06:15Z",
    "ausland_quellen": 1,
    "laender": [
     "Schweiz"
@@ -380,15 +454,6 @@
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Mecklemburgo-Pomerania Occidental": {
-   "keine_treffer": true
-  },
-  "Pomerania Occidental": {
-   "keine_treffer": true
-  },
-  "Milliarden Euro": {
-   "keine_treffer": true
-  },
   "Ihr Motiv": {
    "keine_treffer": true
   },
@@ -1646,6 +1711,15 @@
    "wikidata": "https://www.wikidata.org/wiki/Q49235",
    "beschreibung": "German racing driver",
    "verbindungen": []
+  },
+  "Baltic Sea": {
+   "keine_treffer": true
+  },
+  "Sydney Roosters": {
+   "keine_treffer": true
+  },
+  "James Tedesco": {
+   "keine_treffer": true
   }
  }
 }
