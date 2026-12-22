@@ -200,3 +200,45 @@ body{font-size:15px;font-weight:500;}
 .go{letter-spacing:.02em;}
 .menu h1{letter-spacing:0;text-shadow:0 5px 0 #5a2f0e;}
 .sp[aria-pressed="true"],.lv[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--amber),0 4px 0 rgba(0,0,0,.45);}
+
+/* ---------- Fortschritt: Stufe, Talente, Fähigkeiten ---------- */
+.lvstat{background:none;border:0;padding:0;margin-right:12px;color:inherit;text-align:left;cursor:pointer;position:relative;font:inherit;}
+.lvstat small{color:#f2d36b !important;font-weight:700;}
+.xbar{width:86px;height:7px;border-radius:4px;background:#2b2015;overflow:hidden;margin-top:4px;border:1px solid #4b3a28;}
+.xbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9861c,#f2d36b);transition:width .3s;}
+.tpdot{position:absolute;right:-12px;top:-2px;min-width:16px;height:16px;border-radius:8px;background:#e0573f;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 3px;box-shadow:0 0 0 2px var(--panel);animation:pulse 1.4s infinite;}
+@keyframes pulse{50%{transform:scale(1.15);}}
+#btnTal.has{border-color:#f2d36b;box-shadow:inset 0 0 0 1px #f2d36b;}
+.trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:10px 0 14px;}
+.tree{border:1px solid var(--line);border-radius:14px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.15));}
+.tree h3{margin:0 0 2px;font-family:var(--f-display);font-size:18px;display:flex;justify-content:space-between;align-items:baseline;}
+.tree h3 span{font-size:12px;color:var(--muted);font-weight:500;}
+.tree .td{font-size:12px;color:var(--muted);margin:0 0 8px;}
+.tier{display:flex;gap:8px;margin-bottom:8px;position:relative;}
+.tier .req{position:absolute;right:4px;top:-1px;font-size:10px;color:var(--muted);}
+.tal{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);text-align:left;color:var(--text);font:inherit;display:flex;flex-direction:column;gap:3px;cursor:pointer;}
+.tal b{font-size:13.5px;font-family:var(--f-display);}
+.tal small{font-size:11.5px;color:var(--muted);line-height:1.3;}
+.tal .pips{display:flex;gap:3px;margin-top:2px;}
+.tal .pips i{width:14px;height:5px;border-radius:3px;background:#3a2c1f;}
+.tal .pips i.on{background:var(--tc);}
+.tal.tact{border-style:dashed;}
+.tal.tact b::after{content:" · Aktiv";font-size:10px;color:var(--tc);letter-spacing:.04em;}
+.tal.can{border-color:var(--tc);box-shadow:0 0 0 1px var(--tc),0 0 14px -4px var(--tc);}
+.tal.locked{opacity:.45;cursor:default;}
+.tal.max{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 22%,var(--card)),var(--card));border-color:var(--tc);}
+#abil{position:absolute;right:12px;bottom:40px;display:flex;flex-direction:column;gap:8px;z-index:5;}
+.ab{width:54px;height:54px;border-radius:50%;border:3px solid var(--ac);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ac) 55%,#2a1d12),#1c140d 75%);color:#fff;font:700 10.5px/1.05 var(--f-display);position:relative;padding:0;box-shadow:0 4px 0 rgba(0,0,0,.45);cursor:pointer;overflow:hidden;}
+.ab span{position:relative;z-index:2;display:block;padding:0 3px;text-shadow:0 1px 2px #000;}
+.ab kbd{position:absolute;z-index:2;right:6px;bottom:3px;font-size:9px;opacity:.7;font-family:var(--f-body);}
+.ab::before{content:"";position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,.72) var(--cd,0%), transparent 0);z-index:1;}
+.ab.on{box-shadow:0 0 0 3px #fff3,0 0 18px var(--ac);animation:pulse 1s infinite;}
+.ab:disabled{cursor:default;}
+#lvup{position:absolute;left:50%;top:22%;transform:translate(-50%,0);text-align:center;pointer-events:none;z-index:15;animation:lvup 2.6s ease-out forwards;}
+#lvup b{display:block;font:700 clamp(36px,7vw,64px)/1 var(--f-display);color:#f2d36b;text-shadow:0 5px 0 #6b3d0c,0 0 30px rgba(242,211,107,.6);}
+#lvup small{display:block;margin-top:6px;font:600 17px var(--f-display);color:#fff;text-shadow:0 2px 0 #000;}
+@keyframes lvup{0%{opacity:0;transform:translate(-50%,20px) scale(.6);}15%{opacity:1;transform:translate(-50%,0) scale(1.08);}25%{transform:translate(-50%,0) scale(1);}80%{opacity:1;}100%{opacity:0;transform:translate(-50%,-14px);}}
+.up .lvl{font-size:12px;color:#f2d36b;font-weight:700;}
+.up .perk{color:#8fd16a;}
+.up .perk.off{color:var(--muted);}
+@media (max-width:700px){ #abil{right:8px;bottom:36px;gap:6px;} .ab{width:46px;height:46px;font-size:9.5px;} .xbar{width:60px;} }

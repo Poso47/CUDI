@@ -3,6 +3,8 @@ const ACH = [
   ['sammler',  'Vorratsmeister', '1000 Futter in einem Spiel gesammelt'],
   ['volk',     'Großes Volk',    '60 Ameisen gleichzeitig'],
   ['kammern',  'Baumeisterin',   '6 Kammern im Bau'],
+  ['stufe10',  'Aufstrebendes Reich', 'Volk-Stufe 10 erreicht'],
+  ['meister',  'Meisterbaumeisterin', 'Eine Kammer auf Stufe 5 ausgebaut'],
   ['spinne',   'Spinnenjägerin', 'Eine Wolfsspinne erlegt'],
   ['veteran',  'Veteranin ★★',   'Eine Soldatin mit 8 Siegen'],
   ['ausweich', 'Flink wie der Wind', 'Einem Schuh ohne Verluste ausgewichen'],
@@ -25,6 +27,8 @@ function achCheck(){
   if (c.st.gathered >= 1000) achGive('sammler');
   if (c.ants.length >= 60) achGive('volk');
   if (c.chambers.filter(ch => ch && ch.done).length >= 6) achGive('kammern');
+  if (c.lv >= 10) achGive('stufe10');
+  if (c.chambers.some(ch => ch && ch.done && (ch.lvl||1) >= 5)) achGive('meister');
   if (g.spiderKills > 0) achGive('spinne');
   if (c.ants.some(a => a.rk >= 2)) achGive('veteran');
   if (g.stat.events > 0) achGive('ausweich');

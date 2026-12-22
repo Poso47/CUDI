@@ -65,7 +65,7 @@ function hit(att,e,dmg){
   e.hp -= dmg*(1+.25*(att.rk||0));
   if ((G.steps+(e.x|0))%3 === 0) fxHit(e.x,e.y,'#fff1c9');
   if (e.hp <= 0 && !e.dead){
-    e.dead = true; att.c.st.kills++; e.c.st.lost++;
+    e.dead = true; att.c.st.kills++; e.c.st.lost++; gainXp(att.c, XP.kill);
     if (e.carry) dropCrumb(e.x,e.y,e.carry);
     fxDeath(e.x,e.y,e.c.color,e.c.spKey,e.type);
     if (att.type === 'soldier'){
@@ -154,6 +154,7 @@ function step(dt){
   if (g.spiders.some(s => s.hp <= 0)){
     for (const s of g.spiders) if (s.hp <= 0){
       makeFood(s.x,s.y,'carcass',s.kind === 'beetle' ? 380 : s.kind === 'pit' ? 160 : 240);
+      if (s.lastBy) gainXp(s.lastBy, XP.beast);
       if (s.lastBy && s.lastBy.isPlayer){ if (!s.kind) g.spiderKills++; else g.bugKills = (g.bugKills||0)+1; sfx('thud', .5); }
       toast(s.kind === 'beetle' ? 'Der Laufkäfer ist erlegt – ein riesiger Vorrat.' : s.kind === 'pit' ? 'Der Ameisenlöwe ist besiegt. Die Falle ist entschärft.' : 'Die Spinne ist erlegt. Ihr Kadaver ist ein Festmahl.','good');
     }
@@ -197,6 +198,7 @@ function goalInfo(){
     let cur = 0, tgt = goal.v || 1, label = '', time = false;
     switch (goal.k){
       case 'gather':   cur = c.st.gathered; label = 'Futter sammeln'; break;
+      case 'level': cur = c.lv; label = 'Volk-Stufe'; break;
       case 'chambers': cur = c.chambers.filter((ch,j) => ch && ch.done && j > 0).length; label = 'Kammern im Bau'; break;
       case 'pop':      cur = c.ants.length; label = 'Ameisen im Volk'; break;
       case 'spider':   cur = g.spiderKills; label = 'Wolfsspinne erlegen'; break;
@@ -220,7 +222,7 @@ function colonyStep(c,dt){
   if (c.queue.length){
     c.hatchT += dt;
     if (c.hatchT >= hatchTime(c,c.queue[0]) && c.ants.length < capOf(c)){
-      spawnAnt(c, c.queue.shift()); c.hatchT = 0; c.st.born++;
+      hatchOne(c); c.hatchT = 0;
     }
   }
   if (c.ants.length < 6 && c.queue.length === 0 && c.food < costOf(c,'worker')){
@@ -234,10 +236,12 @@ function colonyStep(c,dt){
   if (c.digSlot >= 0){
     const ch = c.chambers[c.digSlot];
     ch.prog += dt*(1+Math.min(n.worker,20)*.12);
-    if (ch.prog >= CHAMBERS[ch.type].work){
-      ch.done = true; c.digSlot = -1;
-      if (ch.type === 'guard'){ c.maxHp = nestMax(c); c.hp = Math.min(c.maxHp, c.hp+400); }
-      if (c.isPlayer) toast(CHAMBERS[ch.type].n+' fertig gegraben.','good');
+    if (ch.prog >= (ch.upg ? upgWork(ch) : CHAMBERS[ch.type].work)){
+      const was = c.maxHp; c.digSlot = -1;
+      if (ch.upg){ ch.upg = false; ch.prog = 0; ch.lvl = chLvl(ch)+1; gainXp(c, XP.upgrade);
+        if (c.isPlayer){ toast(CHAMBERS[ch.type].n+' auf Stufe '+ch.lvl+' ausgebaut.','good'); if (ch.lvl === 3 || ch.lvl === 5) toast('Neuer Bonus: '+PERKS[ch.type][ch.lvl === 5 ? 1 : 0],'good'); } }
+      else { ch.done = true; gainXp(c, XP.chamber); if (c.isPlayer) toast(CHAMBERS[ch.type].n+' fertig gegraben.','good'); }
+      refreshMods(c); c.maxHp = nestMax(c); if (c.maxHp > was) c.hp = Math.min(c.maxHp, c.hp+(c.maxHp-was));
     }
   }
   const fg = chCount(c,'fungus');
@@ -256,6 +260,7 @@ function colonyStep(c,dt){
   }
   if (c.food > storeCap(c)) c.food = storeCap(c);
   if (g.t - c.lastHit > 8) c.hp = Math.min(c.maxHp, c.hp+3*dt);
+  rpgStep(c,dt);
   if (c.ai){ c.aiT -= dt; if (c.aiT <= 0){ c.aiT = 1; aiThink(c); } }
 }
 
@@ -315,7 +320,7 @@ function deliver(a){
   if (a.carry){
     let amt = a.carry*(a.ck === 'leaf' ? M(c,'leaf') : a.ck === 'aphid' ? M(c,'aphid') : 1);
     if (c.ai && !g.demo) amt *= c.lvl;
-    addFood(c,amt); c.st.gathered += amt; a.carry = 0; a.ck = null;
+    addFood(c,amt); c.st.gathered += amt; gainXp(c, amt*XP.food); a.carry = 0; a.ck = null;
   }
   a.state = 0; a.str = 1; a.a += Math.PI;
 }
@@ -384,7 +389,7 @@ function soldierAI(a,dmg){
     if (d < NEST_R+10){
       steerTo(a,o.x,o.y,.3); wander(a,.6);
       if (a.cd <= 0){
-        o.hp -= dmg*.4*TUNE.nestDmg; o.lastHit = g.t; a.cd = .6;
+        if (!(o.buff && o.buff.wall > 0)) o.hp -= dmg*.4*TUNE.nestDmg; o.lastHit = g.t; a.cd = .6;
         if (o.isPlayer && g.t-g.lastWarn > 12){ g.lastWarn = g.t; toast(c.name+' greifen deinen Bau an!','danger'); }
       }
       return;

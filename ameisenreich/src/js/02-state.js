@@ -1,9 +1,10 @@
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const rnd = Math.random;
-const M = (c,k) => (c.sp.mod[k] ?? 1)*((c.qn && c.qn.mod[k]) ?? 1)*(k === 'spd' && G && c.sp.home === G.biome ? 1.1 : 1);
-const carryAdd = c => (c.sp.mod.carry || 0) + ((c.qn && c.qn.mod.carry) || 0);
+const M = (c,k) => (c.sp.mod[k] ?? 1)*((c.qn && c.qn.mod[k]) ?? 1)*((c.tm && c.tm[k]) ?? 1)*(k === 'spd' && G && c.sp.home === G.biome ? 1.1 : 1)
+  *(c.buff ? (k === 'dmg' && c.buff.war > 0 ? 1.6 : k === 'spd' && c.buff.rush > 0 ? 1.5 : 1) : 1);
+const carryAdd = c => (c.sp.mod.carry || 0) + ((c.qn && c.qn.mod.carry) || 0) + ((c.ta && c.ta.carry) || 0);
 const costOf = (c,t) => t === 'worker' ? (c.sp.mod.wcost ?? 10) : TYPES[t].cost;
-const chCount = (c,type) => { let n = 0; for (const ch of c.chambers) if (ch && ch.done && ch.type === type) n++; return n; };
+const chCount = (c,type) => { let n = 0; for (const ch of c.chambers) if (ch && ch.done && ch.type === type) n += ch.lvl || 1; return n; };   // Ausbaustufen zählen mit
 const capOf = c => Math.round((40 + 30*chCount(c,'brood') + 20*c.up.brood)*M(c,'cap'));
 const storeCap = c => Math.round((150 + 250*chCount(c,'store'))*M(c,'store'));
 const nestMax = c => Math.round((1000 + 400*chCount(c,'guard'))*M(c,'qhp'));
@@ -12,7 +13,7 @@ const chamberCost = (c,type) => Math.round(CHAMBERS[type].cost*(1+.25*(c.chamber
 const slotOpen = (c,i) => !c.chambers[i] && (SLOTS[i].p < 0 || (c.chambers[SLOTS[i].p] && c.chambers[SLOTS[i].p].done));
 function season(){ const g = G; if (!g || !g.seasons) return NEUTRAL; return SEASONS[Math.floor(g.t/SEASON_LEN)%4]; }
 function hatchTime(c,t){
-  let h = TYPES[t].time*(1-.15*c.up.brood)*M(c,'hatch')/season().hatch/(1+.15*chCount(c,'brood'));
+  let h = TYPES[t].time*(1-.15*c.up.brood)*M(c,'hatch')/season().hatch/(1+.15*chCount(c,'brood'))/(1+.06*(chMaxLvl(c,'queen')-1));
   if (t === 'soldier' && chCount(c,'guard')) h *= .75;
   return h*TUNE.hatch;
 }
@@ -159,6 +160,7 @@ function makeColony(i,x,y,o){
   c.chambers[0] = {type:'queen', done:true, prog:0};
   c.chambers[1] = {type:'store', done:true, prog:0};
   c.chambers[3] = {type:'brood', done:true, prog:0};
+  rpgInit(c);
   c.hp = c.maxHp = nestMax(c);
   return c;
 }
@@ -198,7 +200,7 @@ function serialize(){
     foods:g.foods.map(f => ({x:r1(f.x),y:r1(f.y),kind:f.kind,amount:r1(f.amount),max:f.max,regen:f.regen,seed:f.seed,r:r1(f.r)})),
     spiders:g.spiders.map(s => ({kind:s.kind,x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0})), nextBeetle:g.nextBeetle,
     colonies:g.colonies.map(c => ({food:r1(c.food), hp:r1(c.hp), maxHp:c.maxHp, lastHit:c.lastHit, queue:c.queue, hatchT:c.hatchT,
-      up:c.up, alive:c.alive, auto:c.auto, st:c.st, chambers:c.chambers, digSlot:c.digSlot,
+      up:c.up, alive:c.alive, auto:c.auto, st:c.st, chambers:c.chambers, digSlot:c.digSlot, xp:r1(c.xp), lv:c.lv, tp:c.tp, tal:c.tal, cd:c.cd, buff:c.buff,
       rally:c.rally ? {x:r1(c.rally.x), y:r1(c.rally.y), col:c.rally.col ? c.rally.col.id : -1} : null,
       ants:c.ants.map(a => [TYPE_IDX.indexOf(a.type), r1(a.x), r1(a.y), Math.round(a.a*100)/100, r1(a.hp), r1(a.maxHp), a.carry, a.ck, a.state, Math.round(a.age), Math.round(a.life), a.k||0])}))};
 }
@@ -212,7 +214,9 @@ function restoreState(d){
   d.colonies.forEach((s,i) => {
     const c = g.colonies[i];
     Object.assign(c, {food:s.food, hp:s.hp, maxHp:s.maxHp, lastHit:s.lastHit, queue:s.queue, hatchT:s.hatchT,
-      up:s.up, alive:s.alive, auto:s.auto, st:s.st, chambers:s.chambers, digSlot:s.digSlot});
+      up:s.up, alive:s.alive, auto:s.auto, st:s.st, chambers:s.chambers, digSlot:s.digSlot,
+      xp:s.xp||0, lv:s.lv||1, tp:s.tp||0, tal:s.tal||{}, cd:s.cd||{}, buff:s.buff||{}});
+    refreshMods(c);
     c.rally = s.rally ? {x:s.rally.x, y:s.rally.y, col:s.rally.col >= 0 ? g.colonies[s.rally.col] : null} : null;
     c.ants = s.ants.map(r => ({c, type:TYPE_IDX[r[0]], x:r[1], y:r[2], a:r[3], hp:r[4], maxHp:r[5], carry:r[6], ck:r[7],
       state:r[8], str:.6, age:r[9], life:r[10], cd:0, dead:false, ph:rnd()*6, k:r[11]||0, rk:(r[11]||0) >= 8 ? 2 : (r[11]||0) >= 3 ? 1 : 0}));

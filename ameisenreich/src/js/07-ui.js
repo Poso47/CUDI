@@ -28,6 +28,7 @@ function updateHud(force){
     const html = goalInfo().map(s => `<li class="${s.done?'done':''}"><span>${s.done?'✓ ':''}${s.label}</span><span>${s.time ? fmtT(s.cur)+' / '+fmtT(s.tgt) : Math.floor(s.cur)+' / '+s.tgt}</span></li>`).join('');
     if ($('goalsList').innerHTML !== html) $('goalsList').innerHTML = html;
   }
+  rpgHud();
   if (modal === 'sheet' || force) renderUps();
   if (modal === 'csheet') renderChamberSheet();
 }
@@ -63,14 +64,25 @@ function renderChamberSheet(){
   } else {
     const d = CHAMBERS[ch.type];
     title = d.n;
+    const L = chLvl(ch);
+    title = d.n+' · Stufe '+L;
     if (!ch.done){
       sub = 'Wird gegraben: '+Math.floor(ch.prog/d.work*100)+' %. Abbrechen erstattet die Hälfte der Kosten.';
       html = `<div class="up"><p>${d.d}</p><button class="danger-btn" data-fill>Graben abbrechen</button></div>`;
     } else {
-      sub = d.d;
-      const locked = SLOTS.some((s,j) => s.p === cSel && c.chambers[j]);
-      html = ch.type === 'queen' ? '' : `<div class="up"><p>${locked ? 'Diese Kammer verbindet tiefere Kammern und kann nicht zugeschüttet werden.' : 'Zuschütten macht den Platz wieder frei. Es gibt keine Erstattung.'}</p>
+      sub = d.d+(L > 1 ? ' Jede Ausbaustufe zählt wie eine weitere Kammer dieser Art.' : '');
+      const perks = PERKS[ch.type] || [];
+      const pk = perks.map((p,k) => `<p class="perk ${L >= (k ? 5 : 3) ? '' : 'off'}">${L >= (k ? 5 : 3) ? '✓' : 'Ab Stufe '+(k ? 5 : 3)+':'} ${p}</p>`).join('');
+      let up;
+      if (ch.upg) up = `<p class="lvl">Wird auf Stufe ${L+1} ausgebaut: ${Math.floor(ch.prog/upgWork(ch)*100)} %</p><button class="danger-btn" data-cancelup>Ausbau abbrechen</button>`;
+      else if (L >= CH_MAX) up = `<p class="lvl">Höchste Stufe erreicht.</p>`;
+      else { const cost = upgCost(c,ch); up = `<p class="lvl">Stufe ${L} → ${L+1}</p><button data-upg ${c.digSlot>=0||c.food<cost?'disabled':''}>${c.digSlot>=0 ? 'Arbeiterinnen graben gerade' : 'Ausbauen · '+cost+' Futter'}</button>`; }
+      html = `<div class="up"><h3>Ausbau</h3>${pk || '<p>Mehr Wirkung je Stufe.</p>'}${up}</div>`;
+      if (ch.type !== 'queen' && !ch.upg){
+        const locked = SLOTS.some((s,j) => s.p === cSel && c.chambers[j]);
+        html += `<div class="up"><h3>Zuschütten</h3><p>${locked ? 'Diese Kammer verbindet tiefere Kammern und kann nicht zugeschüttet werden.' : 'Macht den Platz wieder frei. Es gibt kein Futter zurück.'}</p>
         <button class="danger-btn" data-fill ${locked?'disabled':''}>Zuschütten</button></div>`;
+      }
     }
   }
   $('cTitle').textContent = title; $('cSub').textContent = sub;
@@ -80,7 +92,9 @@ $('cBody').addEventListener('click', e => {
   const c = G.colonies[0];
   const dig = e.target.closest('button[data-dig]');
   if (dig){ if (startDig(c, cSel, dig.dataset.dig)){ toast(CHAMBERS[dig.dataset.dig].n+' wird gegraben.'); closeModal(); } return; }
-  if (e.target.closest('button[data-fill]')){ if (fillChamber(c, cSel)) closeModal(); }
+  if (e.target.closest('button[data-fill]')){ if (fillChamber(c, cSel)) closeModal(); return; }
+  if (e.target.closest('button[data-upg]')){ if (upgradeChamber(c, cSel)){ toast(CHAMBERS[c.chambers[cSel].type].n+' wird ausgebaut.'); closeModal(); } return; }
+  if (e.target.closest('button[data-cancelup]')){ const ch = c.chambers[cSel]; ch.upg = false; ch.prog = 0; c.digSlot = -1; c.food = Math.min(storeCap(c), c.food+Math.round(upgCost(c,ch)*.5)); renderChamberSheet(); }
 });
 function toast(msg,kind){
   if (!G || G.demo) return;
@@ -95,7 +109,7 @@ const HINTS = {
   trail:'Zeichne eine Duftspur vom Bau zum Futter. Suchende Arbeiterinnen folgen ihr.',
   erase:'Wische über Spuren, um sie zu löschen. Das trifft auch die Spuren der Rivalen.',
   flag:'Tippe, um die Kampffahne zu setzen. Tippe auf deinen Bau, um die Soldatinnen zurückzurufen.',
-  under:'Tippe auf eine freie Stelle (+), um eine Kammer zu graben, oder auf eine Kammer für Details.',
+  under:'Tippe auf eine freie Stelle (+), um eine Kammer zu graben, oder auf eine Kammer, um sie bis Stufe 5 auszubauen.',
 };
 function setTool(t){
   tool = t;
@@ -221,7 +235,7 @@ function bindSeg(id,key){
 }
 bindSeg('optDiff','diff'); bindSeg('optSize','size'); bindSeg('optSeasons','seasons'); bindSeg('modeTabs','mode');
 function applyGfx(){ TOON = {}; for (const k in SPR) delete SPR[k]; SPIDER = null; BEETLE = null; underKey = null; resize(); if (G){ for (const c of G.colonies) c.spr = null; G.bgKey = -1; } }
-const GOAL_TXT = {gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:() => 'Alle rivalen Königinnen besiegen', survive:() => 'Ein ganzes Jahr überstehen', bugs:g => g.v+' Käfer oder Ameisenlöwen erlegen', kills:g => g.v+' feindliche Ameisen besiegen', stock:g => g.v+' Futter auf Vorrat haben', research:g => g.v+' Forschungsstufen erreichen'};
+const GOAL_TXT = {level:g => 'Volk-Stufe '+g.v+' erreichen', gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:() => 'Alle rivalen Königinnen besiegen', survive:() => 'Ein ganzes Jahr überstehen', bugs:g => g.v+' Käfer oder Ameisenlöwen erlegen', kills:g => g.v+' feindliche Ameisen besiegen', stock:g => g.v+' Futter auf Vorrat haben', research:g => g.v+' Forschungsstufen erreichen'};
 function syncMenu(){
   renderAch();
   for (const [id,key] of [['optDiff','diff'],['optSize','size'],['optSeasons','seasons'],['modeTabs','mode']])

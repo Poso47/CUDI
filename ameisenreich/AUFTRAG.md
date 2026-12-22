@@ -67,3 +67,13 @@ Spiel, kein Nachbau.
 - Boden weicher gestuft (Unschärfe 2,2 px, 10 Farbstufen).
 - Ameisen (`pixelAnt`) in 2,4-facher Dichte gezeichnet → runde Kanten.
 - Schrift Fredoka (rund, OFL, eingebettet), UI mit runden Ecken und weichem Bodenschatten.
+
+### v7: Fortschrittssystem (Wunsch: „Level-System, Fähigkeiten, Verbesserungen – RPG-Gefühl")
+Selbst-Auftrag: Gib dem Spiel echten Charakter-Fortschritt wie in einem Rollenspiel, ohne die Simulation umzubauen. Alles läuft über `M(c,k)` (Faktoren) und `c.buff` (Zeitwirkungen), damit neue Talente nur Daten sind.
+- Modul `src/js/04c-rpg.js` (Logik + Daten) und `src/js/07c-rpg-ui.js` (Oberfläche).
+- **Volk-Stufe 1–30**: Erfahrung `XP` für Futter (0,6/Futter), Brut (4), Kill (8), Tier erlegt (80), Kammer (60), Ausbau (40). Kurve `xpNeed(l) = 40·l^1,35`. Debug-Regler „Erfahrung (×)“ und „Stufen-Kosten (×)“.
+- **Talentbaum**: `TALENTS` (18), 3 Zweige `TREES`, Stufen 1–4 brauchen 0/2/5/8 Punkte im Zweig. Neues Talent = ein Eintrag mit `mod` (multiplikativ je Rang) oder `add`.
+- **Aktive Fähigkeiten** `ACTS` (Tasten 4–9): Kriegsruf, Duftsturm, Brutschub, Erdwall, Erntefest, Heilpheromon.
+- **Kammer-Ausbau** bis Stufe 5 (`upgradeChamber`, `chLvl`), `chCount` zählt Stufen. Sonderboni `PERKS` ab Stufe 3/5 (Königliches Gelee, Zwillinge, Vorratspflege, Sporenregen, Gegenwehr).
+- KI-Völker steigen ebenfalls auf und lernen zufällige passive Talente.
+- Neue Ziele `level`, Erfolge „Aufstrebendes Reich“ und „Meisterbaumeisterin“, Cheats für Stufe/Punkte/Abklingzeit.

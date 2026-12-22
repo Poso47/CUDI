@@ -124,7 +124,7 @@ function renderUnder(){
     ['Volk', c.ants.length+' / '+capOf(c)],
     ['Lager', Math.floor(c.food)+' / '+storeCap(c)],
     ['Pilzgärten', chCount(c,'fungus') ? '+'+fmt(chCount(c,'fungus')*.35*M(c,'fungus'))+' /s' : 'keine'],
-    ['Graben', c.digSlot >= 0 ? CHAMBERS[c.chambers[c.digSlot].type].n+' '+Math.floor(c.chambers[c.digSlot].prog/CHAMBERS[c.chambers[c.digSlot].type].work*100)+' %' : 'frei'],
+    ['Graben', c.digSlot >= 0 ? CHAMBERS[c.chambers[c.digSlot].type].n+(c.chambers[c.digSlot].upg ? ' → St. '+(chLvl(c.chambers[c.digSlot])+1) : '')+' '+Math.floor(c.chambers[c.digSlot].prog/(c.chambers[c.digSlot].upg ? upgWork(c.chambers[c.digSlot]) : CHAMBERS[c.chambers[c.digSlot].type].work)*100)+' %' : 'frei'],
   ];
   if (S.winter) lines.push(['Winterbedarf', '−'+fmt(c.ants.length*.015*M(c,'winter'))+' /s']);
   if (VW < 700) return;
@@ -188,7 +188,11 @@ function drawChamber(L,p,ch,c,i,tt){
     }
   }
   ctx.restore();
-  const label = ch.done ? def.n : def.n+' · '+Math.floor(prog*100)+' %';
+  const lv = chLvl(ch), label = !ch.done ? def.n+' · '+Math.floor(prog*100)+' %' : ch.upg ? def.n+' → St. '+(lv+1)+' · '+Math.floor(Math.min(1,ch.prog/upgWork(ch))*100)+' %' : def.n;
+  if (ch.done){   // Stufen-Sterne über der Kammer
+    const n = lv, w = 11, x0 = p.x-(n-1)*w/2;
+    for (let k=0;k<n;k++){ const sx = x0+k*w, sy = p.y-ry-9; ctx.fillStyle = '#2a1a0a'; star(sx,sy+1.2,5.6); ctx.fillStyle = lv >= 5 ? '#ffe27a' : lv >= 3 ? '#f2b84b' : '#d9a24a'; star(sx,sy,5); }
+  }
   ctx.font = '700 12.5px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillText(label, p.x+1, p.y+ry+7);
   ctx.fillStyle = ch.done ? '#f3e7d3' : '#efa63c'; ctx.fillText(label, p.x, p.y+ry+6);
@@ -202,3 +206,4 @@ function underTap(sx,sy){
 }
 
 // ---------- HUD ----------
+function star(x,y,r){ ctx.beginPath(); for (let k=0;k<10;k++){ const a = -Math.PI/2+k*Math.PI/5, rr = k%2 ? r*.45 : r; ctx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); } ctx.closePath(); ctx.fill(); }

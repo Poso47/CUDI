@@ -3,13 +3,13 @@
 // Balance-Regler: im Debug-Fenster (F2) live änderbar. Neue Werte hier eintragen.
 const TUNE_DEF = {
   antSpeed: 1, hatch: 1, foodRate: 1, winterCost: 1, nestDmg: 1,
-  spiderHp: 320, spiderBite: 30, beetleHp: 520, pitHp: 240, aiAggro: 1, aiGrace: 1, eventRate: 1,
+  spiderHp: 320, spiderBite: 30, beetleHp: 520, pitHp: 240, aiAggro: 1, aiGrace: 1, eventRate: 1, xpGain: 1, xpCurve: 1,
 };
 const TUNE_INFO = {
   antSpeed:[.5,2,.05,'Lauftempo aller Ameisen'], hatch:[.3,3,.05,'Brutdauer (×)'], foodRate:[.3,3,.05,'Neues Futter (×)'],
   winterCost:[0,3,.05,'Winterverbrauch (×)'], nestDmg:[.2,3,.05,'Schaden am Bau (×)'], spiderHp:[80,900,10,'Spinne Leben'], beetleHp:[100,1500,10,'Laufkäfer Leben'], pitHp:[60,800,10,'Ameisenlöwe Leben'],
   spiderBite:[5,80,1,'Spinne Biss'], aiAggro:[.3,3,.05,'Gegner-Angriffslust (×)'], aiGrace:[.2,3,.05,'Schonzeit Gegner (×)'],
-  eventRate:[0,3,.05,'Ereignisse (×, 0 = aus)'],
+  eventRate:[0,3,.05,'Ereignisse (×, 0 = aus)'], xpGain:[0,5,.1,'Erfahrung (×)'], xpCurve:[.3,3,.05,'Stufen-Kosten (×)'],
 };
 const TUNE = Object.assign({}, TUNE_DEF);
 try { Object.assign(TUNE, JSON.parse(localStorage.getItem('ameisenreich.tune')||'{}')); } catch(e){}
@@ -155,7 +155,7 @@ const LEVELS = [
    tip:'Späherinnen finden ferne Futterstellen. Ein voller Vorrat hält dich in Durststrecken am Leben.', goals:[{k:'stock',v:350},{k:'conquer'}]},
   {n:'Die Ernte', biome:'desert', size:'medium', rivals:[{sp:'pogono',lvl:1}], seasons:true, par:780,
    story:'Die Ernteameisen horten Samen für schlechte Zeiten. Sammle mehr als sie.',
-   tip:'Forsche „Sozialmagen“, damit jede Arbeiterin mehr trägt.', goals:[{k:'gather',v:1500}]},
+   tip:'Forsche „Sozialmagen“, damit jede Arbeiterin mehr trägt.', goals:[{k:'gather',v:1500},{k:'level',v:8}]},
   {n:'Weberinnen', biome:'jungle', size:'medium', rivals:[{sp:'oeco',lvl:1},{sp:'odonto',lvl:.9}], seasons:false, par:1100,
    story:'Unter dem Blätterdach herrschen Weberameisen und Schnappkieferameisen.',
    tip:'Schnappkiefer treffen hart. Panzer-Forschung zahlt sich hier doppelt aus.', goals:[{k:'conquer'}]},
@@ -182,7 +182,7 @@ const LEVELS = [
    tip:'Verteidige zuerst, dann töte so viele Angreifer wie möglich, bevor du ihren Bau stürmst.', goals:[{k:'kills',v:150},{k:'conquer'}]},
   {n:'Das Reich', biome:'forest', size:'large', rivals:[{sp:'polyrh',lvl:1.25},{sp:'cephal',lvl:1.25},{sp:'eciton',lvl:1.3,aggressive:true}], seasons:true, par:2100,
    story:'Das große Finale. Drei Völker, ein riesiges Revier, Spinnen, Käfer und Winter. Wer hier siegt, herrscht über alles.',
-   tip:'Nutze alles, was du gelernt hast: Kammern, Forschung, Späherinnen, Fahne und Geduld.', goals:[{k:'conquer'}]},
+   tip:'Nutze alles, was du gelernt hast: Kammern, Forschung, Späherinnen, Fahne und Geduld.', goals:[{k:'level',v:12},{k:'conquer'}]},
 ];
 const upCost = (u,l) => Math.round(u.base*Math.pow(1.8,l));
 const fmtT = t => { t = Math.floor(t); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); };

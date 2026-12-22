@@ -6,6 +6,7 @@
     <div class="stat"><small>Volk</small><b id="sPop">0</b></div>
     <div class="stat opt-m"><small>Kaste A · S · K</small><b id="sCaste">0 · 0 · 0</b></div>
     <div class="stat"><small>Königin</small><div class="qbar" id="sQueen"><i></i></div></div>
+    <button class="stat lvstat" id="sLvBtn" title="Talentbaum (T)"><small id="sLv">Stufe 1</small><div class="xbar" id="sXp"><i></i></div><span class="tpdot" id="sTp" hidden></span></button>
     <div class="stat"><small id="sYear">Jahr 1</small><b id="sSeason">Frühling</b><div class="sbar" id="sSeasonBar"><i></i></div></div>
     <div class="stat opt-m"><small>Zeit</small><b id="sTime">0:00</b></div>
     <span class="spacer"></span>
@@ -25,6 +26,8 @@
     <div id="toasts"></div>
     <div id="goals" hidden><h4 id="goalsTitle">Ziele</h4><ul id="goalsList"></ul></div>
     <div id="hint"></div>
+    <div id="abil" hidden></div>
+    <div id="lvup" hidden><b id="lvupT">Stufe 2</b><small id="lvupS">+1 Talentpunkt</small></div>
 
     <div class="overlay" id="menu">
       <div class="card menu">
@@ -61,6 +64,13 @@
             <li><b>Späherinnen</b> laufen schnell, finden neues Futter und legen frische Spuren.</li>
             <li><b>Bau</b>: Grabe Brut-, Vorrats-, Wachkammern und Pilzgärten. <b>Forschung</b>: 6 Bereiche mit je 3 Stufen.</li>
           </ul>
+          <h3>Stufen, Talente, Fähigkeiten</h3>
+          <ul>
+            <li><b>Volk-Stufe 1–30</b>: Erfahrung gibt es für Futter, Brut, Kämpfe, erlegte Tiere und gegrabene Kammern. Jede Stufe bringt einen Talentpunkt, jede 5. Stufe zwei.</li>
+            <li><b>Talentbaum</b> (T): 3 Zweige – Krieg, Sammeln, Brut &amp; Bau – mit 18 Talenten. Tiefere Talente brauchen Punkte im selben Zweig.</li>
+            <li><b>Aktive Fähigkeiten</b> (Tasten 4–9): Kriegsruf, Duftsturm, Brutschub, Erdwall, Erntefest, Heilpheromon. Danach laden sie wieder auf.</li>
+            <li><b>Kammer-Ausbau</b>: Jede Kammer bis Stufe 5. Ab Stufe 3 und 5 gibt es Sonderboni, z. B. Zwillinge in der Brutkammer oder einen Bau, der Angreifer beißt.</li>
+          </ul>
           <h3>Gefahren</h3>
           <ul>
             <li><b>Wolfsspinne</b>: jagt Ameisen. Erlegt ist sie ein Festmahl.</li>
@@ -71,7 +81,7 @@
           <h3>Welten, Arten, Königinnen</h3>
           <p>7 Welten mit eigenen Pflanzen, Licht und Gefahren. 20 Ameisenarten mit Stärken und Schwächen – in ihrer Heimatwelt laufen sie 10 % schneller. Die Königin gibt dem ganzen Volk einen zusätzlichen Bonus.</p>
           <h3>Tasten</h3>
-          <p>Leertaste Pause · 1/2/3 Tempo · A/S/D Arbeiterin/Soldatin/Späherin · F Forschung · B Bau · M Ton · F2 Debug</p>
+          <p>Leertaste Pause · 1/2/3 Tempo · A/S/D Arbeiterin/Soldatin/Späherin · F Forschung · T Talente · 4–9 Fähigkeiten · B Bau · M Ton · F2 Debug</p>
         </section>
         <section id="tabCampaign">
           <div class="levels" id="levelList"></div>
@@ -118,6 +128,15 @@
       </div>
     </div>
 
+    <div class="overlay" id="tsheet" hidden>
+      <div class="card sheet" style="max-width:980px">
+        <h2>Talentbaum der Königin</h2>
+        <p class="sub" id="tSub"></p>
+        <div class="trees" id="trees"></div>
+        <button class="go ghost" data-close>Zurück</button>
+      </div>
+    </div>
+
     <div class="overlay" id="csheet" hidden>
       <div class="card sheet" style="max-width:760px">
         <h2 id="cTitle">Kammer</h2>
@@ -156,6 +175,7 @@
     <div class="group">
       <button class="act" id="btnView" aria-pressed="false"><b>Bau</b><small>Kammern graben</small></button>
       <button class="act" id="btnResearch"><b>Forschung</b><small id="resHint">6 Zweige</small></button>
+      <button class="act" id="btnTal"><b>Talente</b><small id="talHint">Stufe 1</small></button>
       <button class="act" id="btnAuto" aria-pressed="false"><b>Auto-Brut</b><small>Arbeiterinnen</small></button>
       <button class="act" id="btnPher" aria-pressed="true"><b>Duft</b><small>anzeigen</small></button>
     </div>

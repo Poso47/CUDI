@@ -26,6 +26,9 @@ function dbgCopy(txt, label){
   try { navigator.clipboard.writeText(txt).then(done, fallback); } catch(_){ fallback(); }
 }
 const CHEATS = [
+  ['+1 Volk-Stufe', () => { const c = G.colonies[0]; gainXp(c, xpNeed(c.lv)-c.xp+1); }],
+  ['+5 Talentpunkte', () => { G.colonies[0].tp += 5; }],
+  ['Abklingzeiten zurücksetzen', () => { G.colonies[0].cd = {}; }],
   ['+500 Futter', () => { const c = G.colonies[0]; c.food = Math.min(storeCap(c), c.food+500); }],
   ['+10 Arbeiterinnen', () => { for (let i=0;i<10;i++) spawnAnt(G.colonies[0],'worker'); }],
   ['+5 Soldatinnen', () => { for (let i=0;i<5;i++) spawnAnt(G.colonies[0],'soldier'); }],
