@@ -29,6 +29,9 @@ spec = {  # name: (file, max size in atlas px)
  'mrock0':('rock_moss_set_02_0',170),'mrock1':('rock_moss_set_02_1',170),'mrock2':('rock_moss_set_02_2',170),'mrock3':('rock_moss_set_02_3',170),
  'moon0':('moon_rock_01_0',170),'moon1':('moon_rock_03',170),'moon2':('moon_rock_05',170),
  'shr0':('CR:shroom_0',110),'shr1':('CR:shroom_1',100),'shr2':('CR:shroom_2',110),'shr3':('CR:shroom_3',100),
+ 'f_apple':('food_apple_01',110),'f_kiwi':('food_kiwi_01',90),'f_lime':('food_lime_01',90),'f_lychee':('food_lychee_01',80),'f_pome':('food_pomegranate_01',120),'f_lemon':('lemon',100),'f_banana':('bananas_1',150),'f_ccake':('carrot_cake',150),
+ 'f_sugar0':('CR:sugar_0',110),'f_sugar1':('CR:sugar_1',100),'f_sugar2':('CR:sugar_2',90),'f_berry0':('CR:berry_0',90),'f_berry1':('CR:berry_1',120),'f_berry2':('CR:berry_2',110),
+ 'f_leaf0':('CR:leaf_0',110),'f_leaf1':('CR:leaf_1',110),'f_leaf2':('CR:leaf_2',110),'f_aphid0':('CR:aphids_0',170),'f_aphid1':('CR:aphids_1',170),'f_carc0':('CR:carcass_0',130),'f_carc1':('CR:carcass_1',130),
  'cry0':('CR:crystal_0',100),'cry1':('CR:crystal_1',100),'cry2':('CR:crystal_2',90),
 }
 ims={}

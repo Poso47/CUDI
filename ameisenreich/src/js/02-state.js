@@ -59,7 +59,7 @@ function newGame(opts, saved){
   const g = G = {
     W, H, GW:Math.ceil(W/CELL), GH:Math.ceil(H/CELL), FW:Math.ceil(W/FC), FH:Math.ceil(H/FC),
     HW:Math.ceil(W/HC), HH:Math.ceil(H/HC), demo, opts, cfg, seasons:cfg.seasons, spidersOn:cfg.spiders,
-    goals:cfg.goals, goalDone:cfg.goals.map(() => false), spiderKills:0, stat:{vets:0, events:0}, fx:[], ev:null, nextEv:200+Math.random()*120, seasonIdx:0, minHp:1, S:NEUTRAL, biome, glows:[],
+    goals:cfg.goals, goalDone:cfg.goals.map(() => false), spiderKills:0, bugKills:0, stat:{vets:0, events:0}, fx:[], ev:null, nextEv:200+Math.random()*120, seasonIdx:0, minHp:1, S:NEUTRAL, biome, glows:[],
     colonies:[], foods:[], spiders:[], rocks:[], t:0, steps:0, over:false,
     rain:{on:false, end:0, next:cfg.rainEvery*(.6+R()*.4)}, nextSpider:cfg.firstSpider, nextFood:18, lastWarn:-99, lastStarve:-99,
   };
@@ -101,7 +101,7 @@ function newGame(opts, saved){
     }
   }
   const nf = Math.round(W*H/220000)+4;
-  const kinds = ['sugar','crumb','berry','leaf','berry','crumb'];
+  const kinds = ['sugar','crumb','berry','leaf','berry','crumb','fruit'];
   for (let i=0;i<nf;i++){
     const p = findFree(R, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 260));
     if (p) makeFood(p.x,p.y, kinds[(R()*kinds.length)|0], null, R);
@@ -110,6 +110,11 @@ function newGame(opts, saved){
     const p = findFree(R, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 380));
     if (p) makeFood(p.x,p.y,'aphid', null, R);
   }
+  // Ameisenlöwen-Trichter: feste Fallen, am meisten in Sand und Wiese
+  if (cfg.spiders && !demo){ const np = {desert:3, meadow:2, volcano:2}[g.biome] ?? 1;
+    for (let i=0;i<np;i++){ const p = findFree(R, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 300));
+      if (p) g.spiders.push({kind:'pit', x:p.x, y:p.y, a:0, hp:TUNE.pitHp, maxHp:TUNE.pitHp, cd:0, ph:0, lastBy:null}); } }
+  g.nextBeetle = cfg.firstSpider*1.6;
   g.bg = null; renderBackground();
 
   for (const c of g.colonies){
@@ -187,11 +192,11 @@ const r1 = v => Math.round(v*10)/10;
 function serialize(){
   const g = G;
   return {v:1, opts:g.opts, t:g.t, steps:g.steps, rain:g.rain, nextSpider:g.nextSpider, nextFood:g.nextFood,
-    spiderKills:g.spiderKills, stat:g.stat, goalDone:g.goalDone, minHp:g.minHp, cam:{...cam},
+    spiderKills:g.spiderKills, bugKills:g.bugKills||0, stat:g.stat, goalDone:g.goalDone, minHp:g.minHp, cam:{...cam},
     label:(g.cfg.title || '')+' · '+(BIOMES[g.biome] || BIOMES.forest).n+' · '+SPECIES[g.colonies[0].spKey].n, savedAt:Date.now(),
     fog:Array.from(g.fog).join(''),
     foods:g.foods.map(f => ({x:r1(f.x),y:r1(f.y),kind:f.kind,amount:r1(f.amount),max:f.max,regen:f.regen,seed:f.seed,r:r1(f.r)})),
-    spiders:g.spiders.map(s => ({x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0})),
+    spiders:g.spiders.map(s => ({kind:s.kind,x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0})), nextBeetle:g.nextBeetle,
     colonies:g.colonies.map(c => ({food:r1(c.food), hp:r1(c.hp), maxHp:c.maxHp, lastHit:c.lastHit, queue:c.queue, hatchT:c.hatchT,
       up:c.up, alive:c.alive, auto:c.auto, st:c.st, chambers:c.chambers, digSlot:c.digSlot,
       rally:c.rally ? {x:r1(c.rally.x), y:r1(c.rally.y), col:c.rally.col ? c.rally.col.id : -1} : null,
@@ -199,8 +204,8 @@ function serialize(){
 }
 function restoreState(d){
   const g = G;
-  Object.assign(g, {t:d.t, steps:d.steps, rain:d.rain, nextSpider:d.nextSpider, nextFood:d.nextFood,
-    spiderKills:d.spiderKills, stat:d.stat||{vets:0,events:0}, goalDone:d.goalDone, minHp:d.minHp});
+  Object.assign(g, {t:d.t, steps:d.steps, rain:d.rain, nextSpider:d.nextSpider, nextFood:d.nextFood, nextBeetle:d.nextBeetle ?? 999,
+    spiderKills:d.spiderKills, bugKills:d.bugKills||0, stat:d.stat||{vets:0,events:0}, goalDone:d.goalDone, minHp:d.minHp});
   for (let i=0;i<g.fog.length;i++) g.fog[i] = d.fog.charCodeAt(i) === 49 ? 1 : 0;
   g.foods = d.foods.map(f => ({...f}));
   g.spiders = d.spiders.map(s => ({...s, lastBy:null}));

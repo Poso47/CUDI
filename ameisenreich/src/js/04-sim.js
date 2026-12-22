@@ -67,7 +67,7 @@ function hit(att,e,dmg){
   if (e.hp <= 0 && !e.dead){
     e.dead = true; att.c.st.kills++; e.c.st.lost++;
     if (e.carry) dropCrumb(e.x,e.y,e.carry);
-    fxDeath(e.x,e.y,e.c.color);
+    fxDeath(e.x,e.y,e.c.color,e.c.spKey,e.type);
     if (att.type === 'soldier'){
       att.k = (att.k||0)+1;
       const rk = att.k >= 8 ? 2 : att.k >= 3 ? 1 : 0;
@@ -121,15 +121,22 @@ function step(dt){
     g.nextFood = g.t + (16+rnd()*10)/Math.max(.5,S.food || 1)/TUNE.foodRate;
     if (S.food > 0 && g.foods.filter(f => !f.regen).length < Math.round(g.W*g.H/200000)+8){
       const p = findFree(rnd, 40, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 160));
-      const kinds = S.i === 2 && g.seasons ? ['berry','berry','crumb','leaf'] : ['sugar','crumb','berry','leaf'];
-      if (p) makeFood(p.x,p.y, kinds[(rnd()*4)|0]);
+      const kinds = S.i === 2 && g.seasons ? ['berry','berry','crumb','leaf','fruit','fruit'] : ['sugar','crumb','berry','leaf','sugar','fruit'];
+      if (p) makeFood(p.x,p.y, kinds[(rnd()*kinds.length)|0]);
     }
   }
   if (g.spidersOn && !S.winter && g.t >= g.nextSpider){
     g.nextSpider = g.t+100+rnd()*80;
-    if (g.spiders.length < (g.W > 3000 ? 2 : 1)){
+    if (g.spiders.filter(s => !s.kind).length < (g.W > 3000 ? 2 : 1)){
       const p = findFree(rnd, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 360));
       if (p){ g.spiders.push({x:p.x,y:p.y,a:rnd()*6,hp:TUNE.spiderHp,maxHp:TUNE.spiderHp,cd:0,ph:0,lastBy:null}); toast('Eine Wolfsspinne jagt im Revier. Soldatinnen können sie erlegen.','danger'); }
+    }
+  }
+  if (g.spidersOn && !S.winter && g.t >= (g.nextBeetle ?? 999)){
+    g.nextBeetle = g.t+150+rnd()*90;
+    if (g.spiders.filter(s => s.kind === 'beetle').length < (g.W > 3000 ? 2 : 1)){
+      const p = findFree(rnd, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 300));
+      if (p){ g.spiders.push({kind:'beetle',x:p.x,y:p.y,a:rnd()*6,hp:TUNE.beetleHp,maxHp:TUNE.beetleHp,cd:0,ph:0,lastBy:null}); toast('Ein Laufkäfer plündert Futterstellen. Gepanzert, aber eine Beute für viele Soldatinnen.','danger'); }
     }
   }
   if (!S.winter) for (const f of g.foods) if (f.regen && f.amount < f.max) f.amount = Math.min(f.max, f.amount+f.regen*dt);
@@ -140,15 +147,15 @@ function step(dt){
     colonyStep(c,dt);
     for (const a of c.ants) if (!a.dead) antStep(a,dt);
   }
-  for (const s of g.spiders) spiderStep(s,dt);
+  for (const s of g.spiders) (s.kind === 'beetle' ? beetleStep : s.kind === 'pit' ? pitStep : spiderStep)(s,dt);
   eventsStep(dt); fxStep(dt);
   if (g.steps % 60 === 0) achCheck();
   for (const c of g.colonies) if (c.ants.some(a => a.dead)) c.ants = c.ants.filter(a => !a.dead);
   if (g.spiders.some(s => s.hp <= 0)){
     for (const s of g.spiders) if (s.hp <= 0){
-      makeFood(s.x,s.y,'carcass',240);
-      if (s.lastBy && s.lastBy.isPlayer){ g.spiderKills++; sfx('thud', .5); }
-      toast('Die Spinne ist erlegt. Ihr Kadaver ist ein Festmahl.','good');
+      makeFood(s.x,s.y,'carcass',s.kind === 'beetle' ? 380 : s.kind === 'pit' ? 160 : 240);
+      if (s.lastBy && s.lastBy.isPlayer){ if (!s.kind) g.spiderKills++; else g.bugKills = (g.bugKills||0)+1; sfx('thud', .5); }
+      toast(s.kind === 'beetle' ? 'Der Laufkäfer ist erlegt – ein riesiger Vorrat.' : s.kind === 'pit' ? 'Der Ameisenlöwe ist besiegt. Die Falle ist entschärft.' : 'Die Spinne ist erlegt. Ihr Kadaver ist ein Festmahl.','good');
     }
     g.spiders = g.spiders.filter(s => s.hp > 0);
   }
@@ -175,7 +182,7 @@ function onSeason(){
   if (S.winter){
     g.rain.on = false;
     g.rain.next = g.t+SEASON_LEN+10;
-    if (g.spiders.length){ g.spiders = []; toast('Die Spinne verkriecht sich für den Winter.'); }
+    if (g.spiders.some(s => s.kind !== 'pit')){ g.spiders = g.spiders.filter(s => s.kind === 'pit'); toast('Spinne und Käfer verkriechen sich für den Winter.'); }
     for (const c of g.colonies) if (c.ai) c.rally = null;
     toast('Der Winter beginnt. Draußen ist es kalt, das Volk zehrt von seinen Vorräten.','rain');
   }
@@ -195,6 +202,10 @@ function goalInfo(){
       case 'spider':   cur = g.spiderKills; label = 'Wolfsspinne erlegen'; break;
       case 'conquer':  tgt = g.colonies.length-1; cur = g.colonies.slice(1).filter(o => !o.alive).length; label = 'Rivalen besiegen'; break;
       case 'survive':  cur = g.t; label = 'Ein Jahr überstehen'; time = true; break;
+      case 'bugs':     cur = g.bugKills || 0; label = 'Käfer oder Ameisenlöwen erlegen'; break;
+      case 'kills':    cur = c.st.kills; label = 'Feindliche Ameisen besiegen'; break;
+      case 'stock':    cur = Math.floor(c.food); label = 'Vorrat anlegen'; break;
+      case 'research': cur = Object.values(c.up).reduce((s,v) => s+v, 0); label = 'Forschungsstufen'; break;
     }
     const done = g.goalDone[i] || cur >= tgt;
     return {label, cur:done ? tgt : cur, tgt, done, time};
@@ -361,7 +372,7 @@ function soldierAI(a,dmg){
   if (s){ const sd = Math.hypot(s.x-a.x,s.y-a.y); if (sd < td){ t = s; td = sd; } }
   if (t){
     steerTo(a,t.x,t.y,.4);
-    if (td < (t === s ? 16 : 10) && a.cd <= 0){
+    if (td < (t === s ? (s.kind === 'pit' ? 24 : s.kind === 'beetle' ? 20 : 16) : 10) && a.cd <= 0){
       if (t === s) hitSpider(a,s,dmg); else hit(a,t,dmg);
       a.cd = .6;
     }
@@ -404,6 +415,35 @@ function spiderStep(s,dt){
   for (const c of g.colonies){ if (c.alive && Math.hypot(c.x-s.x,c.y-s.y) < 90) steerTo(s, s.x*2-c.x, s.y*2-c.y, .15); }
   s.ph += spd*dt*.25;
   move(s, spd*dt);
+}
+
+// Laufkäfer: frisst Futterstellen leer, beißt nur zurück, wenn Ameisen ihn bedrängen
+function beetleStep(s,dt){
+  const g = G;
+  if (s.cd > 0) s.cd -= dt;
+  let food = null, fd = 260;
+  for (const f of g.foods){ if (f.regen || f.amount < 1) continue; const d = Math.hypot(f.x-s.x,f.y-s.y); if (d < fd){ fd = d; food = f; } }
+  let spd = 14;
+  if (food){ if (fd > 12){ steerTo(s,food.x,food.y,.15); spd = 18; } else { spd = 0; food.amount -= 5*dt; } }
+  else wander(s,.25);
+  const t = nearestEnemy({x:s.x,y:s.y,c:null},20,true);
+  if (t && s.cd <= 0){ t.hp -= TUNE.spiderBite*.8*(t.c ? M(t.c,'spdr') : 1); s.cd = 1.4; fxHit(t.x,t.y,'#e0573f');
+    if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; fxDeath(t.x,t.y,t.c.color,t.c.spKey,t.type); if (t.carry) dropCrumb(t.x,t.y,t.carry); } }
+  for (const c of g.colonies){ if (c.alive && Math.hypot(c.x-s.x,c.y-s.y) < 90) steerTo(s, s.x*2-c.x, s.y*2-c.y, .15); }
+  s.ph += spd*dt*.3;
+  if (spd) move(s, spd*dt);
+}
+// Ameisenlöwe: Trichter zieht Ameisen hinein, unten wird gebissen
+const PIT_R = 30;
+function pitStep(s,dt){
+  const g = G; if (g.S && g.S.winter) return;
+  s.ph += dt;
+  for (const c of g.colonies){ if (!c.alive) continue;
+    for (const a of c.ants){ if (a.dead) continue;
+      const dx = s.x-a.x, dy = s.y-a.y, d = Math.hypot(dx,dy); if (d > PIT_R) continue;
+      const pull = (1-d/PIT_R)*26*dt + 4*dt; a.x += dx/(d||1)*Math.min(pull, d); a.y += dy/(d||1)*Math.min(pull, d);
+      if (d < 9){ a.hp -= 14*dt*(M(c,'spdr')); if (a.hp <= 0){ a.dead = true; c.st.lost++; g.stat.pit = (g.stat.pit||0)+1; fxDeath(a.x,a.y,c.color,c.spKey,a.type); if (a.carry) dropCrumb(a.x,a.y,a.carry); s.hp = Math.min(s.maxHp, s.hp+8); } }
+    } }
 }
 
 function killColony(c){

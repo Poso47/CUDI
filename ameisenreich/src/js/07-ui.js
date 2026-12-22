@@ -220,13 +220,15 @@ function bindSeg(id,key){
   }));
 }
 bindSeg('optDiff','diff'); bindSeg('optSize','size'); bindSeg('optSeasons','seasons'); bindSeg('modeTabs','mode');
-const GOAL_TXT = {gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:() => 'Alle rivalen Königinnen besiegen', survive:() => 'Ein ganzes Jahr überstehen'};
+const GOAL_TXT = {gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:() => 'Alle rivalen Königinnen besiegen', survive:() => 'Ein ganzes Jahr überstehen', bugs:g => g.v+' Käfer oder Ameisenlöwen erlegen', kills:g => g.v+' feindliche Ameisen besiegen', stock:g => g.v+' Futter auf Vorrat haben', research:g => g.v+' Forschungsstufen erreichen'};
 function syncMenu(){
   renderAch();
   for (const [id,key] of [['optDiff','diff'],['optSize','size'],['optSeasons','seasons'],['modeTabs','mode']])
     document.querySelectorAll('#'+id+' button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === settings[key])));
   $('tabCampaign').hidden = settings.mode !== 'campaign';
   $('tabFree').hidden = settings.mode !== 'free';
+  $('tabHelp').hidden = settings.mode !== 'help';
+  $('setupBlock').hidden = settings.mode === 'help';
   if (!SPECIES[settings.species]) settings.species = 'rufa';
   if (!QUEENS[settings.queen]) settings.queen = 'fertile';
   if (!BIOMES[settings.biome]) settings.biome = 'forest';

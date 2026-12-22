@@ -185,3 +185,8 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
 .ach{padding:7px 9px;border-radius:9px;border:1px solid rgba(243,231,211,.12);opacity:.55}
 .ach.on{opacity:1;border-color:rgba(239,166,60,.55);background:rgba(239,166,60,.08)}
 .ach b{display:block;font-size:13px}.ach small{font-size:11.5px;opacity:.8}
+
+.help{font-size:13.5px;line-height:1.5;color:var(--text);margin:0 0 14px;max-width:70ch;}
+.help b{color:#fff3df;}
+.help h3{font-family:var(--f-display);font-size:15px;margin:14px 0 4px;color:var(--amber);}
+.help ul{margin:0;padding-left:18px;} .help li{margin:3px 0;} .help p{margin:0 0 6px;}

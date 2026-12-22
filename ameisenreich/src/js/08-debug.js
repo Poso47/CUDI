@@ -33,6 +33,7 @@ const CHEATS = [
   ['Jahreszeit +1', () => { const t = (Math.floor(G.t/SEASON_LEN)+1)*SEASON_LEN; dbgSkip(t-G.t); }],
   ['+60 s vorspulen', () => dbgSkip(60)],
   ['Spinne rufen', () => { G.nextSpider = G.t; G.spidersOn = true; }],
+  ['Laufkäfer rufen', () => { G.nextBeetle = G.t; G.spidersOn = true; }],
   ['Schuh', () => startShoe()],
   ['Picknick', () => startPicnic()],
   ['Nacht an/aus', () => { settings.daynight = settings.daynight === 'off' ? 'on' : 'off'; saveSettings(); }],

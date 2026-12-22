@@ -33,3 +33,10 @@ Regen-Rauschen wird im Spiel erzeugt.
 | `assets/gfx/ground_volcano.jpg` | Poly Haven „Rock Ground“ | CC0 |
 | `assets/gfx/ground_cave.jpg` | Poly Haven „Rock Ground 02“ | CC0 |
 | `assets/gfx/atlas.webp` (Biom-Bewuchs) | Poly-Haven-Modelle: flower_gazania, flower_ursinia, flower_heliophila, flower_empodium, nettle_plant, shrub_sorrel_01, periwinkle_plant, cheiridopsis_succulent, crystalline_iceplant, leipoldtia_schultzei, namaqualand_stones_01, namaqualand_boulder_02, dead_quiver_branch_01, dry_quiver_leaf, lambis_shell, calathea_orbifolia_01, anthurium_botany_01, weed_plant_02, root_cluster_02, single_root, pine_roots, rock_moss_set_02, moon_rock_01/03/05 – je polyhaven.com/a/<name> | CC0 |
+
+## Futter und Tiere (v5)
+| Datei | Quelle | Lizenz |
+|---|---|---|
+| `assets/gfx/atlas.webp` (Futter) | Poly-Haven-Modelle: food_apple_01, food_kiwi_01, food_lime_01, food_lychee_01, food_pomegranate_01, lemon, bananas, carrot_cake – je polyhaven.com/a/<name> | CC0 |
+| `assets/gfx/atlas.webp` (Zucker, Beeren, Blätter, Blattläuse, Käferkadaver) | eigene 3D-Modelle (`tools/assets3d/creatures.html`) | Teil dieses Projekts |
+| `assets/gfx/beetle_walk.webp` | eigener 3D-Laufkäfer, 8 Laufbilder | Teil dieses Projekts |

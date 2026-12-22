@@ -45,29 +45,24 @@ function updateFog(){
 
 // Duftspuren als leuchtende Punktketten (nur sichtbarer Ausschnitt)
 const TRAIL_B = [[1.1,.22],[1.5,.34],[1.9,.48],[2.3,.62]];
-function drawTrails(x0,y0,x1,y1){
+let TRC = null, TRD = null;
+function drawTrails(x0,y0,x1,y1){ // weiche, dezente Duftbahn (Gitter → Bild, geglättet hochskaliert)
   const g = G, c = g.colonies[0], F = c.foodP, Hm = c.homeP, W = g.GW;
-  const gx0 = Math.max(0,(x0/CELL)|0), gy0 = Math.max(0,(y0/CELL)|0), gx1 = Math.min(W-1,(x1/CELL)|0), gy1 = Math.min(g.GH-1,(y1/CELL)|0);
-  const step = cam.z < .6 ? 2 : 1, rs = Math.min(1, 1.5/cam.z);
-  const pf = [[],[],[],[]], ph = [];
-  for (let gy=gy0; gy<=gy1; gy+=step) for (let gx=gx0; gx<=gx1; gx+=step){
-    const i = gy*W+gx, f = F[i], h = Hm[i];
-    if (f > .04 && f > h*.4) pf[Math.min(3,(Math.sqrt(f)*3.2)|0)].push(i);
-    else if (h > .15) ph.push(i);
-  }
-  ctx.globalCompositeOperation = 'lighter';
-  const dot = (list, r, col) => {
-    if (!list.length) return;
-    ctx.fillStyle = col; ctx.beginPath();
-    for (const i of list){
-      const gx = i%W, gy = (i/W)|0, jx = hash2(gx,gy,1)*8-4, jy = hash2(gx,gy,2)*8-4;
-      const px = gx*CELL+5+jx, py = gy*CELL+5+jy, rr = r*rs; ctx.moveTo(px+rr,py); ctx.arc(px,py,rr,0,6.283);
-    }
-    ctx.fill();
-  };
-  dot(ph, 1, 'rgba(110,160,230,.22)');
-  for (let b=0;b<4;b++){ dot(pf[b], TRAIL_B[b][0]*2.4, `rgba(255,170,60,${TRAIL_B[b][1]*.25})`); dot(pf[b], TRAIL_B[b][0], `rgba(255,214,120,${TRAIL_B[b][1]})`); }
-  ctx.globalCompositeOperation = 'source-over';
+  const gx0 = Math.max(0,(x0/CELL|0)-1), gy0 = Math.max(0,(y0/CELL|0)-1), gx1 = Math.min(W-1,(x1/CELL|0)+1), gy1 = Math.min(g.GH-1,(y1/CELL|0)+1);
+  const w = gx1-gx0+1, h = gy1-gy0+1; if (w < 1 || h < 1) return;
+  if (!TRC || TRC.width !== w || TRC.height !== h){ TRC = document.createElement('canvas'); TRC.width = w; TRC.height = h; TRD = TRC.getContext('2d').createImageData(w,h); }
+  const d = TRD.data; let any = false;
+  for (let y=0;y<h;y++){ let i = (gy0+y)*W+gx0, o = y*w*4;
+    for (let x=0;x<w;x++,i++,o+=4){
+      const f = F[i], hh = Hm[i];
+      if (f > .03 && f > hh*.4){ const a = Math.min(1, Math.sqrt(f)*1.1); d[o]=196; d[o+1]=128; d[o+2]=58; d[o+3]=a*120; any = true; }
+      else if (hh > .12){ d[o]=120; d[o+1]=150; d[o+2]=190; d[o+3]=Math.min(1,hh)*38; any = true; }
+      else d[o+3] = 0;
+    } }
+  if (!any) return;
+  TRC.getContext('2d').putImageData(TRD,0,0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(TRC, gx0*CELL, gy0*CELL, w*CELL, h*CELL);
 }
 
 // ---------- ant sprites (einmal je Farbe, Kaste und Beinstellung gerendert) ----------
@@ -164,9 +159,9 @@ function drawAntBody(x, type, f, col){
 const FX_MAX = 700;
 function fxPush(p){ const g = G; if (!g || g.demo && g.fx.length > 250) return; if (g.fx.length >= FX_MAX) g.fx.shift(); g.fx.push(p); }
 function fxHit(x,y,col){ for (let i=0;i<3;i++){ const a = Math.random()*6.283, v = 30+Math.random()*40; fxPush({k:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,l:.22,c:col}); } }
-function fxDeath(x,y,col){
+function fxDeath(x,y,col,sp,type){
   for (let i=0;i<5;i++){ const a = Math.random()*6.283, v = 10+Math.random()*25; fxPush({k:'bit',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,l:.6,c:col}); }
-  fxPush({k:'corpse',x,y,a:Math.random()*6.283,t:0,l:14,c:col});
+  fxPush({k:'corpse',x,y,a:Math.random()*6.283,t:0,l:14,c:col,sp:sp||'rufa',ty:type||'worker'});
 }
 function fxRing(x,y,col){ fxPush({k:'ring',x,y,t:0,l:.8,c:col}); }
 function fxDust(x,y,n,r){ for (let i=0;i<n;i++){ const a = Math.random()*6.283, d = Math.random()*r; fxPush({k:'dust',x:x+Math.cos(a)*d,y:y+Math.sin(a)*d,vx:Math.cos(a)*(20+Math.random()*60),vy:Math.sin(a)*(20+Math.random()*60),t:0,l:1+Math.random()*.8,s:6+Math.random()*12}); } }
@@ -187,7 +182,14 @@ function fxDraw(layer){
     const u = p.t/p.l;
     if (layer === 0){
       if (p.k !== 'corpse') continue;
-      ctx.globalAlpha = Math.min(1,(1-u)*3)*.7;
+      ctx.globalAlpha = Math.min(1,(1-u)*3)*.9;
+      const set = antSprites(p.c, p.sp);
+      if (set.photo){ // derselbe 3D-Körper, abgedunkelt und auf dem Rücken
+        const fr = set[p.ty] ? set[p.ty][0] : set.worker[0]; if (!fr.dead){ const d = document.createElement('canvas'); d.width = fr.width; d.height = fr.height; const x = d.getContext('2d');
+          if ('filter' in x) x.filter = 'grayscale(.55) brightness(.5) contrast(1.1)'; x.drawImage(fr,0,0); fr.dead = d; }
+        const ws = 26*ANT_VIS*(SPECIES[p.sp] ? SPECIES[p.sp].sz || 1 : 1)*(p.ty === 'soldier' ? 1.3 : 1), k = ws/fr.width;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.scale(k,-k); ctx.drawImage(fr.dead, -fr.width/2, -fr.height/2); ctx.restore(); continue;
+      }
       ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle = shade(p.c,-.6);
       ctx.beginPath(); ctx.ellipse(-2.5,0,2,1.4,0,0,6.283); ctx.ellipse(.3,0,1.3,.8,0,0,6.283); ctx.ellipse(2.6,0,1.1,1,0,0,6.283); ctx.fill();
       ctx.strokeStyle = 'rgba(20,12,6,.8)'; ctx.lineWidth = .5; ctx.beginPath();
@@ -322,6 +324,7 @@ function render(){
     drawNest(c, tt);
   }
   for (const f of g.foods) if (inView(f.x,f.y)) drawFood(f, tt);
+  for (const s of g.spiders) if (s.kind === 'pit' && inView(s.x,s.y) && (!fogOn || seen(s.x,s.y))) drawPit(s, tt);
   if (g.ev && g.ev.k === 'shoe') drawShoe(g.ev, 0);
 
   // Ameisen: Schatten gebündelt, dann Sprites
@@ -350,6 +353,8 @@ function render(){
     for (const a of vis){
       if (a.carry){
         const s = a.type === 'soldier' ? 1.3 : 1, fx = a.x+Math.cos(a.a)*6.8*s, fy = a.y+Math.sin(a.a)*6.8*s;
+        const pc = CARRY_SPR[a.ck || 'sugar'];
+        if (pc && IMG.atlas){ atl(ctx, pc, fx, fy, 6.5*s, a.a); continue; }
         const col = a.ck ? (FOOD[a.ck]||FOOD.crumb).c : '#f4efe4';
         ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.arc(fx+.8,fy+1,1.8,0,6.283); ctx.fill();
         ctx.fillStyle = col; ctx.beginPath(); ctx.arc(fx,fy,1.8,0,6.283); ctx.fill();
@@ -365,8 +370,8 @@ function render(){
     }
   }
   for (const s of g.spiders){
-    if (!inView(s.x,s.y) || (fogOn && !seen(s.x,s.y))) continue;
-    drawSpider(s);
+    if (s.kind === 'pit' || !inView(s.x,s.y) || (fogOn && !seen(s.x,s.y))) continue;
+    if (s.kind === 'beetle') drawBeetle(s); else drawSpider(s);
   }
   fxDraw(1);
   for (const c of g.colonies){
@@ -441,8 +446,29 @@ function drawWeather(S, tt){
   }
 }
 
+const CARRY_SPR = {sugar:'f_sugar2', crumb:'croissant', berry:'f_berry2', leaf:'f_leaf1', aphid:'f_leaf0', cake:'cake', carcass:'f_carc0', fruit:'f_lychee'};
+const FRUITS = ['f_apple','f_kiwi','f_lime','f_lychee','f_pome','f_lemon','f_banana'];
+function foodSprite(f){
+  const k = Math.max(0, f.amount)/f.max, v = f.seed;
+  switch (f.kind){
+    case 'sugar': return [k > .6 ? 'f_sugar0' : k > .3 ? 'f_sugar1' : 'f_sugar2', 2.7, 1];
+    case 'crumb': return ['croissant', 2.6, .5];
+    case 'berry': return ['f_berry'+(v%3), 2.4, .6];
+    case 'leaf':  return ['f_leaf'+(v%3), 2.6, .55];
+    case 'aphid': return ['f_aphid'+(v%2), 4.4, 1];
+    case 'cake':  return [v%2 ? 'cake' : 'f_ccake', 2.3, .55];
+    case 'carcass': return ['f_carc'+(v%2), 2.5, .6];
+    case 'fruit': return [FRUITS[v%FRUITS.length], 2.2, .55];
+  }
+  return null;
+}
 function drawFood(f, tt){
-  const F = FOOD[f.kind];
+  const F = FOOD[f.kind], sp = IMG.atlas && foodSprite(f);
+  if (sp && ATLAS[sp[0]]){
+    const k = Math.max(0, f.amount)/f.max, sc = sp[2] === 1 ? 1 : 1-sp[2]+sp[2]*Math.sqrt(k);
+    atl(ctx, sp[0], f.x, f.y, f.r*sp[1]*sc, (f.seed%628)/100, f.kind === 'aphid' ? .55+.45*k : null);
+    return;
+  }
   if (f.kind === 'aphid'){
     ctx.lineCap = 'round';
     ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(f.x-18,f.y+13); ctx.quadraticCurveTo(f.x+2,f.y-3,f.x+20,f.y+9); ctx.stroke();
@@ -621,6 +647,32 @@ function drawSpider(s){
     ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-30,34,5,2.5); ctx.fill();
     ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-29,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill();
   }
+}
+
+let BEETLE = null;
+function drawBeetle(s){
+  if (!BEETLE && IMG.beetle_walk){ const im = IMG.beetle_walk, fs = im.height; BEETLE = [];
+    for (let f=0; f<8; f++){ const c = document.createElement('canvas'); c.width = c.height = fs; const x = c.getContext('2d'); x.translate(fs/2,fs/2); x.rotate(Math.PI/2); x.drawImage(im, f*fs, 0, fs, fs, -fs/2, -fs/2, fs, fs); BEETLE.push(c); } }
+  if (BEETLE){ const fr = BEETLE[((s.ph*1.6)|0)&7], k = 64/fr.width; ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.a); ctx.scale(k,k); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); }
+  else { ctx.fillStyle = '#241c33'; ctx.beginPath(); ctx.ellipse(s.x,s.y,16,10,s.a,0,6.283); ctx.fill(); }
+  if (s.hp < s.maxHp){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-26,34,5,2.5); ctx.fill(); ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-25,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill(); }
+}
+function drawPit(s, tt){
+  const R = PIT_R*1.15, x = s.x, y = s.y;
+  let gr = ctx.createRadialGradient(x,y,R*.9,x,y,R*1.5); gr.addColorStop(0,'rgba(214,186,130,.75)'); gr.addColorStop(1,'rgba(214,186,130,0)');   // aufgeworfener Rand
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x,y,R*1.5,0,6.283); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(x,y,R,0,6.283); ctx.clip();
+  gr = ctx.createRadialGradient(x+R*.12,y+R*.12,1,x,y,R); gr.addColorStop(0,'#1e140b'); gr.addColorStop(.25,'#5a4128'); gr.addColorStop(.7,'#a8875a'); gr.addColorStop(1,'#c9a66e');
+  ctx.fillStyle = gr; ctx.fillRect(x-R,y-R,R*2,R*2);
+  gr = ctx.createLinearGradient(x-R,y-R,x+R,y+R); gr.addColorStop(0,'rgba(20,12,4,.55)'); gr.addColorStop(.5,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(255,236,190,.35)');   // Innenwand: oben links Schatten, unten rechts Licht
+  ctx.fillStyle = gr; ctx.fillRect(x-R,y-R,R*2,R*2);
+  ctx.lineWidth = .7;   // Rieselspuren, unregelmäßig
+  for (let k=0;k<9;k++){ const a = k/9*6.283+hash2(s.x|0,k,3)*.6, l0 = .55+hash2(k,s.y|0,4)*.4; ctx.strokeStyle = `rgba(70,50,28,${.08+hash2(k,k,5)*.1})`;
+    ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*R*l0, y+Math.sin(a)*R*l0); ctx.lineTo(x+Math.cos(a+.2)*R*.3, y+Math.sin(a+.2)*R*.3); ctx.stroke(); }
+  ctx.restore();
+  const m = Math.sin(tt*3+s.x)*.25; ctx.strokeStyle = '#2a1c10'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';   // schnappende Kiefer
+  for (const k of [-1,1]){ ctx.beginPath(); ctx.moveTo(s.x+k*1.5, s.y+2); ctx.quadraticCurveTo(s.x+k*(5+m*3), s.y-3, s.x+k*(1.5-m*2), s.y-7); ctx.stroke(); }
+  if (s.hp < s.maxHp){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-PIT_R-8,34,5,2.5); ctx.fill(); ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-PIT_R-7,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill(); }
 }
 
 function drawShoe(ev, layer){

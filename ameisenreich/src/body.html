@@ -31,16 +31,48 @@
         <h1>Ameisenreich</h1>
         <p class="tag">Führe dein Volk vom ersten Krümel bis zur Herrschaft über den Waldboden. Lenke Duftspuren, grabe Kammern, überstehe den Winter und stürze die Königinnen der Rivalen.</p>
         <button class="go cont" id="btnContinue" hidden>Fortsetzen<small id="contInfo"></small></button>
+        <div class="seg tabs" id="modeTabs">
+          <button data-v="campaign" aria-pressed="true">Kampagne</button>
+          <button data-v="free" aria-pressed="false">Freies Spiel</button>
+          <button data-v="help" aria-pressed="false">Anleitung</button>
+        </div>
+        <div id="setupBlock">
         <p class="lbl">Deine Ameisenart</p>
         <div class="species" id="speciesList"></div>
         <p id="spDesc"></p>
         <p class="lbl">Deine Königin</p>
         <div class="species queens" id="queenList"></div>
         <p id="qDesc" class="pdesc"></p>
-        <div class="seg tabs" id="modeTabs">
-          <button data-v="campaign" aria-pressed="true">Kampagne</button>
-          <button data-v="free" aria-pressed="false">Freies Spiel</button>
         </div>
+        <section id="tabHelp" class="help" hidden>
+          <h3>Ziel</h3>
+          <p>Führe dein Volk vom ersten Krümel zur Herrschaft: Futter sammeln, Brut aufziehen, Bau ausgraben, forschen – und die Königinnen der Rivalen besiegen. Fällt deine Königin, ist das Spiel verloren.</p>
+          <h3>Steuerung</h3>
+          <ul>
+            <li><b>Bewegen</b>: Karte ziehen, mit zwei Fingern oder dem Mausrad zoomen, auf die Übersichtskarte tippen.</li>
+            <li><b>Spur</b>: Linie vom Bau zum Futter ziehen – Arbeiterinnen folgen dem Duft.</li>
+            <li><b>Verwischen</b>: Spuren löschen, auch die der Gegner. So lenkst du fremde Ameisen in die Irre.</li>
+            <li><b>Fahne</b>: Sammelpunkt für Soldatinnen. Setze sie neben Feinde oder einen fremden Bau.</li>
+          </ul>
+          <h3>Dein Volk</h3>
+          <ul>
+            <li><b>Arbeiterinnen</b> sammeln Futter und verteidigen den Bau.</li>
+            <li><b>Soldatinnen</b> kämpfen, folgen der Fahne und werden mit Siegen zu Veteraninnen.</li>
+            <li><b>Späherinnen</b> laufen schnell, finden neues Futter und legen frische Spuren.</li>
+            <li><b>Bau</b>: Grabe Brut-, Vorrats-, Wachkammern und Pilzgärten. <b>Forschung</b>: 6 Bereiche mit je 3 Stufen.</li>
+          </ul>
+          <h3>Gefahren</h3>
+          <ul>
+            <li><b>Wolfsspinne</b>: jagt Ameisen. Erlegt ist sie ein Festmahl.</li>
+            <li><b>Laufkäfer</b>: gepanzert, frisst Futterstellen leer. Nur viele Soldatinnen zusammen schaffen ihn.</li>
+            <li><b>Ameisenlöwe</b>: Sandtrichter zieht Ameisen hinein. Spuren daran vorbeiführen oder Soldatinnen schicken.</li>
+            <li><b>Schuh</b>: Der Schatten warnt – Ameisen fliehen. <b>Regen</b> wäscht Spuren weg. Im <b>Winter</b> zehrt das Volk von Vorräten.</li>
+          </ul>
+          <h3>Welten, Arten, Königinnen</h3>
+          <p>7 Welten mit eigenen Pflanzen, Licht und Gefahren. 20 Ameisenarten mit Stärken und Schwächen – in ihrer Heimatwelt laufen sie 10 % schneller. Die Königin gibt dem ganzen Volk einen zusätzlichen Bonus.</p>
+          <h3>Tasten</h3>
+          <p>Leertaste Pause · 1/2/3 Tempo · A/S/D Arbeiterin/Soldatin/Späherin · F Forschung · B Bau · M Ton · F2 Debug</p>
+        </section>
         <section id="tabCampaign">
           <div class="levels" id="levelList"></div>
           <div class="brief" id="levelBrief"></div>

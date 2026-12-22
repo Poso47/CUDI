@@ -3,11 +3,11 @@
 // Balance-Regler: im Debug-Fenster (F2) live änderbar. Neue Werte hier eintragen.
 const TUNE_DEF = {
   antSpeed: 1, hatch: 1, foodRate: 1, winterCost: 1, nestDmg: 1,
-  spiderHp: 320, spiderBite: 30, aiAggro: 1, aiGrace: 1, eventRate: 1,
+  spiderHp: 320, spiderBite: 30, beetleHp: 520, pitHp: 240, aiAggro: 1, aiGrace: 1, eventRate: 1,
 };
 const TUNE_INFO = {
   antSpeed:[.5,2,.05,'Lauftempo aller Ameisen'], hatch:[.3,3,.05,'Brutdauer (×)'], foodRate:[.3,3,.05,'Neues Futter (×)'],
-  winterCost:[0,3,.05,'Winterverbrauch (×)'], nestDmg:[.2,3,.05,'Schaden am Bau (×)'], spiderHp:[80,900,10,'Spinne Leben'],
+  winterCost:[0,3,.05,'Winterverbrauch (×)'], nestDmg:[.2,3,.05,'Schaden am Bau (×)'], spiderHp:[80,900,10,'Spinne Leben'], beetleHp:[100,1500,10,'Laufkäfer Leben'], pitHp:[60,800,10,'Ameisenlöwe Leben'],
   spiderBite:[5,80,1,'Spinne Biss'], aiAggro:[.3,3,.05,'Gegner-Angriffslust (×)'], aiGrace:[.2,3,.05,'Schonzeit Gegner (×)'],
   eventRate:[0,3,.05,'Ereignisse (×, 0 = aus)'],
 };
@@ -94,6 +94,7 @@ const FOOD = {
   aphid:  {n:'Blattläuse',amt:90,  c:'#b6d86a', c2:'#5f8a2e', regen:0.7},
   cake:   {n:'Kuchen',    amt:260, c:'#8a5a3a', c2:'#c2304a'},
   carcass:{n:'Kadaver',   amt:200, c:'#6b5a4c', c2:'#3e3229'},
+  fruit:  {n:'Fallobst',  amt:340, c:'#d8463a', c2:'#7a1e16'},
 };
 const SEASONS = [
   {i:0, n:'Frühling', hatch:1.25, spd:1,   food:1,   rain:1},
@@ -143,8 +144,45 @@ const LEVELS = [
    story:'Zwei Völker beanspruchen dein Revier. Spiele sie gegeneinander aus.',
    tip:'Rivalen greifen sich auch gegenseitig an. Schlag zu, wenn einer geschwächt ist.', goals:[{k:'conquer'}]},
   {n:'Herrschaft über den Waldboden', size:'large', rivals:[{sp:'eciton',lvl:1.1},{sp:'solen',lvl:1.1},{sp:'atta',lvl:1.1}], seasons:true, par:1800,
-   story:'Das große Finale. Drei mächtige Völker, ein riesiges Revier, harte Winter.',
+   story:'Die erste große Schlacht: drei mächtige Völker, ein riesiges Revier, harte Winter.',
    tip:'Baue früh Pilzgärten, damit der Winter dich nicht ausbremst.', goals:[{k:'conquer'}]},
+  // --- Akt 2: die Welten jenseits des Waldes ---
+  {n:'Trichter im Gras', biome:'meadow', size:'small', rivals:[], seasons:false, firstSpider:400, par:540,
+   story:'Auf der Blumenwiese lauern Ameisenlöwen in Sandtrichtern. Wer hineinrutscht, kommt selten zurück.',
+   tip:'Führe deine Spuren um die Trichter herum und schicke Soldatinnen mit der Fahne hinein.', goals:[{k:'bugs',v:2},{k:'gather',v:600}]},
+  {n:'Hitze und Sand', biome:'desert', size:'medium', rivals:[{sp:'cata',lvl:.9}], seasons:false, par:900,
+   story:'In der Wüste ist Futter selten und weit verstreut. Die Silberameisen sind schneller als du.',
+   tip:'Späherinnen finden ferne Futterstellen. Ein voller Vorrat hält dich in Durststrecken am Leben.', goals:[{k:'stock',v:350},{k:'conquer'}]},
+  {n:'Die Ernte', biome:'desert', size:'medium', rivals:[{sp:'pogono',lvl:1}], seasons:true, par:780,
+   story:'Die Ernteameisen horten Samen für schlechte Zeiten. Sammle mehr als sie.',
+   tip:'Forsche „Sozialmagen“, damit jede Arbeiterin mehr trägt.', goals:[{k:'gather',v:1500}]},
+  {n:'Weberinnen', biome:'jungle', size:'medium', rivals:[{sp:'oeco',lvl:1},{sp:'odonto',lvl:.9}], seasons:false, par:1100,
+   story:'Unter dem Blätterdach herrschen Weberameisen und Schnappkieferameisen.',
+   tip:'Schnappkiefer treffen hart. Panzer-Forschung zahlt sich hier doppelt aus.', goals:[{k:'conquer'}]},
+  {n:'Der Laufkäfer', biome:'jungle', size:'medium', rivals:[], seasons:false, firstSpider:60, par:720,
+   story:'Gepanzerte Laufkäfer plündern jede Futterstelle. Ein Käfer ernährt ein ganzes Volk.',
+   tip:'Ein Käfer braucht viele Soldatinnen auf einmal. Sammle sie mit der Fahne und greife geschlossen an.', goals:[{k:'bugs',v:2},{k:'pop',v:120}]},
+  {n:'Nebelmoor', biome:'swamp', size:'medium', rivals:[{sp:'rhyti',lvl:1}], seasons:false, rainEvery:60, par:1000,
+   story:'Im Sumpf regnet es ständig. Die Spuren verschwinden, kaum dass sie gelegt sind.',
+   tip:'Viele Späherinnen halten die Wege frisch. Töte gegnerische Ameisen, bevor sie deinen Bau finden.', goals:[{k:'kills',v:60},{k:'conquer'}]},
+  {n:'Winter im Moor', biome:'swamp', size:'medium', rivals:[{sp:'lino',lvl:.9}], seasons:true, par:600,
+   story:'Kalte Nebel ziehen auf. Nur ein gut erforschtes Volk übersteht das Jahr.',
+   tip:'Jede Forschungsstufe zählt. Pilzgärten liefern auch im Winter Futter.', goals:[{k:'survive',v:SEASON_LEN*4+5},{k:'research',v:8}]},
+  {n:'Glut', biome:'volcano', size:'medium', rivals:[{sp:'dorylus',lvl:1.15,aggressive:true}], seasons:false, par:1000,
+   story:'Zwischen Lavaspalten zieht ein Heer von Treiberameisen umher. Sie kennen keine Pause.',
+   tip:'Baue eine Wachkammer und halte Soldatinnen am Bau, bis der erste Sturm vorbei ist.', goals:[{k:'conquer'}]},
+  {n:'Feuerprobe', biome:'volcano', size:'large', rivals:[{sp:'solen',lvl:1.1},{sp:'myrmecia',lvl:1.05}], seasons:true, par:1500,
+   story:'Feuerameisen und Bulldoggenameisen – die zwei gefährlichsten Völker auf heißem Stein.',
+   tip:'Lass sie sich gegenseitig schwächen. Erst forschen, dann zuschlagen.', goals:[{k:'conquer'}]},
+  {n:'Ewige Nacht', biome:'cave', size:'medium', rivals:[{sp:'tapino',lvl:1},{sp:'lino',lvl:1}], seasons:false, par:1200,
+   story:'In der Pilzhöhle ist es immer dunkel. Nur Leuchtpilze und Kristalle spenden Licht.',
+   tip:'Der Nebel des Krieges ist hier dicht. Späherinnen sind deine Augen.', goals:[{k:'conquer'}]},
+  {n:'Das Heer der Tiefe', biome:'cave', size:'large', rivals:[{sp:'dorylus',lvl:1.25,aggressive:true}], seasons:false, par:1300,
+   story:'Aus den Tiefen der Höhle kommt das größte Treiberameisen-Heer, das je gesehen wurde.',
+   tip:'Verteidige zuerst, dann töte so viele Angreifer wie möglich, bevor du ihren Bau stürmst.', goals:[{k:'kills',v:150},{k:'conquer'}]},
+  {n:'Das Reich', biome:'forest', size:'large', rivals:[{sp:'polyrh',lvl:1.25},{sp:'cephal',lvl:1.25},{sp:'eciton',lvl:1.3,aggressive:true}], seasons:true, par:2100,
+   story:'Das große Finale. Drei Völker, ein riesiges Revier, Spinnen, Käfer und Winter. Wer hier siegt, herrscht über alles.',
+   tip:'Nutze alles, was du gelernt hast: Kammern, Forschung, Späherinnen, Fahne und Geduld.', goals:[{k:'conquer'}]},
 ];
 const upCost = (u,l) => Math.round(u.base*Math.pow(1.8,l));
 const fmtT = t => { t = Math.floor(t); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); };

@@ -47,3 +47,10 @@ Spiel, kein Nachbau.
 - `SPECIES`: `col` (Körperfarbe, per multiply auf helle 3D-Ameise), `shape` std/big/slim (`ant_<shape>.png`), `sz`, `home` (+10 % Tempo im Heimat-Biom), `mod`.
 - `QUEENS`: `mod` wirkt zusätzlich zur Art (`M(c,k)` multipliziert beide; `carry` addiert). Neue mod-Schlüssel: carry, scent, cap, qhp, spdr.
 - Rivalen-Arten und -Königinnen nutzen eigenen Zufall (seed+7771), damit die Welt eines Spielstands gleich bleibt.
+
+### v5: besser als das Vorbild
+- Rezensionen des Vorbilds bemängeln: zu wenige Level, keine Anleitung, Fortschrittsverlust, zu wenige Arten. Antwort: 21 Level in 7 Welten, Anleitung im Menü, Autosave, 20 Arten.
+- Futter = 3D-Sprites (`foodSprite()` in 05-render.js), schrumpft mit der Menge. Neue Futterart `fruit` (Fallobst).
+- Duftspur = weiche Fläche (Gitter → ImageData → geglättet), keine Leuchtpunkte. Tote Ameisen = abgedunkelter 3D-Körper.
+- Gegner liegen alle in `G.spiders` mit `kind`: undefined = Wolfsspinne, `beetle` = Laufkäfer (frisst Futter), `pit` = Ameisenlöwe (Falle, fest). Ziel `bugs` zählt Käfer und Ameisenlöwen.
+- Neue Ziele: `bugs`, `kills`, `stock`, `research`.
