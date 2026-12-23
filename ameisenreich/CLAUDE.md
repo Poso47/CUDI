@@ -5,3 +5,4 @@
 - Bericht: kurz, Deutsch, Ergebnis zuerst. Nichts behaupten, was nicht geprüft ist.
 - Nur kostenlose Mittel, nur Assets mit geprüfter freier Lizenz (`CREDITS.md`). Eigene Grafik, keine Kopie fremder Spiele.
 - Quellen in `src/`, dann `./build.sh`, dann `node tools/smoke.mjs`. Balance: `node tools/bot.mjs`. Aufbau und Verlauf: `AUFTRAG.md`.
+- Skills in `.claude/skills/` (gamedev-skills, Apache-2.0): vor passender Arbeit lesen. Karten → `card-game`, Zucht und Zufall → `procedural-gen`, Werte → `rpg`, Speichern → `save-systems`, Bedienung → `game-ui-ux`, Effekte → `game-feel`, Level und Freischaltung → `level-design`, Gegner → `game-ai`, Ton → `audio-design`, Tempo → `performance-optimization`, Grafik → `create-game-assets`, Test → `web-game-playtest` (mit `NODE_PATH=/opt/node22/lib/node_modules`). Beispiele dort sind meist für Godot oder Unity: Prinzip übernehmen, nicht den Code. Regeln hier gehen vor.

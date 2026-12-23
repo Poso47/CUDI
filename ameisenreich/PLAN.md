@@ -76,6 +76,20 @@ Empfohlene Mischung: 1 als Herz, dazu 4 und 5.
 1. Fundament · 2. Bedienung und Karten · 3. Seltenheit und seltene Gegner · 4. Zuchtkammer · 5. Artenflut, Fähigkeiten, Kombinationen, Nacht · 6. Shop · 7. Freunde
 Nach jedem Schritt: Test, Bot über alle 21 Level, spielbarer Stand.
 
+## Funde aus den Spiele-Skills (`.claude/skills/`)
+Ins Fundament:
+- **Fehler:** `loadGame()` löscht den Spielstand, wenn das Laden scheitert (nachgestellt). Stattdessen behalten, Sicherungskopie laden, Spieler informieren.
+- Spielstand mit Versionsnummer und Umbau-Schritten je Version, neuere Stände ablehnen, je Version einen echten Stand als Test aufheben.
+- Karten als Daten mit einem einzigen Wirkungs-Auswerter, jede Karte mit eigener Nummer an genau einem Ort. Eigener Zufallsgenerator für Karten und Zucht.
+- Werte immer aus Grundwert plus Zusätzen mit Herkunft neu berechnen, nie den Grundwert ändern.
+
+Beim Ausbau:
+- Panzer nach `Schaden * K / (K + Panzer)` rechnen, damit kein Zuchttier unverwundbar wird (heute Anteil bis 93 %).
+- Neues dort lehren, wo Scheitern billig ist: Die Zuchtkammer öffnet in Ruhe vor Level 8, die erste Kreuzung gelingt immer.
+- Vor dem Höhepunkt eine Pause: ruhige Szene mit dem Gefährten zwischen Level 8 und 9.
+- Gefühl: Ereignisse in klein, mittel, groß einteilen. Wackeln der Kamera abschaltbar machen (heute nicht möglich).
+- Lesbarkeit: Schriften unter 12 px entfernen, Seltenheit mit Symbol statt nur Farbe.
+
 ## Leicht zu vergessen
 - Sicherung des Spielstands (Export), damit gezüchtete Arten nicht verloren gehen.
 - Einführung in die Zucht in kleinen Schritten, erst nach den ersten Leveln.

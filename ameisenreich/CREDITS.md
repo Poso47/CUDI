@@ -45,3 +45,6 @@ Regen-Rauschen wird im Spiel erzeugt.
 | Datei | Quelle | Lizenz |
 |---|---|---|
 | `assets/fonts/fredoka-latin-500/700-normal.woff2` | Fredoka, The Fredoka Project Authors (github.com/hafontia/Fredoka-One), über @fontsource | SIL Open Font License 1.1 (`assets/fonts/OFL-Fredoka.txt`) |
+
+## Entwicklungshilfen (nicht im Spiel enthalten)
+- Skills in `.claude/skills/`: [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), Stand `2edd54a`, Abhishek Barali und Mitwirkende, Apache-2.0, unverändert (`LICENSE` und `NOTICE` liegen bei).
