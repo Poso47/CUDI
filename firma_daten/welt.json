@@ -1,12 +1,166 @@
 {
- "erzeugt": "2026-12-23T14:09:19Z",
+ "erzeugt": "2026-12-23T23:19:36Z",
  "anzahl": 7,
  "nur_ausland": 0,
  "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+  "Dawn: nicht erreichbar (HTTPError: 403 Client Error: Forbidden for url: https://www.dawn.com/feeds/home)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Flu, COVID-19 infections rise across Europe ahead of holidays",
+   "kurz": "Spain’s influenza incidence nearly doubles in a week as Germany records estimated 8.4 million new respiratory infections",
+   "link": "https://www.aa.com.tr/en/health/flu-covid-19-infections-rise-across-europe-ahead-of-holidays/4169253",
+   "sprache": "en",
+   "zeit": "2026-12-24T01:17:25+03:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Türkei"
+   ],
+   "laender_einig": [
+    "Türkei"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Spanien"
+   ],
+   "zusammenfassung": [
+    "Anadolu (Türkei): Flu, COVID-19 infections rise across Europe ahead of holidays"
+   ],
+   "staatsnah": [
+    "Anadolu"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Flu, COVID-19 infections rise across Europe ahead of holidays",
+     "link": "https://www.aa.com.tr/en/health/flu-covid-19-infections-rise-across-europe-ahead-of-holidays/4169253",
+     "eigentuemer": "staatlich (Türkei)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "17-Jähriger fuhr in Deutschland 150 Kilometer auf Zugkupplung mit",
+   "kurz": "Gegen den Jugendlichen wird nun wegen Erschleichen von Leistungen und Verstoß gegen das Waffengesetz ermittelt. Er hatte ein Taschenmesser dabei",
+   "link": "https://www.derstandard.at/story/3000000355838/17-j228hriger-f228hrt-in-deutschland-150-kilometer-auf-zug-kupplung-mit?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-23T21:47:57Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): 17-Jähriger fuhr in Deutschland 150 Kilometer auf Zugkupplung mit"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "17-Jähriger fuhr in Deutschland 150 Kilometer auf Zugkupplung mit",
+     "link": "https://www.derstandard.at/story/3000000355838/17-j228hriger-f228hrt-in-deutschland-150-kilometer-auf-zug-kupplung-mit?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "AfD ‘appoints convicted criminal as head of office’ in Saxony-Anhalt",
+   "kurz": "Felix Cassel’s reported role is latest in series of controversial hires by far-right state government in Germany The justice minister in Saxony-Anhalt has…",
+   "link": "https://www.theguardian.com/world/2026/dec/23/afd-saxony-anhalt-germany-bennet-bramer-felix-cassel-far-right",
+   "sprache": "en",
+   "zeit": "2026-12-23T14:33:16Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): AfD ‘appoints convicted criminal as head of office’ in Saxony-Anhalt"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "AfD ‘appoints convicted criminal as head of office’ in Saxony-Anhalt",
+     "link": "https://www.theguardian.com/world/2026/dec/23/afd-saxony-anhalt-germany-bennet-bramer-felix-cassel-far-right",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Two Latvians held in Germany over suspected Ukraine - linked plot",
+   "kurz": "",
+   "link": "http://www.laosnews.net/news/279519136/two-latvians-held-in-germany-over-suspected-ukraine-linked-plot",
+   "sprache": "en",
+   "zeit": "2026-12-23T14:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "United States"
+   ],
+   "laender_einig": [
+    "United States"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "laosnews.net (United States): Two Latvians held in Germany over suspected Ukraine - linked plot"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "laosnews.net",
+     "land": "United States",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Two Latvians held in Germany over suspected Ukraine - linked plot",
+     "link": "http://www.laosnews.net/news/279519136/two-latvians-held-in-germany-over-suspected-ukraine-linked-plot",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Heidi Klum bei \"Germany's Got Talent\" auf Netflix dabei",
    "kurz": "Nonfiction-Direktorin kündigt Show für alle Generationen an",
@@ -45,159 +199,11 @@
    ]
   },
   {
-   "titel": "Berliner Luxushotel Adlon soll nun doch verkauft werden",
-   "kurz": "Noch im August war unter den Gesellschaftern keine Mehrheit für den Verkauf der Immobilie zustande gekommen",
-   "link": "https://www.derstandard.at/story/3000000355763/gesellschafter-stimmen-f252r-verkauf-des-deutschen-hotel-adlon?ref=rss",
+   "titel": "Tesla-Fahrzeuge dürfen in Deutschland und der Schweiz nun teilautonom fahren",
+   "kurz": "Die Regierungen in Bern und Berlin erlauben Tesla Assisted Driving. Kunden können das System im Monatsabonnement bestellen.",
+   "link": "https://www.nzz.ch/mobilitaet/tesla-bekommt-vor-weihnachten-gruenes-licht-fuers-teilautonome-fahren-in-deutschland-und-der-schweiz-ld.10100469",
    "sprache": "de",
-   "zeit": "2026-12-23T11:09:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Berliner Luxushotel Adlon soll nun doch verkauft werden"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Berliner Luxushotel Adlon soll nun doch verkauft werden",
-     "link": "https://www.derstandard.at/story/3000000355763/gesellschafter-stimmen-f252r-verkauf-des-deutschen-hotel-adlon?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
-   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-   "sprache": "de",
-   "zeit": "2026-12-23T08:04:03Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Hamburg und Berlin wollen Robotaxis zulassen",
-   "kurz": "In Hamburg sind auch Fahrzeuge von Tesla im Gespräch. Auch weitere Metropolen wie London und München wälzen Pläne mit diversen Herstellern",
-   "link": "https://www.derstandard.at/story/3000000355680/hamburg-will-100-robotaxis-zulassen-auch-tesla-im-gespr228ch?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-23T06:55:31Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Hamburg und Berlin wollen Robotaxis zulassen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Hamburg und Berlin wollen Robotaxis zulassen",
-     "link": "https://www.derstandard.at/story/3000000355680/hamburg-will-100-robotaxis-zulassen-auch-tesla-im-gespr228ch?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany's Merz rejects study group on banning far-right AfD",
-   "kurz": "The initiative was launched last week by Germany's upper house of parliament days after the AfD's Ulrich Siegmund was elected premier in Saxony-Anhalt. But…",
-   "link": "https://www.lemonde.fr/en/international/article/2026/12/22/germany-s-merz-rejects-study-group-on-banning-far-right-afd_6810685_4.html",
-   "sprache": "en",
-   "zeit": "2026-12-22T14:18:11+01:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Le Monde (en) (Frankreich): Germany's Merz rejects study group on banning far-right AfD"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Germany's Merz rejects study group on banning far-right AfD",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/22/germany-s-merz-rejects-study-group-on-banning-far-right-afd_6810685_4.html",
-     "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Netto-Mutterkonzern – auch Mitarbeiter in Deutschland betroffen",
-   "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
-   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-   "sprache": "de",
-   "zeit": "2026-12-23T12:20:42Z",
+   "zeit": "2026-12-23T16:00:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Schweiz"
@@ -208,10 +214,16 @@
     "Schweiz"
    ],
    "zusammenfassung": [
-    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Netto-Mutterkonzern – auch Mitarbeiter in Deutschland betroffen"
+    "NZZ (Schweiz): Tesla-Fahrzeuge dürfen in Deutschland und der Schweiz nun teilautonom fahren"
    ],
    "staatsnah": [],
-   "deutsch_quellen": [],
+   "deutsch_quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Tesla-Fahrassistent erhält Zulassung in Deutschland",
+     "link": "https://www.tagesschau.de/wirtschaft/technologie/tesla-vorstufe-autonomes-fahren-assistenzsystem-100.html"
+    }
+   ],
    "nur_ausland": false,
    "unabhaengig_n": 1,
    "abhaengig": [],
@@ -222,8 +234,8 @@
      "land": "Schweiz",
      "art": "privat",
      "beteiligt": true,
-     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Netto-Mutterkonzern – auch Mitarbeiter in Deutschland betroffen",
-     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+     "titel": "Tesla-Fahrzeuge dürfen in Deutschland und der Schweiz nun teilautonom fahren",
+     "link": "https://www.nzz.ch/mobilitaet/tesla-bekommt-vor-weihnachten-gruenes-licht-fuers-teilautonome-fahren-in-deutschland-und-der-schweiz-ld.10100469",
      "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
