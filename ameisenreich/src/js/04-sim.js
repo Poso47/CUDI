@@ -249,7 +249,7 @@ function colonyStep(c,dt){
   const fg = chCount(c,'fungus');
   if (fg) addFood(c, .35*fg*M(c,'fungus')*dt);
   if (S.winter && c.ants.length){
-    c.food -= c.ants.length*.015*M(c,'winter')*Math.max(.4, 1-.03*n.honey*CM(c,'honey','winter'))*TUNE.winterCost*dt;
+    c.food -= c.ants.length*.015*M(c,'winter')*Math.max(.5, 1-.1*chCount(c,'honey'))*Math.max(.4, 1-.03*n.honey*CM(c,'honey','winter'))*TUNE.winterCost*dt;
     if (c.food < 0){
       c.food = 0; c.starve += dt;
       if (c.starve >= 2){

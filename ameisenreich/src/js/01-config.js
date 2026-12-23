@@ -109,13 +109,14 @@ const SEASONS = [
 ];
 const NEUTRAL = {i:1, n:'Sommer', hatch:1, spd:1, food:1, rain:1};
 const CHAMBERS = {
-  queen:  {n:'Königinnenkammer', d:'Hier legt die Königin ihre Eier. Fällt der Bau, ist das Spiel verloren.'},
+  queen:  {n:'Königinnen-Brutkammer', d:'Hier legt die Königin ihre Eier. Fällt der Bau, ist das Spiel verloren.'},
   brood:  {n:'Brutkammer',   d:'+30 Plätze im Volk, Brut schlüpft 15 % schneller.', cost:40, work:25},
   store:  {n:'Futterkammer',d:'+250 Lagerplatz für Futter. Wichtig vor dem Winter.', cost:30, work:20},
   fungus: {n:'Pilzgarten',   d:'Erzeugt stetig Futter (+0,35 pro Sekunde), auch im Winter.', cost:60, work:35},
+  honey:  {n:'Honigkammer',  d:'+120 Lagerplatz, Winterverbrauch −10 %.', cost:45, work:25},
   guard:  {n:'Wachkammer',   d:'+400 Lebenspunkte für den Bau, Soldatinnen schlüpfen 25 % schneller.', cost:50, work:30},
 };
-const BUILDABLE = ['brood','store','fungus','guard'];
+const BUILDABLE = ['brood','store','fungus','guard','honey'];
 // nest cross-section: x in [-1,1], depth y in [0,1], p = parent chamber (tunnel connection)
 const SLOTS = [
   {x:0,    y:.2,  p:-1}, {x:-.45, y:.3,  p:0}, {x:.45, y:.3,  p:0},

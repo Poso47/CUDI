@@ -96,3 +96,7 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 - Nur der Spieler hat den Kasten (`c.nest`, `c.mat`); KI behält das abstrakte Platzmodell. Alte Spielstände werden mit `migrateNest` übertragen.
 - `06-under.js`: Holzrahmen, Glas, Himmel, weiche Erdschichten, Felsbrocken, Wurzeln, Gänge mit Kontur; Ameisen laufen durch die Gänge; Anleitung „Erste Schritte“ (3 Schritte, `TUT`).
 - Neues Spiel startet im Bau bei der Königin, nur mit Königinnenkammer.
+
+### v9: Block-Bau nach Skizze (vom Nutzer bestätigt)
+- Start: Königin in winziger Brutkammer (2 × 2), schmaler Schacht. Erde als Blöcke (Erde, Dreck, Lehm, Stein, Wurzel), Block für Block abbauen.
+- Frei bauen: Leiste „Bauen“ (Brutplatz, Futterlager, Pilzgarten, Wache, Honig) → Vorschau grün/rot → antippen. Kammern versetzen und abreißen über das Kammerblatt. Neue Honigkammer (+120 Lager, −10 % Winterverbrauch).

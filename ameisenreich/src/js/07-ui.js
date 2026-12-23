@@ -4,6 +4,7 @@ function updateHud(force){
   const n = {worker:0,soldier:0,scout:0,nurse:0,digger:0,honey:0}; for (const a of c.ants) n[a.type]++;
   const cap = storeCap(c);
   $('sFood').textContent = Math.floor(c.food)+' / '+cap;
+  renderBuildBar();
   if (c.mat) $('sMat').textContent = Math.floor(c.mat.soil)+' · '+Math.floor(c.mat.chit);
   tutCheck();
   $('sFood').classList.toggle('full', c.food >= cap-1);
@@ -18,7 +19,7 @@ function updateHud(force){
   $('sSeason').style.color = S.winter ? '#cfe0f2' : g.rain.on ? 'var(--rain)' : '';
   $('sSeasonBar').hidden = !g.seasons;
   $('sSeasonBar').firstElementChild.style.width = ((g.t % SEASON_LEN)/SEASON_LEN*100)+'%';
-  document.querySelectorAll('.brood').forEach(b => {
+  document.querySelectorAll('.brood[data-b]').forEach(b => {
     const t = b.dataset.b, cost = costOf(c,t);
     const lock = TYPES[t].lv && c.lv < TYPES[t].lv;
     b.disabled = g.demo || c.food < cost || !c.alive || lock;
@@ -95,10 +96,11 @@ function renderChamberSheet(){
       else { const cost = upgCost(c,ch), chit = c.mat ? chUpChit(ch) : 0, lack = c.mat && c.mat.chit < chit;
         up = `<p class="lvl">Stufe ${L} → ${L+1}</p><button data-upg ${c.digSlot>=0||c.food<cost||lack?'disabled':''}>${c.digSlot>=0 ? 'Arbeiterinnen graben gerade' : lack ? 'Zu wenig Chitin ('+Math.floor(c.mat.chit)+' / '+chit+')' : 'Ausbauen · '+cost+' Futter'+(chit ? ' · '+chit+' Chitin' : '')}</button>`; }
       html = `<div class="up"><h3>Ausbau</h3>${pk || '<p>Mehr Wirkung je Stufe.</p>'}${up}</div>`;
+      if (c.nest && !ch.upg) html += `<div class="up"><h3>Versetzen</h3><p>An eine andere frei gegrabene Stelle setzen. Kostet nichts.</p><button data-move>Versetzen</button></div>`;
       if (ch.type !== 'queen' && !ch.upg){
         const locked = !c.nest && SLOTS.some((s,j) => s.p === cSel && c.chambers[j]);
-        html += `<div class="up"><h3>Zuschütten</h3><p>${locked ? 'Diese Kammer verbindet tiefere Kammern und kann nicht zugeschüttet werden.' : 'Macht den Platz wieder frei. Es gibt kein Futter zurück.'}</p>
-        <button class="danger-btn" data-fill ${locked?'disabled':''}>Zuschütten</button></div>`;
+        html += `<div class="up"><h3>Zuschütten</h3><p>${locked ? 'Diese Kammer verbindet tiefere Kammern und kann nicht zugeschüttet werden.' : (c.nest ? 'Reißt das Bauteil ab, die Fläche bleibt frei. Es gibt nichts zurück.' : 'Macht den Platz wieder frei. Es gibt kein Futter zurück.')}</p>
+        <button class="danger-btn" data-fill ${locked?'disabled':''}>${c.nest ? 'Abreißen' : 'Zuschütten'}</button></div>`;
       }
     }
   }
@@ -111,6 +113,7 @@ $('cBody').addEventListener('click', e => {
   const bld = e.target.closest('button[data-build]');
   if (bld && uTile){ if (buildRoom(c, bld.dataset.build, uTile.x, uTile.y)){ toast(CHAMBERS[bld.dataset.build].n+' wird gebaut.'); closeModal(); tutCheck(); } return; }
   if (dig){ if (startDig(c, cSel, dig.dataset.dig)){ toast(CHAMBERS[dig.dataset.dig].n+' wird gegraben.'); closeModal(); } return; }
+  if (e.target.closest('button[data-move]')){ moveSel = cSel; buildSel = null; closeModal(); renderBuildBar(); toast('Tippe auf die neue Stelle.'); return; }
   if (e.target.closest('button[data-fill]')){ if (fillChamber(c, cSel)) closeModal(); return; }
   if (e.target.closest('button[data-upg]')){ if (upgradeChamber(c, cSel)){ toast(CHAMBERS[c.chambers[cSel].type].n+' wird ausgebaut.'); closeModal(); } return; }
   if (e.target.closest('button[data-cancelup]')){ const ch = c.chambers[cSel]; ch.upg = false; ch.prog = 0; c.digSlot = -1; c.food = Math.min(storeCap(c), c.food+Math.round(upgCost(c,ch)*.5)); if (c.mat) c.mat.chit += Math.round(chUpChit(ch)*.5); renderChamberSheet(); }
@@ -128,7 +131,7 @@ const HINTS = {
   trail:'Zeichne eine Duftspur vom Bau zum Futter. Suchende Arbeiterinnen folgen ihr.',
   erase:'Wische über Spuren, um sie zu löschen. Das trifft auch die Spuren der Rivalen.',
   flag:'Tippe, um die Kampffahne zu setzen. Tippe auf deinen Bau, um die Soldatinnen zurückzurufen.',
-  under:'Ziehen: Gänge markieren · Tippen auf einen Gang: Kammer bauen · Tippen auf eine Kammer: ausbauen',
+  under:'Erde antippen oder darüberziehen: abbauen · Bauteil wählen, dann freie Fläche antippen',
 };
 function setTool(t){
   tool = t;
@@ -165,6 +168,8 @@ cv.addEventListener('pointerdown', e => {
   if (view === 'under'){
     moved = 0; gesture = 'utap'; lastU = p; markOn = true;
     const t = !G.demo && nestPick(p.x,p.y), N = G.colonies[0].nest;
+    if (t) hoverT = t;
+    if (buildSel || moveSel >= 0){ gesture = 'utap'; markOn = false; return; }
     if (t && N && diggable(N.t[nIdx(t.x,t.y)])){ gesture = 'umark'; markOn = !N.mk[nIdx(t.x,t.y)]; markTile(G.colonies[0],t.x,t.y,markOn); lastU = p; }
     return;
   }
@@ -184,7 +189,7 @@ cv.addEventListener('pointermove', e => {
   if (!pts.has(e.pointerId)) return;
   const prev = pts.get(e.pointerId), p = local(e); pts.set(e.pointerId,p);
   moved += Math.hypot(p.x-prev.x,p.y-prev.y);
-  if (gesture === 'utap' && moved > 10 && !G.demo && G.colonies[0].nest) gesture = 'umark';
+  if (gesture === 'utap' && moved > 10 && !G.demo && G.colonies[0].nest && markOn) gesture = 'umark';
   if (gesture === 'utap') return;
   if (gesture === 'umark'){ const L = nestLayout(), n = Math.ceil(Math.hypot(p.x-lastU.x,p.y-lastU.y)/(L.ts*.4))+1;
     for (let k=1;k<=n;k++){ const t = nestPick(lastU.x+(p.x-lastU.x)*k/n, lastU.y+(p.y-lastU.y)*k/n); if (t) markTile(G.colonies[0],t.x,t.y,markOn); }
@@ -209,6 +214,8 @@ function endPointer(e){
   if (pts.size === 0 || gesture === 'pinch') gesture = 'none';
 }
 cv.addEventListener('pointerup', endPointer);
+cv.addEventListener('pointermove', e => { if (G && view === 'under' && !pts.size){ const p = local(e); hoverT = nestPick(p.x,p.y); } });
+$('buildG').addEventListener('click', e => { const b = e.target.closest('[data-bt]'); if (!b) return; if (b.dataset.bt === 'cancel'){ moveSel = -1; renderBuildBar(); } else setBuild(b.dataset.bt); });
 cv.addEventListener('pointercancel', endPointer);
 cv.addEventListener('wheel', e => {
   if (!G || view === 'under') return; e.preventDefault();
@@ -249,7 +256,7 @@ mini.addEventListener('pointerdown', e => {
 // ---------- UI wiring ----------
 document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => setTool(b.dataset.t)));
 document.querySelectorAll('#speed button').forEach(b => b.addEventListener('click', () => setSpeed(+b.dataset.s)));
-document.querySelectorAll('.brood').forEach(b => b.addEventListener('click', () => { if (enqueue(G.colonies[0], b.dataset.b)) updateHud(); }));
+document.querySelectorAll('.brood[data-b]').forEach(b => b.addEventListener('click', () => { if (enqueue(G.colonies[0], b.dataset.b)) updateHud(); }));
 $('btnAuto').addEventListener('click', () => { const c = G.colonies[0]; c.auto = !c.auto; $('btnAuto').setAttribute('aria-pressed', String(c.auto)); });
 $('btnPher').addEventListener('click', () => { showPher = !showPher; $('btnPher').setAttribute('aria-pressed', String(showPher)); });
 $('btnResearch').addEventListener('click', () => { if (G && !G.demo){ openModal('sheet'); renderUps(); } });
@@ -360,6 +367,7 @@ function endGame(won){
 document.addEventListener('keydown', e => {
   if (!G || G.demo) return;
   const k = e.key.toLowerCase();
+  if (k === 'escape' && (buildSel || moveSel >= 0)){ buildSel = null; moveSel = -1; renderBuildBar(); return; }
   if (k === ' '){ e.preventDefault(); setSpeed(speed ? 0 : 1); }
   else if (k === '1' || k === '2' || k === '3') setSpeed(+k);
   else if (k === 'a') enqueue(G.colonies[0],'worker');

@@ -34,75 +34,56 @@ function renderUnderBg(c,S){
   gr = x.createLinearGradient(0, oy-sky, 0, oy); gr.addColorStop(0, skyC[0]); gr.addColorStop(1, skyC[1]);
   x.fillStyle = gr; x.fillRect(ox, oy-sky, W, sky);
   const cx = NW>>1, mx = ox+(cx+.5)*ts;
-  // Erde: Schichten, Fototextur, Krümel
-  { // Erdfarben je Feld in ein Mini-Bild, weich hochskaliert: fließende Schichten statt Kacheln
-    const m = document.createElement('canvas'); m.width = NW; m.height = NH; const mx2 = m.getContext('2d'), img = mx2.createImageData(NW,NH);
-    for (let y=0;y<NH;y++) for (let xx=0;xx<NW;xx++){
-      const d = y/NH, i = nIdx(xx,y), j = (R()-.5)*8, o = i*4, band = Math.sin(y*.9+xx*.15)*5;
-      let r = 96-d*46+j+band, gg = 68-d*32+j*.8+band*.7, bb = 44-d*22+j*.6;
-      if (t[i] === 2){ r += 30; gg += 4; bb -= 6; }
-      img.data[o] = r; img.data[o+1] = gg; img.data[o+2] = bb; img.data[o+3] = 255;
-    }
-    mx2.putImageData(img,0,0);
-    x.save(); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.filter = 'blur('+(ts*.35)+'px)';
-    x.drawImage(m, ox-ts*.5, oy-ts*.5, W+ts, H+ts); x.restore();
+  // Rückwand abgebauter Flächen
+  gr = x.createLinearGradient(0,oy,0,oy+H); gr.addColorStop(0,'#3a2717'); gr.addColorStop(1,'#1c120b');
+  x.fillStyle = gr; x.fillRect(ox,oy,W,H);
+  for (let k=0;k<NW*NH*.8;k++){ x.fillStyle = 'rgba(0,0,0,.25)'; x.beginPath(); x.arc(ox+R()*W, oy+R()*H, .6+R()*1.6, 0, 6.283); x.fill(); }
+  const solid = (xx,y) => inNest(xx,y) && t[nIdx(xx,y)] !== 0;
+  // Schatten der Blöcke auf die Rückwand (oben und seitlich)
+  for (let i=0;i<t.length;i++) if (t[i] === 0){ const xx = i%NW, y = (i/NW)|0, px = ox+xx*ts, py = oy+y*ts;
+    if (solid(xx,y-1) || y === 0 && xx !== cx){ const g2 = x.createLinearGradient(0,py,0,py+ts*.5); g2.addColorStop(0,'rgba(0,0,0,.55)'); g2.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle = g2; x.fillRect(px,py,ts,ts*.5); }
+    if (solid(xx-1,y)){ const g2 = x.createLinearGradient(px,0,px+ts*.35,0); g2.addColorStop(0,'rgba(0,0,0,.4)'); g2.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle = g2; x.fillRect(px,py,ts*.35,ts); }
+    if (!solid(xx,y+1) && y < NH-1) continue;
+    x.fillStyle = 'rgba(150,112,76,.35)'; x.fillRect(px, py+ts*.84, ts, ts*.16);   // festgetretener Boden
   }
-  if (IMG.ground_summer){ const p = x.createPattern(IMG.ground_summer,'repeat'); p.setTransform(new DOMMatrix().scale(.5));
-    x.save(); x.globalCompositeOperation = 'overlay'; x.globalAlpha = .55; x.fillStyle = p; x.fillRect(ox, oy, W, H); x.restore(); }
-  for (let k=0;k<NW*NH*1.6;k++){ x.fillStyle = R() < .5 ? 'rgba(150,118,84,.45)' : 'rgba(18,11,6,.35)'; const r = .6+R()*R()*2.4; x.beginPath(); x.arc(ox+R()*W, oy+R()*H, r, 0, 6.283); x.fill(); }
-  // Grasnarbe
-  x.strokeStyle = S.i === 3 ? '#e8eef3' : S.i === 2 ? '#a78a3c' : '#5f8f36'; x.lineWidth = 1.6; x.beginPath();
-  for (let px=ox; px<ox+W; px+=2+R()*3){ if (Math.abs(px-mx) < ts*2.4) continue; x.moveTo(px, oy); x.lineTo(px+(R()-.5)*4, oy-3-R()*ts*.5); }
-  x.stroke();
-  if (S.i === 3){ x.fillStyle = '#eef3f7'; x.fillRect(ox, oy-3, W, 3); }
-  // Wurzeln
+  // Blöcke: Farbe je Art und Tiefe, abgerundete Kanten, Lichtkante oben, Schatten unten, Krümel
+  const COL = {1:[150,108,70], 2:[176,98,58], 3:[138,134,126], 4:[150,108,70], 5:[112,80,52]};
+  const gap = Math.max(1, ts*.06), rr = ts*.2;
+  for (let i=0;i<t.length;i++){ const v = t[i]; if (!v) continue;
+    const xx = i%NW, y = (i/NW)|0, px = ox+xx*ts+gap/2, py = oy+y*ts+gap/2, s2 = ts-gap, Rb = mulberry32(i*13+v), d = y/NH;
+    const j = (Rb()-.5)*16, k = v === 3 ? 1 : 1-d*.32, base = COL[v].map(cc => Math.max(0, Math.min(255, (cc+j)*k|0)));
+    const cs = (f) => 'rgb('+base.map(cc => Math.max(0,Math.min(255,cc*f|0))).join(',')+')';
+    x.fillStyle = cs(.55); x.beginPath(); x.roundRect(px, py+1, s2, s2, rr); x.fill();   // Kontur/Schatten
+    const bg = x.createLinearGradient(0,py,0,py+s2); bg.addColorStop(0, cs(1.12)); bg.addColorStop(1, cs(.86));
+    x.fillStyle = bg; x.beginPath(); x.roundRect(px, py, s2, s2-1, rr); x.fill();
+    x.fillStyle = 'rgba(255,240,210,'+(v === 3 ? .28 : .2)+')'; x.beginPath(); x.roundRect(px+s2*.12, py+s2*.07, s2*.76, s2*.13, s2*.07); x.fill();
+    if (v === 3){ x.strokeStyle = 'rgba(40,38,34,.55)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px+s2*.2, py+s2*(.3+Rb()*.4)); x.lineTo(px+s2*.5, py+s2*(.4+Rb()*.3)); x.lineTo(px+s2*.75, py+s2*(.55+Rb()*.3)); x.stroke(); }
+    else if (v === 2){ x.strokeStyle = 'rgba(120,52,24,.45)'; x.lineWidth = 1.2; for (let q=0;q<2;q++){ const yy = py+s2*(.42+q*.25); x.beginPath(); x.moveTo(px+s2*.1, yy); x.quadraticCurveTo(px+s2*.5, yy+(Rb()-.5)*4, px+s2*.9, yy); x.stroke(); } }
+    else { for (let q=0;q<(v === 5 ? 5 : 3);q++){ x.fillStyle = Rb() < .5 ? 'rgba(60,38,20,.45)' : 'rgba(230,200,160,.3)'; x.beginPath(); x.arc(px+s2*(.18+Rb()*.64), py+s2*(.3+Rb()*.55), (v === 5 ? 1.4 : 1)+Rb()*1.2, 0, 6.283); x.fill(); } }
+  }
+  // Wurzeln laufen über die Blöcke
   x.lineCap = 'round';
   for (let pass=0; pass<2; pass++){
-    x.strokeStyle = pass ? '#8a5f37' : '#2a170a'; x.lineWidth = ts*(pass ? .2 : .32);
+    x.strokeStyle = pass ? '#9a6a3c' : '#2a170a'; x.lineWidth = ts*(pass ? .14 : .24);
     for (let i=0;i<t.length;i++) if (t[i] === 4){
       const a = tileC(L,i), y = (i/NW)|0, xx = i%NW;
-      x.beginPath(); x.moveTo(a.x, y === 0 ? oy-2 : a.y);
-      for (const [dx,dy] of [[0,1],[-1,1],[1,1]]) if (inNest(xx+dx,y+dy) && t[nIdx(xx+dx,y+dy)] === 4){ const b = tileC(L,nIdx(xx+dx,y+dy)); x.lineTo(b.x,b.y); x.moveTo(a.x,a.y); }
-      if (y === 0) x.lineTo(a.x, a.y);
-      x.stroke();
+      x.beginPath(); x.moveTo(a.x, y === 0 ? oy-2 : a.y-ts*.5); x.quadraticCurveTo(a.x+ts*.25, a.y, a.x, a.y+ts*.5); x.stroke();
     }
   }
-  // Steine: zusammenhängende Felsbrocken mit Kontur, Schattierung und Rissen
-  const isS = (xx,y) => inNest(xx,y) && t[nIdx(xx,y)] === 3;
-  const rock = (i,e) => { const xx = i%NW, y = (i/NW)|0, px = ox+xx*ts, py = oy+y*ts, r = ts*.55;
-    const L_ = isS(xx-1,y), R_ = isS(xx+1,y), U = isS(xx,y-1), D = isS(xx,y+1);
-    x.roundRect(px-e, py-e, ts+e*2, ts+e*2, [(!L_&&!U)?r:0, (!R_&&!U)?r:0, (!R_&&!D)?r:0, (!L_&&!D)?r:0]); };
-  x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); for (let i=0;i<t.length;i++) if (t[i] === 3){ x.save(); x.translate(2,3); rock(i,0); x.restore(); } x.fill();
-  x.fillStyle = '#1a1612'; x.beginPath(); for (let i=0;i<t.length;i++) if (t[i] === 3) rock(i,1.5); x.fill();
-  const rg = x.createLinearGradient(0,oy,0,oy+H); rg.addColorStop(0,'#9a958b'); rg.addColorStop(1,'#6e6a62');
-  x.fillStyle = rg; x.beginPath(); for (let i=0;i<t.length;i++) if (t[i] === 3) rock(i,0); x.fill();
-  for (let i=0;i<t.length;i++) if (t[i] === 3){ const xx = i%NW, y = (i/NW)|0, a = tileC(L,i), Rr = mulberry32(i*7+3);
-    if (!isS(xx,y-1)){ x.fillStyle = 'rgba(232,226,214,.55)'; x.beginPath(); x.ellipse(a.x-ts*.08, a.y-ts*.22, ts*.32, ts*.12, -.15, 0, 6.283); x.fill(); }
-    if (!isS(xx,y+1)){ x.fillStyle = 'rgba(30,26,22,.35)'; x.fillRect(a.x-ts*.5, a.y+ts*.25, ts, ts*.25); }
-    if (Rr() < .45){ x.strokeStyle = 'rgba(30,26,22,.6)'; x.lineWidth = 1; x.beginPath(); x.moveTo(a.x-ts*.3, a.y+(Rr()-.5)*ts*.4); x.lineTo(a.x, a.y+(Rr()-.5)*ts*.3); x.lineTo(a.x+ts*.25, a.y+(Rr()-.5)*ts*.5); x.stroke(); }
-  }
-  // Fundstücke
+  // Fundstücke im Block
   for (let i=0;i<t.length;i++) if (it[i] && t[i]){
-    const a = tileC(L,i), s = ts/20;
-    if (it[i] === 1){ x.save(); x.translate(a.x,a.y); x.rotate(i*1.7);
+    const a = tileC(L,i), s = ts/22;
+    if (it[i] === 1){ x.save(); x.translate(a.x,a.y+1); x.rotate(i*1.7);
       x.fillStyle = '#10181f'; x.beginPath(); x.moveTo(-6*s,-3*s); x.quadraticCurveTo(0,-7*s,7*s,-2*s); x.lineTo(4*s,5*s); x.quadraticCurveTo(-2*s,4*s,-6*s,-3*s); x.fill();
       x.strokeStyle = '#6fd0c4'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(-3*s,-3*s); x.quadraticCurveTo(1*s,-5*s,5*s,-1.5*s); x.stroke(); x.restore(); }
-    else { x.fillStyle = '#e6d3a3'; x.strokeStyle = '#4a3418'; x.lineWidth = 1;
-      for (let k=0;k<3;k++){ x.beginPath(); x.ellipse(a.x+(k-1)*4*s, a.y+(k%2)*3*s-1, 3*s, 2*s, k, 0, 6.283); x.fill(); x.stroke(); } }
+    else { x.fillStyle = '#efe0b4'; x.strokeStyle = '#4a3418'; x.lineWidth = 1;
+      for (let k=0;k<3;k++){ x.beginPath(); x.ellipse(a.x+(k-1)*4*s, a.y+(k%2)*3*s, 3*s, 2*s, k, 0, 6.283); x.fill(); x.stroke(); } }
   }
-  // Gänge: organische Röhren (Kreise je Feld + Verbindungen), heller Rand, dunkle Kontur, Innenraum
-  const free = (xx,y) => inNest(xx,y) && t[nIdx(xx,y)] === 0;
-  const rad = i => ts*(.44+.12*((Math.sin(i*12.9898)*43758.5453)%1+1)%1);
-  const tube = (e,col) => { x.fillStyle = col; x.strokeStyle = col; x.lineCap = 'round';
-    x.beginPath(); for (let i=0;i<t.length;i++) if (t[i] === 0){ const a = tileC(L,i), r = rad(i)+e; x.moveTo(a.x+r,a.y); x.arc(a.x,a.y,r,0,6.283); } x.fill();
-    for (let i=0;i<t.length;i++) if (t[i] === 0){ const xx = i%NW, y = (i/NW)|0, a = tileC(L,i);
-      for (const [dx,dy] of [[1,0],[0,1]]) if (free(xx+dx,y+dy)){ const j = nIdx(xx+dx,y+dy), b = tileC(L,j);
-        x.lineWidth = (Math.min(rad(i),rad(j))*1.85+e*2); x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke(); } }
-    const top = tileC(L,nIdx(cx,0)); x.lineWidth = rad(nIdx(cx,0))*1.8+e*2; x.beginPath(); x.moveTo(top.x,top.y); x.lineTo(top.x,oy-2); x.stroke(); };
-  tube(3.5,'#a7835c'); tube(1.4,'#120b06'); tube(0,'#2c1d13');
-  x.save(); x.translate(0,-1.6); tube(-1.6,'#21160e'); x.restore();   // Boden bleibt heller: Innenraum nach oben versetzt
-  const sh = x.createLinearGradient(0,oy,0,oy+H); sh.addColorStop(0,'rgba(0,0,0,0)'); sh.addColorStop(1,'rgba(0,0,0,.35)');
-  x.fillStyle = sh; x.fillRect(ox,oy,W,H);
+  // Grasnarbe
+  x.strokeStyle = S.i === 3 ? '#e8eef3' : S.i === 2 ? '#a78a3c' : '#5f8f36'; x.lineWidth = 1.6; x.beginPath();
+  for (let px=ox; px<ox+W; px+=2+R()*3){ if (Math.abs(px-mx) < ts*.6) continue; x.moveTo(px, oy); x.lineTo(px+(R()-.5)*4, oy-3-R()*ts*.5); }
+  x.stroke();
+  if (S.i === 3){ x.fillStyle = '#eef3f7'; x.fillRect(ox, oy-3, W, 3); }
   underBg = cv2;
 }
 function underAnt(x,y,ang,s,col,spKey,type){
@@ -130,19 +111,19 @@ function renderUnder(){
   // markierte Erde
   for (let i=0;i<N.mk.length;i++) if (N.mk[i]){
     const a = tileC(L,i), ok = reachable(c,i);
-    ctx.fillStyle = ok ? 'rgba(255,196,80,.28)' : 'rgba(255,196,80,.12)'; ctx.fillRect(a.x-ts/2+1, a.y-ts/2+1, ts-2, ts-2);
-    ctx.strokeStyle = ok ? 'rgba(255,210,110,.75)' : 'rgba(255,210,110,.35)'; ctx.lineWidth = 1.2; ctx.beginPath();
-    ctx.moveTo(a.x-ts*.3, a.y+ts*.3); ctx.lineTo(a.x+ts*.3, a.y-ts*.3); ctx.stroke();
+    ctx.fillStyle = ok ? 'rgba(255,196,80,.22)' : 'rgba(255,196,80,.1)'; ctx.fillRect(a.x-ts/2+2, a.y-ts/2+2, ts-4, ts-4);
+    ctx.setLineDash([4,3]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = ok ? '#ffc44d' : 'rgba(255,196,77,.45)'; ctx.lineWidth = 2;
+    ctx.strokeRect(a.x-ts/2+2, a.y-ts/2+2, ts-4, ts-4); ctx.setLineDash([]);
   }
-  if (N.cur >= 0){   // Grabstelle: das Loch wächst sichtbar in die Erde
+  if (N.cur >= 0){   // Grabstelle: der Block wird von der offenen Seite her abgetragen
     const a = tileC(L,N.cur), p = Math.min(1, N.cp/TILE_WORK[N.t[N.cur]]);
     const xi0 = N.cur%NW, yi0 = (N.cur/NW)|0, nb0 = [[-1,0],[1,0],[0,-1],[0,1]].find(([dx,dy]) => tileFree(c,xi0+dx,yi0+dy)) || [0,-1];
-    const hx = a.x+nb0[0]*ts*.5*(1-p), hy = a.y+nb0[1]*ts*.5*(1-p), hr = ts*(.2+.32*p);
-    ctx.fillStyle = '#a7835c'; ctx.beginPath(); ctx.arc(hx,hy,hr+3,0,6.283); ctx.fill();
-    ctx.fillStyle = '#120b06'; ctx.beginPath(); ctx.arc(hx,hy,hr+1.3,0,6.283); ctx.fill();
-    ctx.fillStyle = '#2c1d13'; ctx.beginPath(); ctx.arc(hx,hy,hr,0,6.283); ctx.fill();
-    const xi = N.cur%NW, yi = (N.cur/NW)|0;
-    const nb = [[-1,0],[1,0],[0,-1],[0,1]].find(([dx,dy]) => tileFree(c,xi+dx,yi+dy)) || [0,-1];
+    const bx = a.x-ts/2, by = a.y-ts/2, e = ts*p;
+    ctx.fillStyle = '#24170e';
+    if (nb0[0] < 0) ctx.fillRect(bx, by, e, ts); else if (nb0[0] > 0) ctx.fillRect(bx+ts-e, by, e, ts); else if (nb0[1] < 0) ctx.fillRect(bx, by, ts, e); else ctx.fillRect(bx, by+ts-e, ts, e);
+    ctx.strokeStyle = 'rgba(20,12,6,.7)'; ctx.lineWidth = 1.2; ctx.beginPath();
+    ctx.moveTo(bx+ts*.2, by+ts*.3); ctx.lineTo(bx+ts*.45, by+ts*.5); ctx.lineTo(bx+ts*.4, by+ts*.8); ctx.moveTo(bx+ts*.45, by+ts*.5); ctx.lineTo(bx+ts*.8, by+ts*.4); ctx.stroke();
+    const nb = nb0;
     const dn = Math.max(1, Math.min(3, 1+(c.n.digger>0)+(c.n.worker>8)));
     for (let k=0;k<dn;k++){
       const bx = a.x+nb[0]*ts*.62+(k-1)*nb[1]*ts*.3, by = a.y+nb[1]*ts*.62+(k-1)*nb[0]*ts*.3, wob = Math.sin(tt*12+k*2)*1.2;
@@ -154,6 +135,14 @@ function renderUnder(){
   c.chambers.forEach((ch,i) => { if (!ch || ch.gx === undefined) return; const r = ROOM[ch.type];
     drawChamber({rx:r.w*ts/2-2, ry:r.h*ts/2-2, ts}, {x:ox+(ch.gx+r.w/2)*ts, y:oy+(ch.gy+r.h/2)*ts}, ch, c, i, tt); });
   nestLife(c, L, tt);
+  if ((buildSel || moveSel >= 0) && hoverT){   // Vorschau: grün = passt, rot = kein Platz
+    const type = buildSel || c.chambers[moveSel].type, r = ROOM[type], p = placeAt(c,type,hoverT.x,hoverT.y);
+    const ok = spotOk(c,type,p.gx,p.gy, moveSel) && (moveSel >= 0 || canBuild(c,type));
+    ctx.fillStyle = ok ? 'rgba(90,200,110,.35)' : 'rgba(230,80,60,.35)'; ctx.strokeStyle = ok ? '#5fd07a' : '#e8553f'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(ox+p.gx*ts+1, oy+p.gy*ts+1, r.w*ts-2, r.h*ts-2, 6); ctx.fill(); ctx.stroke();
+    ctx.font = '700 12px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+    ctx.fillText(ok ? (BT_N[type] || 'Königin') : '✕', ox+(p.gx+r.w/2)*ts, oy+(p.gy+r.h/2)*ts);
+  }
   // Glasscheibe
   ctx.save(); ctx.beginPath(); ctx.rect(ox, oy-sky, W, H+sky); ctx.clip();
   const gl = ctx.createLinearGradient(ox, oy-sky, ox+W*.6, oy+H); gl.addColorStop(0,'rgba(255,255,255,.10)'); gl.addColorStop(.25,'rgba(255,255,255,0)'); gl.addColorStop(.55,'rgba(255,255,255,0)'); gl.addColorStop(.62,'rgba(255,255,255,.07)'); gl.addColorStop(.7,'rgba(255,255,255,0)');
@@ -217,17 +206,6 @@ function nestLife(c, L, tt){
   const Rm = mulberry32(5); ctx.fillStyle = 'rgba(40,24,12,.55)';
   for (let k=0;k<Math.min(160, 20+N.dug*2);k++){ const a = Math.PI+Rm()*Math.PI, r = Math.sqrt(Rm()); ctx.beginPath(); ctx.arc(mx+Math.cos(a)*mw*r*.95, oy+Math.sin(a)*mh*r*.95, 1+Rm()*1.2, 0, 6.283); ctx.fill(); }
   ctx.fillStyle = '#120b06'; ctx.beginPath(); ctx.ellipse(mx, oy-1, ts*.42, ts*.2, 0, 0, 6.283); ctx.fill();
-  // Würmer ziehen langsam durch die Erde
-  if (!worms){ worms = []; for (let k=0;k<3;k++){ const s = []; const x0 = 2+rnd()*(NW-4), y0 = 6+rnd()*(NH-8); for (let q=0;q<10;q++) s.push({x:x0, y:y0}); worms.push({s, a:rnd()*6.28, v:.25+rnd()*.2}); } }
-  for (const w of worms){
-    const h = w.s[0];
-    if (run){ w.a += (Math.sin(tt*.7+w.v*9)*.6)*dts*2; h.x += Math.cos(w.a)*w.v*dts*2; h.y += Math.sin(w.a)*w.v*dts*2;
-      if (h.x < 1 || h.x > NW-1 || h.y < 3 || h.y > NH-1){ w.a += Math.PI; h.x = Math.max(1,Math.min(NW-1,h.x)); h.y = Math.max(3,Math.min(NH-1,h.y)); }
-      for (let q=1;q<w.s.length;q++){ const p = w.s[q-1], s2 = w.s[q], d = Math.hypot(p.x-s2.x,p.y-s2.y), L0 = .16; if (d > L0){ s2.x = p.x+(s2.x-p.x)*L0/d; s2.y = p.y+(s2.y-p.y)*L0/d; } } }
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    for (const [lw,col] of [[ts*.34,'#3a1d1a'],[ts*.24,'#d98a86']]){ ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); w.s.forEach((p,q) => q ? ctx.lineTo(ox+p.x*ts, oy+p.y*ts) : ctx.moveTo(ox+p.x*ts, oy+p.y*ts)); ctx.stroke(); }
-    ctx.fillStyle = '#c06f6a'; const b2 = w.s[3]; ctx.beginPath(); ctx.arc(ox+b2.x*ts, oy+b2.y*ts, ts*.15, 0, 6.283); ctx.fill();
-  }
   // Träger: folgen der Wegekarte zum Ziel
   for (const u of carriers){
     const d = maps[u.dest];
@@ -267,8 +245,8 @@ function nestLife(c, L, tt){
 }
 // Erste Schritte (wie beim Start einer neuen Kolonie)
 const TUT = [
-  {t:'Deine Königin hat sich eingegraben. Ziehe mit dem Finger über die Erde, um Gänge zu markieren – deine Arbeiterinnen graben sie aus.', done:c => c.nest.dug >= 6},
-  {t:'Gut! Tippe jetzt auf einen freien Gang und baue dort eine Futterkammer (3 × 2 Felder, kostet Futter und Erde).', done:c => c.chambers.some(ch => ch && ch.type === 'store')},
+  {t:'Deine Königin sitzt in ihrer winzigen Brutkammer. Tippe Erdblöcke an oder ziehe darüber – deine Arbeiterinnen bauen sie Block für Block ab.', done:c => c.nest.dug >= 6},
+  {t:'Gut! Wähle unten bei „Bauen“ das Futterlager und tippe auf eine freie Fläche (2 × 2). Grün heißt: passt.', done:c => c.chambers.some(ch => ch && ch.type === 'store')},
   {t:'Tippe unten auf „Oberfläche“ und lege mit „Spur“ eine Duftspur vom Hügel zum Futter.', done:() => view === 'surface'},
 ];
 function tutCheck(){
@@ -296,7 +274,7 @@ function tutDraw(L, at){
 function drawChamber(L,p,ch,c,i,tt){
   const {rx,ry} = L, def = CHAMBERS[ch.type];
   const prog = ch.done ? 1 : Math.min(1, ch.prog/def.work);
-  const rr = Math.min(rx,ry)*.7;
+  const rr = Math.min(rx,ry)*.3;
   ctx.fillStyle = 'rgba(176,138,96,.75)'; ctx.beginPath(); ctx.roundRect(p.x-rx-2,p.y-ry-2,rx*2+4,ry*2+4,rr+2); ctx.fill();
   ctx.save();
   ctx.beginPath(); ctx.roundRect(p.x-rx,p.y-ry,rx*2,ry*2,rr); ctx.clip();
@@ -354,18 +332,36 @@ function drawChamber(L,p,ch,c,i,tt){
     const n = lv, w = 9, x0 = p.x-(n-1)*w/2;
     for (let k=0;k<n;k++){ const sx = x0+k*w, sy = p.y-ry+6; ctx.fillStyle = '#2a1a0a'; star(sx,sy+1.2,4.6); ctx.fillStyle = lv >= 5 ? '#ffe27a' : lv >= 3 ? '#f2b84b' : '#d9a24a'; star(sx,sy,4); }
   }
-  if (L.ts < 15 && ch.done && !ch.upg) return;
+  if (L.ts < 34 && ch.done && !ch.upg) return;
   ctx.font = '700 '+(L.ts < 18 ? 10 : 11.5)+'px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
   ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,12,6,.85)'; ctx.strokeText(label, p.x, p.y+ry-2);
   ctx.fillStyle = ch.done ? '#f3e7d3' : '#efa63c'; ctx.fillText(label, p.x, p.y+ry-2);
 }
+let buildSel = null, moveSel = -1, hoverT = null;
+function setBuild(t){ buildSel = buildSel === t ? null : t; moveSel = -1; renderBuildBar(); }
 function underTap(sx,sy){
   const c = G.colonies[0], p = nestPick(sx,sy); if (!p) return;
+  hoverT = p;
+  if (moveSel >= 0){ if (moveRoom(c,moveSel,p.x,p.y)){ toast(CHAMBERS[c.chambers[moveSel].type].n+' versetzt.','good'); moveSel = -1; renderBuildBar(); } else toast('Hier ist kein Platz – das Bauteil braucht frei gegrabene Fläche.'); return; }
+  if (buildSel){
+    const t = buildSel, pp = placeAt(c,t,p.x,p.y);
+    if (!spotOk(c,t,pp.gx,pp.gy)){ toast('Kein Platz: '+CHAMBERS[t].n+' braucht '+ROOM[t].w+' × '+ROOM[t].h+' freie Felder.'); return; }
+    if (c.digSlot >= 0){ toast('Es wird schon gebaut – warte, bis es fertig ist.'); return; }
+    if (!canBuild(c,t)){ toast(c.food < chamberCost(c,t) ? 'Zu wenig Futter.' : 'Zu wenig Erde – grabe weitere Blöcke ab.'); return; }
+    buildRoom(c,t,p.x,p.y,true); toast(CHAMBERS[t].n+' wird gebaut.','good'); sfx('thud',.25); buildSel = null; renderBuildBar(); tutCheck(); return;
+  }
   const r = roomAt(c,p.x,p.y);
   if (r >= 0){ openChamber(r); return; }
   const v = c.nest.t[nIdx(p.x,p.y)];
-  if (v === 0){ uTile = p; openChamber(-1); return; }
-  if (v === 3) toast('Stein lässt sich nicht graben.');
+  if (v === 0) toast('Wähle unten ein Bauteil und tippe dann auf die freie Fläche.');
+  else if (v === 3) toast('Stein lässt sich nicht abbauen.');
+}
+const BT_N = {brood:'Brutplatz', store:'Futterlager', fungus:'Pilzgarten', guard:'Wache', honey:'Honig'};
+function renderBuildBar(){
+  const el = $('buildG'); if (!el || !G || G.demo) return; const c = G.colonies[0]; if (!c.nest) return;
+  const html = '<span class="glabel">Bauen</span>'+BUILDABLE.map(t => `<button class="brood bt" data-bt="${t}" aria-pressed="${buildSel === t}" ${canBuild(c,t)?'':'data-poor'}><b>${BT_N[t]}</b><small>${chamberCost(c,t)} F · ${roomSoil(c,t)} E · ${ROOM[t].w}×${ROOM[t].h}</small></button>`).join('')
+    + (moveSel >= 0 ? '<button class="brood" data-bt="cancel"><b>Versetzen abbrechen</b><small>Ziel antippen</small></button>' : '');
+  if (el.innerHTML !== html) el.innerHTML = html;
 }
 
 // ---------- HUD ----------

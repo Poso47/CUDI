@@ -6,7 +6,7 @@ const carryAdd = c => (c.sp.mod.carry || 0) + ((c.qn && c.qn.mod.carry) || 0) + 
 const costOf = (c,t) => Math.max(1, Math.round((t === 'worker' ? (c.sp.mod.wcost ?? 10) : TYPES[t].cost)*CM(c,t,'cost')));
 const chCount = (c,type) => { let n = 0; for (const ch of c.chambers) if (ch && ch.done && ch.type === type) n += ch.lvl || 1; return n; };   // Ausbaustufen zählen mit
 const capOf = c => Math.round((40 + 30*chCount(c,'brood') + 20*c.up.brood)*M(c,'cap'));
-const storeCap = c => Math.round((150 + 250*chCount(c,'store') + 40*((c.n && c.n.honey) || 0)*CM(c,'honey','store'))*M(c,'store'));
+const storeCap = c => Math.round((150 + 250*chCount(c,'store') + 120*chCount(c,'honey') + 40*((c.n && c.n.honey) || 0)*CM(c,'honey','store'))*M(c,'store'));
 const nestMax = c => Math.round((1000 + 400*chCount(c,'guard'))*M(c,'qhp'));
 const antMaxHp = (c,t) => TYPES[t].hp*(1+.3*c.up.armor)*M(c,'hp')*CM(c,t,'hp')*(t === 'soldier' ? M(c,'shp') : 1);
 const chamberCost = (c,type) => Math.round(CHAMBERS[type].cost*Math.max(1, 1+.25*(c.chambers.filter(Boolean).length-3))*M(c,'chcost'));

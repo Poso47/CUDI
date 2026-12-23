@@ -257,3 +257,13 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
   #broodG .brood{flex:none;}
   #bar.under #tools{display:none;}
 }
+#buildG{display:none;}
+#bar.under #buildG{display:flex;}
+#bar.under #tools{display:none;}
+.bt[aria-pressed="true"]{outline:2px solid #5fd07a;background:#2d3a22;}
+.bt[data-poor] small{color:#e8956f;}
+@media (max-width:640px){
+  #buildG{flex-wrap:nowrap;overflow-x:auto;flex:1 1 100%;min-width:0;max-width:100%;scrollbar-width:none;}
+  #buildG::-webkit-scrollbar{display:none;}
+  #buildG .brood{flex:none;}
+}

@@ -1,9 +1,9 @@
 // ---------- Der Bau als Ameisenfarm-Kasten: Erde wegräumen, Kammern platzieren, Material ----------
-// Felder: 0 frei (gegraben), 1 Erde, 2 Lehm (hart), 3 Stein (nicht grabbar), 4 Wurzel (zäh)
+// Blöcke: 0 frei (abgebaut), 1 Erde, 2 Lehm (hart), 3 Stein (nicht abbaubar), 4 Wurzel (zäh), 5 Dreck (locker)
 // Fundstücke: 0 nichts, 1 Chitinstück, 2 Samenvorrat
 const NW = 26, NH = 24;
-const TILE_WORK = [0, 2, 6, 0, 4], TILE_SOIL = [0, 1, 2, 0, 1];
-const ROOM = {queen:{w:4,h:2}, brood:{w:3,h:2,soil:8}, store:{w:3,h:2,soil:6}, fungus:{w:4,h:2,soil:12}, guard:{w:3,h:2,soil:10}};
+const TILE_WORK = [0, 2, 6, 0, 4, 1.2], TILE_SOIL = [0, 1, 2, 0, 1, 1];
+const ROOM = {queen:{w:2,h:2}, brood:{w:2,h:2,soil:8}, store:{w:2,h:2,soil:6}, fungus:{w:3,h:2,soil:12}, guard:{w:2,h:2,soil:10}, honey:{w:2,h:2,soil:10}};
 const FIND = {1:{n:'Chitinstück', chit:4}, 2:{n:'Samenvorrat', food:20}};
 const nIdx = (x,y) => y*NW+x;
 const inNest = (x,y) => x >= 0 && y >= 0 && x < NW && y < NH;
@@ -11,7 +11,7 @@ const upChit = l => 3*(l+1), chUpChit = ch => 3*chLvl(ch);   // Chitin für Fors
 
 function initNest(c, seed){
   const R = mulberry32(seed || 4242), t = new Uint8Array(NW*NH).fill(1), it = new Uint8Array(NW*NH), cx = NW>>1;
-  for (let y=0;y<NH;y++) for (let x=0;x<NW;x++){ const d = y/NH; if (d > .35 && R() < .12+d*.45) t[nIdx(x,y)] = 2; }
+  for (let y=0;y<NH;y++) for (let x=0;x<NW;x++){ const d = y/NH; if (d > .35 && R() < .12+d*.45) t[nIdx(x,y)] = 2; else if (d < .45 && R() < .38-d*.6) t[nIdx(x,y)] = 5; }
   for (let k=0;k<8;k++){   // Steine
     const sx = (R()*NW)|0, sy = 3+((R()*(NH-3))|0), r = k < 3 ? .6 : 1.5+R()*1.2;
     if (Math.abs(sx-cx) < 4 && sy < 8) continue;
@@ -25,16 +25,17 @@ function initNest(c, seed){
     const x = (R()*NW)|0, y = 2+((R()*(NH-2))|0), i = nIdx(x,y);
     if (t[i] === 1 || t[i] === 2) it[i] = k < 14 ? 1 : 2;
   }
-  // Einstieg: Schacht von der Oberfläche zur Königinnenkammer
-  for (let y=0;y<4;y++){ t[nIdx(cx,y)] = 0; it[nIdx(cx,y)] = 0; }
-  for (let y=4;y<6;y++) for (let x=cx-2;x<cx+2;x++){ t[nIdx(x,y)] = 0; it[nIdx(x,y)] = 0; }
+  // Einstieg: schmaler Schacht zur winzigen Brutkammer der Königin (2 × 2)
+  for (let y=0;y<3;y++){ t[nIdx(cx,y)] = 0; it[nIdx(cx,y)] = 0; }
+  for (let y=3;y<5;y++) for (let x=cx-1;x<cx+1;x++){ t[nIdx(x,y)] = 0; it[nIdx(x,y)] = 0; }
+  for (let y=0;y<6;y++) for (let x=cx-2;x<cx+2;x++) if (t[nIdx(x,y)] === 3) t[nIdx(x,y)] = 1;
   c.nest = {t, it, mk:new Uint8Array(NW*NH), cur:-1, cp:0, ver:1, dug:0};
   c.mat = c.mat || {soil:6, chit:3};
-  return {gx:cx-2, gy:4};
+  return {gx:cx-1, gy:3};
 }
 const tileFree = (c,x,y) => inNest(x,y) && c.nest.t[nIdx(x,y)] === 0;
 const roomAt = (c,x,y) => c.chambers.findIndex(ch => ch && ch.gx !== undefined && x >= ch.gx && x < ch.gx+ROOM[ch.type].w && y >= ch.gy && y < ch.gy+ROOM[ch.type].h);
-const diggable = v => v === 1 || v === 2 || v === 4;
+const diggable = v => v === 1 || v === 2 || v === 4 || v === 5;
 function reachable(c,i){ const x = i%NW, y = (i/NW)|0; return (y === 0 && x === NW>>1) || tileFree(c,x-1,y) || tileFree(c,x+1,y) || tileFree(c,x,y-1) || tileFree(c,x,y+1); }
 function markTile(c,x,y,on){
   if (!inNest(x,y)) return false;
@@ -76,8 +77,17 @@ function roomSpot(c,type,x,y){
   return null;
 }
 const roomSoil = (c,type) => Math.round((ROOM[type].soil || 0)*M(c,'chcost'));
-function buildRoom(c,type,x,y){
-  const sp = roomSpot(c,type,x,y), cost = chamberCost(c,type), soil = roomSoil(c,type);
+// Bauteil genau an Feld (x,y) setzen (Feld = linke obere Ecke der Mitte); skip = Index, der beim Versetzen ignoriert wird
+function placeAt(c,type,x,y){ const {w,h} = ROOM[type]; return {gx:x-((w-1)>>1), gy:y-((h-1)>>1)}; }
+function spotOk(c,type,gx,gy,skip){
+  const {w,h} = ROOM[type];
+  for (let yy=gy;yy<gy+h;yy++) for (let xx=gx;xx<gx+w;xx++){ if (!tileFree(c,xx,yy)) return false; const r = roomAt(c,xx,yy); if (r >= 0 && r !== skip) return false; }
+  return true;
+}
+function canBuild(c,type){ return c.digSlot < 0 && c.food >= chamberCost(c,type) && c.mat.soil >= roomSoil(c,type); }
+function moveRoom(c,i,x,y){ const ch = c.chambers[i]; if (!ch) return false; const p = placeAt(c,ch.type,x,y); if (!spotOk(c,ch.type,p.gx,p.gy,i)) return false; ch.gx = p.gx; ch.gy = p.gy; return true; }
+function buildRoom(c,type,x,y,exact){
+  const sp = exact ? (p => spotOk(c,type,p.gx,p.gy) ? p : null)(placeAt(c,type,x,y)) : roomSpot(c,type,x,y), cost = chamberCost(c,type), soil = roomSoil(c,type);
   if (!sp || c.digSlot >= 0 || c.food < cost || c.mat.soil < soil) return false;
   c.food -= cost; c.mat.soil -= soil;
   let i = c.chambers.findIndex(ch => !ch); if (i < 0) i = c.chambers.length;
@@ -87,7 +97,7 @@ function buildRoom(c,type,x,y){
 // Alte Spielstände (feste Kammerplätze) in den Kasten übertragen
 function migrateNest(c){
   const q = initNest(c, 4242), cx = NW>>1;
-  const spots = [[cx-6,4],[cx+3,4],[cx-6,8],[cx+3,8],[cx-2,8],[cx-6,12],[cx+3,12],[cx-2,12],[cx-6,16],[cx+3,16],[cx-2,16]];
+  const spots = [[cx-5,3],[cx+3,3],[cx-5,7],[cx+3,7],[cx-1,7],[cx-5,11],[cx+3,11],[cx-1,11],[cx-5,15],[cx+3,15],[cx-1,15]];
   let k = 0;
   c.chambers = c.chambers.map(ch => {
     if (!ch) return null;
@@ -95,7 +105,7 @@ function migrateNest(c){
     const [gx,gy] = spots[k++ % spots.length], {w,h} = ROOM[ch.type];
     for (let y=gy;y<gy+h;y++) for (let x=gx;x<gx+w;x++) if (inNest(x,y)){ c.nest.t[nIdx(x,y)] = 0; c.nest.it[nIdx(x,y)] = 0; }
     for (let x=Math.min(gx,cx);x<=Math.max(gx+w-1,cx);x++) c.nest.t[nIdx(x,gy)] = 0;   // Gang zur Mitte
-    for (let y=4;y<=gy;y++) c.nest.t[nIdx(cx,y)] = 0;
+    for (let y=3;y<=gy;y++) c.nest.t[nIdx(cx,y)] = 0;
     return {...ch, gx, gy};
   }).filter(Boolean);
   c.digSlot = c.chambers.findIndex(ch => !ch.done || ch.upg);
