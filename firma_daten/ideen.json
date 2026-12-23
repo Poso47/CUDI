@@ -2,7 +2,7 @@
  "erzeugt": "2026-12-22T12:47:10Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 54,
+ "anzahl": 50,
  "neu": 3,
  "ideen": [
   {
@@ -1445,128 +1445,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-16T16:03:31Z"
-  },
-  {
-   "id": "idee-1a32c5ca",
-   "bereich": "ranking",
-   "titel": "Die gigantischsten Auslegerbrücken weltweit",
-   "thema": "Ein Blick auf die größten Auslegerbrücken der Welt und ihre imposanten Dimensionen.",
-   "begruendung": "Bezieht sich direkt auf den Trendintrag zur Liste der größten Auslegerbrücken bei Wikipedia.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "vorlage",
-   "hinweis": "passende Vorlage „groesste-inseln“",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "vorlage": "groesste-inseln"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-16T01:18:26Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-21aeb174",
-   "bereich": "fakten",
-   "titel": "Was du über das G20-Treffen wissen musst",
-   "thema": "Die wichtigsten Fakten rund um den G20-Gipfel und seine Bedeutung.",
-   "begruendung": "Stützt sich auf die Wikipedia-Trenddaten zum Thema G20.",
-   "quelle": {
-    "name": "G20",
-    "typ": "trend",
-    "score": 80.6,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Die wichtigsten Fakten rund um den G20-Gipfel und seine Bedeutung.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-16T01:18:26Z",
-   "recherche": [
-    {
-     "text": "Alles, was du zum hochkarätigen Treffen wissen musst.",
-     "status": "einzeln",
-     "datum": "2026-12-15",
-     "quellen": [
-      {
-       "quelle": "blick.ch",
-       "url": "https://www.blick.ch/ausland/g20-in-florida-das-musst-du-wissen/sb2lm1w",
-       "datum": "2026-12-15"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-95126fd7",
-   "bereich": "fakten",
-   "titel": "Hintergründe zur Ära von Airbus",
-   "thema": "Fakten rund um die Luftfahrtgeschichte und aktuelle Entwicklungen bei Airbus.",
-   "begruendung": "Basiert auf den Google-Trends und Meldungen zum Airbus A330.",
-   "quelle": {
-    "name": "airbus a330",
-    "typ": "trend",
-    "score": 93.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Fakten rund um die Luftfahrtgeschichte und aktuelle Entwicklungen bei Airbus.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-16T01:18:26Z"
-  },
-  {
-   "id": "idee-3047fb69",
-   "bereich": "story",
-   "titel": "Wenn man plötzlich im Büro im Mittelpunkt steht",
-   "thema": "Eine alltägliche Situation, in der man sich unerwartet im grellen Licht der Öffentlichkeit fühlt.",
-   "begruendung": "Greift die Stimmungsbeschreibung auf, passend zur hohen Aufmerksamkeit um prominente Personen wie Lee Majors.",
-   "quelle": {
-    "name": "Lee Majors",
-    "typ": "trend",
-    "score": 99.0,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Eine alltägliche Situation, in der man sich unerwartet im grellen Licht der Öffentlichkeit fühlt.",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-16T01:18:26Z"
   }
  ]
 }
