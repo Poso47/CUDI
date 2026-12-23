@@ -55,7 +55,7 @@ const RQ = {
   gather: {ab:5,  kann:'Sammlerinnen tragen 1 Futter mehr und laufen 10 % schneller.', natur:'Bei manchen Arten geht die junge Königin selbst auf Futtersuche, weil ihre Reserven nicht für die erste Brut reichen.'},
   warrior:{ab:6,  kann:'Kämpferinnen und Wachen: 20 % mehr Schaden und 20 % mehr Leben.', natur:'Gründen zwei Wegameisen-Königinnen gemeinsam ein Nest, bleibt am Ende oft nur eine übrig.'},
   scent:  {ab:8,  kann:'Duftspuren halten 70 % länger, Honigtau bringt 50 % mehr.', natur:'Die Königin der Schwarzen Wegameise trägt einen Duftstoff, der Arbeiterinnen friedlicher macht und ihre Eierstöcke hemmt.'},
-  shadow: {ab:10, kann:'Ameisen leben 35 % länger, oben beißen Feinde sie nur halb so stark.', natur:'Eine Wegameisen-Königin lebte in Gefangenschaft über 28 Jahre. Arbeiterinnen werden meist ein bis zwei Jahre alt.'},
+  shadow: {ab:10, kann:'Ameisen leben 35 % länger, oben beißen Feinde sie nur halb so stark.', natur:'Eine Wegameisen-Königin lebte in Gefangenschaft über 28 Jahre. Arbeiterinnen leben deutlich kürzer.'},
   frost:  {ab:12, kann:'Brut kostet auch nahe der Oberfläche nicht mehr, Lager +40 %.', natur:'Nach dem Hochzeitsflug wirft die junge Königin ihre Flügel ab, gräbt eine Kammer und überwintert darin.'},
 };
 const isQ = (c,k) => c.qKey === k;

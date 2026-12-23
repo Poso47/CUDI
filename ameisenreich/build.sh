@@ -36,6 +36,10 @@ VER=$(date -u +%Y%m%d.%H%M)
   printf '\n<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost") && location.protocol !== "capacitor:") navigator.serviceWorker.register("sw.js").catch(function(){});</script>\n'
   printf '</body>\n</html>\n'
 } > index.html
+# game.html für das Artefakt: eigenständige Seite mit Handybreite (ohne viewport-fit, die App legt sonst ihre Leiste darüber)
+{ printf '<!DOCTYPE html>\n<html lang="de">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">\n'
+  printf '<meta name="claude:search" content="Ameisenreich, ein deutsches Ameisen-Strategiespiel im Querformat. Man gräbt ein Nest, legt Reviere für Ameisenarten an, sammelt Karten, führt Duftspuren und verteidigt die Königin gegen wilde Insekten. Cartoon-Grafik, Geschichte in Kapiteln, Kampagne und freies Spiel.">\n'
+  cat game.html; printf '</html>\n'; } > game.tmp && mv game.tmp game.html
 rm -rf www && mkdir -p www/assets
 cp index.html manifest.webmanifest sw.js www/
 cp assets/icon-180.png assets/icon-192.png assets/icon-512.png www/assets/

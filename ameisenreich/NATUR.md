@@ -10,6 +10,15 @@ Ei → Larve → Puppe → Ameise wie in der Natur. Nur Larven fressen. Pflege b
 - Rote Waldameise: keine eigene Soldatenkaste. Rossameise als Speicher ist nur für eine andere Art gezeigt und deshalb nicht im Spiel.
 - Treiberameise „blind“ und Silberameise „ohne Soldaten“ waren nicht belegt und stehen deshalb nicht im Spiel. Laufkäfer: nichts Belastbares gefunden.
 
+## Königinnen und Kapitel 2
+Die Wirkung jeder Königin ist eine Spielregel. Der Naturtext dazu ist belegt, aber nicht die Ursache der Wirkung.
+- Treiberameisen, Eier im Monat (Schätzungen schwanken): https://entnemdept.ufl.edu/walker/ufbir/chapters/chapter_18.shtml · Kopfschild bei Cephalotes: https://antwiki.org/wiki/Phragmosis
+- Gemeinsame Nestgründung, meist überlebt eine Königin: https://pmc.ncbi.nlm.nih.gov/articles/PMC7419493 , https://en.wikipedia.org/wiki/Pleometrosis
+- Duftstoff der Königin: https://pmc.ncbi.nlm.nih.gov/articles/PMC2992706 · Höchstalter über 28 Jahre, Einzelfall in Gefangenschaft: https://entnemdept.ufl.edu/walker/ufbir/chapters/chapter_34.shtml/index_order.shtml
+- Marienkäfer, rund 25 Blattläuse am Tag: https://www.colorado.edu/asmagazine/2020/07/21/ladybugs-bright-colors-advertise-toxic-chemical-defenses · Wegameisen vertreiben sie: https://www.rhs.org.uk/advice/profile?PID=503
+- Ameisenlöwe wirft Sand: https://www.colorado.edu/asmagazine/2017/06/02/ingenious-predator-digs-pit-traps
+- Erfunden: Der Trichter des Riesen wächst ohne Ende, und Schnappkieferameisen springen im Spiel sicher aus jeder Falle.
+
 ## Quellen
 - Allgemein, Wegameise: https://en.wikipedia.org/wiki/Black_garden_ant · Wiesenameise: https://en.wikipedia.org/wiki/Yellow_meadow_ant
 - Waldameise: https://en.wikipedia.org/wiki/Formica_rufa · Blattschneider: https://en.wikipedia.org/wiki/Leafcutter_ant

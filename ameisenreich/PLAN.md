@@ -77,7 +77,7 @@ Fünf neue Wege: 1 **Kartennest** (Empfehlung) · 2 Jahreszeiten-Deck · 3 Exped
 | Kapitel | Level | Neu | Prüfung | Hauptkarte danach |
 |---|---|---|---|---|
 | 1 Mischwald | 6 | Graben, Karten legen, erste Wabe | Wolfsspinne | Ernteameise: harte Samen |
-| 2 Blumenwiese | 7 | Wabenhändler, eigenes Deck | Riesen-Ameisenlöwe | Silberameise: heißer Sand |
+| 2 Blumenwiese (gebaut, v12) | 7 | 4 Reviere, Königinnen, Blattlausherden (Wabenhändler kommt mit der Währung) | Riesen-Ameisenlöwe | Silberameise: heißer Sand |
 | 3 Wüste | 7 | Karten aufwerten, Königinnen | Heuschrecken-Fürst | Rossameise: Wege durch Holz |
 | 4 Dschungel | 8 | Zucht | Große Gottesanbeterin | Weberameise: Brücken |
 | 5 Sumpf | 8 | Gefährten-Karte | Wespen-Königin | Bombardierkäfer: Hitze |

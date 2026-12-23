@@ -1,7 +1,13 @@
 // ---------- view helpers ----------
 let VW = 800, VH = 600, DPR = Math.min(2, window.devicePixelRatio||1);
+// Querformat: Steht das Handy hochkant, wird das ganze Spiel gedreht (auch bei gesperrter Bildschirmdrehung)
+const ROT_Q = matchMedia('(orientation:portrait) and (pointer:coarse) and (max-width:700px)');
+let ROT = false;
+function orient(){ ROT = ROT_Q.matches; document.documentElement.classList.toggle('rot',ROT); document.getElementById('app').classList.toggle('lc', (ROT ? innerWidth : innerHeight) < 520); }
+const boxOf = el => { const r = el.getBoundingClientRect(); return ROT ? {width:r.height, height:r.width} : r; };
+addEventListener('resize', () => { orient(); resize(); }); orient();
 function resize(){
-  const r = cv.getBoundingClientRect();
+  const r = boxOf(cv);
   VW = Math.max(1,r.width); VH = Math.max(1,r.height);
   DPR = Math.min(2, window.devicePixelRatio||1);
   cv.width = Math.round(VW*DPR); cv.height = Math.round(VH*DPR);

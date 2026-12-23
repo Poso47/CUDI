@@ -118,3 +118,9 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 - `07d-revier-ui.js`: Zeichnen, Nahansicht (`ncam`), Tutorial `RTUT`, Königin- und Revierblatt, Kartensammlung und Deck, Belohnung.
 - Speichern: Version 2 mit Umbau-Schritten, Sicherung und Rettung beschädigter Stände. Es wird nichts mehr gelöscht, wenn das Laden scheitert.
 - Balance: `node tools/revier-bot.mjs [Level|alle] [Läufe] [gut,kurz,ohne] [log]`.
+
+### v12: Kapitel 2, Königinnen, Querformat, neuer Bereich vor dem Spiel
+- Auftrag: drei Lücken schließen (Kartenstufe, Königinnen, Warnsignal), Kapitel 2 Blumenwiese, Menü entlasten, auf dem Handy quer.
+- `KAP`, `STORY` (Level 7–13), `RQ` (Königinnen mit Freischaltung `ab`), `waveAt` (Wellen laufen mit `again` weiter), `alarm()` (Töne im Browser erzeugt), Marienkäfer `beh:'herd'`, Riesentrichter `s.big`.
+- `07e-menu.js`: eine Seite je Aufgabe (`goPage`): Start, Levelkarte, Vorbereitung, Karten, Königin, Mehr. Neues Kapitel = eine Zeile in `KAP`.
+- Querformat: hochkant dreht `orient()` das ganze Spiel (`.rot`), Koordinaten laufen über `local()` und `boxOf()`. Klasse `.lc` = flaches Querformat. CSS nutzt `@container` statt `@media`, damit es auch gedreht stimmt.

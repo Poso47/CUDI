@@ -30,29 +30,77 @@
     <div id="abil" hidden></div>
     <div id="lvup" hidden><b id="lvupT">Stufe 2</b><small id="lvupS">+1 Talentpunkt</small></div>
 
-    <div class="overlay" id="menu">
-      <div class="card menu">
-        <h1>Ameisenreich</h1>
-        <p class="tag">Führe dein Volk vom ersten Krümel bis zur Herrschaft über den Waldboden. Lenke Duftspuren, grabe Kammern, überstehe den Winter und zerstöre die Nester wilder Insekten.</p>
-        <button class="go cont" id="btnContinue" hidden>Fortsetzen<small id="contInfo"></small></button>
-        <div class="seg tabs" id="modeTabs">
-          <button data-v="story" aria-pressed="true">Geschichte</button>
-          <button data-v="campaign" aria-pressed="false">Kampagne</button>
-          <button data-v="free" aria-pressed="false">Freies Spiel</button>
-          <button data-v="help" aria-pressed="false">Anleitung</button>
+    <div class="overlay" id="menu" data-pg="home">
+      <section class="pg" data-p="home">
+        <div class="hero"><h1>Ameisenreich</h1><p id="homeSub"></p>
+          <button class="go" id="btnContinue" hidden>Weiterspielen<small id="contInfo"></small></button>
+          <button class="go" id="btnPlay" data-go="map">Spielen<small id="playInfo"></small></button>
+          <nav class="tiles" id="homeNav"></nav></div>
+      </section>
+      <section class="pg" data-p="map" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2 id="mapT"></h2><span class="chapnav"><button data-kap="-1" id="kapP" aria-label="Voriges Kapitel">‹</button><span id="kapN"></span><button data-kap="1" id="kapX" aria-label="Nächstes Kapitel">›</button></span></header>
+        <div class="two mapgrid"><div id="storyList"></div><div class="side"><div id="storyBrief"></div><button class="go" id="btnNext"></button></div></div>
+      </section>
+      <section class="pg" data-p="prep" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2 id="prepT"></h2><button class="go" id="btnStory">Level starten</button></header>
+        <div class="scroll"><p class="foe" id="prepFoe"></p><div class="slots" id="deckNow"></div><p class="warn" id="prepWarn"></p><p class="lbl" id="stripL">Antippen, um eine Art ins Deck zu nehmen</p><div class="strip" id="deckStrip"></div></div>
+      </section>
+      <section class="pg" data-p="cards" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Karten</h2><span id="cardsH" class="cnt"></span></header>
+        <div class="two"><div class="scroll"><div class="kgrid" id="cardGrid"></div></div><div class="side" id="cardInfo"></div></div>
+      </section>
+      <section class="pg" data-p="queen" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Deine Königin</h2></header>
+        <div class="two"><div class="scroll"><div class="kgrid" id="queenGrid"></div></div><div class="side scroll" id="queenInfo"></div></div>
+      </section>
+      <section class="pg" data-p="more" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Mehr</h2></header>
+        <nav class="tiles big"><button data-go="campaign"><b>Kampagne</b><small>21 Level ohne Karten</small></button><button data-go="free"><b>Freies Spiel</b><small>Eigene Regeln, jede Welt</small></button><button data-go="ach"><b>Erfolge</b><small id="achCount"></small></button><button data-go="help"><b>Anleitung</b><small>Alles zum Nachlesen</small></button></nav>
+      </section>
+      <section class="pg" data-p="campaign" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Kampagne</h2><button class="pick" data-go="setup" data-pick></button></header>
+        <div class="two"><div class="scroll"><div class="levels" id="levelList"></div></div><div class="side"><div class="scroll" id="levelBrief"></div><button class="go" id="btnLevel">Level starten</button></div></div>
+      </section>
+      <section class="pg" data-p="free" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Freies Spiel</h2><button class="pick" data-go="setup" data-pick></button><button class="go" id="btnStart">Kolonie gründen</button></header>
+        <div class="scroll"><div class="opt"><span>Insektennester</span>
+            <div class="seg" id="optDiff">
+              <button data-v="easy" aria-pressed="false">Leicht · 3</button>
+              <button data-v="normal" aria-pressed="true">Normal · 5</button>
+              <button data-v="hard" aria-pressed="false">Schwer · 8</button>
+            </div>
+          </div>
+          <div class="opt"><span>Revier</span>
+            <div class="seg" id="optSize">
+              <button data-v="small" aria-pressed="false">Klein</button>
+              <button data-v="medium" aria-pressed="true">Mittel</button>
+              <button data-v="large" aria-pressed="false">Groß</button>
+            </div>
+          </div>
+          <div class="opt col"><span>Welt</span>
+            <div class="biomes" id="biomeList"></div>
+          </div>
+          <div class="opt"><span>Jahreszeiten</span>
+            <div class="seg" id="optSeasons">
+              <button data-v="on" aria-pressed="true">Mit Winter</button>
+              <button data-v="off" aria-pressed="false">Ewiger Sommer</button>
+            </div>
+          </div>
+          
+          <div class="best" id="best"></div>
         </div>
-        <div id="setupBlock">
-        <p class="lbl">Deine Ameisenart</p>
-        <div class="species" id="speciesList"></div>
-        <p id="spDesc"></p>
-        <p class="lbl">Deine Königin</p>
-        <div class="species queens" id="queenList"></div>
-        <p id="qDesc" class="pdesc"></p>
-        </div>
-        <section id="tabHelp" class="help" hidden>
-          <h3>Geschichte: Königin, Reviere, Karten</h3>
+      </section>
+      <section class="pg" data-p="setup" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Art und Königin</h2></header>
+        <div class="two"><div class="scroll"><div class="species" id="speciesList"></div></div><div class="side scroll"><p id="spDesc"></p><p class="lbl">Königin</p><div class="species queens" id="queenList"></div><p id="qDesc"></p></div></div>
+      </section>
+      <section class="pg" data-p="ach" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Erfolge</h2></header><div class="scroll"><div id="achList"></div></div>
+      </section>
+      <section class="pg" data-p="help" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Anleitung</h2></header><div class="scroll help"><h3>Geschichte: Königin, Reviere, Karten</h3>
           <ul>
-            <li><b>Karten</b> sammelst du in der Geschichte. Aus ihnen stellst du dein Deck aus 3 Arten zusammen. Es braucht eine Art, die sammelt, und eine, die gräbt.</li>
+            <li><b>Karten</b> sammelst du in der Geschichte. Aus ihnen stellst du dein Deck zusammen: 3 Arten am Anfang, 4 ab Rang 2, 5 ab Rang 3. Es braucht eine Art, die sammelt, und eine, die gräbt.</li>
             <li><b>Revier</b>: Jede Art braucht einen eigenen, frei gegrabenen Bereich mit Mindestgröße. Erst dann legt die Königin Eier für sie. Mehr Blöcke heißt mehr Tiere.</li>
             <li><b>Doppelte Karten</b>: Zwei doppelte Karten heben eine Art um eine Stufe. Jede Stufe macht sie 12 % besser. Dein Rang begrenzt die höchste Stufe.</li>
             <li><b>Königinnen</b>: Sieben Königinnen warten in der Geschichte. Ab Level 4 wählst du vor dem Start eine aus.</li>
@@ -101,51 +149,8 @@
           <p>7 Welten mit eigenen Pflanzen, Licht und Gefahren. 20 Ameisenarten mit Stärken und Schwächen – in ihrer Heimatwelt laufen sie 10 % schneller. Die Königin gibt dem ganzen Volk einen zusätzlichen Bonus.</p>
           <h3>Tasten</h3>
           <p>Leertaste Pause · 1/2/3 Tempo · A/S/D Arbeiterin/Soldatin/Späherin · F Forschung · T Entwicklung · 4–0 Fähigkeiten · B Bau · M Ton · F2 Debug</p>
-        </section>
-        <section id="tabStory">
-          <div class="levels" id="storyList"></div>
-          <div class="brief" id="storyBrief"></div>
-          <div id="queenNow"></div>
-          <div id="deckNow"></div>
-          <button class="go" id="btnStory">Level starten</button>
-          <h3 class="chap" id="cardsH">Deine Karten</h3>
-          <div class="kgrid" id="cardGrid"></div>
-          <div class="brief" id="cardInfo"></div>
-        </section>
-        <section id="tabCampaign">
-          <div class="levels" id="levelList"></div>
-          <div class="brief" id="levelBrief"></div>
-          <button class="go" id="btnLevel">Level starten</button>
-        </section>
-        <section id="tabFree" hidden>
-          <div class="opt"><span>Insektennester</span>
-            <div class="seg" id="optDiff">
-              <button data-v="easy" aria-pressed="false">Leicht · 3</button>
-              <button data-v="normal" aria-pressed="true">Normal · 5</button>
-              <button data-v="hard" aria-pressed="false">Schwer · 8</button>
-            </div>
-          </div>
-          <div class="opt"><span>Revier</span>
-            <div class="seg" id="optSize">
-              <button data-v="small" aria-pressed="false">Klein</button>
-              <button data-v="medium" aria-pressed="true">Mittel</button>
-              <button data-v="large" aria-pressed="false">Groß</button>
-            </div>
-          </div>
-          <div class="opt col"><span>Welt</span>
-            <div class="biomes" id="biomeList"></div>
-          </div>
-          <div class="opt"><span>Jahreszeiten</span>
-            <div class="seg" id="optSeasons">
-              <button data-v="on" aria-pressed="true">Mit Winter</button>
-              <button data-v="off" aria-pressed="false">Ewiger Sommer</button>
-            </div>
-          </div>
-          <button class="go" id="btnStart">Kolonie gründen</button>
-          <div class="best" id="best"></div>
-        </section>
-        <section class="achs"><div class="achs-h">Erfolge <span id="achCount"></span></div><div id="achList"></div></section>
-      </div>
+        </div>
+      </section>
     </div>
 
     <div class="overlay" id="sheet" hidden>

@@ -161,7 +161,7 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 const pts = new Map();
 let gesture = 'none', pinch = null, lastW = null, moved = 0, markOn = true, lastU = null;
 const toWorld = (sx,sy) => ({x:cam.x+sx/cam.z, y:cam.y+sy/cam.z});
-function local(e){ const r = cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+function local(e, el=cv){ const r = el.getBoundingClientRect(); return ROT ? {x:e.clientY-r.top, y:r.right-e.clientX} : {x:e.clientX-r.left, y:e.clientY-r.top}; }
 
 cv.addEventListener('pointerdown', e => {
   if (!G) return;
@@ -251,8 +251,8 @@ function tapAt(w){
 }
 mini.addEventListener('pointerdown', e => {
   if (!G) return;
-  const jump = ev => { const r = mini.getBoundingClientRect();
-    cam.x = (ev.clientX-r.left)/r.width*G.W - VW/cam.z/2; cam.y = (ev.clientY-r.top)/r.height*G.H - VH/cam.z/2; clampCam(); };
+  const jump = ev => { const q = local(ev,mini), r = boxOf(mini);
+    cam.x = q.x/r.width*G.W - VW/cam.z/2; cam.y = q.y/r.height*G.H - VH/cam.z/2; clampCam(); };
   jump(e); mini.setPointerCapture(e.pointerId);
   const mv = ev => jump(ev), up = () => { mini.removeEventListener('pointermove',mv); mini.removeEventListener('pointerup',up); };
   mini.addEventListener('pointermove',mv); mini.addEventListener('pointerup',up);
@@ -274,18 +274,14 @@ function bindSeg(id,key){
     settings[key] = b.dataset.v; saveSettings(); syncMenu();
   }));
 }
-bindSeg('optDiff','diff'); bindSeg('optSize','size'); bindSeg('optSeasons','seasons'); bindSeg('modeTabs','mode');
+bindSeg('optDiff','diff'); bindSeg('optSize','size'); bindSeg('optSeasons','seasons');
 function applyGfx(){ TOON = {}; for (const k in SPR) delete SPR[k]; SPIDER = null; BEETLE = null; underKey = null; resize(); if (G){ for (const c of G.colonies) c.spr = null; G.bgKey = -1; } }
 const GOAL_TXT = {level:g => 'Volk-Stufe '+g.v+' erreichen', gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:g => (g.v ? g.v+' Insektennester' : 'Alle Insektennester')+' zerstören', survive:() => 'Ein ganzes Jahr überstehen', bugs:g => g.v+' Käfer oder Ameisenlöwen erlegen', kills:g => g.v+' Insekten besiegen', stock:g => g.v+' Futter auf Vorrat haben', research:g => g.v+' Forschungsstufen erreichen'};
 function syncMenu(){
   renderAch();
-  for (const [id,key] of [['optDiff','diff'],['optSize','size'],['optSeasons','seasons'],['modeTabs','mode']])
+  for (const [id,key] of [['optDiff','diff'],['optSize','size'],['optSeasons','seasons']])
     document.querySelectorAll('#'+id+' button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === settings[key])));
-  $('tabCampaign').hidden = settings.mode !== 'campaign';
-  $('tabStory').hidden = settings.mode !== 'story'; if (settings.mode === 'story') renderStory();
-  $('tabFree').hidden = settings.mode !== 'free';
-  $('tabHelp').hidden = settings.mode !== 'help'; if (settings.mode === 'help') renderInsectHelp();
-  $('setupBlock').hidden = settings.mode === 'help' || settings.mode === 'story';
+  renderStory(); if (page() === 'help') renderInsectHelp();
   if (!SPECIES[settings.species]) settings.species = 'rufa';
   if (!QUEENS[settings.queen]) settings.queen = 'fertile';
   if (!BIOMES[settings.biome]) settings.biome = 'forest';
@@ -309,6 +305,8 @@ function syncMenu(){
   $('best').textContent = best ? 'Schnellster Sieg mit diesen Regeln: '+fmtT(best) : '';
   const sv = store.get(SAVE_KEY);
   $('btnContinue').hidden = !sv;
+  $('btnPlay').classList.toggle('ghost', !!sv);
+  document.querySelectorAll('[data-pick]').forEach(b => { b.innerHTML = '<small>Dein Volk</small><b>'+SPECIES[settings.species].n+' · '+QUEENS[settings.queen].n+'</b>'; });
   if (sv) $('contInfo').textContent = sv.label+' · '+fmtT(sv.t);
 }
 $('speciesList').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b){ settings.species = b.dataset.sp; saveSettings(); syncMenu(); } });
@@ -334,7 +332,7 @@ $('btnContinue').addEventListener('click', () => {
 let endAction = null;
 $('btnAgain').addEventListener('click', () => endAction && endAction());
 $('btnMenu').addEventListener('click', () => { $('end').hidden = true; showMenu(); });
-function showMenu(){ $('menu').hidden = false; closeModal(); setView('surface'); newGame({mode:'demo', biome:settings.biome}); setSpeed(1); syncMenu(); }
+function showMenu(pg='home'){ $('menu').hidden = false; pgStack = pg === 'prep' ? ['home','map'] : []; goPage(pg,true); closeModal(); setView('surface'); newGame({mode:'demo', biome:settings.biome}); setSpeed(1); syncMenu(); }
 function toMenu(){ saveGame(); showMenu(); }
 
 function endGame(won){
