@@ -1,12 +1,6 @@
 {
- "erzeugt": "2026-12-22T09:55:55Z",
+ "erzeugt": "2026-12-23T09:31:49Z",
  "hinweise": [
-  "hoechste-gebaeude (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
-  "hoechste-gebaeude (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
-  "hoechste-gebaeude (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
-  "hoechste-gebaeude (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
-  "hoechste-wasserfaelle (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
-  "hoechste-wasserfaelle (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
   "hoechste-berge (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
   "hoechste-berge (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
   "hoechste-wasserfaelle (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
@@ -16,13 +10,14 @@
   "kleinste-laender (5): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
   "kleinste-laender (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
   "tiefste-seen (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
-  "tiefste-seen (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt"
+  "tiefste-seen (10): neuer Abgleich schwächer als der gespeicherte – alter bleibt",
+  "meiste-einwohner (10, de): 1× von Wikimedia gedrosselt (Abgleich unvollständig) – später erneut"
  ],
  "vorgaben": 36,
- "neu": 1,
- "behalten": 16,
- "aufgeschoben": 0,
- "aktuell": 19,
+ "neu": 7,
+ "behalten": 10,
+ "aufgeschoben": 1,
+ "aktuell": 18,
  "entfernt": 0,
  "eintraege": [
   {
@@ -48,11 +43,12 @@
     "de",
     "en"
    ],
-   "stand": "2026-11-22T11:28:18Z",
+   "stand": "2026-12-23T09:11:04Z",
    "status": {
-    "bestätigt": 5
+    "bestätigt": 4,
+    "korrigiert": 1
    },
-   "bytes": 8133
+   "bytes": 8353
   },
   {
    "schluessel": "17f0da0b3bc816a5faea",
@@ -76,11 +72,11 @@
    "sprachen": [
     "de"
    ],
-   "stand": "2026-11-22T11:10:22Z",
+   "stand": "2026-12-23T09:06:03Z",
    "status": {
     "bestätigt": 5
    },
-   "bytes": 12711
+   "bytes": 12783
   },
   {
    "schluessel": "206513953ae201846c6b",
@@ -90,11 +86,11 @@
     "de",
     "en"
    ],
-   "stand": "2026-11-22T11:07:58Z",
+   "stand": "2026-12-23T09:05:47Z",
    "status": {
     "bestätigt": 10
    },
-   "bytes": 21878
+   "bytes": 22055
   },
   {
    "schluessel": "2417f09d30e09ab96aa5",
@@ -103,13 +99,13 @@
    "sprachen": [
     "de"
    ],
-   "stand": "2026-12-10T17:28:32Z",
+   "stand": "2026-12-23T09:27:55Z",
    "status": {
     "bestätigt": 8,
     "korrigiert": 1,
     "widersprüchlich": 1
    },
-   "bytes": 21369
+   "bytes": 21360
   },
   {
    "schluessel": "304ff7c4e0dfc9e19edf",
@@ -216,11 +212,11 @@
    "sprachen": [
     "de"
    ],
-   "stand": "2026-11-22T11:05:31Z",
+   "stand": "2026-12-23T09:05:26Z",
    "status": {
     "bestätigt": 10
    },
-   "bytes": 21836
+   "bytes": 22027
   },
   {
    "schluessel": "526759ebcf3ed263c078",
@@ -287,11 +283,11 @@
     "de",
     "en"
    ],
-   "stand": "2026-11-22T11:13:43Z",
+   "stand": "2026-12-23T09:07:22Z",
    "status": {
     "bestätigt": 5
    },
-   "bytes": 12764
+   "bytes": 12814
   },
   {
    "schluessel": "7a389ca5f3c9d625f7da",
@@ -456,11 +452,12 @@
    "sprachen": [
     "de"
    ],
-   "stand": "2026-11-22T11:27:10Z",
+   "stand": "2026-12-23T09:10:07Z",
    "status": {
-    "bestätigt": 5
+    "bestätigt": 4,
+    "korrigiert": 1
    },
-   "bytes": 8101
+   "bytes": 8323
   },
   {
    "schluessel": "c13fc50d38a8aaa1ec61",
@@ -534,5 +531,5 @@
    "bytes": 10040
   }
  ],
- "bytes": 580764
+ "bytes": 581687
 }
