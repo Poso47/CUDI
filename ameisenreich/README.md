@@ -24,7 +24,7 @@ Nach jeder Änderung an `game.html`: `./build.sh` (bzw. `npm run ios:sync` für 
 - **Fünf Ameisenarten** mit eigenen Stärken: Waldameise, Blattschneiderameise, Wanderameise, Honigtopfameise, Feuerameise.
 - **Jahreszeiten:** Frühling (schnellere Brut), Sommer (flink), Herbst (Fallobst, viel Regen), Winter (kein neues Futter,
   Ameisen zehren von Vorräten, Hunger tötet, keine Spinnen, keine KI-Angriffe).
-- **Kampagne:** 9 Level mit Zielen (Futter, Kammern, Volksgröße, Spinne erlegen, Winter überstehen, Rivalen besiegen) und bis zu 3 Sternen.
+- **Geschichte:** ein Weg mit 31 Leveln in 7 Kapiteln. Jedes Kapitel endet mit einer Prüfung und schaltet den nächsten Rang frei.
 - **Freies Spiel:** 1–3 Rivalen, 3 Kartengrößen, mit oder ohne Winter, Bestzeiten.
 - **Forschung:** 6 Zweige à 3 Stufen.
 - **Welt:** Nebel des Krieges, Wolfsspinnen, Regen, Blattläuse, Felsen, Übersichtskarte.

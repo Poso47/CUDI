@@ -11,7 +11,7 @@ const ACH = [
   ['winter',   'Winterfest',     'Den ersten Winter überstanden'],
   ['eroberer', 'Eroberin',       'Ein Insektennest zerstört'],
   ['sieg',     'Erster Sieg',    'Ein Spiel oder Level gewonnen'],
-  ['herrscher','Herrin des Waldbodens', 'Das letzte Kampagnen-Level geschafft'],
+  ['herrscher','Herrin des Waldbodens', 'Die ganze Geschichte geschafft'],
 ];
 const achDone = store.get('ameisenreich.ach') || {};
 function achGive(id){

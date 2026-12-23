@@ -17,9 +17,9 @@ function queenPic(k){   // Königin als Bild: großer Hinterleib in ihrer Farbe,
   x.fillStyle = '#ffd35a'; x.strokeStyle = '#4a2a08'; x.lineWidth = 4; x.lineJoin = 'round'; x.beginPath(); x.moveTo(56,34); x.lineTo(52,8); x.lineTo(67,20); x.lineTo(80,4); x.lineTo(93,20); x.lineTo(108,8); x.lineTo(104,34); x.closePath(); x.fill(); x.stroke();
   return QPIC[k] = c.toDataURL();
 }
-const bossPic = i => { if (STORY[i].lion) return '<i class="pitpic"></i>'; const s = spiderSprites()[0]; return s && s.toDataURL ? `<img src="${s.toDataURL()}" alt="">` : ''; };
+const bossPic = i => { const kb = STORY[i].king ? STORY[i].king.k : STORY[i].nestX > 2 ? STORY[i].nests[0] : null; if (kb) return `<img src="${insSprite(kb,3,1).toDataURL()}" alt="">`; if (STORY[i].lion) return '<i class="pitpic"></i>'; const s = spiderSprites()[0]; return s && s.toDataURL ? `<img src="${s.toDataURL()}" alt="">` : ''; };
 const kcard = (k,extra='') => `<button class="kc r${NATUR[k].r}" ${extra} style="--rc:${RAR[NATUR[k].r].c}"><img src="${antPic(k)}" alt=""><b>${SPECIES[k].n}</b><small>${taskTxt(k)}</small></button>`;
-const foes = L => [...new Set([...(L.waves || []).map(w => w.k), ...(L.nests || []), ...(L.herd ? ['ladybug'] : [])])].map(k => INSECTS[k].pl).concat(L.pits ? ['Ameisenlöwen'] : [], L.lion ? ['der Riesen-Ameisenlöwe'] : [], L.boss ? ['die Wolfsspinne'] : []);
+const foes = L => [...new Set([...(L.waves || []).map(w => w.k), ...(L.nests || []), ...(L.herd ? ['ladybug'] : [])])].map(k => INSECTS[k].pl).concat(L.pits ? ['Ameisenlöwen'] : [], L.lion ? ['der Riesen-Ameisenlöwe'] : [], L.beetles ? ['Laufkäfer'] : [], L.king ? [L.king.n] : L.boss ? ['die Wolfsspinne'] : []);
 function renderStory(){
   if (settings.story > cards.won || settings.story >= STORY.length) settings.story = Math.min(cards.won, STORY.length-1);
   const i = settings.story, L = STORY[i], fix = L.deck, kn = kapNow(), K = KAP[kn], n = K.bis-K.von+1, max = rvn();

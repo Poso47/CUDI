@@ -17,16 +17,16 @@ const INSECTS = {
 const INS_KEYS = Object.keys(INSECTS), T_MAX = 5;
 const insT = () => {   // Bedrohungsstufe: wächst mit deiner Volk-Stufe, dem Level und der Schwierigkeit
   const g = G, c = g.colonies[0], o = g.opts;
-  return Math.max(0, Math.min(T_MAX, Math.floor((c.lv-1)/3.2 + (o.mode === 'campaign' ? o.level/9 : o.mode === 'story' ? (o.level > 5 ? 1 : 0) : ({easy:-.5, normal:0, hard:1})[o.diff] || 0))));
+  return Math.max(0, Math.min(T_MAX, Math.floor((c.lv-1)/3.2 + (o.mode === 'campaign' ? o.level/9 : o.mode === 'story' ? (kapOf(o.level) > 3 ? 2 : kapOf(o.level) > 0 ? 1 : 0) : ({easy:-.5, normal:0, hard:1})[o.diff] || 0))));
 };
 const bugArm = (k,T) => { const a = INSECTS[k].arm; return a < .15 ? a : Math.min(.85, a+.035*T); };
 const bugHp = (k,T) => Math.round(INSECTS[k].hp*(1+.2*T)*TUNE.insHp), bugSz = (k,T) => INSECTS[k].sz*(1+.05*T);
-const nestCap = n => Math.max(1, Math.round(INSECTS[n.k].cap*(G.cfg.story ? .65 : 1)*(.75+.12*n.T))), nestHp = (k,T) => Math.round(INSECTS[k].nhp*(G.cfg.story ? .6 : 1)*(1+.25*T));
+const nestCap = n => Math.max(1, Math.round(INSECTS[n.k].cap*(G.cfg.story ? .65*Math.min(1.3, G.cfg.story.nestX || 1) : 1)*(.75+.12*n.T))), nestHp = (k,T) => Math.round(INSECTS[k].nhp*(G.cfg.story ? .6*(G.cfg.story.nestX || 1) : 1)*(1+.25*T));
 const nestBugs = n => { let k = 0; for (const b of G.bugs) if (b.n === n && b.hp > 0) k++; return k; };
 
 function addNest(k,x,y,T){
   const n = {k, x, y, T, hp:nestHp(k,T), maxHp:nestHp(k,T), bt:0, raid:0, lastHit:-99, loot:0, known:false, fd:null};
-  n.raid = INSECTS[k].raid ? G.t + TUNE.aiGrace*220 + rnd()*40 : 0;
+  n.raid = INSECTS[k].raid ? G.t + TUNE.aiGrace*(G.cfg.story ? 430 : 220) + rnd()*40 : 0;
   G.nests.push(n);
   for (let i=Math.ceil(nestCap(n)*.4); i>0; i--) addBug(n);
   return n;
@@ -117,7 +117,7 @@ function bugStep(b,dt,i){
     const leash = beh === 'swarm' ? 320 : beh === 'raid' ? 300 : beh === 'tank' ? 260 : 200;
     if (b.tg && n && b.raid <= 0 && !hurt && Math.hypot(b.tg.x-hx,b.tg.y-hy) > leash) b.tg = null;
   }
-  let t = b.tg, spd = (b.wave ? 1.5 : 1)*I.spd*(1+.03*b.T)*(g.rain.on ? (I.fly ? .5 : .8) : 1)*(winter ? .5 : 1), go = true;
+  let t = b.tg, spd = (b.wave ? 1.5 : 1)*(g.cfg.story ? .8 : .85)*I.spd*(1+.03*b.T)*(g.rain.on ? (I.fly ? .5 : .8) : 1)*(winter ? .5 : 1), go = true;
   if (beh === 'thief' && !b.wave){   // Schabe: rennt vor Soldatinnen weg, stiehlt Futter
     const s = (g.steps+i)%4 === 0 ? (b.fear = nearestEnemy({x:b.x,y:b.y,c:null},55,true)) : b.fear;
     if (s && !s.dead && s.type === 'soldier'){ steerTo(b, b.x*2-s.x, b.y*2-s.y, .4); spd *= 1.25; b.ph += spd*dt*.3; return bugMove(b,spd*dt); }
@@ -155,7 +155,7 @@ function bugStep(b,dt,i){
     b.raid -= dt; const p = g.colonies[0];
     if (!p.alive) b.raid = 0;
     const d = Math.hypot(p.x-b.x,p.y-b.y);
-    if (d < NEST_R+6 && p.rev){ invade(p,b.k,b.T,b.hp,b.maxHp,b.wave); b.hp = -1; return; }
+    if (d < NEST_R+6 && p.rev){ invade(p,b.k,b.T,b.hp,b.maxHp,b.wave,b.king); b.hp = -1; return; }
     if (d < NEST_R+6){ go = false; if (b.cd <= 0){ b.cd = 1; if (!(p.buff && p.buff.wall > 0)) p.hp -= I.dmg*(1+.14*b.T)*.14*TUNE.nestDmg; p.lastHit = g.t;
       if (p.isPlayer && g.t-g.lastWarn > 12){ g.lastWarn = g.t; toast(I.pl+' greifen deinen Bau an!','danger'); } } }
     else { steerTo(b,p.x,p.y,.2); wander(b,.25); }
@@ -184,7 +184,7 @@ function insectStep(dt){
     if (n.hp < n.maxHp && g.t-n.lastHit > 12) n.hp = Math.min(n.maxHp, n.hp+3*dt);
     if (I.beh === 'plague' && (g.steps%90 === 0 || (n.fd && n.fd.amount < 1))){ let bd = 750; n.fd = null; for (const f of g.foods){ if (f.regen || f.amount < 12) continue; const d = Math.hypot(f.x-n.x,f.y-n.y); if (d < bd){ bd = d; n.fd = f; } } }
     if (I.raid && !winter && !g.demo && g.t >= n.raid){
-      n.raid = g.t + I.raid*(.85+rnd()*.4)/TUNE.aiAggro; const own = g.bugs.filter(b => b.n === n && b.hp > 0), k = Math.ceil(own.length*(.3+.04*n.T));
+      n.raid = g.t + I.raid*(g.cfg.story ? 1.7 : 1)*(.85+rnd()*.4)/TUNE.aiAggro; const own = g.bugs.filter(b => b.n === n && b.hp > 0), k = Math.ceil(own.length*(.3+.04*n.T));
       if (own.length >= (I.cap > 6 ? 4 : 2)){ own.slice(0,k).forEach(b => { b.raid = 45; }); toast(I.pl+' ('+k+') sind auf dem Weg zu deinem Bau!','danger'); }
     }
     if (!n.known && !g.demo && g.steps%15 === 0 && seen(n.x,n.y)){ n.known = true; toast('Nest entdeckt: '+I.pl+'. '+I.d, I.dmg > 4 ? 'danger' : 'rain'); }
@@ -200,13 +200,13 @@ function insectStep(dt){
 function insectWinter(){
   let k = 0;
   for (const n of G.nests) if (n.k === 'wasp'){ const own = G.bugs.filter(b => b.n === n); own.slice(2).forEach(b => { b.hp = -1; k++; }); }
-  for (const b of G.bugs) b.raid = 0;
+  for (const b of G.bugs) if (!b.wave) b.raid = 0;
   if (k) toast('Der Frost hat die meisten Wespen geholt. Ihr Nest ist jetzt schwach.','good');
 }
 const packInsects = () => ({nk:G.nestKills, nn:Math.round(G.nextNest), im:G.insMax, ns:G.nests.map(n => [n.k,r1(n.x),r1(n.y),n.T,r1(n.hp),r1(n.bt),r1(n.raid),r1(n.loot),n.known?1:0]),
-  bs:G.bugs.map(b => [b.k,b.T,G.nests.indexOf(b.n),r1(b.x),r1(b.y),r1(b.a),r1(b.hp),r1(b.raid),r1(b.carry),r1(b.od),b.wave?1:b.herd?2:0])});
+  bs:G.bugs.map(b => [b.k,b.T,G.nests.indexOf(b.n),r1(b.x),r1(b.y),r1(b.a),r1(b.hp),r1(b.raid),r1(b.carry),r1(b.od),b.king?3:b.wave?1:b.herd?2:0,b.king?b.maxHp:0])});
 function unpackInsects(d){
   const g = G; g.nestKills = d.nk; g.nextNest = d.nn; g.insMax = d.im;
   g.nests = d.ns.map(r => ({k:r[0],x:r[1],y:r[2],T:r[3],hp:r[4],maxHp:nestHp(r[0],r[3]),bt:r[5],raid:r[6],loot:r[7],known:!!r[8],lastHit:-99,fd:null}));
-  g.bugs = d.bs.map(r => ({k:r[0],T:r[1],n:g.nests[r[2]]||null,x:r[3],y:r[4],a:r[5],hp:r[6],maxHp:bugHp(r[0],r[1]),r:bugSz(r[0],r[1])*.42,raid:r[7],carry:r[8],od:r[9],wave:r[10]===1,herd:r[10]===2,cd:0,ph:rnd()*6,play:0,tg:null}));
+  g.bugs = d.bs.map(r => ({k:r[0],T:r[1],n:g.nests[r[2]]||null,x:r[3],y:r[4],a:r[5],hp:r[6],maxHp:r[11]||bugHp(r[0],r[1]),r:bugSz(r[0],r[1])*.42*(r[10]===3?1.7:1),raid:r[7],carry:r[8],od:r[9],wave:r[10]===1||r[10]===3,king:r[10]===3,herd:r[10]===2,cd:0,ph:rnd()*6,play:0,tg:null}));
 }

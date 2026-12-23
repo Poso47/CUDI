@@ -294,13 +294,6 @@ function syncMenu(){
   $('qDesc').textContent = QUEENS[settings.queen].n+': '+QUEENS[settings.queen].d;
   $('biomeList').innerHTML = BIOME_KEYS.map(k => { const b = BIOMES[k], src = ASSETS[b.tex || 'ground_summer'];
     return `<button class="bio" data-bio="${k}" aria-pressed="${settings.biome === k}" title="${b.d}" style="background-image:url(${src});filter:${b.grade}"><span>${b.n}</span></button>`; }).join('');
-  if (!(settings.level <= progress.unlocked)) settings.level = progress.unlocked;
-  $('levelList').innerHTML = LEVELS.map((L,i) => { const st = progress.stars[i] || 0, locked = i > progress.unlocked;
-    return `<button class="lv" data-lv="${i}" aria-pressed="${settings.level === i}" ${locked?'disabled':''}><span class="num">${i+1}</span><span class="nm">${L.n}</span><span class="st">${locked ? 'gesperrt' : '★'.repeat(st)+'☆'.repeat(3-st)}</span></button>`; }).join('');
-  const L = LEVELS[settings.level];
-  const LB = BIOMES[L.biome || LEVEL_BIOMES[settings.level]] || BIOMES.forest;
-  $('levelBrief').innerHTML = `<h3>${settings.level+1} · ${L.n}</h3><p>${L.story}</p><ul><li>Welt: ${LB.n} – ${LB.d}</li>${L.goals.map(g => '<li>'+GOAL_TXT[g.k](g)+'</li>').join('')}
-    ${L.nests.length ? '<li>Nester: '+[...new Set(L.nests)].map(k => (L.nests.filter(q => q === k).length > 1 ? L.nests.filter(q => q === k).length+' × ' : '')+INSECTS[k].pl).join(', ')+'</li>' : ''}${L.seasons ? '<li>Mit Jahreszeiten und Winter</li>' : ''}<li>Drei Sterne: Sieg unter ${fmtT(L.par)}, Königin nie unter 50 %</li></ul>`;
   const best = store.get('ameisenreich.best2.'+settings.diff+'.'+settings.size);
   $('best').textContent = best ? 'Schnellster Sieg mit diesen Regeln: '+fmtT(best) : '';
   const sv = store.get(SAVE_KEY);
@@ -312,7 +305,6 @@ function syncMenu(){
 $('speciesList').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b){ settings.species = b.dataset.sp; saveSettings(); syncMenu(); } });
 $('queenList').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b){ settings.queen = b.dataset.q; saveSettings(); syncMenu(); } });
 $('biomeList').addEventListener('click', e => { const b = e.target.closest('[data-bio]'); if (b){ settings.biome = b.dataset.bio; saveSettings(); syncMenu(); if (G && G.demo) newGame({mode:'demo', biome:settings.biome}); } });
-$('levelList').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b && !b.disabled){ settings.level = +b.dataset.lv; saveSettings(); syncMenu(); } });
 
 function begin(opts){
   $('menu').hidden = true; $('end').hidden = true; closeModal();
@@ -320,11 +312,9 @@ function begin(opts){
   setSpeed(1); setTool('pan');
   G.tut = 0; setView('under');   // Start wie bei einer neuen Kolonie: im Bau bei der Königin
   $('btnAuto').setAttribute('aria-pressed','false');
-  if (opts.mode === 'campaign') toast(LEVELS[opts.level].tip,'good');
   saveGame();
 }
 $('btnStart').addEventListener('click', () => begin({mode:'free', diff:settings.diff, size:settings.size, seasons:settings.seasons, species:settings.species, queen:settings.queen, biome:settings.biome}));
-$('btnLevel').addEventListener('click', () => begin({mode:'campaign', level:settings.level, species:settings.species, queen:settings.queen}));
 $('btnContinue').addEventListener('click', () => {
   if (loadGame()){ $('menu').hidden = true; setSpeed(1); setTool('pan'); G.tut = null; toast('Spielstand geladen.','good'); }
   else { syncMenu(); toast('Der Spielstand lässt sich nicht laden. Er bleibt gespeichert, damit er repariert werden kann.','danger'); }
@@ -337,35 +327,25 @@ function toMenu(){ saveGame(); showMenu(); }
 
 function endGame(won){
   const g = G; g.over = true;
-  if (won && !g.demo){ achGive('sieg'); if (g.opts.mode === 'campaign' && g.opts.level === LEVELS.length-1) achGive('herrscher'); }
+  if (won && !g.demo){ achGive('sieg'); }
   store.del(SAVE_KEY); store.del(SAVE_BAK);
   if (g.colonies[0].rev) return revEnd(won);
-  const c = g.colonies[0], o = g.opts, camp = o.mode === 'campaign';
-  let stars = 0, record = false;
-  if (won){
-    stars = 1 + (camp && g.t <= LEVELS[o.level].par ? 1 : 0) + (g.minHp >= .5 ? 1 : 0);
-    if (camp){
-      progress.stars[o.level] = Math.max(progress.stars[o.level] || 0, stars);
-      progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length-1, o.level+1));
-      store.set(PROG_KEY, progress);
-    } else {
-      const k = 'ameisenreich.best2.'+o.diff+'.'+o.size, v = store.get(k);
-      if (!v || g.t < v){ store.set(k, Math.floor(g.t)); record = true; }
-    }
+  const c = g.colonies[0], o = g.opts, old = o.mode === 'campaign';   // old: Spielstand der früheren Kampagne
+  let record = false;
+  if (won && !old){
+    const k = 'ameisenreich.best2.'+o.diff+'.'+o.size, v = store.get(k);
+    if (!v || g.t < v){ store.set(k, Math.floor(g.t)); record = true; }
   }
-  const last = camp && o.level >= LEVELS.length-1;
-  $('endTitle').textContent = won ? (camp ? (last ? 'Der Waldboden gehört dir' : 'Level geschafft') : 'Das Revier gehört dir') : 'Deine Königin ist gefallen';
-  $('endSub').textContent = won
-    ? (camp ? (last ? 'Du hast die Kampagne abgeschlossen.' : 'Level '+(o.level+2)+' ist freigeschaltet.') : 'Alle geforderten Nester sind zerstört'+(record ? '. Neuer Bestwert!' : '.'))
-    : 'Dein Volk ist untergegangen.';
-  $('endStars').innerHTML = won && camp ? '★'.repeat(stars)+'<span>'+'★'.repeat(3-stars)+'</span>' : '';
+  $('endTitle').textContent = won ? 'Das Revier gehört dir' : 'Deine Königin ist gefallen';
+  $('endSub').textContent = won ? (old ? 'Alle Ziele erreicht. Weiter geht es in der Geschichte.' : 'Alle geforderten Nester sind zerstört'+(record ? '. Neuer Bestwert!' : '.')) : 'Dein Volk ist untergegangen.';
+  $('endStars').innerHTML = '';
   const ups = Object.values(c.up).reduce((s,v) => s+v, 0);
   $('endStats').innerHTML = [
     ['Spielzeit', fmtT(g.t)], ['Futter gesammelt', Math.floor(c.st.gathered)], ['Ameisen geschlüpft', c.st.born],
     ['Gegner besiegt', c.st.kills], ['Eigene Verluste', c.st.lost], ['Kammern', c.chambers.filter(Boolean).length], ['Forschungsstufen', ups+' / 18'],
   ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
-  if (won && camp && !last){ $('btnAgain').textContent = 'Nächstes Level'; endAction = () => { settings.level = o.level+1; saveSettings(); begin({mode:'campaign', level:o.level+1, species:o.species}); }; }
-  else { $('btnAgain').textContent = camp ? 'Level wiederholen' : 'Neue Kolonie, gleiche Regeln'; endAction = () => begin({...o, seed:undefined}); }
+  if (old){ $('btnAgain').textContent = 'Zur Geschichte'; endAction = () => { $('end').hidden = true; showMenu('map'); }; }
+  else { $('btnAgain').textContent = 'Neue Kolonie, gleiche Regeln'; endAction = () => begin({...o, seed:undefined}); }
   setTimeout(() => { $('end').hidden = false; }, 900);
 }
 

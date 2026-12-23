@@ -124,3 +124,9 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 - `KAP`, `STORY` (Level 7–13), `RQ` (Königinnen mit Freischaltung `ab`), `waveAt` (Wellen laufen mit `again` weiter), `alarm()` (Töne im Browser erzeugt), Marienkäfer `beh:'herd'`, Riesentrichter `s.big`.
 - `07e-menu.js`: eine Seite je Aufgabe (`goPage`): Start, Levelkarte, Vorbereitung, Karten, Königin, Mehr. Neues Kapitel = eine Zeile in `KAP`.
 - Querformat: hochkant dreht `orient()` das ganze Spiel (`.rot`), Koordinaten laufen über `local()` und `boxOf()`. Klasse `.lc` = flaches Querformat. CSS nutzt `@container` statt `@media`, damit es auch gedreht stimmt.
+
+### v13: Ein einziger Weg, langsameres Tempo
+- Auftrag: Geschichte = Kampagne = Story. Ameisen langsamer, Futter weiter weg, kein Durchrushen. Danach: Multiplayer und Shop.
+- Kampagnen-Seite entfernt, ihre Ideen stecken in `STORY` (Kapitel 3 bis 7). `LEVELS` enthält nur noch die Regeln für alte Spielstände.
+- Tempo: `REV.pace` (Lauftempo), `REV.wt` (Angriffszeiten), `REV.wn` (Angreiferzahl), `REV.load`. Futter in Ringen: zwei nahe Stellen, eine mittlere, der Rest ab 420; Weg zum ersten Futter ist frei von Steinen.
+- Neue Level-Felder: `heat`, `beetles`, `king` (Anführer mit Nachschub), `seasons`, `nestX`. Notbrut, wenn keine Sammlerin mehr lebt.

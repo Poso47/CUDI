@@ -106,7 +106,7 @@ function step(dt){
   }
   if (g.steps % 3 === 0){
     for (const c of g.colonies){
-      const hl = g.rain.on ? 2.5 : 28*(1+.5*c.up.scent)*M(c,'scent');
+      const hl = g.rain.on ? (c.rev ? 5 : 2.5) : (c.rev ? 48 : 28)*(1+.5*c.up.scent)*M(c,'scent');
       const k = Math.pow(.5, dt*3/hl);
       for (const grid of [c.homeP, c.foodP]){
         for (let i=0;i<grid.length;i++){ const v = grid[i]; if (v){ const nv = v*k; grid[i] = nv < .004 ? 0 : nv; } }
@@ -114,9 +114,9 @@ function step(dt){
     }
   }
   if (g.t >= g.nextFood){
-    g.nextFood = g.t + (16+rnd()*10)/Math.max(.5,S.food || 1)/TUNE.foodRate;
-    if (S.food > 0 && g.foods.filter(f => !f.regen).length < Math.round(g.W*g.H/200000)+8){
-      const p = findFree(rnd, 40, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 160));
+    g.nextFood = g.t + (16+rnd()*10)*(g.cfg.story ? 1.7 : 1)/Math.max(.5,S.food || 1)/TUNE.foodRate;
+    if (S.food > 0 && g.foods.filter(f => !f.regen).length < (g.cfg.story ? Math.round(g.W*g.H/360000)+5 : Math.round(g.W*g.H/200000)+8)){
+      const p = findFree(rnd, 40, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > (g.cfg.story ? 330 : 210)));
       const kinds = S.i === 2 && g.seasons ? ['berry','berry','crumb','leaf','fruit','fruit'] : ['sugar','crumb','berry','leaf','sugar','fruit'];
       if (p) makeFood(p.x,p.y, kinds[(rnd()*kinds.length)|0]);
     }
@@ -315,7 +315,7 @@ function antStep(a,dt){
   a.age += dt;
   if (a.age > a.life){ a.dead = true; if (a.carry) dropCrumb(a.x,a.y,a.carry); return; }
   if (a.cd > 0) a.cd -= dt;
-  const spd = T.spd*(1+.12*c.up.legs)*M(c,'spd')*CM(c,a.type,'spd')*(a.type === 'scout' && c.buff && c.buff.scout > 0 ? actPow(c,'scout') : 1)*g.S.spd*(g.rain.on ? .75 : 1)*TUNE.antSpeed;
+  const spd = T.spd*.82*(1+.12*c.up.legs)*M(c,'spd')*CM(c,a.type,'spd')*(a.type === 'scout' && c.buff && c.buff.scout > 0 ? actPow(c,'scout') : 1)*g.S.spd*(g.rain.on ? .75 : 1)*TUNE.antSpeed;
   const dmg = T.dmg*(1+.35*c.up.jaw)*M(c,'dmg')*CM(c,a.type,'dmg')*(1+CA(c,a.type,'vet')*(a.rk||0))*(a.type === 'worker' ? M(c,'wdmg') : 1);
   if (a.type === 'soldier') soldierAI(a,dmg);
   else {
@@ -353,7 +353,7 @@ function workerAI(a){
     if (e){ steerTo(a,e.x,e.y,.35); return; }
   }
   if (a.state === 0){
-    deposit(c.homeP,a,.9965);
+    deposit(c.homeP,a,c.rev ? .9977 : .9965);
     const f = nearFood(a.x,a.y,34);
     if (f){
       steerTo(a,f.x,f.y,.35);
@@ -363,7 +363,7 @@ function workerAI(a){
       }
     } else if (!follow(a,c.foodP)) wander(a,.5);
   } else {
-    deposit(c.foodP,a,.9965);
+    deposit(c.foodP,a,c.rev ? .9977 : .9965);
     const d = Math.hypot(c.x-a.x,c.y-a.y);
     if (d < 110) steerTo(a,c.x,c.y,.3);
     else { if (!follow(a,c.homeP)) wander(a,.35); steerTo(a,c.x,c.y,.035); }

@@ -28,7 +28,7 @@ const NATUR = {
   odonto: {r:1, auf:['kampf'], min:6, je:1.6, cost:24, hp:28, dmg:5, spd:36, fx:{first:4, jump:1}, kann:'Schnappkiefer: der erste Biss trifft vierfach, und sie springt aus Sandtrichtern.', natur:'Ihre Kiefer schließen in etwa 0,13 Millisekunden mit 35 bis 64 Metern pro Sekunde. Damit kann sie sich auch wegschleudern.'},
   dorylus:{r:1, auf:['kampf'], min:6, je:2.4, cost:20, hp:24, dmg:4, spd:35, fx:{swarm:.1}, kann:'Treibjagd: jede Schwester in der Nähe gibt 10 % Schaden, höchstens 60 %.', natur:'Völker mit bis über 20 Millionen Tieren. Größere Arbeiterinnen übernehmen eher die Verteidigung.'},
   eciton: {r:2, auf:['kampf'], min:6, je:2, cost:26, hp:36, dmg:7, spd:38, fx:{prey:8}, kann:'Beuteträgerin: jeder Sieg bringt 8 Futter ins Lager.', natur:'Baut Nester aus den eigenen Körpern. Eine Kaste trägt sperrige Beute, die Soldatinnen haben dafür zu lange Sichelkiefer.'},
-  cata:   {r:2, auf:['sammeln'], min:6, je:1.8, cost:18, hp:12, dmg:1, spd:66, fx:{}, kann:'Sprinterin: die schnellste Sammlerin.', natur:'Läuft bis zu 855 Millimeter pro Sekunde, das 108-Fache ihrer Körperlänge. Silberhaare spiegeln die Hitze weg.'},
+  cata:   {r:2, auf:['sammeln'], min:6, je:1.8, cost:18, hp:12, dmg:1, spd:66, fx:{heat:1}, kann:'Sprinterin: die schnellste Sammlerin. Mittagshitze macht ihr nichts aus.', natur:'Läuft bis zu 855 Millimeter pro Sekunde, das 108-Fache ihrer Körperlänge. Silberhaare spiegeln die Hitze weg.'},
   myrmecia:{r:2, auf:['kampf','spaehen'], min:9, je:1, cost:36, hp:80, dmg:11, spd:35, fx:{sight:150}, kann:'Falkenauge: entdeckt Feinde aus doppelter Entfernung.', natur:'Sieht sehr gut und verfolgt Eindringlinge aus einem Meter Entfernung. Sie jagt allein und führt keine Schwestern zum Futter.'},
   parapo: {r:3, auf:['kampf','wache'], min:9, je:1, cost:48, hp:110, dmg:14, spd:32, fx:{venom:1}, kann:'Nervengift: Gestochene sind gelähmt und nehmen weiter Schaden.', natur:'Ihr Stich steht ganz oben auf der Schmidt-Schmerzskala. Das Nervengift Poneratoxin wirkt bis zu 24 Stunden.'},
 };
@@ -85,16 +85,56 @@ const STORY = [
    story:'Zwei Heuschreckenschwärme und ihre Nachbarn, die Ohrwürmer, fressen die Wiese kahl. Jedes Futter, das du nicht holst, holen sie. Zerstöre alle drei Nester, bevor nichts mehr übrig ist.'},
   {n:'Wespensommer', aphids:1, ants:{lasius:8}, goals:[{k:'waves',v:5}], wabe:1, waves:[{t:200,k:'wasp',n:5,T:0},{t:310,k:'wasp',n:9,T:0},{t:420,k:'wasp',n:13,T:1},{t:530,k:'earwig',n:16,T:1},{t:650,k:'wasp',n:20,T:1}],
    story:'Wespen fliegen über jeden Stein und sind sofort da. Nur im Nest kannst du sie aufhalten: enge Gänge, Wachen und ein langer Weg.'},
-  {n:'Die Lauernde', aphids:2, ants:{lasius:8}, nests:['mantis','earwig'], goals:[{k:'conquer'}], wabe:1, again:160, waves:[{t:290,k:'wasp',n:5,T:0},{t:430,k:'earwig',n:9,T:1},{t:580,k:'wasp',n:11,T:1}],
+  {n:'Die Lauernde', aphids:2, nestX:1.4, ants:{lasius:8}, nests:['mantis','earwig'], goals:[{k:'conquer'}], wabe:1, again:160, waves:[{t:290,k:'wasp',n:5,T:0},{t:430,k:'earwig',n:9,T:1},{t:580,k:'wasp',n:11,T:1}],
    story:'Zwischen den Halmen wartet eine Gottesanbeterin. Sie rührt sich nicht, bis du zu nah bist. Greife nur mit vielen Kriegerinnen an.'},
   {n:'Prüfung: Der Riesen-Ameisenlöwe', aphids:2, ants:{lasius:8}, lion:1, goals:[{k:'lion',v:1}], gibt:'cata', wabe:1, rang:3, again:150, waves:[{t:230,k:'earwig',n:6,T:1},{t:380,k:'locust',n:12,T:1},{t:540,k:'wasp',n:10,T:1}],
    story:'Sein Trichter wächst mit jeder Minute, und er wirft mit Sand. Wartest du zu lange, verschlingt er die halbe Wiese. Säure trifft ihn vom Rand aus.'},
+  // Kapitel 3 bis 7. heat = Mittagshitze, beetles = Laufkäfer, king = Anführer (ek/en/every = Nachschub), seasons = Jahreszeiten, nestX = Stärke der Nester
+  {n:'Hitze und Sand', ants:{lasius:8}, heat:{every:95,dur:30}, goals:[{k:'stock',v:250},{k:'waves',v:4}], wabe:1, waves:[{t:220,k:'locust',n:16,T:1},{t:350,k:'earwig',n:13,T:1},{t:480,k:'locust',n:26,T:1},{t:610,k:'bombard',n:9,T:1}],
+   story:'In der Wüste ist Futter selten, und mittags glüht der Sand. Lege einen Vorrat an, während andere im Nest warten müssen.'},
+  {n:'Die Ernte', ants:{lasius:8}, heat:{every:95,dur:30}, nests:['locust'], goals:[{k:'gather',v:1000}], wabe:1, again:140, waves:[{t:230,k:'locust',n:12,T:1},{t:370,k:'earwig',n:12,T:1},{t:510,k:'locust',n:20,T:1}],
+   story:'Heuschrecken ziehen von Futter zu Futter. Sammle mehr, als sie fressen, oder zerstöre ihr Nest.'},
+  {n:'Dicke Panzer', nestX:.8, ants:{lasius:8}, heat:{every:95,dur:30}, nests:['ironclad','locust'], goals:[{k:'conquer'}], wabe:1, again:150, waves:[{t:260,k:'locust',n:12,T:1},{t:400,k:'bombard',n:5,T:1},{t:540,k:'locust',n:16,T:1}],
+   story:'Panzerkäfer sind langsam, aber kaum zu beißen. Die Riesen-Rossameise knackt den halben Panzer.'},
+  {n:'Prüfung: Der Heuschrecken-Fürst', ants:{lasius:8}, heat:{every:95,dur:30}, goals:[{k:'boss',v:1}], gibt:'oeco', wabe:1, rang:4, boss:560, king:{n:'Der Heuschrecken-Fürst',k:'locust',T:2,hp:2300,dmg:5,ek:'locust',en:8,every:45}, waves:[{t:220,k:'locust',n:12,T:1},{t:380,k:'earwig',n:12,T:1}],
+   story:'Wo er landet, folgt sein Schwarm. Solange er lebt, kommen immer neue Heuschrecken nach.'},
+  {n:'Stille Jäger', aphids:1, ants:{lasius:8}, nests:['mantis','termite'], goals:[{k:'conquer'}], wabe:1, again:150, waves:[{t:250,k:'termite',n:14,T:1},{t:390,k:'earwig',n:12,T:1},{t:530,k:'termite',n:24,T:1}],
+   story:'Unter dem Blätterdach lauern Gottesanbeterinnen, und im Hügel nebenan wächst ein Termitenheer.'},
+  {n:'Der Laufkäfer', aphids:1, ants:{lasius:8}, beetles:{t:90,every:120}, goals:[{k:'bugs',v:4}], wabe:1, again:140, waves:[{t:240,k:'roach',n:16,T:1},{t:370,k:'earwig',n:18,T:1},{t:500,k:'termite',n:32,T:1}],
+   story:'Gepanzerte Laufkäfer fressen jede Futterstelle leer. Greife geschlossen an: Ein erlegter Käfer ernährt das ganze Volk.'},
+  {n:'Zwei Fronten', aphids:1, ants:{lasius:8}, nests:['termite','stag'], goals:[{k:'conquer'}], wabe:1, again:150, waves:[{t:240,k:'termite',n:18,T:1},{t:400,k:'stag',n:1,T:1},{t:540,k:'termite',n:28,T:1}],
+   story:'Auf der einen Seite ein Termitenheer, auf der anderen Hirschkäfer mit riesigen Zangen. Entscheide, wen du zuerst angreifst.'},
+  {n:'Prüfung: Die Große Gottesanbeterin', aphids:1, ants:{lasius:8}, goals:[{k:'boss',v:1}], gibt:'solen', wabe:1, rang:5, boss:560, king:{n:'Die Große Gottesanbeterin',k:'mantis',T:2,hp:3900,dmg:.8,ek:'termite',en:18,every:50}, waves:[{t:220,k:'termite',n:21,T:1},{t:370,k:'earwig',n:18,T:1}],
+   story:'Ihr Fangschlag ist schneller als jede Flucht. Stelle ihr viele Wachen in enge Gänge, damit sie nie zur Königin kommt.'},
+  {n:'Nebelmoor', ants:{lasius:8}, rainEvery:45, nests:['roach','earwig'], goals:[{k:'kills',v:45},{k:'conquer'}], wabe:1, again:140, waves:[{t:220,k:'roach',n:14,T:1},{t:370,k:'bombard',n:5,T:1},{t:520,k:'earwig',n:12,T:1}],
+   story:'Im Sumpf regnet es fast immer, und jede Spur verschwindet. Die Feuerameise läuft im Regen so schnell wie sonst und beißt dabei härter.'},
+  {n:'Winter im Moor', aphids:2, ants:{lasius:8}, seasons:true, goals:[{k:'survive',v:SEASON_LEN*4+5}], wabe:1, waves:[{t:130,k:'roach',n:16,T:1},{t:210,k:'earwig',n:19,T:1},{t:290,k:'roach',n:26,T:2}],
+   story:'Ein ganzes Jahr im Moor. Im Winter wächst draußen nichts nach. Wer im Herbst kein volles Lager hat, hungert.'},
+  {n:'Wespenzeit', nestX:.6, ants:{lasius:8}, nests:['wasp','wasp'], goals:[{k:'conquer'}], wabe:1, again:140, waves:[{t:250,k:'wasp',n:7,T:1},{t:400,k:'earwig',n:10,T:1},{t:550,k:'wasp',n:12,T:1}],
+   story:'Zwei Wespennester hängen über dem Moor. Sie fliegen über jedes Hindernis und überfallen dein Nest.'},
+  {n:'Prüfung: Die Wespen-Königin', aphids:1, ants:{lasius:8}, goals:[{k:'boss',v:1}], gibt:'odonto', wabe:1, rang:6, boss:560, king:{n:'Die Wespen-Königin',k:'wasp',T:2,hp:4200,dmg:3,ek:'wasp',en:16,every:45}, waves:[{t:210,k:'wasp',n:14,T:1},{t:360,k:'wasp',n:24,T:2}],
+   story:'Sie ruft ihre Schwestern, solange sie lebt. Lange Gänge halten den Schwarm auf, denn im Nest können Wespen nicht fliegen.'},
+  {n:'Glut', nestX:.6, ants:{lasius:8}, heat:{every:85,dur:32}, nests:['bombard','bombard'], goals:[{k:'conquer'}], wabe:1, again:140, waves:[{t:250,k:'bombard',n:4,T:1},{t:400,k:'locust',n:18,T:1},{t:550,k:'bombard',n:7,T:1}],
+   story:'Zwischen Lavaspalten brüten Bombardierkäfer. Ihr Spray trifft mehrere Ameisen zugleich, braucht aber Zeit zum Nachladen.'},
+  {n:'Feuerprobe', nestX:.65, ants:{lasius:8}, heat:{every:85,dur:32}, nests:['ironclad','termite','bombard'], goals:[{k:'conquer'}], wabe:1, again:150, waves:[{t:250,k:'termite',n:14,T:1},{t:400,k:'bombard',n:4,T:1},{t:550,k:'termite',n:22,T:1}],
+   story:'Panzerkäfer, Termiten und Bombardierkäfer: dicke Schale, große Zahl, heiße Waffen. Alle drei Nester müssen fallen.'},
+  {n:'Prüfung: Der Eiserne Käfer', ants:{lasius:8}, heat:{every:85,dur:32}, goals:[{k:'boss',v:1}], gibt:'dorylus', wabe:1, rang:7, boss:560, king:{n:'Der Eiserne Käfer',k:'ironclad',T:3,hp:1500,dmg:4.5,ek:'bombard',en:3,every:50}, waves:[{t:220,k:'termite',n:20,T:2},{t:370,k:'bombard',n:8,T:2}],
+   story:'Sein Panzer schluckt fast jeden Biss. Du brauchst Arten, die Panzer knacken, und viel Zeit in deinen Gängen.'},
+  {n:'Ewige Nacht', nestX:.85, ants:{lasius:8}, nests:['roach','earwig','termite'], goals:[{k:'conquer'}], wabe:1, again:140, waves:[{t:240,k:'roach',n:14,T:1},{t:380,k:'earwig',n:12,T:1},{t:520,k:'termite',n:24,T:2}],
+   story:'In der Pilzhöhle ist es immer dunkel. Nur Leuchtpilze und Kristalle zeigen dir den Weg zu drei Nestern.'},
+  {n:'Das Heer der Tiefe', ants:{lasius:8}, goals:[{k:'waves',v:6},{k:'kills',v:110}], wabe:1, waves:[{t:200,k:'termite',n:27,T:4},{t:310,k:'termite',n:39,T:4},{t:420,k:'termite',n:51,T:4},{t:530,k:'earwig',n:35,T:4},{t:640,k:'termite',n:66,T:4},{t:760,k:'termite',n:82,T:5}],
+   story:'Aus der Tiefe marschiert das größte Termitenheer der Geschichte. Heute zählt nur dein Nest: jeder Gang, jede Engstelle, jede Wache.'},
+  {n:'Prüfung: Die Herrscherin der Tiefe', ants:{lasius:8}, nestX:3.4, nests:['termite','termite'], goals:[{k:'conquer'}], gibt:'myrmecia', wabe:1, rang:8, again:140, waves:[{t:230,k:'termite',n:24,T:2},{t:370,k:'stag',n:4,T:2},{t:510,k:'termite',n:40,T:2}],
+   story:'Die Termitenkönigin verlässt ihre Burg nie. Zwei Festungen schützen sie. Reiße beide ein, dann gehört die Tiefe dir.'},
 ];
-const KAP = [{n:'Mischwald', biome:'forest', von:0, bis:5}, {n:'Blumenwiese', biome:'meadow', von:6, bis:12}];
-const kapOf = i => KAP.findIndex(k => i <= k.bis), HAUPT = ['pogono','cata'];   // Hauptkarten kommen nur aus Prüfungen
-const waveAt = (L,k) => { const W = L.waves || []; if (k < W.length) return W[k]; if (!L.again || !W.length) return null; const m = k-W.length, w = W[m%W.length]; return {...w, t:W[W.length-1].t+(m+1)*L.again, n:w.n+2*(m+1)}; };
+const KAP = [{n:'Mischwald', biome:'forest', von:0, bis:5}, {n:'Blumenwiese', biome:'meadow', von:6, bis:12}, {n:'Wüste', biome:'desert', von:13, bis:16},
+  {n:'Dschungel', biome:'jungle', von:17, bis:20}, {n:'Sumpf', biome:'swamp', von:21, bis:24}, {n:'Vulkanland', biome:'volcano', von:25, bis:27}, {n:'Pilzhöhle', biome:'cave', von:28, bis:30}];
+const kapOf = i => KAP.findIndex(k => i <= k.bis), HAUPT = ['pogono','cata','oeco','solen','odonto','dorylus'];   // Hauptkarten kommen nur aus Prüfungen
+const waveAt = (L,k) => { const W = L.waves || []; const N = n => Math.max(1, Math.round(n*REV.wn)); if (k < W.length) return {...W[k], n:N(W[k].n), t:W[k].t*REV.wt}; if (!L.again || !W.length) return null; const m = k-W.length, w = W[m%W.length]; return {...w, t:(W[W.length-1].t+(m+1)*L.again)*REV.wt, n:N(w.n+2*(m+1))}; };
+const bossT = L => L.boss*REV.wt, bossN = L => L.king ? L.king.n : 'Wolfsspinne';
 const rvn = () => Math.min(5, 2+cards.rang);   // Reviere je Rang: 3, 4, 5
-const REV = {crawl:.4, qbite:3, home:2.4, cold:.6, ambush:1.4, upkeep:.006, tile:15, queenHp:170, eggT:2.2, load:5, bossHp:2300, lionHp:2200, bossDmg:13};
+// pace = Lauftempo in der Geschichte, wt = Streckung aller Angriffszeiten, wn = Zahl der Angreifer
+const REV = {pace:.68, wt:1.35, wn:.72, crawl:.34, qbite:3, home:2.4, cold:.6, ambush:1.4, upkeep:.006, tile:15, queenHp:170, eggT:2.2, load:4, bossHp:2300, lionHp:2200, bossDmg:13};
 const rcol = ['#ffd84a','#66d0ff','#ff8f6b','#b6f07a','#e59bff'];
 const spCol = a => rcol[a.c.rev.deck.indexOf(a.sp)] || a.c.color;   // Hinterleib in der Farbe des Reviers
 const cards = Object.assign({c:{lasius:1}, won:0, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile'}, store.get('ameisenreich.karten.v1') || {});
@@ -117,17 +157,17 @@ const giveCard = k => { const neu = !cards.c[k]; cards.c[k] = (cards.c[k] || 0)+
 function revStart(c, L, deck){
   c.rev = {deck, task:{}, auto:{}, q:[], brood:[], inv:[], eggT:0, wave:0, waveOk:0, boss:false, mv:1, maxDeep:0};
   for (const sp of deck) c.rev.task[sp] = NATUR[sp].auf.length > 1 && sp === 'lasius' ? 'beide' : NATUR[sp].auf[0];
-  c.nest.rv = new Uint8Array(NW*NH); c.nest.pr = {}; c.food = 60; c.maxHp = c.hp = Math.round(REV.queenHp*(isQ(c,'armor') ? 1.6 : 1)); c.mat = {soil:4, chit:0};
-  for (const sp in L.ants) if (sp === 'lasius' || deck.includes(sp)) for (let i=0;i<L.ants[sp];i++) revAnt(c, deck.includes(sp) ? sp : deck.find(s => NATUR[s].auf.includes('sammeln')) || deck[0], ENT0());
-  const g = G, near = (a,b) => findFree(rnd, 200, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); return d > a && d < b && g.spiders.every(s => Math.hypot(s.x-x,s.y-y) > 130); });
-  for (let i=0;i<(L.aphids || 0);i++){ const p = near(150,330); if (p){ makeFood(p.x,p.y,'aphid',90); reveal(p.x,p.y,3); } }
-  for (let i=0;i<(L.pits || 0);i++){ const p = near(210,400); if (p){ g.spiders.push({kind:'pit', x:p.x, y:p.y, a:0, hp:TUNE.pitHp, maxHp:TUNE.pitHp, cd:0, ph:0, lastBy:null}); reveal(p.x,p.y,2); } }
-  if (L.lion){ const p = near(300,420) || edgeSpot(c); g.foods = g.foods.filter(f => Math.hypot(f.x-p.x,f.y-p.y) > 90); g.spiders.push({kind:'pit', big:1.6, x:p.x, y:p.y, a:0, hp:REV.lionHp, maxHp:REV.lionHp, cd:6, ph:0, lastBy:null}); reveal(p.x,p.y,4); }
+  c.nest.rv = new Uint8Array(NW*NH); c.nest.pr = {}; c.food = 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round(REV.queenHp*(isQ(c,'armor') ? 1.6 : 1)); c.mat = {soil:4, chit:0};
+  for (const sp in L.ants) if (sp === 'lasius' || deck.includes(sp)) for (let i=0;i<L.ants[sp]+kapOf(G.opts.level);i++) revAnt(c, deck.includes(sp) ? sp : deck.find(s => NATUR[s].auf.includes('sammeln')) || deck[0], ENT0());
+  const g = G, k0 = kapOf(g.opts.level), near = (a,b,w=0) => findFree(rnd, 300, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); if (w && g.foods.some(f => Math.hypot(f.x-c.x,f.y-c.y) < 450 && Math.min(Math.hypot(f.x-x,f.y-y), Math.hypot((f.x+c.x)/2-x,(f.y+c.y)/2-y)) < w)) return false; return d > a && d < b && g.spiders.every(s => Math.hypot(s.x-x,s.y-y) > 130); });
+  for (let i=0;i<(L.aphids || 0);i++){ const p = near(240,400); if (p){ makeFood(p.x,p.y,'aphid',90); reveal(p.x,p.y,3); } }
+  for (let i=0;i<(L.pits || 0);i++){ const p = near(250,440,70); if (p){ g.spiders.push({kind:'pit', x:p.x, y:p.y, a:0, hp:TUNE.pitHp, maxHp:TUNE.pitHp, cd:0, ph:0, lastBy:null}); reveal(p.x,p.y,2); } }
+  if (L.lion){ const p = near(340,470,170) || near(340,520,120) || edgeSpot(c); g.foods = g.foods.filter(f => Math.hypot(f.x-p.x,f.y-p.y) > 90); g.spiders.push({kind:'pit', big:1.6, x:p.x, y:p.y, a:0, hp:REV.lionHp, maxHp:REV.lionHp, cd:6, ph:0, lastBy:null}); reveal(p.x,p.y,4); }
 }
 const ENT0 = () => nIdx(NW>>1, 0);
 let antNo = 0;
 function revAnt(c,sp,tile){
-  const N = NATUR[sp], war = isQ(c,'warrior') && ['kampf','wache'].includes(N.auf[0]), hp = N.hp*lvF(sp)*(war ? 1.2 : 1), a = {c, sp, no:antNo++, type:'worker', x:c.x, y:c.y, a:rnd()*6.28, hp, maxHp:hp, carry:0, ck:null, state:0, str:1, age:0, life:480*(.8+rnd()*.4)*(isQ(c,'shadow') ? 1.35 : 1), cd:0, dead:false, ph:rnd()*6, inn:{i:tile, j:tile, t:1}, load:null};
+  const N = NATUR[sp], war = isQ(c,'warrior') && ['kampf','wache'].includes(N.auf[0]), hp = N.hp*lvF(sp)*(war ? 1.2 : 1), a = {c, sp, no:antNo++, type:'worker', x:c.x, y:c.y, a:rnd()*6.28, hp, maxHp:hp, carry:0, ck:null, state:0, str:1, age:0, life:650*(.8+rnd()*.4)*(isQ(c,'shadow') ? 1.35 : 1), cd:0, dead:false, ph:rnd()*6, inn:{i:tile, j:tile, t:1}, load:null};
   revTask(a); c.ants.push(a); return a;
 }
 function revTask(a){ const t = a.c.rev.task[a.sp], auf = NATUR[a.sp].auf; a.task = t === 'beide' ? auf[a.no%2] : t; a.type = TASKS[a.task].type; }
@@ -204,7 +244,9 @@ const enter = a => { a.inn = {i:ENT0(), j:ENT0(), t:1}; a.x = a.c.x; a.y = a.c.y
 function trailDir(c){   // Richtung der stärksten Futterspur am Ausgang, sonst zufällig
   let b = -1, bv = .05; const o = rnd()*6.283; for (let k=0;k<16;k++){ const w = o+k*.3927; let v = 0; for (const r of [26,40,54]){ const x = ((c.x+Math.cos(w)*r)/CELL)|0, y = ((c.y+Math.sin(w)*r)/CELL)|0; v += c.foodP[y*G.GW+x] || 0; } v *= .6+rnd()*.6; if (v > bv){ bv = v; b = w; } } return b < 0 ? o : b; }
 const leave = a => { a.inn = null; a.a = a.task === 'sammeln' ? trailDir(a.c) : rnd()*6.283; a.x = a.c.x+Math.cos(a.a)*8; a.y = a.c.y+Math.sin(a.a)*8; a.state = 0; a.str = 1; };
-const revSpd = a => NATUR[a.sp].spd*(a.task === 'sammeln' && isQ(a.c,'gather') ? 1.1 : 1)*(G.rain.on && a.sp !== 'solen' && !a.inn ? .75 : 1)*TUNE.antSpeed;
+// Mittagshitze (Wüste, Vulkan): nur Arten mit fx.heat sammeln weiter
+const heatOn = () => { const H = G.cfg.story && G.cfg.story.heat; return !!H && G.t%H.every > H.every-H.dur; };
+const revSpd = a => NATUR[a.sp].spd*(a.task === 'sammeln' && isQ(a.c,'gather') ? 1.1 : 1)*(G.rain.on && a.sp !== 'solen' && !a.inn ? .75 : 1)*(a.inn ? 1 : (G.S.winter ? .6 : 1)*(heatOn() && !NATUR[a.sp].fx.heat ? .6 : 1))*REV.pace*TUNE.antSpeed;
 const revDmg = a => { const f = NATUR[a.sp].fx; let m = NATUR[a.sp].dmg*lvF(a.sp)*(isQ(a.c,'warrior') ? 1.2 : 1)*(f.rain && G.rain.on ? f.rain : 1);
   if (f.swarm){ let n = -1; for (const o of a.c.ants) if (o.sp === a.sp && !!o.inn === !!a.inn && (a.inn ? Math.abs(o.inn.i%NW-a.inn.i%NW)+Math.abs(((o.inn.i/NW)|0)-((a.inn.i/NW)|0)) < 3 : Math.hypot(o.x-a.x,o.y-a.y) < 50)) n++; m *= 1+Math.min(.6, n*f.swarm); }
   return m; };
@@ -212,6 +254,8 @@ function revAntStep(a,dt){
   const c = a.c, R = c.rev, spd = revSpd(a);
   a.age += dt; if (a.cd > 0) a.cd -= dt; if (a.age > a.life){ a.dead = true; dropBrood(c,a); return; }
   a.ph += spd*dt*.6;
+  if (a.inn){ if (!R.inv.length && a.hp < a.maxHp) a.hp = Math.min(a.maxHp, a.hp+.3*dt); }
+  else if (heatOn() && !NATUR[a.sp].fx.heat){ a.hp -= .25*dt; if (a.hp <= 0){ a.dead = true; c.st.lost++; return; } }
   if (a.inn) return revInside(a, spd*REV.home/REV.tile*dt, dt);
   const foe = (a.task === 'sammeln' || a.task === 'spaehen') && R.waveOn ? nearBug(a,55) : null;   // Alarm: Sammlerinnen kämpfen nicht, sie weichen aus
   if (foe && foe.wave){ steerTo(a, a.x*2-foe.x, a.y*2-foe.y, .5); if (a.carry && Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); return move(a,spd*1.25*dt); }
@@ -264,7 +308,8 @@ function revInside(a,k,dt){
   if (a.task === 'sammeln' || a.task === 'spaehen'){
     if (a.carry){ const r = go(a,qMap(c),k); if (r){   // Futter an die Königin
         const amt = a.carry*(a.ck === 'leaf' && F.fx.leaf ? F.fx.leaf : a.ck === 'aphid' && isQ(c,'scent') ? 1.5 : 1); if (a.ck === 'aphid') R.honig = (R.honig || 0)+amt; c.food = Math.min(revStore(c), c.food+amt); c.st.gathered += amt; a.carry = 0; a.ck = null; R.fed = G.t; takeEgg(a); } return; }
-    if (go(a, flow(c,'ent',[ENT0()]), k)) leave(a); return;
+    if (heatOn() && !F.fx.heat && (a.inn.i !== ENT0() || a.inn.t < 1)) return amble(a,[],k,c);
+    if (go(a, flow(c,'ent',[ENT0()]), k) && (!heatOn() || F.fx.heat)) leave(a); return;
   }
   if (a.task === 'graben'){
     const J = digJobs(c);
@@ -295,9 +340,9 @@ function guardPost(c,sp){   // Wachposten: Feld am Weg zur Königin, das dem Rev
 }
 // ---------- Eindringlinge im Nest ----------
 const INV_X = {spider:{n:'Wolfsspinne', spd:22, arm:.1}};
-function invade(c,k,T,hp,maxHp,wave){
-  const I = INSECTS[k] || INV_X[k]; if (!c.rev.inv.length) toast((INSECTS[k] ? INSECTS[k].pl : 'Die Wolfsspinne')+(INSECTS[k] ? ' sind im Nest!' : ' ist im Nest!'),'danger');
-  c.rev.inv.push({k, T, hp, maxHp:maxHp || hp, wave:!!wave, inn:{i:ENT0(), j:ENT0(), t:1}, cd:0, ph:0, loot:0, stun:0, ven:0}); c.lastHit = G.t; alarm('nest');
+function invade(c,k,T,hp,maxHp,wave,king){
+  const I = INSECTS[k] || INV_X[k]; if (king) toast(G.cfg.story.king.n+' ist im Nest!','danger'); else if (!c.rev.inv.length) toast((INSECTS[k] ? INSECTS[k].pl : 'Die Wolfsspinne')+(INSECTS[k] ? ' sind im Nest!' : ' ist im Nest!'),'danger');
+  c.rev.inv.push({k, T, hp, maxHp:maxHp || hp, wave:!!wave, king:!!king, inn:{i:ENT0(), j:ENT0(), t:1}, cd:0, ph:0, loot:0, stun:0, ven:0}); c.lastHit = G.t; alarm('nest');
 }
 const tdist = (i,j) => Math.abs(i%NW-j%NW)+Math.abs(((i/NW)|0)-((j/NW)|0));
 function invNear(c,i,r){ let b = null, bd = r+.5; const m = r > 1 ? flow(c,'see'+i,[i],0) : null; for (const u of c.rev.inv){ if (u.hp <= 0) continue; const d = m ? m[u.inn.i] : tdist(i,u.inn.i); if (d >= 0 && d < bd){ bd = d; b = u; } } return b; }
@@ -317,7 +362,7 @@ function invStep(c,u,dt){
   if (u.ven > 0){ u.ven -= dt; u.hp -= 5*dt; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u); return; } }
   if (u.stun > 0){ u.stun -= dt; return; }
   if (c.nest.t[u.inn.i] !== 0 || c.nest.t[u.inn.j] !== 0) u.inn = {i:ENT0(), j:ENT0(), t:1};
-  const thief = I.beh === 'thief', dmg = (u.k === 'spider' ? REV.bossDmg : I.dmg*(1+.14*u.T))*TUNE.insDmg, at = c.ants.filter(a => a.inn && !a.dead && tdist(a.inn.i,u.inn.i) <= 1);
+  const thief = I.beh === 'thief' && !u.king, dmg = (u.k === 'spider' ? REV.bossDmg : I.dmg*(1+.14*u.T)*(u.king ? G.cfg.story.king.dmg : 1))*TUNE.insDmg, at = c.ants.filter(a => a.inn && !a.dead && tdist(a.inn.i,u.inn.i) <= 1);
   const wall = at.find(a => a.task === 'wache' || a.task === 'kampf');
   const bite1 = a => { const f = NATUR[a.sp].fx; a.hp -= dmg*(f.shield && a.task === 'wache' ? f.shield : 1); a.hitT = G.t; if (f.thorn){ u.hp -= f.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; dropBrood(c,a); } };
   const k = I.spd*REV.crawl/REV.tile*dt;
@@ -335,17 +380,21 @@ function invStep(c,u,dt){
 // ---------- Volk ----------
 function revColony(c,dt){
   const g = G, R = c.rev, n = c.n; for (const k in n) n[k] = 0; for (const a of c.ants) n[a.type]++;
-  c.food = Math.max(0, c.food-c.ants.length*REV.upkeep*dt);
+  c.food = Math.max(0, c.food-c.ants.length*REV.upkeep*(g.S.winter ? 2.5 : 1)*dt);
   c.food = Math.min(revStore(c), c.food+dt*c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.aphid || 0), 0));
   // Königin legt Eier, solange Futter und Platz da sind
   if (g.steps%30 === 0) for (const sp of R.deck) if (R.auto[sp] && !R.q.includes(sp) && rvReady(c,sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp)) R.q.push(sp);
   R.eggT -= dt;
+  // Notbrut: ohne Sammlerin zieht die Königin aus eigenen Reserven eine auf, damit kein Spiel stecken bleibt
+  const gath = sp => NATUR[sp].auf.includes('sammeln');
+  if (c.ants.some(a => gath(a.sp)) || R.brood.some(b => gath(b.sp) && !b.hungry)) R.notT = 0;
+  else if ((R.notT = (R.notT || 0)+dt) > 25){ R.notT = 0; revAnt(c, R.deck.find(gath), queenTiles(c)[2]); c.st.born++; toast('Die Königin hat aus eigener Kraft eine Sammlerin aufgezogen.','good'); }
   if (R.q.length && R.eggT <= 0){ let i = R.q.findIndex(sp => rvReady(c,sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp)); if (i >= 0 && c.food < broodCost(R.q[i])*.5) i = -1;   // der Reihe nach, teure Arten werden nicht übergangen
     if (i >= 0){ const sp = R.q.splice(i,1)[0], own = NATUR[sp].fx.selbst, l = rvTiles(c,sp); c.food -= broodCost(sp)*.5; R.eggT = REV.eggT*(isQ(c,'fertile') ? .8 : 1); R.laid = g.t;
       R.brood.push({sp, t:0, home:!own, i:own ? l[(rnd()*l.length)|0] : queenTiles(c)[(rnd()*4)|0], car:null}); if (rnd() < .3) sfx('click',.08); } }
   const care = 1+Math.min(1, .1*c.ants.reduce((s,a) => s+(a.task === 'pflegen' ? (NATUR[a.sp].fx.care || 1)*lvF(a.sp) : 0), 0));
   for (const b of R.brood){ const N = NATUR[b.sp], T = (6+N.cost*.35)*(N.fx.hatch || 1)*TUNE.hatch;
-    const larva = b.t >= .3 && b.t < .7, v = dt/T*care*(b.home ? .6 : 1);
+    const larva = b.t >= .3 && b.t < .7, v = dt/T*care*(b.home ? .6 : 1)*(g.S.winter ? qDeep(c) >= 9 ? .8 : .4 : 1);
     if (larva){ const eat = broodCost(b.sp)*.5*v/.4; if (c.food < eat){ b.hungry = true; continue; } c.food -= eat; } b.hungry = false;   // nur Larven fressen
     b.t += v; if (b.t >= 1 && !b.car){ b.out = true; revAnt(c,b.sp,b.i); c.st.born++; } }
   R.brood = R.brood.filter(b => !b.out);
@@ -358,11 +407,19 @@ function revColony(c,dt){
   const nx = waveAt(L,R.wave);
   if (nx && !R.warned && nx.t-g.t < 30){ R.warned = true; toast('Angriff in 30 Sekunden: '+nx.n+' × '+(nx.n > 1 ? INSECTS[nx.k].pl : INSECTS[nx.k].n)+'.','danger'); alarm('soon'); }
   if (R.inv.length && view === 'surface' && !g.demo) alarm('nest', 6);   // solange Feinde im Nest sind, auch oben hörbar
-  if (L.herd && g.t >= (R.herdT ?? L.herd.t)){ R.herdN = (R.herdN || 0)+1; R.herdT = g.t+L.herd.every; const n = L.herd.n+(R.herdN >> 1), p = edgeSpot(c);
+  if (L.herd && g.t >= (R.herdT ?? L.herd.t*REV.wt)){ R.herdN = (R.herdN || 0)+1; R.herdT = g.t+L.herd.every*REV.wt; const n = L.herd.n+(R.herdN >> 1), p = edgeSpot(c);
     for (let i=0;i<n;i++){ const b = addBug({k:'ladybug',T:R.herdN > 3 ? 1 : 0,x:p.x,y:p.y}); b.n = null; b.od = 9999; b.herd = true; } toast(n+' Marienkäfer fliegen zu deinen Blattläusen.','danger'); alarm('soon'); }
   if (R.waveOn && !R.inv.some(u => u.wave) && !g.bugs.some(b => b.wave && b.hp > 0)){ R.waveOn = false; R.waveOk = R.wave; toast('Angriff überstanden!','good'); }
-  if (L.boss && !R.boss && g.t >= L.boss-30 && !R.bossWarn){ R.bossWarn = true; toast('Der Boden zittert. Die Wolfsspinne kommt in 30 Sekunden!','danger'); alarm('soon'); }
-  if (L.boss && !R.boss && g.t >= L.boss){ R.boss = true; const p = edgeSpot(c); g.spiders.push({x:p.x,y:p.y,a:0,hp:REV.bossHp,maxHp:REV.bossHp,cd:0,ph:0,lastBy:null,boss:true}); }
+  if (L.boss && !R.boss && g.t >= bossT(L)-30 && !R.bossWarn){ R.bossWarn = true; toast('Der Boden zittert. '+bossN(L)+' kommt in 30 Sekunden!','danger'); alarm('soon'); }
+  if (L.boss && !R.boss && g.t >= bossT(L)){ R.boss = true; const p = edgeSpot(c), K = L.king;
+    if (!K) g.spiders.push({x:p.x,y:p.y,a:0,hp:REV.bossHp,maxHp:REV.bossHp,cd:0,ph:0,lastBy:null,boss:true});
+    else { const b = addBug({k:K.k, T:K.T, x:p.x, y:p.y}); Object.assign(b, {n:null, od:9999, raid:9999, wave:true, king:true, hp:K.hp, maxHp:K.hp}); b.r *= 1.7; R.waveOn = true; R.escT = g.t; toast(K.n+' ist da!','danger'); alarm('now'); } }
+  if (L.king && R.boss && !R.bossK){   // solange der Anführer lebt, ruft er Nachschub
+    if (!R.inv.some(u => u.king) && !g.bugs.some(b => b.king && b.hp > 0)){ R.bossK = true; toast(L.king.n+' ist besiegt!','good'); sfx('thud',.7); }
+    else if (g.t >= R.escT){ R.escT = g.t+L.king.every; spawnWave(c, {k:L.king.ek, n:L.king.en, T:L.king.T}); } }
+  if (L.beetles && g.t >= (R.beetT ?? L.beetles.t) && g.spiders.filter(s => s.kind === 'beetle').length < 2){ R.beetT = g.t+L.beetles.every; const p = edgeSpot(c);
+    g.spiders.push({kind:'beetle',x:p.x,y:p.y,a:rnd()*6,hp:TUNE.beetleHp,maxHp:TUNE.beetleHp,cd:0,ph:0,lastBy:null}); reveal(p.x,p.y,3); toast('Ein Laufkäfer plündert deine Futterstellen. Setze die Fahne auf ihn.','danger'); }
+  if (heatOn() !== !!R.hot){ R.hot = heatOn(); toast(R.hot ? 'Mittagshitze. Deine Sammlerinnen warten im Nest, nur die Silberameise läuft weiter.' : 'Die Hitze lässt nach. Alle Sammlerinnen gehen wieder hinaus.', R.hot ? 'danger' : 'good'); }
   if (g.t-c.lastHit > 10) c.hp = Math.min(c.maxHp, c.hp+3*dt);
   R.maxDeep = Math.max(R.maxDeep, qDeep(c));
 }
@@ -379,16 +436,17 @@ function revGoal(g,c,goal){
     case 'deep': return [qDeep(c), 'Königin in Tiefe'];
     case 'honig': return [Math.floor(R.honig || 0), 'Honigtau ernten'];
     case 'lion': return [R.lionK ? 1 : 0, 'Riesen-Ameisenlöwen besiegen'];
+    case 'boss': return [R.bossK ? 1 : 0, bossN(G.cfg.story)+' besiegen'];
     case 'waves': return [R.waveOk, 'Angriffe überstehen'];
   }
   return null;
 }
 // ---------- Speichern ----------
-const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wave:R.wave, waveOk:R.waveOk, waveOn:!!R.waveOn, warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn,
+const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wave:R.wave, waveOk:R.waveOk, waveOn:!!R.waveOn, warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, escT:R.escT, beetT:R.beetT, hot:!!R.hot,
   rv:String.fromCharCode(...c.nest.rv.map(v => 48+v)), brood:R.brood.map(b => [R.deck.indexOf(b.sp), Math.round(b.t*1000)/1000, b.home?1:0, b.i]),
-  inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot)]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2])}; };
+  inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2])}; };
 function unpackRev(c,s){
-  c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],car:null})), mv:1, maxDeep:0};
+  c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],car:null})), mv:1, maxDeep:0};
   delete c.rev.rv; delete c.rev.a; c.nest.rv = Uint8Array.from(s.rv, ch => ch.charCodeAt(0)-48); c.nest.pr = {}; c.fl = c.rvc = c.dj = null;
   c.ants.forEach((a,k) => { const r = s.a[k]; a.sp = s.deck[r[0]]; a.no = r[2]; a.inn = r[1] >= 0 ? {i:r[1],j:r[1],t:1} : null; a.load = null; revTask(a); });
   antNo = 1000;

@@ -20,13 +20,12 @@ function hatchTime(c,t){
 }
 
 // ---------- persistence ----------
-const SAVE_KEY = 'ameisenreich.save.v1', PROG_KEY = 'ameisenreich.campaign.v1';
+const SAVE_KEY = 'ameisenreich.save.v1';
 const store = {
   get(k){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } },
   del(k){ try { localStorage.removeItem(k); } catch(e){} },
 };
-const progress = Object.assign({unlocked:0, stars:{}}, store.get(PROG_KEY) || {});
 
 // ---------- state ----------
 let G = null;
@@ -38,7 +37,7 @@ const settings = Object.assign({diff:'normal', size:'medium', seasons:'on', spec
 function buildConfig(opts){
   if (opts.mode === 'story'){
     const L = STORY[opts.level];
-    return {story:L, size:L.size || 'small', nests:L.nests || [], seasons:false, spiders:false, firstSpider:9999, rainEvery:L.rainEvery ?? 170, goals:L.goals, title:'Kapitel '+(kapOf(opts.level)+1)+' · '+(opts.level+1-KAP[kapOf(opts.level)].von)+' · '+L.n, biome:KAP[kapOf(opts.level)].biome};
+    return {story:L, size:L.size || 'small', nests:L.nests || [], seasons:!!L.seasons, spiders:false, firstSpider:9999, rainEvery:L.rainEvery ?? 170, goals:L.goals, title:'Kapitel '+(kapOf(opts.level)+1)+' · '+(opts.level+1-KAP[kapOf(opts.level)].von)+' · '+L.n, biome:KAP[kapOf(opts.level)].biome};
   }
   if (opts.mode === 'campaign'){
     const L = LEVELS[opts.level];
@@ -103,16 +102,17 @@ function newGame(opts, saved){
   for (let x=0;x<g.GW;x++){ g.obst[x]=1; g.obst[(g.GH-1)*g.GW+x]=1; }
   for (let y=0;y<g.GH;y++){ g.obst[y*g.GW]=1; g.obst[y*g.GW+g.GW-1]=1; }
 
+  const st = cfg.story, d0 = st ? opts.level < 2 ? 210 : 250 : 210, far = st ? 420 : 300;   // Futter liegt nicht vor der Tür
   for (const c of g.colonies){
-    for (let k=0;k<2;k++){
-      const p = findFree(R, 50, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); return d>170 && d<260; });
-      if (p) makeFood(p.x,p.y, k ? 'crumb' : 'sugar', null, R);
+    for (let k=0;k<(st ? 3 : 2);k++){ const e = k > 1 ? 120 : 0;   // Geschichte: zwei nahe Stellen, eine mittlere, der Rest liegt fern
+      const p = findFree(R, 120, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); return d>d0+e && d<d0+110+e && (!st || clearWay(c.x,c.y,x,y)); });
+      if (p){ makeFood(p.x,p.y, ['sugar','crumb','berry'][k], null, R); if (st) (g.start = g.start || []).push(p); }
     }
   }
-  const nf = Math.round(W*H/220000)+4;
+  const nf = st ? Math.round(W*H/360000)+3 : Math.round(W*H/220000)+4;
   const kinds = ['sugar','crumb','berry','leaf','berry','crumb','fruit'];
   for (let i=0;i<nf;i++){
-    const p = findFree(R, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 260));
+    const p = findFree(R, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > far));
     if (p) makeFood(p.x,p.y, kinds[(R()*kinds.length)|0], null, R);
   }
   for (let i=0;i<2+(W>3000?1:0);i++){
@@ -133,7 +133,7 @@ function newGame(opts, saved){
   g.sites = [...g.colonies, ...g.nests].map(o => ({x:o.x, y:o.y}));
   g.bg = null; renderBackground();
 
-  if (cfg.story){ g.nextEv = 1e9; g.insMax = 0; revStart(g.colonies[0], cfg.story, opts.deck); }
+  if (cfg.story){ g.nextEv = 1e9; g.insMax = 0; revStart(g.colonies[0], cfg.story, opts.deck); for (const p of g.start || []) reveal(p.x,p.y,2); }
   else for (const c of g.colonies){
     for (let i=0;i<12;i++) spawnAnt(c,'worker');
     for (let i=0;i<2;i++) spawnAnt(c,'soldier');
@@ -184,6 +184,7 @@ function makeColony(i,x,y,o){
   c.hp = c.maxHp = nestMax(c);
   return c;
 }
+function clearWay(x0,y0,x1,y1){ const n = Math.ceil(Math.hypot(x1-x0,y1-y0)/8); for (let i=2;i<n;i++) if (blocked(x0+(x1-x0)*i/n, y0+(y1-y0)*i/n)) return false; return true; }   // kein Stein zwischen Nest und erstem Futter
 function findFree(R, tries, test){
   const g = G;
   for (let i=0;i<tries;i++){

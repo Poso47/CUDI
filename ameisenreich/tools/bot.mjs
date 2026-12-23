@@ -1,21 +1,20 @@
-// Balance-Bot: spielt Level wie ein durchschnittlicher Spieler und misst Dauer, Verluste, Chitin.
-// node tools/bot.mjs [level,level|alle|frei] [max. Spielminuten] [Wiederholungen]
+// Balance-Bot: spielt das freie Spiel wie ein durchschnittlicher Spieler und misst Dauer, Verluste, Chitin.
+// node tools/bot.mjs [frei|easy,normal,hard] [max. Spielminuten] [Wiederholungen]
 import path from 'path'; import url from 'url';
 import { createRequire } from 'module'; const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright'); } catch { pw = await import('/opt/node22/lib/node_modules/playwright/index.mjs'); }
 const page = 'file://' + path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '../index.html');
-const [which='alle', maxMin='20', reps='1'] = process.argv.slice(2);
+const [which='frei', maxMin='20', reps='1'] = process.argv.slice(2);
 import os from 'os';
 const errs = [], N = Math.max(1, Math.min(4, os.cpus().length));   // ein Browser je Kern
 const bs = await Promise.all([...Array(N)].map(() => pw.chromium.launch()));
 const ps = await Promise.all(bs.map(async b => { const p = await b.newPage({viewport:{width:500,height:400}}); p.on('pageerror', e => errs.push(e.message)); await p.goto(page); await p.waitForTimeout(800); return p; }));
 const p = ps[0];
-const nLv = await p.evaluate(() => LEVELS.length);
-const jobs = which === 'frei' ? ['easy','normal','hard'] : which === 'alle' ? [...Array(nLv).keys()] : which.split(',').map(Number);
+const jobs = which === 'frei' ? ['easy','normal','hard'] : which.split(',');
 const todo = jobs.flatMap(j => Array(+reps).fill(j)), out = [];
 await Promise.all(ps.map(async p => { while (todo.length){ const job = todo.shift();
   const r = await p.evaluate(([job,maxMin]) => {
-    begin(typeof job === 'number' ? {mode:'campaign', level:job, species:'rufa', queen:'fertile'} : {mode:'free', diff:job, size:'medium', seasons:true, species:'rufa', queen:'fertile', biome:'forest'});
+    begin({mode:'free', diff:job, size:'medium', seasons:true, species:'rufa', queen:'fertile', biome:'forest'});
     setSpeed(0); const g = G, c = g.colonies[0], cx = NW>>1, log = {};
     const mark = (x0,x1,y0,y1) => { for (let y=y0;y<=y1;y++) for (let x=x0;x<=x1;x++) markTile(c,x,y,true); };
     const plan = ['store','brood','brood','fungus','guard','store','brood','fungus','honey','brood','guard','store']; let pi = 0, stage = 0;

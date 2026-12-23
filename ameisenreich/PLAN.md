@@ -73,16 +73,18 @@ Fünf neue Wege: 1 **Kartennest** (Empfehlung) · 2 Jahreszeiten-Deck · 3 Exped
 - Regeln: Es muss immer ein Weg zur Königin offen sein. Erde lässt sich zurückschütten. Offene Flächen helfen beiden Seiten. Tiefe ist hart, aber sicherer. Spätere Feinde graben selbst, Stein hält sie auf.
 - Balance (`python3 tools/zucht/nestform.py`, Modell mit angenommenen Werten): Weg zur Königin 9 bis 12 Blöcke trägt in allen Kapiteln, 16 meist auch. 3 Blöcke verlieren immer, ab 22 verhungert das Volk in späteren Kapiteln. Beim Einbau mit dem Bot nachmessen. Im guten Bereich ist das Modell noch zu leicht, die Härte muss dort aus Gegnerarten und Levelregeln kommen.
 
-### Kapitel (50 Level, 21 gibt es schon)
+### Kapitel (31 Level gebaut, Ziel 50)
 | Kapitel | Level | Neu | Prüfung | Hauptkarte danach |
 |---|---|---|---|---|
 | 1 Mischwald | 6 | Graben, Karten legen, erste Wabe | Wolfsspinne | Ernteameise: harte Samen |
 | 2 Blumenwiese (gebaut, v12) | 7 | 4 Reviere, Königinnen, Blattlausherden (Wabenhändler kommt mit der Währung) | Riesen-Ameisenlöwe | Silberameise: heißer Sand |
-| 3 Wüste | 7 | Karten aufwerten, Königinnen | Heuschrecken-Fürst | Rossameise: Wege durch Holz |
-| 4 Dschungel | 8 | Zucht | Große Gottesanbeterin | Weberameise: Brücken |
-| 5 Sumpf | 8 | Gefährten-Karte | Wespen-Königin | Bombardierkäfer: Hitze |
-| 6 Vulkanland | 8 | Kreuzung | Eiserner Käfer | Leuchtkäfer: Licht |
-| 7 Pilzhöhle | 6 | Brückenarten | Herrscherin der Tiefe | endlose Reise |
+| 3 Wüste (gebaut, v13) | 4 | Mittagshitze, Vorrat | Heuschrecken-Fürst | Weberameise |
+| 4 Dschungel (gebaut, v13) | 4 | Laufkäfer, Hirschkäfer | Große Gottesanbeterin | Feuerameise: läuft im Regen |
+| 5 Sumpf (gebaut, v13) | 4 | Dauerregen, Winter | Wespen-Königin | Schnappkieferameise |
+| 6 Vulkanland (gebaut, v13) | 3 | Hitze und Panzer zugleich | Eiserner Käfer | Treiberameise |
+| 7 Pilzhöhle (gebaut, v13) | 3 | Dunkelheit, Termitenheer | Herrscherin der Tiefe | Bulldoggenameise |
+
+Noch offen aus dem Plan: Zucht, Gefährten, Kreuzung, Brückenarten, weitere Level je Kapitel, mehr als 5 Reviere, drei Siegel.
 
 ### Aufstieg
 - Rang steigt nur durch die Prüfung. Er erhöht die Zahl der Reviere (3 bis 8) und die höchste Kartenstufe (Rang + 1). Wiederholen alter Level ersetzt die Story nicht.
