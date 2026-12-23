@@ -56,21 +56,46 @@ Eltern wählen → Aufzucht (Futter, Wärme, Duft) → 6 Larven → auslesen und
 ### Hand in Hand
 Sieg = Zuchtnektar für einen Versuch, Gegner = Gene, eigene Arten = Lücken im Deck füllen. Alle Level bleiben ohne Zucht schaffbar. Zuchtaufträge geben eigene Belohnungen.
 
-## Herz des Spiels (5 Wege vorgeschlagen, Entscheidung offen)
-1. **Das wandernde Zuhause** (Empfehlung): Larve finden, großziehen, sie wird zum Riesenkäfer und trägt den Bau durch die Welten. Ersetzt die Levelliste, die Level selbst bleiben. Achtung: „The Wandering Village“ nutzt ein Dorf auf einem Riesentier, wir brauchen einen eigenen Dreh.
-2. Der Held an deiner Seite: Gefährten direkt steuern.
-3. Das lebende Terrarium: ruhiger Garten für alle Tiere.
-4. Das Larven-Geheimnis: Futter und Umgang bestimmen, was schlüpft.
-5. Freund oder Feind: jedes Insekt besiegen oder gewinnen.
-Empfohlene Mischung: 1 als Herz, dazu 4 und 5.
+## Herz des Spiels: neuer Vorschlag (Entscheidung offen)
+Ersetzt die früheren fünf Wege und deren Freischaltung.
 
-### Gefährten (Pets)
-- Karten sind Truppen, Gefährten sind einzelne Tiere mit Name, Charakter und Eigenheiten. Beide nutzen dasselbe Erbgut, kein zweites Zuchtsystem.
-- Finden (Larve, verletzt, im Netz) → gewinnen (Lieblingsfutter, 3 Herzen) → spielen → einer begleitet dich und hilft.
-- Gefährten sterben nie und leiden nicht, wenn man pausiert.
+Feste Vorgaben: Jedes Insekt und jede Kreuzung ist nur als Karte spielbar. Aufstieg nur über die Story. Reihenfolge Sammeln → Züchten → viel später Kreuzen. Einfacher, geführter Einstieg, danach deutlich schwerer. Für die breite Masse.
 
-### Freischaltung (höchstens eine Neuheit je Level)
-1 Königin und Brüten · 2 Graben und Bauen · 3 erster Gefährte (Larve im Spinnennetz) · 4 Kokon und Deck · 5 Königinnen · 6 Fähigkeiten · 7 Anfreunden · 8 Zuchtkammer (erste gepanzerte Gegner) · 9 wanderndes Zuhause (Weltwechsel) · 11 Nachbargruppen kreuzen · 14 Aufzucht steuern · 17 Brückenarten · 21 Endlose Reise
+Fünf neue Wege: 1 **Kartennest** (Empfehlung) · 2 Jahreszeiten-Deck · 3 Expedition · 4 Königinnen-Duell · 5 lebendes Album.
+
+### Kartennest
+- Freigegrabene Kammer = Kartenplatz. Königin antippen öffnet die Hand, Karte in die Kammer ziehen kostet Futter. Die Kammer brütet genau diese Art. Keine Karte, kein Insekt.
+- Größe und Tiefe der Kammer bestimmen, welche Karte passt. Passende Nachbarn verstärken sich.
+- Gegner greifen Kammern an. Eine gefallene Kammer legt ihre Karte bis Rundenende still, Karten gehen nie verloren.
+- Auch Gefährten und Königinnen sind Karten mit eigenem Platz.
+
+### Kapitel (50 Level, 21 gibt es schon)
+| Kapitel | Level | Neu | Prüfung | Hauptkarte danach |
+|---|---|---|---|---|
+| 1 Mischwald | 6 | Graben, Karten legen, erste Wabe | Wolfsspinne | Ernteameise: harte Samen |
+| 2 Blumenwiese | 7 | Wabenhändler, eigenes Deck | Riesen-Ameisenlöwe | Silberameise: heißer Sand |
+| 3 Wüste | 7 | Karten aufwerten, Königinnen | Heuschrecken-Fürst | Rossameise: Wege durch Holz |
+| 4 Dschungel | 8 | Zucht | Große Gottesanbeterin | Weberameise: Brücken |
+| 5 Sumpf | 8 | Gefährten-Karte | Wespen-Königin | Bombardierkäfer: Hitze |
+| 6 Vulkanland | 8 | Kreuzung | Eiserner Käfer | Leuchtkäfer: Licht |
+| 7 Pilzhöhle | 6 | Brückenarten | Herrscherin der Tiefe | endlose Reise |
+
+### Aufstieg
+- Rang steigt nur durch die Prüfung. Er erhöht Kartenplätze (3 bis 8) und die höchste Kartenstufe (Rang + 1). Wiederholen alter Level ersetzt die Story nicht.
+- Hauptkarten kommen immer sicher aus der Prüfung, nie aus Zufall. Fortschritt darf nicht am Glück hängen.
+- Drei Siegel je Level als schwere, freiwillige Zusatzziele. Später: Rückkehr zu versteckten Orten.
+
+### Wabe (Kartenpaket)
+- 3 Zufallskarten, gekauft mit erspieltem Nektar oder als Belohnung der Prüfung. Eigene Wabe je Welt.
+- Je Karte: gewöhnlich 81,95 %, selten 17 %, episch 0,9 %, legendär 0,15 %. Sicher spätestens nach 75 (episch) und 250 Waben (legendär).
+- Rechnung `python3 tools/zucht/wirtschaft.py` (3.000 Spieler, Versuche je Level angenommen, ohne Verbrauch durch Zucht): nach Kapitel 3 im Mittel 27 Waben und 22 von 50 Arten, am Ende 69 Waben und 27 Arten. Erste epische Karte im Mittel nach 26 Waben, legendäre nach 152.
+
+### Zucht und Kreuzung
+- Zucht (Kapitel 4): zwei gleiche Karten, die Linie wird besser. Doppelte Karten sind also Aufwertung oder Zuchtpaar.
+- Kreuzung (Kapitel 6): nur reine Linien aus drei Generationen. Ergebnis ist eine neue Karte. Regeln und Quoten wie oben.
+
+### Schwierigkeit
+Kapitel 1 geführt · 2–3 Hilfe auf Wunsch, Deckwahl zählt · 4–5 Panzer, Flieger, Schwärme brauchen Konter · 6–7 Sonderregeln, mehrere Fronten, gemischte Gegner. Jede Prüfung muss mit Hauptkarten und gewöhnlichen Karten schaffbar sein (Bot-Test).
 
 ## Reihenfolge
 1. Fundament · 2. Bedienung und Karten · 3. Seltenheit und seltene Gegner · 4. Zuchtkammer · 5. Artenflut, Fähigkeiten, Kombinationen, Nacht · 6. Shop · 7. Freunde
@@ -85,8 +110,8 @@ Ins Fundament:
 
 Beim Ausbau:
 - Panzer nach `Schaden * K / (K + Panzer)` rechnen, damit kein Zuchttier unverwundbar wird (heute Anteil bis 93 %).
-- Neues dort lehren, wo Scheitern billig ist: Die Zuchtkammer öffnet in Ruhe vor Level 8, die erste Kreuzung gelingt immer.
-- Vor dem Höhepunkt eine Pause: ruhige Szene mit dem Gefährten zwischen Level 8 und 9.
+- Neues dort lehren, wo Scheitern billig ist: Zucht (Kapitel 4) und Kreuzung (Kapitel 6) öffnen in einem ruhigen ersten Level, der erste Versuch gelingt immer.
+- Vor dem Höhepunkt eine Pause: ruhiges Level vor jeder Prüfung.
 - Gefühl: Ereignisse in klein, mittel, groß einteilen. Wackeln der Kamera abschaltbar machen (heute nicht möglich).
 - Lesbarkeit: Schriften unter 12 px entfernen, Seltenheit mit Symbol statt nur Farbe.
 
