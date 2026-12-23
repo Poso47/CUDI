@@ -1,10 +1,377 @@
 {
- "erzeugt": "2026-12-22T12:47:10Z",
+ "erzeugt": "2026-12-23T12:26:02Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 50,
- "neu": 3,
+ "anzahl": 60,
+ "neu": 13,
  "ideen": [
+  {
+   "id": "idee-93c9469f",
+   "bereich": "ranking",
+   "titel": "Größte Auslegerbrücken im Überblick",
+   "thema": "Eine Übersicht der größten Auslegerbrücken weltweit.",
+   "begruendung": "Basierend auf dem Wikipedia-Eintrag 'Liste der größten Auslegerbrücken', der am 2026-12-22 auf Platz 4 der meistgelesenen Wikipedia-Seiten (de) war.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12279 heißt 'Template:Location map Slovakia', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Eine Übersicht der größten Auslegerbrücken weltweit."
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-7f040c82",
+   "bereich": "fakten",
+   "titel": "Hintergründe zur Geschichte von Cholera",
+   "thema": "Fakten und medizinische Hintergründe zur Krankheit Cholera.",
+   "begruendung": "Der Eintrag 'Cholera' belegte am 2026-12-22 Platz 1 der meistgelesenen Wikipedia-Seiten (de) mit 49.279 Aufrufen.",
+   "quelle": {
+    "name": "Cholera",
+    "typ": "trend",
+    "score": 90.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten und medizinische Hintergründe zur Krankheit Cholera.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z",
+   "recherche": [
+    {
+     "text": "Den Cholera-Ausbruch 1831 sieht er als \"eine Zäsur in der Geschichte Berlins\" und als \"Prüfstein für unsere Vorgängerinnen und Vorgänger\".",
+     "status": "einzeln",
+     "datum": "2026-12-22",
+     "quellen": [
+      {
+       "quelle": "Der Standard",
+       "url": "https://www.derstandard.de/story/3000000354119/charite-1831-zwischen-seuche-und-maennlichem-groessenwahn",
+       "datum": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "text": "„Charité 1831“: Die wahre Geschichte hinter der neuen ARD-Staffel",
+     "status": "einzeln",
+     "datum": "2026-12-22",
+     "quellen": [
+      {
+       "quelle": "tvmovie.de",
+       "url": "https://www.tvmovie.de/news/charite-1831-die-wahre-geschichte-hinter-der-neuen-ard-staffel-163363",
+       "datum": "2026-12-22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-f4ff300a",
+   "bereich": "fakten",
+   "titel": "Wissenswertes über die Serie Charité",
+   "thema": "Hintergründe und Fakten zur deutschen Fernsehserie Charité.",
+   "begruendung": "Die Seite 'Charité (Fernsehserie)' erreichte am 2026-12-22 Platz 2 der meistgelesenen Wikipedia-Seiten (de) mit 41.188 Aufrufen.",
+   "quelle": {
+    "name": "Charité (Fernsehserie)",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Hintergründe und Fakten zur deutschen Fernsehserie Charité.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z"
+  },
+  {
+   "id": "idee-8118ff0a",
+   "bereich": "fakten",
+   "titel": "Alles über die 2027 PDC World Darts Championship",
+   "thema": "Wichtige Fakten zur kommenden Darts-Weltmeisterschaft.",
+   "begruendung": "Der Eintrag '2027 PDC World Darts Championship' war am 2026-12-22 auf Platz 8 der meistgelesenen Wikipedia-Seiten (de) und Platz 17 auf Wikipedia (en).",
+   "quelle": {
+    "name": "2027 PDC World Darts Championship",
+    "typ": "trend",
+    "score": 88.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wichtige Fakten zur kommenden Darts-Weltmeisterschaft.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z"
+  },
+  {
+   "id": "idee-01211e9e",
+   "bereich": "story",
+   "titel": "Wenn der Urlaub wegen dem Wetter ins Wasser fällt",
+   "thema": "Die Sorgen von Reisenden, wenn das Wetter vor den Feiertagen plötzlich umschlägt.",
+   "begruendung": "Bezieht sich auf den Trend 'ky3 weather' und die Meldung über Ozarks-Reisende, die das Wetter beobachten, während die Feiertagssaison beginnt.",
+   "quelle": {
+    "name": "ky3 weather",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Die Sorgen von Reisenden, wenn das Wetter vor den Feiertagen plötzlich umschlägt.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z"
+  },
+  {
+   "id": "idee-e7a2fa66",
+   "bereich": "story",
+   "titel": "Urlaubsreif und die Suche nach dem perfekten Zimmer",
+   "thema": "Der alltägliche Stress und die Vorbereitungen bei der Suche nach der passenden Unterkunft.",
+   "begruendung": "Gestützt auf den Trend 'hotel' und die damit verbundenen Google-Trends-Suchen in Deutschland.",
+   "quelle": {
+    "name": "hotel",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Der alltägliche Stress und die Vorbereitungen bei der Suche nach der passenden Unterkunft.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z"
+  },
+  {
+   "id": "idee-d09707cc",
+   "bereich": "story",
+   "titel": "Unerwartete Wendungen nach den Dreharbeiten",
+   "thema": "Wie ein plötzlicher Schicksalsschlag in der Familie das Leben nach einer TV-Produktion verändern kann.",
+   "begruendung": "Bezieht sich auf den Trend 'sarah bauer sucht frau' und die Meldung über einen Herzinfarkt des Vaters nach den Dreharbeiten.",
+   "quelle": {
+    "name": "sarah bauer sucht frau",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Wie ein plötzlicher Schicksalsschlag in der Familie das Leben nach einer TV-Produktion verändern kann.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z"
+  },
+  {
+   "id": "idee-974add12",
+   "bereich": "erklaer",
+   "titel": "Wie Starship-Raketen doppelt gefangen werden",
+   "thema": "Die technischen Abläufe hinter der spektakulären Raketen-Rückholung von SpaceX.",
+   "begruendung": "Basierend auf der bestätigten Nachricht von BBC World über den historischen doppelten Fang einer Starship-Rakete durch SpaceX.",
+   "quelle": {
+    "name": "SpaceX makes historic double catch of Starship rocket",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "Wikipedia · Space.com"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die technischen Abläufe hinter der spektakulären Raketen-Rückholung von SpaceX."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-23T12:25:00Z"
+  },
+  {
+   "id": "idee-b0ea18bf",
+   "bereich": "erklaer",
+   "titel": "Was hinter der neuen ukrainischen Rakete steckt",
+   "thema": "Die Funktionsweise und Hintergründe zu neuer ballistischer Militärtechnik.",
+   "begruendung": "Gestützt auf den bestätigten Bericht von BBC World mit dem Titel 'What we know about Ukraine's new ballistic missile'.",
+   "quelle": {
+    "name": "What we know about Ukraine's new ballistic missile",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Funktionsweise und Hintergründe zu neuer ballistischer Militärtechnik."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-23T12:25:00Z"
+  },
+  {
+   "id": "idee-a751e0da",
+   "bereich": "reportage",
+   "titel": "Goldminen-Unglück im Sudan fordert zahlreiche Menschenleben",
+   "thema": "Berichterstattung über den tragischen Einsturz einer Goldmine im Nahr Atbara District.",
+   "begruendung": "Bestätigt durch Berichte von Quellen wie Wikipedia und dem Middle East Monitor über Tote und Verletzte bei dem Grubenunglück.",
+   "quelle": {
+    "name": "Forty-three people are killed and 47 others are injured in a gold mine collapse in Nahr Atbara District , Kassala State , Sudan .",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · Middle East Monitor",
+     "Wikipedia · SABC News",
+     "Wikipedia · SA News"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Berichterstattung über den tragischen Einsturz einer Goldmine im Nahr Atbara District.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-ddbba1c1",
+   "bereich": "reportage",
+   "titel": "Politischer Wechsel im philippinischen Kongress",
+   "thema": "Die Bestätigung des neuen Vizepräsidenten nach einem Amtsenthebungsverfahren.",
+   "begruendung": "Bestätigt durch Reuters und Wikipedia über die Bestätigung von Senator Tito Sotto als Vizepräsident.",
+   "quelle": {
+    "name": "The Philippine Congress confirms senator Tito Sotto as vice president , succeeding Sara Duterte who was convicted by impeachment and…",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · Reuters",
+     "Wikipedia · Rappler"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die Bestätigung des neuen Vizepräsidenten nach einem Amtsenthebungsverfahren.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-a63fb417",
+   "bereich": "reportage",
+   "titel": "Grenzschließungen in Nigeria nach Ausweisungen",
+   "thema": "Nigeria reagiert auf den Zustrom von Personen, die aus Niger ausgewiesen wurden.",
+   "begruendung": "Bestätigt durch Meldungen von BBC World über die Grenzschließungen an den Übergängen.",
+   "quelle": {
+    "name": "Nigeria shuts border crossings after influx of Arabs expelled from Niger",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Wikipedia · AP"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Nigeria reagiert auf den Zustrom von Personen, die aus Niger ausgewiesen wurden.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-daa30094",
+   "bereich": "satire",
+   "titel": "Büroleiter-Casting im Ministerium: Vorbestraft ist das neue Qualifiziert",
+   "thema": "Satirischer Blick auf die Personalentscheidung eines AfD-Justizministers in Sachsen-Anhalt, einen verurteilten Straftäter zum Büroleiter zu machen.",
+   "begruendung": "Basierend auf der bestätigten Tagesschau-Meldung: 'Verurteilter Straftäter wird Büroleiter von AfD-Justizminister in Sachsen-Anhalt'.",
+   "quelle": {
+    "name": "Verurteilter Straftäter wird Büroleiter von AfD-Justizminister in Sachsen-Anhalt",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
+   "auftrag": {
+    "art": "satire",
+    "thema": "Satirischer Blick auf die Personalentscheidung eines AfD-Justizministers in Sachsen-Anhalt, einen verurteilten Straftäte",
+    "sprache": "de",
+    "meldung": "Verurteilter Straftäter wird Büroleiter von AfD-Justizminister in Sachsen-Anhalt"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-23T12:25:00Z"
+  },
   {
    "id": "idee-7a2ee20c",
    "bereich": "ranking",
@@ -1096,85 +1463,6 @@
    "auftrag": {
     "art": "reportage",
     "thema": "Polizeieinsatz und tödlicher Unfall in Sachsen-Anhalt",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-17T11:44:42Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-56b21b75",
-   "bereich": "reportage",
-   "titel": "EU und Indien besiegeln neues Handelsabkommen",
-   "thema": "Unterzeichnung eines historischen Handelsabkommens zwischen der Europäischen Union und Indien",
-   "begruendung": "Die Meldung zum 'European Union and India sign 'landmark' trade deal' ist von zwei Quellen (Deutsche Welle en) bestätigt.",
-   "quelle": {
-    "name": "European Union and India sign 'landmark' trade deal",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Deutsche Welle (en)",
-     "Wikipedia · AFP via France 24"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Unterzeichnung eines historischen Handelsabkommens zwischen der Europäischen Union und Indien",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-17T11:44:42Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-2637f562",
-   "bereich": "reportage",
-   "titel": "Philippinische Vizepräsidentin Sara Duterte abgesetzt",
-   "thema": "Amtsenthebung durch den Senat auf den Philippinen",
-   "begruendung": "Die Meldung zum Amtsenthebungsverfahren ('Philippine VP Sara Duterte impeached by Senate, ousted from office') ist von zwei Quellen (Deutsche Welle en) bestätigt.",
-   "quelle": {
-    "name": "Philippine VP Sara Duterte impeached by Senate, ousted from office",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Deutsche Welle (en)",
-     "Wikipedia · Rappler"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Amtsenthebung durch den Senat auf den Philippinen",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-17T11:44:42Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-c1215f22",
-   "bereich": "reportage",
-   "titel": "Kurz vor knapp: Akten-Vetos und andere Dramen",
-   "thema": "Politische Manöver rund um Fristen und Dokumentenfreigaben",
-   "begruendung": "Die Meldung 'Trump vetoes Epstein files bill minutes before deadline' ist von vier Quellen (BBC World) bestätigt.",
-   "quelle": {
-    "name": "Trump vetoes Epstein files bill minutes before deadline",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "NPR"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire nur über Politik und Mächtige – hier als Reportage. Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Politische Manöver rund um Fristen und Dokumentenfreigaben",
     "sprache": "de"
    },
    "app_auftrag": true,
