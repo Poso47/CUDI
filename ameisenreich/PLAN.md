@@ -63,11 +63,14 @@ Feste Vorgaben: Jedes Insekt und jede Kreuzung ist nur als Karte spielbar. Aufst
 
 Fünf neue Wege: 1 **Kartennest** (Empfehlung) · 2 Jahreszeiten-Deck · 3 Expedition · 4 Königinnen-Duell · 5 lebendes Album.
 
-### Kartennest
-- Freigegrabene Kammer = Kartenplatz. Königin antippen öffnet die Hand, Karte in die Kammer ziehen kostet Futter. Die Kammer brütet genau diese Art. Keine Karte, kein Insekt.
-- Größe und Tiefe der Kammer bestimmen, welche Karte passt. Passende Nachbarn verstärken sich.
-- Gegner greifen Kammern an. Eine gefallene Kammer legt ihre Karte bis Rundenende still, Karten gehen nie verloren.
-- Auch Gefährten und Königinnen sind Karten mit eigenem Platz.
+### Nest und Reviere (vom Nutzer gewünschte Fassung des Kartennests)
+- Karten sind nur zum Sammeln und für das Deck da. Im Spiel gibt es keine Kartenhand. Arten wählt man nur bei der Königin oder im Revier der Art.
+- **Revier** (Arbeitsname, Alternativen: Brutstätte, Sippe, Hort): eigener Bereich je Art mit Mindestgröße in Blöcken, vorläufig 4, 6 oder 9 je nach Größe des Tieres. Vorher kann die Art nicht gebrütet werden. Mehr Blöcke = mehr Tiere.
+- Kreislauf: Arbeiter holen Futter → Königin frisst und legt ein Ei → Ei wird ins Revier getragen → Larve wird gefüttert → Ameise schlüpft dort.
+- Graben: Form frei einzeichnen, die beauftragte Art trägt Block für Block weg. Auch Erweiterungen gräbt die Art selbst.
+- Angriff: Feinde laufen durch die Gänge zur Königin. Stirbt sie, ist die Runde verloren. Engstellen, Umwege und Reviere am Weg halten auf.
+- Regeln: Es muss immer ein Weg zur Königin offen sein. Erde lässt sich zurückschütten. Offene Flächen helfen beiden Seiten. Tiefe ist hart, aber sicherer. Spätere Feinde graben selbst, Stein hält sie auf.
+- Balance (`python3 tools/zucht/nestform.py`, Modell mit angenommenen Werten): Weg zur Königin 9 bis 12 Blöcke trägt in allen Kapiteln, 16 meist auch. 3 Blöcke verlieren immer, ab 22 verhungert das Volk in späteren Kapiteln. Beim Einbau mit dem Bot nachmessen. Im guten Bereich ist das Modell noch zu leicht, die Härte muss dort aus Gegnerarten und Levelregeln kommen.
 
 ### Kapitel (50 Level, 21 gibt es schon)
 | Kapitel | Level | Neu | Prüfung | Hauptkarte danach |
@@ -81,7 +84,7 @@ Fünf neue Wege: 1 **Kartennest** (Empfehlung) · 2 Jahreszeiten-Deck · 3 Exped
 | 7 Pilzhöhle | 6 | Brückenarten | Herrscherin der Tiefe | endlose Reise |
 
 ### Aufstieg
-- Rang steigt nur durch die Prüfung. Er erhöht Kartenplätze (3 bis 8) und die höchste Kartenstufe (Rang + 1). Wiederholen alter Level ersetzt die Story nicht.
+- Rang steigt nur durch die Prüfung. Er erhöht die Zahl der Reviere (3 bis 8) und die höchste Kartenstufe (Rang + 1). Wiederholen alter Level ersetzt die Story nicht.
 - Hauptkarten kommen immer sicher aus der Prüfung, nie aus Zufall. Fortschritt darf nicht am Glück hängen.
 - Drei Siegel je Level als schwere, freiwillige Zusatzziele. Später: Rückkehr zu versteckten Orten.
 
