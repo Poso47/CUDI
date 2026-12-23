@@ -158,3 +158,24 @@ Wer jeden Tag alles schafft: 200 je Woche, rund 870 im Monat (Gegenwert etwa 8 �
 Gegenwert mit dem kleinsten Paket gerechnet. Kartenstufen kosten steigend viele gleiche Karten (gewöhnlich 3, 5, 7, 12, 20, 34, 56, 90 insgesamt), höchstens Rang + 1. Geld ersetzt also die Geschichte nicht.
 
 **Vor echtem Geld zu klären:** Konten und Server, Zahlungsanbieter, Preis in Euro neben jeder Wabe, offene Chancen, Regeln für Minderjährige. Eigener Nachrichtendienst statt der öffentlichen Testdienste (`NETZ` in `07g-duel.js`).
+
+## v16 (Entwurf, noch nicht im Spiel): Nest, Karten, Level 50
+Vom Auftraggeber festgelegt: erst graben, dann auf freier Fläche bauen · Biome passend zur Art · alles Essbare ist „Futter“ und kommt nur von Pilzen, Obst, essbaren Pflanzen und besiegten Gegnern · Futter baut und brütet, Chitin verbessert · nur Kämpferinnen bekommen Reviere, Platz nach Körpergröße · Arbeiterinnen ohne Aufgabe warten bei der Königin · Erbgut in Seltenheitsstufen · vorerst 5 Verteidigerinnen, immer draußen auf Patrouille · Start mit 4 Karten, höchstens 10 · Duell mit 5 oder 10 Karten, getrennte Suche · vorerst höchstens Level 50.
+
+Vorschläge dazu: Plätze 5/6/7/8/9/10 nach Level 6/13/17/25/35/45 · großes Duell ab Level 45 · Blütenduft und Zähmen ab 10, Zucht ab 18, Kreuzung ab 30 · Geschichte von 31 auf 50 Level.
+
+### Prüfliste: jedes Tier in jedem System
+| System | Reine Ameise | Gezähmtes Insekt | Kreuzung | Mutation |
+|---|---|---|---|---|
+| Raum | Nistmaterial der Art | eigenes Material (Waben, Moderholz, Steine, Gras …) | Grund von einem Elternteil, Wände vom anderen | wie die Art, dazu sichtbares Zeichen |
+| Platz | nach Größe | nach Größe, Hirschkäfer 3 Blöcke, Gottesanbeterin allein | aus dem Größen-Gen berechnet | Riesenwuchs doppelt |
+| Aufgabe | feste Aufgaben | feste Aufgabe der Art | höchstens 2, nur von den Eltern | wie die Art |
+| Verteidigerin | 5 Arten | nein, außer Kreuzung | wenn ein Elternteil Verteidigerin ist | wie die Art |
+| Brut | Königin legt Ei, Futter | zieht von draußen ein, Futter und Blütenduft | schlüpft im eigenen Raum aus der Puppe | wie die Art |
+| Karte | Waben, Belohnung | nur durch Zähmen | nur durch Zucht, nach 3 Generationen | nur durch Zucht, selten |
+| Deck | frei | zählt als normaler Platz | mit Mutationen: höchstens 2 von 5, 4 von 10 | siehe Kreuzung |
+| Duell | Art und Stufe | Art und Stufe | Erbgut wird mitgeschickt, sonst sieht der Gegner sie nicht | Erbgut wird mitgeschickt |
+| Anzeige | Kartenrand Sand | Rand grün | Rand rosa | Rand türkis |
+| Eigene und Gegner | goldener Ring, Gegner roter Ring (gleiche Tiere auf beiden Seiten) | gleich | gleich | gleich |
+
+Offen fürs Bauen: `NATUR`, `SPECIES`, `INSECTS` und Zuchttiere auf ein gemeinsames Erbgut umstellen, Zeichner `antSprites`/`insSprite` darauf aufsetzen, Spielstand umziehen.
