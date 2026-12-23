@@ -1,12 +1,53 @@
 {
- "erzeugt": "2026-12-22T23:23:51Z",
- "anzahl": 8,
+ "erzeugt": "2026-12-23T06:19:52Z",
+ "anzahl": 6,
  "nur_ausland": 0,
  "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+  "GDELT: keine Daten erhalten"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Germany arrests 2 Latvians over alleged arson plot against drone parts firm",
+   "kurz": "Police say the men hid materials for Molotov cocktails near the company, which makes components used in Ukraine.",
+   "link": "https://www.aljazeera.com/news/2026/12/23/germany-arrests-2-latvians-over-alleged-arson-plot-against-drone-parts-firm?traffic_source=rss",
+   "sprache": "en",
+   "zeit": "2026-12-23T05:14:58Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Katar"
+   ],
+   "laender_einig": [
+    "Katar"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Ukraine"
+   ],
+   "zusammenfassung": [
+    "Al Jazeera (Katar): Germany arrests 2 Latvians over alleged arson plot against drone parts firm"
+   ],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Germany arrests 2 Latvians over alleged arson plot against drone parts firm",
+     "link": "https://www.aljazeera.com/news/2026/12/23/germany-arrests-2-latvians-over-alleged-arson-plot-against-drone-parts-firm?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "More than 70 quarantined in Swiss border city after measles outbreak",
    "kurz": "More than 350 people across Switzerland, France and Germany traced after three cases were identified in Basel last week.",
@@ -82,43 +123,6 @@
      "titel": "Germany's Merz rejects study group on banning far-right AfD",
      "link": "https://www.lemonde.fr/en/international/article/2026/12/22/germany-s-merz-rejects-study-group-on-banning-far-right-afd_6810685_4.html",
      "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Merz se opone a crear un grupo que analice la ilegalización de AfD",
-   "kurz": "El canciller no considera que su Gobierno tenga la responsabilidad de iniciar el proceso contra el partido ultra y lo deja en manos de los Estados",
-   "link": "https://elpais.com/internacional/2026-12-22/merz-se-opone-a-crear-un-grupo-que-analice-la-ilegalizacion-de-afd.html",
-   "sprache": "es",
-   "zeit": "2026-12-22T12:23:31Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Merz se opone a crear un grupo que analice la ilegalización de AfD"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Merz se opone a crear un grupo que analice la ilegalización de AfD",
-     "link": "https://elpais.com/internacional/2026-12-22/merz-se-opone-a-crear-un-grupo-que-analice-la-ilegalizacion-de-afd.html",
-     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
@@ -221,13 +225,8 @@
    "deutsch_quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-bund-laender-100.html"
-    },
-    {
-     "quelle": "Tagesschau",
-     "titel": "Alexander Budweg, ARD Berlin, über die Meinung von Kanzler Merz zur Bund-Länder-AG",
-     "link": "https://www.tagesschau.de/video/video-1705564.html"
+     "titel": "Kanzler Merz will keine Bund-Länder-Arbeitsgruppe zur Prüfung eines AfD-Verbots",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1705826.html"
     },
     {
      "quelle": "Tagesschau",
@@ -248,80 +247,6 @@
      "titel": "Merz erteilt Bund-Länder-Arbeitsgruppe zur AfD eine Absage",
      "link": "https://www.derstandard.at/story/3000000355456/merz-erteilt-bund-l228nder-arbeitsgruppe-zur-afd-eine-absage?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zverev y Nico Hulkenberg, entre los posibles estafados por Adrian Sutil, ex piloto de F1",
-   "kurz": "El alemán, que permanece en prisión provisional, está acusado de financiar varias veces los mismos coches de lujo",
-   "link": "https://elpais.com/deportes/formula-1/2026-12-21/zverev-y-nico-hulkenberg-entre-los-posibles-estafados-por-adrian-sutil-ex-piloto-de-f1.html",
-   "sprache": "es",
-   "zeit": "2026-12-21T11:11:43Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Zverev y Nico Hulkenberg, entre los posibles estafados por Adrian Sutil, ex piloto de F1"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Zverev y Nico Hulkenberg, entre los posibles estafados por Adrian Sutil, ex piloto de F1",
-     "link": "https://elpais.com/deportes/formula-1/2026-12-21/zverev-y-nico-hulkenberg-entre-los-posibles-estafados-por-adrian-sutil-ex-piloto-de-f1.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Best of 2026: The girl in the box: the mysterious crime that shocked Germany – podcast",
-   "kurz": "To celebrate the winter edition of the Long Read magazine, every Monday and Friday for the rest of December we’re publishing some of our favourite crime-themed…",
-   "link": "https://www.theguardian.com/news/audio/2026/dec/21/best-of-2026-the-girl-in-the-box-the-mysterious-that-shocked-germany-podcast",
-   "sprache": "en",
-   "zeit": "2026-12-21T05:00:25Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): Best of 2026: The girl in the box: the mysterious crime that shocked Germany – podcast"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Best of 2026: The girl in the box: the mysterious crime that shocked Germany – podcast",
-     "link": "https://www.theguardian.com/news/audio/2026/dec/21/best-of-2026-the-girl-in-the-box-the-mysterious-that-shocked-germany-podcast",
-     "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     }
    ]
