@@ -29,6 +29,14 @@ function initNest(c, seed){
   for (let y=0;y<3;y++){ t[nIdx(cx,y)] = 0; it[nIdx(cx,y)] = 0; }
   for (let y=3;y<5;y++) for (let x=cx-1;x<cx+1;x++){ t[nIdx(x,y)] = 0; it[nIdx(x,y)] = 0; }
   for (let y=0;y<6;y++) for (let x=cx-2;x<cx+2;x++) if (t[nIdx(x,y)] === 3) t[nIdx(x,y)] = 1;
+  // Kein Einmauern: alles Grabbare muss vom Schacht aus erreichbar sein, sonst wird der sperrende Stein zu Lehm
+  for (;;){
+    const seen = new Uint8Array(NW*NH), q = [nIdx(cx,0)]; seen[q[0]] = 1;
+    for (let h=0;h<q.length;h++){ const x = q[h]%NW, y = (q[h]/NW)|0; for (const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]) if (inNest(x+dx,y+dy)){ const j = nIdx(x+dx,y+dy); if (!seen[j] && t[j] !== 3){ seen[j] = 1; q.push(j); } } }
+    if (!t.some((v,i) => v !== 3 && !seen[i])) break;
+    const w = t.findIndex((v,i) => v === 3 && [[-1,0],[1,0],[0,-1],[0,1]].some(([dx,dy]) => { const x = i%NW+dx, y = ((i/NW)|0)+dy; return inNest(x,y) && seen[nIdx(x,y)]; }));
+    if (w < 0) break; t[w] = 2;
+  }
   c.nest = {t, it, mk:new Uint8Array(NW*NH), cur:-1, cp:0, ver:1, dug:0};
   c.mat = c.mat || {soil:6, chit:3};
   return {gx:cx-1, gy:3};

@@ -3,12 +3,12 @@
 // Balance-Regler: im Debug-Fenster (F2) live änderbar. Neue Werte hier eintragen.
 const TUNE_DEF = {
   antSpeed: 1, hatch: 1, foodRate: 1, winterCost: 1, nestDmg: 1,
-  spiderHp: 320, spiderBite: 30, beetleHp: 520, pitHp: 240, aiAggro: 1, aiGrace: 1, eventRate: 1, xpGain: 1, xpCurve: 1,
+  spiderHp: 320, spiderBite: 30, beetleHp: 520, pitHp: 240, aiAggro: 1, aiGrace: 1, aiGrow: 4.5, eventRate: 1, xpGain: 1, xpCurve: 1,
 };
 const TUNE_INFO = {
   antSpeed:[.5,2,.05,'Lauftempo aller Ameisen'], hatch:[.3,3,.05,'Brutdauer (×)'], foodRate:[.3,3,.05,'Neues Futter (×)'],
   winterCost:[0,3,.05,'Winterverbrauch (×)'], nestDmg:[.2,3,.05,'Schaden am Bau (×)'], spiderHp:[80,900,10,'Spinne Leben'], beetleHp:[100,1500,10,'Laufkäfer Leben'], pitHp:[60,800,10,'Ameisenlöwe Leben'],
-  spiderBite:[5,80,1,'Spinne Biss'], aiAggro:[.3,3,.05,'Gegner-Angriffslust (×)'], aiGrace:[.2,3,.05,'Schonzeit Gegner (×)'],
+  spiderBite:[5,80,1,'Spinne Biss'], aiAggro:[.3,3,.05,'Gegner-Angriffslust (×)'], aiGrace:[.2,3,.05,'Schonzeit Gegner (×)'],  aiGrow:[1,12,.5,'Gegner-Wachstum (Ameisen je Minute)'],
   eventRate:[0,3,.05,'Ereignisse (×, 0 = aus)'], xpGain:[0,5,.1,'Erfahrung (×)'], xpCurve:[.3,3,.05,'Stufen-Kosten (×)'],
 };
 const TUNE = Object.assign({}, TUNE_DEF);
@@ -134,13 +134,13 @@ const LEVELS = [
   {n:'Die Wolfsspinne', size:'small', rivals:[], seasons:false, firstSpider:25, par:300,
    story:'Ein Jäger streift durch das Revier. Züchte Soldatinnen und erlege ihn.',
    tip:'Setze die Kampffahne neben die Spinne, sobald du sechs Soldatinnen hast.', goals:[{k:'spider',v:1}]},
-  {n:'Nachbarn', size:'small', rivals:[{sp:'rufa',lvl:.8}], seasons:false, par:720,
+  {n:'Nachbarn', size:'small', rivals:[{sp:'rufa',lvl:.65}], seasons:false, par:720,
    story:'Hinter den Steinen lebt ein fremdes Volk. Nur eine Königin kann bleiben.',
    tip:'Erforsche Kiefer und Panzer, bevor du angreifst.', goals:[{k:'conquer'}]},
   {n:'Der erste Winter', size:'medium', rivals:[{sp:'myrmeco',lvl:.8}], seasons:true, par:485,
    story:'Sammle im Sommer und Herbst genug Vorräte, um den Winter zu überstehen.',
    tip:'Im Winter verbraucht jede Ameise Futter. Grabe Vorratskammern und Pilzgärten.', goals:[{k:'survive',v:SEASON_LEN*4+5}]},
-  {n:'Regenzeit', size:'medium', rivals:[{sp:'atta',lvl:1}], seasons:false, rainEvery:55, par:900,
+  {n:'Regenzeit', size:'medium', rivals:[{sp:'atta',lvl:.85}], seasons:false, rainEvery:55, par:900,
    story:'Ständiger Regen wäscht jede Spur weg. Späherinnen sind jetzt Gold wert.',
    tip:'Späherinnen legen nach jedem Fund eine frische Spur zum Bau.', goals:[{k:'conquer'}]},
   {n:'Die Wanderameisen kommen', size:'medium', rivals:[{sp:'eciton',lvl:1.15,aggressive:true}], seasons:true, par:900,
@@ -149,14 +149,14 @@ const LEVELS = [
   {n:'Zwei Fronten', size:'medium', rivals:[{sp:'solen',lvl:1},{sp:'rufa',lvl:1}], seasons:true, par:1200,
    story:'Zwei Völker beanspruchen dein Revier. Spiele sie gegeneinander aus.',
    tip:'Rivalen greifen sich auch gegenseitig an. Schlag zu, wenn einer geschwächt ist.', goals:[{k:'conquer'}]},
-  {n:'Herrschaft über den Waldboden', size:'large', rivals:[{sp:'eciton',lvl:1.1},{sp:'solen',lvl:1.1},{sp:'atta',lvl:1.1}], seasons:true, par:1800,
+  {n:'Herrschaft über den Waldboden', size:'large', rivals:[{sp:'eciton',lvl:.85},{sp:'solen',lvl:.85},{sp:'atta',lvl:.85}], seasons:true, par:1800,
    story:'Die erste große Schlacht: drei mächtige Völker, ein riesiges Revier, harte Winter.',
    tip:'Baue früh Pilzgärten, damit der Winter dich nicht ausbremst.', goals:[{k:'conquer'}]},
   // --- Akt 2: die Welten jenseits des Waldes ---
   {n:'Trichter im Gras', biome:'meadow', size:'small', rivals:[], seasons:false, firstSpider:400, par:540,
    story:'Auf der Blumenwiese lauern Ameisenlöwen in Sandtrichtern. Wer hineinrutscht, kommt selten zurück.',
    tip:'Führe deine Spuren um die Trichter herum und schicke Soldatinnen mit der Fahne hinein.', goals:[{k:'bugs',v:2},{k:'gather',v:600}]},
-  {n:'Hitze und Sand', biome:'desert', size:'medium', rivals:[{sp:'cata',lvl:.9}], seasons:false, par:900,
+  {n:'Hitze und Sand', biome:'desert', size:'medium', rivals:[{sp:'cata',lvl:.75}], seasons:false, par:900,
    story:'In der Wüste ist Futter selten und weit verstreut. Die Silberameisen sind schneller als du.',
    tip:'Späherinnen finden ferne Futterstellen. Ein voller Vorrat hält dich in Durststrecken am Leben.', goals:[{k:'stock',v:350},{k:'conquer'}]},
   {n:'Die Ernte', biome:'desert', size:'medium', rivals:[{sp:'pogono',lvl:1}], seasons:true, par:780,
@@ -183,7 +183,7 @@ const LEVELS = [
   {n:'Ewige Nacht', biome:'cave', size:'medium', rivals:[{sp:'tapino',lvl:1},{sp:'lino',lvl:1}], seasons:false, par:1200,
    story:'In der Pilzhöhle ist es immer dunkel. Nur Leuchtpilze und Kristalle spenden Licht.',
    tip:'Der Nebel des Krieges ist hier dicht. Späherinnen sind deine Augen.', goals:[{k:'conquer'}]},
-  {n:'Das Heer der Tiefe', biome:'cave', size:'large', rivals:[{sp:'dorylus',lvl:1.25,aggressive:true}], seasons:false, par:1300,
+  {n:'Das Heer der Tiefe', biome:'cave', size:'large', rivals:[{sp:'dorylus',lvl:1.05,aggressive:true}], seasons:false, par:1300,
    story:'Aus den Tiefen der Höhle kommt das größte Treiberameisen-Heer, das je gesehen wurde.',
    tip:'Verteidige zuerst, dann töte so viele Angreifer wie möglich, bevor du ihren Bau stürmst.', goals:[{k:'kills',v:150},{k:'conquer'}]},
   {n:'Das Reich', biome:'forest', size:'large', rivals:[{sp:'polyrh',lvl:1.25},{sp:'cephal',lvl:1.25},{sp:'eciton',lvl:1.3,aggressive:true}], seasons:true, par:2100,

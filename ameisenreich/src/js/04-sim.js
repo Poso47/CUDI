@@ -206,7 +206,7 @@ function goalInfo(){
       case 'conquer':  tgt = g.colonies.length-1; cur = g.colonies.slice(1).filter(o => !o.alive).length; label = 'Rivalen besiegen'; break;
       case 'survive':  cur = g.t; label = 'Ein Jahr überstehen'; time = true; break;
       case 'bugs':     cur = g.bugKills || 0; label = 'Käfer oder Ameisenlöwen erlegen'; break;
-      case 'kills':    cur = c.st.kills; label = 'Feindliche Ameisen besiegen'; break;
+      case 'kills':    cur = g.colonies.length > 1 && g.colonies.slice(1).every(o => !o.alive) ? Math.max(tgt, c.st.kills) : c.st.kills; label = 'Feindliche Ameisen besiegen'; break;
       case 'stock':    cur = Math.floor(c.food); label = 'Vorrat anlegen'; break;
       case 'research': cur = Object.values(c.up).reduce((s,v) => s+v, 0); label = 'Forschungsstufen'; break;
     }
@@ -493,10 +493,14 @@ function aiThink(c){
     else if (startDig(c,i,c.plan)) c.plan = null;
   }
   const saving = c.plan && g.t-c.lastHit >= 5 && n.worker >= 8;
-  if (!saving && c.queue.length < 2 && pop < capOf(c)){
+  const popMax = g.demo ? 999 : 24 + TUNE.aiGrow*c.lvl*g.t/60;   // Gegner wachsen planbar mit der Spielzeit, kein Davonlaufen
+  if (!saving && c.queue.length < 2 && pop < Math.min(capOf(c), popMax)){
     let type = 'worker';
     if (n.scout < 2) type = 'scout';
     else if (n.soldier < pop*c.sold || g.t-c.lastHit < 5) type = 'soldier';
+    else if (n.worker >= 14 && c.lv >= TYPES.nurse.lv && n.nurse < 4) type = 'nurse';
+    else if (n.worker >= 16 && c.lv >= TYPES.digger.lv && n.digger < 3) type = 'digger';
+    else if (n.worker >= 18 && c.lv >= TYPES.honey.lv && n.honey < 4) type = 'honey';
     if (c.food >= costOf(c,type)+reserve) enqueue(c,type);
   }
   if (c.food > 140+reserve && rnd() < .3){

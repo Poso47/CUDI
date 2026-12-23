@@ -100,3 +100,8 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 ### v9: Block-Bau nach Skizze (vom Nutzer bestätigt)
 - Start: Königin in winziger Brutkammer (2 × 2), schmaler Schacht. Erde als Blöcke (Erde, Dreck, Lehm, Stein, Wurzel), Block für Block abbauen.
 - Frei bauen: Leiste „Bauen“ (Brutplatz, Futterlager, Pilzgarten, Wache, Honig) → Vorschau grün/rot → antippen. Kammern versetzen und abreißen über das Kammerblatt. Neue Honigkammer (+120 Lager, −10 % Winterverbrauch).
+
+### v9.1: Lücken geschlossen (Regel „gerade aufs Ziel“, siehe CLAUDE.md)
+- Gegner züchten Ammen, Gräberinnen, Honigtöpfe; starten ohne geschenkte Kammern; wachsen planbar (`TUNE.aiGrow`), längere Schonzeit.
+- Boden: kein Einmauern mehr durch Stein. Ziel „Ameisen besiegen“ zählt als erfüllt, wenn alle Rivalen tot sind.
+- Level 4, 6, 9, 11, 20 entschärft. Balance-Bot: `node tools/bot.mjs [Level|alle|frei] [Minuten] [Wdh.]`.

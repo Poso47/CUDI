@@ -155,7 +155,7 @@ function makeColony(i,x,y,o){
     spKey:o.sp, sp, qKey:o.q, qn, x, y, food:45, hp:1000, maxHp:1000, lastHit:-99, ants:[], queue:[], hatchT:0, starve:0,
     up:{jaw:0,armor:0,legs:0,crop:0,scent:0,brood:0},
     homeP:new Float32Array(N), foodP:new Float32Array(N), rally:null, alive:true, auto:false, aiT:i*.25,
-    lvl, attackAt:Math.round(15/lvl/TUNE.aiAggro), grace:TUNE.aiGrace*(o.aggressive ? 90 : (lvl < .95 ? 360 : lvl < 1.15 ? 240 : 160)), sold:.18+.14*(lvl-.8),
+    lvl, attackAt:Math.round(15/lvl/TUNE.aiAggro), grace:TUNE.aiGrace*(o.aggressive ? 180 : (lvl < .95 ? 420 : lvl < 1.15 ? 330 : 260)), sold:.18+.14*(lvl-.8),
     chambers:SLOTS.map(() => null), digSlot:-1, n:{worker:0,soldier:0,scout:0,nurse:0,digger:0,honey:0},
     st:{gathered:0,born:0,lost:0,kills:0}};
   if (o.isPlayer){   // Spieler: Ameisenfarm-Kasten, Start nur mit der Königinnenkammer
@@ -163,8 +163,7 @@ function makeColony(i,x,y,o){
     c.chambers = [{type:'queen', done:true, prog:0, gx:q.gx, gy:q.gy}];
   } else {
     c.chambers[0] = {type:'queen', done:true, prog:0};
-    c.chambers[1] = {type:'store', done:true, prog:0};
-    c.chambers[3] = {type:'brood', done:true, prog:0};
+    if (o.ai && G.demo) c.chambers[1] = {type:'store', done:true, prog:0};   // sonst gleicher Start für alle: nur die Königin
   }
   rpgInit(c);
   c.hp = c.maxHp = nestMax(c);
