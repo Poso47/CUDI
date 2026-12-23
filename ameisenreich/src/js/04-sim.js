@@ -40,6 +40,7 @@ function buildHash(){
   const g = G;
   for (const b of g.buckets) b.length = 0;
   for (const c of g.colonies) for (const a of c.ants){
+    if (a.inn) continue;   // unter der Erde
     const gx = Math.min(g.HW-1,(a.x/HC)|0), gy = Math.min(g.HH-1,(a.y/HC)|0);
     g.buckets[gy*g.HW+gx].push(a);
   }
@@ -147,6 +148,7 @@ function step(dt){
   eventsStep(dt); fxStep(dt);
   if (g.steps % 60 === 0) achCheck();
   for (const c of g.colonies) if (c.ants.some(a => a.dead)) c.ants = c.ants.filter(a => !a.dead);
+  if (g.spiders.some(s => s.gone)) g.spiders = g.spiders.filter(s => !s.gone);
   if (g.spiders.some(s => s.hp <= 0)){
     for (const s of g.spiders) if (s.hp <= 0){
       makeFood(s.x,s.y,'carcass',s.kind === 'beetle' ? 380 : s.kind === 'pit' ? 160 : 240);
@@ -207,6 +209,7 @@ function goalInfo(){
       case 'stock':    cur = Math.floor(c.food); label = 'Vorrat anlegen'; break;
       case 'research': cur = Object.values(c.up).reduce((s,v) => s+v, 0); label = 'Forschungsstufen'; break;
     }
+    const rg = c.rev && revGoal(g,c,goal); if (rg){ cur = rg[0]; label = rg[1]; }
     const done = g.goalDone[i] || cur >= tgt;
     return {label, cur:done ? tgt : cur, tgt, done, time};
   });
@@ -214,6 +217,7 @@ function goalInfo(){
 function checkGoals(){ goalInfo().forEach((s,i) => { if (s.done) G.goalDone[i] = true; }); }
 
 function colonyStep(c,dt){
+  if (c.rev) return revColony(c,dt);
   const g = G, S = g.S, n = c.n;
   n.worker = n.soldier = n.scout = n.nurse = n.digger = n.honey = 0;
   for (const a of c.ants) n[a.type]++;
@@ -305,6 +309,7 @@ function fillChamber(c,i){
 }
 
 function antStep(a,dt){
+  if (a.c.rev) return revAntStep(a,dt);
   const c = a.c, T = TYPES[a.type], g = G;
   a.age += dt;
   if (a.age > a.life){ a.dead = true; if (a.carry) dropCrumb(a.x,a.y,a.carry); return; }
@@ -325,6 +330,7 @@ function antStep(a,dt){
 }
 
 function deliver(a){
+  if (a.c.rev) return enter(a);   // Futter geht erst durch die Gänge zur Königin
   const c = a.c, g = G;
   if (a.carry){
     let amt = a.carry*(a.ck === 'leaf' ? M(c,'leaf') : a.ck === 'aphid' ? M(c,'aphid') : 1);
@@ -341,7 +347,7 @@ function homeAI(a,r){
 }
 function workerAI(a){
   const c = a.c;
-  if (G.t-c.lastHit < 6 && Math.hypot(c.x-a.x,c.y-a.y) < 160){
+  if (!c.rev && G.t-c.lastHit < 6 && Math.hypot(c.x-a.x,c.y-a.y) < 160){
     const e = nearestEnemy(a,60) || nearBug(a,60);
     if (e){ steerTo(a,e.x,e.y,.35); return; }
   }
@@ -351,7 +357,7 @@ function workerAI(a){
     if (f){
       steerTo(a,f.x,f.y,.35);
       if (Math.hypot(f.x-a.x,f.y-a.y) < f.r+3){
-        const take = Math.min(f.amount, TYPES.worker.carry+c.up.crop+carryAdd(c)+CA(c,'worker','carry'));
+        const take = Math.min(f.amount, (c.rev ? REV.load : TYPES.worker.carry)+c.up.crop+carryAdd(c)+CA(c,'worker','carry'));
         if (take >= 1){ f.amount -= take; a.carry = take; a.ck = f.kind; a.state = 1; a.str = 1; a.a += Math.PI; }
       }
     } else if (!follow(a,c.foodP)) wander(a,.5);
@@ -432,6 +438,9 @@ function soldierAI(a,dmg){
 
 function spiderStep(s,dt){
   const g = G;
+  if (s.boss){ const p = g.colonies[0], d = Math.hypot(p.x-s.x,p.y-s.y);
+    if (d < NEST_R+8){ invade(p,'spider',0,s.hp,s.maxHp,true); p.rev.waveOn = true; s.gone = true; return; }
+    if (!nearestEnemy({x:s.x,y:s.y,c:null},15,true)){ steerTo(s,p.x,p.y,.2); s.ph += 34*dt*.25; move(s,34*dt); return; } }
   if (s.cd > 0) s.cd -= dt;
   if (s.eat > 0){ s.eat -= dt; return; }
   const t = nearestEnemy({x:s.x,y:s.y,c:null},150,true);
@@ -443,7 +452,7 @@ function spiderStep(s,dt){
       if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; s.eat = 3; if (t.carry) dropCrumb(t.x,t.y,t.carry); }
     }
   } else wander(s,.3);
-  for (const c of g.colonies){ if (c.alive && Math.hypot(c.x-s.x,c.y-s.y) < 90) steerTo(s, s.x*2-c.x, s.y*2-c.y, .15); }
+  for (const c of g.colonies){ if (c.alive && !s.boss && Math.hypot(c.x-s.x,c.y-s.y) < 90) steerTo(s, s.x*2-c.x, s.y*2-c.y, .15); }
   s.ph += spd*dt*.25;
   move(s, spd*dt);
 }

@@ -12,7 +12,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'FEHL ') + m); if (!c) fail++;
 const p = await b.newPage({viewport:{width:1280,height:800}});
 p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 await p.goto(page); await p.waitForTimeout(1200);
-await p.click('#btnLevel'); await p.waitForTimeout(500);
+await p.click('[data-v="campaign"]'); await p.click('#btnLevel'); await p.waitForTimeout(500);
 const r = await p.evaluate(() => {
   const t0 = performance.now(); AR.step(6000); const ms = (performance.now()-t0)/6000;
   const c = AR.G.colonies[0];
@@ -28,7 +28,7 @@ await p.evaluate(() => { cam.z = 2; clampCam(); }); await p.waitForTimeout(700);
 await p.screenshot({path: path.join(out,'desktop.png')});
 const ph = await b.newPage({viewport:{width:390,height:844}, deviceScaleFactor:1, isMobile:true, hasTouch:true});
 ph.on('pageerror', e => errs.push('phone: '+e.message));
-await ph.goto(page); await ph.waitForTimeout(1000); await ph.click('#btnLevel'); await ph.waitForTimeout(1500);
+await ph.goto(page); await ph.waitForTimeout(1000); await ph.click('[data-v="campaign"]'); await ph.click('#btnLevel'); await ph.waitForTimeout(1500);
 await ph.screenshot({path: path.join(out,'phone.png')});
 const dbg = await p.evaluate(() => AR.DBG.errors.map(e => e.msg.split('\n')[0]));
 ok(errs.length === 0 && dbg.length === 0, 'keine JS-Fehler' + (errs.length+dbg.length ? ': '+[...errs,...dbg].slice(0,3).join(' | ') : ''));

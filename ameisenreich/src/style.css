@@ -272,3 +272,35 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 .ins canvas{width:72px;height:72px;flex:none;}
 .ins p{margin:0;}
 .ins small{opacity:.75;}
+
+/* Revier-Spiel: nur zeigen, was man gerade braucht */
+#app.rev #broodG,#app.rev #btnResearch,#app.rev #btnTal,#app.rev #btnAuto,#app.rev #btnPher,#app.rev #abil,#app.rev #sLvBtn,#app.rev #hint{display:none!important;}
+#app.rev .stat:has(#sCaste),#app.rev .stat:has(#sSeason),#app.rev .glabel{display:none;}
+#rtut{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));box-sizing:border-box;background:#fff3dc;color:#2a1a0c;border:3px solid var(--amber);border-radius:16px;padding:9px 14px;font-size:15px;line-height:1.35;font-weight:500;pointer-events:none;z-index:4;box-shadow:0 5px 0 rgba(0,0,0,.4);}
+#rtut small{display:block;font-size:12px;font-weight:700;color:#8a4f0c;}
+#rinfo{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none;}
+#rinfo span{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px;font-variant-numeric:tabular-nums;}
+#rinfo .g{color:var(--leaf);} #rinfo .w{color:#ffb14d;} #rinfo .a{background:var(--danger);color:#fff;font-weight:700;}
+#app.rev #toasts{top:auto;bottom:120px;}
+.rtop{display:flex;gap:10px;align-items:center;} .rtop img{width:64px;height:64px;flex:none;} .rtop p{margin-top:2px;}
+.rar{font-size:12px;font-weight:700;} .up.rcard{border-width:2px;} .up p.rst{color:var(--text);font-weight:500;}
+.rbtn{display:flex;gap:6px;flex-wrap:wrap;} .rbtn button{flex:1 1 120px;min-height:42px;} .up button.lite{background:#46372a;color:var(--text);} .up button.on{background:var(--leaf);}
+.up button.task{background:#2e2318;color:var(--text);border:2px solid var(--line);text-align:left;display:flex;flex-direction:column;padding:9px 11px;} .up button.task span{font-weight:400;font-size:12.5px;color:var(--muted);} .up button.task.on{border-color:var(--leaf);background:#26331a;}
+.up.nat i{color:var(--muted);font-size:13px;}
+.chap{font-family:var(--f-display);font-size:18px;margin:14px 0 8px;} .warn{color:#ffb14d;margin:6px 0;}
+.deck{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px;} .dk{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:3px 12px 3px 5px;font-size:13px;font-weight:700;} .dk img{width:40px;height:40px;}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:0 0 10px;}
+.kc{background:linear-gradient(180deg,#3a2b1c,#241a11);border:2px solid var(--rc);border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0;position:relative;}
+.kc img{width:72px;height:72px;} .kc b{font-size:13px;line-height:1.15;} .kc small{font-size:12px;color:var(--rc);} .kc em{font-size:12px;font-style:normal;color:var(--muted);}
+.kc.no{opacity:.5;} .kc.no img{filter:brightness(0) opacity(.6);} .kc[aria-pressed="true"]{box-shadow:0 0 0 3px var(--amber);} .kc.ind::after{content:"Deck";position:absolute;top:6px;right:6px;background:var(--leaf);color:#14200a;font-size:12px;font-weight:700;border-radius:7px;padding:0 6px;}
+#cardInfo button{background:var(--amber);color:var(--ink);border:0;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:8px;}
+#endStars .won{display:inline-flex;flex-direction:column;align-items:center;width:104px;margin:4px;padding:8px 4px;background:linear-gradient(180deg,#3a2b1c,#241a11);border:3px solid var(--rc);border-radius:14px;color:var(--text);font-size:13px;letter-spacing:0;animation:flip .5s both;vertical-align:top;} #endStars .won img{width:70px;height:70px;} #endStars .won small{font-size:12px;color:var(--rc);}
+@keyframes flip{from{transform:rotateY(90deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){#app.rev #goals{bottom:10px;width:auto;max-width:52%;padding:6px 9px;} #app.rev #bar .brood small{display:block;} #app.rev #tools{flex-wrap:nowrap;}}
+@media (prefers-reduced-motion:reduce){#endStars .won{animation:none;}}
+#app.demo #bar,#app.demo #top{visibility:hidden;}
+@media (max-width:640px){#modeTabs{width:100%;} #modeTabs button{flex:1 1 auto;padding:9px 4px;font-size:12.5px;white-space:nowrap;}}
+#menu{position:fixed;z-index:20;}
+@media (max-width:640px){#app.rev #bar{flex-wrap:nowrap;overflow-x:auto;} #app.rev #bar .group{flex:0 0 auto;flex-wrap:nowrap;} #app.rev #goals{max-width:56%;} #app.rev #rinfo span{font-size:12px;padding:3px 8px;}}
+.kc img,.rtop img,.dk img,#endStars .won img{background:radial-gradient(circle,#e9d3ab 0%,#b48d5c 62%,transparent 66%);border-radius:50%;}
+.kc.no img{background:none;}

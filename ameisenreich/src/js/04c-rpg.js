@@ -128,7 +128,7 @@ function refreshMods(c){
   c.tm = tm; c.ta = ta;
 }
 function gainXp(c,amt){
-  if (!c || !c.alive || G.demo || c.lv >= LV_MAX) return;
+  if (!c || c.rev || !c.alive || G.demo || c.lv >= LV_MAX) return;
   c.xp += amt*TUNE.xpGain*(c.ai ? .8 : 1);
   while (c.lv < LV_MAX && c.xp >= xpNeed(c.lv)){
     c.xp -= xpNeed(c.lv); c.lv++; c.tp += (c.lv % 5 === 0) ? 2 : 1;

@@ -116,5 +116,5 @@ function renderInsectHelp(){
   const el = $('insHelp'); if (!el || el.children.length) return;
   for (const k of INS_KEYS){ const I = INSECTS[k], d = document.createElement('div'), c = document.createElement('canvas'); d.className = 'ins'; c.width = c.height = 168;
     c.getContext('2d').drawImage(insSprite(k,1,1),0,0); d.append(c);
-    const p = document.createElement('p'); p.innerHTML = `<b>${I.n}</b> <small>${I.cap >= 18 ? 'Schwarm' : I.arm >= .4 ? 'Panzer' : I.fly ? 'Flieger' : I.beh === 'ambush' ? 'Jäger' : 'Wächter'} · bis zu ${I.cap} je Nest am Anfang</small><br>${I.d}`.replace('bis zu '+I.cap, 'etwa '+Math.round(I.cap*.75)); d.append(p); el.append(d); }
+    const p = document.createElement('p'); p.innerHTML = `<b>${I.n}</b> <small>${I.cap >= 18 ? 'Schwarm' : I.arm >= .4 ? 'Panzer' : I.fly ? 'Flieger' : I.beh === 'ambush' ? 'Jäger' : 'Wächter'} · bis zu ${I.cap} je Nest am Anfang</small><br>${I.d}${NATUR_G[k] ? '<br><em>In der Natur: '+NATUR_G[k]+'</em>' : ''}`.replace('bis zu '+I.cap, 'etwa '+Math.round(I.cap*.75)); d.append(p); el.append(d); }
 }

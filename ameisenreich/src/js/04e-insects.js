@@ -20,7 +20,7 @@ const insT = () => {   // Bedrohungsstufe: wächst mit deiner Volk-Stufe, dem Le
 };
 const bugArm = (k,T) => { const a = INSECTS[k].arm; return a < .15 ? a : Math.min(.85, a+.035*T); };
 const bugHp = (k,T) => Math.round(INSECTS[k].hp*(1+.2*T)*TUNE.insHp), bugSz = (k,T) => INSECTS[k].sz*(1+.05*T);
-const nestCap = n => Math.max(1, Math.round(INSECTS[n.k].cap*(.75+.12*n.T))), nestHp = (k,T) => Math.round(INSECTS[k].nhp*(1+.25*T));
+const nestCap = n => Math.max(1, Math.round(INSECTS[n.k].cap*(G.cfg.story ? .65 : 1)*(.75+.12*n.T))), nestHp = (k,T) => Math.round(INSECTS[k].nhp*(G.cfg.story ? .6 : 1)*(1+.25*T));
 const nestBugs = n => { let k = 0; for (const b of G.bugs) if (b.n === n && b.hp > 0) k++; return k; };
 
 function addNest(k,x,y,T){
@@ -111,13 +111,13 @@ function bugStep(b,dt,i){
   const hurt = g.t-(b.lh ?? -99) < 3;
   // Ziel suchen, reihum statt in jedem Schritt
   if ((g.steps+i)%6 === 0 || (b.tg && b.tg.dead)){
-    const ag = winter ? 22 : b.raid > 0 ? 80 : alarm && beh !== 'thief' ? Math.max(I.ag,190) : hurt ? Math.max(I.ag,50) : I.ag;
+    const ag = winter ? 22 : b.wave ? 13 : b.raid > 0 ? 80 : alarm && beh !== 'thief' ? Math.max(I.ag,190) : hurt ? Math.max(I.ag,50) : I.ag;
     b.tg = ag ? nearestEnemy({x:b.x,y:b.y,c:null}, ag, true) : null;
     const leash = beh === 'swarm' ? 320 : beh === 'raid' ? 300 : beh === 'tank' ? 260 : 200;
     if (b.tg && n && b.raid <= 0 && !hurt && Math.hypot(b.tg.x-hx,b.tg.y-hy) > leash) b.tg = null;
   }
-  let t = b.tg, spd = I.spd*(1+.03*b.T)*(g.rain.on ? (I.fly ? .5 : .8) : 1)*(winter ? .5 : 1), go = true;
-  if (beh === 'thief'){   // Schabe: rennt vor Soldatinnen weg, stiehlt Futter
+  let t = b.tg, spd = (b.wave ? 1.5 : 1)*I.spd*(1+.03*b.T)*(g.rain.on ? (I.fly ? .5 : .8) : 1)*(winter ? .5 : 1), go = true;
+  if (beh === 'thief' && !b.wave){   // Schabe: rennt vor Soldatinnen weg, stiehlt Futter
     const s = (g.steps+i)%4 === 0 ? (b.fear = nearestEnemy({x:b.x,y:b.y,c:null},55,true)) : b.fear;
     if (s && !s.dead && s.type === 'soldier'){ steerTo(b, b.x*2-s.x, b.y*2-s.y, .4); spd *= 1.25; b.ph += spd*dt*.3; return bugMove(b,spd*dt); }
     if (b.carry && n){ steerTo(b,hx,hy,.25); wander(b,.2); if (hd < 18){ n.loot += b.carry; b.carry = 0; } }
@@ -144,10 +144,11 @@ function bugStep(b,dt,i){
         }
       }
     }
-  } else if (b.raid > 0 && n){   // Überfall auf den Bau des Spielers
+  } else if (b.raid > 0 && (n || b.wave)){   // Überfall auf den Bau des Spielers
     b.raid -= dt; const p = g.colonies[0];
     if (!p.alive) b.raid = 0;
     const d = Math.hypot(p.x-b.x,p.y-b.y);
+    if (d < NEST_R+6 && p.rev){ invade(p,b.k,b.T,b.hp,b.maxHp,b.wave); b.hp = -1; return; }
     if (d < NEST_R+6){ go = false; if (b.cd <= 0){ b.cd = 1; if (!(p.buff && p.buff.wall > 0)) p.hp -= I.dmg*(1+.14*b.T)*.14*TUNE.nestDmg; p.lastHit = g.t;
       if (p.isPlayer && g.t-g.lastWarn > 12){ g.lastWarn = g.t; toast(I.pl+' greifen deinen Bau an!','danger'); } } }
     else { steerTo(b,p.x,p.y,.2); wander(b,.25); }

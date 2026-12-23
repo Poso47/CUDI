@@ -1,6 +1,15 @@
 // ---------- Bau-Ansicht: Ameisenfarm-Kasten mit Erde, Gängen und Kammern ----------
 let underBg = null, underKey = '', underAnts = [], carriers = [], worms = null, distCache = {};
+const ncam = {ts:30, x:NW/2, y:4};   // Nahansicht im Revier-Spiel: Blockgröße in Pixeln und Mittelpunkt in Blöcken
+const nestFit = () => Math.max(8, Math.floor(Math.min((VW-20)/(NW+1.4), (VH-20)/(NH+3.6))));
 function nestLayout(){
+  if (G && !G.demo && G.colonies[0].rev){
+    const lo = nestFit(), ts = ncam.ts = Math.round(Math.max(lo, Math.min(64, ncam.ts))), fr = Math.max(7, Math.min(16, Math.round(ts*.6))), sky = Math.round(ts*2.2), W = NW*ts, H = NH*ts;
+    const cl = (v,a,b) => a > b ? (a+b)/2 : Math.max(a, Math.min(b, v)), px = 16+fr;
+    const ox = Math.round(cl(VW/2-ncam.x*ts, VW-W-px, px)), oy = Math.round(cl(VH*.46-ncam.y*ts, VH-H-px-40, sky+fr+84));
+    ncam.x = (VW/2-ox)/ts; ncam.y = (VH*.46-oy)/ts;
+    return {ts, fr, sky, W, H, ox, oy, rx:0, ry:0};
+  }
   const side = VW >= 760 ? 300 : 0, pad = 10;
   const ts = Math.max(8, Math.floor(Math.min((VW-side-2*pad)/(NW+1.4), (VH-2*pad)/(NH+3.6))));
   const fr = Math.max(7, Math.min(16, Math.round(ts*.6))), sky = Math.round(ts*2.2), W = NW*ts, H = NH*ts;
@@ -9,9 +18,11 @@ function nestLayout(){
 }
 const tileC = (L,i) => ({x:L.ox+(i%NW+.5)*L.ts, y:L.oy+(((i/NW)|0)+.5)*L.ts});
 function nestPick(sx,sy){ const L = nestLayout(), x = Math.floor((sx-L.ox)/L.ts), y = Math.floor((sy-L.oy)/L.ts); return inNest(x,y) ? {x,y} : null; }
+const vwh = () => ({w:VW, h:VH});
 function renderUnderBg(c,S){
-  const B = BIOMES[G.biome] || BIOMES.forest, L = nestLayout(), N = c.nest;
-  const key = VW+'x'+VH+'x'+DPR+'x'+S.i+'x'+G.biome+'x'+N.ver+'x'+!!IMG.ground_summer;
+  const B = BIOMES[G.biome] || BIOMES.forest, L0 = nestLayout(), rv = !!c.rev, L = rv ? {...L0, ox:L0.fr+12, oy:L0.sky+L0.fr+12} : L0, N = c.nest;
+  const VW = rv ? L.W+2*L.fr+24 : vwh().w, VH = rv ? L.H+L.sky+2*L.fr+24 : vwh().h;
+  const key = L.ts+'x'+rv+'x'+VW+'x'+VH+'x'+DPR+'x'+S.i+'x'+G.biome+'x'+N.ver+'x'+!!IMG.ground_summer;
   if (key === underKey) return;
   underKey = key;
   const cv2 = document.createElement('canvas'); cv2.width = Math.round(VW*DPR); cv2.height = Math.round(VH*DPR);
@@ -19,7 +30,7 @@ function renderUnderBg(c,S){
   const R = mulberry32(11), {ts, fr, sky, W, H, ox, oy} = L, t = N.t, it = N.it;
   // Raum hinter dem Kasten
   let gr = x.createRadialGradient(VW/2, VH/2, 0, VW/2, VH/2, Math.max(VW,VH)*.7); gr.addColorStop(0,'#2b2119'); gr.addColorStop(1,'#110c08');
-  x.fillStyle = gr; x.fillRect(0,0,VW,VH);
+  x.fillStyle = gr; if (!rv) x.fillRect(0,0,VW,VH);
   // Holzrahmen mit Schatten
   x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.roundRect(ox-fr+6, oy-sky-fr+8, W+fr*2, H+sky+fr*2, fr*.8); x.fill();
   gr = x.createLinearGradient(0, oy-sky-fr, 0, oy+H+fr); gr.addColorStop(0,'#a8733f'); gr.addColorStop(1,'#6a4222');
@@ -107,6 +118,7 @@ function renderUnder(){
   const L = nestLayout(), {ts, ox, oy, W, H, sky} = L, tt = performance.now()/1000;
   renderUnderBg(c,S);
   ctx.setTransform(DPR,0,0,DPR,0,0);
+  if (c.rev){ ctx.fillStyle = '#17100b'; ctx.fillRect(0,0,VW,VH); ctx.drawImage(underBg, ox-L.fr-12, oy-sky-L.fr-12, W+2*L.fr+24, H+sky+2*L.fr+24); return revRender(c,L,tt); }
   ctx.drawImage(underBg,0,0,VW,VH);
   // markierte Erde
   for (let i=0;i<N.mk.length;i++) if (N.mk[i]){
@@ -358,7 +370,7 @@ function underTap(sx,sy){
 }
 const BT_N = {brood:'Brutplatz', store:'Futterlager', fungus:'Pilzgarten', guard:'Wache', honey:'Honig'};
 function renderBuildBar(){
-  const el = $('buildG'); if (!el || !G || G.demo) return; const c = G.colonies[0]; if (!c.nest) return;
+  const el = $('buildG'); if (!el || !G || G.demo) return; const c = G.colonies[0]; if (!c.nest || c.rev) return;
   const html = '<span class="glabel">Bauen</span>'+BUILDABLE.map(t => `<button class="brood bt" data-bt="${t}" aria-pressed="${buildSel === t}" ${canBuild(c,t)?'':'data-poor'}><b>${BT_N[t]}</b><small>${chamberCost(c,t)} F · ${roomSoil(c,t)} E · ${ROOM[t].w}×${ROOM[t].h}</small></button>`).join('')
     + (moveSel >= 0 ? '<button class="brood" data-bt="cancel"><b>Versetzen abbrechen</b><small>Ziel antippen</small></button>' : '');
   if (el.innerHTML !== html) el.innerHTML = html;

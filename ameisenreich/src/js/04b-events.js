@@ -12,7 +12,7 @@ function eventsStep(dt){
   if (ev.k === 'shoe'){
     if (ev.phase === 'warn'){
       // Ameisen im Schatten fliehen nach außen
-      for (const c of g.colonies) for (const a of c.ants){
+      for (const c of g.colonies) for (const a of c.ants){ if (a.inn) continue;
         const dx = a.x-ev.x, dy = a.y-ev.y;
         if (dx*dx+dy*dy < (ev.r*1.4)**2) steerTo(a, a.x+dx, a.y+dy, .25);
       }

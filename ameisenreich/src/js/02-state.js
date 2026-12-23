@@ -32,10 +32,14 @@ const progress = Object.assign({unlocked:0, stars:{}}, store.get(PROG_KEY) || {}
 let G = null;
 const cam = {x:0,y:0,z:1};
 let speed = 1, tool = 'pan', showPher = true, frameN = 0, modal = null, view = 'surface';
-const settings = Object.assign({diff:'normal', size:'medium', seasons:'on', species:'rufa', queen:'fertile', biome:'forest', mode:'campaign', level:0}, store.get('ameisenreich.settings') || {});
+const settings = Object.assign({diff:'normal', size:'medium', seasons:'on', species:'rufa', queen:'fertile', biome:'forest', mode:'story', level:0}, store.get('ameisenreich.settings') || {});
 
 // ---------- world generation ----------
 function buildConfig(opts){
+  if (opts.mode === 'story'){
+    const L = STORY[opts.level];
+    return {story:L, size:L.size || 'small', nests:L.nests || [], seasons:false, spiders:false, firstSpider:9999, rainEvery:L.rainEvery ?? 170, goals:L.goals, title:'Kapitel 1 · '+(opts.level+1)+' · '+L.n, biome:'forest'};
+  }
   if (opts.mode === 'campaign'){
     const L = LEVELS[opts.level];
     return {size:L.size, nests:L.nests, seasons:!!L.seasons, spiders:L.spiders !== false, firstSpider:L.firstSpider ?? 100,
@@ -129,7 +133,8 @@ function newGame(opts, saved){
   g.sites = [...g.colonies, ...g.nests].map(o => ({x:o.x, y:o.y}));
   g.bg = null; renderBackground();
 
-  for (const c of g.colonies){
+  if (cfg.story){ g.nextEv = 1e9; g.insMax = 0; revStart(g.colonies[0], cfg.story, opts.deck); }
+  else for (const c of g.colonies){
     for (let i=0;i<12;i++) spawnAnt(c,'worker');
     for (let i=0;i<2;i++) spawnAnt(c,'soldier');
     spawnAnt(c,'scout');
@@ -208,14 +213,14 @@ function spawnAnt(c,type,x,y){
 const r1 = v => Math.round(v*10)/10;
 function serialize(){
   const g = G;
-  return {v:1, ins:packInsects(), opts:g.opts, t:g.t, steps:g.steps, rain:g.rain, nextSpider:g.nextSpider, nextFood:g.nextFood,
+  return {v:SAVE_VER, ins:packInsects(), opts:g.opts, t:g.t, steps:g.steps, rain:g.rain, nextSpider:g.nextSpider, nextFood:g.nextFood,
     spiderKills:g.spiderKills, bugKills:g.bugKills||0, stat:g.stat, goalDone:g.goalDone, minHp:g.minHp, cam:{...cam},
     label:(g.cfg.title || '')+' · '+(BIOMES[g.biome] || BIOMES.forest).n+' · '+SPECIES[g.colonies[0].spKey].n, savedAt:Date.now(),
     fog:Array.from(g.fog).join(''),
     foods:g.foods.map(f => ({x:r1(f.x),y:r1(f.y),kind:f.kind,amount:r1(f.amount),max:f.max,regen:f.regen,seed:f.seed,r:r1(f.r)})),
     spiders:g.spiders.map(s => ({kind:s.kind,x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0})), nextBeetle:g.nextBeetle,
     colonies:g.colonies.map(c => ({food:r1(c.food), hp:r1(c.hp), maxHp:c.maxHp, lastHit:c.lastHit, queue:c.queue, hatchT:c.hatchT,
-      up:c.up, alive:c.alive, auto:c.auto, st:c.st, chambers:c.chambers, digSlot:c.digSlot, nest:c.nest ? packNest(c.nest) : null, mat:c.mat ? {soil:r1(c.mat.soil), chit:r1(c.mat.chit)} : null, xp:r1(c.xp), lv:c.lv, tp:c.tp, tal:c.tal, cd:c.cd, buff:c.buff,
+      up:c.up, alive:c.alive, auto:c.auto, st:c.st, chambers:c.chambers, digSlot:c.digSlot, nest:c.nest ? packNest(c.nest) : null, mat:c.mat ? {soil:r1(c.mat.soil), chit:r1(c.mat.chit)} : null, rev:c.rev ? packRev(c) : undefined, xp:r1(c.xp), lv:c.lv, tp:c.tp, tal:c.tal, cd:c.cd, buff:c.buff,
       rally:c.rally ? {x:r1(c.rally.x), y:r1(c.rally.y), col:c.rally.col ? c.rally.col.id : -1} : null,
       ants:c.ants.map(a => [TYPE_IDX.indexOf(a.type), r1(a.x), r1(a.y), Math.round(a.a*100)/100, r1(a.hp), r1(a.maxHp), a.carry, a.ck, a.state, Math.round(a.age), Math.round(a.life), a.k||0])}))};
 }
@@ -238,19 +243,31 @@ function restoreState(d){
     c.rally = s.rally ? {x:s.rally.x, y:s.rally.y, col:s.rally.col >= 0 ? g.colonies[s.rally.col] || null : null} : null;
     c.ants = s.ants.map(r => ({c, type:TYPE_IDX[r[0]], x:r[1], y:r[2], a:r[3], hp:r[4], maxHp:r[5], carry:r[6], ck:r[7],
       state:r[8], str:.6, age:r[9], life:r[10], cd:0, dead:false, ph:rnd()*6, k:r[11]||0, rk:(r[11]||0) >= 8 ? 2 : (r[11]||0) >= 3 ? 1 : 0}));
+    if (s.rev) unpackRev(c,s.rev);
   });
   Object.assign(cam, d.cam);
   $('btnAuto').setAttribute('aria-pressed', String(g.colonies[0].auto));
 }
+// Spielstand: Versionsnummer mit Umbau je Version, Sicherungskopie, bei Fehlern wird nie etwas gelöscht
+const SAVE_VER = 2, SAVE_BAK = SAVE_KEY+'.sicherung', SAVE_BAD = SAVE_KEY+'.defekt';
+const SAVE_UP = {1:d => ({...d, v:2})};   // Version 1 → 2: Reviere kamen dazu, alte Felder unverändert
 function saveGame(){
   if (!G || G.demo || G.over) return;
   store.set(SAVE_KEY, serialize());
 }
+function tryLoad(d){
+  if (!d || !(d.v <= SAVE_VER)) return false;   // neuere Stände nicht anfassen
+  while (d.v < SAVE_VER) d = SAVE_UP[d.v](d);
+  try { newGame(d.opts, d); return true; } catch(e){ dbgError(e,'laden'); return false; }
+}
 function loadGame(){
   const d = store.get(SAVE_KEY);
-  if (!d || d.v !== 1) return false;
-  try { newGame(d.opts, d); } catch(e){ store.del(SAVE_KEY); return false; }
-  return true;
+  if (tryLoad(d)){ store.set(SAVE_BAK, d); return true; }
+  if (d) store.set(SAVE_BAD, d);
+  const b = store.get(SAVE_BAK);
+  if (tryLoad(b)){ toast('Der letzte Stand war beschädigt. Die Sicherung wurde geladen.','rain'); return true; }
+  newGame({mode:'demo', biome:settings.biome});
+  return false;
 }
 
 // ---------- background ----------

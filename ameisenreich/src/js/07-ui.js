@@ -39,6 +39,7 @@ function updateHud(force){
   rpgHud();
   if (modal === 'sheet' || force) renderUps();
   if (modal === 'csheet') renderChamberSheet();
+  revHud();
 }
 function renderUps(){
   const c = G.colonies[0];
@@ -145,7 +146,8 @@ function setView(v){
   $('mini').hidden = v === 'under';
   $('bar').classList.toggle('under', v === 'under');
   document.querySelectorAll('.tool').forEach(b => b.disabled = v === 'under');
-  $('hint').textContent = v === 'under' ? HINTS.under : HINTS[tool];
+  $('hint').textContent = v === 'under' ? (revOn() ? '' : HINTS.under) : HINTS[tool];
+  if (G) revHud();
 }
 function setSpeed(s){
   speed = s;
@@ -166,6 +168,7 @@ cv.addEventListener('pointerdown', e => {
   cv.setPointerCapture(e.pointerId);
   const p = local(e); pts.set(e.pointerId,p);
   if (view === 'under'){
+    if (revOn()){ gesture = 'rev'; if (pts.size === 1) revDown(p); else if (pts.size === 2) revPinch(); return; }
     moved = 0; gesture = 'utap'; lastU = p; markOn = true;
     const t = !G.demo && nestPick(p.x,p.y), N = G.colonies[0].nest;
     if (t) hoverT = t;
@@ -190,6 +193,7 @@ cv.addEventListener('pointermove', e => {
   const prev = pts.get(e.pointerId), p = local(e); pts.set(e.pointerId,p);
   moved += Math.hypot(p.x-prev.x,p.y-prev.y);
   if (gesture === 'utap' && moved > 10 && !G.demo && G.colonies[0].nest && markOn) gesture = 'umark';
+  if (gesture === 'rev') return revMove(p);
   if (gesture === 'utap') return;
   if (gesture === 'umark'){ const L = nestLayout(), n = Math.ceil(Math.hypot(p.x-lastU.x,p.y-lastU.y)/(L.ts*.4))+1;
     for (let k=1;k<=n;k++){ const t = nestPick(lastU.x+(p.x-lastU.x)*k/n, lastU.y+(p.y-lastU.y)*k/n); if (t) markTile(G.colonies[0],t.x,t.y,markOn); }
@@ -209,6 +213,7 @@ function endPointer(e){
   if (!pts.has(e.pointerId)) return;
   const p = pts.get(e.pointerId);
   pts.delete(e.pointerId);
+  if (gesture === 'rev' && e.type === 'pointerup') revUp();
   if (gesture === 'utap' && moved < 14 && !G.demo) underTap(p.x,p.y);
   if (gesture === 'tap' && pts.size === 0) tapAt(toWorld(p.x,p.y));
   if (pts.size === 0 || gesture === 'pinch') gesture = 'none';
@@ -218,7 +223,7 @@ cv.addEventListener('pointermove', e => { if (G && view === 'under' && !pts.size
 $('buildG').addEventListener('click', e => { const b = e.target.closest('[data-bt]'); if (!b) return; if (b.dataset.bt === 'cancel'){ moveSel = -1; renderBuildBar(); } else setBuild(b.dataset.bt); });
 cv.addEventListener('pointercancel', endPointer);
 cv.addEventListener('wheel', e => {
-  if (!G || view === 'under') return; e.preventDefault();
+  if (!G) return; if (view === 'under'){ if (revOn()){ e.preventDefault(); nestZoom(local(e), Math.exp(-e.deltaY*.0015)); } return; } e.preventDefault();
   const p = local(e), w = toWorld(p.x,p.y);
   cam.z *= Math.exp(-e.deltaY*.0015); clampCam();
   cam.x = w.x - p.x/cam.z; cam.y = w.y - p.y/cam.z; clampCam();
@@ -277,9 +282,10 @@ function syncMenu(){
   for (const [id,key] of [['optDiff','diff'],['optSize','size'],['optSeasons','seasons'],['modeTabs','mode']])
     document.querySelectorAll('#'+id+' button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === settings[key])));
   $('tabCampaign').hidden = settings.mode !== 'campaign';
+  $('tabStory').hidden = settings.mode !== 'story'; if (settings.mode === 'story') renderStory();
   $('tabFree').hidden = settings.mode !== 'free';
   $('tabHelp').hidden = settings.mode !== 'help'; if (settings.mode === 'help') renderInsectHelp();
-  $('setupBlock').hidden = settings.mode === 'help';
+  $('setupBlock').hidden = settings.mode === 'help' || settings.mode === 'story';
   if (!SPECIES[settings.species]) settings.species = 'rufa';
   if (!QUEENS[settings.queen]) settings.queen = 'fertile';
   if (!BIOMES[settings.biome]) settings.biome = 'forest';
@@ -323,7 +329,7 @@ $('btnStart').addEventListener('click', () => begin({mode:'free', diff:settings.
 $('btnLevel').addEventListener('click', () => begin({mode:'campaign', level:settings.level, species:settings.species, queen:settings.queen}));
 $('btnContinue').addEventListener('click', () => {
   if (loadGame()){ $('menu').hidden = true; setSpeed(1); setTool('pan'); G.tut = null; toast('Spielstand geladen.','good'); }
-  else syncMenu();
+  else { syncMenu(); toast('Der Spielstand lässt sich nicht laden. Er bleibt gespeichert, damit er repariert werden kann.','danger'); }
 });
 let endAction = null;
 $('btnAgain').addEventListener('click', () => endAction && endAction());
@@ -334,7 +340,8 @@ function toMenu(){ saveGame(); showMenu(); }
 function endGame(won){
   const g = G; g.over = true;
   if (won && !g.demo){ achGive('sieg'); if (g.opts.mode === 'campaign' && g.opts.level === LEVELS.length-1) achGive('herrscher'); }
-  store.del(SAVE_KEY);
+  store.del(SAVE_KEY); store.del(SAVE_BAK);
+  if (g.colonies[0].rev) return revEnd(won);
   const c = g.colonies[0], o = g.opts, camp = o.mode === 'campaign';
   let stars = 0, record = false;
   if (won){
@@ -367,6 +374,7 @@ function endGame(won){
 document.addEventListener('keydown', e => {
   if (!G || G.demo) return;
   const k = e.key.toLowerCase();
+  if (revOn() && 'asdf'.includes(k)) return;
   if (k === 'escape' && (buildSel || moveSel >= 0)){ buildSel = null; moveSel = -1; renderBuildBar(); return; }
   if (k === ' '){ e.preventDefault(); setSpeed(speed ? 0 : 1); }
   else if (k === '1' || k === '2' || k === '3') setSpeed(+k);

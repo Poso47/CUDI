@@ -65,7 +65,8 @@ Fünf neue Wege: 1 **Kartennest** (Empfehlung) · 2 Jahreszeiten-Deck · 3 Exped
 
 ### Nest und Reviere (vom Nutzer gewünschte Fassung des Kartennests)
 - Karten sind nur zum Sammeln und für das Deck da. Im Spiel gibt es keine Kartenhand. Arten wählt man nur bei der Königin oder im Revier der Art.
-- **Revier** (Arbeitsname, Alternativen: Brutstätte, Sippe, Hort): eigener Bereich je Art mit Mindestgröße in Blöcken, vorläufig 4, 6 oder 9 je nach Größe des Tieres. Vorher kann die Art nicht gebrütet werden. Mehr Blöcke = mehr Tiere.
+- **Stand v11:** Kapitel 1 ist spielbar (`04f-revier.js`, `07d-revier-ui.js`). Jede Art macht nur ihre eigenen Aufgaben, Fähigkeiten nach echter Natur (`NATUR.md`).
+- **Revier** (Name vom Nutzer bestätigt): eigener Bereich je Art mit Mindestgröße in Blöcken, vorläufig 4, 6 oder 9 je nach Größe des Tieres. Vorher kann die Art nicht gebrütet werden. Mehr Blöcke = mehr Tiere.
 - Kreislauf: Arbeiter holen Futter → Königin frisst und legt ein Ei → Ei wird ins Revier getragen → Larve wird gefüttert → Ameise schlüpft dort.
 - Graben: Form frei einzeichnen, die beauftragte Art trägt Block für Block weg. Auch Erweiterungen gräbt die Art selbst.
 - Angriff: Feinde laufen durch die Gänge zur Königin. Stirbt sie, ist die Runde verloren. Engstellen, Umwege und Reviere am Weg halten auf.

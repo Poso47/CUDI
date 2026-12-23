@@ -36,7 +36,8 @@
         <p class="tag">Führe dein Volk vom ersten Krümel bis zur Herrschaft über den Waldboden. Lenke Duftspuren, grabe Kammern, überstehe den Winter und zerstöre die Nester wilder Insekten.</p>
         <button class="go cont" id="btnContinue" hidden>Fortsetzen<small id="contInfo"></small></button>
         <div class="seg tabs" id="modeTabs">
-          <button data-v="campaign" aria-pressed="true">Kampagne</button>
+          <button data-v="story" aria-pressed="true">Geschichte</button>
+          <button data-v="campaign" aria-pressed="false">Kampagne</button>
           <button data-v="free" aria-pressed="false">Freies Spiel</button>
           <button data-v="help" aria-pressed="false">Anleitung</button>
         </div>
@@ -49,7 +50,16 @@
         <p id="qDesc" class="pdesc"></p>
         </div>
         <section id="tabHelp" class="help" hidden>
-          <h3>Ziel</h3>
+          <h3>Geschichte: Königin, Reviere, Karten</h3>
+          <ul>
+            <li><b>Karten</b> sammelst du in der Geschichte. Aus ihnen stellst du dein Deck aus 3 Arten zusammen. Es braucht eine Art, die sammelt, und eine, die gräbt.</li>
+            <li><b>Revier</b>: Jede Art braucht einen eigenen, frei gegrabenen Bereich mit Mindestgröße. Erst dann legt die Königin Eier für sie. Mehr Blöcke heißt mehr Tiere.</li>
+            <li><b>Kreislauf</b>: Sammlerinnen bringen Futter zur Königin, sie legt ein Ei, es wird ins Revier getragen, die Larve frisst, verpuppt sich und schlüpft.</li>
+            <li><b>Berufe</b>: Jede Art macht nur ihre eigenen Aufgaben. Kriegerinnen sammeln nie Futter, sie schützen das Volk.</li>
+            <li><b>Angriffe</b>: Feinde laufen durch deine Gänge zur Königin. 9 bis 18 Blöcke Weg sind gut. In Engstellen kommen höchstens zwei Feinde je Block vorwärts. Mit „Zuschütten“ änderst du Wege, ganz einmauern geht nicht.</li>
+            <li><b>Im Nest</b>: Auf Erde ziehen markiert, auf freien Flächen ziehen verschiebt, zwei Finger oder Mausrad zoomen.</li>
+          </ul>
+          <h3>Ziel im freien Spiel</h3>
           <p>Führe dein Volk vom ersten Krümel zur Herrschaft: Futter sammeln, Brut aufziehen, Bau ausgraben, forschen – und die Nester wilder Insekten zerstören. Fällt deine Königin, ist das Spiel verloren.</p>
           <h3>Steuerung</h3>
           <ul>
@@ -88,6 +98,16 @@
           <p>7 Welten mit eigenen Pflanzen, Licht und Gefahren. 20 Ameisenarten mit Stärken und Schwächen – in ihrer Heimatwelt laufen sie 10 % schneller. Die Königin gibt dem ganzen Volk einen zusätzlichen Bonus.</p>
           <h3>Tasten</h3>
           <p>Leertaste Pause · 1/2/3 Tempo · A/S/D Arbeiterin/Soldatin/Späherin · F Forschung · T Entwicklung · 4–0 Fähigkeiten · B Bau · M Ton · F2 Debug</p>
+        </section>
+        <section id="tabStory">
+          <h3 class="chap">Kapitel 1 · Mischwald</h3>
+          <div class="levels" id="storyList"></div>
+          <div class="brief" id="storyBrief"></div>
+          <div id="deckNow"></div>
+          <button class="go" id="btnStory">Level starten</button>
+          <h3 class="chap" id="cardsH">Deine Karten</h3>
+          <div class="kgrid" id="cardGrid"></div>
+          <div class="brief" id="cardInfo"></div>
         </section>
         <section id="tabCampaign">
           <div class="levels" id="levelList"></div>
@@ -148,6 +168,17 @@
         <h2 id="cTitle">Kammer</h2>
         <p class="sub" id="cSub"></p>
         <div class="ups" id="cBody"></div>
+        <button class="go ghost" data-close>Zurück</button>
+      </div>
+    </div>
+
+    <div id="rtut" hidden><small>Anleitung</small><span id="rtutT"></span></div>
+    <div id="rinfo" hidden></div>
+    <div class="overlay" id="rsheet" hidden>
+      <div class="card sheet" style="max-width:820px">
+        <h2 id="rTitle"></h2>
+        <p class="sub" id="rSub"></p>
+        <div class="ups" id="rBody"></div>
         <button class="go ghost" data-close>Zurück</button>
       </div>
     </div>

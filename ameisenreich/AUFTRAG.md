@@ -111,3 +111,10 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 - `04e-insects.js` (Tabelle `INSECTS`, Nester, Verhalten, Bedrohungsstufe `insT`), `05c-insects-draw.js` (Sprites, Nester, Insektenkunde). Regler `insHp/insDmg/insBreed` in F2.
 - Volk gegen Volk bleibt als Grundlage für den späteren Multiplayer: `opts.vs = [{sp,q,lvl}]`. Alte Spielstände: `opts.legacy`, Rivalen werden durch Nester ersetzt.
 - Notbrut verhindert Steckenbleiben ohne Ameisen.
+
+### v11: Revier-Spiel, Kapitel 1 (Reiter „Geschichte“)
+- Auftrag: Reviere je Art, strenge Berufe, Fähigkeiten und Entwicklung nach echten Insekten, Nest als Festung, Königin als Ziel.
+- `04f-revier.js`: Daten (`TASKS`, `NATUR`, `STORY`), Karten (`cards`, `rollCard`), Tiere im Nest (`a.inn` = Feld, `flow` = Wegekarten), Brut, Graben und Zuschütten, Wachposten, Eindringlinge (`invade`, `invStep`). Neue Art = eine Zeile in `NATUR`, neues Level = eine Zeile in `STORY`, Stellwerte in `REV`.
+- `07d-revier-ui.js`: Zeichnen, Nahansicht (`ncam`), Tutorial `RTUT`, Königin- und Revierblatt, Kartensammlung und Deck, Belohnung.
+- Speichern: Version 2 mit Umbau-Schritten, Sicherung und Rettung beschädigter Stände. Es wird nichts mehr gelöscht, wenn das Laden scheitert.
+- Balance: `node tools/revier-bot.mjs [Level|alle] [Läufe] [gut,kurz,ohne] [log]`.
