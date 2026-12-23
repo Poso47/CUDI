@@ -182,6 +182,8 @@ Offen fürs Bauen: `NATUR`, `SPECIES`, `INSECTS` und Zuchttiere auf ein gemeinsa
 
 ### Ergänzung: Kreuzungen, Biome, 50 Arten (Entwurf, Zeichner in `tools/entwurf-v16/`)
 - **Kreuzung = Körperteile + neue Kraft.** Kopf, Rumpf, Hinterleib, Beine, Flügel, Waffe und Haut kommen einzeln von den Eltern. Kraft = WIE handelt Elternteil A × WAS bewirkt Elternteil B (Wespe „aus der Luft“ × Bombardierkäfer „heiße Wolke“ = Feuerregen). Andersherum entsteht eine andere Kraft. Mit den Gruppenregeln sind 28 Familienpaare möglich, in beide Richtungen 56 Kräfte, dazu Mutationen.
+- **Kräfte sieht man im Kampf** (Skizze `kraefte`): jede Kraft hat ein eigenes Bild, das ohne Text verständlich ist (Feuerregen, Rammkeil, Schreckstarre, Falsches Gesicht, Speersprung, Kristallfalle).
+- **Drei Generationen bis zur eigenen Art** (Skizze `generationen`): Waffe und Muster wachsen sichtbar, danach gibt der Spieler den Namen.
 - **Drei Larven je Kreuzung**, eine wird großgezogen. Nie ein vorhersehbares Ergebnis, aber immer eine Entscheidung.
 - **Biome leben:** eigenes Licht, eigene Deko an Decke und Boden, wachsen in 3 Stufen mit, Stufe 3 hat eine Wirkung. Wo sich zwei Reviere berühren, entsteht eine **Mischzone** mit Bonus (Harzglut klebt Angreifer fest, Hängende Gärten halten Futter länger, Tauquelle heilt).
 - **10 zähmbare Familien × 5 Arten** (2 gewöhnlich, 1 selten, 1 episch, 1 legendär), Insektenbuch mit Belohnung je volle Familie.
@@ -200,3 +202,5 @@ Offen fürs Bauen: `NATUR`, `SPECIES`, `INSECTS` und Zuchttiere auf ein gemeinsa
 | Test auf echten iPhones, iPads und Android-Handys | **fehlt**, bisher nur Chromium mit nachgestellten Größen |
 | Android-App | **fehlt**, bisher iOS-Projekt und Web |
 | Datenschutz, Impressum, Altersfreigabe, sichtbare Ziehungschancen, Namensprüfung | **fehlt** |
+| Eigene Namen für Arten sind im Duell für Fremde sichtbar | **fehlt**: Wortfilter und Meldeknopf |
+| Selbst gekreuzte Arten im Duell | **fehlt**: Bauplan der Art muss mitgeschickt und geprüft werden |
