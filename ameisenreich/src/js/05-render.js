@@ -710,6 +710,7 @@ function drawBeetle(s){
   if (s.hp < s.maxHp){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-26,34,5,2.5); ctx.fill(); ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-25,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill(); }
 }
 function drawPit(s, tt){
+  if (s.big){ ctx.save(); ctx.translate(s.x,s.y); ctx.scale(s.big,s.big); ctx.translate(-s.x,-s.y); drawPit({...s,big:0},tt); ctx.restore(); return; }
   const R = PIT_R*1.15, x = s.x, y = s.y;
   let gr = ctx.createRadialGradient(x,y,R*.9,x,y,R*1.5); gr.addColorStop(0,'rgba(214,186,130,.75)'); gr.addColorStop(1,'rgba(214,186,130,0)');   // aufgeworfener Rand
   ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x,y,R*1.5,0,6.283); ctx.fill();

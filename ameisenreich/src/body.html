@@ -54,6 +54,9 @@
           <ul>
             <li><b>Karten</b> sammelst du in der Geschichte. Aus ihnen stellst du dein Deck aus 3 Arten zusammen. Es braucht eine Art, die sammelt, und eine, die gräbt.</li>
             <li><b>Revier</b>: Jede Art braucht einen eigenen, frei gegrabenen Bereich mit Mindestgröße. Erst dann legt die Königin Eier für sie. Mehr Blöcke heißt mehr Tiere.</li>
+            <li><b>Doppelte Karten</b>: Zwei doppelte Karten heben eine Art um eine Stufe. Jede Stufe macht sie 12 % besser. Dein Rang begrenzt die höchste Stufe.</li>
+            <li><b>Königinnen</b>: Sieben Königinnen warten in der Geschichte. Ab Level 4 wählst du vor dem Start eine aus.</li>
+            <li><b>Warnsignale</b>: Trommeln heißt Angriff in 30 Sekunden, ein Hornruf heißt, sie sind unterwegs. Drei kurze Schläge: Feinde im Nest.</li>
             <li><b>Kreislauf</b>: Sammlerinnen bringen Futter zur Königin, sie legt ein Ei, es wird ins Revier getragen, die Larve frisst, verpuppt sich und schlüpft.</li>
             <li><b>Berufe</b>: Jede Art macht nur ihre eigenen Aufgaben. Kriegerinnen sammeln nie Futter, sie schützen das Volk.</li>
             <li><b>Angriffe</b>: Feinde laufen durch deine Gänge zur Königin. 9 bis 18 Blöcke Weg sind gut. In Engstellen kommen höchstens zwei Feinde je Block vorwärts. Mit „Zuschütten“ änderst du Wege, ganz einmauern geht nicht.</li>
@@ -100,9 +103,9 @@
           <p>Leertaste Pause · 1/2/3 Tempo · A/S/D Arbeiterin/Soldatin/Späherin · F Forschung · T Entwicklung · 4–0 Fähigkeiten · B Bau · M Ton · F2 Debug</p>
         </section>
         <section id="tabStory">
-          <h3 class="chap">Kapitel 1 · Mischwald</h3>
           <div class="levels" id="storyList"></div>
           <div class="brief" id="storyBrief"></div>
+          <div id="queenNow"></div>
           <div id="deckNow"></div>
           <button class="go" id="btnStory">Level starten</button>
           <h3 class="chap" id="cardsH">Deine Karten</h3>
@@ -173,7 +176,8 @@
     </div>
 
     <div id="rtut" hidden><small>Anleitung</small><span id="rtutT"></span></div>
-    <div id="rinfo" hidden></div>
+    <button id="ralarm" hidden><b></b><small>Ansehen</small></button>
+<div id="rinfo" hidden></div>
     <div class="overlay" id="rsheet" hidden>
       <div class="card sheet" style="max-width:820px">
         <h2 id="rTitle"></h2>

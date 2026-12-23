@@ -38,7 +38,7 @@ const settings = Object.assign({diff:'normal', size:'medium', seasons:'on', spec
 function buildConfig(opts){
   if (opts.mode === 'story'){
     const L = STORY[opts.level];
-    return {story:L, size:L.size || 'small', nests:L.nests || [], seasons:false, spiders:false, firstSpider:9999, rainEvery:L.rainEvery ?? 170, goals:L.goals, title:'Kapitel 1 · '+(opts.level+1)+' · '+L.n, biome:'forest'};
+    return {story:L, size:L.size || 'small', nests:L.nests || [], seasons:false, spiders:false, firstSpider:9999, rainEvery:L.rainEvery ?? 170, goals:L.goals, title:'Kapitel '+(kapOf(opts.level)+1)+' · '+(opts.level+1-KAP[kapOf(opts.level)].von)+' · '+L.n, biome:KAP[kapOf(opts.level)].biome};
   }
   if (opts.mode === 'campaign'){
     const L = LEVELS[opts.level];
@@ -218,7 +218,7 @@ function serialize(){
     label:(g.cfg.title || '')+' · '+(BIOMES[g.biome] || BIOMES.forest).n+' · '+SPECIES[g.colonies[0].spKey].n, savedAt:Date.now(),
     fog:Array.from(g.fog).join(''),
     foods:g.foods.map(f => ({x:r1(f.x),y:r1(f.y),kind:f.kind,amount:r1(f.amount),max:f.max,regen:f.regen,seed:f.seed,r:r1(f.r)})),
-    spiders:g.spiders.map(s => ({kind:s.kind,x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0})), nextBeetle:g.nextBeetle,
+    spiders:g.spiders.map(s => ({kind:s.kind,x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0,big:s.big && r1(s.big),boss:s.boss})), nextBeetle:g.nextBeetle,
     colonies:g.colonies.map(c => ({food:r1(c.food), hp:r1(c.hp), maxHp:c.maxHp, lastHit:c.lastHit, queue:c.queue, hatchT:c.hatchT,
       up:c.up, alive:c.alive, auto:c.auto, st:c.st, chambers:c.chambers, digSlot:c.digSlot, nest:c.nest ? packNest(c.nest) : null, mat:c.mat ? {soil:r1(c.mat.soil), chit:r1(c.mat.chit)} : null, rev:c.rev ? packRev(c) : undefined, xp:r1(c.xp), lv:c.lv, tp:c.tp, tal:c.tal, cd:c.cd, buff:c.buff,
       rally:c.rally ? {x:r1(c.rally.x), y:r1(c.rally.y), col:c.rally.col ? c.rally.col.id : -1} : null,

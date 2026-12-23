@@ -62,6 +62,11 @@ function insSprite(k,T,f){
   } else if (k === 'stag'){
     legs([24,4,-18],25,4.6,'#2b1812',17); for (const s of [-1,1]){ const o = Math.sin(ph)*2; line([[46,s*9],[62,s*(20+o)],[78,s*(12+o)],[80,s*(4+o)]],5+arm*3,'#8a2f1a'); line([[66,s*(18+o)],[67,s*(9+o)]],3,'#8a2f1a'); }
     plates(-16,33,21,'#5a2416'); ell(20,0,13+T*.8,21+T*2,'#33160f',0,3.4+arm*2.4); ell(38,0,12,17,'#3f1a11'); ant(46,16,'#2b1812',1.1,2.8); eyes(40,14,2.8);
+  } else if (k === 'ladybug'){
+    legs([20,2,-16],14,3.4,'#241a1c',22); ell(30,0,13,20,'#1f181b'); x.fillStyle = '#fff4e0'; for (const s of [-1,1]){ x.beginPath(); x.ellipse(33,s*13,5,4.4,s*.5,0,6.283); x.fill(); }
+    ell(43,0,8,10,'#2a2124'); ant(48,13,'#1b1416',.6,2.6); eyes(45,7,2.4,'#000'); plates(-8,35,30,'#dc3a28');
+    x.fillStyle = '#1b1416'; x.beginPath(); x.ellipse(22,0,6,7,0,0,6.283); x.fill(); for (const s of [-1,1]) for (const [px,py,r] of [[8,17,6.2],[-12,12,6.6],[-26,18,5]]){ x.beginPath(); x.arc(px,s*py,r,0,6.283); x.fill(); }
+    x.fillStyle = 'rgba(255,255,255,.4)'; x.beginPath(); x.ellipse(-2,-20,14,3.6,-.1,0,6.283); x.fill();
   } else if (k === 'mantis'){
     legs([6,-4],28,2.8,'#6fa03a',6); ell(-26,0,36,13,'#7fb544'); x.strokeStyle = 'rgba(40,80,20,.55)'; x.lineWidth = 1.7; for (const q of [-6,0,6]){ x.beginPath(); x.moveTo(6,q*.6); x.lineTo(-58,q); x.stroke(); }
     ell(20,0,22,6,'#8fc652'); const q = Math.sin(ph)*3; for (const s of [-1,1]){ line([[34,s*5],[46,s*(21+q)]],5,'#8fc652'); line([[46,s*(21+q)],[66,s*(12+q)]],4.4,'#a6d868'); line([[66,s*(12+q)],[56,s*(6+q)]],2.4,'#5c3a18'); }
@@ -116,5 +121,5 @@ function renderInsectHelp(){
   const el = $('insHelp'); if (!el || el.children.length) return;
   for (const k of INS_KEYS){ const I = INSECTS[k], d = document.createElement('div'), c = document.createElement('canvas'); d.className = 'ins'; c.width = c.height = 168;
     c.getContext('2d').drawImage(insSprite(k,1,1),0,0); d.append(c);
-    const p = document.createElement('p'); p.innerHTML = `<b>${I.n}</b> <small>${I.cap >= 18 ? 'Schwarm' : I.arm >= .4 ? 'Panzer' : I.fly ? 'Flieger' : I.beh === 'ambush' ? 'Jäger' : 'Wächter'} · bis zu ${I.cap} je Nest am Anfang</small><br>${I.d}${NATUR_G[k] ? '<br><em>In der Natur: '+NATUR_G[k]+'</em>' : ''}`.replace('bis zu '+I.cap, 'etwa '+Math.round(I.cap*.75)); d.append(p); el.append(d); }
+    const p = document.createElement('p'); p.innerHTML = `<b>${I.n}</b> <small>${I.cap >= 18 ? 'Schwarm' : I.arm >= .4 ? 'Panzer' : I.fly ? 'Flieger' : I.beh === 'ambush' ? 'Jäger' : 'Wächter'} · ${I.cap ? 'bis zu '+I.cap+' je Nest am Anfang' : 'ohne Nest'}</small><br>${I.d}${NATUR_G[k] ? '<br><em>In der Natur: '+NATUR_G[k]+'</em>' : ''}`.replace('bis zu '+I.cap, 'etwa '+Math.round(I.cap*.75)); d.append(p); el.append(d); }
 }

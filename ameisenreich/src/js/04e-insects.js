@@ -12,11 +12,12 @@ const INSECTS = {
   mantis:   {n:'Gottesanbeterin', pl:'Gottesanbeterinnen',nest:'foam', beh:'ambush',hp:150,dmg:26, spd:22, arm:.15, cap:3,  breed:60, lv:2, ag:46, sz:40, nhp:240, food:45, chit:4,  bio:['jungle','meadow','forest'], d:'Lauert fast unsichtbar und schlägt blitzschnell zu.'},
   ironclad: {n:'Panzerkäfer',     pl:'Panzerkäfer',      nest:'wood',  beh:'dead',  hp:90, dmg:4,  spd:11, arm:.68, cap:5,  breed:55, lv:2, ag:26, sz:26, nhp:460, food:16, chit:7,  bio:['desert','volcano','cave'], d:'Der dickste Panzer von allen. Stellt sich tot, dann hält er noch mehr aus.'},
   stag:     {n:'Hirschkäfer',     pl:'Hirschkäfer',      nest:'wood',  beh:'tank',  hp:170,dmg:15, spd:15, arm:.55, cap:4,  breed:60, lv:3, ag:95, sz:38, nhp:520, food:45, chit:9,  raid:230, bio:['forest','jungle','swamp'], d:'Dicker Panzer, riesige Zangen. Schleudert Ameisen zur Seite.'},
+  ladybug:  {n:'Marienkäfer',     pl:'Marienkäfer',      nest:null,    beh:'herd',  hp:42, dmg:2,  spd:30, arm:.35, cap:0,  breed:99, lv:9, ag:0,  sz:17, nhp:1,   food:5,  chit:1,   bio:[], d:'Fressen deine Blattläuse. Ohne Nest, sie kommen vom Rand der Wiese.'},
 };
 const INS_KEYS = Object.keys(INSECTS), T_MAX = 5;
 const insT = () => {   // Bedrohungsstufe: wächst mit deiner Volk-Stufe, dem Level und der Schwierigkeit
   const g = G, c = g.colonies[0], o = g.opts;
-  return Math.max(0, Math.min(T_MAX, Math.floor((c.lv-1)/3.2 + (o.mode === 'campaign' ? o.level/9 : ({easy:-.5, normal:0, hard:1})[o.diff] || 0))));
+  return Math.max(0, Math.min(T_MAX, Math.floor((c.lv-1)/3.2 + (o.mode === 'campaign' ? o.level/9 : o.mode === 'story' ? (o.level > 5 ? 1 : 0) : ({easy:-.5, normal:0, hard:1})[o.diff] || 0))));
 };
 const bugArm = (k,T) => { const a = INSECTS[k].arm; return a < .15 ? a : Math.min(.85, a+.035*T); };
 const bugHp = (k,T) => Math.round(INSECTS[k].hp*(1+.2*T)*TUNE.insHp), bugSz = (k,T) => INSECTS[k].sz*(1+.05*T);
@@ -128,6 +129,12 @@ function bugStep(b,dt,i){
     }
     b.ph += spd*dt*.3; return bugMove(b,spd*dt);
   }
+  if (beh === 'herd' && !(t && !t.dead && hurt && Math.hypot(t.x-b.x,t.y-b.y) < 26)){   // Marienkäfer: frisst Blattläuse, satt zieht er weiter
+    let f = null, fd = 1e9; for (const o of g.foods) if (o.regen && o.amount >= 1){ const d = Math.hypot(o.x-b.x,o.y-b.y); if (d < fd){ fd = d; f = o; } }
+    if (f && fd > f.r+4){ steerTo(b,f.x,f.y,.2); wander(b,.15); b.ph += spd*dt*.3; return bugMove(b,spd*dt); }
+    if (f){ f.amount = Math.max(0,f.amount-1.1*dt); b.carry += 1.1*dt; if (b.carry > 60){ b.carry = 0; b.hp = -1; } return; }
+    wander(b,.4); b.ph += spd*dt*.2; return bugMove(b,spd*.6*dt);
+  }
   if (t && !t.dead){
     const d = Math.hypot(t.x-b.x,t.y-b.y), reach = beh === 'spray' ? 34 : beh === 'ambush' ? 32 : b.r+7;
     steerTo(b,t.x,t.y, I.fly ? .3 : .22);
@@ -197,9 +204,9 @@ function insectWinter(){
   if (k) toast('Der Frost hat die meisten Wespen geholt. Ihr Nest ist jetzt schwach.','good');
 }
 const packInsects = () => ({nk:G.nestKills, nn:Math.round(G.nextNest), im:G.insMax, ns:G.nests.map(n => [n.k,r1(n.x),r1(n.y),n.T,r1(n.hp),r1(n.bt),r1(n.raid),r1(n.loot),n.known?1:0]),
-  bs:G.bugs.map(b => [b.k,b.T,G.nests.indexOf(b.n),r1(b.x),r1(b.y),r1(b.a),r1(b.hp),r1(b.raid),r1(b.carry),r1(b.od)])});
+  bs:G.bugs.map(b => [b.k,b.T,G.nests.indexOf(b.n),r1(b.x),r1(b.y),r1(b.a),r1(b.hp),r1(b.raid),r1(b.carry),r1(b.od),b.wave?1:b.herd?2:0])});
 function unpackInsects(d){
   const g = G; g.nestKills = d.nk; g.nextNest = d.nn; g.insMax = d.im;
   g.nests = d.ns.map(r => ({k:r[0],x:r[1],y:r[2],T:r[3],hp:r[4],maxHp:nestHp(r[0],r[3]),bt:r[5],raid:r[6],loot:r[7],known:!!r[8],lastHit:-99,fd:null}));
-  g.bugs = d.bs.map(r => ({k:r[0],T:r[1],n:g.nests[r[2]]||null,x:r[3],y:r[4],a:r[5],hp:r[6],maxHp:bugHp(r[0],r[1]),r:bugSz(r[0],r[1])*.42,raid:r[7],carry:r[8],od:r[9],cd:0,ph:rnd()*6,play:0,tg:null}));
+  g.bugs = d.bs.map(r => ({k:r[0],T:r[1],n:g.nests[r[2]]||null,x:r[3],y:r[4],a:r[5],hp:r[6],maxHp:bugHp(r[0],r[1]),r:bugSz(r[0],r[1])*.42,raid:r[7],carry:r[8],od:r[9],wave:r[10]===1,herd:r[10]===2,cd:0,ph:rnd()*6,play:0,tg:null}));
 }

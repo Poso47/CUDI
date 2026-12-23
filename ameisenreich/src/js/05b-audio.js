@@ -28,6 +28,17 @@ function sfx(name, vol){
   const s = AUD.ctx.createBufferSource(); s.buffer = AUD.buf[name];
   const g = AUD.ctx.createGain(); g.gain.value = vol ?? .6; s.connect(g).connect(AUD.master); s.start();
 }
+// Warnsignale, im Browser erzeugt: soon = dumpfes Trommeln, now = Hornruf, nest = drei Schläge mit Horn, queen = schneller hoher Ruf
+const ALARM = {soon:{n:[[98,0],[98,.28]], type:'sine', len:.24, vol:.5}, now:{n:[[220,0],[330,.26],[220,.52],[330,.78]], type:'sawtooth', len:.24, vol:.3},
+  nest:{n:[[294,0],[294,.16],[392,.32]], type:'sawtooth', len:.17, vol:.32}, queen:{n:[[587,0],[440,.13],[587,.26],[440,.39],[587,.52],[440,.65]], type:'square', len:.12, vol:.22}};
+const alT = {};
+function alarm(kind, gap=1.5){
+  const now = performance.now()/1000; if (now-(alT[kind] ?? -99) < gap || (G && G.demo)) return; alT[kind] = now;   // echte Sekunden, auch bei 3× Tempo
+  if (!AUD.ctx || !AUD.on) return;
+  const A = ALARM[kind], C = AUD.ctx, t0 = C.currentTime+.02, lp = C.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1500; lp.connect(AUD.master);
+  for (const [f,d] of A.n){ const o = C.createOscillator(), g = C.createGain(), t = t0+d; o.type = A.type; o.frequency.setValueAtTime(kind === 'soon' ? f*1.6 : f,t); if (kind === 'soon') o.frequency.exponentialRampToValueAtTime(f*.6,t+.18);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(A.vol,t+.015); g.gain.exponentialRampToValueAtTime(.001,t+A.len); o.connect(g).connect(lp); o.start(t); o.stop(t+A.len+.03); }
+}
 function audUpdate(){
   if (!AUD.amb || !G) return;
   const S = season(), night = nightAmount(), t = AUD.ctx.currentTime;
