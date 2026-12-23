@@ -65,20 +65,23 @@ async function codeNet(code){   // zwei Spieler im selben Kanal; wer zuerst da i
 
 // ---------- Weltweite Suche ----------
 // Alle Suchenden melden sich im Kanal „welt“. Ein Paar steht, sobald zwei sich gegenseitig ausgesucht haben. Der nächste Rang geht vor, sonst zählt, wer da ist.
-const W = {net:null, id:'', seen:new Map(), w:null, m:0, tick:0, seit:0};
+const W = {net:null, id:'', seen:new Map(), w:null, wAt:0, m:0, tick:0, seit:0};
 function weltStop(){ clearInterval(W.tick); if (W.net) try { W.net.close(); } catch(e){} Object.assign(W, {net:null, w:null, m:0, tick:0}); W.seen.clear(); }
 function weltMsg(s){ if (!s || typeof s.id !== 'string' || !/^[a-z0-9]{8}$/.test(s.id) || s.id === W.id || s.v !== DUEL_V || W.seen.size > 400) return; W.seen.set(s.id, {id:s.id, rang:num(s.rang,1,8)|0, w:typeof s.w === 'string' ? s.w : null, m:s.m ? 1 : 0, at:Date.now()}); if (!W.m) weltPick(); }
 function weltPick(){
   const now = Date.now(); for (const [k,p] of W.seen) if (now-p.at > 6000) W.seen.delete(k);
-  const key = p => String(Math.abs(p.rang-cards.rang))+[p.id,W.id].sort().join(''); let best = null;
-  for (const p of W.seen.values()) if (!p.m || p.w === W.id) if (!best || key(p) < key(best)) best = p;
-  W.w = best ? best.id : null; if (best && best.w === W.id) weltPair(best.id); else weltSend();
+  for (const p of W.seen.values()) if (p.m && p.w === W.id) return weltPair(p.id);   // die andere Seite hat schon zugesagt
+  const fest = W.w && W.seen.get(W.w), key = p => String(p.w === W.id ? 0 : 1)+Math.abs(p.rang-cards.rang)+[p.id,W.id].sort().join(''); let best = null;
+  if (fest && !fest.m && now-W.wAt < 2600) best = fest;   // eine Wahl gilt kurz, sonst laufen sich viele Suchende gegenseitig davon
+  else for (const p of W.seen.values()) if (!p.m) if (!best || key(p) < key(best)) best = p;
+  if (W.w !== (best ? best.id : null)){ W.w = best ? best.id : null; W.wAt = now; }
+  if (best && best.w === W.id && now-best.at < 500) weltPair(best.id); else weltSend();
 }
 let weltLast = ''; function weltSend(force){ if (!W.net) return; const s = {v:DUEL_V, id:W.id, rang:cards.rang, w:W.w, m:W.m}, j = JSON.stringify(s); if (force || j !== weltLast){ weltLast = j; W.net.send(s); } }
 async function weltPair(other){
   W.m = 1; weltSend(true); setTimeout(() => { if (W.m) weltStop(); }, 5000); DU.me = freshMe(W.id < other); DU.phase = 'found'; renderDuel();
   try { DU.net = await codeNet([W.id,other].sort().join('')); duelPush(); } catch(e){ return duelClose('Die Verbindung zum Gegner kam nicht zustande.'); }
-  const me = DU.me; setTimeout(() => { if (DU.me === me && !DU.peer){ duelClose(); weltSuche(); } }, 14000);
+  const me = DU.me; setTimeout(() => { if (DU.me === me && !DU.peer){ duelClose(); weltSuche(); } }, 8000);
 }
 async function weltSuche(){
   DU.err = ''; DU.welt = true; DU.phase = 'welt'; W.id = rid(); W.seit = Date.now(); renderDuel();

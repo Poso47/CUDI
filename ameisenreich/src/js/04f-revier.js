@@ -137,7 +137,15 @@ const rvn = () => Math.min(5, 2+cards.rang);   // Reviere je Rang: 3, 4, 5
 const REV = {pace:.68, wt:1.35, wn:.72, crawl:.34, qbite:3, home:2.4, cold:.6, ambush:1.4, upkeep:.006, tile:15, queenHp:170, eggT:2.2, load:4, bossHp:2300, lionHp:2200, bossDmg:13};
 const rcol = ['#ffd84a','#66d0ff','#ff8f6b','#b6f07a','#e59bff'];
 const spCol = a => rcol[a.c.rev.deck.indexOf(a.sp)] || a.c.color;   // Hinterleib in der Farbe des Reviers
-const cards = Object.assign({c:{lasius:1}, won:0, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile'}, store.get('ameisenreich.karten.v1') || {});
+const CARDS0 = () => ({c:{lasius:1}, won:0, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile'});
+function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden geparkt statt gelöscht
+  if (!s || typeof s !== 'object' || Array.isArray(s) || ('c' in s && (!s.c || typeof s.c !== 'object'))) return null;
+  const o = Object.assign(CARDS0(), s), z = (v,a,b,d) => Number.isFinite(v) ? Math.max(a,Math.min(b,Math.floor(v))) : d, all = {...(o.x && typeof o.x === 'object' ? o.x : {}), ...o.c}; o.c = {}; o.x = {};
+  for (const k in all){ const n = z(all[k],0,99999,0); if (n > 0) (NATUR[k] ? o.c : o.x)[k] = n; } o.c.lasius = o.c.lasius || 1;
+  o.won = z(o.won,0,STORY.length,0); o.rang = z(o.rang,1,8,1); o.pe = z(o.pe,0,1e6,0); o.pl = z(o.pl,0,1e6,0); if (!QUEENS[o.queen]) o.queen = 'fertile';
+  o.deck = [...new Set(Array.isArray(o.deck) ? o.deck : [])].filter(k => o.c[k]); if (!o.deck.length) o.deck = ['lasius']; return o;
+}
+const cards = Object.assign(CARDS0(), store.safe('ameisenreich.karten.v1', cleanCards));
 const saveCards = () => store.set('ameisenreich.karten.v1', cards);
 // So viele gleiche Karten braucht eine Art insgesamt für Stufe 1, 2, 3 … je Seltenheit. Höchstens Rang + 1.
 const LVN = [[1,3,5,7,12,20,34,56,90],[1,3,5,7,10,15,22,32,45],[1,2,3,4,5,7,9,12,16],[1,2,3,4,5,6,7,8,10]];

@@ -24,6 +24,8 @@ const SAVE_KEY = 'ameisenreich.save.v1';
 const store = {
   get(k){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } },
+  // Wertvolle Daten (Karten, Nektar): säubern, bei Schaden die letzte gute Fassung nehmen
+  safe(k, clean){ const roh = store.get(k), a = roh && clean(roh); if (a){ store.set(k+'.sicher', a); return a; } return clean(store.get(k+'.sicher') || {}) || {}; },
   del(k){ try { localStorage.removeItem(k); } catch(e){} },
 };
 
@@ -254,7 +256,7 @@ const SAVE_VER = 2, SAVE_BAK = SAVE_KEY+'.sicherung', SAVE_BAD = SAVE_KEY+'.defe
 const SAVE_UP = {1:d => ({...d, v:2})};   // Version 1 → 2: Reviere kamen dazu, alte Felder unverändert
 function saveGame(){
   if (!G || G.demo || G.over || G.opts.mode === 'duel') return;
-  store.set(SAVE_KEY, serialize());
+  if (!store.set(SAVE_KEY, serialize()) && !store.warn){ store.warn = true; toast('Dein Fortschritt kann auf diesem Gerät gerade nicht gespeichert werden. Der Speicher ist voll oder gesperrt.','danger',9000); }
 }
 function tryLoad(d){
   if (!d || !(d.v <= SAVE_VER)) return false;   // neuere Stände nicht anfassen

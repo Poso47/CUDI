@@ -119,13 +119,13 @@ $('cBody').addEventListener('click', e => {
   if (e.target.closest('button[data-upg]')){ if (upgradeChamber(c, cSel)){ toast(CHAMBERS[c.chambers[cSel].type].n+' wird ausgebaut.'); closeModal(); } return; }
   if (e.target.closest('button[data-cancelup]')){ const ch = c.chambers[cSel]; ch.upg = false; ch.prog = 0; c.digSlot = -1; c.food = Math.min(storeCap(c), c.food+Math.round(upgCost(c,ch)*.5)); if (c.mat) c.mat.chit += Math.round(chUpChit(ch)*.5); renderChamberSheet(); }
 });
-function toast(msg,kind){
-  if (!G || G.demo) return;
+function toast(msg,kind,ms=4200){
+  if (!G || (G.demo && ms === 4200)) return;
   const el = document.createElement('div');
   el.className = 'toast '+(kind||''); el.textContent = msg;
   const box = $('toasts'); box.appendChild(el);
   while (box.children.length > 4) box.firstChild.remove();
-  setTimeout(() => el.remove(), 4200);
+  setTimeout(() => el.remove(), ms);
 }
 const HINTS = {
   pan:'Ziehen bewegt die Karte, zwei Finger oder Mausrad zoomen. Tippe auf die Übersichtskarte, um zu springen.',

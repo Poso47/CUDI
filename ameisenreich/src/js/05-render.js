@@ -1,5 +1,9 @@
 // ---------- view helpers ----------
-let VW = 800, VH = 600, DPR = Math.min(2, window.devicePixelRatio||1);
+let VW = 800, VH = 600, DPR = Math.min(2, window.devicePixelRatio||1), QUAL = 1;
+// Schärfe: höchstens 2-fach, höchstens rund 3,2 Millionen Bildpunkte (große Tablets), und weniger, wenn das Gerät nicht mitkommt
+const dprNow = () => Math.max(1, Math.min(2, window.devicePixelRatio||1, Math.sqrt(3.2e6/(VW*VH)))*QUAL);
+let langsam = 0; function autoQual(){ if (document.hidden || !G || G.demo) return; langsam = DBG.fps < 34 ? langsam+1 : Math.max(0,langsam-1); if (langsam >= 5 && QUAL > .55 && DPR > 1){ QUAL *= .8; langsam = 0; resize(); } }
+setInterval(autoQual, 1000);
 // Querformat: Steht das Handy hochkant, wird das ganze Spiel gedreht (auch bei gesperrter Bildschirmdrehung)
 const ROT_Q = matchMedia('(orientation:portrait) and (pointer:coarse) and (max-width:700px)');
 let ROT = false;
@@ -9,7 +13,7 @@ addEventListener('resize', () => { orient(); resize(); }); orient();
 function resize(){
   const r = boxOf(cv);
   VW = Math.max(1,r.width); VH = Math.max(1,r.height);
-  DPR = Math.min(2, window.devicePixelRatio||1);
+  DPR = dprNow();
   cv.width = Math.round(VW*DPR); cv.height = Math.round(VH*DPR);
   vignette = null;
   if (G) clampCam();

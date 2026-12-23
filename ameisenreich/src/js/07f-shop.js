@@ -1,7 +1,12 @@
 // ---------- Nektar (Spielwährung), Tagesaufgaben und Shop ----------
 // Jede Buchung läuft über nektar(betrag, grund). Eine spätere Aufladung dockt nur dort an.
 // Rechnung dazu: PLAN.md, Abschnitt „Nektar und Waben“.
-const NEK = Object.assign({n:0, log:[], day:'', mis:[], cnt:{}, sold:[], done:0, got:false}, store.get('ameisenreich.nektar.v1') || {});
+const NEK0 = () => ({n:0, log:[], day:'', mis:[], cnt:{}, sold:[], done:0, got:false});
+function cleanNek(s){
+  if (!s || typeof s !== 'object' || Array.isArray(s) || ('n' in s && !Number.isFinite(s.n))) return null; const o = Object.assign(NEK0(), s);
+  o.n = Math.max(0,Math.floor(o.n)); o.done = Number.isFinite(o.done) ? Math.max(0,o.done) : 0; for (const k of ['log','mis','sold']) if (!Array.isArray(o[k])) o[k] = []; if (!o.cnt || typeof o.cnt !== 'object') o.cnt = {}; o.mis = o.mis.filter(m => m && MIS[m.k]); if (!o.mis.length) o.day = ''; return o;
+}
+const NEK = NEK0();
 const saveNek = () => store.set('ameisenreich.nektar.v1', NEK);
 const esc = s => String(s).replace(/[&<>"']/g, m => '&#'+m.charCodeAt(0)+';');
 const NKI = '<svg class="nk" viewBox="0 0 20 24" aria-label="Nektar"><path d="M10 1C13 7 18 11 18 16a8 7 0 0 1-16 0C2 11 7 7 10 1Z" fill="#ffb62e" stroke="#4a2a08" stroke-width="2"/><path d="M6 16a4 4 0 0 0 3 4" fill="none" stroke="#fff3cf" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -12,6 +17,11 @@ const MIS = {
   food:{v:1200, t:n => n+' Futter sammeln'}, born:{v:100, t:n => n+' Ameisen aufziehen'}, kill:{v:60, t:n => n+' Gegner besiegen'},
   dig:{v:80, t:n => n+' Blöcke graben'}, win:{v:2, t:n => n === 1 ? 'Ein Level gewinnen' : n+' Level gewinnen'}, duel:{v:1, t:() => 'Ein Duell zu Ende spielen'},
 };
+Object.assign(NEK, store.safe('ameisenreich.nektar.v1', cleanNek));
+// Zweites Fenster oder zweiter Tab: Änderungen sofort übernehmen, sonst überschreibt das ältere Fenster Karten und Nektar
+addEventListener('storage', e => { const k = e.key, v = k && store.get(k); if (!v) return;
+  if (k === 'ameisenreich.karten.v1'){ const n = cleanCards(v); if (n) Object.assign(cards, n); } else if (k === 'ameisenreich.nektar.v1'){ const n = cleanNek(v); if (n) Object.assign(NEK, n); } else return;
+  if (!$('menu').hidden) try { syncMenu(); } catch(x){ dbgError(x,'fenster'); } });
 const today = () => { const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
 const duelFree = () => cards.won >= 6;
 function dayRoll(){   // neuer Tag: drei Aufgaben und drei Angebote, für den ganzen Tag gleich

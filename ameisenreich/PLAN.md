@@ -179,3 +179,24 @@ Vorschläge dazu: Plätze 5/6/7/8/9/10 nach Level 6/13/17/25/35/45 · großes Du
 | Eigene und Gegner | goldener Ring, Gegner roter Ring (gleiche Tiere auf beiden Seiten) | gleich | gleich | gleich |
 
 Offen fürs Bauen: `NATUR`, `SPECIES`, `INSECTS` und Zuchttiere auf ein gemeinsames Erbgut umstellen, Zeichner `antSprites`/`insSprite` darauf aufsetzen, Spielstand umziehen.
+
+### Ergänzung: Kreuzungen, Biome, 50 Arten (Entwurf, Zeichner in `tools/entwurf-v16/`)
+- **Kreuzung = Körperteile + neue Kraft.** Kopf, Rumpf, Hinterleib, Beine, Flügel, Waffe und Haut kommen einzeln von den Eltern. Kraft = WIE handelt Elternteil A × WAS bewirkt Elternteil B (Wespe „aus der Luft“ × Bombardierkäfer „heiße Wolke“ = Feuerregen). Andersherum entsteht eine andere Kraft. Mit den Gruppenregeln sind 28 Familienpaare möglich, in beide Richtungen 56 Kräfte, dazu Mutationen.
+- **Drei Larven je Kreuzung**, eine wird großgezogen. Nie ein vorhersehbares Ergebnis, aber immer eine Entscheidung.
+- **Biome leben:** eigenes Licht, eigene Deko an Decke und Boden, wachsen in 3 Stufen mit, Stufe 3 hat eine Wirkung. Wo sich zwei Reviere berühren, entsteht eine **Mischzone** mit Bonus (Harzglut klebt Angreifer fest, Hängende Gärten halten Futter länger, Tauquelle heilt).
+- **10 zähmbare Familien × 5 Arten** (2 gewöhnlich, 1 selten, 1 episch, 1 legendär), Insektenbuch mit Belohnung je volle Familie.
+- **16 Mutationen**, je 4 pro Stufe. Vorschlag je Zucht: 8 % gewöhnlich, 2,5 % selten, 0,6 % episch, 0,1 % legendär, die Chance steigt mit jeder Zucht ohne Mutation.
+
+### Vor der Veröffentlichung (muss bei allen gleich laufen)
+| Punkt | Stand |
+|---|---|
+| Ältere iPhones (iOS 14/15): Bild fror ein | behoben, App ab iOS 16 |
+| Beschädigte Karten oder Nektar: Start unmöglich | behoben, letzte gute Fassung wird genommen |
+| Zwei offene Fenster überschrieben Karten | behoben |
+| Falsche Paare bei vielen Suchenden | behoben im Rechentest bis 120, ersetzt keinen eigenen Dienst |
+| Große Tablets und schwache Geräte zu langsam | Bildschärfe passt sich an |
+| Eigener Online-Dienst (Spielersuche, Konto, Fortschritt auf mehreren Geräten) | **fehlt**, heute öffentliche Testdienste |
+| Schutz vor Schummeln (Karten, Nektar, Duell prüft heute nur das eigene Gerät) | **fehlt**, braucht den Dienst |
+| Test auf echten iPhones, iPads und Android-Handys | **fehlt**, bisher nur Chromium mit nachgestellten Größen |
+| Android-App | **fehlt**, bisher iOS-Projekt und Web |
+| Datenschutz, Impressum, Altersfreigabe, sichtbare Ziehungschancen, Namensprüfung | **fehlt** |
