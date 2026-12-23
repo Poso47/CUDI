@@ -56,6 +56,22 @@ Eltern wählen → Aufzucht (Futter, Wärme, Duft) → 6 Larven → auslesen und
 ### Hand in Hand
 Sieg = Zuchtnektar für einen Versuch, Gegner = Gene, eigene Arten = Lücken im Deck füllen. Alle Level bleiben ohne Zucht schaffbar. Zuchtaufträge geben eigene Belohnungen.
 
+## Herz des Spiels (5 Wege vorgeschlagen, Entscheidung offen)
+1. **Das wandernde Zuhause** (Empfehlung): Larve finden, großziehen, sie wird zum Riesenkäfer und trägt den Bau durch die Welten. Ersetzt die Levelliste, die Level selbst bleiben. Achtung: „The Wandering Village“ nutzt ein Dorf auf einem Riesentier, wir brauchen einen eigenen Dreh.
+2. Der Held an deiner Seite: Gefährten direkt steuern.
+3. Das lebende Terrarium: ruhiger Garten für alle Tiere.
+4. Das Larven-Geheimnis: Futter und Umgang bestimmen, was schlüpft.
+5. Freund oder Feind: jedes Insekt besiegen oder gewinnen.
+Empfohlene Mischung: 1 als Herz, dazu 4 und 5.
+
+### Gefährten (Pets)
+- Karten sind Truppen, Gefährten sind einzelne Tiere mit Name, Charakter und Eigenheiten. Beide nutzen dasselbe Erbgut, kein zweites Zuchtsystem.
+- Finden (Larve, verletzt, im Netz) → gewinnen (Lieblingsfutter, 3 Herzen) → spielen → einer begleitet dich und hilft.
+- Gefährten sterben nie und leiden nicht, wenn man pausiert.
+
+### Freischaltung (höchstens eine Neuheit je Level)
+1 Königin und Brüten · 2 Graben und Bauen · 3 erster Gefährte (Larve im Spinnennetz) · 4 Kokon und Deck · 5 Königinnen · 6 Fähigkeiten · 7 Anfreunden · 8 Zuchtkammer (erste gepanzerte Gegner) · 9 wanderndes Zuhause (Weltwechsel) · 11 Nachbargruppen kreuzen · 14 Aufzucht steuern · 17 Brückenarten · 21 Endlose Reise
+
 ## Reihenfolge
 1. Fundament · 2. Bedienung und Karten · 3. Seltenheit und seltene Gegner · 4. Zuchtkammer · 5. Artenflut, Fähigkeiten, Kombinationen, Nacht · 6. Shop · 7. Freunde
 Nach jedem Schritt: Test, Bot über alle 21 Level, spielbarer Stand.
