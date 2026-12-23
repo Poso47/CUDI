@@ -38,13 +38,13 @@ const settings = Object.assign({diff:'normal', size:'medium', seasons:'on', spec
 function buildConfig(opts){
   if (opts.mode === 'campaign'){
     const L = LEVELS[opts.level];
-    return {size:L.size, rivals:L.rivals, seasons:!!L.seasons, spiders:L.spiders !== false, firstSpider:L.firstSpider ?? 100,
+    return {size:L.size, nests:L.nests, seasons:!!L.seasons, spiders:L.spiders !== false, firstSpider:L.firstSpider ?? 100,
       rainEvery:L.rainEvery ?? 170, goals:L.goals, title:'Level '+(opts.level+1)+' · '+L.n, biome:L.biome || LEVEL_BIOMES[opts.level] || 'forest'};
   }
-  if (opts.mode === 'demo') return {size:'medium', nRivals:3, lvl:1, seasons:true, spiders:true, firstSpider:60, rainEvery:150, goals:[], biome:opts.biome || 'forest'};
+  if (opts.mode === 'demo') return {size:'medium', nests:null, start:4, max:5, seasons:true, spiders:true, firstSpider:60, rainEvery:150, goals:[], biome:opts.biome || 'forest'};
   const d = DIFF[opts.diff || 'normal'];
-  return {size:opts.size || 'medium', nRivals:d.rivals, lvl:d.lvl, seasons:opts.seasons !== 'off', spiders:true, firstSpider:100,
-    rainEvery:170, goals:[{k:'conquer'}], title:'Freies Spiel', biome:opts.biome || 'forest'};
+  return {size:opts.size || 'medium', nests:null, start:d.start, max:d.max, seasons:opts.seasons !== 'off', spiders:true, firstSpider:100,
+    rainEvery:170, goals:[{k:'conquer',v:d.goal}], title:'Freies Spiel', biome:opts.biome || 'forest'};
 }
 
 function newGame(opts, saved){
@@ -53,16 +53,19 @@ function newGame(opts, saved){
   const cfg = buildConfig(opts), sz = SIZES[cfg.size], R = mulberry32(opts.seed);
   const W = sz.w, H = sz.h, demo = opts.mode === 'demo';
   const pSp = demo ? SP_KEYS[(R()*SP_KEYS.length)|0] : (opts.species || 'rufa');
-  const rivals = cfg.rivals ? cfg.rivals.map(r => ({...r})) : Array.from({length:cfg.nRivals}, () => ({sp:SP_KEYS[(R()*5)|0], lvl:cfg.lvl}));
-  const RQ = mulberry32((opts.seed|0)+7771); // eigener Zufall: Königinnen und Arten der Rivalen, ohne die Weltgenerierung zu verschieben
+  // Volk gegen Volk: opts.vs = [{sp,q,lvl}] ist der Einstieg für den späteren Multiplayer. Im normalen Spiel gibt es nur wilde Insekten.
+  // Alte Spielstände mit Rivalen: gleiche Welt erzeugen (legacy), an ihre Stelle treten Nester.
+  if (saved && !saved.ins && saved.colonies.length > 1) opts.legacy = saved.colonies.length-1;
+  if (opts.legacy && opts.mode !== 'campaign') for (let i=0;i<opts.legacy;i++) R();
+  const rivals = opts.vs || Array.from({length:opts.legacy||0}, () => ({sp:'rufa', q:'fertile', lvl:1}));
+  const RQ = mulberry32((opts.seed|0)+7771); // eigener Zufall, ohne die Weltgenerierung zu verschieben
   const pQ = demo ? Q_KEYS[(RQ()*Q_KEYS.length)|0] : (QUEENS[opts.queen] ? opts.queen : 'fertile');
-  for (const r of rivals){ if (!cfg.rivals) r.sp = SP_KEYS[(RQ()*SP_KEYS.length)|0]; r.q = Q_KEYS[(RQ()*Q_KEYS.length)|0]; }
   const biome = BIOMES[cfg.biome] ? cfg.biome : 'forest';
   const g = G = {
     W, H, GW:Math.ceil(W/CELL), GH:Math.ceil(H/CELL), FW:Math.ceil(W/FC), FH:Math.ceil(H/FC),
     HW:Math.ceil(W/HC), HH:Math.ceil(H/HC), demo, opts, cfg, seasons:cfg.seasons, spidersOn:cfg.spiders,
     goals:cfg.goals, goalDone:cfg.goals.map(() => false), spiderKills:0, bugKills:0, stat:{vets:0, events:0}, fx:[], ev:null, nextEv:200+Math.random()*120, seasonIdx:0, minHp:1, S:NEUTRAL, biome, glows:[],
-    colonies:[], foods:[], spiders:[], rocks:[], t:0, steps:0, over:false,
+    colonies:[], foods:[], spiders:[], nests:[], bugs:[], nestKills:0, insMax:0, nextNest:150, rocks:[], t:0, steps:0, over:false,
     rain:{on:false, end:0, next:cfg.rainEvery*(.6+R()*.4)}, nextSpider:cfg.firstSpider, nextFood:18, lastWarn:-99, lastStarve:-99,
   };
   g.obst = new Uint8Array(g.GW*g.GH);
@@ -70,7 +73,7 @@ function newGame(opts, saved){
   g.buckets = Array.from({length:g.HW*g.HH}, () => []);
 
   const n = 1 + rivals.length;
-  const spots = n === 1 ? [[.3,.5]] : n === 2 ? [[.14,.5],[.86,.5]] : n === 3 ? [[.14,.5],[.86,.24],[.86,.76]] : [[.14,.5],[.86,.24],[.86,.76],[.5,.14]];
+  const spots = n === 1 ? [cfg.nests && !cfg.nests.length ? [.3,.5] : demo ? [.5,.5] : [.2,.5]] : n === 2 ? [[.14,.5],[.86,.5]] : n === 3 ? [[.14,.5],[.86,.24],[.86,.76]] : [[.14,.5],[.86,.24],[.86,.76],[.5,.14]];
   spots.forEach(([fx,fy],i) => {
     const x = W*fx + (R()-.5)*W*.05, y = H*fy + (R()-.5)*H*.06;
     const r = i ? rivals[i-1] : null;
@@ -117,6 +120,13 @@ function newGame(opts, saved){
     for (let i=0;i<np;i++){ const p = findFree(R, 60, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > 300));
       if (p) g.spiders.push({kind:'pit', x:p.x, y:p.y, a:0, hp:TUNE.pitHp, maxHp:TUNE.pitHp, cd:0, ph:0, lastBy:null}); } }
   g.nextBeetle = cfg.firstSpider*1.6;
+  // Insektennester
+  const RN = mulberry32((opts.seed|0)+991), old = opts.legacy ? g.colonies.splice(1) : [];
+  const list = cfg.nests || Array.from({length:cfg.start}, () => null);
+  list.forEach((k,i) => { const p = old[i] || nestSpot(RN); if (p) addNest(k || pickInsect(RN), p.x, p.y, insT()); });
+  for (const o of old.slice(list.length)) addNest(pickInsect(RN), o.x, o.y, insT());
+  g.nestGoal = g.nests.length; g.insMax = cfg.nests ? (cfg.goals.some(q => q.k === 'kills') ? cfg.nests.length : 0) : cfg.max;
+  g.sites = [...g.colonies, ...g.nests].map(o => ({x:o.x, y:o.y}));
   g.bg = null; renderBackground();
 
   for (const c of g.colonies){
@@ -198,7 +208,7 @@ function spawnAnt(c,type,x,y){
 const r1 = v => Math.round(v*10)/10;
 function serialize(){
   const g = G;
-  return {v:1, opts:g.opts, t:g.t, steps:g.steps, rain:g.rain, nextSpider:g.nextSpider, nextFood:g.nextFood,
+  return {v:1, ins:packInsects(), opts:g.opts, t:g.t, steps:g.steps, rain:g.rain, nextSpider:g.nextSpider, nextFood:g.nextFood,
     spiderKills:g.spiderKills, bugKills:g.bugKills||0, stat:g.stat, goalDone:g.goalDone, minHp:g.minHp, cam:{...cam},
     label:(g.cfg.title || '')+' · '+(BIOMES[g.biome] || BIOMES.forest).n+' · '+SPECIES[g.colonies[0].spKey].n, savedAt:Date.now(),
     fog:Array.from(g.fog).join(''),
@@ -216,15 +226,16 @@ function restoreState(d){
   for (let i=0;i<g.fog.length;i++) g.fog[i] = d.fog.charCodeAt(i) === 49 ? 1 : 0;
   g.foods = d.foods.map(f => ({...f}));
   g.spiders = d.spiders.map(s => ({...s, lastBy:null}));
+  if (d.ins) unpackInsects(d.ins);
   d.colonies.forEach((s,i) => {
-    const c = g.colonies[i];
+    const c = g.colonies[i]; if (!c) return;   // Rivalen aus alten Spielständen
     Object.assign(c, {food:s.food, hp:s.hp, maxHp:s.maxHp, lastHit:s.lastHit, queue:s.queue, hatchT:s.hatchT,
       up:s.up, alive:s.alive, auto:s.auto, st:s.st, chambers:s.chambers, digSlot:s.digSlot,
       xp:s.xp||0, lv:s.lv||1, tp:s.tp||0, tal:s.tal||{}, cd:s.cd||{}, buff:s.buff||{}});
     if (s.nest){ c.nest = unpackNest(s.nest); c.mat = s.mat || {soil:0, chit:0}; }
     else if (c.isPlayer) migrateNest(c);
     refreshMods(c);
-    c.rally = s.rally ? {x:s.rally.x, y:s.rally.y, col:s.rally.col >= 0 ? g.colonies[s.rally.col] : null} : null;
+    c.rally = s.rally ? {x:s.rally.x, y:s.rally.y, col:s.rally.col >= 0 ? g.colonies[s.rally.col] || null : null} : null;
     c.ants = s.ants.map(r => ({c, type:TYPE_IDX[r[0]], x:r[1], y:r[2], a:r[3], hp:r[4], maxHp:r[5], carry:r[6], ck:r[7],
       state:r[8], str:.6, age:r[9], life:r[10], cd:0, dead:false, ph:rnd()*6, k:r[11]||0, rk:(r[11]||0) >= 8 ? 2 : (r[11]||0) >= 3 ? 1 : 0}));
   });

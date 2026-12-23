@@ -29,7 +29,7 @@ await Promise.all(ps.map(async p => { while (todo.length){ const job = todo.shif
         out: for (let y=0;y<NH;y++) for (let x=0;x<NW;x++) if (x !== cx && x !== cx-1){ const q = placeAt(c,plan[pi],x,y); if ((cx < q.gx || cx >= q.gx+ROOM[plan[pi]].w) && spotOk(c,plan[pi],q.gx,q.gy) && buildRoom(c,plan[pi],x,y,true)){ pi++; log.room1 ??= g.t|0; break out; } }
       }
       for (const t of TALENTS) if (c.tp > 0) learn(c,t.id);
-      const war = g.colonies.some(o => o !== c && o.alive) || goal('spider') || goal('bugs') || goal('kills');
+      const war = g.nests.length > 0 || goal('spider') || goal('bugs') || goal('kills');
       const type = n.scout < 2 ? 'scout' : n.worker < 16 ? 'worker' : war && n.soldier < n.worker*.8 ? 'soldier' : c.lv >= 4 && n.nurse < 4 ? 'nurse' : c.lv >= 6 && n.digger < 3 ? 'digger' : 'worker';
       const calm = g.t-c.lastHit > 8 && n.worker >= 14 && (!war || n.soldier >= Math.min(24, g.t/25));
       const saving = calm && ((pi < 8 && c.digSlot < 0) || (pi >= 3 && UPS.some(u => c.up[u.k] < 2 && c.mat.chit >= upChit(c.up[u.k]))));
@@ -38,13 +38,13 @@ await Promise.all(ps.map(async p => { while (todo.length){ const job = todo.shif
       if (pi >= 5) c.chambers.forEach((ch,i) => { if (ch && ch.done && c.digSlot < 0 && c.food > upgCost(c,ch)+60) upgradeChamber(c,i); });
       if (g.steps % 600 < 60){ const vis = g.foods.filter(f => f.amount > 5 && g.fog[((f.y/FC)|0)*g.FW+((f.x/FC)|0)]).sort((a,q) => Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(q.x-c.x,q.y-c.y)).slice(0,2); tool = 'trail'; for (const f of vis) paint({x:c.x,y:c.y},{x:f.x,y:f.y}); tool = 'pan'; }
       for (const a in ACTS) if (hasAct(c,a) && actReady(c,a) && (a !== 'wall' || c.hp < c.maxHp*.5)) useAct(c,a);
-      const beast = (goal('spider') || goal('bugs')) && g.spiders[0], foe = g.colonies.filter(o => o !== c && o.alive).sort((a,q) => Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(q.x-c.x,q.y-c.y))[0];
+      const beast = (goal('spider') || goal('bugs')) && g.spiders[0], pw = q => nestBugs(q)*INSECTS[q.k].hp*(1+.2*q.T)/(1-bugArm(q.k,q.T)) + Math.hypot(q.x-c.x,q.y-c.y), foe = g.nests.slice().sort((a,q) => pw(a)-pw(q))[0];
       if (g.t-c.lastHit < 5) c.rally = null;
       else if (beast && n.soldier >= 8) c.rally = {x:beast.x,y:beast.y,col:null};
-      else if (foe && n.soldier >= 30) c.rally = {x:foe.x,y:foe.y,col:foe}; else if (n.soldier < 12) c.rally = null;
+      else if (foe && n.soldier >= (c.rally ? 5 : 14+7*(log.rueckzug||0))) c.rally = {x:foe.x,y:foe.y,col:null}; else if (c.rally){ c.rally = null; log.rueckzug = Math.min(4,(log.rueckzug||0)+1); };
     }
     const won = c.alive && g.goalDone.every(Boolean) && (g.goalDone.length > 0);
-    return {erg:won ? 'SIEG' : c.alive ? 'Zeit um' : 'VERLOREN', min:+(g.t/60).toFixed(1), volk:c.ants.length, lv:c.lv, kammern:c.chambers.filter(Boolean).length, dug:c.nest.dug, erde:c.mat.soil|0, chitin:c.mat.chit|0, forschung:Object.values(c.up).reduce((a,q)=>a+q,0), ...log, ziele:g.goalDone.map(q=>q?1:0).join(''), feinde:g.colonies.slice(1).map(o => o.alive ? o.ants.length+'('+o.n.nurse+'/'+o.n.digger+'/'+o.n.honey+')' : 'x').join(' ')};
+    return {erg:won ? 'SIEG' : c.alive ? 'Zeit um' : 'VERLOREN', min:+(g.t/60).toFixed(1), volk:c.ants.length, lv:c.lv, kammern:c.chambers.filter(Boolean).length, dug:c.nest.dug, erde:c.mat.soil|0, chitin:c.mat.chit|0, forschung:Object.values(c.up).reduce((a,q)=>a+q,0), ...log, ziele:g.goalDone.map(q=>q?1:0).join(''), verl:c.st.lost, kills:c.st.kills, nk:g.nestKills, T:insT(), nester:g.nests.map(n => n.k+n.T+':'+nestBugs(n)).join(' ')};
   }, [job,+maxMin]);
   out.push([jobs.indexOf(job), (typeof job === 'number' ? 'L'+(job+1) : job)+' '+Object.entries(r).map(([k,v]) => k+'='+v).join(' ')]);
 } }));

@@ -36,6 +36,8 @@ const CHEATS = [
   ['Karte aufdecken', () => { G.fog.fill(1); G.fogDirty = true; }],
   ['Jahreszeit +1', () => { const t = (Math.floor(G.t/SEASON_LEN)+1)*SEASON_LEN; dbgSkip(t-G.t); }],
   ['+60 s vorspulen', () => dbgSkip(60)],
+  ['Neues Insektennest', () => { const p = nestSpot(Math.random); if (p) addNest(pickInsect(Math.random),p.x,p.y,insT()); }],
+  ['Überfall auslösen', () => { for (const n of G.nests) n.raid = G.t; }],
   ['Spinne rufen', () => { G.nextSpider = G.t; G.spidersOn = true; }],
   ['Laufkäfer rufen', () => { G.nextBeetle = G.t; G.spidersOn = true; }],
   ['Schuh', () => startShoe()],
@@ -92,7 +94,7 @@ function dbgRender(force){
   $('dbgStats').textContent =
     `FPS ${DBG.fps.toFixed(0)}  Sim ${DBG.simMs.toFixed(2)} ms  Bild ${DBG.renMs.toFixed(1)} ms\n`+
     `Zeit ${g.t.toFixed(0)} s  ${season().n}  Nacht ${(nightAmount()*100|0)} %\n`+
-    `Ameisen ${ants}\nFutterstellen ${g.foods.length}  Effekte ${g.fx.length}  Spinnen ${g.spiders.length}\n`+
+    `Ameisen ${ants}\nFutterstellen ${g.foods.length}  Effekte ${g.fx.length}  Spinnen ${g.spiders.length}  Nester ${g.nests.length}  Insekten ${g.bugs.length}  Bedrohung ${insT()}\n`+
     `Seed ${g.opts.seed}  Boden ${g.bgMs||0} ms  Zoom ${cam.z.toFixed(2)}`;
   $('dbgErr').textContent = DBG.errors.length ? DBG.errors.map(e => `[${e.t}s] ${e.where}\n${e.msg}`).join('\n\n') : 'keine';
 }

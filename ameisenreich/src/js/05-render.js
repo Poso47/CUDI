@@ -372,6 +372,7 @@ function render(){
     if (fogOn && !c.isPlayer && !seen(c.x,c.y)) continue;
     drawNest(c, tt);
   }
+  for (const n of g.nests) if (n.x > x0-60 && n.x < x1+60 && n.y > y0-60 && n.y < y1+60 && (!fogOn || seen(n.x,n.y))) drawInsNest(n, tt);
   for (const f of g.foods) if (inView(f.x,f.y)) drawFood(f, tt);
   for (const s of g.spiders) if (s.kind === 'pit' && inView(s.x,s.y) && (!fogOn || seen(s.x,s.y))) drawPit(s, tt);
   if (g.ev && g.ev.k === 'shoe') drawShoe(g.ev, 0);
@@ -422,6 +423,8 @@ function render(){
     if (s.kind === 'pit' || !inView(s.x,s.y) || (fogOn && !seen(s.x,s.y))) continue;
     if (s.kind === 'beetle') drawBeetle(s); else drawSpider(s);
   }
+  for (const b of g.bugs) if (inView(b.x,b.y) && (!fogOn || seen(b.x,b.y))) drawBug(b, tt);
+  for (const n of g.nests) if (inView(n.x,n.y) && (!fogOn || seen(n.x,n.y))) drawInsLabel(n);
   fxDraw(1);
   for (const c of g.colonies){
     if (!c.rally || !c.alive) continue;
@@ -768,6 +771,8 @@ function renderMini(){
     for (let i=0;i<c.ants.length;i+=2){ const a = c.ants[i]; if (!g.demo && !c.isPlayer && !seen(a.x,a.y)) continue; mctx.fillRect(a.x*sx,a.y*sy,1.5,1.5); }
     if (c.alive){ mctx.beginPath(); mctx.arc(c.x*sx,c.y*sy,4.5,0,6.283); mctx.fill(); mctx.strokeStyle = '#120d09'; mctx.lineWidth = 1.5; mctx.stroke(); }
   }
+  mctx.fillStyle = '#ff7a5c'; for (const b of g.bugs) if (g.demo || seen(b.x,b.y)) mctx.fillRect(b.x*sx,b.y*sy,2,2);
+  for (const n of g.nests) if (g.demo || seen(n.x,n.y)){ const x = n.x*sx, y = n.y*sy; mctx.fillStyle = '#e0573f'; mctx.beginPath(); mctx.moveTo(x,y-6); mctx.lineTo(x+6,y+5); mctx.lineTo(x-6,y+5); mctx.closePath(); mctx.fill(); mctx.strokeStyle = '#120d09'; mctx.lineWidth = 1.5; mctx.stroke(); }
   for (const s of g.spiders){ if (!g.demo && !seen(s.x,s.y)) continue; mctx.fillStyle = '#fff'; mctx.fillRect(s.x*sx-2,s.y*sy-2,4,4); }
   if (g.ev && g.ev.k === 'shoe'){ mctx.strokeStyle = '#e0573f'; mctx.lineWidth = 2; mctx.beginPath(); mctx.arc(g.ev.x*sx,g.ev.y*sy,6,0,6.283); mctx.stroke(); }
   if (!g.demo){ if (g.fogDirty) updateFog(); mctx.drawImage(g.fogCv,0,0,mw,mh); }

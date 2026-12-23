@@ -33,7 +33,7 @@
     <div class="overlay" id="menu">
       <div class="card menu">
         <h1>Ameisenreich</h1>
-        <p class="tag">Führe dein Volk vom ersten Krümel bis zur Herrschaft über den Waldboden. Lenke Duftspuren, grabe Kammern, überstehe den Winter und stürze die Königinnen der Rivalen.</p>
+        <p class="tag">Führe dein Volk vom ersten Krümel bis zur Herrschaft über den Waldboden. Lenke Duftspuren, grabe Kammern, überstehe den Winter und zerstöre die Nester wilder Insekten.</p>
         <button class="go cont" id="btnContinue" hidden>Fortsetzen<small id="contInfo"></small></button>
         <div class="seg tabs" id="modeTabs">
           <button data-v="campaign" aria-pressed="true">Kampagne</button>
@@ -50,13 +50,13 @@
         </div>
         <section id="tabHelp" class="help" hidden>
           <h3>Ziel</h3>
-          <p>Führe dein Volk vom ersten Krümel zur Herrschaft: Futter sammeln, Brut aufziehen, Bau ausgraben, forschen – und die Königinnen der Rivalen besiegen. Fällt deine Königin, ist das Spiel verloren.</p>
+          <p>Führe dein Volk vom ersten Krümel zur Herrschaft: Futter sammeln, Brut aufziehen, Bau ausgraben, forschen – und die Nester wilder Insekten zerstören. Fällt deine Königin, ist das Spiel verloren.</p>
           <h3>Steuerung</h3>
           <ul>
             <li><b>Bewegen</b>: Karte ziehen, mit zwei Fingern oder dem Mausrad zoomen, auf die Übersichtskarte tippen.</li>
             <li><b>Spur</b>: Linie vom Bau zum Futter ziehen – Arbeiterinnen folgen dem Duft.</li>
-            <li><b>Verwischen</b>: Spuren löschen, auch die der Gegner. So lenkst du fremde Ameisen in die Irre.</li>
-            <li><b>Fahne</b>: Sammelpunkt für Soldatinnen. Setze sie neben Feinde oder einen fremden Bau.</li>
+            <li><b>Verwischen</b>: Spuren löschen, zum Beispiel wenn sie an einem gefährlichen Nest vorbeiführen.</li>
+            <li><b>Fahne</b>: Sammelpunkt für Soldatinnen. Setze sie auf ein Insektennest, um es anzugreifen.</li>
           </ul>
           <h3>Dein Volk</h3>
           <ul>
@@ -74,6 +74,9 @@
             <li><b>Fähigkeiten</b> (Tasten 4–0) schaltet die Volk-Stufe frei: Duftsturm (3), Brutschub (5), Kriegsruf (8), Späherblick (10), Erntefest (13), Heilpheromon (16), Erdwall (20). Jede wird stärker, je mehr Punkte ihre Kaste hat.</li>
             <li><b>Kammer-Ausbau</b>: Jede Kammer bis Stufe 5. Ab Stufe 3 und 5 gibt es Sonderboni, z. B. Zwillinge in der Brutkammer oder einen Bau, der Angreifer beißt.</li>
           </ul>
+          <h3>Insektenkunde</h3>
+          <p>Wilde Insekten leben in Nestern und vermehren sich langsam. Je höher deine Volk-Stufe, desto stärker wird ihre nächste Brut, und neue Arten tauchen auf. Dicke Panzer schlucken Schaden: <b>Kräftige Kiefer</b> aus der Forschung knacken sie. Gepanzerte Tiere bringen am meisten Chitin.</p>
+          <div id="insHelp"></div>
           <h3>Gefahren</h3>
           <ul>
             <li><b>Wolfsspinne</b>: jagt Ameisen. Erlegt ist sie ein Festmahl.</li>
@@ -92,11 +95,11 @@
           <button class="go" id="btnLevel">Level starten</button>
         </section>
         <section id="tabFree" hidden>
-          <div class="opt"><span>Rivalen</span>
+          <div class="opt"><span>Insektennester</span>
             <div class="seg" id="optDiff">
-              <button data-v="easy" aria-pressed="false">Leicht · 1</button>
-              <button data-v="normal" aria-pressed="true">Normal · 2</button>
-              <button data-v="hard" aria-pressed="false">Schwer · 3</button>
+              <button data-v="easy" aria-pressed="false">Leicht · 3</button>
+              <button data-v="normal" aria-pressed="true">Normal · 5</button>
+              <button data-v="hard" aria-pressed="false">Schwer · 8</button>
             </div>
           </div>
           <div class="opt"><span>Revier</span>

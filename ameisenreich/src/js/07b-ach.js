@@ -9,7 +9,7 @@ const ACH = [
   ['veteran',  'Veteranin ★★',   'Eine Soldatin mit 8 Siegen'],
   ['ausweich', 'Flink wie der Wind', 'Einem Schuh ohne Verluste ausgewichen'],
   ['winter',   'Winterfest',     'Den ersten Winter überstanden'],
-  ['eroberer', 'Eroberin',       'Eine rivale Königin gestürzt'],
+  ['eroberer', 'Eroberin',       'Ein Insektennest zerstört'],
   ['sieg',     'Erster Sieg',    'Ein Spiel oder Level gewonnen'],
   ['herrscher','Herrin des Waldbodens', 'Das letzte Kampagnen-Level geschafft'],
 ];
@@ -33,7 +33,7 @@ function achCheck(){
   if (c.ants.some(a => a.rk >= 2)) achGive('veteran');
   if (g.stat.events > 0) achGive('ausweich');
   if (g.seasons && g.t >= SEASON_LEN*4) achGive('winter');
-  if (g.colonies.some(o => !o.isPlayer && !o.alive)) achGive('eroberer');
+  if (g.nestKills > 0) achGive('eroberer');
 }
 function renderAch(){
   const el = document.getElementById('achList'); if (!el) return;

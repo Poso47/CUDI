@@ -172,6 +172,7 @@ function rpgStep(c,dt){
   if (sp && G.steps % 30 === 0) for (const a of c.ants) if (a.hp < a.maxHp && Math.hypot(a.x-c.x,a.y-c.y) < NEST_R+30) a.hp = Math.min(a.maxHp, a.hp+a.maxHp*.04*sp);
   const gw = perkLv(c,'guard');
   if (gw && G.steps % 15 === 0){
+    for (const b of G.bugs) if (b.hp > 0 && Math.hypot(b.x-c.x,b.y-c.y) < NEST_R+20) hitBug({c, type:'nest'}, b, 9*gw);
     for (const o of G.colonies) if (o !== c) for (const a of o.ants)
       if (!a.dead && Math.abs(a.x-c.x) < NEST_R+16 && Math.abs(a.y-c.y) < NEST_R+16 && Math.hypot(a.x-c.x,a.y-c.y) < NEST_R+16){ hit({c, type:'nest'}, a, 9*gw); }
   }

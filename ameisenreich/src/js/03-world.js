@@ -74,7 +74,7 @@ function drawDecor(x, si, R){
     const px = R()*g.W, py = R()*g.H;
     let q = R()*tot, d = set[0]; for (const e of set){ q -= e[4]; if (q <= 0){ d = e; break; } }
     const sz = (d[2]+R()*(d[3]-d[2]))*1.4, v = (R()*d[1])|0, rot = R()*6.283;
-    if (g.colonies.some(c => Math.hypot(c.x-px,c.y-py) < 72+sz*.5)) continue;
+    if (g.sites.some(c => Math.hypot(c.x-px,c.y-py) < 72+sz*.5)) continue;
     if (g.rocks.some(rk => Math.hypot(rk.x-px,rk.y-py) < rk.r+sz*.3)) continue;
     items.push([py, d[0]+v, px, sz, rot]);
   }
@@ -218,7 +218,7 @@ function drawPools(x, R){
   const g = G, n = Math.round(g.W*g.H/260000);
   for (let i=0;i<n;i++){
     const cx = R()*g.W, cy = R()*g.H, r = 40+R()*70;
-    if (g.colonies.some(c => Math.hypot(c.x-cx,c.y-cy) < 120+r)) continue;
+    if (g.sites.some(c => Math.hypot(c.x-cx,c.y-cy) < 120+r)) continue;
     const pts = []; for (let k=0;k<12;k++){ const a = k/12*6.283; pts.push([Math.cos(a)*r*(.75+R()*.35), Math.sin(a)*r*(.6+R()*.3)]); }
     x.save(); x.translate(cx,cy);
     x.fillStyle = 'rgba(40,70,30,.55)'; poly(x, pts.map(p => [p[0]*1.12,p[1]*1.12]), 0, 0); x.fill();
@@ -234,7 +234,7 @@ function drawLava(x, R){
   const g = G, n = Math.round(g.W*g.H/180000);
   for (let i=0;i<n;i++){
     let px = R()*g.W, py = R()*g.H, a = R()*6.283;
-    if (g.colonies.some(c => Math.hypot(c.x-px,c.y-py) < 140)) continue;
+    if (g.sites.some(c => Math.hypot(c.x-px,c.y-py) < 140)) continue;
     const pts = [[px,py]]; for (let k=0;k<6+R()*6;k++){ a += (R()-.5)*1.2; px += Math.cos(a)*(18+R()*22); py += Math.sin(a)*(18+R()*22); pts.push([px,py]); }
     for (const [w,col] of [[14,'rgba(255,60,10,.18)'],[7,'rgba(255,90,20,.55)'],[3.2,'#ffb02a'],[1.2,'#fff1b0']]){
       x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); pts.forEach((p,k) => k ? x.lineTo(p[0],p[1]) : x.moveTo(p[0],p[1])); x.stroke();

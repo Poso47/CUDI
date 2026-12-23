@@ -129,7 +129,7 @@ function toast(msg,kind){
 const HINTS = {
   pan:'Ziehen bewegt die Karte, zwei Finger oder Mausrad zoomen. Tippe auf die Übersichtskarte, um zu springen.',
   trail:'Zeichne eine Duftspur vom Bau zum Futter. Suchende Arbeiterinnen folgen ihr.',
-  erase:'Wische über Spuren, um sie zu löschen. Das trifft auch die Spuren der Rivalen.',
+  erase:'Wische über Spuren, um sie zu löschen. So lenkst du Ameisen von Gefahren weg.',
   flag:'Tippe, um die Kampffahne zu setzen. Tippe auf deinen Bau, um die Soldatinnen zurückzurufen.',
   under:'Erde antippen oder darüberziehen: abbauen · Bauteil wählen, dann freie Fläche antippen',
 };
@@ -271,14 +271,14 @@ function bindSeg(id,key){
 }
 bindSeg('optDiff','diff'); bindSeg('optSize','size'); bindSeg('optSeasons','seasons'); bindSeg('modeTabs','mode');
 function applyGfx(){ TOON = {}; for (const k in SPR) delete SPR[k]; SPIDER = null; BEETLE = null; underKey = null; resize(); if (G){ for (const c of G.colonies) c.spr = null; G.bgKey = -1; } }
-const GOAL_TXT = {level:g => 'Volk-Stufe '+g.v+' erreichen', gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:() => 'Alle rivalen Königinnen besiegen', survive:() => 'Ein ganzes Jahr überstehen', bugs:g => g.v+' Käfer oder Ameisenlöwen erlegen', kills:g => g.v+' feindliche Ameisen besiegen', stock:g => g.v+' Futter auf Vorrat haben', research:g => g.v+' Forschungsstufen erreichen'};
+const GOAL_TXT = {level:g => 'Volk-Stufe '+g.v+' erreichen', gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:g => (g.v ? g.v+' Insektennester' : 'Alle Insektennester')+' zerstören', survive:() => 'Ein ganzes Jahr überstehen', bugs:g => g.v+' Käfer oder Ameisenlöwen erlegen', kills:g => g.v+' Insekten besiegen', stock:g => g.v+' Futter auf Vorrat haben', research:g => g.v+' Forschungsstufen erreichen'};
 function syncMenu(){
   renderAch();
   for (const [id,key] of [['optDiff','diff'],['optSize','size'],['optSeasons','seasons'],['modeTabs','mode']])
     document.querySelectorAll('#'+id+' button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === settings[key])));
   $('tabCampaign').hidden = settings.mode !== 'campaign';
   $('tabFree').hidden = settings.mode !== 'free';
-  $('tabHelp').hidden = settings.mode !== 'help';
+  $('tabHelp').hidden = settings.mode !== 'help'; if (settings.mode === 'help') renderInsectHelp();
   $('setupBlock').hidden = settings.mode === 'help';
   if (!SPECIES[settings.species]) settings.species = 'rufa';
   if (!QUEENS[settings.queen]) settings.queen = 'fertile';
@@ -298,8 +298,8 @@ function syncMenu(){
   const L = LEVELS[settings.level];
   const LB = BIOMES[L.biome || LEVEL_BIOMES[settings.level]] || BIOMES.forest;
   $('levelBrief').innerHTML = `<h3>${settings.level+1} · ${L.n}</h3><p>${L.story}</p><ul><li>Welt: ${LB.n} – ${LB.d}</li>${L.goals.map(g => '<li>'+GOAL_TXT[g.k](g)+'</li>').join('')}
-    ${L.rivals.length ? '<li>Rivalen: '+L.rivals.map(r => SPECIES[r.sp].n+'n').join(', ')+'</li>' : ''}${L.seasons ? '<li>Mit Jahreszeiten und Winter</li>' : ''}<li>Drei Sterne: Sieg unter ${fmtT(L.par)}, Königin nie unter 50 %</li></ul>`;
-  const best = store.get('ameisenreich.best.'+settings.diff+'.'+settings.size);
+    ${L.nests.length ? '<li>Nester: '+[...new Set(L.nests)].map(k => (L.nests.filter(q => q === k).length > 1 ? L.nests.filter(q => q === k).length+' × ' : '')+INSECTS[k].pl).join(', ')+'</li>' : ''}${L.seasons ? '<li>Mit Jahreszeiten und Winter</li>' : ''}<li>Drei Sterne: Sieg unter ${fmtT(L.par)}, Königin nie unter 50 %</li></ul>`;
+  const best = store.get('ameisenreich.best2.'+settings.diff+'.'+settings.size);
   $('best').textContent = best ? 'Schnellster Sieg mit diesen Regeln: '+fmtT(best) : '';
   const sv = store.get(SAVE_KEY);
   $('btnContinue').hidden = !sv;
@@ -344,15 +344,15 @@ function endGame(won){
       progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length-1, o.level+1));
       store.set(PROG_KEY, progress);
     } else {
-      const k = 'ameisenreich.best.'+o.diff+'.'+o.size, v = store.get(k);
+      const k = 'ameisenreich.best2.'+o.diff+'.'+o.size, v = store.get(k);
       if (!v || g.t < v){ store.set(k, Math.floor(g.t)); record = true; }
     }
   }
   const last = camp && o.level >= LEVELS.length-1;
   $('endTitle').textContent = won ? (camp ? (last ? 'Der Waldboden gehört dir' : 'Level geschafft') : 'Das Revier gehört dir') : 'Deine Königin ist gefallen';
   $('endSub').textContent = won
-    ? (camp ? (last ? 'Du hast die Kampagne abgeschlossen.' : 'Level '+(o.level+2)+' ist freigeschaltet.') : 'Alle rivalen Königinnen sind besiegt'+(record ? '. Neuer Bestwert!' : '.'))
-    : 'Die Rivalen haben deinen Bau eingenommen.';
+    ? (camp ? (last ? 'Du hast die Kampagne abgeschlossen.' : 'Level '+(o.level+2)+' ist freigeschaltet.') : 'Alle geforderten Nester sind zerstört'+(record ? '. Neuer Bestwert!' : '.'))
+    : 'Dein Volk ist untergegangen.';
   $('endStars').innerHTML = won && camp ? '★'.repeat(stars)+'<span>'+'★'.repeat(3-stars)+'</span>' : '';
   const ups = Object.values(c.up).reduce((s,v) => s+v, 0);
   $('endStats').innerHTML = [

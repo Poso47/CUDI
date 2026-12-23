@@ -105,3 +105,9 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 - Gegner züchten Ammen, Gräberinnen, Honigtöpfe; starten ohne geschenkte Kammern; wachsen planbar (`TUNE.aiGrow`), längere Schonzeit.
 - Boden: kein Einmauern mehr durch Stein. Ziel „Ameisen besiegen“ zählt als erfüllt, wenn alle Rivalen tot sind.
 - Level 4, 6, 9, 11, 20 entschärft. Balance-Bot: `node tools/bot.mjs [Level|alle|frei] [Minuten] [Wdh.]`.
+
+### v10: Wilde Insektennester statt gegnerischer Ameisenvölker
+- Auftrag: Gegner sind Insekten mit Nestern, langsame Zucht, stärker mit dem Fortschritt, Verhalten nach Art (Schwarm, Diebe, Flieger, Panzer …), Panzer sichtbar dicker.
+- `04e-insects.js` (Tabelle `INSECTS`, Nester, Verhalten, Bedrohungsstufe `insT`), `05c-insects-draw.js` (Sprites, Nester, Insektenkunde). Regler `insHp/insDmg/insBreed` in F2.
+- Volk gegen Volk bleibt als Grundlage für den späteren Multiplayer: `opts.vs = [{sp,q,lvl}]`. Alte Spielstände: `opts.legacy`, Rivalen werden durch Nester ersetzt.
+- Notbrut verhindert Steckenbleiben ohne Ameisen.

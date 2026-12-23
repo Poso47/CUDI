@@ -68,12 +68,7 @@ function hit(att,e,dmg){
     e.dead = true; att.c.st.kills++; e.c.st.lost++; gainXp(att.c, XP.kill); if (att.c.mat) att.c.mat.chit += .5;
     if (e.carry) dropCrumb(e.x,e.y,e.carry);
     fxDeath(e.x,e.y,e.c.color,e.c.spKey,e.type);
-    if (att.type === 'soldier'){
-      att.k = (att.k||0)+1;
-      const kk = att.k*(1+CA(att.c,'soldier','drill')), rk = kk >= 8 ? 2 : kk >= 3 ? 1 : 0;
-      if (rk > (att.rk||0)){ att.rk = rk; att.maxHp *= 1.25; att.hp = att.maxHp; fxRing(att.x,att.y,'#ffd37a');
-        if (att.c.isPlayer){ G.stat.vets++; if (rk === 2) toast('Eine Soldatin ist jetzt Veteranin ★★ – stärker und zäher.','good'); } }
-    }
+    vetUp(att);
   }
 }
 function hitSpider(att,s,dmg){ s.hp -= dmg*(1+.25*(att.rk||0))*(att.c ? CM(att.c, att.type, 'beast') : 1); s.lastBy = att.c; if (Math.random() < .3) fxHit(s.x,s.y,'#fff1c9'); }
@@ -148,6 +143,7 @@ function step(dt){
     for (const a of c.ants) if (!a.dead) antStep(a,dt);
   }
   for (const s of g.spiders) (s.kind === 'beetle' ? beetleStep : s.kind === 'pit' ? pitStep : spiderStep)(s,dt);
+  insectStep(dt);
   eventsStep(dt); fxStep(dt);
   if (g.steps % 60 === 0) achCheck();
   for (const c of g.colonies) if (c.ants.some(a => a.dead)) c.ants = c.ants.filter(a => !a.dead);
@@ -169,7 +165,7 @@ function step(dt){
   }
   for (const c of g.colonies) if (c.alive && c.hp <= 0) killColony(c);
   if (!g.over){
-    if (g.demo){ if (g.colonies.filter(c => c.alive).length <= 1) newGame({mode:'demo', biome:G.biome}); }
+    if (g.demo){ if (!g.colonies.some(c => c.alive) || g.t > 900) newGame({mode:'demo', biome:G.biome}); }
     else {
       const p = g.colonies[0];
       g.minHp = Math.min(g.minHp, p.hp/p.maxHp);
@@ -186,6 +182,7 @@ function onSeason(){
     g.rain.next = g.t+SEASON_LEN+10;
     if (g.spiders.some(s => s.kind !== 'pit')){ g.spiders = g.spiders.filter(s => s.kind === 'pit'); toast('Spinne und Käfer verkriechen sich für den Winter.'); }
     for (const c of g.colonies) if (c.ai) c.rally = null;
+    insectWinter();
     toast('Der Winter beginnt. Draußen ist es kalt, das Volk zehrt von seinen Vorräten.','rain');
   }
   else if (S.i === 0) toast('Frühling. Die Brut schlüpft schneller, neues Futter wächst.','good');
@@ -203,10 +200,10 @@ function goalInfo(){
       case 'chambers': cur = c.chambers.filter((ch,j) => ch && ch.done && j > 0).length; label = 'Kammern im Bau'; break;
       case 'pop':      cur = c.ants.length; label = 'Ameisen im Volk'; break;
       case 'spider':   cur = g.spiderKills; label = 'Wolfsspinne erlegen'; break;
-      case 'conquer':  tgt = g.colonies.length-1; cur = g.colonies.slice(1).filter(o => !o.alive).length; label = 'Rivalen besiegen'; break;
+      case 'conquer':  tgt = goal.v || Math.max(1,g.nestGoal); cur = Math.min(tgt,g.nestKills); label = 'Insektennester zerstören'; break;
       case 'survive':  cur = g.t; label = 'Ein Jahr überstehen'; time = true; break;
       case 'bugs':     cur = g.bugKills || 0; label = 'Käfer oder Ameisenlöwen erlegen'; break;
-      case 'kills':    cur = g.colonies.length > 1 && g.colonies.slice(1).every(o => !o.alive) ? Math.max(tgt, c.st.kills) : c.st.kills; label = 'Feindliche Ameisen besiegen'; break;
+      case 'kills':    cur = c.st.kills; label = 'Insekten besiegen'; break;
       case 'stock':    cur = Math.floor(c.food); label = 'Vorrat anlegen'; break;
       case 'research': cur = Object.values(c.up).reduce((s,v) => s+v, 0); label = 'Forschungsstufen'; break;
     }
@@ -220,6 +217,9 @@ function colonyStep(c,dt){
   const g = G, S = g.S, n = c.n;
   n.worker = n.soldier = n.scout = n.nurse = n.digger = n.honey = 0;
   for (const a of c.ants) n[a.type]++;
+  if (c.isPlayer && g.steps % 240 === 0 && n.worker < 4 && (!n.worker || (!c.queue.length && c.food < 10))){   // Notbrut: kein Steckenbleiben ohne Arbeiterinnen
+    spawnAnt(c,'worker'); if (g.t-(g.lastRescue ?? -99) > 60){ g.lastRescue = g.t; toast('Notbrut: Die Königin zieht aus eigener Kraft Arbeiterinnen auf.','rain'); }
+  }
   if (c.queue.length){
     c.hatchT += dt;
     if (c.hatchT >= hatchTime(c,c.queue[0]) && c.ants.length < capOf(c)){
@@ -316,7 +316,7 @@ function antStep(a,dt){
     if (a.cd <= 0){
       const e = nearestEnemy(a,9);
       if (e){ hit(a,e,dmg); a.cd = .7; }
-      else { const s = nearSpider(a,14); if (s){ hitSpider(a,s,dmg); a.cd = .7; } }
+      else { const s = nearSpider(a,14), b = s ? null : nearBug(a,7); if (s){ hitSpider(a,s,dmg); a.cd = .7; } else if (b){ hitBug(a,b,dmg); a.cd = .7; } }
     }
     if (a.type === 'worker') workerAI(a); else if (a.type === 'scout') scoutAI(a); else homeAI(a, T.home);
   }
@@ -342,7 +342,7 @@ function homeAI(a,r){
 function workerAI(a){
   const c = a.c;
   if (G.t-c.lastHit < 6 && Math.hypot(c.x-a.x,c.y-a.y) < 160){
-    const e = nearestEnemy(a,60);
+    const e = nearestEnemy(a,60) || nearBug(a,60);
     if (e){ steerTo(a,e.x,e.y,.35); return; }
   }
   if (a.state === 0){
@@ -389,12 +389,24 @@ function soldierAI(a,dmg){
   const e = nearestEnemy(a,70), s = nearSpider(a,80);
   let t = e, td = e ? Math.hypot(e.x-a.x,e.y-a.y) : 1e9;
   if (s){ const sd = Math.hypot(s.x-a.x,s.y-a.y); if (sd < td){ t = s; td = sd; } }
+  const b = nearBug(a, c.rally ? 60 : 85);
+  if (b && Math.hypot(b.x-a.x,b.y-a.y)-b.r < td){
+    steerTo(a,b.x,b.y,.4);
+    if (Math.hypot(b.x-a.x,b.y-a.y) < b.r+9 && a.cd <= 0){ hitBug(a,b,dmg); a.cd = .6; }
+    return;
+  }
   if (t){
     steerTo(a,t.x,t.y,.4);
     if (td < (t === s ? (s.kind === 'pit' ? 24 : s.kind === 'beetle' ? 20 : 16) : 10) && a.cd <= 0){
       if (t === s) hitSpider(a,s,dmg); else hit(a,t,dmg);
       a.cd = .6;
     }
+    return;
+  }
+  const ns = nearNest(a, 70);
+  if (ns){
+    const d = Math.hypot(ns.x-a.x,ns.y-a.y);
+    steerTo(a,ns.x,ns.y,.3); if (d < 34){ wander(a,.6); if (a.cd <= 0){ hitNest(a,ns,dmg); a.cd = .6; } }
     return;
   }
   for (const o of g.colonies){
@@ -510,7 +522,7 @@ function aiThink(c){
   if (c.rally && (n.soldier < 4 || (c.rally.col && !c.rally.col.alive) || g.t-c.lastHit < 3 || S.winter)) c.rally = null;
   if (!c.rally && !S.winter && n.soldier >= c.attackAt && g.t > (g.demo ? 60 : c.grace) && rnd() < .25){
     const others = g.colonies.filter(o => o !== c && o.alive);
-    if (!others.length) return;
+    if (!others.length){ const n = g.nests.slice().sort((p,q) => Math.hypot(p.x-c.x,p.y-c.y)-Math.hypot(q.x-c.x,q.y-c.y))[0]; if (n) c.rally = {x:n.x, y:n.y, col:null}; return; }
     let tgt = others.sort((p,q) => Math.hypot(p.x-c.x,p.y-c.y)-Math.hypot(q.x-c.x,q.y-c.y))[0];
     const pl = others.find(o => o.isPlayer);
     if (pl && rnd() < .55) tgt = pl;
