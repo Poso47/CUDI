@@ -19,6 +19,60 @@ function nestLayout(){
 const tileC = (L,i) => ({x:L.ox+(i%NW+.5)*L.ts, y:L.oy+(((i/NW)|0)+.5)*L.ts});
 function nestPick(sx,sy){ const L = nestLayout(), x = Math.floor((sx-L.ox)/L.ts), y = Math.floor((sy-L.oy)/L.ts); return inNest(x,y) ? {x,y} : null; }
 const vwh = () => ({w:VW, h:VH});
+// Umriss von Feldern als weiche, natürliche Linie. Gegraben wird im Raster, zu sehen ist nur Erde.
+const fNoise = (x,y) => .05*Math.sin(x*2.1+1.3)*Math.cos(y*2.7+.4)+.035*Math.sin(x*5.3+y*4.1);
+function fieldPath(pred, ts, th=.53, noise=1){
+  const S = ts < 16 ? 3 : 4, W1 = NW+2, H1 = NH+2, F = new Float32Array(W1*H1);
+  for (let y=0;y<H1;y++) for (let x=0;x<W1;x++) F[y*W1+x] = pred(x-1,y-1) ? 1 : 0;
+  const w = (NW+1)*S+1, h = (NH+1)*S+1, V = new Float32Array(w*h);   // Proben von Feldmitte -1 bis NW
+  for (let j=0;j<h;j++) for (let i=0;i<w;i++){ const fx = i/S, fy = j/S, x0 = Math.min(W1-2,fx|0), y0 = Math.min(H1-2,fy|0), u = fx-x0, v = fy-y0, k = y0*W1+x0;
+    const val = (F[k]*(1-u)+F[k+1]*u)*(1-v)+(F[k+W1]*(1-u)+F[k+W1+1]*u)*v; V[j*w+i] = val-th+(val > .02 && val < .98 ? noise*fNoise(fx,fy) : 0); }
+  const nx = new Map(), P = new Map(), pt = (i,j,ver) => { const key = 2*(j*w+i)+(ver ? 1 : 0); if (!P.has(key)){ const a = V[j*w+i], b = ver ? V[(j+1)*w+i] : V[j*w+i+1], k = a/(a-b); P.set(key, [((i+(ver ? 0 : k))/S-.5)*ts, ((j+(ver ? k : 0))/S-.5)*ts]); } return key; };
+  for (let j=0;j<h-1;j++) for (let i=0;i<w-1;i++){ const k = j*w+i, m = (V[k] > 0 ? 1 : 0)|(V[k+1] > 0 ? 2 : 0)|(V[k+w+1] > 0 ? 4 : 0)|(V[k+w] > 0 ? 8 : 0); if (!m || m === 15) continue;
+    const T = () => pt(i,j,0), B = () => pt(i,j+1,0), L = () => pt(i,j,1), R = () => pt(i+1,j,1), go = (a,b) => nx.set(a,b);
+    if (m === 1 || m === 5) go(L(),T()); if (m === 14) go(T(),L()); if (m === 2 || m === 10) go(T(),R()); if (m === 13) go(R(),T()); if (m === 4 || m === 5) go(R(),B()); if (m === 11) go(B(),R());
+    if (m === 8 || m === 10) go(B(),L()); if (m === 7) go(L(),B()); if (m === 3) go(L(),R()); if (m === 12) go(R(),L()); if (m === 6) go(T(),B()); if (m === 9) go(B(),T()); }
+  const out = new Path2D();
+  while (nx.size){ const s0 = nx.keys().next().value, l = []; let k = s0; while (nx.has(k)){ l.push(P.get(k)); const q = nx.get(k); nx.delete(k); k = q; }
+    if (l.length < 3) continue; const mid = (a,b) => [(a[0]+b[0])/2,(a[1]+b[1])/2], m0 = mid(l[l.length-1],l[0]); out.moveTo(m0[0],m0[1]); for (let q=0;q<l.length;q++){ const m1 = mid(l[q],l[(q+1)%l.length]); out.quadraticCurveTo(l[q][0],l[q][1],m1[0],m1[1]); } out.closePath(); }
+  return out;
+}
+const pathCache = {};
+function cachedPath(name, arr, val, ts, th, noise){   // nur neu rechnen, wenn sich die Felder geändert haben
+  let h = ts; for (let i=0;i<arr.length;i++) if (arr[i] === val) h = (h*31+i+7)|0; const c = pathCache[name]; if (c && c.h === h) return c.p;
+  const p = h === ts ? null : fieldPath((x,y) => inNest(x,y) && arr[nIdx(x,y)] === val, ts, th, noise); pathCache[name] = {h,p}; return p;
+}
+const EARTH = {forest:[[134,96,62],[70,46,30]], meadow:[[146,104,62],[80,52,30]], desert:[[196,150,92],[128,84,48]], jungle:[[128,78,48],[66,38,26]], swamp:[[98,88,62],[48,44,34]], volcano:[[104,72,64],[48,30,32]], cave:[[98,84,104],[44,38,56]]};
+let earthCv = null, earthKey = '';
+function earthLayer(L, S){   // durchgehende Erde: Schichten, Lehmadern, Kiesel, Felsen
+  const {ts,W,H} = L, t = G.colonies[0].nest.t, key = [ts,DPR,G.opts.seed,G.opts.mode,G.opts.level,G.biome].join(); if (key === earthKey) return earthCv; earthKey = key;
+  const cv2 = document.createElement('canvas'); cv2.width = Math.round(W*DPR); cv2.height = Math.round(H*DPR); const x = cv2.getContext('2d'); x.scale(DPR,DPR);
+  const R = mulberry32((G.opts.seed|0)+5), [A,B] = EARTH[G.biome] || EARTH.forest, mix = (k,f=1,a=1) => 'rgba('+A.map((v,i) => Math.max(0,Math.min(255,(v+(B[i]-v)*k)*f|0))).join(',')+','+a+')';
+  let g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,mix(0)); g.addColorStop(1,mix(1)); x.fillStyle = g; x.fillRect(0,0,W,H);
+  g = x.createLinearGradient(0,0,0,ts*1.5); g.addColorStop(0,'rgba(40,26,14,.6)'); g.addColorStop(1,'rgba(40,26,14,0)'); x.fillStyle = g; x.fillRect(0,0,W,ts*1.5);   // Humus
+  const wave = (y,a,p) => { x.beginPath(); x.moveTo(-4,y); for (let q=0;q<=W+ts;q+=ts) x.lineTo(q, y+Math.sin(q/ts*.42+p)*a+Math.sin(q/ts*.17+p*2)*a*1.4); };
+  for (let k=0;k<7;k++){ const y = H*(k+.6)/7+R()*ts, th = ts*(.7+R()*1.5), p = R()*6; wave(y,ts*.35,p); x.lineTo(W+ts,y+th); for (let q=W+ts;q>=-ts;q-=ts) x.lineTo(q, y+th+Math.sin(q/ts*.38+p+1)*ts*.4); x.closePath(); x.fillStyle = mix((k+.6)/7, k%2 ? 1.13 : .86, .45); x.fill(); }
+  for (let k=0;k<NW*NH*.5;k++){ const px = R()*W, py = R()*H, r = ts*(.3+R()*.8); x.fillStyle = R() < .5 ? 'rgba(255,225,180,.05)' : 'rgba(20,10,4,.07)'; x.beginPath(); x.ellipse(px,py,r*1.5,r*.8,R()*3,0,6.283); x.fill(); }
+  for (let k=0;k<NW*NH*7;k++){ x.fillStyle = R() < .55 ? 'rgba(35,20,10,.4)' : 'rgba(240,210,165,.3)'; x.beginPath(); x.arc(R()*W, R()*H, ts*(.018+R()*.04), 0, 6.283); x.fill(); }
+  // Lehm: weiche Adern
+  [[.3,.22],[.42,.3],[.58,.35]].forEach(([th,a]) => { x.fillStyle = 'rgba(178,92,52,'+a+')'; x.fill(fieldPath((i,j) => inNest(i,j) && t[nIdx(i,j)] === 2, ts, th, 2)); });
+  x.save(); x.clip(fieldPath((i,j) => inNest(i,j) && t[nIdx(i,j)] === 2, ts, .5, 2)); x.strokeStyle = 'rgba(110,46,22,.2)'; x.lineWidth = ts*.05; for (let y=0;y<H;y+=ts*.36){ wave(y,ts*.12,y); x.stroke(); } x.restore();
+  // Kiesel
+  for (let k=0;k<NW*NH*.45;k++){ const px = R()*W, py = R()*H, r = ts*(.05+R()*.09), a = R()*3; x.fillStyle = 'rgba(30,18,10,.5)'; x.beginPath(); x.ellipse(px,py+r*.4,r*1.3,r,a,0,6.283); x.fill(); x.fillStyle = ['#a99a86','#8d7f6e','#c2ab88'][k%3]; x.beginPath(); x.ellipse(px,py,r*1.25,r*.9,a,0,6.283); x.fill(); x.fillStyle = 'rgba(255,250,235,.35)'; x.beginPath(); x.ellipse(px-r*.3,py-r*.3,r*.5,r*.25,a,0,6.283); x.fill(); }
+  // Felsen
+  const rock = fieldPath((i,j) => inNest(i,j) && t[nIdx(i,j)] === 3, ts, .4, 2.2); x.save(); x.translate(0,ts*.09); x.fillStyle = 'rgba(20,12,6,.5)'; x.fill(rock); x.restore();
+  x.fillStyle = '#8b8880'; x.fill(rock); x.save(); x.clip(rock);
+  for (let i=0;i<t.length;i++) if (t[i] === 3){ const px = (i%NW+.5)*ts, py = (((i/NW)|0)+.5)*ts; x.fillStyle = 'rgba(60,58,56,.35)'; x.beginPath(); x.ellipse(px+ts*.2,py+ts*.32,ts*.55,ts*.3,.2,0,6.283); x.fill(); x.fillStyle = 'rgba(225,220,205,.3)'; x.beginPath(); x.ellipse(px-ts*.12,py-ts*.22,ts*.36,ts*.17,-.3,0,6.283); x.fill(); x.strokeStyle = 'rgba(45,42,40,.55)'; x.lineWidth = Math.max(1,ts*.035); x.beginPath(); x.moveTo(px-ts*.35,py+R()*ts*.2); x.lineTo(px,py+(R()-.5)*ts*.3); x.lineTo(px+ts*.3,py+R()*ts*.3); x.stroke(); }
+  x.restore(); x.strokeStyle = '#2a1b10'; x.lineWidth = Math.max(1.2,ts*.055); x.stroke(rock);
+  return earthCv = cv2;
+}
+function markPaths(L, N, tt){   // markierte Erde: weiche Fläche mit laufender Strichlinie
+  [[1,'255,196,77'],[2,'143,200,255']].forEach(([v,col]) => { const p = cachedPath('mk'+v, N.mk, v, L.ts, .46, .6); if (!p) return; ctx.save(); ctx.translate(L.ox,L.oy); ctx.fillStyle = `rgba(${col},.2)`; ctx.fill(p); ctx.setLineDash([L.ts*.22,L.ts*.16]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = `rgb(${col})`; ctx.lineWidth = 2; ctx.stroke(p); ctx.restore(); });
+}
+function gridHint(L){   // feines Raster nur um den Finger, solange gezeichnet wird
+  if (!hoverT || !(rdrag && !rdrag.pan || rtool.k === 'rv')) return; const {ts,ox,oy} = L;
+  for (let y=Math.max(0,hoverT.y-3);y<=Math.min(NH-1,hoverT.y+3);y++) for (let x=Math.max(0,hoverT.x-3);x<=Math.min(NW-1,hoverT.x+3);x++){ const d = Math.max(Math.abs(x-hoverT.x),Math.abs(y-hoverT.y)); ctx.strokeStyle = `rgba(255,240,210,${.3-d*.07})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(ox+x*ts+1.5,oy+y*ts+1.5,ts-3,ts-3,ts*.28); ctx.stroke(); }
+}
 function renderUnderBg(c,S){
   const B = BIOMES[G.biome] || BIOMES.forest, L0 = nestLayout(), rv = !!c.rev, L = rv ? {...L0, ox:L0.fr+12, oy:L0.sky+L0.fr+12} : L0, N = c.nest;
   const VW = rv ? L.W+2*L.fr+24 : vwh().w, VH = rv ? L.H+L.sky+2*L.fr+24 : vwh().h;
@@ -45,34 +99,18 @@ function renderUnderBg(c,S){
   gr = x.createLinearGradient(0, oy-sky, 0, oy); gr.addColorStop(0, skyC[0]); gr.addColorStop(1, skyC[1]);
   x.fillStyle = gr; x.fillRect(ox, oy-sky, W, sky);
   const cx = NW>>1, mx = ox+(cx+.5)*ts;
-  // Rückwand abgebauter Flächen
-  gr = x.createLinearGradient(0,oy,0,oy+H); gr.addColorStop(0,'#3a2717'); gr.addColorStop(1,'#1c120b');
-  x.fillStyle = gr; x.fillRect(ox,oy,W,H);
-  for (let k=0;k<NW*NH*.8;k++){ x.fillStyle = 'rgba(0,0,0,.25)'; x.beginPath(); x.arc(ox+R()*W, oy+R()*H, .6+R()*1.6, 0, 6.283); x.fill(); }
-  const solid = (xx,y) => inNest(xx,y) && t[nIdx(xx,y)] !== 0;
-  // Schatten der Blöcke auf die Rückwand (oben und seitlich)
-  for (let i=0;i<t.length;i++) if (t[i] === 0){ const xx = i%NW, y = (i/NW)|0, px = ox+xx*ts, py = oy+y*ts;
-    if (solid(xx,y-1) || y === 0 && xx !== cx){ const g2 = x.createLinearGradient(0,py,0,py+ts*.5); g2.addColorStop(0,'rgba(0,0,0,.55)'); g2.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle = g2; x.fillRect(px,py,ts,ts*.5); }
-    if (solid(xx-1,y)){ const g2 = x.createLinearGradient(px,0,px+ts*.35,0); g2.addColorStop(0,'rgba(0,0,0,.4)'); g2.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle = g2; x.fillRect(px,py,ts*.35,ts); }
-    if (!solid(xx,y+1) && y < NH-1) continue;
-    x.fillStyle = 'rgba(150,112,76,.35)'; x.fillRect(px, py+ts*.84, ts, ts*.16);   // festgetretener Boden
-  }
-  // Blöcke: Farbe je Art und Tiefe, abgerundete Kanten, Lichtkante oben, Schatten unten, Krümel
-  const COL = {1:[150,108,70], 2:[176,98,58], 3:[138,134,126], 4:[150,108,70], 5:[112,80,52]};
-  const gap = Math.max(1, ts*.06), rr = ts*.2;
-  for (let i=0;i<t.length;i++){ const v = t[i]; if (!v) continue;
-    const xx = i%NW, y = (i/NW)|0, px = ox+xx*ts+gap/2, py = oy+y*ts+gap/2, s2 = ts-gap, Rb = mulberry32(i*13+v), d = y/NH;
-    const j = (Rb()-.5)*16, k = v === 3 ? 1 : 1-d*.32, base = COL[v].map(cc => Math.max(0, Math.min(255, (cc+j)*k|0)));
-    const cs = (f) => 'rgb('+base.map(cc => Math.max(0,Math.min(255,cc*f|0))).join(',')+')';
-    x.fillStyle = cs(.55); x.beginPath(); x.roundRect(px, py+1, s2, s2, rr); x.fill();   // Kontur/Schatten
-    const bg = x.createLinearGradient(0,py,0,py+s2); bg.addColorStop(0, cs(1.12)); bg.addColorStop(1, cs(.86));
-    x.fillStyle = bg; x.beginPath(); x.roundRect(px, py, s2, s2-1, rr); x.fill();
-    x.fillStyle = 'rgba(255,240,210,'+(v === 3 ? .28 : .2)+')'; x.beginPath(); x.roundRect(px+s2*.12, py+s2*.07, s2*.76, s2*.13, s2*.07); x.fill();
-    if (v === 3){ x.strokeStyle = 'rgba(40,38,34,.55)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px+s2*.2, py+s2*(.3+Rb()*.4)); x.lineTo(px+s2*.5, py+s2*(.4+Rb()*.3)); x.lineTo(px+s2*.75, py+s2*(.55+Rb()*.3)); x.stroke(); }
-    else if (v === 2){ x.strokeStyle = 'rgba(120,52,24,.45)'; x.lineWidth = 1.2; for (let q=0;q<2;q++){ const yy = py+s2*(.42+q*.25); x.beginPath(); x.moveTo(px+s2*.1, yy); x.quadraticCurveTo(px+s2*.5, yy+(Rb()-.5)*4, px+s2*.9, yy); x.stroke(); } }
-    else { for (let q=0;q<(v === 5 ? 5 : 3);q++){ x.fillStyle = Rb() < .5 ? 'rgba(60,38,20,.45)' : 'rgba(230,200,160,.3)'; x.beginPath(); x.arc(px+s2*(.18+Rb()*.64), py+s2*(.3+Rb()*.55), (v === 5 ? 1.4 : 1)+Rb()*1.2, 0, 6.283); x.fill(); } }
-  }
-  // Wurzeln laufen über die Blöcke
+  // Durchgehende Erde, darin die Gänge als weiche Höhlen
+  x.drawImage(earthLayer(L,S), ox, oy, W, H);
+  x.save(); x.beginPath(); x.rect(ox,oy-1,W,H+1); x.clip(); x.translate(ox,oy);
+  const filled = cachedPath('fill', t, 5, ts, .4, 1.5); if (filled){ x.fillStyle = 'rgba(50,30,16,.24)'; x.fill(filled); }   // lockerer Dreck, auch Zugeschüttetes
+  const cave = fieldPath((xx,y) => y < 0 ? xx === cx : inNest(xx,y) && t[nIdx(xx,y)] === 0, ts);
+  x.lineJoin = 'round'; x.strokeStyle = 'rgba(25,14,7,.3)'; x.lineWidth = ts*.34; x.stroke(cave); x.strokeStyle = 'rgba(232,190,136,.5)'; x.lineWidth = ts*.16; x.stroke(cave);
+  gr = x.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#4a3220'); gr.addColorStop(1,'#24170e'); x.fillStyle = gr; x.fill(cave);
+  x.save(); x.clip(cave);
+  const Rw = mulberry32(77); for (let k=0;k<NW*NH;k++){ x.fillStyle = k%3 ? 'rgba(0,0,0,.2)' : 'rgba(200,150,100,.12)'; x.beginPath(); x.arc(Rw()*W, Rw()*H, ts*(.03+Rw()*.07), 0, 6.283); x.fill(); }
+  x.translate(0,ts*.1); [[.7,.16],[.45,.2],[.24,.28]].forEach(([w,al]) => { x.strokeStyle = 'rgba(8,4,2,'+al+')'; x.lineWidth = ts*w; x.stroke(cave); }); x.restore();
+  x.strokeStyle = '#1d1008'; x.lineWidth = Math.max(1.4,ts*.07); x.stroke(cave); x.restore();
+  // Wurzeln
   x.lineCap = 'round';
   for (let pass=0; pass<2; pass++){
     x.strokeStyle = pass ? '#9a6a3c' : '#2a170a'; x.lineWidth = ts*(pass ? .14 : .24);
@@ -120,21 +158,13 @@ function renderUnder(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   if (c.rev){ ctx.fillStyle = '#17100b'; ctx.fillRect(0,0,VW,VH); ctx.drawImage(underBg, ox-L.fr-12, oy-sky-L.fr-12, W+2*L.fr+24, H+sky+2*L.fr+24); return revRender(c,L,tt); }
   ctx.drawImage(underBg,0,0,VW,VH);
-  // markierte Erde
-  for (let i=0;i<N.mk.length;i++) if (N.mk[i]){
-    const a = tileC(L,i), ok = reachable(c,i);
-    ctx.fillStyle = ok ? 'rgba(255,196,80,.22)' : 'rgba(255,196,80,.1)'; ctx.fillRect(a.x-ts/2+2, a.y-ts/2+2, ts-4, ts-4);
-    ctx.setLineDash([4,3]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = ok ? '#ffc44d' : 'rgba(255,196,77,.45)'; ctx.lineWidth = 2;
-    ctx.strokeRect(a.x-ts/2+2, a.y-ts/2+2, ts-4, ts-4); ctx.setLineDash([]);
-  }
+  markPaths(L,N,tt); gridHint(L);
   if (N.cur >= 0){   // Grabstelle: der Block wird von der offenen Seite her abgetragen
     const a = tileC(L,N.cur), p = Math.min(1, N.cp/TILE_WORK[N.t[N.cur]]);
     const xi0 = N.cur%NW, yi0 = (N.cur/NW)|0, nb0 = [[-1,0],[1,0],[0,-1],[0,1]].find(([dx,dy]) => tileFree(c,xi0+dx,yi0+dy)) || [0,-1];
     const bx = a.x-ts/2, by = a.y-ts/2, e = ts*p;
     ctx.fillStyle = '#24170e';
-    if (nb0[0] < 0) ctx.fillRect(bx, by, e, ts); else if (nb0[0] > 0) ctx.fillRect(bx+ts-e, by, e, ts); else if (nb0[1] < 0) ctx.fillRect(bx, by, ts, e); else ctx.fillRect(bx, by+ts-e, ts, e);
-    ctx.strokeStyle = 'rgba(20,12,6,.7)'; ctx.lineWidth = 1.2; ctx.beginPath();
-    ctx.moveTo(bx+ts*.2, by+ts*.3); ctx.lineTo(bx+ts*.45, by+ts*.5); ctx.lineTo(bx+ts*.4, by+ts*.8); ctx.moveTo(bx+ts*.45, by+ts*.5); ctx.lineTo(bx+ts*.8, by+ts*.4); ctx.stroke();
+    ctx.beginPath(); ctx.arc(a.x+nb0[0]*ts*.5*(1-p), a.y+nb0[1]*ts*.5*(1-p), ts*(.2+.32*p), 0, 6.283); ctx.fill();
     const nb = nb0;
     const dn = Math.max(1, Math.min(3, 1+(c.n.digger>0)+(c.n.worker>8)));
     for (let k=0;k<dn;k++){
@@ -286,14 +316,8 @@ function tutDraw(L, at){
 function drawChamber(L,p,ch,c,i,tt){
   const {rx,ry} = L, def = CHAMBERS[ch.type];
   const prog = ch.done ? 1 : Math.min(1, ch.prog/def.work);
-  const rr = Math.min(rx,ry)*.3;
-  ctx.fillStyle = 'rgba(176,138,96,.75)'; ctx.beginPath(); ctx.roundRect(p.x-rx-2,p.y-ry-2,rx*2+4,ry*2+4,rr+2); ctx.fill();
-  ctx.save();
-  ctx.beginPath(); ctx.roundRect(p.x-rx,p.y-ry,rx*2,ry*2,rr); ctx.clip();
-  ctx.fillStyle = '#3c2b1d'; ctx.fillRect(p.x-rx,p.y-ry,rx*2,ry*2);
-  ctx.fillStyle = '#150e09'; ctx.fillRect(p.x-rx,p.y-ry,rx*2*prog,ry*2);
-  const fl = ctx.createLinearGradient(0,p.y,0,p.y+ry); fl.addColorStop(0,'rgba(0,0,0,0)'); fl.addColorStop(1,'rgba(120,90,60,.35)');
-  ctx.fillStyle = fl; ctx.fillRect(p.x-rx,p.y,rx*2*prog,ry);
+  ctx.save(); ctx.beginPath(); ctx.roundRect(p.x-rx,p.y-ry,rx*2,ry*2,Math.min(rx,ry)*.7); ctx.clip();
+  if (!ch.done){ ctx.fillStyle = 'rgba(239,166,60,.22)'; ctx.fillRect(p.x-rx,p.y+ry-ry*2*prog,rx*2,ry*2*prog); }
   if (ch.done){
     const R = mulberry32(i*31+7), s = rx/52;
     const lg = ctx.createRadialGradient(p.x,p.y-ry*.3,0,p.x,p.y,rx*1.2); lg.addColorStop(0,'rgba(255,196,120,.22)'); lg.addColorStop(1,'rgba(255,196,120,0)'); ctx.fillStyle = lg; ctx.fillRect(p.x-rx,p.y-ry,rx*2,ry*2);

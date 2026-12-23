@@ -133,3 +133,28 @@ Beim Ausbau:
 ## Offen
 - Spielwährung im Detail, dabei Regeln der App-Stores und Zufallskarten gegen Geld prüfen.
 - Server für Tauschen, Mehrspieler und fälschungssicheren Shop (bisher liegt der Spielstand nur im Gerät).
+
+## Nektar und Waben (v15, durchgerechnet)
+Anker: 100 Nektar kosten geplant 0,99 €, große Mengen sind bis 28 % günstiger (100 / 550 / 1200 / 2600 / 7000 Nektar für 0,99 / 4,99 / 9,99 / 19,99 / 49,99 €).
+
+**Verdienen**
+| Quelle | Nektar |
+|---|---|
+| alle drei Tagesaufgaben fertig (einzeln gibt es nichts) | 20 |
+| jeder siebte volle Tag, Pausen kosten nichts | 60 extra |
+| neuer Rang in der Geschichte | 100 |
+
+Wer jeden Tag alles schafft: 200 je Woche, rund 870 im Monat (Gegenwert etwa 8 €).
+
+**Waben**
+| Wabe | Karten | Nektar | je Karte | erspielt in | Gegenwert |
+|---|---|---|---|---|---|
+| Kleine | 3 | 60 | 20 | 3 Tagen | 0,60 € |
+| Honig | 10 | 180 | 18 | 1 Woche | 1,80 € |
+| Volle | 30, mind. 5 seltene | 480 | 16 | 2,5 Wochen | 4,80 € |
+| Königinnen | 80, mind. 14 seltene, 1 epische | 1120 | 14 | 5,5 Wochen | 11,20 € |
+| Schatz | 200, mind. 36 seltene, 2 epische | 2400 | 12 | 12 Wochen | 24,00 € |
+
+Gegenwert mit dem kleinsten Paket gerechnet. Kartenstufen kosten steigend viele gleiche Karten (gewöhnlich 3, 5, 7, 12, 20, 34, 56, 90 insgesamt), höchstens Rang + 1. Geld ersetzt also die Geschichte nicht.
+
+**Vor echtem Geld zu klären:** Konten und Server, Zahlungsanbieter, Preis in Euro neben jeder Wabe, offene Chancen, Regeln für Minderjährige. Eigener Nachrichtendienst statt der öffentlichen Testdienste (`NETZ` in `07g-duel.js`).

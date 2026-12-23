@@ -63,4 +63,4 @@ Vollbild, Hoch- und Querformat, Verschlüsselungs-Erklärung (`ITSAppUsesNonExem
 Hinweis: Die Schriften kommen von Google Fonts. Ohne Internet nutzt das Spiel die Systemschrift, es bleibt voll spielbar.
 
 ## Shop und Duell
-Nektar, Tagesaufgaben und Waben: `src/js/07f-shop.js`. Duell gegen Freunde: `src/js/07g-duel.js` (Raum des Artefakts oder WebRTC mit Einladungstext).
+Nektar, Tagesaufgaben und Waben: `src/js/07f-shop.js`. Duell gegen Freunde: `src/js/07g-duel.js` (Raum des Artefakts, MQTT oder WebRTC mit Einladungstext). Vor vielen Spielern eigenen MQTT-Dienst in `NETZ` eintragen.

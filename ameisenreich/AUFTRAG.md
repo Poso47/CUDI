@@ -137,3 +137,9 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 - **Duell** (`07g-duel.js`): ab Level 6 geschafft. Jeder rechnet nur sein Nest, Stand wird jede Sekunde absolut gesendet. `DUEL_V` erhöhen, wenn sich das Format ändert. Leitung: Raum des Artefakts (5-stelliger Code) oder WebRTC (Einladungstext). Fremde Daten laufen durch `cleanPeer`.
 - **Fairness:** Karten zählen als Stufe 1, 4 Arten, gleiche Karte, Uhr statt Bildrate, nach 15 Minuten Dürre. Angriffswerte in `TUNE_D`.
 - **Grenzen:** Kein Betrugsschutz ohne Server. WebRTC ohne TURN klappt nicht in jedem Mobilfunknetz.
+
+### v15: Duell weltweit, Wabenladen, Erde ohne Kacheln
+- **Auftrag an mich:** „Duell wie eine normale Runde mit voller Kartenstärke, dazu weltweite Gegnersuche. Shop als eigenes Fenster mit fünf Waben und gerechneter Wirtschaft, Nektar nur für volle Tagesaufgaben. Nest: Raster nur in der Bedienung, zu sehen ist durchgehende Erde.“
+- **Nest:** `fieldPath()` macht aus Feldern weiche Umrisse, `earthLayer()` ist die feste Erdschicht, `cachedPath()` rechnet nur bei Änderungen neu. Raster erscheint nur beim Zeichnen (`gridHint`).
+- **Duell:** Start mit Königin, 3 Ameisen, 60 Futter. Kartenstufe und Rang zählen voll, Stärke reist im Angriff mit (`warF`). `kanal()` ist die gemeinsame Leitung: Artefakt-Raum oder MQTT, sonst Einladungstext. `weltPick()` bildet Paare. Übung: `computerNet()`.
+- **Shop:** `PACK`, `rollPack()`, `LVN` (Karten je Stufe). Rechnung in `PLAN.md`.

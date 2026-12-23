@@ -139,26 +139,32 @@ const rcol = ['#ffd84a','#66d0ff','#ff8f6b','#b6f07a','#e59bff'];
 const spCol = a => rcol[a.c.rev.deck.indexOf(a.sp)] || a.c.color;   // Hinterleib in der Farbe des Reviers
 const cards = Object.assign({c:{lasius:1}, won:0, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile'}, store.get('ameisenreich.karten.v1') || {});
 const saveCards = () => store.set('ameisenreich.karten.v1', cards);
-const cardLv = sp => Math.min(cards.rang+1, 1+Math.floor(((cards.c[sp] || 1)-1)/2));   // je 2 doppelte Karten eine Stufe, höchstens Rang + 1
-const lvInfo = sp => { const n = cards.c[sp] || 0, lv = cardLv(sp), max = lv > cards.rang; return {n, lv, max, noch:1+2*lv-n, p:max ? 1 : Math.max(0,(n-1-2*(lv-1))/2)}; };
-const lvF = sp => G && G.opts && G.opts.mode === 'duel' ? 1 : 1+.12*(cardLv(sp)-1);
-function rollCard(){
+// So viele gleiche Karten braucht eine Art insgesamt für Stufe 1, 2, 3 … je Seltenheit. Höchstens Rang + 1.
+const LVN = [[1,3,5,7,12,20,34,56,90],[1,3,5,7,10,15,22,32,45],[1,2,3,4,5,7,9,12,16],[1,2,3,4,5,6,7,8,10]];
+if (!cards.v2){ for (const k in cards.c) if (NATUR[k]) cards.c[k] = Math.max(cards.c[k], LVN[NATUR[k].r][Math.min(8,cards.rang,Math.floor((cards.c[k]-1)/2))]); cards.v2 = 1; saveCards(); }   // alte Sammlungen behalten ihre Stufe
+const cardLv = sp => { const T = LVN[NATUR[sp].r], n = cards.c[sp] || 1; let l = 1; while (l < T.length && l <= cards.rang && n >= T[l]) l++; return l; };
+const lvInfo = sp => { const T = LVN[NATUR[sp].r], n = cards.c[sp] || 0, lv = cardLv(sp), max = lv > cards.rang || lv >= T.length; return {n, lv, max, noch:max ? 0 : T[lv]-n, p:max ? 1 : Math.max(0,(n-T[lv-1])/(T[lv]-T[lv-1]))}; };
+const lvF = sp => 1+.12*(cardLv(sp)-1);
+function rollR(){   // Seltenheit würfeln, mit Garantie nach langer Pechsträhne
   const x = Math.random(); let r = x < .0015 ? 3 : x < .0105 ? 2 : x < .1805 ? 1 : 0;
   cards.pe++; cards.pl++; if (cards.pl >= 750) r = 3; else if (cards.pe >= 225 && r < 2) r = 2;
-  if (r === 3) cards.pl = 0; if (r === 2) cards.pe = 0;
-  const pool = Object.keys(NATUR).filter(k => NATUR[k].r === r && (!HAUPT.includes(k) || cards.c[k]));   // Hauptkarte nur aus der Prüfung
+  if (r === 3) cards.pl = 0; if (r === 2) cards.pe = 0; return r;
+}
+function rollSp(r, not=[]){
+  const pool = Object.keys(NATUR).filter(k => NATUR[k].r === r && !not.includes(k) && (!HAUPT.includes(k) || cards.c[k]));   // Hauptkarte nur aus der Prüfung
   const own = pool.filter(k => cards.c[k]), neu = pool.filter(k => !cards.c[k]);
   const p = own.length && neu.length ? (Math.random() < .6 ? own : neu) : pool;   // bekannte Karten kommen öfter
   return p[(Math.random()*p.length)|0];
 }
+const rollCard = () => rollSp(rollR());
 const giveCard = k => { const neu = !cards.c[k]; cards.c[k] = (cards.c[k] || 0)+1; return {k, neu}; };
 
 // ---------- Aufbau ----------
 function revStart(c, L, deck){
   c.rev = {deck, task:{}, auto:{}, q:[], brood:[], inv:[], eggT:0, wave:0, waveOk:0, boss:false, mv:1, maxDeep:0};
   for (const sp of deck) c.rev.task[sp] = NATUR[sp].auf.length > 1 && sp === 'lasius' ? 'beide' : NATUR[sp].auf[0];
-  c.nest.rv = new Uint8Array(NW*NH); c.nest.pr = {}; c.food = 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((G.opts.mode === 'duel' ? REV.queenHp*2 : REV.queenHp)*(isQ(c,'armor') ? 1.6 : 1)); c.mat = {soil:4, chit:0};
-  for (const sp in L.ants) if (sp === 'lasius' || deck.includes(sp)) for (let i=0;i<L.ants[sp]+kapOf(G.opts.level);i++) revAnt(c, deck.includes(sp) ? sp : deck.find(s => NATUR[s].auf.includes('sammeln')) || deck[0], ENT0());
+  c.nest.rv = new Uint8Array(NW*NH); c.nest.pr = {}; const duel0 = G.opts.mode === 'duel'; c.food = duel0 ? 60 : 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((duel0 ? REV.queenHp*2*(1+.06*(cards.rang-1)) : REV.queenHp)*(isQ(c,'armor') ? 1.6 : 1)); c.mat = {soil:4, chit:0};
+  for (const sp in L.ants) if (sp === 'lasius' || deck.includes(sp)) for (let i=0;i<L.ants[sp]+(duel0 ? 0 : kapOf(G.opts.level));i++) revAnt(c, deck.includes(sp) ? sp : deck.find(s => NATUR[s].auf.includes('sammeln')) || deck[0], ENT0());
   const g = G, k0 = kapOf(g.opts.level), near = (a,b,w=0) => findFree(rnd, 300, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); if (w && g.foods.some(f => Math.hypot(f.x-c.x,f.y-c.y) < 450 && Math.min(Math.hypot(f.x-x,f.y-y), Math.hypot((f.x+c.x)/2-x,(f.y+c.y)/2-y)) < w)) return false; return d > a && d < b && g.spiders.every(s => Math.hypot(s.x-x,s.y-y) > 130); });
   for (let i=0;i<(L.aphids || 0);i++){ const p = near(240,400); if (p){ makeFood(p.x,p.y,'aphid',90); reveal(p.x,p.y,3); } }
   for (let i=0;i<(L.pits || 0);i++){ const p = near(250,440,70); if (p){ g.spiders.push({kind:'pit', x:p.x, y:p.y, a:0, hp:TUNE.pitHp, maxHp:TUNE.pitHp, cd:0, ph:0, lastBy:null}); reveal(p.x,p.y,2); } }
@@ -364,14 +370,14 @@ function invStep(c,u,dt){
   if (c.nest.t[u.inn.i] !== 0 || c.nest.t[u.inn.j] !== 0) u.inn = {i:ENT0(), j:ENT0(), t:1};
   const thief = I.beh === 'thief' && !u.king, dmg = (u.k === 'spider' ? REV.bossDmg : I.dmg*(1+.14*u.T)*(u.king ? G.cfg.story.king.dmg : 1))*TUNE.insDmg, at = c.ants.filter(a => a.inn && !a.dead && tdist(a.inn.i,u.inn.i) <= 1);
   const wall = at.find(a => a.task === 'wache' || a.task === 'kampf');
-  const bite1 = a => { const f = NATUR[a.sp].fx; a.hp -= dmg*(I.sp ? TUNE_D.dmg : 1)*(f.shield && a.task === 'wache' ? f.shield : 1); a.hitT = G.t; if (f.thorn){ u.hp -= f.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; if (u.at) u.at.k++; dropBrood(c,a); } };
+  const bite1 = a => { const f = NATUR[a.sp].fx; a.hp -= dmg*(I.sp ? TUNE_D.dmg*(u.f || 1) : 1)*(f.shield && a.task === 'wache' ? f.shield : 1); a.hitT = G.t; if (f.thorn){ u.hp -= f.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; if (u.at) u.at.k++; dropBrood(c,a); } };
   const k = I.spd*REV.crawl/REV.tile*dt;
   if (u.cd <= 0 && at.length && !thief){ const t = wall || at[(rnd()*at.length)|0]; if (I.beh === 'spray') at.slice(0,6).forEach(bite1); else bite1(t); u.cd = I.beh === 'spray' ? 2.6 : u.k === 'spider' ? 1 : 1.1; u.hitA = G.t; }
   if (thief){   // Schabe: Futter greifen und wieder hinaus, Wachen versperren ihr den Weg
     if (wall && rnd() < .85) return; const d = u.loot ? flow(c,'ent',[ENT0()]) : qMap(c);
     if (go(u,d,k)){ if (u.loot){ u.gone = true; toast('Eine Schabe entkommt mit '+Math.round(u.loot)+' Futter.','danger'); } else { u.loot = Math.min(c.food,12); c.food -= u.loot; if (!u.loot) u.loot = .1; } } return;
   }
-  if (u.inn.t >= 1 && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ c.hp -= dmg*REV.qbite; if (u.at) u.at.d += dmg*REV.qbite; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
+  if (u.inn.t >= 1 && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ const qd = dmg*(u.f || 1)*REV.qbite; c.hp -= qd; if (u.at) u.at.d += qd; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
   if (wall && u.inn.t >= 1) return;
   const nx = u.inn.t >= 1 ? R.inv.filter(o => o !== u && o.inn.j !== u.inn.i && qMap(c)[o.inn.j] === qMap(c)[u.inn.i]-1).length : 0;
   if (nx >= 2*Math.max(1, nb4(u.inn.i).filter(j => qMap(c)[j] === qMap(c)[u.inn.i]-1).length)) return;   // Engstelle: höchstens zwei Feinde je Feld

@@ -9,24 +9,20 @@ function antPic(sp){   // kleines Bild der Art für Karten
   x.translate(60,60); x.rotate(-Math.PI/2); x.scale(k,k); x.drawImage(fr,-fr.width/2,-fr.height/2); return ANTPIC[sp] = c.toDataURL();
 }
 const rarTag = sp => { const r = RAR[NATUR[sp].r]; return `<span class="rar" style="color:${r.c}">${r.s} ${r.n}</span>`; };
-const spName = sp => SPECIES[sp].n.replace(/([a-zäöüß]{4,})(ameise)/, '$1\u00ad$2').replace('Blattschneider','Blatt\u00adschneider').replace('Schildkröten','Schild\u00adkröten');
+const spName = sp => SPECIES[sp].n.replace(/([a-zäöüß]{4,})(ameise)/, '$1\u00ad$2').replace('Blattschneider','Blatt\u00adschneider').replace('Argentinische','Argenti\u00adnische').replace('Schildkröten','Schild\u00adkröten');
 const taskTxt = sp => NATUR[sp].auf.map(t => TASKS[t].n).join(' · ');
 function pathWord(n){ return n < 0 ? 'zu' : n <= 5 ? 'zu kurz' : n <= 8 ? 'knapp' : n <= 18 ? 'gut' : 'sehr lang'; }
 
 function revRender(c,L,tt){
   const g = G, R = c.rev, N = c.nest, {ts, ox, oy, W, H, sky} = L, run = speed > 0 && !modal;
   // Reviere: eigene Farbe je Art, Name in der Mitte
-  R.deck.forEach((sp,k) => { const id = k+1; let sx = 0, sy = 1e9, n = 0;
-    for (let i=0;i<N.rv.length;i++) if (N.rv[i] === id){ const x = ox+(i%NW)*ts, y = oy+((i/NW)|0)*ts, free = N.t[i] === 0; sx += x+ts/2; sy = Math.min(sy,y); n++;
-      ctx.globalAlpha = free ? .26 : .16; ctx.fillStyle = rcol[k]; ctx.fillRect(x,y,ts,ts); ctx.globalAlpha = free ? .95 : .6; ctx.strokeStyle = rcol[k]; ctx.lineWidth = 2; ctx.beginPath();
-      const same = (j,ok) => ok && N.rv[j] === id;
-      if (!same(i-NW,i>=NW)){ ctx.moveTo(x,y+1); ctx.lineTo(x+ts,y+1); } if (!same(i+NW,i<NW*(NH-1))){ ctx.moveTo(x,y+ts-1); ctx.lineTo(x+ts,y+ts-1); }
-      if (!same(i-1,i%NW>0)){ ctx.moveTo(x+1,y); ctx.lineTo(x+1,y+ts); } if (!same(i+1,i%NW<NW-1)){ ctx.moveTo(x+ts-1,y); ctx.lineTo(x+ts-1,y+ts); } ctx.stroke(); ctx.globalAlpha = 1; }
+  R.deck.forEach((sp,k) => { const id = k+1; let sx = 0, sy = 1e9, n = 0; for (let i=0;i<N.rv.length;i++) if (N.rv[i] === id){ sx += ox+(i%NW+.5)*ts; sy = Math.min(sy, oy+((i/NW)|0)*ts); n++; }
+    const p = n && cachedPath('rv'+id, N.rv, id, ts, .47, .7); if (p){ ctx.save(); ctx.translate(ox,oy); ctx.globalAlpha = .2; ctx.fillStyle = rcol[k]; ctx.fill(p); ctx.globalAlpha = .9; ctx.strokeStyle = rcol[k]; ctx.lineWidth = Math.max(1.6,ts*.07); ctx.stroke(p); ctx.restore(); }
     R['lab'+k] = n ? {x:sx/n, y:sy-10, n} : null; });
   // Markierungen und angegrabene Blöcke
-  for (let i=0;i<N.mk.length;i++){ const m = N.mk[i], a = tileC(L,i), pr = N.pr[i];
-    if (pr && N.t[i]){ const p = Math.min(1,pr/TILE_WORK[N.t[i]]); ctx.fillStyle = '#24170e'; ctx.beginPath(); ctx.arc(a.x,a.y,ts*.5*p,0,6.283); ctx.fill(); }
-    if (!m) continue; ctx.setLineDash([4,3]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = m === 2 ? '#8fc8ff' : '#ffc44d'; ctx.lineWidth = 2; ctx.strokeRect(a.x-ts/2+3,a.y-ts/2+3,ts-6,ts-6); ctx.setLineDash([]); }
+  for (let i=0;i<N.mk.length;i++){ const a = tileC(L,i), pr = N.pr[i];
+    if (pr && N.t[i]){ const p = Math.min(1,pr/TILE_WORK[N.t[i]]); ctx.fillStyle = '#2c1c11'; ctx.beginPath(); ctx.arc(a.x,a.y,ts*.5*p,0,6.283); ctx.fill(); } }
+  markPaths(L,N,tt); gridHint(L);
   c.chambers.forEach((ch,i) => { if (!ch || ch.gx === undefined) return; const r = ROOM[ch.type]; drawChamber({rx:r.w*ts/2-2, ry:r.h*ts/2-2, ts}, {x:ox+(ch.gx+r.w/2)*ts, y:oy+(ch.gy+r.h/2)*ts}, ch, c, i, tt); });
   // Brut: Ei, Larve, Puppe
   R.brood.forEach((b,k) => { let p = b.car && b.car.inn ? null : tileC(L,b.i); if (!p) return; const s = ts/26, dx = ((k*37)%15-7)*s, dy = ((k*53)%11-1)*s, z = SPECIES[b.sp].sz; ctx.strokeStyle = '#4a3820'; ctx.lineWidth = 1;
@@ -197,10 +193,10 @@ function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {
 function revEnd(won){
   const i = G.opts.level, L = STORY[i], first = won && i >= cards.won, got = [], K = KAP[kapOf(i)], nq = first ? Object.keys(RQ).filter(k => RQ[k].ab === i+1) : [], lv0 = {}; for (const k in cards.c) lv0[k] = cardLv(k);
   let nk = 0; if (won){ dayRoll(); misAdd('win',1); saveNek(); }
-  if (first){ nk = lvNektar(i); nektar(nk, 'Level '+(i+1)+': '+L.n); cards.won = i+1; if (L.rang) cards.rang = Math.max(cards.rang,L.rang); if (L.gibt) got.push(giveCard(L.gibt)); if (L.wabe) for (let k=0;k<3;k++) got.push(giveCard(rollCard())); if (cards.deck.length < rvn()) for (const g of got) if (cards.deck.length < rvn() && !cards.deck.includes(g.k)) cards.deck.push(g.k); saveCards(); }
+  if (first){ nk = L.rang > cards.rang ? RANG_N : 0; if (nk) nektar(nk, 'Rang '+L.rang+' erreicht'); cards.won = i+1; if (L.rang) cards.rang = Math.max(cards.rang,L.rang); if (L.gibt) got.push(giveCard(L.gibt)); if (L.wabe) for (let k=0;k<3;k++) got.push(giveCard(rollCard())); if (cards.deck.length < rvn()) for (const g of got) if (cards.deck.length < rvn() && !cards.deck.includes(g.k)) cards.deck.push(g.k); saveCards(); }
   const last = i >= STORY.length-1, c = G.colonies[0]; if (won && last) achGive('herrscher');
   $('endTitle').textContent = won ? (i === K.bis ? 'Kapitel '+(kapOf(i)+1)+' geschafft: '+K.n : 'Level geschafft') : 'Deine Königin ist gefallen';
-  $('endSub').textContent = won ? (first ? (L.rang ? 'Rang '+L.rang+': '+rvn()+' Reviere und Kartenstufe '+(cards.rang+1)+'. ' : '')+'+'+nk+' Nektar. Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
+  $('endSub').textContent = won ? (first ? (L.rang ? 'Rang '+L.rang+': '+rvn()+' Reviere und Kartenstufe '+(cards.rang+1)+'. ' : '')+(nk ? '+'+nk+' Nektar. ' : '')+'Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
   $('endStars').innerHTML = got.map((g,k) => `<span class="won r${NATUR[g.k].r}" style="--rc:${RAR[NATUR[g.k].r].c};animation-delay:${.25+k*.45}s"><img src="${antPic(g.k)}" alt=""><b>${spName(g.k)}</b><small>${RAR[NATUR[g.k].r].s} ${g.neu ? 'Neu!' : cardLv(g.k) > (lv0[g.k] || 1) ? 'Stufe '+cardLv(g.k)+' erreicht!' : lvInfo(g.k).max ? 'höchste Stufe' : 'noch '+lvInfo(g.k).noch+' bis Stufe '+(cardLv(g.k)+1)}</small></span>`).join('')+nq.map(k => `<span class="won qw" style="--rc:${QUEENS[k].c};--qc:${QUEENS[k].c};animation-delay:${.25+got.length*.45}s"><i></i><b>${QUEENS[k].n}</b><small>Neue Königin</small></span>`).join('');
   $('endStats').innerHTML = [['Spielzeit',fmtT(G.t)],['Futter gesammelt',Math.floor(c.st.gathered)],['Ameisen geschlüpft',c.st.born],['Gegner besiegt',c.st.kills],['Eigene Verluste',c.st.lost],['Blöcke gegraben',c.nest.dug]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
   if (won && !last){ $('btnAgain').textContent = STORY[i+1].deck ? 'Nächstes Level' : 'Deck wählen'; endAction = () => { settings.story = i+1; saveSettings(); if (STORY[i+1].deck) beginStory(i+1); else { $('end').hidden = true; showMenu('prep'); } }; }

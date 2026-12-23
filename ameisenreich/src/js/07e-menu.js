@@ -27,7 +27,7 @@ function renderStory(){
   // Start: Neues taucht erst auf, wenn es gebraucht wird
   $('homeSub').textContent = cards.won ? `Kapitel ${kapOf(Math.min(cards.won,STORY.length-1))+1} · ${KAP[kapOf(Math.min(cards.won,STORY.length-1))].n} · Rang ${cards.rang}` : 'Führe dein Volk vom ersten Krümel zur Herrschaft.';
   $('playInfo').textContent = cards.won >= STORY.length ? 'Alle Level geschafft' : `Level ${Math.min(cards.won,STORY.length-1)+1} von ${STORY.length} · ${STORY[Math.min(cards.won,STORY.length-1)].n}`;
-  $('homeNav').innerHTML = (cards.won ? `<button data-go="cards"><img src="${antPic(cards.deck[0] || 'lasius')}" alt=""><b>Karten</b></button>` : '')+(cards.won ? `<button data-go="shop"><i class="comb"></i><b>Shop</b>${misOpen() ? '<em class="pt" aria-label="Aufgabe fertig"></em>' : ''}</button>` : '')+(duelFree() ? '<button data-go="duel"><i class="vs">VS</i><b>Duell</b></button>' : '')+'<button data-go="more"><i class="dots"></i><b>Mehr</b></button>';
+  $('homeNav').innerHTML = (cards.won ? `<button data-go="cards"><img src="${antPic(cards.deck[0] || 'lasius')}" alt=""><b>Karten</b></button>` : '')+(cards.won ? `<button data-go="shop"><i class="comb"></i><b>Shop</b></button>` : '')+(duelFree() ? '<button data-go="duel"><i class="vs">VS</i><b>Duell</b></button>' : '')+'<button data-go="more"><i class="dots"></i><b>Mehr</b></button>';
   // Levelkarte
   const B = BIOMES[K.biome], src = ASSETS[B.tex || 'ground_summer'], pt = j => [9+j*81/(n-1), 50+(j%2 ? -20 : 16)];
   $('mapT').textContent = K.n; $('kapN').textContent = 'Kapitel '+(kn+1); $('kapP').disabled = kn === 0; $('kapX').disabled = kn >= KAP.length-1 || KAP[kn+1].von > cards.won;
