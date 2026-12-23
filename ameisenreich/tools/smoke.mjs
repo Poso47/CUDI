@@ -24,15 +24,17 @@ ok(r.ants > 0, `Volk lebt nach 200 s (${r.ants} Ameisen, ${r.food} Futter)`);
 ok(r.same, 'Speichern → Laden → Speichern identisch');
 ok(r.ev, `Schuh-Ereignis startet (${r.fx} Effekte)`);
 ok(r.ms < 1.5, `Tempo ${r.ms.toFixed(3)} ms je Sim-Schritt`);
+const lvl = Promise.all([0,1,2].map(async m => { const q = await b.newPage({viewport:{width:900,height:600}}); q.on('pageerror', e => errs.push('level: '+e.message)); await q.goto(page); await q.waitForTimeout(600);
+ const r = await q.evaluate(m => STORY.map((L,i) => { if (i%3 !== m) return 0;   // jedes Level der Geschichte startet, läuft und speichert verlustfrei
+  AR.newGame({mode:'story', level:i, species:'lasius', queen:'fertile', deck:L.deck || ['lasius','flavus','rufa'], seed:5}); if (L.boss) G.t = bossT(L)-1; AR.step(300);
+  const ser = () => JSON.stringify({...AR.serialize(), savedAt:0}), a = ser(); AR.newGame(AR.G.opts, JSON.parse(a)); return ser() === a ? 0 : i+1; }).filter(Boolean), m); await q.close(); return r; }));
 await p.evaluate(() => { cam.z = 2; clampCam(); }); await p.waitForTimeout(700);
 await p.screenshot({path: path.join(out,'desktop.png')});
 const ph = await b.newPage({viewport:{width:390,height:844}, deviceScaleFactor:1, isMobile:true, hasTouch:true});
 ph.on('pageerror', e => errs.push('phone: '+e.message));
 await ph.goto(page); await ph.waitForTimeout(1000); await ph.tap('#btnPlay'); await ph.tap('#btnNext'); await ph.waitForTimeout(1500);
 await ph.screenshot({path: path.join(out,'phone.png')});
-const st = await p.evaluate(() => STORY.map((L,i) => {   // jedes Level der Geschichte startet, läuft und speichert verlustfrei
-  AR.newGame({mode:'story', level:i, species:'lasius', queen:'fertile', deck:L.deck || ['lasius','flavus','rufa'], seed:5}); if (L.boss) G.t = bossT(L)-1; AR.step(300);
-  const ser = () => JSON.stringify({...AR.serialize(), savedAt:0}), a = ser(); AR.newGame(AR.G.opts, JSON.parse(a)); return ser() === a ? 0 : i+1; }).filter(Boolean));
+const st = (await lvl).flat();
 ok(!st.length, 'alle Level der Geschichte starten und speichern identisch'+(st.length ? ': nicht '+st : ''));
 const old = await p.evaluate(() => { AR.newGame({mode:'campaign', level:8, species:'rufa', queen:'fertile', seed:3}); AR.step(300); const a = JSON.stringify({...AR.serialize(), savedAt:0}); AR.newGame(JSON.parse(a).opts, JSON.parse(a)); return JSON.stringify({...AR.serialize(), savedAt:0}) === a; });
 ok(old, 'Spielstand der früheren Kampagne lädt noch');

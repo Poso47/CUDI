@@ -9,6 +9,7 @@ function antPic(sp){   // kleines Bild der Art für Karten
   x.translate(60,60); x.rotate(-Math.PI/2); x.scale(k,k); x.drawImage(fr,-fr.width/2,-fr.height/2); return ANTPIC[sp] = c.toDataURL();
 }
 const rarTag = sp => { const r = RAR[NATUR[sp].r]; return `<span class="rar" style="color:${r.c}">${r.s} ${r.n}</span>`; };
+const spName = sp => SPECIES[sp].n.replace(/([a-zäöüß]{4,})(ameise)/, '$1\u00ad$2').replace('Blattschneider','Blatt\u00adschneider').replace('Schildkröten','Schild\u00adkröten');
 const taskTxt = sp => NATUR[sp].auf.map(t => TASKS[t].n).join(' · ');
 function pathWord(n){ return n < 0 ? 'zu' : n <= 5 ? 'zu kurz' : n <= 8 ? 'knapp' : n <= 18 ? 'gut' : 'sehr lang'; }
 
@@ -49,6 +50,7 @@ function revRender(c,L,tt){
   // Eindringlinge
   R.inv.forEach((u,k) => { const p = pos(u), big = u.k === 'spider', off = ((k*29)%7-3)/7*ts*(big ? 0 : .4); if (p.a !== null) u.na = p.a; const x = p.x+off, y = p.y+off*.6;
     if (big){ const s = {x:0,y:0,a:0,ph:u.ph,hp:1,maxHp:1}; ctx.save(); ctx.translate(x,y); ctx.rotate(u.na ?? 1.57); ctx.scale(ts/22,ts/22); drawSpider(s); ctx.restore(); }
+    else if (INV_X[u.k]) underAnt(x,y,u.na ?? 1.57, ts/13*SPECIES[INV_X[u.k].sp].sz, '#ff3b2e', INV_X[u.k].sp, 'soldier');
     else { const fr = insSprite(u.k,u.T,((u.ph|0)%6+6)%6), w = u.king ? ts*2.7 : Math.min(ts*1.9, bugSz(u.k,u.T)*1.68*ts/16), q = w/fr.width; ctx.save(); ctx.translate(x,y); ctx.rotate(u.na ?? 1.57); ctx.scale(q,q); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); }
     if (u.hitT && g.t-u.hitT < .12){ ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.arc(x,y,ts*.4,0,6.283); ctx.fill(); }
     bar(x,y-ts*(big ? 1.1 : .7),ts*(big ? 2 : .9),u.hp/u.maxHp,'#ff6a4a'); });
@@ -111,7 +113,7 @@ function revTut(c){ const l = G.opts.mode === 'story' && RTUT[G.opts.level]; if 
 
 // ---------- Leiste und Anzeige ----------
 function revHud(){
-  const on = !!revOn(); $('app').classList.toggle('rev', on); $('rtut').hidden = true; $('rinfo').hidden = true; $('ralarm').hidden = true; if (!on) return;
+  const on = !!revOn(); $('app').classList.toggle('rev', on); $('app').classList.toggle('duel', duelOn()); $('rtut').hidden = true; $('rinfo').hidden = true; $('ralarm').hidden = true; if (!on) return;
   const c = G.colonies[0], R = c.rev, L = G.cfg.story;
   $('ralarm').hidden = !(R.inv.length && view === 'surface' && !modal); if (R.inv.length) $('ralarm').querySelector('b').textContent = R.inv.length+(R.inv.length > 1 ? ' Feinde' : ' Feind')+' im Nest!';
   $('sPop').textContent = c.ants.length+(revCap(c) ? ' / '+revCap(c) : ''); $('sFood').textContent = Math.floor(c.food)+' / '+revStore(c);
@@ -119,7 +121,7 @@ function revHud(){
   const T = revTut(c); if (T && !modal){ $('rtut').hidden = false; if ($('rtutT').textContent !== T.t) $('rtutT').textContent = T.t; }
   const n = pathLen(c), nx = waveAt(L,R.wave), boss = L.boss && !R.boss ? bossT(L)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
   const alarm = R.inv.length ? R.inv.length+(R.inv.length > 1 ? ' Feinde' : ' Feind')+' im Nest' : boss !== null && boss < nw ? bossN(L)+' in '+fmtT(boss) : nx ? 'Angriff in '+fmtT(Math.max(0,nw)) : '';
-  const h = `<span title="Weg vom Eingang zur Königin">Weg <b class="${n >= 9 && n <= 18 ? 'g' : 'w'}">${n} · ${pathWord(n)}</b></span>${heatOn() ? '<span class="a">Hitze</span>' : ''}${alarm ? `<span class="${R.inv.length ? 'a' : ''}">${alarm}</span>` : ''}`;
+  const h = `<span title="Weg vom Eingang zur Königin">Weg <b class="${n >= 9 && n <= 18 ? 'g' : 'w'}">${n} · ${pathWord(n)}</b></span>${duelOn() ? duelInfo() : ''}${heatOn() ? '<span class="a">Hitze</span>' : ''}${alarm ? `<span class="${R.inv.length ? 'a' : ''}">${alarm}</span>` : ''}`;
   $('rinfo').hidden = false; if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
   revBar(c); if (modal === 'rsheet' && rsheet) revSheet();
 }
@@ -194,11 +196,12 @@ $('rBody').addEventListener('click', e => { const b = e.target.closest('[data-ra
 function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'dig'}; begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; ncam.ts = Math.max(nestFit(), VW < 760 ? 30 : 34); ncam.x = NW/2; ncam.y = VH < 420 ? 3.4 : 6; hoverT = null; revHud(); }
 function revEnd(won){
   const i = G.opts.level, L = STORY[i], first = won && i >= cards.won, got = [], K = KAP[kapOf(i)], nq = first ? Object.keys(RQ).filter(k => RQ[k].ab === i+1) : [], lv0 = {}; for (const k in cards.c) lv0[k] = cardLv(k);
-  if (first){ cards.won = i+1; if (L.rang) cards.rang = Math.max(cards.rang,L.rang); if (L.gibt) got.push(giveCard(L.gibt)); if (L.wabe) for (let k=0;k<3;k++) got.push(giveCard(rollCard())); if (cards.deck.length < rvn()) for (const g of got) if (cards.deck.length < rvn() && !cards.deck.includes(g.k)) cards.deck.push(g.k); saveCards(); }
+  let nk = 0; if (won){ dayRoll(); misAdd('win',1); saveNek(); }
+  if (first){ nk = lvNektar(i); nektar(nk, 'Level '+(i+1)+': '+L.n); cards.won = i+1; if (L.rang) cards.rang = Math.max(cards.rang,L.rang); if (L.gibt) got.push(giveCard(L.gibt)); if (L.wabe) for (let k=0;k<3;k++) got.push(giveCard(rollCard())); if (cards.deck.length < rvn()) for (const g of got) if (cards.deck.length < rvn() && !cards.deck.includes(g.k)) cards.deck.push(g.k); saveCards(); }
   const last = i >= STORY.length-1, c = G.colonies[0]; if (won && last) achGive('herrscher');
   $('endTitle').textContent = won ? (i === K.bis ? 'Kapitel '+(kapOf(i)+1)+' geschafft: '+K.n : 'Level geschafft') : 'Deine Königin ist gefallen';
-  $('endSub').textContent = won ? (first ? (L.rang ? 'Rang '+L.rang+': '+rvn()+' Reviere und Kartenstufe '+(cards.rang+1)+'. ' : '')+'Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
-  $('endStars').innerHTML = got.map((g,k) => `<span class="won r${NATUR[g.k].r}" style="--rc:${RAR[NATUR[g.k].r].c};animation-delay:${.25+k*.45}s"><img src="${antPic(g.k)}" alt=""><b>${SPECIES[g.k].n}</b><small>${RAR[NATUR[g.k].r].s} ${g.neu ? 'Neu!' : cardLv(g.k) > (lv0[g.k] || 1) ? 'Stufe '+cardLv(g.k)+' erreicht!' : lvInfo(g.k).max ? 'höchste Stufe' : 'noch '+lvInfo(g.k).noch+' bis Stufe '+(cardLv(g.k)+1)}</small></span>`).join('')+nq.map(k => `<span class="won qw" style="--rc:${QUEENS[k].c};--qc:${QUEENS[k].c};animation-delay:${.25+got.length*.45}s"><i></i><b>${QUEENS[k].n}</b><small>Neue Königin</small></span>`).join('');
+  $('endSub').textContent = won ? (first ? (L.rang ? 'Rang '+L.rang+': '+rvn()+' Reviere und Kartenstufe '+(cards.rang+1)+'. ' : '')+'+'+nk+' Nektar. Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
+  $('endStars').innerHTML = got.map((g,k) => `<span class="won r${NATUR[g.k].r}" style="--rc:${RAR[NATUR[g.k].r].c};animation-delay:${.25+k*.45}s"><img src="${antPic(g.k)}" alt=""><b>${spName(g.k)}</b><small>${RAR[NATUR[g.k].r].s} ${g.neu ? 'Neu!' : cardLv(g.k) > (lv0[g.k] || 1) ? 'Stufe '+cardLv(g.k)+' erreicht!' : lvInfo(g.k).max ? 'höchste Stufe' : 'noch '+lvInfo(g.k).noch+' bis Stufe '+(cardLv(g.k)+1)}</small></span>`).join('')+nq.map(k => `<span class="won qw" style="--rc:${QUEENS[k].c};--qc:${QUEENS[k].c};animation-delay:${.25+got.length*.45}s"><i></i><b>${QUEENS[k].n}</b><small>Neue Königin</small></span>`).join('');
   $('endStats').innerHTML = [['Spielzeit',fmtT(G.t)],['Futter gesammelt',Math.floor(c.st.gathered)],['Ameisen geschlüpft',c.st.born],['Gegner besiegt',c.st.kills],['Eigene Verluste',c.st.lost],['Blöcke gegraben',c.nest.dug]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
   if (won && !last){ $('btnAgain').textContent = STORY[i+1].deck ? 'Nächstes Level' : 'Deck wählen'; endAction = () => { settings.story = i+1; saveSettings(); if (STORY[i+1].deck) beginStory(i+1); else { $('end').hidden = true; showMenu('prep'); } }; }
   else { $('btnAgain').textContent = 'Nochmal'; endAction = () => beginStory(i); }

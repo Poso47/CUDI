@@ -46,12 +46,20 @@
         <div class="scroll"><p class="foe" id="prepFoe"></p><div class="slots" id="deckNow"></div><p class="warn" id="prepWarn"></p><p class="lbl" id="stripL">Antippen, um eine Art ins Deck zu nehmen</p><div class="strip" id="deckStrip"></div></div>
       </section>
       <section class="pg" data-p="cards" hidden>
-        <header class="ph"><button class="back" data-back>Zurück</button><h2>Karten</h2><span id="cardsH" class="cnt"></span></header>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Karten</h2><span id="cardsH" class="cnt"></span><button class="back" data-go="queen" id="cardsQ">Königin</button></header>
         <div class="two"><div class="scroll"><div class="kgrid" id="cardGrid"></div></div><div class="side" id="cardInfo"></div></div>
       </section>
       <section class="pg" data-p="queen" hidden>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Deine Königin</h2></header>
         <div class="two"><div class="scroll"><div class="kgrid" id="queenGrid"></div></div><div class="side scroll" id="queenInfo"></div></div>
+      </section>
+      <section class="pg" data-p="shop" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Shop</h2><span class="cnt nkb" id="shopN"></span></header>
+        <div class="two"><div class="scroll" id="shopL"></div><div class="side scroll" id="shopR"></div></div>
+      </section>
+      <section class="pg" data-p="duel" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Duell</h2></header>
+        <div class="scroll" id="duelBody"></div>
       </section>
       <section class="pg" data-p="more" hidden>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Mehr</h2></header>
@@ -106,6 +114,11 @@
             <li><b>Hitze und Winter</b>: In Wüste und Vulkanland warten die Sammlerinnen in der Mittagshitze im Nest, nur die Silberameise läuft weiter. Im Winter wächst draußen nichts nach, also vorher Vorräte anlegen.</li>
             <li><b>Angriffe</b>: Feinde laufen durch deine Gänge zur Königin. 9 bis 18 Blöcke Weg sind gut. In Engstellen kommen höchstens zwei Feinde je Block vorwärts. Mit „Zuschütten“ änderst du Wege, ganz einmauern geht nicht.</li>
             <li><b>Im Nest</b>: Auf Erde ziehen markiert, auf freien Flächen ziehen verschiebt, zwei Finger oder Mausrad zoomen.</li>
+          </ul>
+          <h3>Shop und Duell</h3>
+          <ul>
+            <li><b>Nektar</b> ist die Währung im Spiel. Du bekommst ihn für neue Level, Tagesaufgaben und Duelle. Im Shop gibt es dafür Waben mit Zufallskarten und jeden Tag drei Karten im Angebot.</li>
+            <li><b>Duell</b> (nach Kapitel 1): Du und ein Freund startet gleichzeitig auf derselben Karte. Mit „Angreifen“ schickst du Kriegerinnen in sein Nest. Sie laufen 20 Sekunden und dann durch seine Gänge zur Königin. Nach 15 Minuten verlieren beide Königinnen langsam Leben, damit es ein Ende gibt.</li>
           </ul>
           <h3>Ziel im freien Spiel</h3>
           <p>Führe dein Volk vom ersten Krümel zur Herrschaft: Futter sammeln, Brut aufziehen, Bau ausgraben, forschen – und die Nester wilder Insekten zerstören. Fällt deine Königin, ist das Spiel verloren.</p>
@@ -177,6 +190,13 @@
       </div>
     </div>
 
+    <div class="overlay" id="wabe" hidden>
+      <div class="card wb"><h2 id="wbT"></h2><div id="wbGrid"></div><button class="go" id="wbOk"></button></div>
+    </div>
+    <div class="overlay" id="dsheet" hidden>
+      <div class="card sheet" style="max-width:820px"><h2>Angriff</h2><div id="dsBody"></div><button class="go ghost" data-close>Zurück</button></div>
+    </div>
+
     <div id="rtut" hidden><small>Anleitung</small><span id="rtutT"></span></div>
     <button id="ralarm" hidden><b></b><small>Ansehen</small></button>
 <div id="rinfo" hidden></div>
@@ -221,6 +241,7 @@
     </div>
     <div class="group">
       <button class="act" id="btnView" aria-pressed="false"><b>Bau</b><small>Kammern graben</small></button>
+      <button class="act" id="btnDuel"><b>Angreifen</b><small>Freund angreifen</small></button>
       <button class="act" id="btnResearch"><b>Forschung</b><small id="resHint">6 Zweige</small></button>
       <button class="act" id="btnTal"><b>Talente</b><small id="talHint">Stufe 1</small></button>
       <button class="act" id="btnAuto" aria-pressed="false"><b>Auto-Brut</b><small>Arbeiterinnen</small></button>

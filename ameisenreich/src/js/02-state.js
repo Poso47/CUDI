@@ -35,9 +35,9 @@ const settings = Object.assign({diff:'normal', size:'medium', seasons:'on', spec
 
 // ---------- world generation ----------
 function buildConfig(opts){
-  if (opts.mode === 'story'){
-    const L = STORY[opts.level];
-    return {story:L, size:L.size || 'small', nests:L.nests || [], seasons:!!L.seasons, spiders:false, firstSpider:9999, rainEvery:L.rainEvery ?? 170, goals:L.goals, title:'Kapitel '+(kapOf(opts.level)+1)+' · '+(opts.level+1-KAP[kapOf(opts.level)].von)+' · '+L.n, biome:KAP[kapOf(opts.level)].biome};
+  if (opts.mode === 'story' || opts.mode === 'duel'){
+    const L = opts.mode === 'duel' ? DUEL_L : STORY[opts.level];
+    return {story:L, size:L.size || 'small', nests:L.nests || [], seasons:!!L.seasons, spiders:false, firstSpider:9999, rainEvery:L.rainEvery ?? 170, goals:L.goals, title:opts.mode === 'duel' ? 'Duell' : 'Kapitel '+(kapOf(opts.level)+1)+' · '+(opts.level+1-KAP[kapOf(opts.level)].von)+' · '+L.n, biome:KAP[kapOf(opts.level)].biome};
   }
   if (opts.mode === 'campaign'){
     const L = LEVELS[opts.level];
@@ -253,7 +253,7 @@ function restoreState(d){
 const SAVE_VER = 2, SAVE_BAK = SAVE_KEY+'.sicherung', SAVE_BAD = SAVE_KEY+'.defekt';
 const SAVE_UP = {1:d => ({...d, v:2})};   // Version 1 → 2: Reviere kamen dazu, alte Felder unverändert
 function saveGame(){
-  if (!G || G.demo || G.over) return;
+  if (!G || G.demo || G.over || G.opts.mode === 'duel') return;
   store.set(SAVE_KEY, serialize());
 }
 function tryLoad(d){

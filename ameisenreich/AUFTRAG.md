@@ -130,3 +130,10 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 - Kampagnen-Seite entfernt, ihre Ideen stecken in `STORY` (Kapitel 3 bis 7). `LEVELS` enthält nur noch die Regeln für alte Spielstände.
 - Tempo: `REV.pace` (Lauftempo), `REV.wt` (Angriffszeiten), `REV.wn` (Angreiferzahl), `REV.load`. Futter in Ringen: zwei nahe Stellen, eine mittlere, der Rest ab 420; Weg zum ersten Futter ist frei von Steinen.
 - Neue Level-Felder: `heat`, `beetles`, `king` (Anführer mit Nachschub), `seasons`, `nestX`. Notbrut, wenn keine Sammlerin mehr lebt.
+
+### v14: Duell gegen Freunde und Shop
+- **Auftrag an mich:** „Baue Mehrspieler gegen Freunde und den Shop, kostenlos und ohne eigenen Server. Was Geld oder Entscheidungen braucht, offen benennen statt vortäuschen.“
+- **Shop** (`07f-shop.js`): Nektar mit Buch (`nektar(betrag, grund)`, einzige Stelle für Buchungen), Tagesaufgaben, Wabe 100, Große Wabe 300, drei Tagesangebote (nur Arten im Besitz). Ab dem ersten Sieg. Alte Spielstände bekommen Nektar für geschaffte Level nachgezahlt.
+- **Duell** (`07g-duel.js`): ab Level 6 geschafft. Jeder rechnet nur sein Nest, Stand wird jede Sekunde absolut gesendet. `DUEL_V` erhöhen, wenn sich das Format ändert. Leitung: Raum des Artefakts (5-stelliger Code) oder WebRTC (Einladungstext). Fremde Daten laufen durch `cleanPeer`.
+- **Fairness:** Karten zählen als Stufe 1, 4 Arten, gleiche Karte, Uhr statt Bildrate, nach 15 Minuten Dürre. Angriffswerte in `TUNE_D`.
+- **Grenzen:** Kein Betrugsschutz ohne Server. WebRTC ohne TURN klappt nicht in jedem Mobilfunknetz.

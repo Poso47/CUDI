@@ -61,3 +61,6 @@ Bereits eingerichtet: App-Icon (1024 px, ohne Transparenz), Startbildschirm, aus
 Vollbild, Hoch- und Querformat, Verschlüsselungs-Erklärung (`ITSAppUsesNonExemptEncryption = NO`).
 
 Hinweis: Die Schriften kommen von Google Fonts. Ohne Internet nutzt das Spiel die Systemschrift, es bleibt voll spielbar.
+
+## Shop und Duell
+Nektar, Tagesaufgaben und Waben: `src/js/07f-shop.js`. Duell gegen Freunde: `src/js/07g-duel.js` (Raum des Artefakts oder WebRTC mit Einladungstext).

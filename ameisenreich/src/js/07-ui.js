@@ -150,6 +150,7 @@ function setView(v){
   if (G) revHud();
 }
 function setSpeed(s){
+  if (duelOn()) s = 1;   // im Duell läuft die Zeit für beide gleich
   speed = s;
   document.querySelectorAll('#speed button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === s)));
 }
@@ -323,10 +324,10 @@ let endAction = null;
 $('btnAgain').addEventListener('click', () => endAction && endAction());
 $('btnMenu').addEventListener('click', () => { $('end').hidden = true; showMenu(); });
 function showMenu(pg='home'){ $('menu').hidden = false; pgStack = pg === 'prep' ? ['home','map'] : []; goPage(pg,true); closeModal(); setView('surface'); newGame({mode:'demo', biome:settings.biome}); setSpeed(1); syncMenu(); }
-function toMenu(){ saveGame(); showMenu(); }
+function toMenu(){ if (duelOn()) return openSend(); saveGame(); showMenu(); }
 
 function endGame(won){
-  const g = G; g.over = true;
+  if (G.opts.mode === 'duel') return duelEnd(won ? 'win' : 'lose'); const g = G; g.over = true;
   if (won && !g.demo){ achGive('sieg'); }
   store.del(SAVE_KEY); store.del(SAVE_BAK);
   if (g.colonies[0].rev) return revEnd(won);

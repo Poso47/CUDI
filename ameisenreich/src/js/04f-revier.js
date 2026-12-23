@@ -141,7 +141,7 @@ const cards = Object.assign({c:{lasius:1}, won:0, rang:1, pe:0, pl:0, deck:['las
 const saveCards = () => store.set('ameisenreich.karten.v1', cards);
 const cardLv = sp => Math.min(cards.rang+1, 1+Math.floor(((cards.c[sp] || 1)-1)/2));   // je 2 doppelte Karten eine Stufe, höchstens Rang + 1
 const lvInfo = sp => { const n = cards.c[sp] || 0, lv = cardLv(sp), max = lv > cards.rang; return {n, lv, max, noch:1+2*lv-n, p:max ? 1 : Math.max(0,(n-1-2*(lv-1))/2)}; };
-const lvF = sp => 1+.12*(cardLv(sp)-1);
+const lvF = sp => G && G.opts && G.opts.mode === 'duel' ? 1 : 1+.12*(cardLv(sp)-1);
 function rollCard(){
   const x = Math.random(); let r = x < .0015 ? 3 : x < .0105 ? 2 : x < .1805 ? 1 : 0;
   cards.pe++; cards.pl++; if (cards.pl >= 750) r = 3; else if (cards.pe >= 225 && r < 2) r = 2;
@@ -157,7 +157,7 @@ const giveCard = k => { const neu = !cards.c[k]; cards.c[k] = (cards.c[k] || 0)+
 function revStart(c, L, deck){
   c.rev = {deck, task:{}, auto:{}, q:[], brood:[], inv:[], eggT:0, wave:0, waveOk:0, boss:false, mv:1, maxDeep:0};
   for (const sp of deck) c.rev.task[sp] = NATUR[sp].auf.length > 1 && sp === 'lasius' ? 'beide' : NATUR[sp].auf[0];
-  c.nest.rv = new Uint8Array(NW*NH); c.nest.pr = {}; c.food = 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round(REV.queenHp*(isQ(c,'armor') ? 1.6 : 1)); c.mat = {soil:4, chit:0};
+  c.nest.rv = new Uint8Array(NW*NH); c.nest.pr = {}; c.food = 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((G.opts.mode === 'duel' ? REV.queenHp*2 : REV.queenHp)*(isQ(c,'armor') ? 1.6 : 1)); c.mat = {soil:4, chit:0};
   for (const sp in L.ants) if (sp === 'lasius' || deck.includes(sp)) for (let i=0;i<L.ants[sp]+kapOf(G.opts.level);i++) revAnt(c, deck.includes(sp) ? sp : deck.find(s => NATUR[s].auf.includes('sammeln')) || deck[0], ENT0());
   const g = G, k0 = kapOf(g.opts.level), near = (a,b,w=0) => findFree(rnd, 300, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); if (w && g.foods.some(f => Math.hypot(f.x-c.x,f.y-c.y) < 450 && Math.min(Math.hypot(f.x-x,f.y-y), Math.hypot((f.x+c.x)/2-x,(f.y+c.y)/2-y)) < w)) return false; return d > a && d < b && g.spiders.every(s => Math.hypot(s.x-x,s.y-y) > 130); });
   for (let i=0;i<(L.aphids || 0);i++){ const p = near(240,400); if (p){ makeFood(p.x,p.y,'aphid',90); reveal(p.x,p.y,3); } }
@@ -353,7 +353,7 @@ function invHit(c,a,u,dmg){
   if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); }
 }
 function invDead(c,u,a){
-  const I = INSECTS[u.k]; c.st.kills++; const food = (I ? I.food : 60)+u.loot; c.food = Math.min(revStore(c), c.food+food*.6); c.mat.chit += I ? I.chit : 10;
+  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; const food = (I ? I.food : 60)+u.loot; c.food = Math.min(revStore(c), c.food+food*.6); c.mat.chit += I ? I.chit : 10;
   if (a && NATUR[a.sp].fx.prey) c.food = Math.min(revStore(c), c.food+NATUR[a.sp].fx.prey);
   if (u.k === 'spider'){ G.spiderKills++; toast('Die Wolfsspinne ist besiegt!','good'); sfx('thud',.7); }
 }
@@ -364,14 +364,14 @@ function invStep(c,u,dt){
   if (c.nest.t[u.inn.i] !== 0 || c.nest.t[u.inn.j] !== 0) u.inn = {i:ENT0(), j:ENT0(), t:1};
   const thief = I.beh === 'thief' && !u.king, dmg = (u.k === 'spider' ? REV.bossDmg : I.dmg*(1+.14*u.T)*(u.king ? G.cfg.story.king.dmg : 1))*TUNE.insDmg, at = c.ants.filter(a => a.inn && !a.dead && tdist(a.inn.i,u.inn.i) <= 1);
   const wall = at.find(a => a.task === 'wache' || a.task === 'kampf');
-  const bite1 = a => { const f = NATUR[a.sp].fx; a.hp -= dmg*(f.shield && a.task === 'wache' ? f.shield : 1); a.hitT = G.t; if (f.thorn){ u.hp -= f.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; dropBrood(c,a); } };
+  const bite1 = a => { const f = NATUR[a.sp].fx; a.hp -= dmg*(I.sp ? TUNE_D.dmg : 1)*(f.shield && a.task === 'wache' ? f.shield : 1); a.hitT = G.t; if (f.thorn){ u.hp -= f.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; if (u.at) u.at.k++; dropBrood(c,a); } };
   const k = I.spd*REV.crawl/REV.tile*dt;
   if (u.cd <= 0 && at.length && !thief){ const t = wall || at[(rnd()*at.length)|0]; if (I.beh === 'spray') at.slice(0,6).forEach(bite1); else bite1(t); u.cd = I.beh === 'spray' ? 2.6 : u.k === 'spider' ? 1 : 1.1; u.hitA = G.t; }
   if (thief){   // Schabe: Futter greifen und wieder hinaus, Wachen versperren ihr den Weg
     if (wall && rnd() < .85) return; const d = u.loot ? flow(c,'ent',[ENT0()]) : qMap(c);
     if (go(u,d,k)){ if (u.loot){ u.gone = true; toast('Eine Schabe entkommt mit '+Math.round(u.loot)+' Futter.','danger'); } else { u.loot = Math.min(c.food,12); c.food -= u.loot; if (!u.loot) u.loot = .1; } } return;
   }
-  if (u.inn.t >= 1 && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ c.hp -= dmg*REV.qbite; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
+  if (u.inn.t >= 1 && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ c.hp -= dmg*REV.qbite; if (u.at) u.at.d += dmg*REV.qbite; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
   if (wall && u.inn.t >= 1) return;
   const nx = u.inn.t >= 1 ? R.inv.filter(o => o !== u && o.inn.j !== u.inn.i && qMap(c)[o.inn.j] === qMap(c)[u.inn.i]-1).length : 0;
   if (nx >= 2*Math.max(1, nb4(u.inn.i).filter(j => qMap(c)[j] === qMap(c)[u.inn.i]-1).length)) return;   // Engstelle: höchstens zwei Feinde je Feld
@@ -420,7 +420,8 @@ function revColony(c,dt){
   if (L.beetles && g.t >= (R.beetT ?? L.beetles.t) && g.spiders.filter(s => s.kind === 'beetle').length < 2){ R.beetT = g.t+L.beetles.every; const p = edgeSpot(c);
     g.spiders.push({kind:'beetle',x:p.x,y:p.y,a:rnd()*6,hp:TUNE.beetleHp,maxHp:TUNE.beetleHp,cd:0,ph:0,lastBy:null}); reveal(p.x,p.y,3); toast('Ein Laufkäfer plündert deine Futterstellen. Setze die Fahne auf ihn.','danger'); }
   if (heatOn() !== !!R.hot){ R.hot = heatOn(); toast(R.hot ? 'Mittagshitze. Deine Sammlerinnen warten im Nest, nur die Silberameise läuft weiter.' : 'Die Hitze lässt nach. Alle Sammlerinnen gehen wieder hinaus.', R.hot ? 'danger' : 'good'); }
-  if (g.t-c.lastHit > 10) c.hp = Math.min(c.maxHp, c.hp+3*dt);
+  const duel = g.opts.mode === 'duel'; if (g.t-c.lastHit > 10 && !(duel && g.t > DUEL_ENG)) c.hp = Math.min(c.maxHp, c.hp+(duel ? .4 : 3)*dt);
+  if (duel) duelStep(c,dt);
   R.maxDeep = Math.max(R.maxDeep, qDeep(c));
 }
 function edgeSpot(c){ for (let k=0;k<60;k++){ const a = rnd()*6.283, x = c.x+Math.cos(a)*430, y = c.y+Math.sin(a)*430; if (x > 40 && y > 40 && x < G.W-40 && y < G.H-40 && !blockedR(x,y,20)) return {x,y}; } return {x:Math.min(G.W-60,c.x+400), y:c.y}; }
@@ -437,6 +438,7 @@ function revGoal(g,c,goal){
     case 'honig': return [Math.floor(R.honig || 0), 'Honigtau ernten'];
     case 'lion': return [R.lionK ? 1 : 0, 'Riesen-Ameisenlöwen besiegen'];
     case 'boss': return [R.bossK ? 1 : 0, bossN(G.cfg.story)+' besiegen'];
+    case 'duel': return [0, 'Gegnerische Königin besiegen'];
     case 'waves': return [R.waveOk, 'Angriffe überstehen'];
   }
   return null;

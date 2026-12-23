@@ -3,7 +3,8 @@ function frame(t){
   const dt = Math.min(.1, (t-last)/1000); last = t;
   try {
     const t0 = performance.now();
-    if (G && !G.over && !modal && speed > 0){
+    if (duelOn()) duelTick();
+    else if (G && !G.over && !modal && speed > 0){
       acc += dt*speed; let n = 0;
       while (acc >= STEP && n < 10){ step(STEP); acc -= STEP; n++; }
       if (n === 10) acc = 0;

@@ -11,7 +11,7 @@ Stand: Konzept, noch nicht im Spiel. Zahlen sind Startwerte und werden beim Test
 - Vorschläge A bis D angenommen: Kokon, Riesengegner, Kombinationen, leuchtende Nacht.
 - Strategie und Zucht laufen Hand in Hand, keines ist nur Beiwerk.
 - Zucht braucht Regeln: Grenzen beim Kreuzen, Erfolgsquote (seltener und stärker = schwerer), Werte passen sich geregelt an.
-- Später: Shop, danach Mehrspieler gegen Freunde.
+- Shop und Duell gegen Freunde sind gebaut (v14). Offen: Aufladen mit echtem Geld, Belohnung für eingeladene Freunde, Tauschen (brauchen Anbieter, Server und Entscheidung).
 - Spielwährung: mit echtem Geld aufladbar, zusätzlich verdient man sie beim Aufleveln, durch Missionen und Einladen von Freunden. Wird erst ausgearbeitet, wenn das Spiel steht.
 
 ## Fundament (zuerst, alles Weitere baut darauf auf)
