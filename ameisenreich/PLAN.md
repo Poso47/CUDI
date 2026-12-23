@@ -9,7 +9,10 @@ Stand: Konzept, noch nicht im Spiel. Zahlen sind Startwerte und werden beim Test
 - Deutlich mehr Ameisen, Insekten und Unterarten. Seltene Gegner mit seltenerer Beute.
 - Insekten frei züchten und kreuzen, ohne feste Rezepte. Daraus entstehen neue Karten.
 - Vorschläge A bis D angenommen: Kokon, Riesengegner, Kombinationen, leuchtende Nacht.
+- Strategie und Zucht laufen Hand in Hand, keines ist nur Beiwerk.
+- Zucht braucht Regeln: Grenzen beim Kreuzen, Erfolgsquote (seltener und stärker = schwerer), Werte passen sich geregelt an.
 - Später: Shop, danach Mehrspieler gegen Freunde.
+- Spielwährung: mit echtem Geld aufladbar, zusätzlich verdient man sie beim Aufleveln, durch Missionen und Einladen von Freunden. Wird erst ausgearbeitet, wenn das Spiel steht.
 
 ## Fundament (zuerst, alles Weitere baut darauf auf)
 1. **Erbgut für jedes Tier**: 14 Gene, je 2 Anlagen (Mutter, Vater). Auch die festen Arten sind nur ein Erbgut. Ein Zeichner für alle. Prototyp: `tools/zucht/gen-prototyp.js`.
@@ -40,12 +43,32 @@ Pechschutz: episch spätestens nach 75, legendär spätestens nach 250 Siegen.
 ## Zucht
 Eltern wählen → Aufzucht (Futter, Wärme, Duft) → 6 Larven → auslesen und weiterkreuzen → nach 3 Generationen stabile eigene Art mit Name, Karte, Stammbaum und Teilen-Code.
 - Versteckte Anlagen: Horn, Flügel und Dornen zeigen sich erst, wenn beide Eltern sie weitergeben.
-- Fairness: gleiche Punktsumme für alle, Stärke kostet Futter und Tempo, Inzucht schwächt, seltene Gene nur bei seltenen Gegnern.
+- Fairness: Punktebudget je Seltenheit, Stärke kostet Futter, Inzucht schwächt, seltene Gene nur bei seltenen Gegnern.
+
+### Regeln (Prototyp `tools/zucht/regeln-prototyp.js`, Prüfung `node tools/zucht/pruefen.mjs`)
+- **Verwandtschaft**: Hautflügler – Käfer – Wanzen – Schrecken und Schaben – Libellen. Nur gleiche Gruppe oder Nachbar. Mischlinge liegen dazwischen und dienen als Brücke.
+- **Erfolgsquote** gleiche Gruppe / Nachbar: gewöhnlich 95/60 %, selten 62/39 %, episch 32/20 %, legendär 11/7 %. Je Fehlversuch derselben Paarung +5 Punkte. Eltern gehen nie verloren.
+- **Werte**: Leben, Panzer, Biss, Tempo, Sammeln teilen sich ein Budget (100/108/116/125 je Seltenheit). Ein Wert liegt immer zwischen etwa 8 und 36 %.
+- **Abstammungsgrenze**: höchstens eine Seltenheitsstufe über den besten Vorfahren.
+- **Aussehen**: Farben nur von den Eltern, höchstens 2 sichtbare Hauptmerkmale.
+- **Menge**: Zuchtregal mit begrenzten Plätzen, höchstens 2 eigene Arten im Deck, nur stabile Arten werden Karten. Überzählige auswildern bringt Genmaterial.
+
+### Hand in Hand
+Sieg = Zuchtnektar für einen Versuch, Gegner = Gene, eigene Arten = Lücken im Deck füllen. Alle Level bleiben ohne Zucht schaffbar. Zuchtaufträge geben eigene Belohnungen.
 
 ## Reihenfolge
 1. Fundament · 2. Bedienung und Karten · 3. Seltenheit und seltene Gegner · 4. Zuchtkammer · 5. Artenflut, Fähigkeiten, Kombinationen, Nacht · 6. Shop · 7. Freunde
 Nach jedem Schritt: Test, Bot über alle 21 Level, spielbarer Stand.
 
+## Leicht zu vergessen
+- Sicherung des Spielstands (Export), damit gezüchtete Arten nicht verloren gehen.
+- Einführung in die Zucht in kleinen Schritten, erst nach den ersten Leveln.
+- Ziel nach Level 21: endlose Welt mit wechselnden Bedingungen.
+- Filter für eigene Namen, sobald Arten geteilt werden.
+- Ein Zeichenstil für alle: feste Arten und Züchtungen aus demselben Zeichner.
+- Seltenheit auch am Symbol erkennbar, nicht nur an der Farbe.
+- Konter-System (Panzer, Flieger, Schwarm), damit viele Züchtungen sinnvoll sind.
+
 ## Offen
-- Shop nur mit Spielwährung oder auch mit Echtgeld.
+- Spielwährung im Detail, dabei Regeln der App-Stores und Zufallskarten gegen Geld prüfen.
 - Server für Tauschen, Mehrspieler und fälschungssicheren Shop (bisher liegt der Spielstand nur im Gerät).
