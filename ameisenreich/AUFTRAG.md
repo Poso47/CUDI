@@ -189,3 +189,8 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Auftrag:** Zeigen, wie die Legendären aussehen, danach entscheidet der Nutzer über das Go für alle Arten.
 **Ergebnis:** 12 Arten in 6 Bildern (`legendaer.js`, Szenen `leg1` bis `leg6`), noch nicht im Spiel. Aufwerten mit Chitin und die 79 Biome sind bestätigt.
 **Nächster Schritt:** nach dem Go die übrigen Arten zeichnen, dann Etappe 1 einbauen.
+
+## Alle übrigen Arten in 5 Stufen, dann Etappe 1
+**Go vom 24.12.:** „Jaa hast mein Go“ gilt für alle übrigen Arten und danach den Einbau mit dem neuen Nest.
+**Ergebnis:** 61 Tiere in 22 Bildern gezeichnet und geprüft. Zusammen 81 Tiere mit je 5 Stufen.
+**Nächster Schritt:** Etappe 1 ins Spiel bauen.

@@ -131,9 +131,10 @@ Welche Wand und welche Pflanzen zu welcher Art gehören, steht in Abschnitt 4.
 - **Jede Ameise und jedes Insekt hat insgesamt 5 Stufen** ✔ (24.12.).
 - **Je seltener die Art, desto kreativer die Verwandlung** ✔ (24.12.).
 - Dabei gelten alle Biom-Regeln weiter: dezent, höchstens drei kleine Dinge, keine Eier, keine Rohre, nur Gewachsenes, nie nur Farbe oder Licht.
-- So steigert sich die Seltenheit ○: gewöhnlich **wächst** (gleicher Ort, größer und fester), selten **baut um** (neue Bauform), episch **wird lebendig**, legendär **wird zum Naturwunder**. Raum und Tier erzählen dieselbe Verwandlung.
-- Acht Beispiele gezeichnet (24.12.: „jaa die sind gut“ ✔): Feuerameise, Gemeine Wespe · Schildkrötenameise, Hirschkäfer · Wanderameise, Orchideenmantis · Patronenameise, Blaue Rucksacktermite. Szenen `st5a` bis `st5d` in `tools/entwurf-v16/fuenf.js`. Das Go für alle übrigen Arten hängt an den Legendären.
-- **Alle übrigen Legendären** gezeichnet, Ja steht aus ○ (`tools/entwurf-v16/legendaer.js`, Szenen `leg1` bis `leg6`): Tarantulafalke, Nashornschabe, Riesenohrwurm, Riesenweta, Picasso-Wanze, Fühlerkäfer, Teufelsblume, Teuflischer Eisenkäfer, Giraffen-Hirschkäfer, Riesenameise (nur Tier), Glutwespe, Schattenfächer. Die Verwandlungen sind erfunden, von der Natur nur angeregt.
+- So steigert sich die Seltenheit ✔: gewöhnlich **wächst** (gleicher Ort, größer und fester), selten **baut um** (neue Bauform), episch **wird lebendig**, legendär **wird zum Naturwunder**. Raum und Tier erzählen dieselbe Verwandlung.
+- Acht Beispiele gezeichnet (24.12.: „jaa die sind gut“ ✔): Feuerameise, Gemeine Wespe · Schildkrötenameise, Hirschkäfer · Wanderameise, Orchideenmantis · Patronenameise, Blaue Rucksacktermite. Szenen `st5a` bis `st5d` in `tools/entwurf-v16/fuenf.js`. Go für alle übrigen Arten ✔ (24.12.: „Jaa hast mein Go“).
+- **Alle übrigen Legendären** gezeichnet und bestätigt ✔ (`tools/entwurf-v16/legendaer.js`, Szenen `leg1` bis `leg6`): Tarantulafalke, Nashornschabe, Riesenohrwurm, Riesenweta, Picasso-Wanze, Fühlerkäfer, Teufelsblume, Teuflischer Eisenkäfer, Giraffen-Hirschkäfer, Riesenameise (nur Tier), Glutwespe, Schattenfächer. Die Verwandlungen sind erfunden, von der Natur nur angeregt.
+- **Alle übrigen 61 Tiere** gezeichnet nach demselben Prinzip (Go ✔, Rückmeldung zu den Bildern steht aus ○): `arten5.js` Szenen `gew1` bis `gew7`, `arten5b.js` Szenen `sel1` bis `sel5`, `epi1` bis `epi5`, `dra1` bis `dra5`. Damit haben alle 81 Tiere (25 Ameisen, 50 gezähmte, 6 Kreuzungen) 5 Stufen. Noch ohne Stufen: 7 Königinnen und 16 Mutationen, dort erst fragen.
 - Ohne Revier (Sammlerinnen, Gräberinnen, Verteidigerinnen, Königinnen) verändert sich nur das Tier ○. Kreuzungen und Mutierte haben dieselben 5 Stufen, das Merkmal der Mutation wächst mit ○.
 - **Wodurch aufgewertet wird** ✔ (24.12., „jaa gute Idee“): In der Runde wertet Chitin das Revier auf, Raum und Tiere darin verändern sich zusammen. Die Stufe der Karte begrenzt, wie weit das geht. Aus den bis zu 9 Kartenstufen im Spiel werden 5.
 - Sechseckige Platten nie als gleichmäßiges Muster, das gehört den Bienen. Keine Löcher in der Wand. Ketten und Tropfen dürfen nicht wie Eier aussehen.
@@ -418,6 +419,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 24.12. | keine Rohre, nur Natürliches und Pflanzliches | Bienenbiome |
 | 24.12. | Wabenmuster in jedem Bienenbiom | Biom-Rezept |
 | 24.12. | alle fünf Kriegsgründe werden Spielmodi, Duell bleibt | Spielmodi |
+| 24.12. | Go: Legendäre bestätigt, alle übrigen Arten in 5 Stufen zeichnen, danach mit dem neuen Nest einbauen | 5 Stufen |
 | 24.12. | Aufwerten mit Chitin, Kartenstufe begrenzt, 5 statt 9 Kartenstufen. 79 Biome bestätigt, weiche Übergänge auch für die vier ersten Räume | 5 Stufen, Biom-Rezept |
 | 24.12. | 5 Stufen für Biome und Tiere, beide verändern sich beim Aufwerten, je seltener desto kreativer | 5 Stufen |
 | 24.12. | 79 Biome grundsätzlich ja, aber bessere Übergänge und weniger Schnickschnack | Biom-Rezept |

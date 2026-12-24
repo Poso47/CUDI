@@ -101,5 +101,6 @@ Object.assign(T5,{
  dino:['Riesenameise (Verteidigerin, lebt draußen)',3,[['patrouilliert','schwarzer Panzer'],['hält Wache','Greifkiefer'],['steht wie Fels','Steinpanzer'],['trägt Moos','Felsdornen'],['wandernder Berg','Gipfel mit Schnee']]],
  glut:['Glutwespe (Kreuzung)',3,[['verkohltes Papier','Glutstreifen'],['Glut bricht auf','Feuerflügel'],['Flammen steigen','vier Feuerflügel'],['kleine Sonne','Flammendornen'],['Nest wird zur Sonne','Strahlenkranz']]],
  schatten:['Schattenfächer (Kreuzung)',3,[['Nachtlaub','Augenflügel'],['Augen öffnen sich','Augen am Leib'],['Nachtfalter','Blattschleppe'],['das große Auge','Fächer aus Augen'],['Mondfinsternis','trägt die Finsternis']]]});
+window.L5={leer,zug,kurve,wobbel,risse,buendel,koru,wedel,baobab,gross,achat,flamme,aug,rose,ins,kid,dorn,fluegel,schwert,mehr,faecher,horn,nieten,fels,moosd,gipfel,GL};
 [['w4','s4'],['o4','h4'],['z4','b4'],['m4','k4'],['g4','dino'],['glut','schatten']].forEach((p,i)=>window['leg'+(i+1)]=()=>fuenf('Legendaer_'+(i+1),p));
 })();
