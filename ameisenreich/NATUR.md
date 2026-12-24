@@ -19,6 +19,19 @@ Die Wirkung jeder Königin ist eine Spielregel. Der Naturtext dazu ist belegt, a
 - Ameisenlöwe wirft Sand: https://www.colorado.edu/asmagazine/2017/06/02/ingenious-predator-digs-pit-traps
 - Erfunden: Der Trichter des Riesen wächst ohne Ende, und Schnappkieferameisen springen im Spiel sicher aus jeder Falle.
 
+## Bienenvolk (Entwurf v17)
+Deutsche Namen „Räuberbiene“, „Kriegerbiene“, „Geierbiene“, „Nachtbiene“, „Beißbiene“ und „Zuckerbeutelbiene“ sind frei übersetzt.
+- Streit um Honigtau: https://en.wikipedia.org/wiki/Honeydew_(secretion) , https://antwiki.org/wiki/Honeydew_Gatherers · Bienen fächeln Ameisen weg: https://www.scientificamerican.com/article/honeybees-defend-their-hive-by-slapping-invading-ants/
+- Schwänzeltanz: https://content.ces.ncsu.edu/honey-bee-dance-language · Bauketten, Zweck ungeklärt: https://honeybeesuite.com/festooning-bees-lacework-between-the-frames/
+- Zuckerbeutelbiene (Tetragonula carbonaria), Spiralwabe, umhüllt Käfer: https://doc.rero.ch/record/321423 · Kriegerbiene (T. hockingsi) übernimmt Stöcke, keine Spirale: https://en.wikipedia.org/wiki/Tetragonula_hockingsi , https://www.csiro.au/en/news/all/articles/2015/september/a-game-of-hives-native-bees-at-war
+- Afrikanisierte Honigbiene: https://ask.ifas.ufl.edu/publication/IN784 · Kap-Honigbiene: https://pmc.ncbi.nlm.nih.gov/articles/PMC5967312 · Riesenhonigbiene, Welle: https://pmc.ncbi.nlm.nih.gov/articles/PMC2528003 · Klippenhonigbiene: https://ask.ifas.ufl.edu/publication/IN1348
+- Räuberbiene: https://en.wikipedia.org/wiki/Lestrimelitta_limao · Geierbiene: https://en.wikipedia.org/wiki/Trigona_hypogea · Nachtbiene: https://en.wikipedia.org/wiki/Megalopta_genalis · Prachtbiene: https://en.wikipedia.org/wiki/Euglossini
+- Neon-Kuckucksbiene: https://en.wikipedia.org/wiki/Thyreus_nitidulus · Blaue Holzbiene: https://en.wikipedia.org/wiki/Xylocopa_violacea · Blattschneiderbiene: https://ask.ifas.ufl.edu/publication/IN619 · Hosenbiene: https://en.wikipedia.org/wiki/Dasypoda_hirtipes
+- Schneckenhausbiene: https://en.wikipedia.org/wiki/Osmia_bicolor · Seidenbiene: https://pmc.ncbi.nlm.nih.gov/articles/PMC6388046/ · Wallace-Riesenbiene: https://en.wikipedia.org/wiki/Megachile_pluto · Riesenhummel: https://www.guinnessworldrecords.com/world-records/341605-largest-bumblebee-species · Hummeln in Mauselöchern: https://pmc.ncbi.nlm.nih.gov/articles/PMC7029100 · Zwergbiene (Perdita minima): https://www.guinnessworldrecords.com/world-records/90329-smallest-bee
+- Verteidigerinnen: Wollbiene https://uwm.edu/field-station/bug-of-the-week/european-woolcarder-bee/ · Jataí https://pmc.ncbi.nlm.nih.gov/articles/PMC3268333/ · Zwerghonigbiene, Harzringe https://www.apidologie.org/10.1051/apido:2005036 · Östliche Honigbiene, Hitzeball https://pmc.ncbi.nlm.nih.gov/articles/PMC8229339 · Beißbiene (Trigona hyalinata) https://pmc.ncbi.nlm.nih.gov/articles/PMC4293493
+- Gegner: Bienenwolf https://en.wikipedia.org/wiki/European_beewolf · Totenkopfschwärmer https://en.wikipedia.org/wiki/Acherontia_atropos · Beutenkäfer https://clemson.edu/extension/beekeepers/fact-sheets-publications/small-hive-beetle.html · Wachsmotte https://ask.ifas.ufl.edu/AA141 · Hornisse vor dem Flugloch https://www.mpi.govt.nz/dmsdocument/70939/direct
+- Stich gegen Insekten kostet Honigbienen auch in echt nicht das Leben: https://www.discoverwildlife.com/animal-facts/insects-invertebrates/why-do-bees-die-after-it-stings-you · Spielregel, nicht Natur: Viele der 20 Arten leben in echt allein und nicht in einem Volk. Wirkung der Königinnen, Nachtsammeln und Kreuzungen sind erfunden.
+
 ## Quellen
 - Allgemein, Wegameise: https://en.wikipedia.org/wiki/Black_garden_ant · Wiesenameise: https://en.wikipedia.org/wiki/Yellow_meadow_ant
 - Waldameise: https://en.wikipedia.org/wiki/Formica_rufa · Blattschneider: https://en.wikipedia.org/wiki/Leafcutter_ant

@@ -9,3 +9,5 @@
 - Naturangaben im Spiel nur mit Quelle in `NATUR.md`. Jede Art macht nur ihre eigenen Aufgaben (`NATUR[..].auf`).
 - **Immer alle Tiere mitdenken.** Vor jeder Skizze, jedem Vorschlag und jedem Umbau die Prüfliste „Jedes Tier in jedem System“ in `PLAN.md` durchgehen: reine Ameisen, Verteidigerinnen, gezähmte Insekten, Kreuzungen, Mutationen und Gegner, jeweils in Raum, Platz, Aufgabe, Brut, Nahrung, Deck, Duell, Laden, Anzeige und Freischaltung. Nichts fest auf eine Artenliste bauen, sondern aus dem Erbgut ableiten.
 - **Muss bei allen laufen.** Das Spiel wird veröffentlicht. Vor jeder Aktualisierung `node tools/smoke.mjs` und `node tools/geraete-test.mjs` (alte Browser, gesperrter Speicher, kaputte Stände, zwei Fenster, 11 Bildschirmgrößen), bei Änderungen am Duell auch `node tools/suche-test.mjs`. Neue Browserfunktionen nur mit Ersatz in `00-compat.js`.
+- **Immer zuerst Skizzen, dann bauen.** Neue Inhalte und Ansichten erst als Bild zeigen, gebaut wird nach dem Ja des Nutzers.
+- **Drei Völker.** Ameise, Biene, Spinne in gleicher Größe (Tabelle v17 in `PLAN.md`). Jede neue Idee für alle drei durchdenken, Volk ist im Code nur Daten.

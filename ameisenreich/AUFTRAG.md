@@ -143,3 +143,7 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 - **Nest:** `fieldPath()` macht aus Feldern weiche Umrisse, `earthLayer()` ist die feste Erdschicht, `cachedPath()` rechnet nur bei Änderungen neu. Raster erscheint nur beim Zeichnen (`gridHint`).
 - **Duell:** Start mit Königin, 3 Ameisen, 60 Futter. Kartenstufe und Rang zählen voll, Stärke reist im Angriff mit (`warF`). `kanal()` ist die gemeinsame Leitung: Artefakt-Raum oder MQTT, sonst Einladungstext. `weltPick()` bildet Paare. Übung: `computerNet()`.
 - **Shop:** `PACK`, `rollPack()`, `LVN` (Karten je Stufe). Rechnung in `PLAN.md`.
+
+### v17: Drei Völker (Entwurf)
+- **Auftrag an mich:** „Mach alles, was es für Ameisen gibt, in gleicher Größe für Bienen, mit eigener Spielweise und einem logischen Kriegsgrund. Erst Skizzen. Danach dasselbe für Spinnen.“
+- **Stand:** 11 Bienen-Skizzen (`B1` bis `B11`), im Spiel nichts geändert. Zeichnen: `cd tools/entwurf-v16; O=<Ordner> F=volkswahl,bienenstock,bauenB,bienen20,bienenVK,familien,geschichte,duellB,kreuzB,revierB,mutB node zeichnen.mjs`

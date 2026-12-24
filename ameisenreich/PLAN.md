@@ -189,7 +189,35 @@ Offen fürs Bauen: `NATUR`, `SPECIES`, `INSECTS` und Zuchttiere auf ein gemeinsa
 - **10 zähmbare Familien × 5 Arten** (2 gewöhnlich, 1 selten, 1 episch, 1 legendär), Insektenbuch mit Belohnung je volle Familie.
 - **16 Mutationen**, je 4 pro Stufe. Vorschlag je Zucht: 8 % gewöhnlich, 2,5 % selten, 0,6 % episch, 0,1 % legendär, die Chance steigt mit jeder Zucht ohne Mutation.
 
-### Vor der Veröffentlichung (muss bei allen gleich laufen)
+## v17 (Entwurf, noch nicht im Spiel): Drei Völker, 1. Ameise 2. Biene 3. Spinne
+Beim ersten Start wählt man ein Volk. Jedes Volk ist gleich groß, spielt sich aber anders. Völker kämpfen gegeneinander und können befreundet sein. Reihenfolge: Ameise, Biene, Spinne, jedes Mal erst Skizzen. Intro kommt später. Zeichner: `biene.js`, `stock.js` in `tools/entwurf-v16/`.
+
+| Bereich | Ameise | Biene (Entwurf) | Spinne |
+|---|---|---|---|
+| Zuhause | Erde, Raster aus Blöcken | hohler Baum, Raster aus Sechsecken | offen |
+| Platz schaffen | graben (Schaufel) | Waben bauen (Wabensymbol), dann Hammer | offen |
+| Steuern | Königinnenduft, 3 Tropfen | Schwänzeltanz: Pfeil ziehen, Richtung und Länge = Ziel | offen |
+| Bauen und brüten | Futter | Honig (nicht „Nektar“, so heißt schon die Ladenwährung) | offen |
+| Verbessern | Chitin | Propolis | offen |
+| Ab Level gemeinsam | Blütenduft, Erbgut, Nektar | gleich | gleich |
+| Arten | 20 | 20 (9 gewöhnlich, 7 selten, 3 episch, 1 legendär) | 20 |
+| Kämpferinnen mit Revier | 11 | 11 (Zwergbiene, Zuckerbeutelbiene je 4 pro Wabe; Neon, Afrikanische, Räuber, Krieger, Kap je 2; Holzbiene, Riesenhonigbiene, Riesenhummel je 1; Wallace 1 auf 2) | 11 |
+| Verteidigerinnen | 5 | 5 (Garten-Wollbiene, Jataí, Zwerghonigbiene, Östliche Honigbiene, Beißbiene) | 5 |
+| Königinnen | 7 | 7 (Honig, Hummel, Klippen, Kap, Schimmer, Harz, Nacht) | 7 |
+| Zähmbar | 10 Familien × 5 | 10 Familien × 5, je 1 gezeichnet, 40 offen | 10 × 5 |
+| Mutationen | 16 | dieselben 16, „Flügel“ wird zu „Schmetterlingsflügel“ | 16 |
+| Kreuzungen | frei nach Gruppen | gleiche Regeln | gleich |
+| Level, Karten, Laden, Duell | 50, 4 bis 10, 5 Waben, 5 oder 10 | gleich | gleich |
+
+- **Kriegsgrund:** Eine alte Linde. Unten wohnen Ameisen, oben Bienen, beide holen Honigtau von Blattläusen. Plötzlich sind beide Lager leer, jede Seite verdächtigt die andere. In Wahrheit stiehlt die Spinne von beiden. Das kommt erst spät heraus und führt das dritte Volk ein.
+- **Freundschaft:** Geschenke, gemeinsam gegen Bosse (Riesenhornisse), Freundschaftskreuzung Ameise × Biene nur zu zweit (beide Hautflügler, passt zu den Zuchtgruppen).
+- **Fliegen ist kein Freifahrtschein:** Im fremden Nest müssen Bienen laufen, wie alle anderen. Ameisen klettern am Stamm zum Flugloch, Propolisringe halten sie auf.
+- **Duellsuche** trennt nur nach 5 oder 10 Karten, nie nach Volk, sonst fehlen Gegner.
+- **Zweites Volk** später im selben Konto startbar: eigener Fortschritt, Nektar gemeinsam. Niemand bereut die erste Wahl.
+- **Wort „Volk“** statt „Insekt“, denn Spinnen sind Spinnentiere. „Ameisenreich“ passt als Name dann nicht mehr. Vorschlag „Wurzel & Krone“, Verfügbarkeit nicht geprüft.
+- **Technik:** ein gemeinsames Fundament, in dem ein Volk nur aus Daten besteht (Raster, Rohstoffnamen, Steuerung, Arten, Zeichner). Vor dem Einbau von v16 anlegen, nicht danach.
+
+## Vor der Veröffentlichung (muss bei allen gleich laufen)
 | Punkt | Stand |
 |---|---|
 | Ältere iPhones (iOS 14/15): Bild fror ein | behoben, App ab iOS 16 |
