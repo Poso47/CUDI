@@ -37,7 +37,7 @@ Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und 
 | Rohstoff | Wofür | Woher | Ab Level |
 |---|---|---|---|
 | Futter (Klumpen, je Fundart eine Farbe; im Lager eine goldene Masse) | bauen, brüten, Königin und Larven füttern | Pilze, Obst, essbare Pflanzen, besiegte Gegner | 1 |
-| Chitin (blauer Panzer) | verbessern und aufrüsten | besiegte Insekten | 4 ○ |
+| Chitin (braune Käferflügel) | verbessern und aufrüsten | besiegte Insekten | 4 ○ |
 | Blütenduft (rosa Blüte) | anlocken und zähmen | seltene Blüten draußen | 10 ○ |
 | Erbgut (grüne Kapsel, 4 Seltenheiten) | züchten, später kreuzen | besiegte Gegner | 18 ○ |
 | Nektar (goldener Tropfen) | Waben im Laden | alle Tagesaufgaben, neuer Rang, Kauf | nach Level 1 |
@@ -45,7 +45,7 @@ Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und 
 | Platz | Ameise | Biene | Spinne |
 |---|---|---|---|
 | Futter | Futter (Klumpen, je Fundart eine Farbe; im Lager eine goldene Masse) | **Honig** (goldene Zelle, getragen als goldene Kugel), gesammelt an Blüten | offen |
-| Chitin | Chitin (blauer Panzer) aus besiegten Insekten | **Propolis** (rotbrauner Klumpen) von bewachten Harzstellen draußen: erst die Wächter besiegen, dann holen Arbeiterinnen das Harz ✔ | offen |
+| Chitin | Chitin (braune Käferflügel) aus besiegten Insekten | **Propolis** (rotbrauner Klumpen) von bewachten Harzstellen draußen: erst die Wächter besiegen, dann holen Arbeiterinnen das Harz ✔ | offen |
 
 Alles Essbare eines Volkes sieht gleich aus. Alles Getragene wird im Nest sichtbar gelagert: bei Ameisen als Haufen, bei Bienen füllt sich Zelle für Zelle.
 
@@ -414,7 +414,9 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Bedienung, eingebaut am 24.12.:** Kopfleiste mit Symbolen (Futter, Chitin, Volk, Königin, nächster Angriff, Pause, Tempo, Menü). Unten links Ansicht wechseln, unten rechts nur die gerade nötigen Werkzeuge. Antippen von Königin, Revier, Lager oder Brutstätte öffnet unten ein Feld mit Symbolen, das Nest bleibt sichtbar und das Spiel läuft weiter ✔ (bestätigt). Texte stehen nur hinter „Info“. Symbole kommen aus `tools/symbole-bauen.mjs`, Test: `tools/bedien-test.mjs`. Futterfarben: `KLUMP` in `06b-nestbild.js`.
 
-**Aussehen von Futter und Chitin ✔ („Beides von der 6“, 24.12.):** Futter ist im Lager eine goldene Masse, die vom Boden hochsteigt: Die Höhe zeigt, wie voll das Lager ist. Darin höchstens zwei gedeckte Nebenfarben nach dem, was gefunden wurde. Getragen wird es als einfarbiger Klumpen je Fundart. Chitin sind braune Käferflügel, im Lager als kleiner Stapel links. Gilt auch bei der Königin, für Beute, Funde und Symbole. Skizze: `vorlagen/bedienung/futter_chitin_6.jpg`.
+**Aussehen von Futter und Chitin ✔ („Beides von der 6“, eingebaut und bestätigt am 24.12.):** Futter ist im Lager eine goldene Masse, die vom Boden hochsteigt: Die Höhe zeigt, wie voll das Lager ist. Darin höchstens zwei gedeckte Nebenfarben nach dem, was gefunden wurde. Getragen wird es als einfarbiger Klumpen je Fundart. Chitin sind braune Käferflügel, im Lager als kleiner Stapel links. Gilt auch bei der Königin, für Beute, Funde und Symbole. Skizze: `vorlagen/bedienung/futter_chitin_6.jpg`.
+
+**Ablauf beim Zähmen ○ (Ja steht aus):** Fünf Wege in `vorlagen/zaehmen/5_Wege.jpg`: Duftblume, Duftspur, Schwächen, Freundschaft, Gelege hüten. Danach bei jedem Weg gleich: Karte, Revier bauen, Einzug von draußen, Feld im Insektenbuch. Vorschlag: nach Seltenheit mischen. Code: `tools/entwurf-v16/zaehmen.js`.
 
 **Ordnung im Nest ✔ (Auftrag vom 24.12.):** Futter ist nicht zu bunt. Nichts überlappt: Futter, Chitin und Brut haben feste Plätze am Boden, wartende Ameisen verteilen sich, Namen weichen einander und den Anzeigen aus, Meldungen stehen im Nest oben rechts. Gilt für jedes Volk.
 **Zahlen im Spiel ○ (von mir gesetzt, beim Testen anpassbar):** 3 Futter je Block, 4 Plätze und 3 Eier je Brutblock, 40 Futter je Lagerblock, 24 % je Stufe, Chitin 6/12/20/32, kleinstes Revier 4/6/6/8 Blöcke, drei Wachposten je Art.
