@@ -31,15 +31,15 @@ const SORTE = {
   chit(x,a,b,r){ x.save(); x.translate(a,b); x.lineWidth = Math.max(1.2,r*.2); x.fillStyle = '#4f8fd0'; x.strokeStyle = '#142c4a'; x.beginPath(); x.moveTo(-r,r*.55); x.quadraticCurveTo(-r*.95,-r*1.05,0,-r*1.05); x.quadraticCurveTo(r*.95,-r*1.05,r,r*.55); x.quadraticCurveTo(0,r*1.05,-r,r*.55); x.fill(); x.stroke(); x.strokeStyle = '#bfe4ff'; x.beginPath(); x.arc(0,0,r*.68,3.6,4.9); x.stroke(); x.strokeStyle = 'rgba(20,44,74,.7)'; x.beginPath(); x.moveTo(0,-r*.95); x.lineTo(0,r*.7); x.stroke(); x.restore(); },
 };
 // Futter: jede Fundart gibt einen einfarbigen Klumpen, im Lager wird daraus ein bunter Haufen
-const KLUMP = {sugar:'#fff0cf', crumb:'#c9743a', berry:'#b45fd0', leaf:'#ffcb3a', aphid:'#86cb39', cake:'#f2493c', carcass:'#ff93ad', fruit:'#ff9430'}, KLB = {};
+const KLUMP = {sugar:'#efdcb4', crumb:'#b5804c', berry:'#9a6478', leaf:'#dfb553', aphid:'#a7b160', cake:'#c9694c', carcass:'#c58d7a', fruit:'#d98f4e'}, KLB = {};
 function klumpBild(k,s,rand){ const id = k+s+rand; if (KLB[id]) return KLB[id]; const [q,x] = mkCv(80,80), r = 24; x.translate(40,40); x.beginPath();
   for (let i=0;i<=40;i++){ const w = i/40*6.2832, d = r*(1+.09*Math.sin(w*3+s*2+1)+.05*Math.sin(w*5+s*4)), a = Math.cos(w)*d*1.12, b = Math.sin(w)*d*(Math.sin(w) > 0 ? .8 : .94); i ? x.lineTo(a,b) : x.moveTo(a,b); } x.closePath();
   if (rand){ x.lineJoin = 'round'; x.lineWidth = 11; x.strokeStyle = x.fillStyle = '#3d1a0e'; x.fill(); x.stroke(); }
-  else { x.fillStyle = KLUMP[k]; x.fill(); x.clip(); x.fillStyle = 'rgba(61,26,14,.24)'; x.beginPath(); x.ellipse(0,24,32,10,0,0,6.283); x.fill(); x.fillStyle = 'rgba(255,255,255,.8)'; x.beginPath(); x.ellipse(-9,-11,6.5,3.4,-.5,0,6.283); x.fill(); }
+  else { x.fillStyle = KLUMP[k]; x.fill(); x.clip(); x.fillStyle = 'rgba(61,26,14,.24)'; x.beginPath(); x.ellipse(0,24,32,10,0,0,6.283); x.fill(); x.fillStyle = 'rgba(255,248,230,.55)'; x.beginPath(); x.ellipse(-9,-11,6.5,3.4,-.5,0,6.283); x.fill(); }
   return KLB[id] = q; }
 function klumpen(L,r){ const w = r*80/24; for (const rand of [1,0]) for (const [k,x,y,s] of L) ctx.drawImage(klumpBild(rand ? '' : KLUMP[k] ? k : 'crumb',s%3,rand),x-w/2,y-w/2,w,w); }   // erst alle Ränder, dann die Farben: so verschmilzt der Haufen
-const MIX0 = {sugar:1, crumb:1, leaf:1, cake:1};
-function mixArt(R,n){ const m = R.mix || MIX0; let sum = 0; for (const k in m) sum += Math.sqrt(m[k]); let v = (n*.618034+.13)%1*sum; for (const k in m){ v -= Math.sqrt(m[k]); if (v <= 0) return k; } return 'crumb'; }   // Farbe des n-ten Klumpens nach dem, was zuletzt eingetragen wurde
+const MIX0 = {leaf:3, crumb:2, sugar:1};
+function mixArt(R,n){ const m = R.mix || MIX0, l = Object.keys(m).sort((a,b) => m[b]-m[a] || (a < b ? -1 : 1)), v = (n*.618034+.13)%1; return l[v < .62 || l.length < 2 ? 0 : v < .87 || l.length < 3 ? 1 : 2] || 'crumb'; }   // eine Hauptfarbe und höchstens zwei Nebenfarben, kein Regenbogen
 function haufen(R,x,y,n,r,breit,art,n0 = 0){ const L = []; let row = Math.min(breit,n), left = n, yy = y-r*.9, j = 0; while (left > 0 && row > 0){ const m = Math.min(row,left); for (let i=0;i<m;i++,j++) L.push([art || mixArt(R,n0+j), x+(i-(row-1)/2)*r*1.8, yy, n0+j]); left -= m; row--; yy -= r*1.35; } klumpen(L,r*1.05); }
 const SORTB = {};
 function sorte(k,x,y,r){ let c = SORTB[k]; if (!c){ const [q,z] = mkCv(64,64); SORTE[k](z,32,32,24); c = SORTB[k] = q; } const w = r*64/24; ctx.drawImage(c,x-w/2,y-w/2,w,w); }

@@ -17,21 +17,30 @@ function pathWord(n){ return n < 0 ? 'zu' : n <= 5 ? 'zu kurz' : n <= 8 ? 'knapp
 function revRender(c,L,tt){
   const g = G, R = c.rev, N = c.nest, {ts, ox, oy} = L, run = speed > 0 && !modal;
   rasterZeigen(c,L,tt);
-  // Vorräte als Stapel: Futter im Lager und bei der Königin, Chitin daneben
-  const q0 = c.chambers[0], qx = ox+(q0.gx+1)*ts, qb = oy+(q0.gy+2)*ts-ts*.16, lag = zTiles(c,LAGER), rest = Math.max(0,c.food-R.qf), ln = lag.filter(i => tileC(L,i).y).sort((a,b) => b-a);
-  let kug = Math.ceil(rest/4), kn = 0; for (const i of ln){ if (kug <= 0) break; const a = tileC(L,i), n = Math.min(10,kug); haufen(R,a.x,a.y+ts*.42,n,ts*.11,4,null,kn); kug -= n; kn += n; }
-  const ch = Math.min(15,Math.ceil(c.mat.chit/3)); if (ch){ const i = ln.length ? ln[ln.length-1] : -1, a = i >= 0 ? tileC(L,i) : null; stapel('chit',a ? a.x : qx+ts*.62,a ? a.y+ts*.4 : qb+ts*.02,ch,ts*.1,5); }
-  koenigin(c,L,tt); const qn = Math.min(12,Math.ceil(R.qf/5)); haufen(R,qx-ts*.55,qb+ts*.06,qn,ts*.09,5,null,7);
+  // Jedes Ding hat seinen Platz am Boden. Bei der Königin: links Futter, dann Chitin, rechts Eier. Im Lager: ein Haufen je Block
+  const q0 = c.chambers[0], qx = ox+(q0.gx+1)*ts, qb = oy+(q0.gy+2)*ts-ts*.1, lag = zTiles(c,LAGER), rest = Math.max(0,c.food-R.qf), bo = amBoden(c,lag).sort((a,b) => a-b), wand = i => (N.t[i-1] !== 0 ? .07 : 0)-(N.t[i+1] !== 0 ? .07 : 0);
+  const ch = Math.ceil(c.mat.chit/3), eng = bo.length === 1 && ch > 0, chP = bo.length > 1 && abChit() ? bo[0] : -1, fu = bo.filter(i => i !== chP), je = Math.max(4,revStore(c)/Math.max(1,fu.length*(eng ? 6 : 10)));
+  let kug = Math.ceil(rest/je), kn = 0; for (const i of fu){ if (kug <= 0) break; const a = tileC(L,i), n = Math.min(eng ? 6 : 10,kug); haufen(R,a.x+(eng ? -.22 : wand(i))*ts,a.y+ts*.41,n,ts*(eng ? .078 : .1),eng ? 3 : 4,null,kn); kug -= n; kn += n; }
+  if (ch && bo.length){ const i = eng ? bo[0] : chP, a = tileC(L,i); stapel('chit',a.x+(eng ? .24 : wand(i))*ts,a.y+ts*.41,Math.min(eng ? 6 : 10,ch),ts*(eng ? .072 : .095),eng ? 3 : 4); }
+  const chQ = ch > 0 && !bo.length, brutUnten = () => haufen(R,qx-ts*(chQ ? .6 : .42),qb,Math.min(chQ ? 6 : 10,Math.ceil(R.qf/6)),ts*(chQ ? .072 : .088),chQ ? 3 : 4,null,7);
   // Beute, die noch im Gang liegt
-  for (const d of R.drop){ const a = tileC(L,d.i); if (d.f >= 1) haufen(R,a.x-ts*.15,a.y+ts*.38,Math.min(6,Math.ceil(d.f/4)),ts*.1,3,'carcass'); if (d.ch >= 1) sorte('chit',a.x+ts*.24,a.y+ts*.28,ts*.13); }
-  // Brut: nur bei der Königin und in der Brutstätte
-  const jeF = {}; let qi = 0; R.brood.forEach((b,k) => { if (b.car && b.car.inn) return; if (b.home){ const j = qi++; return brutZeichnen(b,qx-ts*.1+(j%4)*ts*.24,qb+ts*.08-(j/4|0)*ts*.2,ts*.15,tt,k); } const n = jeF[b.i] = (jeF[b.i] || 0)+1, a = tileC(L,b.i); brutZeichnen(b,a.x+((n-1)%3-1)*ts*.3,a.y+ts*.36-((n-1)/3|0)*ts*.2,ts*.17,tt,k); });
+  for (const d of R.drop){ const a = tileC(L,d.i); if (d.f >= 1) haufen(R,a.x-ts*.18,a.y+ts*.41,Math.min(6,Math.ceil(d.f/4)),ts*.09,3,'carcass'); if (d.ch >= 1) sorte('chit',a.x+ts*.27,a.y+ts*.29,ts*.12); }
+  // Brut: jedes Tier behält seinen Platz, solange es wächst
+  const voll = {}; for (const b of R.brood){ const f = b.home ? 'q' : b.i; if (b.car && b.car.inn){ b.sf = null; continue; } if (b.sf === f && !(voll[f] = voll[f] || new Set()).has(b.sl)) voll[f].add(b.sl); else b.sf = null; }
+  const eier = []; R.brood.forEach((b,k) => { if (b.car && b.car.inn) return; const f = b.home ? 'q' : b.i, S = voll[f] = voll[f] || new Set(); if (b.sf !== f){ let n = 0; while (S.has(n)) n++; S.add(n); b.sf = f; b.sl = n; }
+    if (b.home) eier.push([b,k]); else { let i = b.i; while (N.rv[i+NW] === BRUT && N.t[i+NW] === 0) i += NW; const a = tileC(L,i); brutZeichnen(b,a.x+(b.sl%3-1)*ts*.27+wand(i)*1.6*ts,a.y+ts*.41-(b.sl/3|0)*ts*.21,ts*.118,tt,k); } });
   // Ameisen im Nest
   const pos = u => { const p = tileC(L,u.inn.i), q = tileC(L,u.inn.j), k = u.inn.i === u.inn.j ? 0 : Math.min(1,u.inn.t); return {x:p.x+(q.x-p.x)*k, y:p.y+(q.y-p.y)*k, a:u.inn.i === u.inn.j ? null : Math.atan2(q.y-p.y,q.x-p.x)}; };
   const SL = {klein:[[-.25,-.2],[.25,-.2],[-.25,.26],[.25,.26]], mittel:[[-.2,-.14],[.2,.24]], 'groß':[[0,.08]], riesig:[[0,.08]]};
-  const D = []; for (const a of c.ants){ if (!a.inn || a.dead) continue; const p = pos(a), gr = NATUR[a.sp].gr, len = antLen(a.sp)*ts, sl = gr && SL[gr][a.no%SL[gr].length], jx = sl ? sl[0] : ((a.no*31)%9-4)/18, jy = sl ? sl[1] : .1+((a.no*17)%9-4)/18; if (p.x < -ts*2 || p.x > VW+ts*2 || p.y < -ts*2 || p.y > VH+ts*2) continue; D.push({a,p,len,x:p.x+jx*ts,y:p.y+jy*ts}); }
+  // Stehende Ameisen bekommen je Block einen freien Platz und gehen weich dorthin
+  const SW = [[-.26,-.24],[.26,.24],[.26,-.24],[-.26,.24]], Pl = {}, QT = queenTiles(c); for (const a of c.ants) if (a.inn && !a.dead && a.inn.i === a.inn.j && a.nt === a.inn.i){ const S = Pl[a.nt] = Pl[a.nt] || new Set(); if (S.has(a.ns)) a.nt = -1; else S.add(a.ns); }
+  const D = []; for (const a of c.ants){ if (!a.inn || a.dead) continue; const p = pos(a), gr = NATUR[a.sp].gr, len = antLen(a.sp)*ts, steht = a.inn.i === a.inn.j, qi = QT.indexOf(a.inn.i); let sl = gr ? SL[gr] : SW, t = [0,.02];
+    if (steht){ if (a.nt !== a.inn.i){ const S = Pl[a.inn.i] = Pl[a.inn.i] || new Set(); let n = 0; while (S.has(n) && n < sl.length-1) n++; S.add(n); a.nt = a.inn.i; a.ns = n; } t = sl[a.ns%sl.length]; if (qi >= 0 && !a.job) t = [(qi%2 ? 1 : -1)*(a.ns%2 ? .02 : .32), qi < 2 ? -.3 : -.1]; } else a.nt = -1;
+    if (a.nx === undefined){ a.nx = t[0]; a.ny = t[1]; } else { a.nx += (t[0]-a.nx)*.1; a.ny += (t[1]-a.ny)*.1; }
+    if (p.x < -ts*2 || p.x > VW+ts*2 || p.y < -ts*2 || p.y > VH+ts*2) continue; D.push({a,p,len,x:p.x+a.nx*ts,y:p.y+a.ny*ts}); }
   D.sort((a,b) => a.y-b.y); for (const d of D) oval(ctx,d.x,d.y+ts*.13,d.len*.36,d.len*.13,0,'rgba(60,25,8,.22)');
-  for (const d of D){ const {a,p,len} = d; if (p.a !== null) a.na = p.a; let an = a.na ?? 0, x = d.x, y = d.y; const w = a.workT !== undefined && g.t-a.workT < .2;
+  const kY = oy+(q0.gy+1.3)*ts; let kD = false; const kZ = () => { kD = true; koenigin(c,L,tt); brutUnten(); if (chQ) stapel('chit',qx-ts*.14,qb,Math.min(6,ch),ts*.068,3); for (const [b,k] of eier) brutZeichnen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2,ts*.11,tt,k); };
+  for (const d of D){ if (!kD && d.y > kY) kZ(); const {a,p,len} = d; if (p.a !== null) a.na = p.a; let an = a.na ?? 0, x = d.x, y = d.y; const w = a.workT !== undefined && g.t-a.workT < .2;
     if (w && a.workI !== a.inn.i){ const q = tileC(L,a.workI); an = Math.atan2(q.y-y,q.x-x); x += Math.cos(tt*14+a.no)*1.3; if (run && Math.random() < .5){ const s = ts*(.05+Math.random()*.05); oval(ctx,x+Math.cos(an)*ts*.5+(Math.random()-.5)*ts*.3,y+Math.sin(an)*ts*.5+(Math.random()-.5)*ts*.3,s,s,0,'#b58a58'); } }
     if (a.task === 'speichern' && a.inn.i === a.inn.j){ an = Math.PI/2; y = p.y-ts*.22; }
     nestAnt(a.sp,stOf(c,a.sp),x,y,an,len,w ? tt*9 : p.a !== null ? tt*8+a.no : 0);
@@ -39,6 +48,7 @@ function revRender(c,L,tt){
     if (a.hitT && g.t-a.hitT < .15) oval(ctx,hx,hy,ts*.22,ts*.22,0,NATUR[a.sp].fx.acid ? 'rgba(217,255,138,.8)' : 'rgba(255,241,201,.8)');
     if (a.hp < a.maxHp) bar(x,y-len*.4-4,ts*.7,a.hp/a.maxHp,'#8fd16a');
   }
+  if (!kD) kZ();
   // Eindringlinge
   R.inv.forEach((u,k) => { const p = pos(u), big = u.k === 'spider', off = ((k*29)%7-3)/7*ts*(big ? 0 : .4); if (p.a !== null) u.na = p.a; const x = p.x+off, y = p.y+off*.6; oval(ctx,x,y+ts*.2,ts*.5,ts*.16,0,'rgba(60,10,6,.3)');
     if (big){ const s = {x:0,y:0,a:0,ph:u.ph,hp:1,maxHp:1}; ctx.save(); ctx.translate(x,y); ctx.rotate(u.na ?? 1.57); ctx.scale(ts/22,ts/22); drawSpider(s); ctx.restore(); }
@@ -48,16 +58,20 @@ function revRender(c,L,tt){
     bar(x,y-ts*(big ? 1.1 : .7),ts*(big ? 2 : .9),u.hp/u.maxHp,'#ff6a4a'); });
   // Aufwertung fertig: Schein über dem Revier
   if (R.neu && g.t-R.neu.t < 2.5){ const l = isR(R.neu.sp) ? rvTiles(c,R.neu.sp) : queenTiles(c), k = (g.t-R.neu.t)/2.5; ctx.fillStyle = `rgba(255,240,170,${.5*(1-k)})`; for (const i of l){ const a = tileC(L,i); ctx.beginPath(); ctx.arc(a.x,a.y,ts*(.4+k*.7),0,6.283); ctx.fill(); } }
-  // Namen über den Bereichen
-  const fs = Math.max(11,Math.min(17,ts*.36)); nText('Königin',qx,oy+q0.gy*ts-ts*.12,fs,'#ffc4e6');
-  const Zl = {}; for (let i=0;i<N.rv.length;i++) if (N.rv[i]){ const z = Zl[N.rv[i]] = Zl[N.rv[i]] || {x:0,y:1e9,n:0,f:0}; z.x += i%NW+.5; z.y = Math.min(z.y,(i/NW)|0); z.n++; if (N.fit[i]) z.f++; }
-  for (const k in Zl){ const id = +k, z = Zl[k], sp = id <= 10 && R.deck[id-1], X = ox+z.x/z.n*ts, Y = oy+z.y*ts-ts*.12, fertig2 = sp ? z.f >= NATUR[sp].min : z.f > 0; if (id <= 10 && !sp) continue;
+  // Namen über den Bereichen: passen sich der Breite an, weichen einander aus und bleiben unter keiner Anzeige liegen
+  const fs = Math.max(11,Math.min(17,ts*.36)), NA = []; const name = (X,Y,z1,col,z2,br) => { ctx.font = `700 ${fs}px "Fredoka", system-ui, sans-serif`; const w = ctx.measureText(z1).width, f = Math.max(10.5,Math.min(fs,fs*br/w)), W2 = Math.max(w*f/fs, z2 ? ctx.measureText(z2).width*.82*f/fs : 0)/2+4, h = z2 ? f*1.95 : f*1.05; NA.push({X:VW > W2*2 && X > -W2 && X < VW+W2 ? Math.max(W2,Math.min(VW-W2,X)) : X,Y,z1,z2,f,col,W2,h}); };
+  name(qx,oy+q0.gy*ts-ts*.14,'Königin','#ffc4e6','',ts*2.2);
+  const Zl = {}; for (let i=0;i<N.rv.length;i++) if (N.rv[i]){ const z = Zl[N.rv[i]] = Zl[N.rv[i]] || {x:0,y:1e9,n:0,f:0,a:1e9,b:0}, X = i%NW; z.x += X+.5; z.a = Math.min(z.a,X); z.b = Math.max(z.b,X+1); z.y = Math.min(z.y,(i/NW)|0); z.n++; if (N.fit[i]) z.f++; }
+  for (const k in Zl){ const id = +k, z = Zl[k], sp = id <= 10 && R.deck[id-1], X = ox+z.x/z.n*ts, Y = oy+z.y*ts-ts*.14, fertig2 = sp ? z.f >= NATUR[sp].min : z.f > 0; if (id <= 10 && !sp) continue;
     const t2 = z.f < z.n || !fertig2 ? z.f+' / '+(sp ? Math.max(z.n,NATUR[sp].min) : z.n)+' gebaut' : sp ? rvPop(c,sp)+' / '+rvCap(c,sp)+(stOf(c,sp) > 1 ? ' · Stufe '+stOf(c,sp) : '') : id === LAGER ? Math.floor(rest)+' Futter' : R.brood.filter(b => !b.home).length+' / '+z.f*BAU.brut+' Brut';
-    nText(sp ? SPECIES[sp].n : zName(c,id),X,Y-fs*.95,fs,sp ? '#ffb59a' : id === LAGER ? '#a5d8ff' : '#ffc4e6'); nText(t2,X,Y,fs*.82,'#fff'); }
+    name(X,Y,sp ? SPECIES[sp].n : zName(c,id),sp ? '#ffb59a' : id === LAGER ? '#a5d8ff' : '#ffc4e6',t2,(z.b-z.a)*ts); }
+  const fertigN = []; NA.sort((a,b) => b.Y-a.Y || a.X-b.X); for (const n of NA){ for (let v=0;v<6;v++){ const o = fertigN.find(o => Math.abs(o.X-n.X) < o.W2+n.W2 && n.Y > o.Y-o.h-n.f*.2 && n.Y-n.h < o.Y+o.f*.2); if (!o) break; n.Y = o.Y-o.h-n.f*.35; } fertigN.push(n);
+    const r = chips.find(r => n.X+n.W2 > r[0] && n.X-n.W2 < r[2] && n.Y+n.f*.5 > r[1] && n.Y-n.h < r[3]); if (r){ const y = r[3]+n.h; if (y-n.Y > ts*.9+n.f) continue; n.Y = y; } nText(n.z1,n.X,n.z2 ? n.Y-n.f*.95 : n.Y,n.f,n.col); if (n.z2) nText(n.z2,n.X,n.Y,n.f*.82,'#fff'); }
   if (rtool.k === 'queen' && hoverT){ const r = ROOM.queen, p = placeAt(c,'queen',hoverT.x,hoverT.y), ok = revSpotOk(c,p); ctx.fillStyle = ok ? 'rgba(90,200,110,.35)' : 'rgba(230,80,60,.35)'; ctx.strokeStyle = ok ? '#5fd07a' : '#e8553f'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(ox+p.gx*ts+1,oy+p.gy*ts+1,r.w*ts-2,r.h*ts-2,6); ctx.fill(); ctx.stroke(); }
   // Zielhilfe des Tutorials
-  const T = revTut(c); if (T && T.at){ const i = T.at(c); if (i >= 0){ const a = tileC(L,i), r = ts*(1+.18*Math.sin(tt*4)); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(a.x,a.y,r,0,6.283); ctx.stroke(); ctx.strokeStyle = '#efa63c'; ctx.beginPath(); ctx.arc(a.x,a.y,r+3,0,6.283); ctx.stroke(); } }
+  const T = revTut(c); if (T && T.at){ const i = T.at(c); if (i >= 0){ const kq = QT.includes(i), a = kq ? {x:qx, y:oy+(q0.gy+1)*ts} : tileC(L,i), r = ts*((kq ? 1.35 : 1)+.12*Math.sin(tt*4)); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(a.x,a.y,r,0,6.283); ctx.stroke(); ctx.strokeStyle = '#efa63c'; ctx.beginPath(); ctx.arc(a.x,a.y,r+3,0,6.283); ctx.stroke(); } }
 }
+let chips = [];   // Flächen der Anzeigen oben, dort steht kein Name
 const revSpotOk = (c,p) => spotOk(c,'queen',p.gx,p.gy,0);
 
 // ---------- Tutorial: ein Schritt nach dem anderen, mit Ring an der richtigen Stelle ----------
@@ -126,6 +140,7 @@ function revHud(){
   $('app').querySelector('.stat-mat').hidden = !abChit(); revZeit();
   const h = (duelOn() ? duelInfo() : '')+(heatOn() ? '<span class="a">Hitze</span>' : ''); $('rinfo').hidden = !h; if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
   if (h) $('rinfo').style.top = ($('goals').hidden ? 8 : $('goals').offsetTop+$('goals').offsetHeight+6)+'px';
+  chips = ['goals','rinfo','rtut'].map($).filter(e => e && !e.hidden && e.offsetWidth).map(e => { const l = e.id === 'rtut' && getComputedStyle(e).transform !== 'none' ? e.offsetLeft-e.offsetWidth/2 : e.offsetLeft; return [l-2,e.offsetTop-2,l+e.offsetWidth+2,e.offsetTop+e.offsetHeight+2]; });
   revBar(c); revPan(c); if (kn && kn !== 'view' && view === 'under'){ const b = rpan ? $('rpanX') : $('buildG').querySelector(`[data-rt="${kn}"]`) || (rtool.k !== kn && $('buildG').querySelector('[data-rt="none"]')); if (b) b.classList.add('ruf'); }
 }
 function revZeit(){ const p = $('rPause'), k = speed ? 'pause' : 'spiel'; if (p.dataset.k !== k){ p.dataset.k = k; p.innerHTML = sym(k); p.setAttribute('aria-label', speed ? 'Pause' : 'Weiter'); } p.classList.toggle('a',!speed); $('rTempo').querySelector('b').textContent = (speed || rtempo)+'×'; }

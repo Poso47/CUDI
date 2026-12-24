@@ -275,7 +275,7 @@ function go(u,d,k){   // einen Schritt entlang der Wegekarte; true = am Ziel
 }
 function amble(u,tiles,k,c){   // im Revier umherlaufen
   const p = u.inn; if (p.t < 1){ p.t += k; if (p.t >= 1){ p.i = p.j; p.t = 1; } return; }
-  if (rnd() > .04) return; const o = nb4(p.i).filter(j => c.nest.t[j] === 0 && (!tiles.length || tiles.includes(j))); if (o.length){ p.j = o[(rnd()*o.length)|0]; p.t = 0; }
+  if (rnd() > .04) return; const o = nb4(p.i).filter(j => c.nest.t[j] === 0 && (!tiles.length || tiles.includes(j)) && c.ants.filter(a => a.inn && a.inn.j === j).length < 2); if (o.length){ p.j = o[(rnd()*o.length)|0]; p.t = 0; }
 }
 const enter = a => { a.inn = {i:ENT0(), j:ENT0(), t:1}; a.x = a.c.x; a.y = a.c.y; a.state = 0; };
 function trailDir(c){   // Richtung der stärksten Futterspur am Ausgang, sonst zufällig
@@ -328,7 +328,7 @@ function carryEgg(a,k){
   const c = a.c, b = a.egg; if (!b || b.car !== a){ a.load = a.egg = null; return; }
   const l = zTiles(c,BRUT), r = go(a, flow(c,'brut',l,c.rev.mv), k); b.i = a.inn.i;
   if (r === null) return dropBrood(c,a);
-  if (r){ b.home = false; b.i = l[(rnd()*l.length)|0]; b.car = null; a.load = a.egg = null; }
+  if (r){ b.home = false; const bo = amBoden(c,l), z = i => c.rev.brood.filter(o => o !== b && !o.home && o.i === i).length; b.i = bo.reduce((x,y) => z(y) < z(x) ? y : x); b.car = null; a.load = a.egg = null; }
 }
 // ---------- Trägerinnen: holen Futter und Chitin aus dem Vorrat und bringen es dorthin, wo es gebraucht wird ----------
 const vorrat = c => { const l = zTiles(c,LAGER); return l.length ? l : queenTiles(c); };
@@ -336,8 +336,11 @@ const zuVorrat = c => flow(c,'vorrat',vorrat(c),c.rev.mv+'.'+c.chambers[0].gx+'.
 const HAND = a => a.task === 'graben' || a.task === 'pflegen';
 function nimm(c,f){ c.food = Math.max(0,c.food-f); if (c.rev.qf > c.food) c.rev.qf = c.food; }
 function rein(c,f,q,art){ const v = c.food; if (art && f > 0){ const m = c.rev.mix = c.rev.mix || {crumb:20, leaf:20}; m[art] = (m[art] || 0)+f; let s = 0; for (const k in m) s += m[k]; if (s > 160) for (const k in m) if ((m[k] *= 120/s) < 1) delete m[k]; } c.food = Math.max(v, Math.min(revStore(c), v+f)); if (q || !zTiles(c,LAGER).length) c.rev.qf = Math.min(c.food, c.rev.qf+c.food-v); }
+function ablage(c,i){   // Beute liegt auf festem Boden, nicht in der Luft und nicht auf der Königin oder in einem Raum
+  const N = c.nest, Q = queenTiles(c), seen = new Set([i]), q = [i], ok = j => !Q.includes(j) && !N.rv[j] && N.t[j+NW] !== 0 && j !== ENT0(); for (let h=0;h<q.length && h<60;h++){ if (ok(q[h])) return q[h]; for (const j of nb4(q[h])) if (N.t[j] === 0 && !seen.has(j)){ seen.add(j); q.push(j); } } return i; }
+const amBoden = (c,l) => { const s = new Set(l), b = l.filter(i => !s.has(i+NW)); return b.length ? b : l; };   // unterste Felder eines Raums
 function beute(c,i,f,ch){   // liegt im Gang, bis eine Arbeiterin es wegträgt
-  const D = c.rev.drop, d = D.find(d => d.i === i && !d.a); if (d){ d.f += f; d.ch += ch; } else D.push({i, f, ch, t:G.t, a:null}); }
+  i = ablage(c,i); const D = c.rev.drop, d = D.find(d => d.i === i && !d.a); if (d){ d.f += f; d.ch += ch; } else D.push({i, f, ch, t:G.t, a:null}); }
 const bauJobs = c => { const N = c.nest, l = []; for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i] && frei(c,i)) l.push(i); return l; };
 function neuJob(a){
   const c = a.c, R = c.rev; if ((G.steps+a.no*7)%12) return;
@@ -435,7 +438,7 @@ function posten(c,a){   // drei Tiere je Art stehen Posten, die anderen warten i
 }
 function heim(c,a){   // Wartet eine Ameise: Kämpferinnen im Revier, Honigtöpfe im Lager, alle anderen bei der Königin
   if (isR(a.sp)) return [a.sp, rvTiles(c,a.sp)]; if (a.task === 'speichern' && zTiles(c,LAGER).length) return ['lager', zTiles(c,LAGER)];
-  const k = c.nest.ver+'|'+c.chambers[0].gx+'.'+c.chambers[0].gy; if (!c.hof || c.hof.k !== k){ const m = qMap(c), l = []; for (let i=0;i<m.length;i++) if (m[i] >= 0 && m[i] <= 2) l.push(i); c.hof = {k,l}; } return ['hof', c.hof.l];
+  const k = c.nest.ver+'|'+c.rev.mv+'|'+c.chambers[0].gx+'.'+c.chambers[0].gy; if (!c.hof || c.hof.k !== k){ const m = qMap(c), l = []; for (let i=0;i<m.length;i++) if (m[i] > 0 && m[i] <= 3 && !c.nest.rv[i] && i !== ENT0()) l.push(i); if (l.length < 4) l.push(...queenTiles(c)); c.hof = {k,l}; } return ['hof', c.hof.l];
 }
 function guardPost(c,sp){   // Wachposten: Feld am Weg zur Königin, das dem Revier der Art am nächsten liegt
   const q = qMap(c), l = rvTiles(c,sp), m = flow(c,'rv'+sp, l, c.rev.mv); let i = ENT0(), b = -1, bd = 1e9; if (q[i] < 0) return -1;
