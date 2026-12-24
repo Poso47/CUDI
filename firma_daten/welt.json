@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-24T06:28:39Z",
+ "erzeugt": "2026-12-24T19:01:09Z",
  "anzahl": 7,
  "nur_ausland": 0,
  "hinweise": [
@@ -8,24 +8,24 @@
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Reparationen, Russland und die AfD: Warum Polen zunehmend kritisch auf Deutschland blickt",
-   "kurz": "Das Trauma des deutschen Überfalls prägt noch immer Polens Verhältnis zu dem Nachbarland. Warschau fordert mehr Anerkennung – für sein Leid, aber ebenso für…",
-   "link": "https://www.nzz.ch/international/reparationen-russland-und-die-afd-warum-polen-zunehmend-kritisch-auf-deutschland-blickt-ld.10097055",
-   "sprache": "de",
-   "zeit": "2026-12-24T04:30:00Z",
+   "titel": "La Navidad alrededor del mundo, en imágenes",
+   "kurz": "Reparto de regalos en Brasil, una carrera solidaria en Alemania, decoración navideña en Ciudad de Gaza... Le mostramos algunas de las imágenes que dejan las…",
+   "link": "https://elpais.com/internacional/2026-12-24/la-navidad-alrededor-del-mundo-en-imagenes.html",
+   "sprache": "es",
+   "zeit": "2026-12-24T14:26:38Z",
    "ausland_quellen": 1,
    "laender": [
-    "Schweiz"
+    "Spanien"
    ],
    "laender_einig": [
-    "Schweiz"
+    "Spanien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Russland"
+    "Brasilien"
    ],
    "zusammenfassung": [
-    "NZZ (Schweiz): Reparationen, Russland und die AfD: Warum Polen zunehmend kritisch auf Deutschland blickt"
+    "El País (Spanien): La Navidad alrededor del mundo, en imágenes"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -35,23 +35,60 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NZZ",
-     "land": "Schweiz",
+     "quelle": "El País",
+     "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Reparationen, Russland und die AfD: Warum Polen zunehmend kritisch auf Deutschland blickt",
-     "link": "https://www.nzz.ch/international/reparationen-russland-und-die-afd-warum-polen-zunehmend-kritisch-auf-deutschland-blickt-ld.10097055",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "titel": "La Navidad alrededor del mundo, en imágenes",
+     "link": "https://elpais.com/internacional/2026-12-24/la-navidad-alrededor-del-mundo-en-imagenes.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "SERIE - «Ich wünsche mir ein Ende der ständigen Nörgelei», sagt Deutschlands Chef-Innovator",
-   "kurz": "Im Auftrag der deutschen Regierung sucht Rafael Laguna nach Dingen, die die Welt verändern könnten. Er sagt, Deutschland müsse optimistischer sein, brauche…",
-   "link": "https://www.nzz.ch/wirtschaft/ich-wuensche-mir-ein-ende-der-staendigen-noergelei-sagt-deutschlands-chef-innovator-ld.10087700",
+   "titel": "La alemana AfD coloca en un alto cargo a un condenado por atropellar a un manifestante de izquierdas",
+   "kurz": "El nuevo Gobierno de Sajonia-Anhalt anuncia que revisará la calificación del partido como “extrema derecha” y quiere devolver el permiso de armas a sus…",
+   "link": "https://elpais.com/internacional/2026-12-24/la-alemana-afd-coloca-en-un-alto-cargo-a-un-condenado-por-atropellar-a-un-manifestante-de-izquierdas.html",
+   "sprache": "es",
+   "zeit": "2026-12-24T12:44:51Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): La alemana AfD coloca en un alto cargo a un condenado por atropellar a un manifestante de izquierdas"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "La alemana AfD coloca en un alto cargo a un condenado por atropellar a un manifestante de izquierdas",
+     "link": "https://elpais.com/internacional/2026-12-24/la-alemana-afd-coloca-en-un-alto-cargo-a-un-condenado-por-atropellar-a-un-manifestante-de-izquierdas.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
+   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
    "sprache": "de",
-   "zeit": "2026-12-24T04:30:00Z",
+   "zeit": "2026-12-24T08:03:43Z",
    "ausland_quellen": 1,
    "laender": [
     "Schweiz"
@@ -62,7 +99,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "NZZ (Schweiz): SERIE - «Ich wünsche mir ein Ende der ständigen Nörgelei», sagt Deutschlands Chef-Innovator"
+    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -76,8 +113,8 @@
      "land": "Schweiz",
      "art": "privat",
      "beteiligt": false,
-     "titel": "SERIE - «Ich wünsche mir ein Ende der ständigen Nörgelei», sagt Deutschlands Chef-Innovator",
-     "link": "https://www.nzz.ch/wirtschaft/ich-wuensche-mir-ein-ende-der-staendigen-noergelei-sagt-deutschlands-chef-innovator-ld.10087700",
+     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
      "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
@@ -194,43 +231,6 @@
      "titel": "AfD ‘appoints convicted criminal as head of office’ in Saxony-Anhalt",
      "link": "https://www.theguardian.com/world/2026/dec/23/afd-saxony-anhalt-germany-bennet-bramer-felix-cassel-far-right",
      "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Heidi Klum bei \"Germany's Got Talent\" auf Netflix dabei",
-   "kurz": "Nonfiction-Direktorin kündigt Show für alle Generationen an",
-   "link": "https://www.derstandard.at/story/3000000355792/heidi-klum-bei-germanys-got-talent-auf-netflix-dabei?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-23T13:39:06Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Heidi Klum bei \"Germany's Got Talent\" auf Netflix dabei"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Heidi Klum bei \"Germany's Got Talent\" auf Netflix dabei",
-     "link": "https://www.derstandard.at/story/3000000355792/heidi-klum-bei-germanys-got-talent-auf-netflix-dabei?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
