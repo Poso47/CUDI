@@ -121,12 +121,15 @@ $('cBody').addEventListener('click', e => {
 });
 function toast(msg,kind,ms=4200){
   if (!G || (G.demo && ms === 4200)) return;
+  const rev = revOn(), box = $('toasts'); if (rev) ms = Math.min(ms,kind ? 3400 : 2200);
+  for (const o of [...box.children]) if (o.textContent === msg || (!kind && o.className === 'toast ')) toastWeg(o);   // nie doppelt, Hinweise zum Tippen immer nur einer
   const el = document.createElement('div');
-  el.className = 'toast '+(kind||''); el.textContent = msg;
-  const box = $('toasts'); box.appendChild(el);
-  while (box.children.length > 4) box.firstChild.remove();
-  setTimeout(() => el.remove(), ms);
+  el.className = 'toast '+(kind||''); el.textContent = msg; box.appendChild(el);
+  while (box.children.length > (rev ? 2 : 4)) toastWeg(box.firstChild);
+  el.uhr = setTimeout(() => toastWeg(el), ms);
 }
+function toastWeg(el){ clearTimeout(el.uhr); el.remove(); }
+const toastsWeg = () => { for (const o of [...$('toasts').children]) toastWeg(o); };
 const HINTS = {
   pan:'Ziehen bewegt die Karte, zwei Finger oder Mausrad zoomen. Tippe auf die Übersichtskarte, um zu springen.',
   trail:'Zeichne eine Duftspur vom Bau zum Futter. Suchende Arbeiterinnen folgen ihr.',
@@ -140,7 +143,7 @@ function setTool(t){
   $('hint').textContent = view === 'under' ? HINTS.under : HINTS[t];
 }
 function setView(v){
-  view = v; if (G) tutCheck();
+  if (view !== v) toastsWeg(); view = v; if (G) tutCheck();
   $('btnView').setAttribute('aria-pressed', String(v === 'under'));
   $('btnView').querySelector('b').textContent = v === 'under' ? 'Oberfläche' : 'Bau';
   $('mini').hidden = v === 'under';
@@ -310,7 +313,7 @@ $('biomeList').addEventListener('click', e => { const b = e.target.closest('[dat
 
 function begin(opts){
   $('menu').hidden = true; $('end').hidden = true; closeModal();
-  newGame(opts);
+  toastsWeg(); newGame(opts);
   setSpeed(1); setTool('pan');
   G.tut = 0; setView('under');   // Start wie bei einer neuen Kolonie: im Bau bei der Königin
   $('btnAuto').setAttribute('aria-pressed','false');
@@ -318,7 +321,7 @@ function begin(opts){
 }
 $('btnStart').addEventListener('click', () => begin({mode:'free', diff:settings.diff, size:settings.size, seasons:settings.seasons, species:settings.species, queen:settings.queen, biome:settings.biome}));
 $('btnContinue').addEventListener('click', () => {
-  if (loadGame()){ $('menu').hidden = true; setSpeed(1); setTool('pan'); G.tut = null; toast('Spielstand geladen.','good'); }
+  if (loadGame()){ $('menu').hidden = true; setSpeed(1); setTool('pan'); G.tut = null; if (revOn()) camStart(); toast('Spielstand geladen.','good'); }
   else { syncMenu(); toast('Der Spielstand lässt sich nicht laden. Er bleibt gespeichert, damit er repariert werden kann.','danger'); }
 });
 let endAction = null;

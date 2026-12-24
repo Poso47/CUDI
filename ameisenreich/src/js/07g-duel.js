@@ -5,7 +5,7 @@
 // Vor dem Start für viele Spieler: eigenen Dienst eintragen. Die Adressen hier sind öffentliche Testdienste ohne Garantie.
 const NETZ = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], NETZ_T = 'k7q2vx/4/';
 const TUNE_D = {gap:.3, dmg:1.3, hp:1.2};   // gleich starker Angriff: abgewehrt, kostet aber rund ein Drittel der Verteidigung
-const DUEL_V = 5, DUEL_MARSCH = 20, DUEL_ENG = 900;
+const DUEL_V = 6, DUEL_MARSCH = 20, DUEL_ENG = 900;
 const DUEL_L = {n:'Duell', ants:{lasius:3}, aphids:1, biome:'meadow', goals:[{k:'duel',v:1}], waves:[{t:260,k:'earwig',n:3,T:0},{t:480,k:'locust',n:8,T:0}], story:''};
 for (const sp in NATUR) INV_X['a_'+sp] = {n:SPECIES[sp].n, pl:SPECIES[sp].n, sp, spd:NATUR[sp].spd, dmg:Math.max(1,NATUR[sp].dmg), arm:0, beh:'ant', food:4, chit:.5};
 const DU = {n:5, net:null, phase:'start', me:null, peer:null, seen:0, t0:0, play:false, room:undefined, code:'', err:'', inc:[], att:{}, last:0, spy:null, pick:{}, lost:false, welt:false, auto:0};
@@ -149,12 +149,12 @@ function duelSync(){
   }
   if (p.over && p.over.r === m.r) return duelEnd('win');
   if (p.r !== m.r) return;
-  for (const o of p.out) if (o.r === m.r && o.id > DU.last && o.l.length){ DU.last = o.id; const n = o.l.reduce((s,e) => s+e[1],0); DU.inc.push({...o, at:G.t+DUEL_MARSCH}); toast(p.name+' greift an: '+n+(n > 1 ? ' Kriegerinnen' : ' Kriegerin')+' in '+DUEL_MARSCH+' Sekunden.','danger'); alarm('now'); }
+  for (const o of p.out) if (o.r === m.r && o.id > DU.last && o.l.length){ DU.last = o.id; const n = o.l.reduce((s,e) => s+e[1],0); DU.inc.push({...o, at:G.t+DUEL_MARSCH}); toast(p.name+' greift an: '+n+(n > 1 ? ' Kriegerinnen' : ' Kriegerin')+' in '+sek(DUEL_MARSCH)+' Sekunden.','danger'); alarm('now'); }
   for (const o of p.res) if (o.r === m.r && !DU.att['r'+o.id]){ DU.att['r'+o.id] = 1; if (o.n) DU.spy = {n:o.n, q:o.q, t:G.t}; toast(`Angriff vorbei: ${o.k} ${o.k === 1 ? 'Gegnerin' : 'Gegnerinnen'} besiegt, Königin −${o.d} %.`, o.d ? 'good' : 'rain'); }
 }
 function duelStart(){
   const m = DU.me, seed = ((m.host ? m.seed : DU.peer.seed)+m.r*7919)%1e9; Object.assign(DU, {play:true, inc:[], att:{}, last:0, spy:null, pick:{}, t0:Date.now(), hunger:false}); Object.assign(m, {out:[], res:[], over:null, hp:100, t:0});
-  rtool = {k:'none'}; begin({mode:'duel', level:12, species:m.deck.includes('lasius') ? 'lasius' : m.deck[0], queen:cards.queen, deck:m.deck.slice(), seed}); G.tut = null; ncam.ts = Math.max(nestFit(), VH < 420 ? 40 : 44); ncam.x = NW/2; ncam.y = VH < 420 ? 3.4 : 6; revHud();
+  rtool = {k:'none'}; begin({mode:'duel', level:12, species:m.deck.includes('lasius') ? 'lasius' : m.deck[0], queen:cards.queen, deck:m.deck.slice(), seed}); G.tut = null; camStart(); revHud();
   toast('Das Duell gegen '+DU.peer.name+' beginnt!','good'); alarm('now'); duelPush();
 }
 const duelCan = sp => NATUR[sp].auf.includes('kampf') || NATUR[sp].auf.includes('wache');
@@ -162,7 +162,7 @@ function duelSend(){   // Kriegerinnen losschicken: gesündeste zuerst
   const c = G.colonies[0], m = DU.me, l = [];
   for (const sp of c.rev.deck){ const n = DU.pick[sp] || 0; if (!n || !duelCan(sp)) continue; const a = c.ants.filter(x => x.sp === sp && !x.dead).sort((x,y) => y.hp/y.maxHp-x.hp/x.maxHp).slice(0,n); if (!a.length) continue;
     l.push([sp, a.length, Math.round(a.reduce((s,x) => s+x.hp/x.maxHp,0)/a.length*100)/100, Math.round(warF(sp)*100)/100]); for (const x of a){ dropBrood(c,x); x.dead = true; } c.ants = c.ants.filter(x => !x.dead); }
-  if (!l.length) return; m.nr = (m.nr || 0)+1; m.out = [...m.out, {id:m.nr, r:m.r, l}].slice(-6); DU.pick = {}; duelPush(); closeModal(); const n = l.reduce((s,e) => s+e[1],0); toast(n+(n > 1 ? ' Kriegerinnen sind' : ' Kriegerin ist')+' unterwegs. Ankunft in '+DUEL_MARSCH+' Sekunden.','good'); sfx('thud',.5);
+  if (!l.length) return; m.nr = (m.nr || 0)+1; m.out = [...m.out, {id:m.nr, r:m.r, l}].slice(-6); DU.pick = {}; duelPush(); closeModal(); const n = l.reduce((s,e) => s+e[1],0); toast(n+(n > 1 ? ' Kriegerinnen sind' : ' Kriegerin ist')+' unterwegs. Ankunft in '+sek(DUEL_MARSCH)+' Sekunden.','good'); sfx('thud',.5);
 }
 const nestBits = c => { const o = new Uint8Array(NW*NH/8+1|0); c.nest.t.forEach((v,i) => { if (v === 0) o[i>>3] |= 1<<(i&7); }); return btoa(String.fromCharCode(...o)); };
 function duelStep(c,dt){   // läuft im Simulationsschritt
@@ -173,7 +173,7 @@ function duelStep(c,dt){   // läuft im Simulationsschritt
   if (g.t > DUEL_ENG){ if (!DU.hunger){ DU.hunger = true; toast('Dürre! Ab jetzt verlieren beide Königinnen langsam Leben.','danger'); alarm('soon'); } c.hp -= c.maxHp*.0013*dt; }
 }
 function duelTick(){   // Uhr statt Bildrate: beide Spiele laufen gleich schnell, auch nach kurzem Wegwischen der App
-  if (!duelOn()) return; const soll = (Date.now()-DU.t0)/1000; for (let n=0; G.t < soll && n < 90 && duelOn(); n++) step(STEP);
+  if (!duelOn()) return; const soll = (Date.now()-DU.t0)/1000*TEMPO; for (let n=0; G.t < soll && n < 90 && duelOn(); n++) step(STEP);
 }
 setInterval(() => { try {
   if (document.hidden && duelOn()) duelTick(); if (!DU.me) return;

@@ -5,7 +5,7 @@ function frame(t){
     const t0 = performance.now();
     if (duelOn()) duelTick();
     else if (G && !G.over && !modal && speed > 0){
-      acc += dt*speed; let n = 0;
+      acc += dt*speed*TEMPO; let n = 0;
       while (acc >= STEP && n < 10){ step(STEP); acc -= STEP; n++; }
       if (n === 10) acc = 0;
       if (n) DBG.simMs = DBG.simMs*.9 + (performance.now()-t0)/n*.1;

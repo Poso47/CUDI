@@ -221,3 +221,6 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Auftrag:** Lobby außer Bild 3 weiter ausarbeiten, Königin spannender und wächst mit dem ganzen Nest, Laden neu mit Marketing und mehr Farbe, darf stärker machen. Fähigkeiten und Insektenbuch bestätigt.
 **Stand:** Skizzen in `vorlagen/koenigin`, `vorlagen/laden`, `vorlagen/lobby_neu` (Quelle `tools/entwurf-lobby`), Ja steht aus. Gebaut: 50 Fähigkeiten, Insektenbuch-Belohnung.
 **Offen:** bessere Fähigkeiten für acht Ameisen, die nur eine Zahl haben (lasius, tapino, lino, pogono, myrmeco, atta, oeco, cata). Erst nach dem Ja.
+
+## 25.12. Rückmeldung vom Testen
+Tempo von Laufen, Graben und Bauen deutlich senken, ohne die Schwierigkeit zu ändern. Kamera startet nah bei der Königin und zoomt mit dem Nest heraus, Funde bleiben versteckt. Texte gehen weg und verdecken nichts. Brutstätte und Eingang (innen und oben passend) zuerst als Skizzen.

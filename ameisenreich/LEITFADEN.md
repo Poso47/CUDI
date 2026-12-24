@@ -71,7 +71,7 @@ Bei den Bienen liegt alles **in** der Zelle, nie obendrauf: Zellen haben Rand, W
 5. Königin oder Revier antippen, um Tiere zu brüten. Alles Gebaute ist antippbar und zeigt seine Funktionen.
 6. Gegner greifen das Nest an und laufen durch die Gänge zur Königin. Stirbt sie, ist die Runde verloren. Wie der Spieler gräbt, ist deshalb seine Verteidigung.
 
-Brutstätte: bei der Königin erweitern oder getrennt bauen.
+Brutstätte: bei der Königin erweitern oder getrennt bauen. Sie bekommt ein eigenes Aussehen ✔ (25.12.), welches ○ (`vorlagen/nest_neu/1_Brutstaette.jpg`).
 
 **Wer macht was** ✔
 - Jede Art macht nur ihre eigenen Aufgaben. Eine Kriegerin sammelt nie.
@@ -79,19 +79,23 @@ Brutstätte: bei der Königin erweitern oder getrennt bauen.
 - Alles, was getragen wird, sieht man beim Tragen und danach als Stapel im Nest.
 
 **Tempo und Einstieg** ✔
-- Ameisen nicht zu schnell, Futterquellen weit genug weg. Man darf nicht durchrennen können.
+- Ameisen nicht zu schnell, Futterquellen weit genug weg. Man darf nicht durchrennen können. **Laufen, Graben und Bauen langsamer ✔ (25.12.)**, genaue Werte ○: `TEMPO` .65 bremst das ganze Spiel gleichmäßig, dazu `REV.home` 1.6, `RWORK` und `BAU.zeit` 9.
+- **Kamera ✔ (25.12.):** Start nah bei der Königin, je größer das Nest, desto weiter zoomt sie heraus. Wer selbst zoomt oder schiebt, behält seine Ansicht, bis das Nest weiter wächst.
+- **Funde in der Erde sind versteckt ✔ (25.12.):** Man sieht sie erst, wenn der Block weg ist.
 - Der Anfang ist leicht und wird Schritt für Schritt erklärt. Danach wird es spürbar schwerer, nichts wird geschenkt.
 - Neues wird nach und nach freigeschaltet, auch Rohstoffe. Nie alles auf einmal zeigen.
 
 **Bedienung** ✔
 - Handy im Querformat, wenige Zeichen statt vieler Knöpfe.
 - Alles passiert in der Spielwelt selbst, nicht in Listen.
+- **Texte verschwinden von selbst ✔ (25.12.):** höchstens zwei Meldungen, keine doppelt, beim Ansichtswechsel weg. Jeder Schritt der Anleitung lässt sich schließen und springt weiter, wenn man schon weiter ist. Kein Feld verdeckt die Stelle, an der man baut.
 
 ### Steuerung
 Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einfach ✔. Form dafür ○: **Königinnenduft**, drei Dufttropfen auf Futter, Graben, Brut und Schutz verteilen. Finger halten ruft Hilfe an diese Stelle ○. Jede Art folgt nur Düften, die zu ihren Aufgaben passen.
 
 ### Nestansicht ✔ (Vorlage: `vorlagen/nest_1.jpg` und `nest_2.jpg`, Skizze 1 und 3 kombiniert)
 - Querschnitt mit Tiefe: heller Himmel, dichtes Gras, Erdhügel als Eingang, darunter das ganze Nest in Erde.
+- **Ein- und Ausgang neu ✔ (25.12.):** Der Gang mündet offen in den Hügel, nie ein Deckel darauf. Innen und von oben dasselbe Bild. Aussehen ○ (`vorlagen/nest_neu/2_Eingang.jpg`).
 - Ein zusammenhängender Umriss mit runden Ecken, dunkle Rückwand oben, heller Boden mit Kante. Im Raster gebaut, aber nie blockig gezeichnet.
 - Das Raster erscheint nur, solange die Schaufel oder der Hammer an ist. Markierte Blöcke sind gelb.
 - Bedienung nach **Aufteilung A** ✔: Knöpfe links und rechts bei den Daumen, Mitte frei, nur die gerade nötigen Werkzeuge, aktiv ist gelb.
@@ -453,6 +457,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 24.12. | Zähmen ab 20, Larven ab 25, Tiere überall auf der Karte, Blüte wirkt begrenzt | Zähmen, Larven |
 | 24.12. | 50 eigene Fähigkeiten, je seltener, desto besser. Einzug kostet Futter, bei starken und seltenen auch Chitin | Zähmen |
 | 25.12. | 50 Fähigkeiten bestätigt. Von der Lobby nur Bild 3. Königin neu und wächst mit dem Nest. Laden komplett neu, edel, darf stärker machen. Insektenbuch mit wenig Nektar | Karten, Laden, Königin |
+| 25.12. | Alles langsamer, Kamera folgt dem Nest, Funde versteckt, Texte gehen weg, Brutstätte und Eingang neu | Tempo, Bedienung, Nest |
 | 24.12. | Verteidigerinnen, 4 bis 10 Plätze, Duell mit 5 oder 10 Karten bestätigt, dazu eigenes Duell-Deck | Karten, Duell |
 
 **Nie wieder als Vorlage nehmen:** Reviere aus der Farbfüllung (`z_Reviere_1`, `z_Reviere_2`), die Biome in `1_Nest`, `2_Biome`, `3_Biome`, Landschaften mit Himmel (`x_Biome`), die sechs Bienennester (`W_Bienennest_Auswahl`) und die Bilder B1 bis B11.

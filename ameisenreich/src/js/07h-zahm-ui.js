@@ -9,10 +9,10 @@ function zahmHud(){
   const an = zAn(), el = $('zpan'); $('sDuftW').hidden = !an; if (an) $('sDuft').textContent = zz().duft;
   const w = an ? zWild() : null, da = w && w.z.seen && w.z.ph < 4 && view === 'surface' && !modal && !G.over && zZu !== w; el.hidden = !da; if (!da) return;
   const z = w.z, sp = z.sp, c = G.colonies[0], m = zMag(sp); let t = '', b = '';
-  if (z.ph === 1){ const h = w.hp/w.maxHp, hi = zHi(z), r = Math.max(0,Math.ceil(ZT.kampf[z.r]-z.kt));
+  if (z.ph === 1){ const h = w.hp/w.maxHp, hi = zHi(z), r = Math.max(0,Math.ceil((ZT.kampf[z.r]-z.kt)/TEMPO));
     t = !z.fahne ? h <= hi ? 'Gleich erschöpft …' : 'Schwäche es bis in den grünen Bereich' : h <= hi ? 'Jetzt zurückziehen!' : 'Zurückziehen, sobald Grün erreicht ist'; if (z.kt > 0) t += ' · flieht in '+r+' s';
     b = z.fahne ? zpKn('halt','flag','Zurück',h <= hi ? 'gn ruf' : 'rot2') : c.rev.deck.some(s => NATUR[s].auf.includes('kampf')) ? zpKn('los','duell','Schwächen','rot2') : ''; if (!b) t = 'Du brauchst Kriegerinnen, um es zu schwächen'; }
-  else if (z.ph === 2){ t = `Lieblingsfutter: ${FOOD[m].n} · ${z.f} von ${zBedarf(sp)} · noch ${Math.ceil(z.rt)} s`; b = z.ruf ? zpKn('ruf','food','Botinnen unterwegs','on') : zpKn('ruf','herz','Füttern','ros'); }
+  else if (z.ph === 2){ t = `Lieblingsfutter: ${FOOD[m].n} · ${z.f} von ${zBedarf(sp)} · noch ${Math.ceil(z.rt/TEMPO)} s`; b = z.ruf ? zpKn('ruf','food','Botinnen unterwegs','on') : zpKn('ruf','herz','Füttern','ros'); }
   else { const n = zBlueten(w), D = zz().duft; t = n ? `Noch ${n} ${n > 1 ? 'Blüten' : 'Blüte'} bis zum Nest`+(D < 1 ? '. Sammlerinnen holen Blüten, die du entdeckt hast' : z.seg.length ? '' : '. Lege jetzt eine Spur') : 'Die Spur reicht bis zum Nest'; b = n ? zpKn('duft','duft','Spur legen',D < 1 ? 'aus' : 'ros',`<i class="pr">${D}</i>`) : ''; }
   const h = `<button class="zb" data-z="hin" aria-label="Tier zeigen"><img src="${antPic(sp,1)}" alt=""></button><p><b>${SPECIES[sp].n}</b> <small style="color:${RAR[z.r].c}">${RAR[z.r].s}</small><br>${t}</p>${b}<button class="zx" data-z="zu" aria-label="Schließen">×</button>`;
   if (el.dataset.h !== h){ el.innerHTML = h; el.dataset.h = h; }

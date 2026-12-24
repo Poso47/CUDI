@@ -1,10 +1,24 @@
 // ---------- Bau-Ansicht: Ameisenfarm-Kasten mit Erde, Gängen und Kammern ----------
 let underBg = null, underKey = '', underAnts = [], carriers = [], worms = null, distCache = {};
 const ncam = {ts:30, x:NW/2, y:4};   // Nahansicht im Revier-Spiel: Blockgröße in Pixeln und Mittelpunkt in Blöcken
+const CAMZ = 78;   // größte Blockgröße
+let camAuto = true, camBox = 0;   // Kamera folgt dem Nest, bis man selbst zoomt oder schiebt
+function camZiel(){   // Ausschnitt um alles Gegrabene. Der erste Gang nach oben zählt nicht, am Anfang ist man nah bei der Königin
+  const c = G.colonies[0], N = c.nest, q = c.chambers[0], cx = NW>>1; let a = q.gx, b = q.gx+2, o = q.gy, u = q.gy+2;
+  for (let i=0;i<N.t.length;i++) if (N.t[i] === 0){ const x = i%NW, y = (i/NW)|0; if (x === cx && y < q.gy && !N.rv[i] && !(y && (N.t[i-1] === 0 || N.t[i+1] === 0))) continue; a = Math.min(a,x); b = Math.max(b,x+1); o = Math.min(o,y); u = Math.max(u,y+1); }
+  const nah = Math.min(CAMZ,Math.max(50,VH/5.4)), ts = Math.max(nestFit(),Math.min(nah,VW/(b-a+5),VH/(u-o+2.8)));
+  return {ts, x:(a+b)/2, y:(o+u)/2-26/ts, n:(b-a)*(u-o)+(b-a)*.01};
+}
+function camStart(){ const z = camZiel(); ncam.ts = z.ts; ncam.x = z.x; ncam.y = z.y; camAuto = true; camBox = z.n; }
+function camFolgt(){   // weich nachziehen, nie während ein Finger drückt oder ein Feld offen ist
+  if (pts.size || modal || rpan || rtool.k === 'queen') return; const z = camZiel();
+  if (z.n > camBox){ camBox = z.n; if (!camAuto && z.ts < ncam.ts) camAuto = true; } if (!camAuto) return; if (rtool.k === 'bau') z.y += $('bauwahl').offsetHeight*.42/z.ts;   // die Baufläche bleibt über dem Feld sichtbar
+  const d = Math.abs(z.ts-ncam.ts), k = .035; if (d > .15) ncam.ts += (z.ts-ncam.ts)*k; else ncam.ts = z.ts; ncam.x += (z.x-ncam.x)*k; ncam.y += (z.y-ncam.y)*k;
+}
 const nestFit = () => Math.max(8, Math.floor(Math.min((VW-20)/(NW+1.4), (VH-20)/(NH+3.6))));
 function nestLayout(){
   if (G && !G.demo && G.colonies[0].rev){
-    const lo = nestFit(), ts = ncam.ts = Math.round(Math.max(lo, Math.min(72, ncam.ts))), fr = Math.max(7, Math.min(16, Math.round(ts*.6))), sky = Math.round(ts*2.2), W = NW*ts, H = NH*ts;
+    const lo = nestFit(), ts = Math.round(ncam.ts = Math.max(lo, Math.min(CAMZ, ncam.ts))), fr = Math.max(7, Math.min(16, Math.round(ts*.6))), sky = Math.round(ts*2.2), W = NW*ts, H = NH*ts;
     const cl = (v,a,b) => a > b ? (a+b)/2 : Math.max(a, Math.min(b, v)), px = 16+fr;
     const ox = Math.round(cl(VW/2-ncam.x*ts, VW-W-px, px)), oy = Math.round(cl(VH*.46-ncam.y*ts, VH-H-px-40, sky+fr+84));
     ncam.x = (VW/2-ox)/ts; ncam.y = (VH*.46-oy)/ts;
@@ -150,6 +164,7 @@ function underAnt(x,y,ang,s,col,spKey,type){
 function renderUnder(){
   const g = G, c = g.colonies[0], S = season(), N = c.nest;
   if (!N) return;
+  if (revOn()) camFolgt();
   const L = nestLayout(), {ts, ox, oy, W, H, sky} = L, tt = performance.now()/1000;
   ctx.setTransform(DPR,0,0,DPR,0,0);
   if (c.rev){ artTick(); renderNest(c,L,S,tt); return revRender(c,L,tt); }

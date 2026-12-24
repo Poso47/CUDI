@@ -71,7 +71,8 @@ for (const k of ZAHM_KEYS) NATUR[k] = {...ZART[k], natur:ZART[k].natur || NATUR_
 for (const k in NATUR) if (NATUR[k].gr) Object.assign(NATUR[k], GROESSE[NATUR[k].gr]);
 const isR = sp => !!(NATUR[sp] && NATUR[sp].gr);   // nur Kämpferinnen haben ein Revier
 const LAGER = 20, BRUT = 21;   // Zonen im Raster neben den Revieren 1 bis 10
-const BAU = {futter:3, zeit:2.6, lager:40, brut:3, volk:4, volk0:20, brut0:6, qf:45, chit:4};   // Futter je Block, Bauzeit, Lagerplatz, Eier und Volk je Block, Volk und Eier am Anfang, Vorrat bei der Königin, Chitin je Weg
+const RWORK = [0, 9, 24, 0, 15, 5];   // Arbeit je Block: Erde, Lehm, Stein (unmöglich), Wurzel, lockere Erde
+const BAU = {futter:3, zeit:9, lager:40, brut:3, volk:4, volk0:20, brut0:6, qf:45, chit:4};   // Futter je Block, Bauzeit, Lagerplatz, Eier und Volk je Block, Volk und Eier am Anfang, Vorrat bei der Königin, Chitin je Weg
 const AUF = [6,12,20,32];   // Chitin für Stufe 2 bis 5
 const isQ = (c,k) => c.qKey === k;
 const qFree = (k,won) => RQ[k].ab <= (won ?? cards.won);
@@ -149,7 +150,7 @@ const waveAt = (L,k) => { const W = L.waves || []; const N = n => Math.max(1, Ma
 const bossT = L => L.boss*REV.wt, bossN = L => L.king ? L.king.n : 'Wolfsspinne';
 const PLATZ = [6,13,17,25,35,45], rvn = () => 4+PLATZ.filter(n => cards.won >= n).length, platzAb = () => PLATZ[rvn()-4];   // Plätze im Deck: 4 am Anfang, je einer mehr nach diesen Leveln, höchstens 10
 // pace = Lauftempo in der Geschichte, wt = Streckung aller Angriffszeiten, wn = Zahl der Angreifer
-const REV = {pace:.68, wt:1.35, wn:.72, crawl:.34, qbite:3, home:2.4, cold:.6, ambush:1.4, upkeep:.006, tile:15, queenHp:170, eggT:2.2, load:4, bossHp:2300, lionHp:2200, bossDmg:13};
+const REV = {pace:.68, wt:1.35, wn:.72, crawl:.34, qbite:3, home:1.6, cold:.6, ambush:1.4, upkeep:.006, tile:15, queenHp:170, eggT:2.2, load:4, bossHp:2300, lionHp:2200, bossDmg:13};
 const rcol = ['#ffd84a','#66d0ff','#ff8f6b','#b6f07a','#e59bff','#2fd6b0','#ffffff','#ff5a86','#4f86ff','#9a74ff'];
 const spCol = a => isW(a.sp) ? SPECIES[a.sp].col : rcol[a.c.rev.deck.indexOf(a.sp)] || a.c.color;   // Hinterleib in der Farbe des Reviers
 const CARDS0 = () => ({c:{lasius:1}, won:0, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile', duel:{}, lar:[], fam:[]});
@@ -396,8 +397,7 @@ function digJobs(c){ const N = c.nest, k = N.ver+'|'+c.rev.mv+''; if (c.dj && c.
   return c.dj = {k, s:[...s]}; }
 function dug(c,i){
   const N = c.nest, v = N.t[i], f = N.it[i]; N.t[i] = 0; N.mk[i] = 0; N.it[i] = 0; delete N.pr[i]; N.ver++; N.dug++; N.last = i;
-  if (f === 1){ c.mat.chit += 4; toast('Chitinstück ausgegraben: +4 Chitin','good'); }
-  if (f === 2){ rein(c,20,0,'leaf'); toast('Samenvorrat ausgegraben: +20 Futter','good'); }
+  if (f){ const ch = f === 1 && abChit(); if (ch) c.mat.chit += 4; else rein(c,20,0,'leaf'); c.rev.fund = {i, k:ch ? 'chit' : 'food', n:ch ? 4 : 20, t:G.t}; sfx('good',.3); toast(ch ? 'Überraschung! Chitin in der Erde: +4' : 'Überraschung! Ein vergrabener Vorrat: +20 Futter','good'); }
   zGraben(c,i); if (rnd() < .4) sfx('click', .1); return TILE_SOIL[v];
 }
 function revInside(a,k,dt){
@@ -429,7 +429,7 @@ function revInside(a,k,dt){
       if (r){
         let t = nb4(a.inn.i).find(i => (N.mk[i] === 1 && diggable(N.t[i])) || (N.mk[i] === 2 && N.t[i] === 0)); if (t === undefined){ R.mv++; return; }
         N.pr[t] = (N.pr[t] || 0)+dt*(F.dig || .9)*stF(a.sp); a.workT = G.t; a.workI = t;
-        if (N.pr[t] >= TILE_WORK[N.mk[t] === 2 ? 1 : N.t[t]]){
+        if (N.pr[t] >= RWORK[N.mk[t] === 2 ? 1 : N.t[t]]){
           if (N.mk[t] === 1){ a.amt = dug(c,t); a.load = 'soil'; }
           else { delete N.pr[t]; N.mk[t] = 0; R.mv++; const busy = c.ants.some(o => o.inn && (o.inn.i === t || o.inn.j === t)) || R.inv.some(o => o.inn.i === t || o.inn.j === t);
             if (busy) N.mk[t] = 2; else if (!openWithout(c,t)) toast('Hier bleibt offen: Es muss immer ein Weg zur Königin und zu jedem Raum führen.','rain'); else { N.t[t] = 1; N.ver++; for (const b of R.brood) if (b.i === t) b.i = queenTiles(c)[2]; } }
@@ -525,12 +525,12 @@ function revColony(c,dt){
   const L = g.cfg.story;
   for (let w; (w = waveAt(L,R.wave)) && g.t >= w.t;){ R.wave++; spawnWave(c,w); }
   const nx = waveAt(L,R.wave);
-  if (nx && !R.warned && nx.t-g.t < 30){ R.warned = true; toast('Angriff in 30 Sekunden: '+nx.n+' × '+(nx.n > 1 ? INSECTS[nx.k].pl : INSECTS[nx.k].n)+'.','danger'); alarm('soon'); }
+  if (nx && !R.warned && nx.t-g.t < 30){ R.warned = true; toast('Angriff in '+sek(30)+' Sekunden: '+nx.n+' × '+(nx.n > 1 ? INSECTS[nx.k].pl : INSECTS[nx.k].n)+'.','danger'); alarm('soon'); }
   if (R.inv.length && view === 'surface' && !g.demo) alarm('nest', 6);   // solange Feinde im Nest sind, auch oben hörbar
   if (L.herd && g.t >= (R.herdT ?? L.herd.t*REV.wt)){ R.herdN = (R.herdN || 0)+1; R.herdT = g.t+L.herd.every*REV.wt; const n = L.herd.n+(R.herdN >> 1), p = edgeSpot(c);
     for (let i=0;i<n;i++){ const b = addBug({k:'ladybug',T:R.herdN > 3 ? 1 : 0,x:p.x,y:p.y}); b.n = null; b.od = 9999; b.herd = true; } toast(n+' Marienkäfer fliegen zu deinen Blattläusen.','danger'); alarm('soon'); }
   if (R.waveOn && !R.inv.some(u => u.wave) && !g.bugs.some(b => b.wave && b.hp > 0)){ R.waveOn = false; R.waveOk = R.wave; toast('Angriff überstanden!','good'); }
-  if (L.boss && !R.boss && g.t >= bossT(L)-30 && !R.bossWarn){ R.bossWarn = true; toast('Der Boden zittert. '+bossN(L)+' kommt in 30 Sekunden!','danger'); alarm('soon'); }
+  if (L.boss && !R.boss && g.t >= bossT(L)-30 && !R.bossWarn){ R.bossWarn = true; toast('Der Boden zittert. '+bossN(L)+' kommt in '+sek(30)+' Sekunden!','danger'); alarm('soon'); }
   if (L.boss && !R.boss && g.t >= bossT(L)){ R.boss = true; const p = edgeSpot(c), K = L.king;
     if (!K) g.spiders.push({x:p.x,y:p.y,a:0,hp:REV.bossHp,maxHp:REV.bossHp,cd:0,ph:0,lastBy:null,boss:true});
     else { const b = addBug({k:K.k, T:K.T, x:p.x, y:p.y}); Object.assign(b, {n:null, od:9999, raid:9999, wave:true, king:true, hp:K.hp, maxHp:K.hp}); b.r *= 1.7; R.waveOn = true; R.escT = g.t; toast(K.n+' ist da!','danger'); alarm('now'); } }

@@ -454,3 +454,9 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 @container (max-width:800px){#zpan{left:10px;right:16px;bottom:calc(112px + var(--sb));}}
 
 .kc.fgold{border-color:#ffc53d;background:linear-gradient(180deg,#7a5210,#2c1a08);box-shadow:inset 0 0 0 2px #fff0b0,0 0 9px rgba(255,197,61,.5);} .kc.fgold[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #fff0b0,0 0 0 3px var(--amber);}
+
+/* Hinweise lassen sich schließen, die Baufläche bleibt frei */
+#rtut{padding-right:44px!important;} #rtutX{position:absolute;right:0;top:0;width:44px;height:100%;min-height:40px;border:0;background:none;color:#8a4f0c;font:700 24px/1 "Fredoka",sans-serif;pointer-events:auto;padding:0;}
+#app.lc.rev:not(:has(#bar.under)) #rtut{right:130px;max-width:calc(100% - 380px);}
+#app.rev #goals{pointer-events:auto;cursor:pointer;} #app.rev #goals.zu>:not(:first-child),#app.rev #goals.zu ul{display:none;} #app.rev #goals.zu{padding:6px;}
+#app.lc #bauwahl{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 10px;text-align:left;} #app.lc #bauwahl[hidden]{display:none;} #app.lc #bauwahl small{margin:0;min-width:96px;max-width:130px;} #app.lc #bauwahl .rl{min-width:0;}

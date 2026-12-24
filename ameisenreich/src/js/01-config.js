@@ -13,6 +13,8 @@ const TUNE_INFO = {
 };
 const TUNE = Object.assign({}, TUNE_DEF);
 try { Object.assign(TUNE, JSON.parse(localStorage.getItem('ameisenreich.tune')||'{}')); } catch(e){}
+const TEMPO = .65;   // Spielzeit je echter Sekunde: bremst alles gleichmäßig, die Schwierigkeit bleibt gleich
+const sek = t => Math.max(5,Math.round(t/TEMPO/5)*5);   // echte Sekunden für Texte
 const STEP = 1/30, CELL = 10, FC = 40, HC = 48, NEST_R = 22, SEASON_LEN = 120;
 const TYPES = {
   worker:  {n:'Arbeiterin', cost:10, hp:10, dmg:1, spd:38, carry:2, life:300, time:3},
@@ -157,4 +159,4 @@ const LEVELS = [
   {n:'Das Reich', biome:'forest', size:'large', nests:['wasp','termite','mantis','stag','earwig'], seasons:true, goals:[{k:'level',v:12},{k:'conquer'}]},
 ];
 const upCost = (u,l) => Math.round(u.base*Math.pow(1.8,l));
-const fmtT = t => { t = Math.floor(t); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); };
+const fmtT = t => { t = Math.floor(t/TEMPO); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); };

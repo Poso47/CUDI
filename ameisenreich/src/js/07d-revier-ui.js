@@ -60,6 +60,7 @@ function revRender(c,L,tt){
     if (u.hitT && g.t-u.hitT < .12) oval(ctx,x,y,ts*.4,ts*.4,0,'rgba(255,255,255,.45)');
     bar(x,y-ts*(big ? 1.1 : .7),ts*(big ? 2 : .9),u.hp/u.maxHp,'#ff6a4a'); });
   zNest(c,L); kNestBild(c,L,tt);
+  if (R.fund && g.t-R.fund.t < 2){ const F = R.fund, k = (g.t-F.t)/2, a = tileC(L,F.i), y = a.y-ts*k*.9; ctx.globalAlpha = Math.min(1,(1-k)*2.5); for (let j=0;j<7;j++){ const w = j*.9+k; ctx.strokeStyle = 'rgba(255,232,150,.8)'; ctx.lineWidth = ts*.05; ctx.beginPath(); ctx.moveTo(a.x+Math.cos(w)*ts*(.35+k*.3),y+Math.sin(w)*ts*(.35+k*.3)); ctx.lineTo(a.x+Math.cos(w)*ts*(.5+k*.4),y+Math.sin(w)*ts*(.5+k*.4)); ctx.stroke(); } if (F.k === 'chit') sorte('chit',a.x,y,ts*.24); else klumpen([0,1,2].map(j => ['leaf',a.x+(j-1)*ts*.2,y+(j%2)*ts*.13,j]),ts*.13); nText('+'+F.n,a.x+ts*.5,y-ts*.32,Math.max(12,ts*.3),'#fff3b0'); ctx.globalAlpha = 1; }
   // Aufwertung fertig: Schein über dem Revier
   if (R.neu && g.t-R.neu.t < 2.5){ const l = isR(R.neu.sp) ? rvTiles(c,R.neu.sp) : queenTiles(c), k = (g.t-R.neu.t)/2.5; ctx.fillStyle = `rgba(255,240,170,${.5*(1-k)})`; for (const i of l){ const a = tileC(L,i); ctx.beginPath(); ctx.arc(a.x,a.y,ts*(.4+k*.7),0,6.283); ctx.fill(); } }
   // Namen über den Bereichen: passen sich der Breite an, weichen einander aus und bleiben unter keiner Anzeige liegen
@@ -73,7 +74,7 @@ function revRender(c,L,tt){
     const r = chips.find(r => n.X+n.W2 > r[0] && n.X-n.W2 < r[2] && n.Y+n.f*.5 > r[1] && n.Y-n.h < r[3]); if (r){ const y = r[3]+n.h; if (y-n.Y > ts*.9+n.f) continue; n.Y = y; } nText(n.z1,n.X,n.z2 ? n.Y-n.f*.95 : n.Y,n.f,n.col); if (n.z2) nText(n.z2,n.X,n.Y,n.f*.82,'#fff'); }
   if (rtool.k === 'queen' && hoverT){ const r = ROOM.queen, p = placeAt(c,'queen',hoverT.x,hoverT.y), ok = revSpotOk(c,p); ctx.fillStyle = ok ? 'rgba(90,200,110,.35)' : 'rgba(230,80,60,.35)'; ctx.strokeStyle = ok ? '#5fd07a' : '#e8553f'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(ox+p.gx*ts+1,oy+p.gy*ts+1,r.w*ts-2,r.h*ts-2,6); ctx.fill(); ctx.stroke(); }
   // Zielhilfe des Tutorials
-  const T = revTut(c); if (T && T.at){ const i = T.at(c); if (i >= 0){ const kq = QT.includes(i), a = kq ? {x:qx, y:oy+(q0.gy+1)*ts} : tileC(L,i), r = ts*((kq ? 1.35 : 1)+.12*Math.sin(tt*4)); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(a.x,a.y,r,0,6.283); ctx.stroke(); ctx.strokeStyle = '#efa63c'; ctx.beginPath(); ctx.arc(a.x,a.y,r+3,0,6.283); ctx.stroke(); } }
+  const T = R.tutZu !== R.tut && revTut(c); if (T && T.at){ const i = T.at(c); if (i >= 0){ const kq = QT.includes(i), a = kq ? {x:qx, y:oy+(q0.gy+1)*ts} : tileC(L,i), r = ts*((kq ? 1.35 : 1)+.12*Math.sin(tt*4)); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(a.x,a.y,r,0,6.283); ctx.stroke(); ctx.strokeStyle = '#efa63c'; ctx.beginPath(); ctx.arc(a.x,a.y,r+3,0,6.283); ctx.stroke(); } }
 }
 let chips = [];   // Flächen der Anzeigen oben, dort steht kein Name
 const revSpotOk = (c,p) => spotOk(c,'queen',p.gx,p.gy,0);
@@ -87,12 +88,12 @@ const RTUT = {
   0:[
     {t:'Das ist deine Königin. Tippe sie an.', at:qTile, done:c => c.rev.sawQ},
     {t:'Tippe auf die Schaufel. In der Erde erscheint ein Raster.', knopf:'dig', done:c => rtool.k === 'dig' || c.nest.dug > 3 || c.nest.mk.includes(1)},
-    {t:'Ziehe neben der Königin über mindestens 4 Blöcke. Gelbe Blöcke räumen deine Arbeiterinnen weg.', at:besides, done:c => c.nest.mk.filter(v => v === 1).length+c.nest.dug >= 4},
-    {t:'Sie tragen die Erde Block für Block nach oben. Warte, bis die Fläche frei ist.', done:c => c.nest.dug >= 4},
+    {t:'Ziehe neben der Königin über mindestens 4 Blöcke. Gelbe Blöcke räumen deine Arbeiterinnen weg.', stark:1, at:besides, done:c => c.nest.mk.filter(v => v === 1).length+c.nest.dug >= 4},
+    {t:'Sie tragen die Erde Block für Block nach oben. Warte, bis die Fläche frei ist.', stark:1, done:c => c.nest.dug >= 4},
     {t:'Gebaut wird nur auf freier Fläche. Tippe auf den Hammer und wähle „Brutstätte“.', knopf:'bau', done:c => (rtool.k === 'bau' && rtool.z === 'brut') || zPlan(c,'brut') >= 4},
-    {t:'Ziehe über 4 freie Blöcke. Arbeiterinnen holen Futter und bauen damit.', at:freiAt, done:c => zPlan(c,'brut') >= 4},
-    {t:'Jetzt fehlt Futter. Tippe auf den Pfeil nach oben.', knopf:'view', done:c => view === 'surface' || c.st.gathered > 5},
-    {t:'Wähle „Duftspur“ und ziehe eine Linie vom Hügel zum Futter. Sammlerinnen folgen dem Duft.', done:c => c.st.gathered >= 6},
+    {t:'Ziehe über 4 freie Blöcke. Arbeiterinnen holen Futter und bauen damit.', stark:1, at:freiAt, done:c => zPlan(c,'brut') >= 4},
+    {t:'Jetzt fehlt Futter. Tippe auf den Pfeil nach oben.', knopf:'view', done:c => view === 'surface' || c.st.gathered >= 20},
+    {t:'Wähle „Duftspur“ und ziehe eine Linie vom Hügel zum Futter. Sammlerinnen folgen dem Duft.', done:c => c.st.gathered >= 20},
     {t:'Futter geht zur Königin, erst dann legt sie Eier. Tippe sie im Nest an und drücke bei ihr auf den grünen Kreis.', at:qTile, done:c => c.rev.auto.lasius || c.st.born > 0 || c.rev.brood.length > 1},
     {t:'Sieh zu: Ei, Larve, Puppe, Ameise. Arbeiterinnen tragen die Eier in die Brutstätte und füttern sie.', done:c => c.st.born >= 3},
   ],
@@ -128,16 +129,19 @@ RTUT[13] = [
 RTUT[22] = [
   {t:'Im Winter wächst draußen nichts nach. Baue ein großes Futterlager und bring die Königin auf Tiefe 9 oder tiefer.', done:c => qDeep(c) >= 9 && zTiles(c,LAGER).length > 0},
 ];
-function revTut(c){ const l = G.opts.mode === 'story' && RTUT[G.opts.level]; if (!l) return null; const R = c.rev; R.tut = R.tut || 0; while (R.tut < l.length && l[R.tut].done(c)){ R.tut++; if (R.tut === l.length) toast('Gut gemacht! Ab hier entscheidest du.','good'); } return l[R.tut] || null; }
+function revTut(c){ const l = G.opts.mode === 'story' && RTUT[G.opts.level]; if (!l) return null; const R = c.rev; R.tut = R.tut || 0; for (let k=l.length-1;k>R.tut;k--) if (l[k].stark && l[k].done(c)){ R.tut = k; break; }   // wer schon weiter ist, bekommt keine alten Schritte mehr gezeigt
+  while (R.tut < l.length && l[R.tut].done(c)){ R.tut++; if (R.tut === l.length) toast('Gut gemacht! Ab hier entscheidest du.','good'); } return l[R.tut] || null; }
 
 // ---------- Leiste und Anzeige ----------
+$('rtutX').addEventListener('click', () => { const R = G.colonies[0].rev; if (R){ R.tutZu = R.tut; revHud(); } });   // schließt diesen Schritt, der nächste meldet sich wieder
+$('goals').addEventListener('click', () => { if (revOn()){ $('goals').classList.toggle('zu'); revHud(); } });
 function revHud(){
   const on = !!revOn(); $('app').classList.toggle('rev', on); $('app').classList.toggle('duel', duelOn()); $('rtut').hidden = true; $('rinfo').hidden = true; $('ralarm').hidden = true; if (!on) return;
   const c = G.colonies[0], R = c.rev, L = G.cfg.story;
   $('ralarm').hidden = !(R.inv.length && view === 'surface' && !modal); if (R.inv.length) $('ralarm').querySelector('b').textContent = R.inv.length+(R.inv.length > 1 ? ' Feinde' : ' Feind')+' im Nest!';
   $('sPop').textContent = c.ants.length+(revCap(c) ? ' / '+revCap(c) : ''); $('sFood').textContent = Math.floor(c.food)+' / '+revStore(c); $('sFood').classList.toggle('full',c.food >= revStore(c)-1);
   const bv = $('btnView'), vn = view === 'under' ? 'Nach oben' : 'Ins Nest'; if (bv.title !== vn || !bv.querySelector('.sy')){ bv.querySelector('.sy')?.remove(); bv.insertAdjacentHTML('afterbegin',sym(view === 'under' ? 'up' : 'down')); bv.title = vn; } bv.querySelector('b').textContent = vn;
-  const T = revTut(c), kn = T && T.knopf; document.querySelectorAll('#app .ruf').forEach(b => b.classList.remove('ruf')); bv.classList.toggle('ruf',kn === 'view'); if (T && !modal){ $('rtut').hidden = false; if ($('rtutT').textContent !== T.t) $('rtutT').textContent = T.t; }
+  const T = revTut(c), kn = T && T.knopf; document.querySelectorAll('#app .ruf').forEach(b => b.classList.remove('ruf')); bv.classList.toggle('ruf',kn === 'view'); if (T && !modal && R.tutZu !== R.tut && (!rpan || T.at === qTile)){ $('rtut').hidden = false; if ($('rtutT').textContent !== T.t) $('rtutT').textContent = T.t; }
   const nx = waveAt(L,R.wave), boss = L.boss && !R.boss ? bossT(L)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
   const alarm = R.inv.length ? R.inv.length+' im Nest' : boss !== null && boss < nw ? 'Boss '+fmtT(Math.max(0,boss)) : nx ? fmtT(Math.max(0,nw)) : '';
   const at = $('sAtt'); at.hidden = !alarm; at.querySelector('b').textContent = alarm; at.classList.toggle('a',R.inv.length > 0); at.title = R.inv.length ? 'Feinde im Nest' : boss !== null && boss < nw ? bossN(L)+' kommt' : 'Nächster Angriff';
@@ -218,10 +222,10 @@ $('rpanX').addEventListener('click', () => { rpan = null; revHud(); });
 // ---------- Eingabe im Nest ----------
 let rpinch = null;
 function revPinch(){   // zwei Finger: zoomen und verschieben; ein begonnener Strich zählt dann nicht
-  const [a,b] = [...pts.values()], L = nestLayout(), mx = (a.x+b.x)/2, my = (a.y+b.y)/2; rdrag = null;
+  const [a,b] = [...pts.values()], L = nestLayout(), mx = (a.x+b.x)/2, my = (a.y+b.y)/2; rdrag = null; camAuto = false;
   rpinch = {ts:L.ts, d:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y)), x:(mx-L.ox)/L.ts, y:(my-L.oy)/L.ts};
 }
-function nestZoom(p,f){ const L = nestLayout(), x = (p.x-L.ox)/L.ts, y = (p.y-L.oy)/L.ts; ncam.ts = f > 1 ? Math.ceil(L.ts*f) : Math.floor(L.ts*f); ncam.ts = Math.max(nestFit(), Math.min(72, ncam.ts)); ncam.x = x-(p.x-VW/2)/ncam.ts; ncam.y = y-(p.y-VH*.46)/ncam.ts; }
+function nestZoom(p,f){ camAuto = false; const L = nestLayout(), x = (p.x-L.ox)/L.ts, y = (p.y-L.oy)/L.ts; ncam.ts = f > 1 ? Math.ceil(L.ts*f) : Math.floor(L.ts*f); ncam.ts = Math.max(nestFit(), Math.min(CAMZ, ncam.ts)); ncam.x = x-(p.x-VW/2)/ncam.ts; ncam.y = y-(p.y-VH*.46)/ncam.ts; }
 function revDown(p){
   const c = G.colonies[0], t = nestPick(p.x,p.y); hoverT = t; rdrag = {p, t, on:null, moved:false, pan:true}; if (!t) return;
   const i = nIdx(t.x,t.y), N = c.nest;
@@ -233,9 +237,9 @@ function revDown(p){
 }
 function revPaint(t){ const c = G.colonies[0], i = nIdx(t.x,t.y); if (rtool.k === 'bau') revBau(c,i,rtool.z,rdrag.on); else if (rtool.k === 'dig'){ if (rdrag.on || c.nest.mk[i] === 1) revMark(c,i,rdrag.on ? 1 : 0); } else if (rtool.k === 'fill'){ if (rdrag.on || c.nest.mk[i] === 2) revMark(c,i,rdrag.on ? 2 : 0); } }
 function revMove(p){
-  if (rpinch){ if (pts.size < 2) return; const [a,b] = [...pts.values()], L = nestLayout(), mx = (a.x+b.x)/2, my = (a.y+b.y)/2; ncam.ts = Math.max(nestFit(), Math.min(72, rpinch.ts*Math.hypot(a.x-b.x,a.y-b.y)/rpinch.d)); ncam.x = rpinch.x-(mx-VW/2)/ncam.ts; ncam.y = rpinch.y-(my-VH*.46)/ncam.ts; return; }
+  if (rpinch){ if (pts.size < 2) return; const [a,b] = [...pts.values()], L = nestLayout(), mx = (a.x+b.x)/2, my = (a.y+b.y)/2; ncam.ts = Math.max(nestFit(), Math.min(CAMZ, rpinch.ts*Math.hypot(a.x-b.x,a.y-b.y)/rpinch.d)); ncam.x = rpinch.x-(mx-VW/2)/ncam.ts; ncam.y = rpinch.y-(my-VH*.46)/ncam.ts; return; }
   if (!rdrag) return; hoverT = nestPick(p.x,p.y); if (Math.hypot(p.x-rdrag.p.x,p.y-rdrag.p.y) > 8) rdrag.moved = true;
-  if (rdrag.pan && rdrag.moved){ const q = rdrag.l || rdrag.p; ncam.x -= (p.x-q.x)/ncam.ts; ncam.y -= (p.y-q.y)/ncam.ts; rdrag.l = p; return; }
+  if (rdrag.pan && rdrag.moved){ camAuto = false; const q = rdrag.l || rdrag.p; ncam.x -= (p.x-q.x)/ncam.ts; ncam.y -= (p.y-q.y)/ncam.ts; rdrag.l = p; return; }
   if (rdrag.on === null) return; const q = rdrag.l || rdrag.p, L = nestLayout(), n = Math.ceil(Math.hypot(p.x-q.x,p.y-q.y)/(L.ts*.4))+1;
   for (let k=1;k<=n;k++){ const t = nestPick(q.x+(p.x-q.x)*k/n, q.y+(p.y-q.y)*k/n); if (t) revPaint(t); } rdrag.l = p;
 }
@@ -276,7 +280,7 @@ $('rpanB').addEventListener('click', e => { const b = e.target.closest('[data-ra
   revHud(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && rpan && !modal){ rpan = null; revHud(); } });
 
-function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'none'}; rpan = null; begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; ncam.ts = Math.max(nestFit(), VH < 420 ? 40 : 44); ncam.x = NW/2; ncam.y = VH < 420 ? 2.1 : 4.6; hoverT = null; revHud(); }
+function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'none'}; rpan = null; begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; camStart(); hoverT = null; revHud(); }
 function revEnd(won){
   const i = G.opts.level, L = STORY[i], first = won && i >= cards.won, got = [], K = KAP[kapOf(i)], nq = first ? Object.keys(RQ).filter(k => RQ[k].ab === i+1) : [], lv0 = {}; for (const k in cards.c) lv0[k] = cardLv(k);
   let nk = 0; if (won){ dayRoll(); misAdd('win',1); saveNek(); }
