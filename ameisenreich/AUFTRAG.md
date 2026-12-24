@@ -158,5 +158,5 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Ergebnis:** `innenB` neu, Nahaufnahmen `abBrut`, `abSpiel` mit Honig, Propolis und Zellen. Offen: Herkunft von Propolis. Danach korrigiert: keine Eier mehr in den Biomen, bei Ameisen und Bienen.
 
 ## Restliche Bienenreviere
-**Auftrag:** Die 7 fehlenden Bienenreviere zeichnen, Propolis von bewachten Harzstellen. Danach: näher an der Bienenart, als Biom, bei allen. Danach: dezenter. Danach: keine Rohre, Deko nur natürlich und pflanzlich, zum Beispiel Pilze.
-**Ergebnis:** alle 11 Reviere in `heimat.js` (`innenB`, `innenC`, `innenD`), ruhige Wände aus der Heimat der Art, darauf nur Pilze, Moos, Farne, Ranken und Blüten. Harzstelle in `abHarz`. Das Spiel ist unverändert.
+**Auftrag:** Die 7 fehlenden Bienenreviere zeichnen, Propolis von bewachten Harzstellen. Danach: näher an der Bienenart, als Biom, bei allen. Danach: dezenter. Danach: keine Rohre, Deko nur natürlich und pflanzlich, zum Beispiel Pilze. Danach: Wabenmuster in jedem Biom sichtbar, es bleibt ein Bienenstock.
+**Ergebnis:** alle 11 Reviere in `heimat.js` (`innenB`, `innenC`, `innenD`), die Wabe läuft durch alle Räume, ein Teil der Zellen ist mit dem Material der Heimat gefüllt, darauf nur Pilze, Moos, Farne, Ranken und Blüten. Harzstelle in `abHarz`. Das Spiel ist unverändert.

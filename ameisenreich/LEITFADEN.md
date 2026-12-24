@@ -82,7 +82,7 @@ Nur Kämpferinnen haben ein Revier. Sammlerinnen und Arbeiterinnen sind immer in
 
 ### Biom-Rezept ✔ (Vorlage: `N1_Ameisen`, bestätigt)
 Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
-1. **eine** Rückwand, durchgehend aus dem Baustoff der Art, der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete
+1. **eine** Rückwand, durchgehend aus dem Baustoff der Art. **Bei den Bienen ist das Wabenmuster in jedem Biom zu sehen** ✔: dasselbe Raster wie in der Mitte, das Biom färbt die Zellen und füllt einen Teil davon mit seinem Material (Moos, Sand, Stein, Blätter, Holz). So bleibt es ein Bienenstock. Weiter gilt: der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete
 2. **ein** Boden mit Kante
 3. **Gewachsenes** aus der echten Heimat der Art als ruhige Deko in der Wand: Pilze, Farne, Moos, Ranken, Blüten. **Keine Rohre, Gänge, Löcher oder Bauwerke** ✔ (die vier bestätigten Ameisenräume bleiben, wie sie sind)
 4. **höchstens drei** kleine Dinge aus der echten Heimat
