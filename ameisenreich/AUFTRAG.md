@@ -206,3 +206,9 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Ergebnis:** `07d-revier-ui.js` (Leiste, Feld unten, Info), `06c-symbole.js` (erzeugt), `06b-nestbild.js` (Klumpen), `tools/bedien-test.mjs` (38 Prüfungen).
 **Gelernt:** Der Tipp, der ein Feld öffnet, darf darin nichts auslösen. Duelltests brauchen je einen eigenen Server.
 **Nächster Schritt:** Etappe 3 (Level bis 50, Zähmen).
+
+## Zähmen, Larven und 50 Insekten im Spiel
+**Auftrag:** Alles, was zu den Ameisen gehört, plus zähmbare Tiere. Überall auf der Karte, nicht einfach. Eine Blüte wirkt begrenzt. Zähmen ab Level 20, Larven ab 25.
+**Ergebnis:** `01b-zahm.js`, `04h-zahm.js`, `07h-zahm-ui.js`, Prüfung mit `tools/zahm-test.mjs` (alle vier Seltenheiten, Larven, alle 50 Arten).
+**Gelernt:** `ctx.filter` auf der ganzen Karte kostete 5 Sekunden je Weltaufbau. Filter immer auf das kleine Bild anwenden.
+**Nächster Schritt:** Level 32 bis 50.

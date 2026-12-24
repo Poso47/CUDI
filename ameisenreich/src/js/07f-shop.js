@@ -29,7 +29,7 @@ function dayRoll(){   // neuer Tag: drei Aufgaben und drei Angebote, für den ga
   const pick = (l,n) => { l = l.slice(); const o = []; while (o.length < n && l.length) o.push(l.splice((r()*l.length)|0,1)[0]); return o; };
   const f = cards.won < 3 ? .15 : cards.won < 7 ? .4 : 1; NEK.day = t; NEK.cnt = {}; NEK.got = false;
   NEK.mis = pick(Object.keys(MIS).filter(k => (k !== 'duel' || duelFree()) && (k !== 'kill' || cards.won >= 3)), 3).map(k => ({k, v:Math.max(1,Math.round(MIS[k].v*f))}));
-  const own = q => Object.keys(cards.c).filter(k => NATUR[k] && NATUR[k].r === q), offer = [...pick(own(1),1), ...pick(own(0),3)].slice(0,3);
+  const own = q => Object.keys(cards.c).filter(k => NATUR[k] && !isZ(k) && NATUR[k].r === q), offer = [...pick(own(1),1), ...pick(own(0),3)].slice(0,3);
   NEK.sold = offer.map(k => NATUR[k].r ? {k, n:2, p:110, out:false} : {k, n:5, p:90, out:false}); saveNek();
 }
 const misAdd = (k,n) => { if (n > 0) NEK.cnt[k] = (NEK.cnt[k] || 0)+n; };

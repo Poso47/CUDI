@@ -144,7 +144,7 @@ function step(dt){
     for (const a of c.ants) if (!a.dead) antStep(a,dt);
   }
   for (const s of g.spiders) (s.kind === 'beetle' ? beetleStep : s.kind === 'pit' ? pitStep : spiderStep)(s,dt);
-  insectStep(dt);
+  insectStep(dt); zStep(dt);
   eventsStep(dt); fxStep(dt);
   if (g.steps % 60 === 0) achCheck();
   for (const c of g.colonies) if (c.ants.some(a => a.dead)) c.ants = c.ants.filter(a => !a.dead);

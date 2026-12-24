@@ -11,7 +11,7 @@ const wAb = (a,o) => Math.hypot(a.x-o.x,a.y-o.y), wReich = o => o.tr ? 12 : INSE
 function wFeinde(c){   // Angreifer nahe am Nest, einmal je Schritt
   const g = G; if (c.wf && c.wf.s === g.steps) return c.wf.l;
   const l = [], d = o => Math.hypot(o.x-c.x,o.y-c.y);
-  for (const b of g.bugs) if (b.hp > 0 && d(b) < (b.raid > 0 || b.wave ? WA.auge : WA.nah)) l.push(b);
+  for (const b of g.bugs) if (b.hp > 0 && !b.z && d(b) < (b.raid > 0 || b.wave ? WA.auge : WA.nah)) l.push(b);
   for (const s of g.spiders) if (s.kind !== 'pit' && s.hp > 0 && !s.gone && d(s) < (s.boss ? WA.auge : WA.nah)) l.push(s);
   for (const u of c.rev.tr || []) if (u.hp > 0 && !u.gone) l.push(u);
   c.wf = {s:g.steps, l}; return l;
@@ -23,6 +23,7 @@ function wHieb(a,o,dmg){
 function wTot(a){ if (a.dead) return; a.dead = true; a.c.st.lost++; fxDeath(a.x,a.y,SPECIES[a.sp].col,a.sp,a.type); }
 // Treffer auf eine Ameise: Rasenameisen im Schulterschluss teilen ihn, eine Getragene wird von ihrer Trägerin geschützt
 function wTeilen(t,dmg){
+  if (t.sp && NATUR[t.sp]) dmg = zSchutz(t,dmg); if (!dmg) return 0;
   if (t.trg && !t.trg.dead){ t.trg.hp -= dmg; if (t.trg.hp <= 0) wTot(t.trg); return 0; }
   if (!t.kette) return dmg; const S = t.kette.filter(o => !o.dead), k = dmg/S.length; let rest = dmg;
   for (const o of S) if (o !== t && o.hp > k){ o.hp -= k; o.hitT = G.t; rest -= k; } t.hitT = G.t; return rest;
@@ -142,7 +143,7 @@ function wBoden(){   // unter den Ameisen: gelber Kleber der Explodierenden
 const wBalken = (x,y,w,p,col) => { ctx.fillStyle = 'rgba(10,6,3,.75)'; ctx.fillRect(x-w/2-1,y-1,w+2,5); ctx.fillStyle = col; ctx.fillRect(x-w/2,y,w*Math.max(0,Math.min(1,p)),3); };
 function wOben(){   // über den Tieren: jede Fähigkeit hat ihr eigenes Bild
   const c = G.colonies[0], R = c.rev; if (!R) return; const tt = performance.now()/1000;
-  for (const u of R.tr || []){ if (u.hp <= 0) continue; const fr = antSprites('#ff3b2e',INV_X[u.k].sp).soldier, f = fr[(u.ph*2|0)%4], k = 26*ANT_VIS*SPECIES[INV_X[u.k].sp].sz*1.3/f.width; ctx.save(); ctx.translate(u.x,u.y); ctx.strokeStyle = 'rgba(255,60,40,.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0,0,11,0,6.283); ctx.stroke(); ctx.rotate(u.a); ctx.scale(k,k); ctx.drawImage(f,-f.width/2,-f.height/2); ctx.restore(); wBalken(u.x,u.y-15,16,u.hp/u.maxHp,'#ff6a4a'); }
+  for (const u of R.tr || []){ if (u.hp <= 0) continue; const zs = isZ(INV_X[u.k].sp) && artSet(INV_X[u.k].sp,1), fr = zs ? zs.fr.filter(Boolean) : antSprites('#ff3b2e',INV_X[u.k].sp).soldier, f = fr[(u.ph*2|0)%fr.length], k = 26*ANT_VIS*(zs ? zGr(INV_X[u.k].sp) : SPECIES[INV_X[u.k].sp].sz*1.3)/f.width; ctx.save(); ctx.translate(u.x,u.y); ctx.strokeStyle = 'rgba(255,60,40,.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0,0,11,0,6.283); ctx.stroke(); ctx.rotate(u.a); ctx.scale(k,k); ctx.drawImage(f,-f.width/2,-f.height/2); ctx.restore(); wBalken(u.x,u.y-15,16,u.hp/u.maxHp,'#ff6a4a'); }
   for (const o of wFeinde(c)) if (o.kleb > 0){ ctx.fillStyle = '#ffd21c'; ctx.strokeStyle = '#7a5200'; ctx.lineWidth = 1; for (let i=0;i<6;i++){ const w = i*1.05, r = (o.r || 12)*.8; ctx.beginPath(); ctx.arc(o.x+Math.cos(w)*r,o.y+Math.sin(w)*r,2.6+(i%2)*1.4,0,6.283); ctx.fill(); ctx.stroke(); } }
   for (const a of c.ants){ if (a.inn || a.dead) continue; if (a.trg){ wBalken(a.x,a.y-15,16,a.hp/a.maxHp,'#9dffb0'); continue; } if (!isW(a.sp)) continue;
     if (a.kette){ const i = a.kette.indexOf(a), n = a.kette[i+1]; if (n && !n.dead && n.kette && wAb(a,n) < 30){ const v = G.t-Math.max(a.hitT || -9,n.hitT || -9) < .22; ctx.lineCap = 'round'; for (const [b,f] of [[v ? 7 : 5,'#2a1a0c'],[v ? 4 : 2.4,v ? '#fff' : '#ffcf5a']]){ ctx.strokeStyle = f; ctx.lineWidth = b; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(n.x,n.y); ctx.stroke(); } } }

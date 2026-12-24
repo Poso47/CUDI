@@ -216,6 +216,7 @@ function endPointer(e){
   pts.delete(e.pointerId);
   if (gesture === 'rev' && e.type === 'pointerup') revUp();
   if (gesture === 'utap' && moved < 14 && !G.demo) underTap(p.x,p.y);
+  if ((gesture === 'tap' || gesture === 'pan') && moved < 12 && pts.size === 0 && e.type === 'pointerup' && !G.demo && zTipp(toWorld(p.x,p.y))) gesture = 'none';
   if (gesture === 'tap' && pts.size === 0) tapAt(toWorld(p.x,p.y));
   if (pts.size === 0 || gesture === 'pinch') gesture = 'none';
 }

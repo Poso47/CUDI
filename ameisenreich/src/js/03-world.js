@@ -44,11 +44,12 @@ function toonGround(cv){   // Boden in Pixelauflösung: weich, kräftig, in flac
 function atl(x, name, cx, cy, size, rot, alpha){
   const A = IMG.atlas, r = typeof ATLAS === 'object' && ATLAS[name]; if (!A || !r) return false;
   if (PIX_ON()){   // als Pixel-Sprite in echter Bildpunktgröße, mit 1-Pixel-Umriss
-    const key = name+'|'+Math.round(size); let t = TOON[key];
+    const fx = x.filter && x.filter !== 'none' ? x.filter : '', key = name+'|'+Math.round(size)+'|'+fx; let t = TOON[key];
     if (!t){ const sc = size/Math.max(r[2],r[3])*pxScale(), tw = Math.max(2, Math.round(r[2]*sc)), th = Math.max(2, Math.round(r[3]*sc));
-      t = TOON[key] = toonize(shrink(A, r[0], r[1], r[2], r[3], tw, th), 0, 0, tw, th, 1); }
+      t = TOON[key] = toonize(shrink(A, r[0], r[1], r[2], r[3], tw, th), 0, 0, tw, th, 1);
+      if (fx){ const c = document.createElement('canvas'); c.width = t.width; c.height = t.height; const y = c.getContext('2d'); y.filter = fx; y.drawImage(t,0,0); t = TOON[key] = c; } }   // Farbfilter je Bildvorlage einmal statt je Pflanze über die ganze Karte: Weltaufbau 5 s → unter 1 s
     const k = 1/pxScale();
-    x.save(); x.imageSmoothingEnabled = true; x.translate(cx,cy); if (rot) x.rotate(rot); if (alpha != null) x.globalAlpha = alpha;
+    x.save(); if (fx) x.filter = 'none'; x.imageSmoothingEnabled = true; x.translate(cx,cy); if (rot) x.rotate(rot); if (alpha != null) x.globalAlpha = alpha;
     x.drawImage(t, -t.width*k/2, -t.height*k/2, t.width*k, t.height*k); x.restore(); return true;
   }
   const s = size/Math.max(r[2],r[3]);

@@ -3,9 +3,9 @@
 // Losgeschickte Kriegerinnen verlassen das eigene Volk und laufen beim Gegner als Eindringlinge durch seine Gänge.
 // Leitung, erste passende gewinnt: 1) Raum des Artefakts  2) Nachrichtendienst MQTT (Web und App)  3) WebRTC mit Einladungstext.
 // Vor dem Start für viele Spieler: eigenen Dienst eintragen. Die Adressen hier sind öffentliche Testdienste ohne Garantie.
-const NETZ = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], NETZ_T = 'k7q2vx/3/';
+const NETZ = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], NETZ_T = 'k7q2vx/4/';
 const TUNE_D = {gap:.3, dmg:1.3, hp:1.2};   // gleich starker Angriff: abgewehrt, kostet aber rund ein Drittel der Verteidigung
-const DUEL_V = 4, DUEL_MARSCH = 20, DUEL_ENG = 900;
+const DUEL_V = 5, DUEL_MARSCH = 20, DUEL_ENG = 900;
 const DUEL_L = {n:'Duell', ants:{lasius:3}, aphids:1, biome:'meadow', goals:[{k:'duel',v:1}], waves:[{t:260,k:'earwig',n:3,T:0},{t:480,k:'locust',n:8,T:0}], story:''};
 for (const sp in NATUR) INV_X['a_'+sp] = {n:SPECIES[sp].n, pl:SPECIES[sp].n, sp, spd:NATUR[sp].spd, dmg:Math.max(1,NATUR[sp].dmg), arm:0, beh:'ant', food:4, chit:.5};
 const DU = {n:5, net:null, phase:'start', me:null, peer:null, seen:0, t0:0, play:false, room:undefined, code:'', err:'', inc:[], att:{}, last:0, spy:null, pick:{}, lost:false, welt:false, auto:0};
@@ -95,7 +95,7 @@ async function weltSuche(){
 
 // ---------- Üben gegen den Computer ----------
 function computerNet(){   // Deck so groß wie das Duell, ohne Verteidigerinnen (der Computer hat keine Wiese). Rechnet ein einfaches Gegnervolk, etwa so stark wie der eigene Rang
-  const alle = Object.keys(NATUR).filter(k => !isW(k) && NATUR[k].r <= (cards.rang > 4 ? 2 : 1)), mix = (f,n) => alle.filter(f).sort(() => Math.random()-.5).slice(0,n), F = mix(duelCan,DU.n > 5 ? 4 : 2), deck = [...new Set(['lasius','flavus',...F,...mix(k => !duelCan(k),DU.n)])].slice(0,DU.n);
+  const alle = Object.keys(NATUR).filter(k => !isW(k) && !isZ(k) && NATUR[k].r <= (cards.rang > 4 ? 2 : 1)), mix = (f,n) => alle.filter(f).sort(() => Math.random()-.5).slice(0,n), F = mix(duelCan,DU.n > 5 ? 4 : 2), deck = [...new Set(['lasius','flavus',...F,...mix(k => !duelCan(k),DU.n)])].slice(0,DU.n);
   const lv = LVR.filter(q => q <= cards.rang).length, f = 1+.18*(lv-1), me = {v:DUEL_V, n:DU.n, k:'computer', name:'Computer', host:0, r:1, ready:1, rang:cards.rang, deck, lv:deck.map(() => lv), hp:100, pop:4, out:[], res:[], over:null}; let army = 0, next = 330, nr = 0, last = 0, lt = 0, hp = 100; const eta = [];
   const kraft = (sp,n,g) => n*Math.sqrt(NATUR[sp].hp*Math.max(1,NATUR[sp].dmg))*g, own = () => army*kraft(F[0] || 'rufa',1,f), nest = {t:Array.from({length:NW*NH}, (_,i) => { const x = i%NW, y = (i/NW)|0; return x === NW>>1 && y < 11 || y === 6 && x > 7 && x < 20 || y > 9 && y < 12 && x > 11 && x < 15 ? 0 : 1; })};
   return {send(s){ if (s.r !== me.r && !DU.play){ Object.assign(me, {r:s.r, over:null, out:[], res:[], hp:100}); army = 0; next = 330; lt = last = nr = 0; hp = 100; eta.length = 0; }

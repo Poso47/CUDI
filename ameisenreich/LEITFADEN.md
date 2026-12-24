@@ -38,7 +38,7 @@ Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und 
 |---|---|---|---|
 | Futter (Klumpen, je Fundart eine Farbe; im Lager eine goldene Masse) | bauen, brüten, Königin und Larven füttern | Pilze, Obst, essbare Pflanzen, besiegte Gegner | 1 |
 | Chitin (braune Käferflügel) | verbessern und aufrüsten | besiegte Insekten | 4 ○ |
-| Blütenduft (rosa Blüte) | anlocken und zähmen | seltene Blüten draußen | 10 ○ |
+| Blütenduft (rosa Blüte) | anlocken und zähmen | seltene Blüten draußen | 20 ✔ |
 | Erbgut (grüne Kapsel, 4 Seltenheiten) | züchten, später kreuzen | besiegte Gegner | 18 ○ |
 | Nektar (goldener Tropfen) | Waben im Laden | alle Tagesaufgaben, neuer Rang, Kauf | nach Level 1 |
 
@@ -416,13 +416,13 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Aussehen von Futter und Chitin ✔ („Beides von der 6“, eingebaut und bestätigt am 24.12.):** Futter ist im Lager eine goldene Masse, die vom Boden hochsteigt: Die Höhe zeigt, wie voll das Lager ist. Darin höchstens zwei gedeckte Nebenfarben nach dem, was gefunden wurde. Getragen wird es als einfarbiger Klumpen je Fundart. Chitin sind braune Käferflügel, im Lager als kleiner Stapel links. Gilt auch bei der Königin, für Beute, Funde und Symbole. Skizze: `vorlagen/bedienung/futter_chitin_6.jpg`.
 
-**Ablauf beim Zähmen ✔ (24.12., vom Nutzer aus den fünf Wegen kombiniert):** Wilde Tiere tauchen **zufällig** auf → bis zu einem Punkt **schwächen** (grüner Bereich) → **Freundschaft** mit Lieblingsfutter → mit der **Duftspur zum Nest** führen → Karte, Revier bauen, Einzug, Insektenbuch. Je stärker und seltener, desto mehr Lieblingsfutter und desto schwerer insgesamt. Bild: `vorlagen/zaehmen/Ablauf.jpg` (Ja zum Bild steht aus). Zahlen ○: Häufigkeit 78/17/4/1 von 100, Futter 3/6/10/16 Klumpen, große Tiere 2 mehr, Duftspur 20/15/11/8 Sekunden, Räuber 0/1/2/3, ab Level 10, Duftspur kostet Blütenduft.
+**Ablauf beim Zähmen ✔ (24.12., vom Nutzer aus den fünf Wegen kombiniert):** Wilde Tiere tauchen **zufällig** auf → bis zu einem Punkt **schwächen** (grüner Bereich) → **Freundschaft** mit Lieblingsfutter → mit der **Duftspur zum Nest** führen → Karte, Revier bauen, Einzug, Insektenbuch. Je stärker und seltener, desto mehr Lieblingsfutter und desto schwerer insgesamt. Bild: `vorlagen/zaehmen/Ablauf.jpg` ✔. Tiere tauchen **überall auf der Karte** auf, nicht nur beim Nest, und sind nicht leicht zu bekommen ✔. Die Duftspur kostet **Blütenduft**, eine Blüte reicht nur ein begrenztes Stück: weit weg heißt mehr Blüten ✔. **Ab Level 20** ✔. Zahlen ○: Häufigkeit 78/17/4/1 von 100, Futter 3/6/10/16 Klumpen, große Tiere 2 mehr, Duftspur 20/15/11/8 Sekunden, Räuber 0/1/2/3, eine Blüte reicht 260 Schritte, nach 60 Sekunden Kampf flieht das Tier. **Eingebaut am 24.12.** in `01b-zahm.js` (die 50 Arten), `04h-zahm.js` (Ablauf), `07h-zahm-ui.js` (Bedienung). Einzug kostet Futter, ob auch Blütenduft: ○. Fähigkeiten der zehn Familien ○.
 
-**Unbekannte Larven ✔ (24.12.):** Man findet sie, zieht sie groß und sieht erst nach dem Auswachsen, was es ist. In vier Seltenheiten wie alles andere. Bild: `vorlagen/zaehmen/Larven.jpg` (Ja zum Bild steht aus). Vorschlag ○: draußen oder beim Graben finden, die Seltenheit ist sichtbar, die Art nicht, Puppe zeigt nur den Schatten, heraus kommt eines der 50 zähmbaren Insekten. Zahlen ○: Futter 20/40/75/120, Wachstum 1/1/2/3 Level, Larve bleibt zwischen den Leveln erhalten. Code: `tools/entwurf-v16/zaehmen2.js`.
+**Unbekannte Larven ✔ (24.12.):** Man findet sie, zieht sie groß und sieht erst nach dem Auswachsen, was es ist. In vier Seltenheiten wie alles andere. Bild: `vorlagen/zaehmen/Larven.jpg` ✔. Draußen überall auf der Karte oder beim Graben, nicht einfach zu bekommen, die Seltenheit ist sichtbar, die Art nicht, die Puppe zeigt nur den Schatten. **Heraus kommen kann alles: jede Ameise und jedes zähmbare Insekt** der Seltenheit ✔. **Ab Level 25** ✔. Zahlen ○: Futter 20/40/75/120, Wachstum 1/1/2/3 Level, Larve bleibt zwischen den Leveln erhalten, höchstens drei zugleich. **Eingebaut am 24.12.**, Skizzencode: `tools/entwurf-v16/zaehmen2.js`.
 
 **Ordnung im Nest ✔ (Auftrag vom 24.12.):** Futter ist nicht zu bunt. Nichts überlappt: Futter, Chitin und Brut haben feste Plätze am Boden, wartende Ameisen verteilen sich, Namen weichen einander und den Anzeigen aus, Meldungen stehen im Nest oben rechts. Gilt für jedes Volk.
 **Zahlen im Spiel ○ (von mir gesetzt, beim Testen anpassbar):** 3 Futter je Block, 4 Plätze und 3 Eier je Brutblock, 40 Futter je Lagerblock, 24 % je Stufe, Chitin 6/12/20/32, kleinstes Revier 4/6/6/8 Blöcke, drei Wachposten je Art.
-**Noch nicht im Spiel:** Level 32 bis 50, Zähmen, Zucht, Kreuzung, Mutationen, Blütenduft, Erbgut, neue Lobby, fünf weitere Modi, Bienen, Spinnen.
+**Noch nicht im Spiel:** Level 32 bis 50, Zucht, Kreuzung, Mutationen, Erbgut, Belohnung für volle Familien im Insektenbuch, neue Lobby, fünf weitere Modi, Bienen, Spinnen.
 | Wann | Entscheidung | Gilt seitdem |
 |---|---|---|
 | 23.12. | Skizze 1 und 3 fürs Nest | `vorlagen/nest_1.jpg`, `nest_2.jpg` |

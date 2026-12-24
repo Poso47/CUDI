@@ -85,7 +85,7 @@ const BIOMES = {
 };
 const BIOME_KEYS = Object.keys(BIOMES);
 const LEVEL_BIOMES = ['forest','meadow','forest','desert','jungle','swamp','meadow','volcano','cave'];
-const SP_KEYS = Object.keys(SPECIES).filter(k => !SPECIES[k].wa);
+const SP_KEYS = Object.keys(SPECIES).filter(k => !SPECIES[k].wa);   // die Zähmbaren kommen erst in 01b dazu, sie sind kein eigenes Volk
 // start = Nester zu Beginn, max = gleichzeitig, goal = zu zerstörende Nester
 const DIFF = {easy:{start:2,max:3,goal:3}, normal:{start:3,max:4,goal:5}, hard:{start:4,max:6,goal:8}};
 const SIZES = {small:{w:1800,h:1200}, medium:{w:2400,h:1600}, large:{w:3200,h:2200}};

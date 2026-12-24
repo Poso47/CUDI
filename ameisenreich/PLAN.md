@@ -162,7 +162,7 @@ Gegenwert mit dem kleinsten Paket gerechnet. Kartenstufen kosten steigend viele 
 ## v16 (Entwurf, noch nicht im Spiel): Nest, Karten, Level 50
 Vom Auftraggeber festgelegt: erst graben, dann auf freier Fläche bauen · Biome passend zur Art · alles Essbare ist „Futter“ und kommt nur von Pilzen, Obst, essbaren Pflanzen und besiegten Gegnern · Futter baut und brütet, Chitin verbessert · nur Kämpferinnen bekommen Reviere, Platz nach Körpergröße · Arbeiterinnen ohne Aufgabe warten bei der Königin · Erbgut in Seltenheitsstufen · vorerst 5 Verteidigerinnen, immer draußen auf Patrouille · Start mit 4 Karten, höchstens 10 · Duell mit 5 oder 10 Karten, getrennte Suche · vorerst höchstens Level 50.
 
-Vorschläge dazu: Plätze 5/6/7/8/9/10 nach Level 6/13/17/25/35/45 · großes Duell ab Level 45 · Blütenduft und Zähmen ab 10, Zucht ab 18, Kreuzung ab 30 · Geschichte von 31 auf 50 Level.
+Vorschläge dazu: Plätze 5/6/7/8/9/10 nach Level 6/13/17/25/35/45 · großes Duell ab Level 45 · Blütenduft und Zähmen ab 20 (entschieden, im Spiel), Larven ab 25 (entschieden, im Spiel), Zucht (18 passt nicht mehr, neu festlegen), Kreuzung ab 30 · Geschichte von 31 auf 50 Level.
 
 ### Prüfliste: jedes Tier in jedem System
 | System | Reine Ameise | Gezähmtes Insekt | Kreuzung | Mutation |

@@ -404,7 +404,7 @@ function render(){
     for (const a of vis){ const s = TYPE_SZ[a.type]*ANT_VIS; ctx.moveTo(a.x+1.4+5*s, a.y+1.8); ctx.ellipse(a.x+1.4, a.y+1.8, 5*s, 2.1*s, a.a, 0, 6.283); }
     ctx.fill();
     for (const a of vis){
-      const art = a.sp && a.c.rev ? artSet(a.sp,stOf(a.c,a.sp)) : null; if (art){ const fr = artPic(art,(a.ph*1.3|0)%4), k = 26*ANT_VIS*SPECIES[a.sp].sz*TYPE_SZ[a.type]*ART_K/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a); ctx.setTransform(DPR*z*ca*k,DPR*z*sa*k,-DPR*z*sa*k,DPR*z*ca*k,((a.x-cam.x)*z+shx)*DPR,((a.y-cam.y)*z+shy)*DPR); ctx.drawImage(fr,-fr.width/2,-fr.height/2); continue; }
+      const art = a.sp && a.c.rev ? artSet(a.sp,stOf(a.c,a.sp)) : null; if (art){ const fr = artPic(art,(a.ph*1.3|0)%4), k = 26*ANT_VIS*(isZ(a.sp) ? zGr(a.sp) : SPECIES[a.sp].sz*TYPE_SZ[a.type])*ART_K/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a); ctx.setTransform(DPR*z*ca*k,DPR*z*sa*k,-DPR*z*sa*k,DPR*z*ca*k,((a.x-cam.x)*z+shx)*DPR,((a.y-cam.y)*z+shy)*DPR); ctx.drawImage(fr,-fr.width/2,-fr.height/2); continue; }
       const set = antSprites(a.sp ? spCol(a) : a.c.color, a.sp || a.c.spKey), frs = set[a.type], fr = frs[(a.ph*(set.photo ? 2 : 1.3)|0) % frs.length];
       const ws = set.photo ? 26*ANT_VIS*(a.sp ? SPECIES[a.sp].sz : a.c.sp.sz || 1)*TYPE_SZ[a.type] : SPR_SZ*ANT_VIS;
       const k = ws/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a);
@@ -437,9 +437,9 @@ function render(){
     if (s.kind === 'pit' || !inView(s.x,s.y) || (fogOn && !seen(s.x,s.y))) continue;
     if (s.kind === 'beetle') drawBeetle(s); else drawSpider(s);
   }
-  for (const b of g.bugs) if (inView(b.x,b.y) && (!fogOn || seen(b.x,b.y))) drawBug(b, tt);
+  for (const b of g.bugs) if (inView(b.x,b.y) && (!fogOn || seen(b.x,b.y))) b.z ? zZeichnen(b,tt) : drawBug(b, tt);
   for (const n of g.nests) if (inView(n.x,n.y) && (!fogOn || seen(n.x,n.y))) drawInsLabel(n);
-  wOben(); fxDraw(1);
+  wOben(); zOben(tt); fxDraw(1);
   for (const c of g.colonies){
     if (!c.rally || !c.alive) continue;
     if (fogOn && !c.isPlayer) continue;
@@ -787,7 +787,8 @@ function renderMini(){
     for (let i=0;i<c.ants.length;i+=2){ const a = c.ants[i]; if (!g.demo && !c.isPlayer && !seen(a.x,a.y)) continue; mctx.fillRect(a.x*sx,a.y*sy,1.5,1.5); }
     if (c.alive){ mctx.beginPath(); mctx.arc(c.x*sx,c.y*sy,4.5,0,6.283); mctx.fill(); mctx.strokeStyle = '#120d09'; mctx.lineWidth = 1.5; mctx.stroke(); }
   }
-  mctx.fillStyle = '#ff7a5c'; for (const b of g.bugs) if (g.demo || seen(b.x,b.y)) mctx.fillRect(b.x*sx,b.y*sy,2,2);
+  mctx.fillStyle = '#ff7a5c'; for (const b of g.bugs) if (!b.z && (g.demo || seen(b.x,b.y))) mctx.fillRect(b.x*sx,b.y*sy,2,2);
+  zMini(mctx,sx,sy);
   for (const n of g.nests) if (g.demo || seen(n.x,n.y)){ const x = n.x*sx, y = n.y*sy; mctx.fillStyle = '#e0573f'; mctx.beginPath(); mctx.moveTo(x,y-6); mctx.lineTo(x+6,y+5); mctx.lineTo(x-6,y+5); mctx.closePath(); mctx.fill(); mctx.strokeStyle = '#120d09'; mctx.lineWidth = 1.5; mctx.stroke(); }
   for (const s of g.spiders){ if (!g.demo && !seen(s.x,s.y)) continue; mctx.fillStyle = '#fff'; mctx.fillRect(s.x*sx-2,s.y*sy-2,4,4); }
   if (g.ev && g.ev.k === 'shoe'){ mctx.strokeStyle = '#e0573f'; mctx.lineWidth = 2; mctx.beginPath(); mctx.arc(g.ev.x*sx,g.ev.y*sy,6,0,6.283); mctx.stroke(); }

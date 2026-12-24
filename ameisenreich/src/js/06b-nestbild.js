@@ -10,10 +10,10 @@ const oval = (x,a,b,r,q,t,f,s) => { x.beginPath(); x.ellipse(a,b,Math.max(.1,r),
 const ART = {}, artJobs = [];
 function artSet(sp,st){
   const k = sp+st; let a = ART[k];
-  if (!a){ a = ART[k] = {fr:[], sp, st}; const L = biom(); if (L && L.F5.ANT[sp]) for (let f=0;f<4;f++) artJobs.push({a,f}); else a.aus = true; }
+  if (!a){ a = ART[k] = {fr:[], sp, st}; const L = biom(); if (L && L.F5.TIER[sp]) artJobs.push({a,f:0}); else if (L && L.F5.ANT[sp]) for (let f=0;f<4;f++) artJobs.push({a,f}); else a.aus = true; }
   return a.fr[0] ? a : null;
 }
-function artFrame(j){ const {a,f} = j; if (a.fr[f]) return; try { const src = LIB.F5.tier(a.sp,a.st-1,f), [c,x] = mkCv(220,220); x.imageSmoothingQuality = 'high'; x.drawImage(src,0,0,220,220); a.fr[f] = c; } catch(e){ a.aus = true; } }
+function artFrame(j){ const {a,f} = j; if (a.fr[f]) return; try { const src = isZ(a.sp) ? zBild(a.sp,a.st) : LIB.F5.tier(a.sp,a.st-1,f), [c,x] = mkCv(220,220); x.imageSmoothingQuality = 'high'; x.drawImage(src,0,0,220,220); a.fr[f] = c; } catch(e){ a.aus = true; } }
 function artTick(){ if (!artJobs.length) return; const t = performance.now(); do { let k = 0; for (let i=1;i<artJobs.length;i++) if (artJobs[i].f < artJobs[k].f) k = i; artFrame(artJobs.splice(k,1)[0]); } while (artJobs.length && performance.now()-t < 5); }
 const ART_K = 520/440;   // Bildbreite im Verhältnis zur Körperlänge
 const artPic = (a,f) => a.fr[f] || a.fr[0];

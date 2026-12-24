@@ -56,13 +56,13 @@ function hitBug(att,b,dmg){
   if (b.hp <= 0) return;
   const I = INSECTS[b.k], c = att.c;
   if (I.fly && rnd() < .2) return;
-  let arm = bugArm(b.k,b.T); if (b.play > 0) arm = Math.min(.93, arm+.15);
+  if (b.z && b.z.ph !== 1) return; let arm = b.z ? .1+.08*b.z.r : bugArm(b.k,b.T); if (b.play > 0) arm = Math.min(.93, arm+.15);
   arm *= 1-.1*c.up.jaw;
-  b.hp -= dmg*(1+.25*(att.rk||0))*(1-arm)*(att.type ? CM(c, att.type === 'nest' ? 'soldier' : att.type, 'beast') : 1);
+  const d = dmg*(1+.25*(att.rk||0))*(1-arm)*(att.type ? CM(c, att.type === 'nest' ? 'soldier' : att.type, 'beast') : 1); b.hp -= b.z ? zSchaden(b,d) : d; if (att.sp) zTrifft(att,b,dmg);
   b.lh = G.t; if (b.n) b.n.alarm = G.t;
   if (rnd() < .3) fxHit(b.x,b.y, arm > .4 ? '#cfe0ea' : '#fff1c9');
   if (I.beh === 'dead' && b.play <= 0 && rnd() < .12) b.play = 3;
-  if (b.hp <= 0){
+  if (b.hp <= 0){ if (b.z) zVerloren(b);
     c.st.kills++; gainXp(c, 5+b.maxHp*.12*(1+arm)); if (c.mat) c.mat.chit += I.chit*(1+.15*b.T);
     dropCrumb(b.x,b.y,I.food+b.carry); fxDust(b.x,b.y,4,b.r); if (I.chit >= 2.5 && c.isPlayer) fxText(b.x,b.y-14,'+'+Math.round(I.chit*(1+.15*b.T))+' Chitin','#9fe0d6');
     vetUp(att);
@@ -89,7 +89,7 @@ function nearBug(a,range){
   const g = G; if (!g.bugs.length || !g.bugBk) return null;
   const rc = Math.ceil(range/HC), cx = (a.x/HC)|0, cy = (a.y/HC)|0; let best = null, bd = range;
   for (let gy=Math.max(0,cy-rc); gy<=Math.min(g.HH-1,cy+rc); gy++) for (let gx=Math.max(0,cx-rc); gx<=Math.min(g.HW-1,cx+rc); gx++)
-    for (const b of g.bugBk[gy*g.HW+gx]){ if (b.hp <= 0) continue; const d = Math.hypot(b.x-a.x,b.y-a.y)-b.r; if (d < bd){ bd = d; best = b; } }
+    for (const b of g.bugBk[gy*g.HW+gx]){ if (b.hp <= 0 || (b.z && (b.z.ph !== 1 || !(a.c && a.c.rally)))) continue; const d = Math.hypot(b.x-a.x,b.y-a.y)-b.r; if (d < bd){ bd = d; best = b; } }
   return best;
 }
 const nearNest = (a,range) => { for (const n of G.nests) if (!n.gone && Math.hypot(n.x-a.x,n.y-a.y) < range) return n; return null; };
@@ -107,9 +107,9 @@ function bugStep(b,dt,i){
   const g = G, I = INSECTS[b.k], n = b.n, beh = I.beh, winter = g.S && g.S.winter && g.biome !== 'cave';
   if (b.cd > 0) b.cd -= dt;
   if (b.play > 0){ b.play -= dt; return; }
-  if (wHalt(b,dt)) return;
+  if (wHalt(b,dt)) return; if (b.z) return zTier(b,dt); if (b.jagd) return zJagd(b,dt);
   if (!n){ b.od -= dt; if (b.od <= 0) b.hp = -1; }   // Nest weg: das Tier irrt umher und verschwindet
-  const hx = n ? n.x : b.x, hy = n ? n.y : b.y, hd = Math.hypot(hx-b.x,hy-b.y), alarm = n && g.t-(n.alarm ?? -99) < 5;
+  const hx = n ? n.x : b.hut ? b.hut.x : b.x, hy = n ? n.y : b.hut ? b.hut.y : b.y, hd = Math.hypot(hx-b.x,hy-b.y), alarm = n && g.t-(n.alarm ?? -99) < 5;
   const hurt = g.t-(b.lh ?? -99) < 3;
   // Ziel suchen, reihum statt in jedem Schritt
   if ((g.steps+i)%6 === 0 || (b.tg && b.tg.dead)){
@@ -205,9 +205,10 @@ function insectWinter(){
   if (k) toast('Der Frost hat die meisten Wespen geholt. Ihr Nest ist jetzt schwach.','good');
 }
 const packInsects = () => ({nk:G.nestKills, nn:Math.round(G.nextNest), im:G.insMax, ns:G.nests.map(n => [n.k,r1(n.x),r1(n.y),n.T,r1(n.hp),r1(n.bt),r1(n.raid),r1(n.loot),n.known?1:0]),
-  bs:G.bugs.map(b => [b.k,b.T,G.nests.indexOf(b.n),r1(b.x),r1(b.y),r1(b.a),r1(b.hp),r1(b.raid),r1(b.carry),r1(b.od),b.king?3:b.wave?1:b.herd?2:0,b.king?b.maxHp:0])});
+  bs:G.bugs.filter(b => !b.z && !b.jagd && !b.hut).map(b => [b.k,b.T,G.nests.indexOf(b.n),r1(b.x),r1(b.y),r1(b.a),r1(b.hp),r1(b.raid),r1(b.carry),r1(b.od),b.king?3:b.wave?1:b.herd?2:0,b.king?b.maxHp:0]), z:zPack()});
 function unpackInsects(d){
   const g = G; g.nestKills = d.nk; g.nextNest = d.nn; g.insMax = d.im;
   g.nests = d.ns.map(r => ({k:r[0],x:r[1],y:r[2],T:r[3],hp:r[4],maxHp:nestHp(r[0],r[3]),bt:r[5],raid:r[6],loot:r[7],known:!!r[8],lastHit:-99,fd:null}));
-  g.bugs = d.bs.map(r => ({k:r[0],T:r[1],n:g.nests[r[2]]||null,x:r[3],y:r[4],a:r[5],hp:r[6],maxHp:r[11]||bugHp(r[0],r[1]),r:bugSz(r[0],r[1])*.42*(r[10]===3?1.7:1),raid:r[7],carry:r[8],od:r[9],wave:r[10]===1||r[10]===3,king:r[10]===3,herd:r[10]===2,cd:0,ph:rnd()*6,play:0,tg:null}));
+  g.bugs = d.bs.filter(r => INSECTS[r[0]]).map(r => ({k:r[0],T:r[1],n:g.nests[r[2]]||null,x:r[3],y:r[4],a:r[5],hp:r[6],maxHp:r[11]||bugHp(r[0],r[1]),r:bugSz(r[0],r[1])*.42*(r[10]===3?1.7:1),raid:r[7],carry:r[8],od:r[9],wave:r[10]===1||r[10]===3,king:r[10]===3,herd:r[10]===2,cd:0,ph:rnd()*6,play:0,tg:null}));
+  zUnpack(d.z);
 }
