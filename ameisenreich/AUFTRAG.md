@@ -155,4 +155,4 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 
 ### Nachtrag: Brut in der Wabe
 **Verstanden als:** Eier liegen in Zellen und werden dort gelegt, alles näher am echten Tier, auch das Futter. Es bleiben 5 Rohstoffe, bei den Bienen heißt Futter Honig und Chitin Propolis.
-**Ergebnis:** `innenB` neu, Nahaufnahmen `abBrut`, `abSpiel` mit Honig, Propolis und Zellen. Offen: Herkunft von Propolis.
+**Ergebnis:** `innenB` neu, Nahaufnahmen `abBrut`, `abSpiel` mit Honig, Propolis und Zellen. Offen: Herkunft von Propolis. Danach korrigiert: keine Eier mehr in den Biomen, bei Ameisen und Bienen.

@@ -51,7 +51,7 @@ Alles Essbare eines Volkes sieht gleich aus. Alles Getragene wird im Nest sichtb
 | Puppe | Kokon | Zelle mit Deckel |
 | Schlüpfen | aus dem Kokon | aus der Zelle |
 
-Bei den anderen Bienenarten liegt die Brut so, wie die Art es wirklich macht: Brutspirale (Zuckerbeutelbiene), Wachsnäpfe (Riesenhummel), Holzkammern (Blaue Holzbiene), Sandzellen (Zwergbiene).
+**Eier, Larven und Puppen gibt es nur bei der Königin und in gebauten Brutstätten.** In den Biomen der Kämpferinnen liegt nie Brut, auch nichts Kleines, Helles, das wie ein Ei aussieht. Das gilt für jedes Volk.
 
 ### Ablauf einer Runde ✔
 1. Die Königin startet in einer winzigen Kammer, sie ist zugleich die erste Brutstätte.
@@ -84,7 +84,7 @@ Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
 2. **ein** Boden mit Kante
 3. **ein** großes Zeichen, das das echte Nest zeigt (Nadelhügel, Holzgänge, Brutspirale)
 4. **höchstens drei** kleine Dinge aus der echten Heimat
-5. Tiere und ihre Brut, gelagert wie beim echten Tier
+5. die Tiere der Art, **keine Eier**
 
 - Nest bleibt Nest: nie Himmel, Horizont oder ganze Landschaft.
 - Die Mitte ist schlicht: Gang, Königin, Brut, Vorrat, Trägerinnen.
@@ -226,6 +226,7 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 - [ ] Anzahl, Seltenheit, Größe und Aufgabe stimmen mit Abschnitt 4 überein
 - [ ] nur die 5 Rohstoffe, höchstens Futter und Chitin umbenannt
 - [ ] Eier und Vorrat liegen wie beim echten Tier
+- [ ] keine Eier in den Biomen, nur bei der Königin und in Brutstätten
 - [ ] gleiche Bedienung
 - [ ] Biom-Rezept eingehalten, höchstens drei kleine Dinge
 - [ ] alle Gruppen dabei: Arten, Verteidigerinnen, Gezähmte, Kreuzungen, Mutierte, Gegner
