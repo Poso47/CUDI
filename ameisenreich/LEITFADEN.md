@@ -249,17 +249,62 @@ Zahlen (drei Minuten, fünf Wurzeln) ○. Noch zu fragen: zu zweit oder zu dritt
 Vorschläge, noch kein Ja (siehe Biom-Rezept). Ameisen in Erde, Bienen mit durchgehendem Wabenmuster ✔.
 | Platz | Ameise | Wand | Pflanzen | Biene | Wand | Pflanzen |
 |---|---|---|---|---|---|---|
-| 10 | Feuerameise | rote Krümelerde ○ | Graswurzeln, Gras ○ | Zwergbiene | Wüstensand | Kaktus, Gras, Wurzeln |
+| 10 | Feuerameise | rote Krümelerde ○ | Graswurzeln, Gras, Krümelhügel ○ | Zwergbiene | Wüstensand | Kaktus, Gras, Wurzeln |
 | 11 | Rote Waldameise | Nadelstreu | Kiefernzweig, Pilze, Moos | Zuckerbeutelbiene | Eukalyptusrinde | Eukalyptus, Pilze |
 | 12 | Rossameise | Holz mit Jahresringen | Baumpilze, Moos | Blaue Holzbiene | Totholz | Wicke, Baumpilze |
 | 13 | Weberameise | Blätter, fein mit Seide vernäht | Ranke, Farn | Kap-Honigbiene | Fels | Flechten, Heide, Protea |
-| 14 | Goldene Dornameise | goldener Sand ○ | Eukalyptus, trockenes Gras ○ | Kriegerbiene | graues Totholz | Baumpilze, Moos, Farn |
+| 14 | Goldene Dornameise | goldener Sand in Schichten ○ | Eukalyptus, Banksia, Sandkrater ○ | Kriegerbiene | graues Totholz | Baumpilze, Moos, Farn |
 | 15 | Treiberameise | rissige rote Erde | Savannengras, Akazie | Afrikanische Honigbiene | rote Erde | Akazie, Savannengras |
-| 16 | Schildkrötenameise | Baumrinde ○ | Bromelie, Moos ○ | Riesenhonigbiene | Blätterdach | Ast mit Orchideen |
-| 17 | Schnappkieferameise | morsches Holz ○ | Farn, Pilze ○ | Neon-Kuckucksbiene | Lehm | blaue Blumen, Moos |
-| 18 | Wanderameise | Falllaub ○ | Ranke, Pilze ○ | Räuberbiene | dunkle Rinde | Bromelien, Moos, Ranke |
-| 19 | Bulldoggenameise | Kies und Sand ○ | Banksia, Heide ○ | Riesenhummel | Moos und Gras | Farn, Amancay, Pilze |
-| 20 | Patronenameise | dunkle Waldwurzel-Erde ○ | Monstera, Farn ○ | Wallace-Riesenbiene | Tropenholz | Nestfarn, Pilze |
+| 16 | Schildkrötenameise | rissige Rinde im Kronendach ○ | Bromelie, Bartflechte, Moos, Tür aus einem Ameisenkopf ○ | Riesenhonigbiene | Blätterdach | Ast mit Orchideen |
+| 17 | Schnappkieferameise | morsches, gewürfeltes Holz ○ | Laub, Farn, Pilze, Totholz ○ | Neon-Kuckucksbiene | Lehm | blaue Blumen, Moos |
+| 18 | Wanderameise | dunkles Falllaub ○ | Ranke, Wurzeln, Pilze, Biwak aus Ameisen ○ | Räuberbiene | dunkle Rinde | Bromelien, Moos, Ranke |
+| 19 | Bulldoggenameise | Kieselwand ○ | Heide, Banksia, Kieshügel ○ | Riesenhummel | Moos und Gras | Farn, Amancay, Pilze |
+| 20 | Patronenameise | verzweigte Baumwurzeln ○ | Brettwurzel, Farn, Helikonie, Liane ○ | Wallace-Riesenbiene | Tropenholz | Nestfarn, Pilze |
+
+### Alle übrigen Biome im Ameisen-Team ○
+Gezeichnet auf der Grundlage der vier bestätigten Räume (24.12.), **noch kein Ja**. 7 Kämpferinnen, 50 gezähmte Arten, 6 Kreuzungen, 16 Mutationen: 79 Räume in 18 Bildern. Verteidigerinnen leben draußen und haben kein Revier. Code: `tools/entwurf-v16/waende.js` (Wände) und `reviere.js` (Räume), Szenen `revA`, `revB`, `rev0` bis `rev9`, `revX1`, `revX2`, `revM0` bis `revM3`.
+
+| Familie | Gewöhnlich 1 | Gewöhnlich 2 | Selten | Episch | Legendär |
+|---|---|---|---|---|---|
+| Wespen | **Gemeine Wespe**: Papiernest in der Erde, Gras, weiße Blüten | **Feldwespe**: Offene Wabe am sonnigen Holz | **Hornisse**: Hohle Eiche, Waben in Etagen | **Riesenhornisse**: Erdnest zwischen Kiefernwurzeln | **Tarantulafalke**: Wüstensand mit Spinnenhöhle, Kaktus |
+| Termiten | **Bodentermite**: Zerfressenes Holz, feuchte Erde | **Nasentermite**: Nest aus Karton am Baumstamm | **Kompasstermite**: Schmale Burgscheiben, trockenes Gras | **Kriegstermite**: Burg mit Kammern, Termitenpilze | **Blaue Rucksacktermite**: Regenwalderde, blaue Kristalle |
+| Schaben | **Deutsche Schabe**: Warme Holzritzen, Späne, Pilze | **Waldschabe**: Buchenlaub am Boden, Moos, Sauerklee | **Fauchschabe**: Umgestürzter Stamm, Rinde, Lianen | **Grüne Bananenschabe**: Bananenblätter, Monstera | **Nashornschabe**: Sandhöhle unter Eukalyptusrinde |
+| Ohrwürmer | **Gemeiner Ohrwurm**: Unter Steinen, Moos in den Fugen | **Gebüsch-Ohrwurm**: Dichtes Gebüsch, Hundsrosen | **Zweipunkt-Ohrwurm**: Bergschiefer, Enzian, Moos | **Sandohrwurm**: Strandsand, Muscheln, Strandhafer, Treibholz | **Riesenohrwurm**: Vulkansäulen, trockenes Gras |
+| Heuschrecken | **Grashüpfer**: Wiesengras von innen, Margeriten | **Heupferd**: Hohe Stauden, Brennnesseln | **Blaue Ödlandschrecke**: Steiniger Boden, blauer Natternkopf | **Wüstenheuschrecke**: Wanderdünen, Dornbusch | **Riesenweta**: Silberfarn, Baumhöhle, Moos |
+| Wanzen | **Feuerwanze**: Lindenblätter, Malven | **Streifenwanze**: Doldenblüten, Wiesenkräuter | **Ritterwanze**: Warmer Felshang, Adonisröschen | **Rote Mordwanze**: Distelhang, Stacheln überall | **Picasso-Wanze**: Hibiskusblüten, bunte Tropenblätter |
+| Bombardierkäfer | **Großer Bombardierkäfer**: Kreidefels mit Ammoniten | **Kleiner Bombardierkäfer**: Ackerschollen, Mohn, Kornblumen | **Afrikanischer Bombardier**: Rissiger Trockenschlamm, Akazie | **Asiatischer Bombardier**: Uferschlamm, Schilf am Wasser | **Fühlerkäfer**: Wohnt im fremden Ameisennest |
+| Fangschrecken | **Europäische Mantis**: Trockenrasen, Lavendel | **Chinesische Mantis**: Ginkgolaub, Farn, Moos | **Geistermantis**: Welke Hängeblätter, Dornzweige | **Orchideenmantis**: Orchideenblüten, Ranken | **Teufelsblume**: Savannenbusch, große Blüten, Akazie |
+| Panzerkäfer | **Staubkäfer**: Feiner Flugsand, Silbergras | **Totenkäfer**: Tropfsteinhöhle, blasse Pilze | **Blauer Wüstenkäfer**: Kaktusholz, Wüstensand | **Juwelen-Rüsselkäfer**: Blätterdach mit Fraßspuren | **Teuflischer Eisenkäfer**: Eichenrinde, große Baumpilze |
+| Hirschkäfer | **Balkenschröter**: Gestocktes Buchenholz, schwarze Pilzlinien | **Kopfhornschröter**: Fraßgänge im Stamm, Bohrmehl | **Hirschkäfer**: Alte Eiche, fließender Baumsaft | **Regenbogen-Hirschkäfer**: Weißfaules Holz im Regenwald, bunte Pilze | **Giraffen-Hirschkäfer**: Würgefeige, Orchideen |
+
+| Kreuzung | Eltern | Neuer Ort |
+|---|---|---|
+| Speerspringer | Heupferd × Mordwanze | Speergras mit roten Spitzen |
+| Kristallzange | Rucksacktermite × Ohrwurm | Kristalle zwischen Steinen |
+| Geweihameise | Rossameise × Hirschkäfer | Jahresringe und Geweihäste |
+| Maskenpanzer | Totenkäfer × Ritterwanze | Höhlensteine mit Augenmuster |
+| Glutwespe | Wespe × Bombardierkäfer | verkohltes Papier mit Glut |
+| Schattenfächer | Geistermantis × Fauchschabe | Nachtlaub mit Augenflecken |
+
+Mutation: Das Revier der Art bleibt, **ein** Merkmal wächst hinein. Es gilt bei jedem Tier, die Art im Bild ist nur ein Beispiel.
+| Mutation | Was hineinwächst | Beispiel im Bild |
+|---|---|---|
+| Lange Beine | lange feine Luftwurzeln | im Waldhügel |
+| Starke Kiefer | Bissspuren in der Wand | in der Termitenburg |
+| Dicker Panzer | Schuppenplatten an der Wand | im Kreidefels |
+| Vorratsbauch | dicke Knollen speichern Vorrat | im Totholz |
+| Dornen | Dornranken schützen den Raum | im Lindenlaub |
+| Geisterweiß | weißes Pilzgeflecht und Nebel | im gestürzten Stamm |
+| Riesenwuchs | Farne und Pilze werden riesig | in der alten Eiche |
+| Zwergwuchs | unzählige winzige Pflänzchen | im Kaktusholz |
+| Leuchten | Leuchtpilze erhellen die Wand | in den Holzritzen |
+| Flügel | fliegende Samen schweben umher | im Blätternest |
+| Kristallpanzer | Kristalle brechen durch den Stein | in der Tropfsteinhöhle |
+| Giftblut | grüner Giftschleim tropft | im Wiesengras |
+| Glutherz | glühende Risse im Holz | in der alten Eiche |
+| Sternenstaub | Sternenhimmel scheint durch | im Trockenrasen |
+| Regenbogen | Blüten schillern in allen Farben | in den Hibiskusblüten |
+| Goldglanz | Goldadern ziehen durch die Wand | im Papiernest |
 
 ### Verteidigerinnen und Königinnen
 | Rolle | Ameise | Biene |

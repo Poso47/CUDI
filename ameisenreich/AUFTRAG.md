@@ -160,3 +160,8 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 ## Restliche Bienenreviere
 **Auftrag:** Die 7 fehlenden Bienenreviere zeichnen, Propolis von bewachten Harzstellen. Danach: näher an der Bienenart, als Biom, bei allen. Danach: dezenter. Danach: keine Rohre, Deko nur natürlich und pflanzlich, zum Beispiel Pilze. Danach: Wabenmuster in jedem Biom sichtbar, es bleibt ein Bienenstock.
 **Ergebnis:** alle 11 Reviere in `heimat.js` (`innenB`, `innenC`, `innenD`), die Wabe läuft durch alle Räume, ein Teil der Zellen ist mit dem Material der Heimat gefüllt, darauf nur Pilze, Moos, Farne, Ranken und Blüten. Harzstelle in `abHarz`. Das Spiel ist unverändert.
+
+## Alle Biome im Ameisen-Team
+**Auftrag:** Die vier Ameisenräume gefallen. Auf dieser Grundlage alle übrigen Biome zeichnen: jede Art, jedes gezähmte Insekt, alles, was ein Biom braucht.
+**Verstanden als:** 7 Kämpferinnen, 50 gezähmte Arten, 6 Kreuzungen, 16 Mutationen. Gleiche Bauweise wie `innenA`, jede Wand mit eigener Form, keine Eier, nichts, was wie ein Rohstoff aussieht. Erst zeigen, dann bauen.
+**Ergebnis:** 79 Räume in 18 Bildern. Zeichnen: `cd tools/entwurf-v16; O=<Ordner> F=revA,revB,rev0,…,rev9,revX1,revX2,revM0,…,revM3 node zeichnen.mjs`. Das Spiel ist unverändert.

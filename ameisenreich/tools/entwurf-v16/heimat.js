@@ -85,5 +85,6 @@ Object.assign(BIO,{
  bRohr:{n:'Rindenwabe',c:'#c8c070',sky:1,b:['#7a5238','#3a241a'],bo:'#866044',w:wRohr,auf:[[.76,gruppe('#d8b84a'),.95]]},
  bKarton:{n:'Tropenwabe',c:'#f0a050',sky:1,b:['#8a5630','#4a2814'],bo:'#a07048',w:wKarton,auf:[[.12,P.farn,1],[.8,orange,.95]]}
 });
+window.HEIM={M,flach,ruhig,wellen,senk,blob,schichten,rinde,moos,baumpilz,pilzgruppe,ranke,amRanke,wuerzelchen,termitenpilz,akazienzweig,orchidee,nestfarn,flechten,gruppe,PU,FA};
 for(const k in BIO)if(/^b[A-Z]/.test(k))BIO[k].ha=[()=>{}]; // unter der Wabe hängt nichts
 })();
