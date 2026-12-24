@@ -25,12 +25,18 @@ function nestAnt(sp,st,x,y,an,len,ph){
 }
 
 // ---------- Rohstoffe: ein Aussehen je Sorte ----------
+function fluegel(x,a,b,r,c,hell){   // Chitin: Deckflügel eines Käfers
+  const f = () => { x.beginPath(); x.moveTo(-r,r*.15); x.bezierCurveTo(-r*.95,-r*.8,r*.45,-r*.9,r*1.08,r*.32); x.bezierCurveTo(r*.4,r*.56,-r*.5,r*.56,-r,r*.15); };
+  x.save(); x.translate(a,b); x.lineJoin = x.lineCap = 'round'; f(); if (hell){ x.strokeStyle = hell; x.lineWidth = r*.52; x.stroke(); } x.fillStyle = c; x.fill(); x.strokeStyle = '#33170b'; x.lineWidth = r*.2; x.stroke(); f(); x.save(); x.clip();
+  x.strokeStyle = 'rgba(40,14,4,.4)'; x.lineWidth = r*.1; for (const k of [.05,.32]){ x.beginPath(); x.moveTo(-r*.9,r*k); x.quadraticCurveTo(0,-r*(.45-k),r,r*(.25+k*.2)); x.stroke(); } x.restore();
+  x.fillStyle = 'rgba(255,248,230,.6)'; x.beginPath(); x.ellipse(-r*.28,-r*.36,r*.34,r*.09,-.2,0,6.283); x.fill(); x.restore(); }
 const SORTE = {
   soil(x,a,b,r){ x.lineWidth = Math.max(1,r*.2); oval(x,a,b,r,r*.9,0,'#8a5a33','#38200f'); },
   egg(x,a,b,r){ x.lineWidth = Math.max(1,r*.16); oval(x,a,b,r*1.2,r*.85,.4,'#fffaf0','#6b5030'); },
-  chit(x,a,b,r){ x.save(); x.translate(a,b); x.lineWidth = Math.max(1.2,r*.2); x.fillStyle = '#4f8fd0'; x.strokeStyle = '#142c4a'; x.beginPath(); x.moveTo(-r,r*.55); x.quadraticCurveTo(-r*.95,-r*1.05,0,-r*1.05); x.quadraticCurveTo(r*.95,-r*1.05,r,r*.55); x.quadraticCurveTo(0,r*1.05,-r,r*.55); x.fill(); x.stroke(); x.strokeStyle = '#bfe4ff'; x.beginPath(); x.arc(0,0,r*.68,3.6,4.9); x.stroke(); x.strokeStyle = 'rgba(20,44,74,.7)'; x.beginPath(); x.moveTo(0,-r*.95); x.lineTo(0,r*.7); x.stroke(); x.restore(); },
+  chit(x,a,b,r){ fluegel(x,a,b,r,'#a9612f'); }, chit1(x,a,b,r){ fluegel(x,a,b,r,'#8a4a26'); }, chit2(x,a,b,r){ fluegel(x,a,b,r,'#6d3519'); },
+  chitE(x,a,b,r){ fluegel(x,a,b,r*.86,'#a9612f','#f0c890'); }   // in der Erde: heller Rand, damit man es findet
 };
-// Futter: jede Fundart gibt einen einfarbigen Klumpen, im Lager wird daraus ein bunter Haufen
+// Futter: jede Fundart gibt einen einfarbigen Klumpen, im Lager verschmelzen sie zu einer Schicht
 const KLUMP = {sugar:'#efdcb4', crumb:'#b5804c', berry:'#9a6478', leaf:'#dfb553', aphid:'#a7b160', cake:'#c9694c', carcass:'#c58d7a', fruit:'#d98f4e'}, KLB = {};
 function klumpBild(k,s,rand){ const id = k+s+rand; if (KLB[id]) return KLB[id]; const [q,x] = mkCv(80,80), r = 24; x.translate(40,40); x.beginPath();
   for (let i=0;i<=40;i++){ const w = i/40*6.2832, d = r*(1+.09*Math.sin(w*3+s*2+1)+.05*Math.sin(w*5+s*4)), a = Math.cos(w)*d*1.12, b = Math.sin(w)*d*(Math.sin(w) > 0 ? .8 : .94); i ? x.lineTo(a,b) : x.moveTo(a,b); } x.closePath();
@@ -40,12 +46,26 @@ function klumpBild(k,s,rand){ const id = k+s+rand; if (KLB[id]) return KLB[id]; 
 function klumpen(L,r){ const w = r*80/24; for (const rand of [1,0]) for (const [k,x,y,s] of L) ctx.drawImage(klumpBild(rand ? '' : KLUMP[k] ? k : 'crumb',s%3,rand),x-w/2,y-w/2,w,w); }   // erst alle Ränder, dann die Farben: so verschmilzt der Haufen
 const MIX0 = {leaf:3, crumb:2, sugar:1};
 function mixArt(R,n){ const m = R.mix || MIX0, l = Object.keys(m).sort((a,b) => m[b]-m[a] || (a < b ? -1 : 1)), v = (n*.618034+.13)%1; return l[v < .62 || l.length < 2 ? 0 : v < .87 || l.length < 3 ? 1 : 2] || 'crumb'; }   // eine Hauptfarbe und höchstens zwei Nebenfarben, kein Regenbogen
-function haufen(R,x,y,n,r,breit,art,n0 = 0){ const L = []; let row = Math.min(breit,n), left = n, yy = y-r*.9, j = 0; while (left > 0 && row > 0){ const m = Math.min(row,left); for (let i=0;i<m;i++,j++) L.push([art || mixArt(R,n0+j), x+(i-(row-1)/2)*r*1.8, yy, n0+j]); left -= m; row--; yy -= r*1.35; } klumpen(L,r*1.05); }
+const mixTop = R => { const m = R.mix || MIX0; return Object.keys(m).filter(k => k !== 'leaf').sort((a,b) => m[b]-m[a] || (a < b ? -1 : 1)); };
+function schicht(x,x0,x1,yb,h,l,r,ts,R){   // Futter als eine goldene Masse vom Boden aus. l und r: Seite läuft frei aus, sonst stößt sie an die Wand
+  const w = x1-x0, n = Math.max(2,Math.round(w/(ts*.42))), a = l ? x0+Math.min(ts*.3,w*.26) : x0-ts*.5, b = r ? x1-Math.min(ts*.3,w*.26) : x1+ts*.5, d = (b-a)/n, T = mixTop(R), bu = Math.min(ts*.09,h*.28);
+  const f = () => { x.beginPath(); x.moveTo(l ? x0 : a,yb); if (l) x.quadraticCurveTo(x0+(a-x0)*.35,yb-h*.95,a,yb-h); else x.lineTo(a,yb-h); for (let i=1;i<=n;i++) x.quadraticCurveTo(a+d*(i-.5),yb-h-bu*(1.4+.6*Math.sin(i*2.3)),a+d*i,yb-h); if (r) x.quadraticCurveTo(x1-(x1-b)*.35,yb-h*.95,x1,yb); else x.lineTo(b,yb); x.closePath(); };
+  x.save(); x.lineJoin = 'round'; f(); x.fillStyle = KLUMP.leaf; x.fill(); x.save(); x.clip();
+  if (T[0]){ x.globalAlpha = .55; x.strokeStyle = KLUMP[T[0]]; x.lineWidth = Math.max(ts*.05,h*.24); x.beginPath(); x.moveTo(x0-ts,yb-h*.42); x.bezierCurveTo(x0+w*.3,yb-h*.66,x0+w*.65,yb-h*.16,x1+ts,yb-h*.42); x.stroke(); }
+  const S = (h*w)/(ts*ts); for (let i=0;i<Math.min(60,6+S*22);i++){ const u = (i*.618034+.21)%1, v = (i*.754878+.4)%1; x.globalAlpha = .55; x.fillStyle = i%3 ? '#f3dfaa' : KLUMP[T[1]] || '#b5804c'; x.beginPath(); x.ellipse(x0+w*u,yb-h*v,ts*(.035+.02*((i*7)%3)/2),ts*.03,0,0,6.283); x.fill(); }
+  x.globalAlpha = 1; x.fillStyle = 'rgba(70,28,10,.16)'; x.fillRect(x0-ts,yb-h*.13,w+ts*2,h); x.restore(); f(); x.strokeStyle = '#33170b'; x.lineWidth = Math.max(1.4,ts*.05); x.stroke(); x.restore(); }
+const LAG = {key:'', cv:null, v:null, of:null};
+function lagerBild(c,l,voll,chP,eng){   // die Kammer füllt sich: an die Wände angepasst, neu gemalt nur wenn sich die Höhe sichtbar ändert
+  const R = c.rev, N = c.nest; if (LAG.of !== c){ LAG.of = c; LAG.v = voll; } LAG.v += (voll-LAG.v)*.08; if (Math.abs(voll-LAG.v) < .004) LAG.v = voll;
+  const q = LAG.v > 0 ? Math.max(1,Math.round(LAG.v*48)) : 0, key = [NEST.key,q,chP,eng ? 1 : 0,mixTop(R).slice(0,2)].join('|'), X = l.map(i => i%NW), Y = l.map(i => (i/NW)|0), bx = Math.min(...X), by = Math.min(...Y), W = Math.max(...X)+1-bx, H = Math.max(...Y)+1-by;
+  if (key !== LAG.key || !LAG.cv){ LAG.key = key; if (!LAG.cv) LAG.cv = mkCv(8,8)[0]; const v = LAG.cv; v.width = W*NB; v.height = H*NB; const x = v.getContext('2d'), S = new Set(l), bo = amBoden(c,l).slice().sort((a,b) => a-b), offen = i => N.t[i] === 0; if (q && NEST.p){ x.save(); x.translate(-bx*NB,-by*NB); x.clip(NEST.p);
+      for (let k=0;k<bo.length;k++){ const a = bo[k]; let e = a; while (bo[k+1] === e+1 && (e+1)%NW) { k++; e++; } let hh = 9; for (let i=a;i<=e;i++){ let n = 0; while (S.has(i-n*NW)) n++; hh = Math.min(hh,n); }
+        let x0 = (a%NW)*NB, li = offen(a-1); if (a === chP){ if (a === e) continue; x0 += NB*.86; li = true; } else if (eng){ x0 += NB*.42; li = true; } schicht(x,x0,((e%NW)+1)*NB,((a/NW|0)+1)*NB-NB*.1,Math.max(NB*.12,(hh*NB-NB*.48)*q/48),li,offen(e+1),NB,R); }
+      x.globalCompositeOperation = 'destination-out'; x.lineWidth = NB*.17; x.stroke(NEST.p); x.restore(); } }
+  return {cv:LAG.cv, bx, by, W, H}; }
+function fluegelH(x,y,n,r){ let k = 0; for (const [m,dy] of [[3,0],[2,1],[1,2]]) for (let i=0;i<m && k<n;i++,k++) sorte(['chit1','chit2','chit'][k%3],x+(i-(m-1)/2)*r*1.5,y-r*.52-dy*r*.8,r); }   // Chitin: flacher Stapel Deckflügel
 const SORTB = {};
 function sorte(k,x,y,r){ let c = SORTB[k]; if (!c){ const [q,z] = mkCv(64,64); SORTE[k](z,32,32,24); c = SORTB[k] = q; } const w = r*64/24; ctx.drawImage(c,x-w/2,y-w/2,w,w); }
-function stapel(k,x,y,n,r,breit){   // ordentlicher Stapel vom Boden aus, jede Reihe eins schmaler
-  let row = Math.min(breit,n), left = n, yy = y-r; while (left > 0 && row > 0){ const m = Math.min(row,left); for (let i=0;i<m;i++) sorte(k,x+(i-(row-1)/2)*r*1.9,yy,r); left -= m; row--; yy -= r*1.62; }
-}
 
 // ---------- Rechnen auf dem groben Raster ----------
 function weich(A,w,h,r){ for (let n=0;n<3;n++){ const B = new Float32Array(A.length), d = 2*r+1;
@@ -118,7 +138,7 @@ function nestBild(c,S){
   x.save(); x.beginPath(); x.rect(0,4,W,H); x.clip();
   ids.forEach((id,k) => { const r = rb[k], b = r.b, A = weich(feld(Z[id]),w,h,Math.round(NQ*.3)), [e,y] = mkCv(b.w*NB,b.h*NB); y.drawImage(r.t,0,0); y.fillStyle = alphaC(mixC(r.c0,'#4a2818',.6),.5); y.fillRect(0,0,e.width,e.height); y.globalCompositeOperation = 'destination-in'; y.drawImage(maskeB(A,b,(v,i) => (v+(NE[i]-.5)*.5-.1)*1.9),0,0,e.width,e.height); x.globalAlpha = .58; x.drawImage(e,b.x*NB,b.y*NB); }); x.restore();
   // 2. Höhle: dunkle Rückwand unter jeder Decke, heller Sandboden
-  const p = fieldPath((a,b) => b < 0 ? a === cx : inNest(a,b) && t[nIdx(a,b)] === 0, ts, .5), [C1,C2] = NEST.sc;
+  const p = fieldPath((a,b) => b < 0 ? a === cx : inNest(a,b) && t[nIdx(a,b)] === 0, ts, .5), [C1,C2] = NEST.sc; NEST.p = p;
   x.save(); x.beginPath(); x.rect(0,-1,W,H); x.clip(); x.strokeStyle = 'rgba(18,8,4,.32)'; x.lineWidth = ts*.36; x.stroke(p);
   const y = C1.getContext('2d'); y.setTransform(1,0,0,1,0,0); y.globalCompositeOperation = 'source-over'; y.globalAlpha = 1; y.clearRect(0,0,W,H); y.lineJoin = 'round';
   y.save(); y.clip(p); y.fillStyle = PAL_N.w; y.fillRect(0,0,W,H); y.fillStyle = 'rgba(10,4,2,.22)'; y.fillRect(0,0,W,H);
@@ -149,7 +169,7 @@ function wurzelnUndFunde(x){   // Bögen im Boden wie in der Skizze. Wurzeln und
 function nestFunde(c,L){
   const N = c.nest, {ts,ox,oy} = L, s = ts/22; ctx.lineCap = 'round';
   for (let pass=0;pass<2;pass++){ ctx.strokeStyle = pass ? '#9a6a3c' : '#3a1f0e'; ctx.lineWidth = ts*(pass ? .13 : .23); ctx.beginPath(); for (let i=0;i<N.t.length;i++) if (N.t[i] === 4){ const a = tileC(L,i), y = (i/NW)|0; ctx.moveTo(a.x, y === 0 ? oy : a.y-ts*.5); ctx.quadraticCurveTo(a.x+ts*.25,a.y,a.x,a.y+ts*.5); } ctx.stroke(); }
-  for (let i=0;i<N.t.length;i++) if (N.it[i] && N.t[i]){ const a = tileC(L,i); if (N.it[i] === 1) sorte('chit',a.x,a.y,ts*.2); else klumpen([0,1,2].map(k => ['leaf',a.x+(k-1)*ts*.2,a.y+(k%2)*ts*.13,k]),ts*.12); }
+  for (let i=0;i<N.t.length;i++) if (N.it[i] && N.t[i]){ const a = tileC(L,i); if (N.it[i] === 1) sorte('chitE',a.x,a.y,ts*.27); else klumpen([0,1,2].map(k => ['leaf',a.x+(k-1)*ts*.2,a.y+(k%2)*ts*.13,k]),ts*.12); }
 }
 function renderNest(c,L,S,tt){   // Hintergrund: Himmel, Erde bis zum Bildrand, Nest
   const {ts,ox,oy,W,H} = L, bild = nestBild(c,S), hi = [['#7fc4ee','#e2f3e2'],['#6fbcec','#eef6d8'],['#d79a5c','#f6dfae'],['#a9bccb','#edf2f5']][S.i];

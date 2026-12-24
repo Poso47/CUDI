@@ -17,14 +17,13 @@ function pathWord(n){ return n < 0 ? 'zu' : n <= 5 ? 'zu kurz' : n <= 8 ? 'knapp
 function revRender(c,L,tt){
   const g = G, R = c.rev, N = c.nest, {ts, ox, oy} = L, run = speed > 0 && !modal;
   rasterZeigen(c,L,tt);
-  // Jedes Ding hat seinen Platz am Boden. Bei der Königin: links Futter, dann Chitin, rechts Eier. Im Lager: ein Haufen je Block
+  // Im Lager steigt das Futter als Schicht, links davon liegt Chitin. Bei der Königin: links Futter, dann Chitin, rechts Eier
   const q0 = c.chambers[0], qx = ox+(q0.gx+1)*ts, qb = oy+(q0.gy+2)*ts-ts*.1, lag = zTiles(c,LAGER), rest = Math.max(0,c.food-R.qf), bo = amBoden(c,lag).sort((a,b) => a-b), wand = i => (N.t[i-1] !== 0 ? .07 : 0)-(N.t[i+1] !== 0 ? .07 : 0);
-  const ch = Math.ceil(c.mat.chit/3), eng = bo.length === 1 && ch > 0, chP = bo.length > 1 && abChit() ? bo[0] : -1, fu = bo.filter(i => i !== chP), je = Math.max(4,revStore(c)/Math.max(1,fu.length*(eng ? 6 : 10)));
-  let kug = Math.ceil(rest/je), kn = 0; for (const i of fu){ if (kug <= 0) break; const a = tileC(L,i), n = Math.min(eng ? 6 : 10,kug); haufen(R,a.x+(eng ? -.22 : wand(i))*ts,a.y+ts*.41,n,ts*(eng ? .078 : .1),eng ? 3 : 4,null,kn); kug -= n; kn += n; }
-  if (ch && bo.length){ const i = eng ? bo[0] : chP, a = tileC(L,i); stapel('chit',a.x+(eng ? .24 : wand(i))*ts,a.y+ts*.41,Math.min(eng ? 6 : 10,ch),ts*(eng ? .072 : .095),eng ? 3 : 4); }
-  const chQ = ch > 0 && !bo.length, brutUnten = () => haufen(R,qx-ts*(chQ ? .6 : .42),qb,Math.min(chQ ? 6 : 10,Math.ceil(R.qf/6)),ts*(chQ ? .072 : .088),chQ ? 3 : 4,null,7);
+  const chN = Math.min(6,Math.ceil(c.mat.chit/6)), chP = bo.length > 1 && abChit() ? bo[0] : -1, eng = bo.length === 1 && chN > 0;
+  if (lag.length){ const B = lagerBild(c,lag,Math.min(1,rest/Math.max(1,revStore(c)-BAU.qf)),chP,eng); if (chN) fluegelH(tileC(L,bo[0]).x+(eng ? -.25 : wand(bo[0])*1.2)*ts,tileC(L,bo[0]).y+ts*.42,chN,ts*(eng ? .085 : .15)); ctx.drawImage(B.cv,ox+B.bx*ts,oy+B.by*ts,B.W*ts,B.H*ts); }
+  const chQ = chN > 0 && !bo.length, brutUnten = () => { if (R.qf < 1) return; const v = Math.min(1,R.qf/BAU.qf); schicht(ctx,qx-ts*.84,qx-ts*(chQ ? .34 : .04),qb+ts*.02,ts*(.1+.26*v),1,1,ts,R); };
   // Beute, die noch im Gang liegt
-  for (const d of R.drop){ const a = tileC(L,d.i); if (d.f >= 1) haufen(R,a.x-ts*.18,a.y+ts*.41,Math.min(6,Math.ceil(d.f/4)),ts*.09,3,'carcass'); if (d.ch >= 1) sorte('chit',a.x+ts*.27,a.y+ts*.29,ts*.12); }
+  for (const d of R.drop){ const a = tileC(L,d.i); if (d.f >= 1) schicht(ctx,a.x-ts*.42,a.x+ts*.06,a.y+ts*.42,ts*(.1+Math.min(.16,d.f*.006)),1,1,ts,R); if (d.ch >= 1) sorte('chit',a.x+ts*.27,a.y+ts*.34,ts*.15); }
   // Brut: jedes Tier behält seinen Platz, solange es wächst
   const voll = {}; for (const b of R.brood){ const f = b.home ? 'q' : b.i; if (b.car && b.car.inn){ b.sf = null; continue; } if (b.sf === f && !(voll[f] = voll[f] || new Set()).has(b.sl)) voll[f].add(b.sl); else b.sf = null; }
   const eier = []; R.brood.forEach((b,k) => { if (b.car && b.car.inn) return; const f = b.home ? 'q' : b.i, S = voll[f] = voll[f] || new Set(); if (b.sf !== f){ let n = 0; while (S.has(n)) n++; S.add(n); b.sf = f; b.sl = n; }
@@ -39,12 +38,12 @@ function revRender(c,L,tt){
     if (a.nx === undefined){ a.nx = t[0]; a.ny = t[1]; } else { a.nx += (t[0]-a.nx)*.1; a.ny += (t[1]-a.ny)*.1; }
     if (p.x < -ts*2 || p.x > VW+ts*2 || p.y < -ts*2 || p.y > VH+ts*2) continue; D.push({a,p,len,x:p.x+a.nx*ts,y:p.y+a.ny*ts}); }
   D.sort((a,b) => a.y-b.y); for (const d of D) oval(ctx,d.x,d.y+ts*.13,d.len*.36,d.len*.13,0,'rgba(60,25,8,.22)');
-  const kY = oy+(q0.gy+1.3)*ts; let kD = false; const kZ = () => { kD = true; koenigin(c,L,tt); brutUnten(); if (chQ) stapel('chit',qx-ts*.14,qb,Math.min(6,ch),ts*.068,3); for (const [b,k] of eier) brutZeichnen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2,ts*.11,tt,k); };
+  const kY = oy+(q0.gy+1.3)*ts; let kD = false; const kZ = () => { kD = true; koenigin(c,L,tt); brutUnten(); if (chQ) fluegelH(qx-ts*.12,qb,chN,ts*.075); for (const [b,k] of eier) brutZeichnen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2,ts*.11,tt,k); };
   for (const d of D){ if (!kD && d.y > kY) kZ(); const {a,p,len} = d; if (p.a !== null) a.na = p.a; let an = a.na ?? 0, x = d.x, y = d.y; const w = a.workT !== undefined && g.t-a.workT < .2;
     if (w && a.workI !== a.inn.i){ const q = tileC(L,a.workI); an = Math.atan2(q.y-y,q.x-x); x += Math.cos(tt*14+a.no)*1.3; if (run && Math.random() < .5){ const s = ts*(.05+Math.random()*.05); oval(ctx,x+Math.cos(an)*ts*.5+(Math.random()-.5)*ts*.3,y+Math.sin(an)*ts*.5+(Math.random()-.5)*ts*.3,s,s,0,'#b58a58'); } }
     if (a.task === 'speichern' && a.inn.i === a.inn.j){ an = Math.PI/2; y = p.y-ts*.22; }
     nestAnt(a.sp,stOf(c,a.sp),x,y,an,len,w ? tt*9 : p.a !== null ? tt*8+a.no : 0);
-    const hx = x+Math.cos(an)*len*.52, hy = y+Math.sin(an)*len*.52, ld = a.carry ? 'food' : a.load; if (ld === 'food') klumpen([[a.carry && a.ck || a.job && a.job.k === 'beute' && 'carcass' || mixArt(R,a.no),hx,hy,a.no]],ts*.14); else if (ld && SORTE[ld]) sorte(ld,hx,hy,ts*(ld === 'egg' ? .11 : .13));
+    const hx = x+Math.cos(an)*len*.52, hy = y+Math.sin(an)*len*.52, ld = a.carry ? 'food' : a.load; if (ld === 'food') klumpen([[a.carry && a.ck || a.job && a.job.k === 'beute' && 'carcass' || mixArt(R,a.no),hx,hy,a.no]],ts*.14); else if (ld && SORTE[ld]) sorte(ld,hx,hy,ts*(ld === 'egg' ? .11 : ld === 'chit' ? .17 : .13));
     if (a.hitT && g.t-a.hitT < .15) oval(ctx,hx,hy,ts*.22,ts*.22,0,NATUR[a.sp].fx.acid ? 'rgba(217,255,138,.8)' : 'rgba(255,241,201,.8)');
     if (a.hp < a.maxHp) bar(x,y-len*.4-4,ts*.7,a.hp/a.maxHp,'#8fd16a');
   }
@@ -253,7 +252,7 @@ function revSheet(){   // Info-Seite: nur zum Lesen, die Knöpfe sind im Feld
     h = (G.opts.level < 3 ? '' : T('Ihre Fähigkeit',RQ[c.qKey].kann))+T('Eier','Sie legt nur Eier, wenn genug Futter bei ihr liegt. „Ei legen“ bestellt ein Tier, „Immer voll“ legt von selbst nach. Tippe auf das Bild einer Art, um ihre Aufgabe einzustellen.')+T('Brutstätte',`Bei der Königin ist Platz für ${BAU.brut0} Eier, jeder gebaute Block bringt ${BAU.brut} dazu.`)
       +(abZug() ? T('Umziehen',`Die Königin zieht in eine freie Fläche von 2 × 2 Blöcken. Ein Weg von 9 bis 18 Blöcken schützt sie, ohne das Volk hungern zu lassen. Ab Tiefe 9 ist es gleichmäßig warm: Dort kostet die Brut am wenigsten (jetzt Tiefe ${qDeep(c)}${broodCost('lasius') > NATUR.lasius.cost ? ', +'+Math.round((depthF(c)-1)*100)+' % Brutkosten' : ''}).`) : '');
   } else if (s.k === 'lager'){ t = 'Futterlager'; sub = `${Math.floor(Math.max(0,c.food-R.qf))} Futter liegt hier, ${Math.floor(R.qf)} bei der Königin.`;
-    h = T('Platz',`${zTiles(c,LAGER).length} Blöcke. Das Volk kann ${revStore(c)} Futter aufbewahren. Arbeiterinnen tragen von hier Futter zur Königin und zu den Baustellen.`)+T('Futter','Jede Futterart gibt Klumpen in ihrer eigenen Farbe. Alle zählen gleich viel.')+(abChit() ? T('Chitin',`${Math.floor(c.mat.chit)} Stück. Damit wertest du Reviere und Tiere auf.`) : '')+T('Auflösen','Die Fläche wird wieder frei, das Futter geht zur Königin.');
+    h = T('Platz',`${zTiles(c,LAGER).length} Blöcke. Das Volk kann ${revStore(c)} Futter aufbewahren. Arbeiterinnen tragen von hier Futter zur Königin und zu den Baustellen.`)+T('Futter','Alles Futter zählt gleich viel. Im Lager wird es zu einer Masse, die mit jedem Klumpen steigt. Reicht sie bis oben, ist das Lager voll.')+(abChit() ? T('Chitin',`${Math.floor(c.mat.chit)} Stück. Damit wertest du Reviere und Tiere auf.`) : '')+T('Auflösen','Die Fläche wird wieder frei, das Futter geht zur Königin.');
   } else if (s.k === 'brut'){ const n = zTiles(c,BRUT).length, B = R.brood.filter(b => !b.home), z = (a,b) => B.filter(q => q.t >= a && q.t < b).length; t = 'Brutstätte'; sub = `${B.length} von ${n*BAU.brut} Plätzen belegt. Hier wächst die Brut schneller als bei der Königin.`;
     h = T('Brut',`${z(0,.3)} Eier · ${z(.3,.7)} Larven · ${z(.7,9)} Puppen${B.some(b => b.hungry) ? ' · Larven hungern, es fehlt Futter' : ''}`)+T('Volk',`Platz für ${wCap(c)} Arbeiterinnen und Sammlerinnen, ${Math.ceil(wVoll(c))} belegt. Jeder Block schafft ${BAU.volk} Plätze mehr.`)+T('Auflösen','Geht nur, wenn keine Brut darin liegt.');
   } else { const sp = s.sp, N = NATUR[sp]; t = SPECIES[sp].n; sub = N.kann;
