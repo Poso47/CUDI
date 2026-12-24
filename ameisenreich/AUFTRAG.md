@@ -194,3 +194,9 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Go vom 24.12.:** „Jaa hast mein Go“ gilt für alle übrigen Arten und danach den Einbau mit dem neuen Nest.
 **Ergebnis:** 61 Tiere in 22 Bildern gezeichnet und geprüft. Zusammen 81 Tiere mit je 5 Stufen.
 **Nächster Schritt:** Etappe 1 ins Spiel bauen.
+
+## Etappe 1: Neues Nest im Spiel
+**Ergebnis:** Code in `04f-revier.js`, `06b-nestbild.js`, `07d-revier-ui.js`, `05e-futter.js`; `05d-biomlib.js` wird von `tools/biomlib.mjs` erzeugt.
+**Gelernt:** Die Zeichnungen aus `entwurf-v16` überschrieben `SPECIES`, dadurch blieben Verteidigerinnen im Nest. Sie bekommen jetzt eine Kopie, der Rauchtest prüft das.
+**Balance:** Bot, je 1 bis 3 Läufe. Schwer sind Level 27 und 30 (je 1 von 3 gewonnen).
+**Nächster Schritt:** Rückmeldung zum Nest, dann Etappe 3.

@@ -38,6 +38,8 @@ const st = (await lvl).flat();
 ok(!st.length, 'alle Level der Geschichte starten und speichern identisch'+(st.length ? ': nicht '+st : ''));
 const old = await p.evaluate(() => { AR.newGame({mode:'campaign', level:8, species:'rufa', queen:'fertile', seed:3}); AR.step(300); const a = JSON.stringify({...AR.serialize(), savedAt:0}); AR.newGame(JSON.parse(a).opts, JSON.parse(a)); return JSON.stringify({...AR.serialize(), savedAt:0}) === a; });
 ok(old, 'Spielstand der früheren Kampagne lädt noch');
+const art = await p.evaluate(() => { const v = JSON.stringify([SPECIES,NATUR,INSECTS]); biom(); return v === JSON.stringify([SPECIES,NATUR,INSECTS]) && isW('dino') && !!biom(); });
+ok(art, 'Biom-Zeichnungen laden und verändern keine Spieldaten');
 const dbg = await p.evaluate(() => AR.DBG.errors.map(e => e.msg.split('\n')[0]));
 ok(errs.length === 0 && dbg.length === 0, 'keine JS-Fehler' + (errs.length+dbg.length ? ': '+[...errs,...dbg].slice(0,3).join(' | ') : ''));
 await b.close();

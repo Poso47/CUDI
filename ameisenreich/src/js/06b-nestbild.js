@@ -2,7 +2,7 @@
 // Alles wird einmal in ein Bild mit fester Auflösung gemalt (NB Pixel je Block) und beim Zoomen nur skaliert. Ohne ctx.filter (Safari).
 const NB = 56, NQ = 8, NO = 2;   // Pixel je Block, Rasterpunkte je Block für die Übergänge, Himmel in Blöcken
 let LIB = null;
-function biom(){ if (LIB === null){ try { LIB = biomLib(); } catch(e){ LIB = false; DBG.errors.push({t:0, msg:'Biome: '+e.message}); } } return LIB; }   // fällt eine Zeichnung aus, läuft das Spiel mit schlichten Räumen weiter
+function biom(){ if (LIB === null){ try { LIB = biomLib(Object.assign({}, SPECIES)); } catch(e){ LIB = false; DBG.errors.push({t:0, msg:'Biome: '+e.message}); } } return LIB; }   // fällt eine Zeichnung aus, läuft das Spiel mit schlichten Räumen weiter
 const mkCv = (w,h) => { const c = document.createElement('canvas'); c.width = Math.max(1,Math.round(w)); c.height = Math.max(1,Math.round(h)); return [c,c.getContext('2d')]; };
 const oval = (x,a,b,r,q,t,f,s) => { x.beginPath(); x.ellipse(a,b,Math.max(.1,r),Math.max(.1,q),t,0,6.283); if (f){ x.fillStyle = f; x.fill(); } if (s){ x.strokeStyle = s; x.stroke(); } };
 

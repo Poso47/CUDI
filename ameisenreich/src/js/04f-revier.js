@@ -335,7 +335,7 @@ const vorrat = c => { const l = zTiles(c,LAGER); return l.length ? l : queenTile
 const zuVorrat = c => flow(c,'vorrat',vorrat(c),c.rev.mv+'.'+c.chambers[0].gx+'.'+c.chambers[0].gy), zuFeld = (c,i) => flow(c,'f'+i,[i],0);
 const HAND = a => a.task === 'graben' || a.task === 'pflegen';
 function nimm(c,f){ c.food = Math.max(0,c.food-f); if (c.rev.qf > c.food) c.rev.qf = c.food; }
-function rein(c,f,q){ const v = c.food; c.food = Math.min(revStore(c), c.food+f); if (q || !zTiles(c,LAGER).length) c.rev.qf = Math.min(c.food, c.rev.qf+c.food-v); }
+function rein(c,f,q){ const v = c.food; c.food = Math.max(v, Math.min(revStore(c), v+f)); if (q || !zTiles(c,LAGER).length) c.rev.qf = Math.min(c.food, c.rev.qf+c.food-v); }
 function beute(c,i,f,ch){   // liegt im Gang, bis eine Arbeiterin es wegträgt
   const D = c.rev.drop, d = D.find(d => d.i === i && !d.a); if (d){ d.f += f; d.ch += ch; } else D.push({i, f, ch, t:G.t, a:null}); }
 const bauJobs = c => { const N = c.nest, l = []; for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i] && frei(c,i)) l.push(i); return l; };

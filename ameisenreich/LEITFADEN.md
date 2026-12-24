@@ -407,6 +407,10 @@ Nichts davon ist festgelegt. Vor der Verwendung fragen.
 Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol fürs Bauen.
 
 ## 8. Was zuletzt geändert wurde
+
+**Etappe 1 im Spiel (24.12.):** Nestansicht nach Vorlage, Graben mit Schaufel und Raster, Bauen auf freier Fläche, Reviere nur für 11 kämpfende Arten mit Platz nach Größe, 5 Stufen in der Runde (Chitin ab Level 4) und bei Karten, Brutstätte und Futterlager, sichtbares Tragen und Stapeln. Futter draußen: Pilze, Nüsse, Ähren, Obst, Beeren, besiegte Gegner, Honigtau von Blattläusen.
+**Zahlen im Spiel ○ (von mir gesetzt, beim Testen anpassbar):** 3 Futter je Block, 4 Plätze und 3 Eier je Brutblock, 40 Futter je Lagerblock, 24 % je Stufe, Chitin 6/12/20/32, kleinstes Revier 4/6/6/8 Blöcke, drei Wachposten je Art.
+**Noch nicht im Spiel:** Level 32 bis 50, Zähmen, Zucht, Kreuzung, Mutationen, Blütenduft, Erbgut, neue Lobby, fünf weitere Modi, Bienen, Spinnen.
 | Wann | Entscheidung | Gilt seitdem |
 |---|---|---|
 | 23.12. | Skizze 1 und 3 fürs Nest | `vorlagen/nest_1.jpg`, `nest_2.jpg` |
