@@ -10,6 +10,8 @@ Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere
 3. Nur ändern, was er nennt. Was ihm gefallen hat, bleibt unberührt.
 4. Erst Skizze, dann Ja, dann bauen.
 5. Neue Wünsche von ihm kommen hier hinein und gelten sofort für **alle** Völker.
+6. **Die Natur ist Inspiration, keine Pflicht** ✔. Wir halten uns nicht zu 100 % daran. Erfundenes bleibt als erfunden gekennzeichnet.
+7. **Gleicher Mehrwert für jedes Volk** ✔. Jedes Volk ist spielbar, also bekommt auch die Spinne einen vollwertigen eigenen Vorteil, nie nur Futter.
 
 ## 2. Die Formel
 | Bleibt immer gleich | Wird je Volk getauscht |
@@ -240,7 +242,7 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 ## 7. Eigene Ideen, zu denen das Ja fehlt
 Nichts davon ist festgelegt. Vor der Verwendung fragen.
 - Welche Tiere die Harzstellen bewachen. Sechs Möglichkeiten stehen in `abWaechter` (`L6_Waechter`), Vorschlag: gemischt, am Anfang leicht, später stärker.
-- Kriegsgrund für alle drei Völker: der letzte Harzbaum (`abKrieg`, `L7_Harzbaum`). Ameisen halten damit ihr Nest gesund, Bienen dichten den Stock ab, Spinnen jagen dort, weil Beute am Harz kleben bleibt. Kein neuer Rohstoff. Ersetzt die frühere Idee mit der Linde. Vier Alternativen in `abGruende` (`L8_Kriegsgruende`): letzte große Blüte, Honigtau, Flut, Diebstahl. Vorschlag: Blüte als Grund, Diebstahl als Wendung der Geschichte. Die Blüte darf im Spiel keinen Nektar verschenken.
+- Kriegsgrund für alle drei Völker: der letzte Harzbaum (`abKrieg`, `L7_Harzbaum`). Ameisen halten damit ihr Nest gesund, Bienen dichten den Stock ab, Spinnen jagen dort, weil Beute am Harz kleben bleibt. Kein neuer Rohstoff. Ersetzt die frühere Idee mit der Linde. Vier Alternativen in `abGruende` (`L8_Kriegsgruende`): letzte große Blüte, Honigtau, Flut, Diebstahl. Beides war ihm nicht triftig genug, weil die Spinne nur Futter davon hätte. **Neuer Vorschlag `abStark` (`L9_Bernsteinherz`):** Das Bernsteinherz gibt jedem Volk seine Kraft (Ameisen Riesenkraft, Bienen Fliegen, Spinnen Zauberseide) und zerbricht. Jede Königin bewacht einen Splitter, wer das Herz will, braucht die Splitter der anderen. Alternativen: leerer Thron, ewiger Winter.
 - Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
 - Im fremden Nest müssen auch Bienen laufen statt fliegen.
 - Zweites Volk im selben Konto, Nektar gemeinsam.
