@@ -358,7 +358,7 @@ function workerAI(a){
     if (f){
       steerTo(a,f.x,f.y,.35);
       if (Math.hypot(f.x-a.x,f.y-a.y) < f.r+3){
-        const take = Math.min(f.amount, (c.rev ? REV.load*lvF(a.sp) : TYPES.worker.carry)+c.up.crop+carryAdd(c)+CA(c,'worker','carry'));
+        const take = Math.min(f.amount, (c.rev ? REV.load*stF(a.sp) : TYPES.worker.carry)+c.up.crop+carryAdd(c)+CA(c,'worker','carry'));
         if (take >= 1){ f.amount -= take; a.carry = take; a.ck = f.kind; a.state = 1; a.str = 1; a.a += Math.PI; }
       }
     } else if (!follow(a,c.foodP)) wander(a,.5);

@@ -5,7 +5,7 @@ function updateHud(force){
   const cap = storeCap(c);
   $('sFood').textContent = Math.floor(c.food)+' / '+cap;
   renderBuildBar();
-  if (c.mat) $('sMat').textContent = Math.floor(c.mat.soil)+' · '+Math.floor(c.mat.chit);
+  if (c.mat) $('sMat').textContent = c.rev ? Math.floor(c.mat.chit) : Math.floor(c.mat.soil)+' · '+Math.floor(c.mat.chit);
   tutCheck();
   $('sFood').classList.toggle('full', c.food >= cap-1);
   $('sPop').textContent = c.ants.length+' / '+capOf(c);

@@ -5,7 +5,7 @@ const WA = {cap:[6,4,3,1],   // höchstens so viele Tiere je Art, nach Seltenhei
   heil:.5,                      // Leben je Sekunde in ruhigen Zeiten
   druck:{weit:44, dauer:1.3, tempo:52, pause:6, ruhe:5.5}, not:.45, holen:270, pflege:2.2,
   knall:{ab:3, r:48, dmg:45, kleb:5}, griff:.5, trupp:190};
-const isW = sp => !!SPECIES[sp].wa, wMax = sp => WA.cap[NATUR[sp].r], revArten = d => d.filter(sp => !isW(sp));
+const isW = sp => !!SPECIES[sp].wa, wMax = sp => WA.cap[NATUR[sp].r], revArten = d => d.filter(isR);
 const wDa = c => c.ants.some(a => isW(a.sp) && !a.inn && !a.dead);
 const wAb = (a,o) => Math.hypot(a.x-o.x,a.y-o.y), wReich = o => o.tr ? 12 : INSECTS[o.k] ? o.r+9 : o.kind === 'beetle' ? 20 : 17, wStark = o => o.king || o.boss;
 function wFeinde(c){   // Angreifer nahe am Nest, einmal je Schritt
@@ -86,7 +86,7 @@ function wSpruehen(a,F){
 function wPlatzen(a,F){
   const R = a.c.rev, K = WA.knall; R.goo = (R.goo || []).filter(q => G.t-q.t < 9); R.goo.push({x:a.x, y:a.y, t:G.t, n:a.no}); wTot(a);
   for (let i=0;i<26;i++){ const w = Math.random()*6.283, v = 50+Math.random()*130; fxPush({k:'bit',x:a.x,y:a.y,vx:Math.cos(w)*v,vy:Math.sin(w)*v,t:0,l:.7,c:i%3 ? '#ffd21c' : '#fff08a'}); }
-  for (const o of F) if (wAb(a,o) < K.r+wReich(o)*.5){ o.kleb = K.kleb*(wStark(o) ? .4 : 1); wHieb(a,o,K.dmg*lvF(a.sp)); }
+  for (const o of F) if (wAb(a,o) < K.r+wReich(o)*.5){ o.kleb = K.kleb*(wStark(o) ? .4 : 1); wHieb(a,o,K.dmg*stF(a.sp)); }
   sfx('thud',.6);
 }
 

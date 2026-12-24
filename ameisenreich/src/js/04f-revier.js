@@ -1,43 +1,43 @@
 // ---------- Revier-Spiel (Geschichte): jede Art hat ihren Beruf aus der Natur, ein eigenes Revier und lebt wirklich im Nest ----------
-// Quellen zu den Naturangaben: NATUR.md. Neue Art: hier eintragen (auf = erlaubte Aufgaben, min = Blöcke, je = Tiere pro Block).
+// Quellen zu den Naturangaben: NATUR.md. Neue Art: hier eintragen (auf = erlaubte Aufgaben, gr = Größe im Revier, nur Kämpferinnen haben eins).
 const TASKS = {
   sammeln:{n:'Sammeln', d:'holt Futter und bringt es der Königin', type:'worker'},
-  graben:{n:'Graben', d:'trägt Erde Block für Block hinaus', type:'digger'},
-  pflegen:{n:'Pflegen', d:'trägt Eier ins Revier und lässt die Brut schneller wachsen', type:'nurse'},
-  kampf:{n:'Kämpfen', d:'folgt der Fahne und eilt bei Angriffen ins Nest', type:'soldier'},
+  graben:{n:'Graben', d:'räumt Erde weg und baut Block für Block', type:'digger'},
+  pflegen:{n:'Pflegen', d:'trägt Eier in die Brutstätte, füttert und hilft beim Bauen', type:'nurse'},
+  kampf:{n:'Kämpfen', d:'wartet im Revier, folgt der Fahne und stürmt bei Gefahr los', type:'soldier'},
   wache:{n:'Wache', d:'steht am Weg zur Königin und hält Feinde auf', type:'soldier'},
   spaehen:{n:'Spähen', d:'findet Futter und legt Spuren dorthin', type:'scout'},
-  speichern:{n:'Speichern', d:'hängt im Revier und bewahrt Futter im Hinterleib auf', type:'honey'},
+  speichern:{n:'Speichern', d:'hängt im Futterlager und bewahrt Futter im Hinterleib auf', type:'honey'},
   patrouille:{n:'Patrouille', d:'bleibt draußen am Eingang und hält Angreifer auf', type:'soldier'},   // Verteidigerinnen, 04g-wache.js
 };
 const RAR = [{n:'Gewöhnlich', s:'●', c:'#b9ad98'}, {n:'Selten', s:'◆', c:'#6fb7ff'}, {n:'Episch', s:'▲', c:'#c58bff'}, {n:'Legendär', s:'★', c:'#ffcf4a'}];
 const NATUR = {
-  lasius: {r:0, auf:['sammeln','graben'], min:4, je:2.5, cost:10, hp:10, dmg:1, spd:38, fx:{hatch:.85}, kann:'Gründerin: Brut wächst 15 % schneller.', natur:'Eine einzige Königin gründet das Volk allein. Sie zieht die ersten Töchter aus eigenen Reserven auf, indem sie ihre Flugmuskeln abbaut.'},
-  flavus: {r:0, auf:['graben','pflegen'], min:4, je:2.5, cost:12, hp:12, dmg:1, spd:32, dig:2.2, fx:{aphid:.03}, kann:'Wurzelläuse: Jedes Tier liefert unter der Erde ein wenig Honigtau.', natur:'Lebt fast nur unter der Erde und hält dort Wurzelläuse. Sie trägt und putzt sogar deren Eier.'},
-  rufa:   {r:0, auf:['kampf','wache'], min:6, je:1.7, cost:22, hp:34, dmg:5, spd:34, fx:{acid:1}, kann:'Ameisensäure: trifft Feinde aus der Entfernung.', natur:'Verspritzt Ameisensäure aus dem Hinterleib und verteidigt damit Hügel und Läuse. Eine eigene Soldatenkaste hat sie nicht.'},
-  campo:  {r:0, auf:['wache','kampf'], min:9, je:1.1, cost:30, hp:70, dmg:7, spd:27, fx:{crush:.5}, kann:'Knacker: halber Panzer des Gegners zählt nicht.', natur:'Eine der größten Ameisen Europas. Ihre großen Arbeiterinnen beißen Gegner glatt durch und zerdrücken Köpfe.'},
-  tapino: {r:0, auf:['spaehen','sammeln'], min:3, je:2.5, cost:9, hp:7, dmg:.6, spd:50, fx:{}, kann:'Nomadin: kommt mit dem kleinsten Revier aus.', natur:'Zieht oft um. Das Volk teilt sich auf mehrere kleine Nester auf, die über Duftstraßen Tiere austauschen.'},
-  lino:   {r:0, auf:['sammeln'], min:4, je:3.6, cost:9, hp:7, dmg:1, spd:40, fx:{}, kann:'Superkolonie: viel mehr Tiere auf gleichem Platz.', natur:'Bildet Superkolonien mit vielen Königinnen. Tiere aus verbundenen Nestern bekämpfen sich nicht.'},
-  solen:  {r:0, auf:['kampf'], min:4, je:2.5, cost:16, hp:20, dmg:4, spd:36, fx:{rain:1.87}, kann:'Floß-Gift: bei Regen 87 % mehr Schaden, und Regen bremst sie nicht.', natur:'Bei Hochwasser verhaken sich die Arbeiterinnen zu einem Floß. In dieser Zeit sind ihre Stiche deutlich giftiger.'},
-  rhyti:  {r:0, auf:['sammeln','pflegen'], min:4, je:2, cost:12, hp:13, dmg:2, spd:35, fx:{selbst:1}, kann:'Eigene Mütter: Eier liegen gleich im eigenen Revier.', natur:'Hier pflanzen sich begattete Arbeiterinnen fort. Königinnen spielen kaum eine Rolle.'},
-  pogono: {r:0, auf:['sammeln','spaehen'], min:6, je:2, cost:13, hp:14, dmg:1.5, spd:35, fx:{store:6}, kann:'Kornspeicher: jedes Tier schafft 6 zusätzlichen Lagerplatz.', natur:'Sammelt Samen. Erst wenn die Kundschafterinnen sicher zurück sind, laufen die Sammlerinnen los.'},
-  atta:   {r:1, auf:['sammeln','pflegen'], min:6, je:2, cost:15, hp:13, dmg:1, spd:33, fx:{leaf:2.5}, kann:'Blattschnitt: Blätter bringen das 2,5-Fache.', natur:'Mittelgroße Tiere schneiden Blätter, die kleinsten pflegen damit den Pilzgarten, die größten verteidigen.'},
-  oeco:   {r:1, auf:['pflegen','kampf'], min:6, je:2, cost:17, hp:22, dmg:4, spd:38, fx:{care:2}, kann:'Seide: Pflege wirkt doppelt.', natur:'Näht Blätter mit der Seide der eigenen Larven zusammen. Dafür bilden die Tiere lebende Ketten.'},
-  myrmeco:{r:1, auf:['speichern'], min:6, je:1.4, cost:20, hp:20, dmg:0, spd:14, fx:{store:28}, kann:'Lebender Topf: jedes Tier schafft 28 Lagerplatz.', natur:'Prall gefüllte Arbeiterinnen hängen reglos an der Decke. Betteln Schwestern mit den Fühlern, geben sie Nahrung ab.'},
-  cephal: {r:1, auf:['wache'], min:6, je:1.5, cost:24, hp:60, dmg:3, spd:24, fx:{shield:.4}, kann:'Lebende Tür: nimmt auf Wache 60 % weniger Schaden.', natur:'Soldatinnen verschließen den Eingang mit ihrem flachen, gepanzerten Kopf.'},
-  polyrh: {r:1, auf:['wache','kampf'], min:6, je:1.6, cost:22, hp:38, dmg:4, spd:31, fx:{thorn:3}, kann:'Dornen: wer sie beißt, verletzt sich.', natur:'Trägt Dornen auf dem Rücken und stellt sie bei Gefahr auf. Sie verspritzt Säure statt zu stechen.'},
-  odonto: {r:1, auf:['kampf'], min:6, je:1.6, cost:24, hp:28, dmg:5, spd:36, fx:{first:4, jump:1}, kann:'Schnappkiefer: der erste Biss trifft vierfach, und sie springt aus Sandtrichtern.', natur:'Ihre Kiefer schließen in etwa 0,13 Millisekunden mit 35 bis 64 Metern pro Sekunde. Damit kann sie sich auch wegschleudern.'},
-  dorylus:{r:1, auf:['kampf'], min:6, je:2.4, cost:20, hp:24, dmg:4, spd:35, fx:{swarm:.1}, kann:'Treibjagd: jede Schwester in der Nähe gibt 10 % Schaden, höchstens 60 %.', natur:'Völker mit bis über 20 Millionen Tieren. Größere Arbeiterinnen übernehmen eher die Verteidigung.'},
-  eciton: {r:2, auf:['kampf'], min:6, je:2, cost:26, hp:36, dmg:7, spd:38, fx:{prey:8}, kann:'Beuteträgerin: jeder Sieg bringt 8 Futter ins Lager.', natur:'Baut Nester aus den eigenen Körpern. Eine Kaste trägt sperrige Beute, die Soldatinnen haben dafür zu lange Sichelkiefer.'},
-  cata:   {r:2, auf:['sammeln'], min:6, je:1.8, cost:18, hp:12, dmg:1, spd:66, fx:{heat:1}, kann:'Sprinterin: die schnellste Sammlerin. Mittagshitze macht ihr nichts aus.', natur:'Läuft bis zu 855 Millimeter pro Sekunde, das 108-Fache ihrer Körperlänge. Silberhaare spiegeln die Hitze weg.'},
-  myrmecia:{r:2, auf:['kampf','spaehen'], min:9, je:1, cost:36, hp:80, dmg:11, spd:35, fx:{sight:150}, kann:'Falkenauge: entdeckt Feinde aus doppelter Entfernung.', natur:'Sieht sehr gut und verfolgt Eindringlinge aus einem Meter Entfernung. Sie jagt allein und führt keine Schwestern zum Futter.'},
-  parapo: {r:3, auf:['kampf','wache'], min:9, je:1, cost:48, hp:110, dmg:14, spd:32, fx:{venom:1}, kann:'Nervengift: Gestochene sind gelähmt und nehmen weiter Schaden.', natur:'Ihr Stich steht ganz oben auf der Schmidt-Schmerzskala. Das Nervengift Poneratoxin wirkt bis zu 24 Stunden.'},
+  lasius: {r:0, auf:['sammeln','graben'], cost:10, hp:10, dmg:1, spd:38, fx:{hatch:.85}, kann:'Gründerin: Brut wächst 15 % schneller.', natur:'Eine einzige Königin gründet das Volk allein. Sie zieht die ersten Töchter aus eigenen Reserven auf, indem sie ihre Flugmuskeln abbaut.'},
+  flavus: {r:0, auf:['graben','pflegen'], cost:12, hp:12, dmg:1, spd:32, dig:2.2, fx:{aphid:.03}, kann:'Wurzelläuse: Jedes Tier liefert unter der Erde ein wenig Honigtau.', natur:'Lebt fast nur unter der Erde und hält dort Wurzelläuse. Sie trägt und putzt sogar deren Eier.'},
+  rufa:   {r:0, auf:['kampf','wache'], gr:'mittel', cost:22, hp:34, dmg:5, spd:34, fx:{acid:1}, kann:'Ameisensäure: trifft Feinde aus der Entfernung.', natur:'Verspritzt Ameisensäure aus dem Hinterleib und verteidigt damit Hügel und Läuse. Eine eigene Soldatenkaste hat sie nicht.'},
+  campo:  {r:0, auf:['wache','kampf'], gr:'groß', cost:30, hp:70, dmg:7, spd:27, fx:{crush:.5}, kann:'Knacker: halber Panzer des Gegners zählt nicht.', natur:'Eine der größten Ameisen Europas. Ihre großen Arbeiterinnen beißen Gegner glatt durch und zerdrücken Köpfe.'},
+  tapino: {r:0, auf:['spaehen','sammeln'], cost:9, hp:7, dmg:.6, spd:50, fx:{platz:.5}, kann:'Nomadin: braucht im Volk nur halb so viel Platz.', natur:'Zieht oft um. Das Volk teilt sich auf mehrere kleine Nester auf, die über Duftstraßen Tiere austauschen.'},
+  lino:   {r:0, auf:['sammeln'], cost:9, hp:7, dmg:1, spd:40, fx:{platz:.65}, kann:'Superkolonie: auf gleichem Platz leben anderthalbmal so viele Tiere.', natur:'Bildet Superkolonien mit vielen Königinnen. Tiere aus verbundenen Nestern bekämpfen sich nicht.'},
+  solen:  {r:0, auf:['kampf'], gr:'klein', cost:16, hp:20, dmg:4, spd:36, fx:{rain:1.87}, kann:'Floß-Gift: bei Regen 87 % mehr Schaden, und Regen bremst sie nicht.', natur:'Bei Hochwasser verhaken sich die Arbeiterinnen zu einem Floß. In dieser Zeit sind ihre Stiche deutlich giftiger.'},
+  rhyti:  {r:0, auf:['sammeln','pflegen'], cost:12, hp:13, dmg:2, spd:35, fx:{selbst:1}, kann:'Eigene Mütter: Eier liegen gleich in der Brutstätte, niemand muss sie tragen.', natur:'Hier pflanzen sich begattete Arbeiterinnen fort. Königinnen spielen kaum eine Rolle.'},
+  pogono: {r:0, auf:['sammeln','spaehen'], cost:13, hp:14, dmg:1.5, spd:35, fx:{store:6}, kann:'Kornspeicher: jedes Tier schafft 6 zusätzlichen Lagerplatz.', natur:'Sammelt Samen. Erst wenn die Kundschafterinnen sicher zurück sind, laufen die Sammlerinnen los.'},
+  atta:   {r:1, auf:['sammeln','pflegen'], cost:15, hp:13, dmg:1, spd:33, fx:{leaf:2.5}, kann:'Blattschnitt: Blätter bringen das 2,5-Fache.', natur:'Mittelgroße Tiere schneiden Blätter, die kleinsten pflegen damit den Pilzgarten, die größten verteidigen.'},
+  oeco:   {r:1, auf:['pflegen','kampf'], gr:'mittel', cost:17, hp:22, dmg:4, spd:38, fx:{care:2}, kann:'Seide: Pflege wirkt doppelt.', natur:'Näht Blätter mit der Seide der eigenen Larven zusammen. Dafür bilden die Tiere lebende Ketten.'},
+  myrmeco:{r:1, auf:['speichern'], cost:20, hp:20, dmg:0, spd:14, fx:{store:28}, kann:'Lebender Topf: jedes Tier schafft 28 Lagerplatz.', natur:'Prall gefüllte Arbeiterinnen hängen reglos an der Decke. Betteln Schwestern mit den Fühlern, geben sie Nahrung ab.'},
+  cephal: {r:1, auf:['wache'], gr:'groß', cost:24, hp:60, dmg:3, spd:24, fx:{shield:.4}, kann:'Lebende Tür: nimmt auf Wache 60 % weniger Schaden.', natur:'Soldatinnen verschließen den Eingang mit ihrem flachen, gepanzerten Kopf.'},
+  polyrh: {r:1, auf:['wache','kampf'], gr:'mittel', cost:22, hp:38, dmg:4, spd:31, fx:{thorn:3}, kann:'Dornen: wer sie beißt, verletzt sich.', natur:'Trägt Dornen auf dem Rücken und stellt sie bei Gefahr auf. Sie verspritzt Säure statt zu stechen.'},
+  odonto: {r:1, auf:['kampf'], gr:'groß', cost:24, hp:28, dmg:5, spd:36, fx:{first:4, jump:1}, kann:'Schnappkiefer: der erste Biss trifft vierfach, und sie springt aus Sandtrichtern.', natur:'Ihre Kiefer schließen in etwa 0,13 Millisekunden mit 35 bis 64 Metern pro Sekunde. Damit kann sie sich auch wegschleudern.'},
+  dorylus:{r:1, auf:['kampf'], gr:'mittel', cost:20, hp:24, dmg:4, spd:35, fx:{swarm:.1}, kann:'Treibjagd: jede Schwester in der Nähe gibt 10 % Schaden, höchstens 60 %.', natur:'Völker mit bis über 20 Millionen Tieren. Größere Arbeiterinnen übernehmen eher die Verteidigung.'},
+  eciton: {r:2, auf:['kampf'], gr:'mittel', cost:26, hp:36, dmg:7, spd:38, fx:{prey:8}, kann:'Beuteträgerin: jeder Sieg bringt 8 Futter ins Lager.', natur:'Baut Nester aus den eigenen Körpern. Eine Kaste trägt sperrige Beute, die Soldatinnen haben dafür zu lange Sichelkiefer.'},
+  cata:   {r:2, auf:['sammeln'], cost:18, hp:12, dmg:1, spd:66, fx:{heat:1}, kann:'Sprinterin: die schnellste Sammlerin. Mittagshitze macht ihr nichts aus.', natur:'Läuft bis zu 855 Millimeter pro Sekunde, das 108-Fache ihrer Körperlänge. Silberhaare spiegeln die Hitze weg.'},
+  myrmecia:{r:2, auf:['kampf','spaehen'], gr:'riesig', cost:36, hp:80, dmg:11, spd:35, fx:{sight:150}, kann:'Falkenauge: entdeckt Feinde aus doppelter Entfernung.', natur:'Sieht sehr gut und verfolgt Eindringlinge aus einem Meter Entfernung. Sie jagt allein und führt keine Schwestern zum Futter.'},
+  parapo: {r:3, auf:['kampf','wache'], gr:'riesig', cost:48, hp:110, dmg:14, spd:32, fx:{venom:1}, kann:'Nervengift: Gestochene sind gelähmt und nehmen weiter Schaden.', natur:'Ihr Stich steht ganz oben auf der Schmidt-Schmerzskala. Das Nervengift Poneratoxin wirkt bis zu 24 Stunden.'},
   // Verteidigerinnen: kein Revier (min 0), immer draußen
-  tetra:  {r:0, auf:['patrouille'], min:0, je:0, cost:18, hp:46, dmg:4.5, spd:38, fx:{}, kann:'Schulterschluss: Kommt ein Feind, haken sich die Schwestern zu einer Reihe ein. Wer auf die Reihe trifft, kommt nicht vorbei, und jeder Treffer verteilt sich auf alle. Nur Anführer brechen durch.', natur:'Benachbarte Völker kämpfen mit Tausenden Arbeiterinnen gegeneinander. Eine Arbeiterin kämpft eher, wenn sie kurz zuvor Schwestern getroffen hat.'},
-  crema:  {r:0, auf:['patrouille'], min:0, je:0, cost:18, hp:40, dmg:4, spd:38, fx:{}, kann:'Abwehrgift: Kommt ein Feind nah, hebt sie den herzförmigen Hinterleib und treibt alle vor sich vom Nest weg.', natur:'Bei Gefahr hebt sie den herzförmigen Hinterleib und streicht ihr Gift auf den Gegner. Das Gift vertreibt andere Ameisen.'},
-  mega:   {r:1, auf:['patrouille'], min:0, je:0, cost:26, hp:62, dmg:6, spd:46, fx:{}, kann:'Sanitäterin: Trägt draußen schwer verletzte Schwestern zum Eingang und leckt ihre Wunden, bis sie wieder kämpfen.', natur:'Nach Kämpfen gegen Termiten trägt sie verletzte Schwestern heim. Im Nest lecken andere die Wunden. Ohne diese Pflege starben im Versuch 80 statt 10 von 100.'},
-  explo:  {r:2, auf:['patrouille'], min:0, je:0, cost:30, hp:32, dmg:3, spd:40, fx:{}, kann:'Letzter Schlag: Umringen sie drei Feinde oder ein großer, platzt sie. Der gelbe Kleber verletzt alle um sie und hält sie fest. Sie selbst stirbt.', natur:'Bei Gefahr spannt eine kleine Arbeiterin den Hinterleib an, bis er reißt. Ein klebriges, leuchtend gelbes Gift tritt aus und die Ameise stirbt.'},
-  dino:   {r:3, auf:['patrouille'], min:0, je:0, cost:60, hp:240, dmg:16, spd:36, fx:{}, kann:'Klammergriff: Sie packt den stärksten Angreifer an den Kiefern. Solange sie lebt, kommt er keinen Schritt weiter.', natur:'Mit 3 bis 4 Zentimetern eine der größten Ameisen der Welt. An der Reviergrenze verhaken sich zwei Gegnerinnen mit den Kiefern, bis eine aufgibt.'},
+  tetra:  {r:0, auf:['patrouille'], cost:18, hp:46, dmg:4.5, spd:38, fx:{}, kann:'Schulterschluss: Kommt ein Feind, haken sich die Schwestern zu einer Reihe ein. Wer auf die Reihe trifft, kommt nicht vorbei, und jeder Treffer verteilt sich auf alle. Nur Anführer brechen durch.', natur:'Benachbarte Völker kämpfen mit Tausenden Arbeiterinnen gegeneinander. Eine Arbeiterin kämpft eher, wenn sie kurz zuvor Schwestern getroffen hat.'},
+  crema:  {r:0, auf:['patrouille'], cost:18, hp:40, dmg:4, spd:38, fx:{}, kann:'Abwehrgift: Kommt ein Feind nah, hebt sie den herzförmigen Hinterleib und treibt alle vor sich vom Nest weg.', natur:'Bei Gefahr hebt sie den herzförmigen Hinterleib und streicht ihr Gift auf den Gegner. Das Gift vertreibt andere Ameisen.'},
+  mega:   {r:1, auf:['patrouille'], cost:26, hp:62, dmg:6, spd:46, fx:{}, kann:'Sanitäterin: Trägt draußen schwer verletzte Schwestern zum Eingang und leckt ihre Wunden, bis sie wieder kämpfen.', natur:'Nach Kämpfen gegen Termiten trägt sie verletzte Schwestern heim. Im Nest lecken andere die Wunden. Ohne diese Pflege starben im Versuch 80 statt 10 von 100.'},
+  explo:  {r:2, auf:['patrouille'], cost:30, hp:32, dmg:3, spd:40, fx:{}, kann:'Letzter Schlag: Umringen sie drei Feinde oder ein großer, platzt sie. Der gelbe Kleber verletzt alle um sie und hält sie fest. Sie selbst stirbt.', natur:'Bei Gefahr spannt eine kleine Arbeiterin den Hinterleib an, bis er reißt. Ein klebriges, leuchtend gelbes Gift tritt aus und die Ameise stirbt.'},
+  dino:   {r:3, auf:['patrouille'], cost:60, hp:240, dmg:16, spd:36, fx:{}, kann:'Klammergriff: Sie packt den stärksten Angreifer an den Kiefern. Solange sie lebt, kommt er keinen Schritt weiter.', natur:'Mit 3 bis 4 Zentimetern eine der größten Ameisen der Welt. An der Reviergrenze verhaken sich zwei Gegnerinnen mit den Kiefern, bis eine aufgibt.'},
 };
 // Naturwissen zu den Gegnern (Anleitung) – das Verhalten im Nest steht in invStep()
 const NATUR_G = {
@@ -65,15 +65,22 @@ const RQ = {
   shadow: {ab:10, kann:'Ameisen leben 35 % länger, oben beißen Feinde sie nur halb so stark.', natur:'Eine Wegameisen-Königin lebte in Gefangenschaft über 28 Jahre. Arbeiterinnen leben deutlich kürzer.'},
   frost:  {ab:12, kann:'Brut kostet auch nahe der Oberfläche nicht mehr, Lager +40 %.', natur:'Nach dem Hochzeitsflug wirft die junge Königin ihre Flügel ab, gräbt eine Kammer und überwintert darin.'},
 };
+// Platz im Revier: je = Tiere pro Block, min = kleinstes Revier
+const GROESSE = {klein:{je:4, min:4}, mittel:{je:2, min:6}, 'groß':{je:1, min:6}, riesig:{je:.5, min:8}};
+for (const k in NATUR) if (NATUR[k].gr) Object.assign(NATUR[k], GROESSE[NATUR[k].gr]);
+const isR = sp => !!(NATUR[sp] && NATUR[sp].gr);   // nur Kämpferinnen haben ein Revier
+const LAGER = 20, BRUT = 21;   // Zonen im Raster neben den Revieren 1 bis 10
+const BAU = {futter:5, zeit:2.6, lager:40, brut:3, volk:4, volk0:20, brut0:6, qf:45, chit:4};   // Futter je Block, Bauzeit, Lagerplatz, Eier und Volk je Block, Volk und Eier am Anfang, Vorrat bei der Königin, Chitin je Weg
+const AUF = [6,12,20,32];   // Chitin für Stufe 2 bis 5
 const isQ = (c,k) => c.qKey === k;
 const qFree = (k,won) => RQ[k].ab <= (won ?? cards.won);
 // Kapitel 1. waves: t = Sekunde, k = Art, n = Anzahl, T = Stärke. gibt = sichere Karte, wabe = 3 Zufallskarten
 const STORY = [
-  {n:'Die junge Königin', deck:['lasius'], ants:{lasius:6}, goals:[{k:'rv',v:1},{k:'pop',v:16},{k:'gather',v:60}], gibt:'flavus',
-   story:'Eine einzelne Königin, sechs Töchter und viel Erde. Hier lernst du Graben, Reviere und Brut. Kein Feind in Sicht.'},
-  {n:'Tiefer hinab', deck:['lasius','flavus'], ants:{lasius:6}, goals:[{k:'rv',v:2},{k:'deep',v:9},{k:'pop',v:26}], gibt:'rufa',
+  {n:'Die junge Königin', deck:['lasius'], ants:{lasius:6}, goals:[{k:'brut',v:4},{k:'pop',v:16},{k:'gather',v:60}], gibt:'flavus',
+   story:'Eine einzelne Königin, sechs Töchter und viel Erde. Hier lernst du Graben, Bauen und Brut. Kein Feind in Sicht.'},
+  {n:'Tiefer hinab', deck:['lasius','flavus'], ants:{lasius:6}, goals:[{k:'lager',v:4},{k:'deep',v:9},{k:'pop',v:26}], gibt:'rufa',
    story:'Die Gelbe Wiesenameise gräbt mehr als doppelt so schnell. Bring die Königin tiefer in Sicherheit, bevor Räuber kommen.'},
-  {n:'Der erste Angriff', deck:['lasius','flavus','rufa'], ants:{lasius:8}, goals:[{k:'waves',v:3}], gibt:'campo', waves:[{t:220,k:'earwig',n:1,T:0},{t:330,k:'earwig',n:3,T:0},{t:440,k:'earwig',n:5,T:0}],
+  {n:'Der erste Angriff', deck:['lasius','flavus','rufa'], ants:{lasius:8}, goals:[{k:'rv',v:1},{k:'waves',v:3}], gibt:'campo', waves:[{t:220,k:'earwig',n:1,T:0},{t:330,k:'earwig',n:3,T:0},{t:440,k:'earwig',n:5,T:0}],
    story:'Ohrwürmer haben deinen Duft gefunden. Sie laufen durch deine Gänge zur Königin. Lange Wege und Kriegerinnen halten sie auf.'},
   {n:'Nachbarn im Laub', size:'small', ants:{lasius:8}, nests:['firebug','earwig'], goals:[{k:'conquer'}], wabe:1, waves:[{t:330,k:'earwig',n:2,T:0},{t:480,k:'earwig',n:4,T:0},{t:640,k:'earwig',n:6,T:0}],
    story:'Zwei Nester im Laub. Feuerwanzen sind friedlich, Ohrwürmer nicht: Schicke die Fahne erst los, wenn du mindestens 12 Kriegerinnen hast. Dein Deck wählst du ab jetzt selbst.'},
@@ -82,7 +89,7 @@ const STORY = [
   {n:'Prüfung: Die Wolfsspinne', ants:{lasius:8}, goals:[{k:'spider',v:1}], gibt:'pogono', wabe:1, rang:2, boss:500, waves:[{t:200,k:'earwig',n:6,T:0},{t:340,k:'earwig',n:10,T:1}],
    story:'Sie baut kein Netz, sie jagt zu Fuß. Heute Nacht kommt sie in dein Nest. Baue so, dass sie die Königin nie erreicht.'},
   // Kapitel 2. herd = Marienkäfer an den Blattläusen, pits = Sandtrichter, lion = Prüfung, again = nach der letzten Welle geht es alle x Sekunden stärker weiter
-  {n:'Blütenmeer', aphids:1, ants:{lasius:8}, goals:[{k:'rv',v:4},{k:'waves',v:3}], wabe:1, waves:[{t:230,k:'earwig',n:6,T:0},{t:360,k:'locust',n:12,T:0},{t:490,k:'earwig',n:12,T:1}],
+  {n:'Blütenmeer', aphids:1, ants:{lasius:8}, goals:[{k:'rv',v:2},{k:'waves',v:3}], wabe:1, waves:[{t:230,k:'earwig',n:6,T:0},{t:360,k:'locust',n:12,T:0},{t:490,k:'earwig',n:12,T:1}],
    story:'Hinter dem Wald liegt die Wiese. Dein Volk trägt jetzt fünf Arten. Heuschrecken sind neu hier: schnell, viele und hungrig.'},
   {n:'Blattlaushirten', ants:{lasius:8}, aphids:3, herd:{t:90,every:60,n:3}, goals:[{k:'honig',v:450}], wabe:1, again:170, waves:[{t:210,k:'earwig',n:7,T:0},{t:340,k:'roach',n:10,T:1},{t:470,k:'earwig',n:12,T:1}],
    story:'Blattläuse geben Honigtau, der nie versiegt. Marienkäfer fressen sie auf. Stelle die Fahne deiner Kriegerinnen neben die Herde.'},
@@ -155,12 +162,14 @@ function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden
 }
 const cards = Object.assign(CARDS0(), store.safe('ameisenreich.karten.v1', cleanCards));
 const cardT = store.teil('ameisenreich.karten.v1', cards, cleanCards), saveCards = cardT.save;
-// So viele gleiche Karten braucht eine Art insgesamt für Stufe 1, 2, 3 … je Seltenheit. Höchstens Rang + 1.
-const LVN = [[1,3,5,7,12,20,34,56,90],[1,3,5,7,10,15,22,32,45],[1,2,3,4,5,7,9,12,16],[1,2,3,4,5,6,7,8,10]];
-if (!cards.v2){ for (const k in cards.c) if (NATUR[k]) cards.c[k] = Math.max(cards.c[k], LVN[NATUR[k].r][Math.min(8,cards.rang,Math.floor((cards.c[k]-1)/2))]); cards.v2 = 1; saveCards(); }   // alte Sammlungen behalten ihre Stufe
-const cardLv = sp => { const T = LVN[NATUR[sp].r], n = cards.c[sp] || 1; let l = 1; while (l < T.length && l <= cards.rang && n >= T[l]) l++; return l; };
-const lvInfo = sp => { const T = LVN[NATUR[sp].r], n = cards.c[sp] || 0, lv = cardLv(sp), max = lv > cards.rang || lv >= T.length; return {n, lv, max, noch:max ? 0 : T[lv]-n, p:max ? 1 : Math.max(0,(n-T[lv-1])/(T[lv]-T[lv-1]))}; };
-const lvF = sp => 1+.12*(cardLv(sp)-1);
+// So viele gleiche Karten braucht eine Art insgesamt für Stufe 1, 2, 3 … je Seltenheit. Höchstens Stufe 5, die hohen Stufen brauchen Rang.
+const LVN = [[1,4,12,34,90],[1,4,10,22,45],[1,3,5,9,16],[1,2,4,6,10]];
+const LVR = [1,2,3,5,7];   // ab diesem Rang ist Stufe 1 bis 5 erreichbar
+if (!cards.v2){ for (const k in cards.c) if (NATUR[k]) cards.c[k] = Math.max(cards.c[k], LVN[NATUR[k].r][Math.min(4,cards.rang,Math.floor((cards.c[k]-1)/2))]); cards.v2 = 1; saveCards(); }   // alte Sammlungen behalten ihre Stufe
+const cardLv = sp => { const T = LVN[NATUR[sp].r], n = cards.c[sp] || 1; let l = 1; while (l < T.length && cards.rang >= LVR[l] && n >= T[l]) l++; return l; };
+const lvInfo = sp => { const T = LVN[NATUR[sp].r], n = cards.c[sp] || 0, lv = cardLv(sp), max = lv >= T.length || cards.rang < LVR[lv]; return {n, lv, max, noch:max ? 0 : T[lv]-n, p:max ? 1 : Math.max(0,(n-T[lv-1])/(T[lv]-T[lv-1]))}; };
+const lvF = sp => 1+.24*(cardLv(sp)-1);
+const stOf = (c,sp) => (c.rev && c.rev.lv && c.rev.lv[sp]) || 1, stF = sp => 1+.24*(stOf(G.colonies[0],sp)-1);   // Stufe in dieser Runde: beginnt bei 1, Chitin wertet auf, die Karte begrenzt
 function rollR(){   // Seltenheit würfeln, mit Garantie nach langer Pechsträhne
   const x = Math.random(); let r = x < .0015 ? 3 : x < .0105 ? 2 : x < .1805 ? 1 : 0;
   cards.pe++; cards.pl++; if (cards.pl >= 750) r = 3; else if (cards.pe >= 225 && r < 2) r = 2;
@@ -177,9 +186,9 @@ const giveCard = k => { const neu = !cards.c[k]; cards.c[k] = (cards.c[k] || 0)+
 
 // ---------- Aufbau ----------
 function revStart(c, L, deck){
-  c.rev = {deck, task:{}, auto:{}, q:[], brood:[], inv:[], eggT:0, wave:0, waveOk:0, boss:false, mv:1, maxDeep:0};
+  c.rev = {deck, task:{}, auto:{}, q:[], brood:[], inv:[], eggT:0, wave:0, waveOk:0, boss:false, mv:1, maxDeep:0, lv:{}, ups:{}, drop:[]};
   for (const sp of deck) c.rev.task[sp] = NATUR[sp].auf.length > 1 && sp === 'lasius' ? 'beide' : NATUR[sp].auf[0];
-  c.nest.rv = new Uint8Array(NW*NH); c.nest.pr = {}; const duel0 = G.opts.mode === 'duel'; c.food = duel0 ? 60 : 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((duel0 ? REV.queenHp*2*(1+.06*(cards.rang-1)) : REV.queenHp)*(isQ(c,'armor') ? 1.6 : 1)); c.mat = {soil:4, chit:0};
+  c.nest.rv = new Uint8Array(NW*NH); c.nest.fit = new Uint8Array(NW*NH); c.nest.pr = {}; const duel0 = G.opts.mode === 'duel'; c.food = duel0 ? 60 : 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((duel0 ? REV.queenHp*2*(1+.06*(cards.rang-1)) : REV.queenHp)*(isQ(c,'armor') ? 1.6 : 1)); c.mat = {soil:0, chit:0}; c.rev.qf = c.food;
   for (const sp in L.ants) if (sp === 'lasius' || deck.includes(sp)) for (let i=0;i<L.ants[sp]+(duel0 ? 0 : kapOf(G.opts.level));i++) revAnt(c, deck.includes(sp) ? sp : deck.find(s => NATUR[s].auf.includes('sammeln')) || deck[0], ENT0());
   const g = G, k0 = kapOf(g.opts.level), near = (a,b,w=0) => findFree(rnd, 300, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); if (w && g.foods.some(f => Math.hypot(f.x-c.x,f.y-c.y) < 450 && Math.min(Math.hypot(f.x-x,f.y-y), Math.hypot((f.x+c.x)/2-x,(f.y+c.y)/2-y)) < w)) return false; return d > a && d < b && g.spiders.every(s => Math.hypot(s.x-x,s.y-y) > 130); });
   for (let i=0;i<(L.aphids || 0);i++){ const p = near(240,400); if (p){ makeFood(p.x,p.y,'aphid',90); reveal(p.x,p.y,3); } }
@@ -189,24 +198,29 @@ function revStart(c, L, deck){
 const ENT0 = () => nIdx(NW>>1, 0);
 let antNo = 0;
 function revAnt(c,sp,tile){
-  const N = NATUR[sp], war = isQ(c,'warrior') && ['kampf','wache','patrouille'].includes(N.auf[0]), hp = N.hp*lvF(sp)*(war ? 1.2 : 1), a = {c, sp, no:antNo++, type:'worker', x:c.x, y:c.y, a:rnd()*6.28, hp, maxHp:hp, carry:0, ck:null, state:0, str:1, age:0, life:650*(.8+rnd()*.4)*(isQ(c,'shadow') ? 1.35 : 1), cd:0, dead:false, ph:rnd()*6, inn:{i:tile, j:tile, t:1}, load:null};
+  const N = NATUR[sp], war = isQ(c,'warrior') && ['kampf','wache','patrouille'].includes(N.auf[0]), hp = N.hp*stF(sp)*(war ? 1.2 : 1), a = {c, sp, no:antNo++, type:'worker', x:c.x, y:c.y, a:rnd()*6.28, hp, maxHp:hp, carry:0, ck:null, state:0, str:1, age:0, life:650*(.8+rnd()*.4)*(isQ(c,'shadow') ? 1.35 : 1), cd:0, dead:false, ph:rnd()*6, inn:{i:tile, j:tile, t:1}, load:null};
   revTask(a); c.ants.push(a); return a;
 }
 function revTask(a){ const t = a.c.rev.task[a.sp], auf = NATUR[a.sp].auf; a.task = t === 'beide' ? auf[a.no%2] : t; a.type = TASKS[a.task].type; }
 function setTask(c,sp,t){ c.rev.task[sp] = t; for (const a of c.ants) if (a.sp === sp) revTask(a); }
 // ---------- Reviere ----------
 const rvId = (c,sp) => c.rev.deck.indexOf(sp)+1;
-function rvTiles(c,sp){ const N = c.nest, id = rvId(c,sp), key = 'rv'+id, k = N.ver+'|'+c.rev.mv; c.rvc = c.rvc || {};
+const zoneId = (c,z) => z === 'lager' ? LAGER : z === 'brut' ? BRUT : rvId(c,z);
+function zTiles(c,id){   // fertig gebaute, erreichbare Blöcke einer Zone
+  const N = c.nest, key = 'rv'+id, k = N.ver+'|'+c.rev.mv; c.rvc = c.rvc || {};
   if (c.rvc[key] && c.rvc[key].k === k) return c.rvc[key].l;
-  const m = flow(c,'ent',[ENT0()]), l = []; for (let i=0;i<N.t.length;i++) if (N.rv[i] === id && N.t[i] === 0 && m[i] >= 0) l.push(i);
+  const m = flow(c,'ent',[ENT0()]), l = []; for (let i=0;i<N.t.length;i++) if (N.rv[i] === id && N.fit[i] && N.t[i] === 0 && m[i] >= 0) l.push(i);
   c.rvc[key] = {k, l}; return l; }
-const rvReady = (c,sp) => isW(sp) || rvTiles(c,sp).length >= NATUR[sp].min;
-const rvCap = (c,sp) => isW(sp) ? wMax(sp) : rvReady(c,sp) ? Math.floor(rvTiles(c,sp).length*NATUR[sp].je) : 0;
+const rvTiles = (c,sp) => zTiles(c,rvId(c,sp)), rvReady = (c,sp) => !isR(sp) || rvTiles(c,sp).length >= NATUR[sp].min;
+const platzW = sp => NATUR[sp].fx.platz || 1, wCap = c => BAU.volk0+BAU.volk*zTiles(c,BRUT).length;   // Arbeiterinnen teilen sich den Platz im Volk, mehr Brutstätte = größeres Volk
+const wVoll = c => { let n = 0; for (const a of c.ants) if (!a.dead && !isR(a.sp) && !isW(a.sp)) n += platzW(a.sp); for (const b of c.rev.brood) if (!isR(b.sp) && !isW(b.sp)) n += platzW(b.sp); return n; };
+const rvCap = (c,sp) => isW(sp) ? wMax(sp) : isR(sp) ? rvReady(c,sp) ? Math.floor(rvTiles(c,sp).length*NATUR[sp].je) : 0 : rvPop(c,sp)+rvBrood(c,sp)+Math.max(0,Math.floor((wCap(c)-wVoll(c))/platzW(sp)+1e-6));
+const brutCap = c => BAU.brut0+BAU.brut*zTiles(c,BRUT).length;
 const rvPop = (c,sp) => { let n = 0; for (const a of c.ants) if (a.sp === sp && !a.dead) n++; return n; };
 const rvBrood = (c,sp) => c.rev.brood.filter(b => b.sp === sp).length;
-const revCap = c => c.rev.deck.reduce((s,sp) => s+Math.max(rvCap(c,sp), 0), 0);
+const revCap = c => wCap(c)+c.rev.deck.reduce((s,sp) => s+(isR(sp) || isW(sp) ? rvCap(c,sp) : 0), 0);
 const revStore = c => Math.round(revStoreRaw(c));
-const revStoreRaw = c => (120 + 150*chCount(c,'store') + c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.store || 0)*lvF(a.sp), 0))*(isQ(c,'frost') ? 1.4 : 1);
+const revStoreRaw = c => (120 + BAU.lager*zTiles(c,LAGER).length + c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.store || 0)*stF(a.sp), 0))*(isQ(c,'frost') ? 1.4 : 1);
 const depthF = c => isQ(c,'frost') ? 1 : 1+REV.cold*Math.max(0, Math.min(1, (9-qDeep(c))/6));   // Spielregel: oben schwankt die Wärme, die Brut braucht mehr Futter; ab Tiefe 9 normal
 const broodCost = (sp,c) => Math.round(NATUR[sp].cost*(isQ(c || G.colonies[0],'fertile') && G.opts.level >= 3 ? .9 : 1)*(G.opts.level < 2 ? 1 : depthF(c || G.colonies[0])));
 function flow(c,key,seeds,stamp){   // Wegekarte zu Zielfeldern, zwischengespeichert bis sich das Nest ändert
@@ -233,20 +247,20 @@ function revMark(c,i,m){   // m: 1 graben, 2 zuschütten, 0 löschen
   if (m === 1 && !diggable(N.t[i])) return false;
   if (m === 2 && (N.t[i] !== 0 || i === ENT0() || queenTiles(c).includes(i) || roomAt(c,i%NW,(i/NW)|0) >= 0)) return false;
   if (N.mk[i] === m) return false;
-  N.mk[i] = m; if (!m){ delete N.pr[i]; if (N.t[i]) N.rv[i] = 0; } if (m === 2 && N.rv[i]) N.rv[i] = 0; c.rev.mv++; return true;
+  N.mk[i] = m; if (!m)delete N.pr[i]; if (m === 2 && N.rv[i]) N.rv[i] = N.fit[i] = 0; c.rev.mv++; return true;
 }
-function revAssign(c,i,sp,on){   // Feld einem Revier zuteilen; Erde wird gleich zum Graben markiert
-  const N = c.nest, id = rvId(c,sp), x = i%NW, y = (i/NW)|0;
-  if (N.t[i] === 3 || queenTiles(c).includes(i) || roomAt(c,x,y) >= 0 || i === ENT0()) return false;
-  if (on ? N.rv[i] === id : N.rv[i] !== id) return false;
-  N.rv[i] = on ? id : 0; if (N.mk[i] === 2 && on) N.mk[i] = 0; if (diggable(N.t[i])) N.mk[i] = on ? 1 : 0; c.rev.mv++; return true;
+const frei = (c,i) => c.nest.t[i] === 0 && i !== ENT0() && !queenTiles(c).includes(i) && flow(c,'ent',[ENT0()])[i] >= 0;   // Bauplatz: frei gegraben und erreichbar
+function revBau(c,i,z,on){   // Block für ein Revier, Lager oder eine Brutstätte vorsehen; gebaut wird er erst, wenn eine Arbeiterin Futter hinträgt
+  const N = c.nest, id = zoneId(c,z);
+  if (on ? N.rv[i] || !frei(c,i) : N.rv[i] !== id) return false;
+  N.rv[i] = on ? id : 0; N.fit[i] = 0; delete N.pr[i]; if (on) N.mk[i] = 0; c.rev.mv++; return true;
 }
 function moveQueen(c,x,y){   // Umzug der Königin auf freie 2 × 2 Felder
   if (c.rev.inv.length) return 'Während eines Angriffs bleibt die Königin, wo sie ist.';
   const p = placeAt(c,'queen',x,y), m = flow(c,'ent',[ENT0()]);
   if (!spotOk(c,'queen',p.gx,p.gy,0) || m[nIdx(p.gx,p.gy)] < 0) return 'Die Königin braucht 2 × 2 freie, erreichbare Felder.';
-  c.chambers[0].gx = p.gx; c.chambers[0].gy = p.gy; for (const i of queenTiles(c)){ c.nest.rv[i] = 0; c.nest.mk[i] = 0; }
-  for (const b of c.rev.brood) if (!b.car && (b.home || isW(b.sp))) b.i = queenTiles(c)[2]; c.rev.mv++; c.rev.moved = true; return null;
+  c.chambers[0].gx = p.gx; c.chambers[0].gy = p.gy; for (const i of queenTiles(c)){ c.nest.rv[i] = c.nest.fit[i] = 0; c.nest.mk[i] = 0; }
+  for (const b of c.rev.brood) if (!b.car && b.home) b.i = queenTiles(c)[2]; c.rev.mv++; c.rev.moved = true; return null;
 }
 // ---------- Bewegung im Nest ----------
 function go(u,d,k){   // einen Schritt entlang der Wegekarte; true = am Ziel
@@ -269,9 +283,10 @@ const leave = a => { a.inn = null; a.a = a.task === 'sammeln' ? trailDir(a.c) : 
 // Mittagshitze (Wüste, Vulkan): nur Arten mit fx.heat sammeln weiter
 const heatOn = () => { const H = G.cfg.story && G.cfg.story.heat; return !!H && G.t%H.every > H.every-H.dur; };
 const revSpd = a => NATUR[a.sp].spd*(a.task === 'sammeln' && isQ(a.c,'gather') ? 1.1 : 1)*(G.rain.on && a.sp !== 'solen' && !a.inn ? .75 : 1)*(a.inn ? 1 : (G.S.winter ? .6 : 1)*(heatOn() && !NATUR[a.sp].fx.heat ? .6 : 1))*REV.pace*TUNE.antSpeed;
-const revDmg = a => { const f = NATUR[a.sp].fx; let m = NATUR[a.sp].dmg*lvF(a.sp)*(isQ(a.c,'warrior') ? 1.2 : 1)*(f.rain && G.rain.on ? f.rain : 1);
+const revDmg = a => { const f = NATUR[a.sp].fx; let m = NATUR[a.sp].dmg*stF(a.sp)*(isQ(a.c,'warrior') ? 1.2 : 1)*(f.rain && G.rain.on ? f.rain : 1);
   if (f.swarm){ let n = -1; for (const o of a.c.ants) if (o.sp === a.sp && !!o.inn === !!a.inn && (a.inn ? Math.abs(o.inn.i%NW-a.inn.i%NW)+Math.abs(((o.inn.i/NW)|0)-((a.inn.i/NW)|0)) < 3 : Math.hypot(o.x-a.x,o.y-a.y) < 50)) n++; m *= 1+Math.min(.6, n*f.swarm); }
   return m; };
+const kampfLos = c => !!(c.rally || c.rev.waveOn || wFeinde(c).length);   // ohne Fahne und ohne Gefahr bleiben Kriegerinnen in ihrem Revier
 function revAntStep(a,dt){
   const c = a.c, R = c.rev, spd = revSpd(a);
   a.age += dt; if (a.cd > 0) a.cd -= dt; if (a.age > a.life){ a.dead = true; dropBrood(c,a); return; }
@@ -284,6 +299,7 @@ function revAntStep(a,dt){
   if (foe && foe.wave){ steerTo(a, a.x*2-foe.x, a.y*2-foe.y, .5); if (a.carry && Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); return move(a,spd*1.25*dt); }
   if (a.task === 'sammeln' || a.task === 'spaehen'){ if (a.task === 'sammeln' || (a.carry && a.state)) workerAI(a); else scoutAI(a); }
   else if (a.task === 'kampf'){
+    if (!kampfLos(c) && !nearBug(a,85)){ steerTo(a,c.x,c.y,.4); if (Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); return move(a,spd*dt); }
     if (R.inv.length && Math.hypot(c.x-a.x,c.y-a.y) < 300){ steerTo(a,c.x,c.y,.4); if (Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); }
     else {
       const f = NATUR[a.sp].fx, b = nearBug(a, f.acid ? 45 : f.sight || 0);
@@ -296,24 +312,78 @@ function revAntStep(a,dt){
   } else { steerTo(a,c.x,c.y,.3); if (Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); }
   move(a,spd*dt);
 }
-function dropBrood(c,a){ if (a.load === 'egg' && a.egg){ a.egg.car = null; a.egg.i = a.inn ? a.inn.i : ENT0(); } a.load = null; a.egg = null; }
-function takeEgg(a){   // wartendes Ei aufnehmen, wenn sein Revier bereit ist
-  const c = a.c, b = c.rev.brood.find(b => b.home && !b.car && b.i === a.inn.i && rvReady(c,b.sp)) || (qMap(c)[a.inn.i] === 0 ? c.rev.brood.find(b => b.home && !b.car && qMap(c)[b.i] === 0 && rvReady(c,b.sp)) : null);
+function dropBrood(c,a){
+  const J = a.job, i = a.inn ? a.inn.i : ENT0(); if (a.load === 'egg' && a.egg){ a.egg.car = null; a.egg.i = i; }
+  if (J){ if (J.d) J.d.a = null; if (a.load === 'food' && J.amt) beute(c,i,J.amt,0); if (a.load === 'chit'){ const u = c.rev.ups[J.sp]; if (J.k === 'auf' && u) u.weg -= J.amt; else if (J.ch) beute(c,i,0,J.ch); } a.job = null; }
+  a.load = null; a.egg = null;
+}
+const brutZiel = c => zTiles(c,BRUT).length > 0 && c.rev.brood.reduce((s,b) => s+(!b.home || b.car ? 1 : 0),0) < BAU.brut*zTiles(c,BRUT).length;
+function takeEgg(a){   // Ei von der Königin in die Brutstätte tragen
+  const c = a.c; if (!brutZiel(c)) return false;
+  const b = c.rev.brood.find(b => b.home && !b.car && (b.i === a.inn.i || (qMap(c)[a.inn.i] === 0 && qMap(c)[b.i] === 0)));
   if (!b) return false; b.car = a; a.load = 'egg'; a.egg = b; return true;
 }
 function carryEgg(a,k){
   const c = a.c, b = a.egg; if (!b || b.car !== a){ a.load = a.egg = null; return; }
-  const l = rvTiles(c,b.sp), r = go(a, flow(c,'rv'+b.sp,l,c.rev.mv), k); b.i = a.inn.i;
+  const l = zTiles(c,BRUT), r = go(a, flow(c,'brut',l,c.rev.mv), k); b.i = a.inn.i;
   if (r === null) return dropBrood(c,a);
   if (r){ b.home = false; b.i = l[(rnd()*l.length)|0]; b.car = null; a.load = a.egg = null; }
 }
-function digJobs(c){ const N = c.nest, k = N.ver+'|'+c.rev.mv+'|'+(c.mat.soil >= 1); if (c.dj && c.dj.k === k) return c.dj;
-  const m = flow(c,'ent',[ENT0()]), s = new Set(); for (let i=0;i<N.mk.length;i++) if ((N.mk[i] === 1 && diggable(N.t[i])) || (N.mk[i] === 2 && N.t[i] === 0 && c.mat.soil >= 1)) for (const j of nb4(i)) if (N.t[j] === 0 && m[j] >= 0 && N.mk[j] !== 2) s.add(j);
+// ---------- Trägerinnen: holen Futter und Chitin aus dem Vorrat und bringen es dorthin, wo es gebraucht wird ----------
+const vorrat = c => { const l = zTiles(c,LAGER); return l.length ? l : queenTiles(c); };
+const zuVorrat = c => flow(c,'vorrat',vorrat(c),c.rev.mv+'.'+c.chambers[0].gx+'.'+c.chambers[0].gy), zuFeld = (c,i) => flow(c,'f'+i,[i],0);
+const HAND = a => a.task === 'graben' || a.task === 'pflegen';
+function nimm(c,f){ c.food = Math.max(0,c.food-f); if (c.rev.qf > c.food) c.rev.qf = c.food; }
+function rein(c,f,q){ const v = c.food; c.food = Math.min(revStore(c), c.food+f); if (q || !zTiles(c,LAGER).length) c.rev.qf = Math.min(c.food, c.rev.qf+c.food-v); }
+function beute(c,i,f,ch){   // liegt im Gang, bis eine Arbeiterin es wegträgt
+  const D = c.rev.drop, d = D.find(d => d.i === i && !d.a); if (d){ d.f += f; d.ch += ch; } else D.push({i, f, ch, t:G.t, a:null}); }
+const bauJobs = c => { const N = c.nest, l = []; for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i] && frei(c,i)) l.push(i); return l; };
+function neuJob(a){
+  const c = a.c, R = c.rev; if ((G.steps+a.no*7)%12) return;
+  const d = R.drop.find(d => !d.a && zuFeld(c,d.i)[a.inn.i] >= 0); if (d){ d.a = a; a.job = {k:'beute', d}; return; }
+  const J = c.ants.filter(o => o.job && !o.dead).map(o => o.job);
+  if (R.qf < BAU.qf*.6 && zTiles(c,LAGER).length && c.food-R.qf >= 5 && J.filter(j => j.k === 'fuettern').length < 3){ a.job = {k:'fuettern', p:0, res:'food', n:8}; return; }
+  for (const sp in R.ups){ const u = R.ups[sp]; if (u.weg < u.n){ const n = Math.min(BAU.chit,u.n-u.weg); u.weg += n; a.job = {k:'auf', p:0, res:'chit', n, amt:n, sp}; return; } }
+  if (c.food < BAU.futter+3 || (digJobs(c).s.length && (a.no>>1)%2)) return;   // ein Teil gräbt weiter, der Rest baut
+  const m = qMap(c), l = bauJobs(c).filter(i => !J.some(j => j.i === i)); if (!l.length) return;
+  a.job = {k:'bauen', p:0, res:'food', n:BAU.futter, i:l.reduce((x,y) => m[y] < m[x] ? y : x)};
+}
+function tragen(a,k,dt){
+  const c = a.c, R = c.rev, N = c.nest, J = a.job, weg = () => { dropBrood(c,a); };
+  if (J.k === 'beute'){
+    if (!J.p){ const r = go(a,zuFeld(c,J.d.i),k); if (r === null) return weg(); if (r){ J.p = 1; J.amt = J.d.f; J.ch = J.d.ch; a.load = J.ch >= 1 ? 'chit' : 'food'; R.drop.splice(R.drop.indexOf(J.d),1); J.d = null; } return; }
+    const r = go(a,zuVorrat(c),k); if (r === null) return weg(); if (r){ rein(c,J.amt); c.mat.chit += J.ch; a.load = null; a.job = null; } return;
+  }
+  if (!J.p){   // im Vorrat aufnehmen
+    const r = go(a,zuVorrat(c),k); if (r === null) return weg(); if (!r) return;
+    if (J.res === 'food'){ if (c.food < J.n) { a.job = null; return; } nimm(c,J.n); J.amt = J.n; } a.load = J.res; J.p = 1; return;
+  }
+  if (J.k === 'fuettern'){ const r = go(a,qMap(c),k); if (r === null) return weg(); if (r){ rein(c,J.amt,1); R.fed = G.t; a.load = null; a.job = null; } return; }
+  if (J.k === 'auf'){
+    const u = R.ups[J.sp], l = isR(J.sp) ? rvTiles(c,J.sp) : []; if (!u){ a.job = null; a.load = null; return; }
+    const r = go(a, l.length ? flow(c,'rv'+J.sp,l,R.mv) : qMap(c), k); if (r === null) return weg();
+    if (r){ a.workT = G.t; a.workI = a.inn.i; if ((J.t = (J.t || 0)+dt) > 1.2){ u.da += J.amt; a.load = null; a.job = null; if (u.da >= u.n) stufeAuf(c,J.sp); } } return;
+  }
+  if (N.fit[J.i] || !N.rv[J.i] || !frei(c,J.i)) return weg();   // Plan geändert: das Futter bleibt liegen und wird zurückgetragen
+  const r = go(a,zuFeld(c,J.i),k); if (r === null) return weg();
+  if (r){ a.workT = G.t; a.workI = J.i; N.pr[J.i] = (N.pr[J.i] || 0)+dt*stF(a.sp); if (N.pr[J.i] >= BAU.zeit){ delete N.pr[J.i]; N.fit[J.i] = 1; R.mv++; J.amt = 0; a.load = null; a.job = null; fertig(c,J.i); } }
+}
+const zName = (c,id) => id === LAGER ? 'Futterlager' : id === BRUT ? 'Brutstätte' : SPECIES[c.rev.deck[id-1]].n;
+function fertig(c,i){ const id = c.nest.rv[i], n = zTiles(c,id).length, sp = id <= 10 && c.rev.deck[id-1]; sfx('click',.14); if (sp ? n === NATUR[sp].min : n === 1) toast((sp ? 'Revier fertig: ' : 'Fertig: ')+zName(c,id)+(sp ? '. Tippe es an, um Eier zu bestellen.' : '.'),'good'); }
+// Aufwerten: Chitin wird ins Revier getragen, danach verändern sich Raum und Tiere zusammen
+const aufGeht = (c,sp) => stOf(c,sp) < Math.min(5,cardLv(sp)), aufCost = (c,sp) => AUF[stOf(c,sp)-1];
+function aufwerten(c,sp){ if (!aufGeht(c,sp) || c.rev.ups[sp] || c.mat.chit < aufCost(c,sp) || !rvReady(c,sp)) return false; const n = aufCost(c,sp); c.mat.chit -= n; c.rev.ups[sp] = {n, weg:0, da:0}; return true; }
+function stufeAuf(c,sp){
+  const v = stF(sp); delete c.rev.ups[sp]; c.rev.lv[sp] = stOf(c,sp)+1; const f = stF(sp)/v; for (const a of c.ants) if (a.sp === sp){ a.maxHp *= f; a.hp *= f; } c.rev.mv++;
+  toast(SPECIES[sp].n+': Stufe '+stOf(c,sp)+'!','good'); sfx('thud',.4); c.rev.neu = {sp, t:G.t};
+}
+function digJobs(c){ const N = c.nest, k = N.ver+'|'+c.rev.mv+''; if (c.dj && c.dj.k === k) return c.dj;
+  const m = flow(c,'ent',[ENT0()]), s = new Set(); for (let i=0;i<N.mk.length;i++) if ((N.mk[i] === 1 && diggable(N.t[i])) || (N.mk[i] === 2 && N.t[i] === 0)) for (const j of nb4(i)) if (N.t[j] === 0 && m[j] >= 0 && N.mk[j] !== 2) s.add(j);
   return c.dj = {k, s:[...s]}; }
 function dug(c,i){
   const N = c.nest, v = N.t[i], f = N.it[i]; N.t[i] = 0; N.mk[i] = 0; N.it[i] = 0; delete N.pr[i]; N.ver++; N.dug++; N.last = i;
   if (f === 1){ c.mat.chit += 4; toast('Chitinstück ausgegraben: +4 Chitin','good'); }
-  if (f === 2){ c.food = Math.min(revStore(c), c.food+20); toast('Samenvorrat ausgegraben: +20 Futter','good'); }
+  if (f === 2){ rein(c,20); toast('Samenvorrat ausgegraben: +20 Futter','good'); }
   if (rnd() < .4) sfx('click', .1); return TILE_SOIL[v];
 }
 function revInside(a,k,dt){
@@ -327,34 +397,40 @@ function revInside(a,k,dt){
     if (far >= 0 && (a.task === 'kampf' || far < 9)){ go(a,em,k); return; }
   } else if (R.inv.length && a.cd <= 0 && F.dmg >= 1){ const e = invNear(c,a.inn.i,0); if (e){ a.cd = 1; invHit(c,a,e,F.dmg*.5); } }   // Notwehr auf demselben Feld
   if (a.load === 'egg') return carryEgg(a,k);
-  if (a.load === 'soil'){ if (go(a, flow(c,'ent',[ENT0()]), k)){ c.mat.soil += a.amt || 1; a.load = null; } return; }
+  if (a.job) return tragen(a,k,dt);
+  if (a.load === 'soil'){ if (go(a, flow(c,'ent',[ENT0()]), k)){ a.load = null; N.hug = (N.hug || 0)+1; } return; }
   if (a.task === 'sammeln' || a.task === 'spaehen'){
-    if (a.carry){ const r = go(a,qMap(c),k); if (r){   // Futter an die Königin
-        const amt = a.carry*(a.ck === 'leaf' && F.fx.leaf ? F.fx.leaf : a.ck === 'aphid' && isQ(c,'scent') ? 1.5 : 1); if (a.ck === 'aphid') R.honig = (R.honig || 0)+amt; c.food = Math.min(revStore(c), c.food+amt); c.st.gathered += amt; a.carry = 0; a.ck = null; R.fed = G.t; takeEgg(a); } return; }
+    if (a.carry){ if (a.zq === undefined) a.zq = R.qf < BAU.qf || !zTiles(c,LAGER).length; const r = go(a, a.zq ? qMap(c) : zuVorrat(c), k); if (r){   // Futter zuerst an die Königin, was übrig ist ins Lager
+        const amt = a.carry*(a.ck === 'leaf' && F.fx.leaf ? F.fx.leaf : a.ck === 'aphid' && isQ(c,'scent') ? 1.5 : 1); if (a.ck === 'aphid') R.honig = (R.honig || 0)+amt; rein(c,amt,a.zq); if (a.zq) R.fed = G.t; a.zq = undefined; c.st.gathered += amt; a.carry = 0; a.ck = null; } return; }
     if (heatOn() && !F.fx.heat && (a.inn.i !== ENT0() || a.inn.t < 1)) return amble(a,[],k,c);
     if (go(a, flow(c,'ent',[ENT0()]), k) && (!heatOn() || F.fx.heat)) leave(a); return;
   }
+  if (HAND(a)){ neuJob(a); if (a.job) return; }
   if (a.task === 'graben'){
     const J = digJobs(c);
     if (J.s.length){
       if (N.mk[a.inn.i] === 2 && a.inn.t >= 1){ /* nicht auf dem Feld stehen bleiben, das gefüllt wird */ }
       const r = go(a, flow(c,'dig',J.s,J.k), k);
       if (r){
-        let t = nb4(a.inn.i).find(i => (N.mk[i] === 1 && diggable(N.t[i])) || (N.mk[i] === 2 && N.t[i] === 0 && c.mat.soil >= 1)); if (t === undefined){ R.mv++; return; }
-        N.pr[t] = (N.pr[t] || 0)+dt*(F.dig || .9)*lvF(a.sp); a.workT = G.t; a.workI = t;
+        let t = nb4(a.inn.i).find(i => (N.mk[i] === 1 && diggable(N.t[i])) || (N.mk[i] === 2 && N.t[i] === 0)); if (t === undefined){ R.mv++; return; }
+        N.pr[t] = (N.pr[t] || 0)+dt*(F.dig || .9)*stF(a.sp); a.workT = G.t; a.workI = t;
         if (N.pr[t] >= TILE_WORK[N.mk[t] === 2 ? 1 : N.t[t]]){
           if (N.mk[t] === 1){ a.amt = dug(c,t); a.load = 'soil'; }
           else { delete N.pr[t]; N.mk[t] = 0; R.mv++; const busy = c.ants.some(o => o.inn && (o.inn.i === t || o.inn.j === t)) || R.inv.some(o => o.inn.i === t || o.inn.j === t);
-            if (busy) N.mk[t] = 2; else if (!openWithout(c,t)) toast('Hier bleibt offen: Es muss immer ein Weg zur Königin und zu jedem Raum führen.','rain'); else { N.t[t] = 1; N.ver++; c.mat.soil--; for (const b of R.brood) if (b.i === t) b.i = queenTiles(c)[2]; } }
+            if (busy) N.mk[t] = 2; else if (!openWithout(c,t)) toast('Hier bleibt offen: Es muss immer ein Weg zur Königin und zu jedem Raum führen.','rain'); else { N.t[t] = 1; N.ver++; for (const b of R.brood) if (b.i === t) b.i = queenTiles(c)[2]; } }
         }
       }
       if (r !== null) return;
     }
   }
-  if ((a.task === 'pflegen' || a.task === 'graben') && R.brood.some(b => b.home && !b.car && rvReady(c,b.sp))){ if (go(a,qMap(c),k)) takeEgg(a); return; }
+  if (HAND(a) && brutZiel(c) && R.brood.some(b => b.home && !b.car)){ if (go(a,qMap(c),k)) takeEgg(a); return; }
   if (a.task === 'wache'){ const p = guardPost(c,a.sp); if (p >= 0){ go(a, flow(c,'post'+a.sp,[p],p), k); return; } }
-  if (a.task === 'kampf' || a.task === 'patrouille'){ if (go(a, flow(c,'ent',[ENT0()]), k)) leave(a); return; }
-  const l = rvTiles(c,a.sp); if (l.length && !l.includes(a.inn.i)) go(a, flow(c,'rv'+a.sp,l,R.mv), k); else amble(a,l,k,c);
+  if (a.task === 'patrouille' || (a.task === 'kampf' && kampfLos(c))){ if (go(a, flow(c,'ent',[ENT0()]), k)) leave(a); return; }
+  const [n,l] = heim(c,a); if (l.length && !l.includes(a.inn.i)) go(a, flow(c,'heim'+n,l,R.mv+'.'+c.chambers[0].gx+'.'+c.chambers[0].gy), k); else amble(a,l,k,c);
+}
+function heim(c,a){   // Wartet eine Ameise: Kämpferinnen im Revier, Honigtöpfe im Lager, alle anderen bei der Königin
+  if (isR(a.sp)) return [a.sp, rvTiles(c,a.sp)]; if (a.task === 'speichern' && zTiles(c,LAGER).length) return ['lager', zTiles(c,LAGER)];
+  const k = c.nest.ver+'|'+c.chambers[0].gx+'.'+c.chambers[0].gy; if (!c.hof || c.hof.k !== k){ const m = qMap(c), l = []; for (let i=0;i<m.length;i++) if (m[i] >= 0 && m[i] <= 2) l.push(i); c.hof = {k,l}; } return ['hof', c.hof.l];
 }
 function guardPost(c,sp){   // Wachposten: Feld am Weg zur Königin, das dem Revier der Art am nächsten liegt
   const q = qMap(c), l = rvTiles(c,sp), m = flow(c,'rv'+sp, l, c.rev.mv); let i = ENT0(), b = -1, bd = 1e9; if (q[i] < 0) return -1;
@@ -376,8 +452,8 @@ function invHit(c,a,u,dmg){
   if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); }
 }
 function invDead(c,u,a){
-  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; const food = (I ? I.food : 60)+u.loot; c.food = Math.min(revStore(c), c.food+food*.6); c.mat.chit += I ? I.chit : 10;
-  if (a && NATUR[a.sp].fx.prey) c.food = Math.min(revStore(c), c.food+NATUR[a.sp].fx.prey);
+  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = I ? I.chit : 10;
+  if (u.inn && c.nest.t[u.inn.i] === 0) beute(c,u.inn.i,food,ch); else { rein(c,food); c.mat.chit += ch; }
   if (u.k === 'spider'){ G.spiderKills++; toast('Die Wolfsspinne ist besiegt!','good'); sfx('thud',.7); }
 }
 function invStep(c,u,dt){
@@ -392,7 +468,7 @@ function invStep(c,u,dt){
   if (u.cd <= 0 && at.length && !thief){ const t = wall || at[(rnd()*at.length)|0]; if (I.beh === 'spray') at.slice(0,6).forEach(bite1); else bite1(t); u.cd = I.beh === 'spray' ? 2.6 : u.k === 'spider' ? 1 : 1.1; u.hitA = G.t; }
   if (thief){   // Schabe: Futter greifen und wieder hinaus, Wachen versperren ihr den Weg
     if (wall && rnd() < .85) return; const d = u.loot ? flow(c,'ent',[ENT0()]) : qMap(c);
-    if (go(u,d,k)){ if (u.loot){ u.gone = true; toast('Eine Schabe entkommt mit '+Math.round(u.loot)+' Futter.','danger'); } else { u.loot = Math.min(c.food,12); c.food -= u.loot; if (!u.loot) u.loot = .1; } } return;
+    if (go(u,d,k)){ if (u.loot){ u.gone = true; toast('Eine Schabe entkommt mit '+Math.round(u.loot)+' Futter.','danger'); } else { u.loot = Math.min(c.food,12); nimm(c,u.loot); if (!u.loot) u.loot = .1; } } return;
   }
   if (u.inn.t >= 1 && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ const qd = dmg*(u.f || 1)*REV.qbite; c.hp -= qd; if (u.at) u.at.d += qd; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
   if (wall && u.inn.t >= 1) return;
@@ -403,8 +479,9 @@ function invStep(c,u,dt){
 // ---------- Volk ----------
 function revColony(c,dt){
   const g = G, R = c.rev, n = c.n; for (const k in n) n[k] = 0; for (const a of c.ants) n[a.type]++;
-  c.food = Math.max(0, c.food-c.ants.length*REV.upkeep*(g.S.winter ? 2.5 : 1)*dt);
-  c.food = Math.min(revStore(c), c.food+dt*c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.aphid || 0), 0));
+  nimm(c, c.ants.length*REV.upkeep*(g.S.winter ? 2.5 : 1)*dt); rein(c, dt*c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.aphid || 0), 0));
+  for (const d of R.drop.slice()) if (!d.a && g.t-d.t > 60){ R.drop.splice(R.drop.indexOf(d),1); rein(c,d.f); c.mat.chit += d.ch; }   // niemand da, der trägt: die Sammlerinnen nehmen es im Vorbeigehen mit
+  if (g.steps%300 === 0 && !g.demo && g.t-(R.handT || -99) > 60 && (digJobs(c).s.length || bauJobs(c).length || Object.keys(R.ups).length) && !c.ants.some(HAND)){ R.handT = g.t; toast('Keine Arbeiterin frei. Stelle eine Art auf „Graben“ oder „Pflegen“.','rain'); }
   // Königin legt Eier, solange Futter und Platz da sind
   if (g.steps%30 === 0) for (const sp of R.deck) if (R.auto[sp] && !R.q.includes(sp) && rvReady(c,sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp)) R.q.push(sp);
   R.eggT -= dt;
@@ -412,16 +489,15 @@ function revColony(c,dt){
   const gath = sp => NATUR[sp].auf.includes('sammeln');
   if (c.ants.some(a => gath(a.sp)) || R.brood.some(b => gath(b.sp) && !b.hungry)) R.notT = 0;
   else if ((R.notT = (R.notT || 0)+dt) > 25){ R.notT = 0; revAnt(c, R.deck.find(gath), queenTiles(c)[2]); c.st.born++; toast('Die Königin hat aus eigener Kraft eine Sammlerin aufgezogen.','good'); }
-  if (R.q.length && R.eggT <= 0){ let i = R.q.findIndex(sp => rvReady(c,sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp)); if (i >= 0 && c.food < broodCost(R.q[i])*.5) i = -1;   // der Reihe nach, teure Arten werden nicht übergangen
-    if (i >= 0){ const sp = R.q.splice(i,1)[0], own = NATUR[sp].fx.selbst, l = rvTiles(c,sp); c.food -= broodCost(sp)*.5; R.eggT = REV.eggT*(isQ(c,'fertile') ? .8 : 1); R.laid = g.t;
-      R.brood.push({sp, t:0, home:!own && !isW(sp), i:own ? l[(rnd()*l.length)|0] : queenTiles(c)[(rnd()*4)|0], car:null}); if (rnd() < .3) sfx('click',.08); } }
-  const care = 1+Math.min(1, .1*c.ants.reduce((s,a) => s+(a.task === 'pflegen' ? (NATUR[a.sp].fx.care || 1)*lvF(a.sp) : 0), 0));
+  if (R.q.length && R.eggT <= 0){ let i = R.q.findIndex(sp => rvReady(c,sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp)); if (i >= 0 && (R.qf < broodCost(R.q[i])*.5+(bauJobs(c).length ? BAU.futter+4 : 0) || R.brood.length >= brutCap(c))) i = -1;   // der Reihe nach, teure Arten werden nicht übergangen
+    if (i >= 0){ const sp = R.q.splice(i,1)[0], l = zTiles(c,BRUT), own = NATUR[sp].fx.selbst && brutZiel(c); c.food -= broodCost(sp)*.5; R.qf -= broodCost(sp)*.5; R.eggT = REV.eggT*(isQ(c,'fertile') ? .8 : 1); R.laid = g.t;
+      R.brood.push({sp, t:0, home:!own, i:own ? l[(rnd()*l.length)|0] : queenTiles(c)[(rnd()*4)|0], car:null}); if (rnd() < .3) sfx('click',.08); } }
+  const care = 1+Math.min(1, .1*c.ants.reduce((s,a) => s+(a.task === 'pflegen' ? (NATUR[a.sp].fx.care || 1)*stF(a.sp) : 0), 0));
   for (const b of R.brood){ const N = NATUR[b.sp], T = (6+N.cost*.35)*(N.fx.hatch || 1)*TUNE.hatch;
-    const larva = b.t >= .3 && b.t < .7, v = dt/T*care*(b.home ? .6 : 1)*(g.S.winter ? qDeep(c) >= 9 ? .8 : .4 : 1);
-    if (larva){ const eat = broodCost(b.sp)*.5*v/.4; if (c.food < eat){ b.hungry = true; continue; } c.food -= eat; } b.hungry = false;   // nur Larven fressen
+    const larva = b.t >= .3 && b.t < .7, v = dt/T*care*(b.home ? .75 : 1)*(g.S.winter ? qDeep(c) >= 9 ? .8 : .4 : 1);
+    if (larva){ const eat = broodCost(b.sp)*.5*v/.4; if (c.food < eat){ b.hungry = true; continue; } nimm(c,eat); } b.hungry = false;   // nur Larven fressen
     b.t += v; if (b.t >= 1 && !b.car){ b.out = true; revAnt(c,b.sp,b.i); c.st.born++; } }
   R.brood = R.brood.filter(b => !b.out);
-  if (c.digSlot >= 0){ const ch = c.chambers[c.digSlot]; ch.prog += dt*(1+.12*Math.min(20,c.ants.length)); if (ch.prog >= (ch.upg ? upgWork(ch) : CHAMBERS[ch.type].work)){ c.digSlot = -1; ch.prog = 0; if (ch.upg){ ch.upg = false; ch.lvl = chLvl(ch)+1; } else ch.done = true; toast(CHAMBERS[ch.type].n+' fertig.','good'); } }
   // Angriffe
   for (const u of R.inv) if (u.hp > 0) invStep(c,u,dt);
   R.inv = R.inv.filter(u => u.hp > 0 && !u.gone);
@@ -457,6 +533,7 @@ function revGoal(g,c,goal){
   const R = c.rev;
   switch (goal.k){
     case 'rv': return [revArten(R.deck).filter(sp => rvReady(c,sp)).length, goal.v > 1 ? 'Reviere anlegen' : 'Revier anlegen'];
+    case 'brut': case 'lager': return [zTiles(c,zoneId(c,goal.k)).length, (goal.k === 'brut' ? 'Brutstätte' : 'Futterlager')+' bauen (Blöcke)'];
     case 'deep': return [qDeep(c), 'Königin in Tiefe'];
     case 'honig': return [Math.floor(R.honig || 0), 'Honigtau ernten'];
     case 'lion': return [R.lionK ? 1 : 0, 'Riesen-Ameisenlöwen besiegen'];
@@ -468,11 +545,18 @@ function revGoal(g,c,goal){
 }
 // ---------- Speichern ----------
 const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wave:R.wave, waveOk:R.waveOk, waveOn:!!R.waveOn, warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, escT:R.escT, beetT:R.beetT, hot:!!R.hot,
-  rv:String.fromCharCode(...c.nest.rv.map(v => 48+v)), brood:R.brood.map(b => [R.deck.indexOf(b.sp), Math.round(b.t*1000)/1000, b.home?1:0, b.i]),
+  qf:r1(R.qf), lv:R.lv, ups:Object.fromEntries(Object.entries(R.ups).map(([k,u]) => [k,{n:u.n, weg:u.da, da:u.da}])), hug:c.nest.hug || 0, drop:[...R.drop.map(d => [d.i,r1(d.f),r1(d.ch)]), ...S.filter(a => a.job && a.inn && (a.load === 'food' || (a.job.k === 'beute' && a.job.p))).map(a => [a.inn.i, r1(a.job.amt || 0), r1(a.job.ch || 0)])],
+  fit:String.fromCharCode(...c.nest.fit.map(v => 48+v)), rv:String.fromCharCode(...c.nest.rv.map(v => 48+v)), brood:R.brood.map(b => [R.deck.indexOf(b.sp), Math.round(b.t*1000)/1000, b.home?1:0, b.i]),
   inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2])}; };
 function unpackRev(c,s){
   c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],car:null})), mv:1, maxDeep:0};
-  delete c.rev.rv; delete c.rev.a; c.nest.rv = Uint8Array.from(s.rv, ch => ch.charCodeAt(0)-48); c.nest.pr = {}; c.fl = c.rvc = c.dj = null;
-  c.ants.forEach((a,k) => { const r = s.a[k]; a.sp = s.deck[r[0]]; a.no = r[2]; a.inn = r[1] >= 0 ? {i:r[1],j:r[1],t:1} : null; a.load = null; revTask(a); });
+  const N = c.nest, R = c.rev, u8 = t => Uint8Array.from(t, ch => ch.charCodeAt(0)-48); for (const k of ['rv','a','fit','hug']) delete R[k];
+  N.rv = u8(s.rv); N.pr = {}; N.hug = s.hug ?? N.dug; c.fl = c.rvc = c.dj = c.hof = null;
+  R.lv = s.lv || {}; R.ups = s.ups || {}; R.drop = (s.drop || []).map(d => ({i:d[0], f:d[1], ch:d[2], t:G ? G.t : 0, a:null})); R.qf = s.qf ?? c.food;
+  if (s.fit) N.fit = u8(s.fit); else {   // Stand von vor dem neuen Nest: Reviere der Kämpferinnen und das Lager bleiben fertig stehen, die übrigen Räume werden freie Fläche
+    N.fit = new Uint8Array(NW*NH); for (let i=0;i<N.rv.length;i++) if (N.rv[i]){ if (!isR(s.deck[N.rv[i]-1])) N.rv[i] = 0; else if (N.t[i] === 0) N.fit[i] = 1; else N.rv[i] = 0; }
+    c.chambers.forEach((ch,k) => { if (k && ch && ch.type === 'store' && ch.gx !== undefined) for (let y=ch.gy;y<ch.gy+2;y++) for (let x=ch.gx;x<ch.gx+2;x++){ N.rv[nIdx(x,y)] = LAGER; N.fit[nIdx(x,y)] = 1; } }); c.chambers = c.chambers.slice(0,1); c.digSlot = -1; if (c.mat) c.mat.soil = 0;
+  }
+  c.ants.forEach((a,k) => { const r = s.a[k]; a.sp = s.deck[r[0]]; a.no = r[2]; a.inn = r[1] >= 0 ? {i:r[1],j:r[1],t:1} : null; a.load = null; a.job = null; revTask(a); });
   antNo = 1000;
 }

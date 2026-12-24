@@ -3,7 +3,7 @@
   <header id="top">
     <span class="brand">Ameisenreich</span>
     <div class="stat"><small>Futter</small><b id="sFood">0</b></div>
-    <div class="stat"><small>Erde · Chitin</small><b id="sMat" title="Erde aus dem Graben für Kammern, Chitin für Forschung und Ausbau">0 · 0</b></div>
+    <div class="stat stat-mat"><small>Erde · Chitin</small><b id="sMat" title="Erde aus dem Graben für Kammern, Chitin für Forschung und Ausbau">0 · 0</b></div>
     <div class="stat"><small>Volk</small><b id="sPop">0</b></div>
     <div class="stat opt-m"><small>Kaste A · S · K</small><b id="sCaste">0 · 0 · 0</b></div>
     <div class="stat"><small>Königin</small><div class="qbar" id="sQueen"><i></i></div></div>
@@ -212,6 +212,7 @@
     <div id="rtut" hidden><small>Anleitung</small><span id="rtutT"></span></div>
     <button id="ralarm" hidden><b></b><small>Ansehen</small></button>
 <div id="rinfo" hidden></div>
+    <div id="bauwahl" hidden></div>
     <div class="overlay" id="rsheet" hidden>
       <div class="card sheet" style="max-width:820px">
         <h2 id="rTitle"></h2>
@@ -236,10 +237,10 @@
   <footer id="bar">
     <div class="group" id="tools" role="group" aria-label="Werkzeug">
       <span class="glabel">Werkzeug</span>
-      <button class="tool" data-t="pan" aria-pressed="true"><b>Bewegen</b><small>Karte ziehen</small></button>
-      <button class="tool" data-t="trail" aria-pressed="false"><b>Spur</b><small>Duft legen</small></button>
-      <button class="tool" data-t="erase" aria-pressed="false"><b>Verwischen</b><small>Spuren löschen</small></button>
-      <button class="tool" data-t="flag" aria-pressed="false"><b>Fahne</b><small>Soldatinnen</small></button>
+      <button class="tool" data-t="pan" aria-pressed="true"><svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 4l7 9h-5v9h9v-5l9 7-9 7v-5h-9v9h5l-7 9-7-9h5v-9h-9v5l-9-7 9-7v5h9v-9h-5z"/></svg><b>Bewegen</b><small>Karte ziehen</small></button>
+      <button class="tool" data-t="trail" aria-pressed="false"><svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M7 41c14 0 4-18 17-18S28 8 41 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/></svg><b>Spur</b><small>Duft legen</small></button>
+      <button class="tool" data-t="erase" aria-pressed="false"><svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M27 7l14 14-17 19H13l-7-7z"/></svg><b>Verwischen</b><small>Spuren löschen</small></button>
+      <button class="tool" data-t="flag" aria-pressed="false"><svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M12 5v38" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M15 7l24 8-24 9z"/></svg><b>Fahne</b><small>Soldatinnen</small></button>
     </div>
     <div class="group" id="buildG"></div>
     <div class="group" id="broodG">
@@ -252,8 +253,8 @@
       <button class="brood" data-b="honey"><b>Honigtopf</b><small>ab Stufe 9</small><span class="q"></span></button>
     </div>
     <div class="group">
-      <button class="act" id="btnView" aria-pressed="false"><b>Bau</b><small>Kammern graben</small></button>
-      <button class="act" id="btnDuel"><b>Angreifen</b><small>Kriegerinnen losschicken</small></button>
+      <button class="act" id="btnView" aria-pressed="false"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40V9M11 21L24 8l13 13"/></svg><b>Bau</b><small>Kammern graben</small></button>
+      <button class="act" id="btnDuel"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M9 9l27 27M39 9L12 36M29 39l10-10M9 29l10 10"/></svg><b>Angreifen</b><small>Kriegerinnen losschicken</small></button>
       <button class="act" id="btnResearch"><b>Forschung</b><small id="resHint">6 Zweige</small></button>
       <button class="act" id="btnTal"><b>Talente</b><small id="talHint">Stufe 1</small></button>
       <button class="act" id="btnAuto" aria-pressed="false"><b>Auto-Brut</b><small>Arbeiterinnen</small></button>

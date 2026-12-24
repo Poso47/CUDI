@@ -4,7 +4,7 @@ const ncam = {ts:30, x:NW/2, y:4};   // Nahansicht im Revier-Spiel: Blockgröße
 const nestFit = () => Math.max(8, Math.floor(Math.min((VW-20)/(NW+1.4), (VH-20)/(NH+3.6))));
 function nestLayout(){
   if (G && !G.demo && G.colonies[0].rev){
-    const lo = nestFit(), ts = ncam.ts = Math.round(Math.max(lo, Math.min(64, ncam.ts))), fr = Math.max(7, Math.min(16, Math.round(ts*.6))), sky = Math.round(ts*2.2), W = NW*ts, H = NH*ts;
+    const lo = nestFit(), ts = ncam.ts = Math.round(Math.max(lo, Math.min(72, ncam.ts))), fr = Math.max(7, Math.min(16, Math.round(ts*.6))), sky = Math.round(ts*2.2), W = NW*ts, H = NH*ts;
     const cl = (v,a,b) => a > b ? (a+b)/2 : Math.max(a, Math.min(b, v)), px = 16+fr;
     const ox = Math.round(cl(VW/2-ncam.x*ts, VW-W-px, px)), oy = Math.round(cl(VH*.46-ncam.y*ts, VH-H-px-40, sky+fr+84));
     ncam.x = (VW/2-ox)/ts; ncam.y = (VH*.46-oy)/ts;
@@ -42,10 +42,10 @@ function cachedPath(name, arr, val, ts, th, noise){   // nur neu rechnen, wenn s
   let h = ts; for (let i=0;i<arr.length;i++) if (arr[i] === val) h = (h*31+i+7)|0; const c = pathCache[name]; if (c && c.h === h) return c.p;
   const p = h === ts ? null : fieldPath((x,y) => inNest(x,y) && arr[nIdx(x,y)] === val, ts, th, noise); pathCache[name] = {h,p}; return p;
 }
-const EARTH = {forest:[[134,96,62],[70,46,30]], meadow:[[146,104,62],[80,52,30]], desert:[[196,150,92],[128,84,48]], jungle:[[128,78,48],[66,38,26]], swamp:[[98,88,62],[48,44,34]], volcano:[[104,72,64],[48,30,32]], cave:[[98,84,104],[44,38,56]]};
+const EARTH = {forest:[[163,108,61],[90,53,31]], meadow:[[146,104,62],[80,52,30]], desert:[[196,150,92],[128,84,48]], jungle:[[128,78,48],[66,38,26]], swamp:[[98,88,62],[48,44,34]], volcano:[[104,72,64],[48,30,32]], cave:[[98,84,104],[44,38,56]]};
 let earthCv = null, earthKey = '';
-function earthLayer(L, S){   // durchgehende Erde: Schichten, Lehmadern, Kiesel, Felsen
-  const {ts,W,H} = L, t = G.colonies[0].nest.t, key = [ts,DPR,G.opts.seed,G.opts.mode,G.opts.level,G.biome].join(); if (key === earthKey) return earthCv; earthKey = key;
+function earthLayer(L){   // durchgehende Erde: Schichten, Lehmadern, Kiesel, Felsen
+  const {ts,W,H} = L, DPR = L.q || dprNow(), t = G.colonies[0].nest.t, key = [ts,DPR,G.opts.seed,G.opts.mode,G.opts.level,G.biome].join(); if (key === earthKey) return earthCv; earthKey = key;
   const cv2 = document.createElement('canvas'); cv2.width = Math.round(W*DPR); cv2.height = Math.round(H*DPR); const x = cv2.getContext('2d'); x.scale(DPR,DPR);
   const R = mulberry32((G.opts.seed|0)+5), [A,B] = EARTH[G.biome] || EARTH.forest, mix = (k,f=1,a=1) => 'rgba('+A.map((v,i) => Math.max(0,Math.min(255,(v+(B[i]-v)*k)*f|0))).join(',')+','+a+')';
   let g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,mix(0)); g.addColorStop(1,mix(1)); x.fillStyle = g; x.fillRect(0,0,W,H);
@@ -69,10 +69,7 @@ function earthLayer(L, S){   // durchgehende Erde: Schichten, Lehmadern, Kiesel,
 function markPaths(L, N, tt){   // markierte Erde: weiche Fläche mit laufender Strichlinie
   [[1,'255,196,77'],[2,'143,200,255']].forEach(([v,col]) => { const p = cachedPath('mk'+v, N.mk, v, L.ts, .46, .6); if (!p) return; ctx.save(); ctx.translate(L.ox,L.oy); ctx.fillStyle = `rgba(${col},.2)`; ctx.fill(p); ctx.setLineDash([L.ts*.22,L.ts*.16]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = `rgb(${col})`; ctx.lineWidth = 2; ctx.stroke(p); ctx.restore(); });
 }
-function gridHint(L){   // feines Raster nur um den Finger, solange gezeichnet wird
-  if (!hoverT || !(rdrag && !rdrag.pan || rtool.k === 'rv')) return; const {ts,ox,oy} = L;
-  for (let y=Math.max(0,hoverT.y-3);y<=Math.min(NH-1,hoverT.y+3);y++) for (let x=Math.max(0,hoverT.x-3);x<=Math.min(NW-1,hoverT.x+3);x++){ const d = Math.max(Math.abs(x-hoverT.x),Math.abs(y-hoverT.y)); ctx.strokeStyle = `rgba(255,240,210,${.3-d*.07})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(ox+x*ts+1.5,oy+y*ts+1.5,ts-3,ts-3,ts*.28); ctx.stroke(); }
-}
+function gridHint(){}
 function renderUnderBg(c,S){
   const B = BIOMES[G.biome] || BIOMES.forest, L0 = nestLayout(), rv = !!c.rev, L = rv ? {...L0, ox:L0.fr+12, oy:L0.sky+L0.fr+12} : L0, N = c.nest;
   const VW = rv ? L.W+2*L.fr+24 : vwh().w, VH = rv ? L.H+L.sky+2*L.fr+24 : vwh().h;
@@ -100,7 +97,7 @@ function renderUnderBg(c,S){
   x.fillStyle = gr; x.fillRect(ox, oy-sky, W, sky);
   const cx = NW>>1, mx = ox+(cx+.5)*ts;
   // Durchgehende Erde, darin die Gänge als weiche Höhlen
-  x.drawImage(earthLayer(L,S), ox, oy, W, H);
+  x.drawImage(earthLayer(L), ox, oy, W, H);
   x.save(); x.beginPath(); x.rect(ox,oy-1,W,H+1); x.clip(); x.translate(ox,oy);
   const filled = cachedPath('fill', t, 5, ts, .4, 1.5); if (filled){ x.fillStyle = 'rgba(50,30,16,.24)'; x.fill(filled); }   // lockerer Dreck, auch Zugeschüttetes
   const cave = fieldPath((xx,y) => y < 0 ? xx === cx : inNest(xx,y) && t[nIdx(xx,y)] === 0, ts);
@@ -154,9 +151,9 @@ function renderUnder(){
   const g = G, c = g.colonies[0], S = season(), N = c.nest;
   if (!N) return;
   const L = nestLayout(), {ts, ox, oy, W, H, sky} = L, tt = performance.now()/1000;
-  renderUnderBg(c,S);
   ctx.setTransform(DPR,0,0,DPR,0,0);
-  if (c.rev){ ctx.fillStyle = '#17100b'; ctx.fillRect(0,0,VW,VH); ctx.drawImage(underBg, ox-L.fr-12, oy-sky-L.fr-12, W+2*L.fr+24, H+sky+2*L.fr+24); return revRender(c,L,tt); }
+  if (c.rev){ artTick(); renderNest(c,L,S,tt); return revRender(c,L,tt); }
+  renderUnderBg(c,S); ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.drawImage(underBg,0,0,VW,VH);
   markPaths(L,N,tt); gridHint(L);
   if (N.cur >= 0){   // Grabstelle: der Block wird von der offenen Seite her abgetragen

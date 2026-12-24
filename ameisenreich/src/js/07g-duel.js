@@ -18,7 +18,7 @@ function duelDeck(){   // eigenes Deck je Größe. Solange keins gewählt ist: V
 const duelName = () => (settings.duelName || '').trim().slice(0,14) || 'Königin';
 const rid = () => Math.random().toString(36).slice(2,10).padEnd(8,'0');
 const freshMe = host => ({v:DUEL_V, n:DU.n, k:rid(), name:duelName(), host:host?1:0, seed:host ? (Math.random()*1e9)|0 : 0, r:1, ready:0, rang:cards.rang, deck:duelDeck(), lv:duelDeck().map(cardLv), hp:100, pop:0, t:0, out:[], res:[], over:null});
-const warF = sp => lvF(sp)*(cards.queen === 'warrior' ? 1.2 : 1);   // Stärke der eigenen Kriegerinnen, reist mit dem Angriff mit
+const warF = sp => stF(sp)*(cards.queen === 'warrior' ? 1.2 : 1);   // Stärke der eigenen Kriegerinnen, reist mit dem Angriff mit
 
 // ---------- Leitung ----------
 const num = (v,a,b) => Math.max(a, Math.min(b, Number.isFinite(+v) ? +v : a));
@@ -154,7 +154,7 @@ function duelSync(){
 }
 function duelStart(){
   const m = DU.me, seed = ((m.host ? m.seed : DU.peer.seed)+m.r*7919)%1e9; Object.assign(DU, {play:true, inc:[], att:{}, last:0, spy:null, pick:{}, t0:Date.now(), hunger:false}); Object.assign(m, {out:[], res:[], over:null, hp:100, t:0});
-  rtool = {k:'dig'}; begin({mode:'duel', level:12, species:m.deck.includes('lasius') ? 'lasius' : m.deck[0], queen:cards.queen, deck:m.deck.slice(), seed}); G.tut = null; ncam.ts = Math.max(nestFit(), VW < 760 ? 30 : 34); ncam.x = NW/2; ncam.y = VH < 420 ? 3.4 : 6; revHud();
+  rtool = {k:'none'}; begin({mode:'duel', level:12, species:m.deck.includes('lasius') ? 'lasius' : m.deck[0], queen:cards.queen, deck:m.deck.slice(), seed}); G.tut = null; ncam.ts = Math.max(nestFit(), VH < 420 ? 40 : 44); ncam.x = NW/2; ncam.y = VH < 420 ? 3.4 : 6; revHud();
   toast('Das Duell gegen '+DU.peer.name+' beginnt!','good'); alarm('now'); duelPush();
 }
 const duelCan = sp => NATUR[sp].auf.includes('kampf') || NATUR[sp].auf.includes('wache');

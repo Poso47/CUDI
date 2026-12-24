@@ -14,29 +14,35 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
     if (wache && !STORY[l].deck) for (const k of ['tetra','crema','mega','explo','dino']) if (deck.length < rvn()){ cards.c[k] = 1; deck.push(k); }
     newGame({mode:'story', level:l, species:'lasius', queen:'fertile', deck, seed}); setView('under');
     const c = G.colonies[0], N = c.nest, R = c.rev, path = [];
-    const F = deck.filter(s => ['kampf','wache'].includes(NATUR[s].auf[0])), use = deck.filter(s => st !== 'ohne' || !F.includes(s));
+    const F = deck.filter(isR), use = deck.filter(s => st !== 'ohne' || !F.includes(s)), cx = NW>>1;
     if (st !== 'kurz' && l > 0){   // Gang nach unten zu neuer Kammer
       const ok = i => N.t[i] !== 3, prev = new Map([[ENT0(),-1]]), q = [ENT0()]; let goal = -1;
       for (let h=0;h<q.length;h++){ const i = q[h], x = i%NW, y = (i/NW)|0; if (y >= 10 && [i,i+1,i+NW,i+NW+1].every(ok) && x < NW-1){ goal = i; break; } for (const n of nb4(i)) if (ok(n) && !prev.has(n)){ prev.set(n,i); q.push(n); } }
-      for (let i=goal;i>=0;i=prev.get(i)) path.push(i); for (const i of [...path,goal+1,goal+NW,goal+NW+1]) revMark(c,i,1); path.goal = goal;
+      for (let i=goal;i>=0;i=prev.get(i)) path.push(i); path.goal = goal; path.dug = 0;
     }
-    const grow = (sp,n) => { let k = planned(c,sp); for (let g=0;g<80 && k<n;g++){ let best = -1, bs = 1e9; for (let i=0;i<N.t.length;i++){ if (N.rv[i] || N.t[i] === 3 || path.includes(i) || queenTiles(c).includes(i) || [path.goal,path.goal+1,path.goal+NW,path.goal+NW+1].includes(i) || i < NW || i === ENT0() || i%NW === NW>>1 && i < NW*4) continue;
-        const nb = nb4(i), own = nb.some(j => N.rv[j] === rvId(c,sp)), near = own || (!k && nb.some(j => N.t[j] === 0 || path.includes(j))); if (!near) continue; const s = (own ? 0 : 5)+TILE_WORK[N.t[i]]+Math.abs(((i/NW)|0)-(F.includes(sp) ? 4 : 5))*.7+Math.random(); if (s < bs){ bs = s; best = i; } }
-      if (best < 0) break; revAssign(c,best,sp,true); k++; } };
+    const tabu = i => path.includes(i) || i === ENT0() || queenTiles(c).includes(i) || i < NW || (i%NW === cx && i < NW*4) || (path.goal && [path.goal,path.goal+1,path.goal+NW,path.goal+NW+1].includes(i));
+    const PL = {};   // Zone → Blöcke: erst graben, dann auf freier Fläche bauen
+    const grow = (z,n) => { const P = PL[z] = PL[z] || []; for (let g=0;g<80 && P.length<n;g++){ let best = -1, bs = 1e9; const all = new Set(Object.values(PL).flat()); for (let i=0;i<N.t.length;i++){ if (all.has(i) || N.rv[i] || N.t[i] === 3 || tabu(i)) continue;
+        const nb = nb4(i), own = nb.some(j => P.includes(j)), near = own || (!P.length && nb.some(j => N.t[j] === 0 && flow(c,'ent',[ENT0()])[j] >= 0)); if (!near) continue; const s = (own ? 0 : 5)+TILE_WORK[N.t[i]]+Math.abs(((i/NW)|0)-(F.includes(z) ? 5 : 4))*.7+Math.random(); if (s < bs){ bs = s; best = i; } }
+      if (best < 0) break; P.push(best); } };
+    const bauen = () => { for (const z in PL) for (const i of PL[z]) if (N.t[i] === 0){ if (!N.rv[i]) revBau(c,i,z,true); } else if (!N.mk[i]) revMark(c,i,1); };
     if (F.length && deck.includes('campo')) setTask(c,'campo',[8,9,11,15,17,18,19,21,23,25,26,28,30].includes(l) ? 'kampf' : 'wache');
     if (l > 2 && deck.includes('flavus')) path.sam = 1;
     let nextT = 0;
     while (!G.over && G.t < 1700){
       AR.step(30);
       if (G.t < nextT) continue; nextT = G.t+4;
-      use.forEach((sp,i) => { if (i > 0 && c.ants.length < 8) return; if (isW(sp)){ R.auto[sp] = rvPop(c,'lasius') >= 12 && F.reduce((s,k) => s+rvPop(c,k),0) >= 4; if (!R.auto[sp]) R.q = R.q.filter(x => x !== sp); return; } /* erst Futter und Kriegerinnen im Nest */ const n0 = Math.max(NATUR[sp].min, sp === 'lasius' ? 6 : 4), cap = rvCap(c,sp), full = cap && rvPop(c,sp) >= cap-1; if (planned(c,sp) < n0) grow(sp,n0); else if (full && !(sp === 'flavus' && l > 5) && planned(c,sp) === rvTiles(c,sp).length && planned(c,sp) < (sp === 'lasius' ? 12 : 14)) grow(sp,planned(c,sp)+2); R.auto[sp] = (i === 0 || l < 3 || rvPop(c,'lasius') >= 12 || rvPop(c,sp) < (sp === 'flavus' ? 2 : 0) || (sp === 'cata' && STORY[l].heat && rvPop(c,'lasius') >= 8)) && !(sp === 'flavus' && l > 5 && rvPop(c,sp) >= 6); if (!R.auto[sp]) R.q = R.q.filter(x => x !== sp); });
-      if (path.sam && rvPop(c,'flavus') >= 2 && c.rev.task.lasius !== 'sammeln') setTask(c,'lasius','sammeln');
-      if (STORY[l].goals.some(g => g.k === 'stock') && R.waveOk >= 2){   // Vorrat: Futterlager graben und bauen, danach Brut anhalten
-        if (!path.st){ const o = i => N.t[i] !== 3 && N.t[i] !== 0 && !N.rv[i]; for (let i=NW*3;i<NW*(NH-2) && !path.st;i++) if (i%NW < NW-1 && [i,i+1,i+NW,i+NW+1].every(o) && [i-1,i+2,i-NW,i+NW*2].some(j => N.t[j] === 0 && flow(c,'ent',[ENT0()])[j] >= 0)){ path.st = i; for (const j of [i,i+1,i+NW,i+NW+1]) revMark(c,j,1); } }
-        else if (!c.chambers.some(ch => ch && ch.type === 'store')) buildRoom(c,'store',path.st%NW,(path.st/NW)|0,true);
-        if (R.waveOk >= 3) for (const k of R.deck) { R.auto[k] = rvPop(c,k) < 6; if (!R.auto[k]) R.q = R.q.filter(x => x !== k); } }
+      const lagerN = (l < 1 ? 0 : 4)+(l > 2 ? 4 : 0)+(l > 12 ? 4 : 0)+(STORY[l].goals.some(g => g.k === 'stock') ? 8 : 0), pop = wVoll(c), sam = rvPop(c,'lasius');
+      grow('brut', 4); if (l >= 1 && c.st.born >= 2) grow('lager', Math.min(lagerN, revStore(c)*.75 < c.food ? 99 : 4)); if (pop > wCap(c)-3 && c.food > 30) grow('brut', Math.min(l > 5 ? 14 : 10, (PL.brut||[]).length+1));
+      if (c.st.born >= (l > 1 ? 2 : 0)) use.filter(isR).forEach((sp,k) => { const n0 = NATUR[sp].min; if (k && !rvReady(c,use.filter(isR)[k-1])) return; if (rvReady(c,sp) && rvPop(c,sp) >= rvCap(c,sp)-1 && zPlan(c,sp) < (l > 5 ? 12 : 9)) grow(sp,(PL[sp]||[]).length+1); else grow(sp,n0); });
+      if (path.goal && !path.dug && (l < 3 || sam >= 6)){ path.dug = 1; for (const i of [...path,path.goal+1,path.goal+NW,path.goal+NW+1]) if (N.t[i]) revMark(c,i,1); }
+      bauen();
+      use.forEach((sp,i) => { let an; if (isW(sp)) an = sam >= 12 && F.reduce((s,k) => s+rvPop(c,k),0) >= 4; else if (isR(sp)) an = rvReady(c,sp) && sam >= (l > 5 ? 8 : 5); else if (sp === 'flavus') an = rvPop(c,sp) < (l > 5 ? 5 : 4) && sam >= 3; else if (sp === 'cata') an = !STORY[l].heat ? sam >= 14 && rvPop(c,sp) < 5 : sam >= 6; else an = sam < (F.some(k => rvReady(c,k) && rvPop(c,k) < rvCap(c,k)) ? 14+l*.4 : 99);
+        R.auto[sp] = !!an; if (!an) R.q = R.q.filter(x => x !== sp); });
+      if (path.sam && rvPop(c,'flavus') >= 2 && R.task.lasius !== 'sammeln') setTask(c,'lasius','sammeln');
+      if (STORY[l].goals.some(g => g.k === 'stock') && R.waveOk >= 3) for (const k of R.deck){ R.auto[k] = rvPop(c,k) < 6; if (!R.auto[k]) R.q = R.q.filter(x => x !== k); }
+      if (l >= 3) for (const sp of [...F,...use]) if (Object.keys(R.ups).length < 1) aufwerten(c,sp);
       if (path.goal && qDeep(c) < 9 && !R.inv.length) moveQueen(c,path.goal%NW,(path.goal/NW)|0);
-      if (l >= 2 && !c.chambers.some(ch => ch && ch.type === 'store') && c.food > 60){ /* Futterlager ist freiwillig */ }
       if (((G.t/4)|0)%4 === 0){ tool = 'trail'; [...G.foods].filter(f => f.amount > 5).sort((a,b) => Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y)).slice(0,2).forEach(f => paint({x:c.x,y:c.y},{x:f.x,y:f.y})); tool = 'pan'; }
       if (G.t >= (path.lt || 0)){ path.lt = G.t+30; LOG.push(Math.round(G.t)+':'+use.map(s => rvPop(c,s)+'/'+rvCap(c,s)).join(' ')+' F'+Math.round(c.food)+' B'+R.brood.length+' q'+R.q.length+' W'+pathLen(c)+' H'+Math.round(c.hp)+' E'+R.inv.length+'+'+G.bugs.filter(b=>b.wave).length+' k'+c.st.kills+' t'+c.st.lost+' n'+G.nests.map(n=>n.k[0]+Math.round(n.hp)+'b'+nestBugs(n)).join(',')+G.spiders.map(s=>' P'+Math.round(s.hp)+'@'+Math.round(Math.hypot(s.x-c.x,s.y-c.y))).join('')+(c.rally?' ZIEL '+c.ants.filter(a=>a.task==='kampf'&&!a.inn&&Math.hypot(a.x-c.rally.x,a.y-c.rally.y)<90).length:'')); } const w = c.ants.filter(a => a.task === 'kampf').length; const lion = G.spiders.find(s => s.big), pit = G.spiders.filter(s => s.kind === 'pit').sort((a,b) => Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0], lb = G.bugs.find(b => b.herd && b.hp > 0), tg = G.nests[0] || (lb && w >= 4 ? lb : null) || (pit && w >= (lion ? 9 : 8) ? pit : w >= 10 && G.spiders.find(s => s.kind === 'beetle') || null); c.rally = tg && (w >= 10 || tg !== G.nests[0]) && !R.inv.length && !(l > 12 && (R.waveOn || (waveAt(STORY[l],R.wave) || {t:1e9}).t-G.t < 20)) ? {x:tg.x, y:tg.y, col:null} : null;
     }

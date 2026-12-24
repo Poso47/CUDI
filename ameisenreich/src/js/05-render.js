@@ -404,6 +404,7 @@ function render(){
     for (const a of vis){ const s = TYPE_SZ[a.type]*ANT_VIS; ctx.moveTo(a.x+1.4+5*s, a.y+1.8); ctx.ellipse(a.x+1.4, a.y+1.8, 5*s, 2.1*s, a.a, 0, 6.283); }
     ctx.fill();
     for (const a of vis){
+      const art = a.sp && a.c.rev ? artSet(a.sp,stOf(a.c,a.sp)) : null; if (art){ const fr = artPic(art,(a.ph*1.3|0)%4), k = 26*ANT_VIS*SPECIES[a.sp].sz*TYPE_SZ[a.type]*ART_K/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a); ctx.setTransform(DPR*z*ca*k,DPR*z*sa*k,-DPR*z*sa*k,DPR*z*ca*k,((a.x-cam.x)*z+shx)*DPR,((a.y-cam.y)*z+shy)*DPR); ctx.drawImage(fr,-fr.width/2,-fr.height/2); continue; }
       const set = antSprites(a.sp ? spCol(a) : a.c.color, a.sp || a.c.spKey), frs = set[a.type], fr = frs[(a.ph*(set.photo ? 2 : 1.3)|0) % frs.length];
       const ws = set.photo ? 26*ANT_VIS*(a.sp ? SPECIES[a.sp].sz : a.c.sp.sz || 1)*TYPE_SZ[a.type] : SPR_SZ*ANT_VIS;
       const k = ws/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a);
@@ -415,6 +416,7 @@ function render(){
     for (const a of vis){
       if (a.carry){
         const s = a.type === 'soldier' ? 1.3 : 1, fx = a.x+Math.cos(a.a)*6.8*s, fy = a.y+Math.sin(a.a)*6.8*s;
+        if (a.c.rev){ sorte('food',fx,fy,2.7); continue; }
         const pc = CARRY_SPR[a.ck || 'sugar'];
         if (pc && IMG.atlas){ atl(ctx, pc, fx, fy, 6.5*s, a.a); continue; }
         const col = a.ck ? (FOOD[a.ck]||FOOD.crumb).c : '#f4efe4';
