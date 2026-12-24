@@ -106,12 +106,12 @@ Nur Kämpferinnen haben ein Revier, ohne Revier kein Tier dieser Art. Wie viele 
 | riesig | 1 auf 2 Blöcken |
 
 ### Biom-Rezept (Regeln teils ✔, die Biome selbst sind noch offen)
-**Stand der Zustimmung:** Ein Ja gab es nur einmal, am 24.12. zu vier Ameisenräumen im Bild `N1_Ameisen` (Rote Waldameise, Rossameise, Weberameise, Treiberameise): „Das bei den Ameisen passt“. Danach fielen dort nur die Eier weg. Für die sieben anderen Ameisenbiome und für alle elf Bienenbiome gibt es **kein** Ja. Ohne Ja wird kein Biom ins Spiel gebaut.
+**Stand der Zustimmung:** Die vier Ameisenräume im Bild `vorlagen/biome_ameisen.jpg` (Rote Waldameise, Rossameise, Weberameise, Treiberameise) sind bestätigt ✔ (24.12.: „Die gefallen mir so“). Sie bleiben genau so und sind die **Grundlage für alle anderen Biome im Ameisen-Team** ✔: jede Kämpferin, jedes gezähmte Insekt, jede Kreuzung, jede Mutation. Die elf Bienenbiome haben noch kein Ja. Neue Biome erst zeigen, dann bauen.
 
 Aufbau eines Reviers (von mir aus seinen Aussagen zusammengefasst ○, einzeln Festgelegtes mit ✔):
 1. **eine** ruhige Rückwand, durchgehend aus dem Material, in dem die Art lebt. Der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete. **Bei den Bienen ist das Wabenmuster in jedem Biom zu sehen** ✔: dasselbe Raster wie in der Mitte, das Biom färbt die Zellen und füllt einen Teil davon mit seinem Material.
 2. **ein** Boden mit Kante
-3. **nur Gewachsenes** als Deko: Pilze, Farne, Moos, Gras, Ranken, Blüten. **Keine Rohre, natürlich und pflanzlich** ✔ (gesagt bei den Bienen). Ob deshalb auch bei den vier Ameisenräumen Holzlöcher, Nadelhügel, Seidenkugel und Ameisenketten wegfallen, ist offen ○
+3. **nur Gewachsenes** als Deko: Pilze, Farne, Moos, Gras, Ranken, Blüten. **Keine Rohre, natürlich und pflanzlich** ✔ (gesagt bei den Bienen). Bei den Ameisen darf dazu **ein** Zeichen des echten Nestes stehen, wie Nadelhügel, Holzgänge, Seidennest oder Ameisenketten ✔
 4. **höchstens drei** kleine Dinge
 5. die Tiere der Art, **keine Eier** ✔
 
@@ -353,10 +353,10 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 23.12. | erst graben, dann bauen, nur Kämpferinnen mit Revier, Platz nach Größe | Ablauf, Reviere |
 | 23.12. | Futter nur von Pilzen, Obst, essbaren Pflanzen und Gegnern | Rohstoffe |
 | 23.12. | erste Biome abgelehnt, sie sollen zur Art passen und verschmelzen | Biom-Rezept |
-| 24.12. | Heimat der Art ins Nest mischen, zu vier Ameisenräumen: „passt“ | Biom-Rezept |
+| 24.12. | Heimat der Art ins Nest mischen, vier Ameisenräume bestätigt und Grundlage für alle Biome im Ameisen-Team | `vorlagen/biome_ameisen.jpg` |
 | 24.12. | zu viel Schnickschnack, dezenter bleiben | Biom-Rezept |
 | 24.12. | keine Eier in den Biomen | Brut, Biom-Rezept |
-| 24.12. | keine Rohre, nur Natürliches und Pflanzliches (bei den Bienen gesagt) | Biom-Rezept, für die Ameisen offen |
+| 24.12. | keine Rohre, nur Natürliches und Pflanzliches | Bienenbiome |
 | 24.12. | Wabenmuster in jedem Bienenbiom | Biom-Rezept |
 | 24.12. | alle fünf Kriegsgründe werden Spielmodi, Duell bleibt | Spielmodi |
 

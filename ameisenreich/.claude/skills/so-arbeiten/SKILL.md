@@ -60,7 +60,7 @@ Verboten: nur eine Zahl höher („läuft schneller“, „hält mehr aus“), e
 - **Nur ändern, was der Nutzer nennt.** Kritik an den Biomen heißt: nur die Biome ändern. Wabe, Nestform und Ansicht sind festgelegt und bleiben. Keine neuen Grundideen vorschlagen, wenn er nicht danach fragt.
 - **Kein Schnickschnack:** Biom-Rezept aus `LEITFADEN.md`. Eine Wand, ein Boden, höchstens drei kleine Dinge. Deko im Hintergrund nur natürlich und pflanzlich (Pilze, Farne, Moos, Blüten), nie Rohre, Gänge, Löcher oder Bauwerke. Nichts, was wie ein zusätzlicher Rohstoff aussieht.
 - **Bienenstock bleibt Bienenstock:** Das Wabenmuster läuft durch jedes Biom, im selben Raster wie in der Mitte. Das Biom steckt in den Zellen, nicht statt der Zellen.
-- **Dezent bleiben:** „mehr als Biom“ heißt nicht lauter. Ruhige Wand, wenig Kontrast, die Deko Ton in Ton. Maß sind die vier Ameisenräume in `innenA`, zu denen er „passt“ gesagt hat. Alle anderen Biome haben noch kein Ja.
+- **Dezent bleiben:** „mehr als Biom“ heißt nicht lauter. Ruhige Wand, wenig Kontrast, die Deko Ton in Ton. Maß sind die vier Ameisenräume in `innenA`, sie sind bestätigt (24.12.) und die Grundlage für alle Biome im Ameisen-Team. Die Bienenbiome haben noch kein Ja.
 - **Erst wenige Beispiele zeigen**, dann die ganze Reihe zeichnen.
 - Was für ein Volk verbessert wird, gilt auch für die anderen Völker.
 - Passt zur Art und ihrer Kraft. Biome wachsen ineinander, keine harte Kante.
