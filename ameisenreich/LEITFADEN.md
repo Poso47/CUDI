@@ -2,6 +2,8 @@
 
 Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere Tier), tauscht nur das Aussehen und die Tiere aus. Regeln, Anzahl, Rohstoffe und Bedienung bleiben 1 zu 1 gleich.
 
+**Stand: 24.12.2026.** Jede neue Entscheidung kommt sofort hier hinein, bevor weitergearbeitet wird. Was sich zuletzt geändert hat, steht in Abschnitt 8.
+
 **✔** = vom Auftraggeber festgelegt · **○** = Vorschlag, den er gesehen, aber noch nicht ausdrücklich bestätigt hat
 
 ## 1. Zusammenarbeit
@@ -9,11 +11,12 @@ Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere
 2. **Eigene Ideen erst fragen, nie einfach einbauen.** Sie stehen gesammelt in Abschnitt 7.
 3. Nur ändern, was er nennt. Was ihm gefallen hat, bleibt unberührt.
 4. Erst Skizze, dann Ja, dann bauen.
-5. Neue Wünsche von ihm kommen hier hinein und gelten sofort für **alle** Völker.
+5. Neue Wünsche von ihm kommen **sofort** hier hinein und gelten für **alle** Völker, auch rückwirkend für die Ameisen ✔.
 6. **Die Natur ist Inspiration, keine Pflicht** ✔. Wir halten uns nicht zu 100 % daran. Erfundenes bleibt als erfunden gekennzeichnet.
 7. **Gleicher Mehrwert für jedes Volk** ✔. Jedes Volk ist spielbar, also bekommt auch die Spinne einen vollwertigen eigenen Vorteil, nie nur Futter.
 8. **Unsicher? Erst fragen, dann warten** ✔. Nichts machen, was er nicht wollte, und nicht auf Verdacht weiterarbeiten.
 9. **Der Kriegsgrund muss spielbar sein** ✔. Worum die Völker kämpfen, muss in einem eigenen Spielmodus wirklich umkämpft werden.
+10. **Immer der letzte Stand** ✔. Vor jedem Bau und jeder Skizze prüfen: Passt die Vorlage zu diesem Leitfaden? Alte Skizzen (Abschnitt 8) nie wieder als Vorlage nehmen.
 
 ## 2. Die Formel
 | Bleibt immer gleich | Wird je Volk getauscht |
@@ -62,21 +65,38 @@ Bei den Bienen liegt alles **in** der Zelle, nie obendrauf: Zellen haben Rand, W
 ### Ablauf einer Runde ✔
 1. Die Königin startet in einer winzigen Kammer, sie ist zugleich die erste Brutstätte.
 2. Arbeiterinnen tragen Futter zu ihr. Ohne Futter kein Ei. Dann Ei, Larve, Puppe, Tier.
-3. **Schaufel** antippen, Raster erscheint, Blöcke markieren, Arbeiterinnen räumen sie frei.
-4. **Hammer** antippen, Revier wählen, auf freie Blöcke ziehen. Kostet Futter.
-5. Königin oder Revier antippen, um Tiere zu brüten. Alles Gebaute ist antippbar.
-6. Gegner laufen durch die Gänge zur Königin. Stirbt sie, ist die Runde verloren.
+3. **Graben:** Schaufel antippen, das Raster wird in der Erde sichtbar, Blöcke markieren. Arbeiterinnen laufen hin und räumen Block für Block.
+4. **Bauen, genauso im Raster:** Erst muss die Fläche frei von Erde sein, dann Hammer antippen, Revier wählen, auf freie Blöcke ziehen. Kostet Futter. Die nötigen Ameisen laufen sichtbar hin und arbeiten.
+5. Königin oder Revier antippen, um Tiere zu brüten. Alles Gebaute ist antippbar und zeigt seine Funktionen.
+6. Gegner greifen das Nest an und laufen durch die Gänge zur Königin. Stirbt sie, ist die Runde verloren. Wie der Spieler gräbt, ist deshalb seine Verteidigung.
 
 Brutstätte: bei der Königin erweitern oder getrennt bauen.
 
-### Steuerung: Königinnenduft ○
-Drei Dufttropfen auf Futter, Graben, Brut und Schutz verteilen. Finger halten ruft Hilfe an diese Stelle. Jede Art folgt nur Düften, die zu ihren Aufgaben passen.
+**Wer macht was** ✔
+- Jede Art macht nur ihre eigenen Aufgaben. Eine Kriegerin sammelt nie.
+- Sammlerinnen und Arbeiterinnen sind immer in Bewegung. Ohne Aufgabe warten Arbeiterinnen bei der Königin.
+- Alles, was getragen wird, sieht man beim Tragen und danach als Stapel im Nest.
 
-### Nestansicht ✔
-Querschnitt mit Tiefe, ein zusammenhängender Umriss, Rückwand, Boden mit Kante. Im Raster gebaut, aber nicht blockig gezeichnet.
+**Tempo und Einstieg** ✔
+- Ameisen nicht zu schnell, Futterquellen weit genug weg. Man darf nicht durchrennen können.
+- Der Anfang ist leicht und wird Schritt für Schritt erklärt. Danach wird es spürbar schwerer, nichts wird geschenkt.
+- Neues wird nach und nach freigeschaltet, auch Rohstoffe. Nie alles auf einmal zeigen.
+
+**Bedienung** ✔
+- Handy im Querformat, wenige Zeichen statt vieler Knöpfe.
+- Alles passiert in der Spielwelt selbst, nicht in Listen.
+
+### Steuerung
+Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einfach ✔. Form dafür ○: **Königinnenduft**, drei Dufttropfen auf Futter, Graben, Brut und Schutz verteilen. Finger halten ruft Hilfe an diese Stelle ○. Jede Art folgt nur Düften, die zu ihren Aufgaben passen.
+
+### Nestansicht ✔ (Vorlage: `vorlagen/nest_1.jpg` und `nest_2.jpg`, Skizze 1 und 3 kombiniert)
+- Querschnitt mit Tiefe: heller Himmel, dichtes Gras, Erdhügel als Eingang, darunter das ganze Nest in Erde.
+- Ein zusammenhängender Umriss mit runden Ecken, dunkle Rückwand oben, heller Boden mit Kante. Im Raster gebaut, aber nie blockig gezeichnet.
+- Das Raster erscheint nur, solange die Schaufel oder der Hammer an ist. Markierte Blöcke sind gelb.
+- Runde Knöpfe am rechten Rand: Hammer, darunter groß die Schaufel. Aktiv ist gelb.
 
 ### Reviere und Platz ✔
-Nur Kämpferinnen haben ein Revier. Sammlerinnen und Arbeiterinnen sind immer in Bewegung, ohne Aufgabe warten sie bei der Königin.
+Nur Kämpferinnen haben ein Revier, ohne Revier kein Tier dieser Art. Wie viele hineinpassen, richtet sich nach ihrer Größe. Das Revier verändert sich farblich **und** im Material und vermischt sich mit der Erde.
 | Größe | Tiere je Block |
 |---|---|
 | klein | 4 |
@@ -84,35 +104,55 @@ Nur Kämpferinnen haben ein Revier. Sammlerinnen und Arbeiterinnen sind immer in
 | groß | 1 |
 | riesig | 1 auf 2 Blöcken |
 
-### Biom-Rezept ✔ (Vorlage: `N1_Ameisen`, bestätigt)
+### Biom-Rezept ✔ (gilt für Ameisen, Bienen und jedes weitere Volk)
 Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
-1. **eine** Rückwand, durchgehend aus dem Baustoff der Art. **Bei den Bienen ist das Wabenmuster in jedem Biom zu sehen** ✔: dasselbe Raster wie in der Mitte, das Biom färbt die Zellen und füllt einen Teil davon mit seinem Material (Moos, Sand, Stein, Blätter, Holz). So bleibt es ein Bienenstock. Weiter gilt: der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete
+1. **eine** ruhige Rückwand, durchgehend aus dem Material, in dem die Art lebt. Der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete. **Bei den Bienen ist das Wabenmuster in jedem Biom zu sehen** ✔: dasselbe Raster wie in der Mitte, das Biom färbt die Zellen und füllt einen Teil davon mit seinem Material.
 2. **ein** Boden mit Kante
-3. **Gewachsenes** aus der echten Heimat der Art als ruhige Deko in der Wand: Pilze, Farne, Moos, Ranken, Blüten. **Keine Rohre, Gänge, Löcher oder Bauwerke** ✔ (die vier bestätigten Ameisenräume bleiben, wie sie sind)
-4. **höchstens drei** kleine Dinge aus der echten Heimat
-5. die Tiere der Art, **keine Eier**
+3. **nur Gewachsenes** als Deko: Pilze, Farne, Moos, Gras, Ranken, Blüten. **Keine Rohre, Gänge, Löcher, Nestkugeln, Hügel, Ketten oder andere Bauwerke** ✔
+4. **höchstens drei** kleine Dinge
+5. die Tiere der Art, **keine Eier** ✔
 
 - Nest bleibt Nest: nie Himmel, Horizont oder ganze Landschaft.
 - Die Mitte ist schlicht: Gang, Königin, Brut, Vorrat, Trägerinnen.
-- Reviere laufen weich ineinander, keine harte Kante.
+- **Reviere verschmelzen weich ineinander und mit der Erde** ✔, keine harte Kante.
 - Nichts zeichnen, was wie ein sechster Rohstoff aussieht (Pollen, Töpfe, goldene Tropfen).
-- **Dezent bleiben:** keine dicken schwarzen Linien in der Wand, keine Rohre und keine Muster, wenig Kontrast. Die Tiere stehen im Vordergrund, nicht die Wand. Lieber eine Pflanze als drei.
-- Farbe wegdenken: Das Biom muss an der Form erkennbar bleiben.
+- **Dezent bleiben** ✔: keine dicken schwarzen Linien in der Wand, wenig Kontrast. Die Tiere stehen im Vordergrund, nicht die Wand. Lieber eine Pflanze als drei.
+- **Trotzdem deutlich verschieden** ✔: Farbe wegdenken, das Biom muss an der Form erkennbar bleiben. Nie nur Licht oder Farbe ändern.
 - **Mutation:** ein Merkmal wächst durch das vorhandene Revier. **Kreuzung:** aus beiden Baustoffen entsteht ein neuer.
 
+Welche Wand und welche Pflanzen zu welcher Art gehören, steht in Abschnitt 4.
+
 ### 20 Arten ✔
-9 gewöhnlich, 7 selten, 3 episch, 1 legendär. 9 für den Alltag, 11 Kämpferinnen mit Revier (1 klein, 5 mittel, 3 groß, 2 riesig). Aufgaben: sammeln, graben, pflegen, kämpfen, wachen, spähen, speichern. Jede Art macht nur ihre eigenen. Die Plätze stehen in Abschnitt 4.
+9 gewöhnlich, 7 selten, 3 episch, 1 legendär. 9 für den Alltag, 11 Kämpferinnen mit Revier (1 klein, 5 mittel, 3 groß, 2 riesig). Aufgaben: sammeln, graben, pflegen, kämpfen, wachen, spähen, speichern. Jede Art hat eine eigene Besonderheit, die keine andere hat. Die Plätze stehen in Abschnitt 4.
 
 ### 5 Verteidigerinnen ✔
-Immer draußen auf Patrouille, eigene Karten. Seltenheit 2 gewöhnlich, 1 selten, 1 episch, 1 legendär.
+Vollwertige Karten wie alle anderen. Immer draußen auf Patrouille, bei einem Angriff verteidigen sie das Nest. Kein Revier. Seltenheit 2 gewöhnlich, 1 selten, 1 episch, 1 legendär.
 
 ### 7 Königinnen ✔
 Mehr Brut (von Anfang an) · hält mehr aus (Level 3) · sammelt besser (5) · kämpft stärker (6) · stärkerer Duft (8) · schwer zu treffen (10) · gut im Winter (12).
 
 ### Gegner und zähmbare Insekten ✔
-Es sind **dieselben** 10 Familien, je 5 Arten (2 gewöhnlich, 1 selten, 1 episch, 1 legendär). Dazu 1 Herdenräuber, 3 Sonderlinge und 7 Bosse, einer je Welt. Jede Familie hat ein festes Verhalten.
+Es sind **dieselben** 10 Familien, je 5 Arten (2 gewöhnlich, 1 selten, 1 episch, 1 legendär). Dazu 1 Herdenräuber, 3 Sonderlinge und 7 Bosse, einer je Welt.
+- Wilde Insekten haben eigene Nester, züchten langsamer als der Spieler und werden stärker, je weiter er ist.
+- Jede Familie verhält sich wie ihr Vorbild: Arten, die für ihre Zahl bekannt sind, kommen in Massen, gepanzerte haben einen sichtbar dicken Panzer.
+- Seltene Gegner lassen Selteneres fallen.
+- Gezähmte Insekten spielen mit und werden gesammelt wie jede andere Karte.
+
+### Jedes Tier in jedem System ✔
+Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen, Gezähmte, Kreuzungen, Mutierte, Gegner.** Für jede gehört dazu: Revier, Platz, Aufgabe, Brut, Karte, Deck, Duell, Anzeige, Freischaltung.
+| | Gezähmt ○ | Kreuzung ○ | Mutation ○ |
+|---|---|---|---|
+| Revier | eigenes Material der Familie | neuer Baustoff aus beiden Eltern | wie die Art, ein Merkmal wächst hinein |
+| Platz | nach Größe | aus der Größe der Eltern | Riesenwuchs doppelt |
+| Aufgabe | feste Aufgabe der Art | höchstens 2, nur von den Eltern | wie die Art |
+| So kommt es ins Nest | zieht von draußen ein | schlüpft im eigenen Revier | wie die Art |
+| Karte | nur durch Zähmen | nur durch Zucht | nur durch Zucht, selten |
 
 ### Zucht, Kreuzung, Mutation
+- Reihenfolge: erst sammeln, dann züchten, **viel später** kreuzen ✔.
+- Der Spieler züchtet und kreuzt frei, nicht nach festen Vorgaben. Es entstehen Karten, die es vorher nicht gab ✔. Werte passen sich geregelt an, damit nichts zu stark wird ✔.
+- Eine Kreuzung ist nie nur ein umgefärbter Ameisenkörper: Körperteile beider Eltern und eine eigene Kraft ✔.
+- Erbgut gibt es in vier Seltenheiten ✔.
 - Zucht ab 18, Kreuzung ab 30 ○. Nur verwandte Gruppen lassen sich kreuzen, je seltener, desto schwerer ✔.
 - Erfolg Zucht / Kreuzung: gewöhnlich 95 / 60 %, selten 62 / 39 %, episch 32 / 20 %, legendär 11 / 7 %. Jeder Fehlschlag gibt 5 Punkte dazu ○.
 - Drei Larven zur Wahl, nach drei Generationen eine eigene Art mit eigenem Namen und eigener Karte ○.
@@ -120,18 +160,35 @@ Es sind **dieselben** 10 Familien, je 5 Arten (2 gewöhnlich, 1 selten, 1 episch
 - 16 Mutationen, 4 je Seltenheit ✔. Sechs gezeichnete Beispielkreuzungen: 1 selten, 3 episch, 2 legendär.
 
 ### Karten, Level, Laden, Duell
-- Jedes Tier, jede Kreuzung ist nur als Karte spielbar ✔. Karten dienen dem Sammeln und dem Deck, es gibt keine Kartenhand ✔.
-- Start mit 4 Karten, höchstens 10 ✔. Neue Plätze nach Level 6, 13, 17, 25, 35, 45 ○.
-- Höchstens Level 50 ✔, heute 31 gebaut, 7 Welten. Aufstieg nur über die Geschichte ✔. Hauptkarten kommen nie aus Glück ✔.
-- 5 Waben: 3, 10, 30, 80, 200 Karten für 60, 180, 480, 1120, 2400 Nektar ✔ (Preise ○).
-- Je Karte: 81,95 % gewöhnlich, 17 % selten, 0,9 % episch, 0,15 % legendär ○.
-- Duell mit 5 oder 10 Karten, getrennte Suche, bewusst nicht ausgeglichen ✔.
+**Karten**
+- Jedes Tier, jede Kreuzung ist nur als Karte spielbar ✔. Karten dienen dem Sammeln und dem Deck, es gibt keine Kartenhand ✔. Im Spiel ruft man eine Art nur über die Königin oder ihr Revier auf ✔.
+- Start mit 4 Karten, höchstens 10 ✔. Neue Plätze nach Level 6, 13, 17, 25, 35, 45 ○, bei den letzten drei sind die Abstände größer ✔.
+- Bekannte Karten kommen öfter als neue, episch und legendär sind sehr selten ✔. Je Karte: 81,95 % gewöhnlich, 17 % selten, 0,9 % episch, 0,15 % legendär ○.
+
+**Level**
+- Höchstens Level 50 ✔, heute 31 gebaut, 7 Welten. Aufstieg nur über die Geschichte ✔. Geschichte, Kampagne und Story sind dasselbe ✔.
+- Hauptkarten, die man zum Weiterkommen braucht, kommen nie aus Glück ✔.
+
+**Laden**
+- Eigenes Fenster nur für den Laden ✔. 5 Waben mit 3, 10, 30, 80, 200 Karten ✔ für 60, 180, 480, 1120, 2400 Nektar ○. Dieselbe Karte kann mehrfach kommen ✔.
+- Nektar gibt es nicht nebenbei: erst wenn **alle** Tagesaufgaben erledigt sind, bei einem neuen Rang oder als Kauf ✔.
+
+**Duell**
+- Beide starten mit einer Königin und müssen ihr Volk erst züchten, wie in einer normalen Runde ✔.
+- Bewusst nicht ausgeglichen: Wer weiter ist und bessere Karten hat, ist im Vorteil ✔.
+- Gegen Freunde und gegen jeden auf der Welt ✔. Vor der Suche 5 oder 10 Karten wählen, getrennte Suche ✔.
 
 ### Fähigkeiten
 Echtes Vorbild mit Quelle in `NATUR.md` · klarer Auslöser · ohne Text sichtbar · ändert, was der Spieler tut · gibt es kein zweites Mal. Nie nur eine höhere Zahl ✔.
 
 ### Zeichenstil ✔
 Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farbe **und** Symbol: ● gewöhnlich, ◆ selten, ▲ episch, ★ legendär.
+
+### Drei Völker ✔
+1. Ameise, 2. Biene, 3. Spinne, alle gleich groß und voll spielbar. Beim ersten Start wählt man sein Volk, das Intro kommt später. Völker können gegeneinander kämpfen und befreundet sein.
+
+### Für alle Spieler ✔
+Das Spiel wird veröffentlicht. Was auf einem Gerät geht, muss auf jedem gehen, auch auf vielen Geräten gleichzeitig.
 
 ### Kriegsgründe und Spielmodi ✔ (noch nicht im Spiel, erst Skizzen)
 Alle fünf werden eigene Spielmodi. Das Duell bleibt unverändert daneben bestehen.
@@ -185,6 +242,22 @@ Zahlen (drei Minuten, fünf Wurzeln) ○. Noch zu fragen: zu zweit oder zu dritt
 | 19 | Bulldoggenameise | Riesenhummel | kämpfen, spähen | ▲ | riesig |
 | 20 | Patronenameise | Wallace-Riesenbiene | kämpfen, wachen | ★ | riesig |
 
+### Die 11 Biome
+Nach dem Biom-Rezept. Ameisen in Erde, Bienen mit durchgehendem Wabenmuster.
+| Platz | Ameise | Wand | Pflanzen | Biene | Wand | Pflanzen |
+|---|---|---|---|---|---|---|
+| 10 | Feuerameise | rote Krümelerde ○ | Graswurzeln, Gras ○ | Zwergbiene | Wüstensand | Kaktus, Gras, Wurzeln |
+| 11 | Rote Waldameise | Nadelstreu | Kiefernzweig, Pilze, Moos | Zuckerbeutelbiene | Eukalyptusrinde | Eukalyptus, Pilze |
+| 12 | Rossameise | Holz mit Jahresringen | Baumpilze, Moos | Blaue Holzbiene | Totholz | Wicke, Baumpilze |
+| 13 | Weberameise | Blätter, fein mit Seide vernäht | Ranke, Farn | Kap-Honigbiene | Fels | Flechten, Heide, Protea |
+| 14 | Goldene Dornameise | goldener Sand ○ | Eukalyptus, trockenes Gras ○ | Kriegerbiene | graues Totholz | Baumpilze, Moos, Farn |
+| 15 | Treiberameise | rissige rote Erde | Savannengras, Akazie | Afrikanische Honigbiene | rote Erde | Akazie, Savannengras |
+| 16 | Schildkrötenameise | Baumrinde ○ | Bromelie, Moos ○ | Riesenhonigbiene | Blätterdach | Ast mit Orchideen |
+| 17 | Schnappkieferameise | morsches Holz ○ | Farn, Pilze ○ | Neon-Kuckucksbiene | Lehm | blaue Blumen, Moos |
+| 18 | Wanderameise | Falllaub ○ | Ranke, Pilze ○ | Räuberbiene | dunkle Rinde | Bromelien, Moos, Ranke |
+| 19 | Bulldoggenameise | Kies und Sand ○ | Banksia, Heide ○ | Riesenhummel | Moos und Gras | Farn, Amancay, Pilze |
+| 20 | Patronenameise | dunkle Waldwurzel-Erde ○ | Monstera, Farn ○ | Wallace-Riesenbiene | Tropenholz | Nestfarn, Pilze |
+
 ### Verteidigerinnen und Königinnen
 | Rolle | Ameise | Biene |
 |---|---|---|
@@ -231,7 +304,7 @@ Die Rollen sind Spielregeln. Belegt ist davon nur, was in `NATUR.md` eine Quelle
 | Name und Bild von Futter und Chitin | |
 | Wie liegen Vorrat, Ei, Larve und Puppe beim echten Tier? | |
 | Platz 1 bis 20: Art, echtes Vorbild, Quelle, Kraft | |
-| Plätze 10 bis 20: Wand, Boden, Nestzeichen, höchstens 3 Dinge | |
+| Plätze 10 bis 20: Wand, Boden, Pflanzen, höchstens 3 kleine Dinge | |
 | 5 Verteidigerinnen, 7 Königinnen nach Rolle | |
 | 10 Familien × 5 Arten nach Rolle, dazu 1 Herdenräuber, 3 Sonderlinge, 7 Bosse | |
 | 16 Mutationen am eigenen Körperbau | |
@@ -247,7 +320,9 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 - [ ] Eier und Vorrat liegen wie beim echten Tier
 - [ ] keine Eier in den Biomen, nur bei der Königin und in Brutstätten
 - [ ] gleiche Bedienung
-- [ ] Biom-Rezept eingehalten, höchstens drei kleine Dinge, Deko nur natürlich und pflanzlich
+- [ ] Vorlage ist der letzte Stand, keine alte Skizze aus Abschnitt 8
+- [ ] neue Entscheidung ist hier eingetragen, auch rückwirkend für die Ameisen
+- [ ] Biom-Rezept eingehalten, höchstens drei kleine Dinge, Deko nur natürlich und pflanzlich, keine Bauwerke
 - [ ] alle Gruppen dabei: Arten, Verteidigerinnen, Gezähmte, Kreuzungen, Mutierte, Gegner
 - [ ] keine eigene Idee ungefragt dabei
 - [ ] nur geändert, was genannt wurde
@@ -256,7 +331,8 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 ## 7. Eigene Ideen, zu denen das Ja fehlt
 Nichts davon ist festgelegt. Vor der Verwendung fragen.
 - Welche Tiere die Harzstellen bewachen. Sechs Möglichkeiten stehen in `abWaechter` (`L6_Waechter`), Vorschlag: gemischt, am Anfang leicht, später stärker.
-- Kriegsgrund für alle drei Völker: der letzte Harzbaum (`abKrieg`, `L7_Harzbaum`). Ameisen halten damit ihr Nest gesund, Bienen dichten den Stock ab, Spinnen jagen dort, weil Beute am Harz kleben bleibt. Kein neuer Rohstoff. Ersetzt die frühere Idee mit der Linde. Vier Alternativen in `abGruende` (`L8_Kriegsgruende`): letzte große Blüte, Honigtau, Flut, Diebstahl. Beides war ihm nicht triftig genug, weil die Spinne nur Futter davon hätte. **Neuer Vorschlag `abStark` (`L9_Bernsteinherz`):** Das Bernsteinherz gibt jedem Volk seine Kraft (Ameisen Riesenkraft, Bienen Fliegen, Spinnen Zauberseide) und zerbricht. Jede Königin bewacht einen Splitter, wer das Herz will, braucht die Splitter der anderen. Alternativen: leerer Thron, ewiger Winter.
+- Fünf Spielmodi: zu zweit oder zu dritt, welcher zuerst, ab welchem Level.
+- Neue Lobby und Menüs: elf Skizzen gezeigt (23.12.), noch keine Antwort.
 - Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
 - Im fremden Nest müssen auch Bienen laufen statt fliegen.
 - Zweites Volk im selben Konto, Nektar gemeinsam.
@@ -266,3 +342,19 @@ Nichts davon ist festgelegt. Vor der Verwendung fragen.
 - Neuer Spielname, weil „Ameisenreich“ für drei Völker nicht mehr passt.
 
 Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol fürs Bauen.
+
+## 8. Was zuletzt geändert wurde
+| Wann | Entscheidung | Gilt seitdem |
+|---|---|---|
+| 23.12. | Skizze 1 und 3 fürs Nest | `vorlagen/nest_1.jpg`, `nest_2.jpg` |
+| 23.12. | erst graben, dann bauen, nur Kämpferinnen mit Revier, Platz nach Größe | Ablauf, Reviere |
+| 23.12. | Futter nur von Pilzen, Obst, essbaren Pflanzen und Gegnern | Rohstoffe |
+| 23.12. | erste Biome abgelehnt, sie sollen zur Art passen und verschmelzen | Biom-Rezept |
+| 24.12. | Heimat der Art ins Nest mischen, bei den Ameisen bestätigt | Biom-Rezept |
+| 24.12. | zu viel Schnickschnack, dezenter bleiben | Biom-Rezept |
+| 24.12. | keine Eier in den Biomen | Brut, Biom-Rezept |
+| 24.12. | keine Rohre, nur Natürliches und Pflanzliches | Biom-Rezept, jetzt auch bei den Ameisen |
+| 24.12. | Wabenmuster in jedem Bienenbiom | Biom-Rezept |
+| 24.12. | alle fünf Kriegsgründe werden Spielmodi, Duell bleibt | Spielmodi |
+
+**Nie wieder als Vorlage nehmen:** Reviere aus der Farbfüllung (`z_Reviere_1`, `z_Reviere_2`), die Biome in `1_Nest`, `2_Biome`, `3_Biome`, Landschaften mit Himmel (`x_Biome`), die sechs Bienennester (`W_Bienennest_Auswahl`), die Bilder B1 bis B11 und das erste Ameisenbild `N1` mit Holzlöchern, Harztropfen, Nadelhügel, Seidenkugel und Ameisenketten.

@@ -18,7 +18,8 @@ description: >
 6. **Jedes Bild selbst ansehen** und ausbessern, bevor der Nutzer es sieht.
 7. **Ehrlich bewerten**, aus Sicht des Spielers. Unter 9,5 von 10 weiterarbeiten. Nicht einfach zustimmen.
 8. **Mitdenken heißt fragen.** Fehlt etwas aus dem Auftrag, gleich miterledigen. Eine eigene Idee nie einbauen, sondern in Abschnitt 7 des Leitfadens eintragen und im Bericht fragen.
-9. **Sichern** (Plan, Quellen, Commit, Push), dann kurz auf Deutsch berichten, Ergebnis zuerst, eine klare Frage am Ende.
+9. **Leitfaden sofort nachführen.** Jede Entscheidung, jede Ablehnung und jedes neue „so soll es sein“ kommt in `LEITFADEN.md`, **bevor** weitergearbeitet wird, und gilt rückwirkend auch für die Ameisen. Vor jedem Bau prüfen, ob die Vorlage der letzte Stand ist (Abschnitt 8).
+10. **Sichern** (Plan, Quellen, Commit, Push), dann kurz auf Deutsch berichten, Ergebnis zuerst, eine klare Frage am Ende.
 
 Gerade aufs Ziel zu, sparsam mit Schritten, nur kostenlose Mittel.
 
@@ -28,7 +29,7 @@ Gerade aufs Ziel zu, sparsam mit Schritten, nur kostenlose Mittel.
 | Arten | 20 | jede mit eigener Kraft |
 | Verteidigerinnen | 5 | immer draußen |
 | Königinnen | 7 | |
-| Biome für Kämpferinnen | 11 | eigener Boden, eigene Dinge, eigener Rand |
+| Biome für Kämpferinnen | 11 | eigene Wand, eigener Boden, eigene Pflanzen |
 | Zähmbare Insekten | 10 Familien × 5 Arten = 50 | je Familie 2 gewöhnlich, 1 selten, 1 episch, 1 legendär, eigenes Biom |
 | Mutationen | 16 | 4 je Seltenheit, jede verändert auch das Biom |
 | Kreuzungen als Beispiel | 6 | eigenes Biom aus beiden Eltern |
@@ -55,11 +56,11 @@ Verboten: nur eine Zahl höher („läuft schneller“, „hält mehr aus“), e
 ## Biome müssen sich unterscheiden
 - Nie nur Farbe oder Licht. Boden, Bauform, Pflanzen und Dinge, Rand und Umriss sind je Biom verschieden.
 - Test: Licht und Farbe wegdenken. Erkennt man das Biom noch an der Form?
-- **Nest bleibt Nest:** Ameisen leben in Erde, Bienen in der Wabe. Nie eine Landschaft mit Himmel und Horizont hineinsetzen (vom Nutzer abgelehnt). Stattdessen viele Dinge der echten Heimat einmischen: Rückwand, Boden, Decke, Pflanzen, Baustoffe und die echte Nestform der Art (Beispiel: `tools/entwurf-v16/innen.js`).
+- **Nest bleibt Nest:** Ameisen leben in Erde, Bienen in der Wabe. Nie eine Landschaft mit Himmel und Horizont hineinsetzen (vom Nutzer abgelehnt). Stattdessen die echte Heimat einmischen: Material der Wand, Boden und Pflanzen (Beispiel: `tools/entwurf-v16/ameisen.js`).
 - **Nur ändern, was der Nutzer nennt.** Kritik an den Biomen heißt: nur die Biome ändern. Wabe, Nestform und Ansicht sind festgelegt und bleiben. Keine neuen Grundideen vorschlagen, wenn er nicht danach fragt.
 - **Kein Schnickschnack:** Biom-Rezept aus `LEITFADEN.md`. Eine Wand, ein Boden, höchstens drei kleine Dinge. Deko im Hintergrund nur natürlich und pflanzlich (Pilze, Farne, Moos, Blüten), nie Rohre, Gänge, Löcher oder Bauwerke. Nichts, was wie ein zusätzlicher Rohstoff aussieht.
 - **Bienenstock bleibt Bienenstock:** Das Wabenmuster läuft durch jedes Biom, im selben Raster wie in der Mitte. Das Biom steckt in den Zellen, nicht statt der Zellen.
-- **Dezent bleiben:** „mehr als Biom“ heißt nicht lauter. Ruhige Wand, wenig Kontrast, die Deko Ton in Ton. Maß sind die bestätigten Ameisenräume (`innenA`).
+- **Dezent bleiben:** „mehr als Biom“ heißt nicht lauter. Ruhige Wand, wenig Kontrast, die Deko Ton in Ton. Maß sind die Ameisenräume in `ameisen.js` und die Bienenräume in `heimat.js`.
 - **Erst wenige Beispiele zeigen**, dann die ganze Reihe zeichnen.
 - Was für ein Volk verbessert wird, gilt auch für die anderen Völker.
 - Passt zur Art und ihrer Kraft. Biome wachsen ineinander, keine harte Kante.
