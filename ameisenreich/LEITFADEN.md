@@ -410,7 +410,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Etappe 1 im Spiel (24.12.):** Nestansicht nach Vorlage, Graben mit Schaufel und Raster, Bauen auf freier Fläche, Reviere nur für 11 kämpfende Arten mit Platz nach Größe, 5 Stufen in der Runde (Chitin ab Level 4) und bei Karten, Brutstätte und Futterlager, sichtbares Tragen und Stapeln. Futter draußen: Pilze, Nüsse, Ähren, Obst, Beeren, besiegte Gegner, Honigtau von Blattläusen.
 **Nest im Spiel ✔** ("Das Nest passt so"). **Schwierigkeit ✔:** Das Spiel wird immer schwerer, bleibt aber immer schaffbar. Level 27 und 30 bleiben schwer.
-**Bedienung (Auftrag):** Alles über klare Symbole wie bei der Schaufel, übersichtlich verteilt und einfach zu verstehen. Erst Skizzen, dann bauen. Skizzen vom 24.12. in `vorlagen/bedienung/`, Aufteilung A oder B ○, Symbole ○, Ja steht aus.
+**Bedienung (Auftrag):** Alles über klare Symbole wie bei der Schaufel, übersichtlich verteilt und einfach zu verstehen. Erst Skizzen, dann bauen. Skizzen vom 24.12. in `vorlagen/bedienung/`, **Aufteilung A ✔** (Knöpfe links und rechts bei den Daumen, Mitte frei). Erste Symbole abgelehnt ("mit besseren Symbolen"), neue Symbole ○.
 **Zahlen im Spiel ○ (von mir gesetzt, beim Testen anpassbar):** 3 Futter je Block, 4 Plätze und 3 Eier je Brutblock, 40 Futter je Lagerblock, 24 % je Stufe, Chitin 6/12/20/32, kleinstes Revier 4/6/6/8 Blöcke, drei Wachposten je Art.
 **Noch nicht im Spiel:** Level 32 bis 50, Zähmen, Zucht, Kreuzung, Mutationen, Blütenduft, Erbgut, neue Lobby, fünf weitere Modi, Bienen, Spinnen.
 | Wann | Entscheidung | Gilt seitdem |

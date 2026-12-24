@@ -1,8 +1,9 @@
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
-const b=await chromium.launch(),only=(process.argv[2]||'A1,A2,A3,A4,A5,A6,B1,S').split(',');
-const one=async k=>{const p=await b.newPage({viewport:{width:844,height:k==='S'?545:390},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',k,e.message));await p.goto('file:///home/user/CUDI/ameisenreich/index.html');await p.waitForTimeout(700);
+import fs from 'fs';
+const b=await chromium.launch(),only=(process.argv[2]||'A1,A2,A3,A4,A5,A6,A7,A8,S').split(',');
+const one=async k=>{const p=await b.newPage({viewport:{width:844,height:k==='S'?610:390},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',k,e.message));await p.goto('file:///home/user/CUDI/ameisenreich/index.html');await p.waitForTimeout(700);
 await p.evaluate(k=>{for(const k in NATUR)cards.c[k]=20;cards.rang=5;$('menu').hidden=true;newGame({mode:'story',level:9,species:'lasius',queen:'fertile',deck:['lasius','flavus','rufa','campo','tetra'],seed:5});speed=1;setView(k==='A6'?'surface':'under');const c=G.colonies[0],q=c.chambers[0],N=c.nest;const cut=(a,b)=>{for(let y=q.gy;y<q.gy+2;y++)for(let x=q.gx+a;x<q.gx+b;x++)N.t[nIdx(x,y)]=0;};cut(2,7);cut(-5,0);N.ver++;for(let y=q.gy;y<q.gy+2;y++){for(let x=q.gx+3;x<q.gx+7;x++)if(revBau(c,nIdx(x,y),'rufa',true))N.fit[nIdx(x,y)]=1;if(k!=='A3')for(let x=q.gx-5;x<q.gx-1;x++)if(revBau(c,nIdx(x,y),'brut',true))N.fit[nIdx(x,y)]=1;}c.rev.mv++;c.rev.lv.rufa=2;c.food=90;c.rev.qf=45;c.mat.chit=12;rvTiles(c,'rufa').forEach(i=>revAnt(c,'rufa',i));AR.step(200);
 if(k==='A2'){for(let x=q.gx-3;x<q.gx+1;x++)revMark(c,nIdx(x,q.gy+4),1);for(let x=q.gx+1;x<q.gx+4;x++)revMark(c,nIdx(x,q.gy+3),1);}
-rtool={k:k==='A2'?'dig':k==='A3'?'bau':'none',z:'brut'};ncam.ts=44;ncam.x=q.gx+1;ncam.y=k==='A4'||k==='A5'?q.gy+3.4:q.gy+1.5;if(k==='A6'){cam.z=1.3;cam.x=c.x-325;cam.y=c.y-160;}},k);
-await p.addScriptTag({path:new URL('./bedienung.js',import.meta.url).pathname});await p.evaluate(k=>k==='S'?symbole():skizze(k),k);await p.waitForTimeout(1200);await p.screenshot({path:k+'.png'});await p.close();};
+rtool={k:k==='A2'?'dig':k==='A3'?'bau':'none',z:'brut'};ncam.ts=44;ncam.x=q.gx+1;ncam.y='A4A5A7A8'.includes(k)?q.gy+3.4:q.gy+1.5;if(k==='A6'){cam.z=1.3;cam.x=c.x-325;cam.y=c.y-160;}},k);
+await p.addScriptTag({content:'(()=>{'+fs.readFileSync(new URL('./bedienung-symbole.js',import.meta.url),'utf8')+fs.readFileSync(new URL('./bedienung.js',import.meta.url),'utf8')+'})()'});await p.evaluate(k=>k==='S'?symbole():skizze(k),k);await p.waitForTimeout(1200);await p.screenshot({path:k+'.png'});await p.close();};
 for(let i=0;i<only.length;i+=4)await Promise.all(only.slice(i,i+4).map(one));await b.close();
