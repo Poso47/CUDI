@@ -186,7 +186,14 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 - Höchstens Level 50 ✔, heute 31 gebaut, 7 Welten. Aufstieg nur über die Geschichte ✔. Geschichte, Kampagne und Story sind dasselbe ✔.
 - Hauptkarten, die man zum Weiterkommen braucht, kommen nie aus Glück ✔.
 
+**Königin** ✔ (25.12.)
+- Sieht heute zu langweilig aus und wird neu gestaltet. Sie wird im Laufe des Spiels verbessert, abhängig vom **ganzen Nest**. Erst Skizzen.
+
+**Insektenbuch** ✔ (25.12.)
+- Belohnung je volle Familie: einmalig wenig Nektar und ein goldener Rahmen für alle fünf Karten, keine stärkeren Werte. Menge ○.
+
 **Laden**
+- **Komplett neu ausarbeiten ✔ (25.12.):** stark auf Vermarktung ausgelegt, viel mit Farben spielen, Gestaltung darf übertreiben, alles soll hochwertiger aussehen und heißen. Kaufen darf stärker machen („pay2win“) ✔. Nektar nicht ständig verschenken ✔. Von mir gesetzt ○: Chancen und Preise bleiben immer ehrlich sichtbar, keine falschen Rabatte oder Uhren.
 - Eigenes Fenster nur für den Laden ✔. 5 Wabenpakete ✔ mit 3, 10, 30, 80, 200 Karten für 60, 180, 480, 1120, 2400 Nektar ○. Dieselbe Karte kann mehrfach kommen ✔.
 - Nektar gibt es nicht nebenbei: erst wenn **alle** Tagesaufgaben erledigt sind, bei einem neuen Rang oder als Kauf ✔.
 
@@ -395,7 +402,7 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 Nichts davon ist festgelegt. Vor der Verwendung fragen.
 - Welche Tiere die Harzstellen bewachen. Sechs Möglichkeiten stehen in `abWaechter` (`L6_Waechter`), Vorschlag: gemischt, am Anfang leicht, später stärker.
 - Fünf Spielmodi: zu zweit oder zu dritt, welcher zuerst, ab welchem Level.
-- Neue Lobby und Menüs: elf Skizzen in `vorlagen/lobby/` (23.12., am 25.12. noch einmal gezeigt), Antwort steht aus.
+- Neue Lobby und Menüs: von den elf Skizzen in `vorlagen/lobby/` ist **nur Bild 3 bestätigt ✔** (das Nest ist das Menü). Alle anderen neu ausarbeiten (25.12.).
 - Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
 - Im fremden Nest müssen auch Bienen laufen statt fliegen.
 - Zweites Volk im selben Konto, Nektar gemeinsam.
@@ -416,7 +423,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Aussehen von Futter und Chitin ✔ („Beides von der 6“, eingebaut und bestätigt am 24.12.):** Futter ist im Lager eine goldene Masse, die vom Boden hochsteigt: Die Höhe zeigt, wie voll das Lager ist. Darin höchstens zwei gedeckte Nebenfarben nach dem, was gefunden wurde. Getragen wird es als einfarbiger Klumpen je Fundart. Chitin sind braune Käferflügel, im Lager als kleiner Stapel links. Gilt auch bei der Königin, für Beute, Funde und Symbole. Skizze: `vorlagen/bedienung/futter_chitin_6.jpg`.
 
-**Ablauf beim Zähmen ✔ (24.12., vom Nutzer aus den fünf Wegen kombiniert):** Wilde Tiere tauchen **zufällig** auf → bis zu einem Punkt **schwächen** (grüner Bereich) → **Freundschaft** mit Lieblingsfutter → mit der **Duftspur zum Nest** führen → Karte, Revier bauen, Einzug, Insektenbuch. Je stärker und seltener, desto mehr Lieblingsfutter und desto schwerer insgesamt. Bild: `vorlagen/zaehmen/Ablauf.jpg` ✔. Tiere tauchen **überall auf der Karte** auf, nicht nur beim Nest, und sind nicht leicht zu bekommen ✔. Die Duftspur kostet **Blütenduft**, eine Blüte reicht nur ein begrenztes Stück: weit weg heißt mehr Blüten ✔. **Ab Level 20** ✔. Zahlen ○: Häufigkeit 78/17/4/1 von 100, Futter 3/6/10/16 Klumpen, große Tiere 2 mehr, Duftspur 20/15/11/8 Sekunden, Räuber 0/1/2/3, eine Blüte reicht 260 Schritte, nach 60 Sekunden Kampf flieht das Tier. **Eingebaut am 24.12.** in `01b-zahm.js` (die 50 Arten), `04h-zahm.js` (Ablauf), `07h-zahm-ui.js` (Bedienung). **Einzug ✔:** nur Futter, bei stärkeren und selteneren dazu Chitin, nie Blütenduft (eingebaut am 25.12., Mengen ○: gewöhnlich 0, selten 2, episch 4, legendär 7, große Tiere 1 mehr, riesige 3 mehr). **Fähigkeiten ✔:** Jede der 50 Arten bekommt eine eigene, je seltener, desto besser. Heute hat noch jede Familie nur eine gemeinsame. Liste mit Bildern in `vorlagen/faehigkeiten/`, Daten in `tools/entwurf-v16/kraefte50.mjs`, sein Ja steht aus ○. Danach bauen.
+**Ablauf beim Zähmen ✔ (24.12., vom Nutzer aus den fünf Wegen kombiniert):** Wilde Tiere tauchen **zufällig** auf → bis zu einem Punkt **schwächen** (grüner Bereich) → **Freundschaft** mit Lieblingsfutter → mit der **Duftspur zum Nest** führen → Karte, Revier bauen, Einzug, Insektenbuch. Je stärker und seltener, desto mehr Lieblingsfutter und desto schwerer insgesamt. Bild: `vorlagen/zaehmen/Ablauf.jpg` ✔. Tiere tauchen **überall auf der Karte** auf, nicht nur beim Nest, und sind nicht leicht zu bekommen ✔. Die Duftspur kostet **Blütenduft**, eine Blüte reicht nur ein begrenztes Stück: weit weg heißt mehr Blüten ✔. **Ab Level 20** ✔. Zahlen ○: Häufigkeit 78/17/4/1 von 100, Futter 3/6/10/16 Klumpen, große Tiere 2 mehr, Duftspur 20/15/11/8 Sekunden, Räuber 0/1/2/3, eine Blüte reicht 260 Schritte, nach 60 Sekunden Kampf flieht das Tier. **Eingebaut am 24.12.** in `01b-zahm.js` (die 50 Arten), `04h-zahm.js` (Ablauf), `07h-zahm-ui.js` (Bedienung). **Einzug ✔:** nur Futter, bei stärkeren und selteneren dazu Chitin, nie Blütenduft (eingebaut am 25.12., Mengen ○: gewöhnlich 0, selten 2, episch 4, legendär 7, große Tiere 1 mehr, riesige 3 mehr). **Fähigkeiten ✔:** Jede der 50 Arten bekommt eine eigene, je seltener, desto besser. Heute hat noch jede Familie nur eine gemeinsame. Liste mit Bildern in `vorlagen/faehigkeiten/`, Daten in `tools/entwurf-v16/kraefte50.mjs`, **bestätigt ✔** („Die Fähigkeiten sind super“, 25.12.).
 
 **Unbekannte Larven ✔ (24.12.):** Man findet sie, zieht sie groß und sieht erst nach dem Auswachsen, was es ist. In vier Seltenheiten wie alles andere. Bild: `vorlagen/zaehmen/Larven.jpg` ✔. Draußen überall auf der Karte oder beim Graben, nicht einfach zu bekommen, die Seltenheit ist sichtbar, die Art nicht, die Puppe zeigt nur den Schatten. **Heraus kommen kann alles: jede Ameise und jedes zähmbare Insekt** der Seltenheit ✔. **Ab Level 25** ✔. Zahlen ○: Futter 20/40/75/120, Wachstum 1/1/2/3 Level, Larve bleibt zwischen den Leveln erhalten, höchstens drei zugleich. **Eingebaut am 24.12.**, Skizzencode: `tools/entwurf-v16/zaehmen2.js`.
 
@@ -443,6 +450,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 24.12. | Futter als goldene Masse, Chitin als Käferflügel (Skizze 6) | Rohstoffe |
 | 24.12. | Zähmen ab 20, Larven ab 25, Tiere überall auf der Karte, Blüte wirkt begrenzt | Zähmen, Larven |
 | 24.12. | 50 eigene Fähigkeiten, je seltener, desto besser. Einzug kostet Futter, bei starken und seltenen auch Chitin | Zähmen |
+| 25.12. | 50 Fähigkeiten bestätigt. Von der Lobby nur Bild 3. Königin neu und wächst mit dem Nest. Laden komplett neu, edel, darf stärker machen. Insektenbuch mit wenig Nektar | Karten, Laden, Königin |
 | 24.12. | Verteidigerinnen, 4 bis 10 Plätze, Duell mit 5 oder 10 Karten bestätigt, dazu eigenes Duell-Deck | Karten, Duell |
 
 **Nie wieder als Vorlage nehmen:** Reviere aus der Farbfüllung (`z_Reviere_1`, `z_Reviere_2`), die Biome in `1_Nest`, `2_Biome`, `3_Biome`, Landschaften mit Himmel (`x_Biome`), die sechs Bienennester (`W_Bienennest_Auswahl`) und die Bilder B1 bis B11.
