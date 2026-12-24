@@ -51,6 +51,8 @@ Alles Essbare eines Volkes sieht gleich aus. Alles Getragene wird im Nest sichtb
 | Puppe | Kokon | Zelle mit Deckel |
 | Schlüpfen | aus dem Kokon | aus der Zelle |
 
+Bei den Bienen liegt alles **in** der Zelle, nie obendrauf: Zellen haben Rand, Wände und Boden, der Inhalt liegt unten drin. Bienen stecken zum Füllen und Füttern den Kopf hinein, die Königin den Hinterleib.
+
 **Eier, Larven und Puppen gibt es nur bei der Königin und in gebauten Brutstätten.** In den Biomen der Kämpferinnen liegt nie Brut, auch nichts Kleines, Helles, das wie ein Ei aussieht. Das gilt für jedes Volk.
 
 ### Ablauf einer Runde ✔
