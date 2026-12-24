@@ -416,7 +416,7 @@ function render(){
     for (const a of vis){
       if (a.carry){
         const s = a.type === 'soldier' ? 1.3 : 1, fx = a.x+Math.cos(a.a)*6.8*s, fy = a.y+Math.sin(a.a)*6.8*s;
-        if (a.c.rev){ sorte('food',fx,fy,2.7); continue; }
+        if (a.c.rev){ klumpen([[a.ck || 'crumb',fx,fy,a.no || 0]],2.9); continue; }
         const pc = CARRY_SPR[a.ck || 'sugar'];
         if (pc && IMG.atlas){ atl(ctx, pc, fx, fy, 6.5*s, a.a); continue; }
         const col = a.ck ? (FOOD[a.ck]||FOOD.crumb).c : '#f4efe4';

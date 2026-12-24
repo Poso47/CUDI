@@ -36,7 +36,7 @@ Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere
 Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und aussehen, ihr Zweck bleibt gleich. In einer Runde sind höchstens drei zu sehen.
 | Rohstoff | Wofür | Woher | Ab Level |
 |---|---|---|---|
-| Futter (orange Kugel) | bauen, brüten, Königin und Larven füttern | Pilze, Obst, essbare Pflanzen, besiegte Gegner | 1 |
+| Futter (Klumpen, je Fundart eine Farbe; im Lager ein bunter Haufen) | bauen, brüten, Königin und Larven füttern | Pilze, Obst, essbare Pflanzen, besiegte Gegner | 1 |
 | Chitin (blauer Panzer) | verbessern und aufrüsten | besiegte Insekten | 4 ○ |
 | Blütenduft (rosa Blüte) | anlocken und zähmen | seltene Blüten draußen | 10 ○ |
 | Erbgut (grüne Kapsel, 4 Seltenheiten) | züchten, später kreuzen | besiegte Gegner | 18 ○ |
@@ -44,7 +44,7 @@ Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und 
 
 | Platz | Ameise | Biene | Spinne |
 |---|---|---|---|
-| Futter | Futter (orange Kugel) | **Honig** (goldene Zelle, getragen als goldene Kugel), gesammelt an Blüten | offen |
+| Futter | Futter (Klumpen, je Fundart eine Farbe; im Lager ein bunter Haufen) | **Honig** (goldene Zelle, getragen als goldene Kugel), gesammelt an Blüten | offen |
 | Chitin | Chitin (blauer Panzer) aus besiegten Insekten | **Propolis** (rotbrauner Klumpen) von bewachten Harzstellen draußen: erst die Wächter besiegen, dann holen Arbeiterinnen das Harz ✔ | offen |
 
 Alles Essbare eines Volkes sieht gleich aus. Alles Getragene wird im Nest sichtbar gelagert: bei Ameisen als Haufen, bei Bienen füllt sich Zelle für Zelle.
@@ -410,7 +410,9 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Etappe 1 im Spiel (24.12.):** Nestansicht nach Vorlage, Graben mit Schaufel und Raster, Bauen auf freier Fläche, Reviere nur für 11 kämpfende Arten mit Platz nach Größe, 5 Stufen in der Runde (Chitin ab Level 4) und bei Karten, Brutstätte und Futterlager, sichtbares Tragen und Stapeln. Futter draußen: Pilze, Nüsse, Ähren, Obst, Beeren, besiegte Gegner, Honigtau von Blattläusen.
 **Nest im Spiel ✔** ("Das Nest passt so"). **Schwierigkeit ✔:** Das Spiel wird immer schwerer, bleibt aber immer schaffbar. Level 27 und 30 bleiben schwer.
-**Bedienung (Auftrag):** Alles über klare Symbole wie bei der Schaufel, übersichtlich verteilt und einfach zu verstehen. Erst Skizzen, dann bauen. Skizzen vom 24.12. in `vorlagen/bedienung/`, **Aufteilung A ✔** (Knöpfe links und rechts bei den Daumen, Mitte frei). Erste Symbole abgelehnt ("mit besseren Symbolen"), neue Symbole ○. **Futter ist keine Kugel mehr (abgelehnt):** 5 Vorschläge als Skizze, dazu 5 Motive für jedes andere Symbol, Wahl steht aus. Nicht als Tropfen zeichnen, der gehört zu Nektar.
+**Bedienung (Auftrag):** Alles über klare Symbole wie bei der Schaufel, übersichtlich verteilt und einfach zu verstehen. Erst Skizzen, dann bauen. Skizzen vom 24.12. in `vorlagen/bedienung/`, **Aufteilung A ✔** (Knöpfe links und rechts bei den Daumen, Mitte frei). Erste Symbole abgelehnt ("mit besseren Symbolen"), neue Symbole ○. **Futter ist eine bunte Paste ✔** (keine Kugel, egal was gefressen wurde, getragen wird ein **einfarbiger Klumpen**, jede Futterart hat ihre eigene feste Farbe, im Lager stapeln sich die Klumpen zu einem **bunten Haufen**). Bleibt eine einzige Ressource. **Symbole ✔:** aus den 5 Motiven je Symbol wählt Claude das jeweils klarste und baut es ein. Nicht als Tropfen zeichnen, der gehört zu Nektar.
+
+**Bedienung, eingebaut am 24.12.:** Kopfleiste mit Symbolen (Futter, Chitin, Volk, Königin, nächster Angriff, Pause, Tempo, Menü). Unten links Ansicht wechseln, unten rechts nur die gerade nötigen Werkzeuge. Antippen von Königin, Revier, Lager oder Brutstätte öffnet unten ein Feld mit Symbolen, das Nest bleibt sichtbar und das Spiel läuft weiter. Texte stehen nur hinter „Info“. Symbole kommen aus `tools/symbole-bauen.mjs`, Test: `tools/bedien-test.mjs`. Futterfarben: `KLUMP` in `06b-nestbild.js`.
 **Zahlen im Spiel ○ (von mir gesetzt, beim Testen anpassbar):** 3 Futter je Block, 4 Plätze und 3 Eier je Brutblock, 40 Futter je Lagerblock, 24 % je Stufe, Chitin 6/12/20/32, kleinstes Revier 4/6/6/8 Blöcke, drei Wachposten je Art.
 **Noch nicht im Spiel:** Level 32 bis 50, Zähmen, Zucht, Kreuzung, Mutationen, Blütenduft, Erbgut, neue Lobby, fünf weitere Modi, Bienen, Spinnen.
 | Wann | Entscheidung | Gilt seitdem |

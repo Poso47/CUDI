@@ -1,0 +1,32 @@
+// Bedienung im Nest mit echten Fingertipps: jeder Knopf muss das Richtige auslösen. Aufruf: node tools/bedien-test.mjs [Breite Höhe]
+import { createRequire } from 'module'; import path from 'path'; import { fileURLToPath } from 'url';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const W = +process.argv[2] || 844, H = +process.argv[3] || 390, b = await chromium.launch();
+const p = await (await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true})).newPage(); p.setDefaultTimeout(6000);
+let ok = 0, bad = 0; const ist = (n,v) => { v ? ok++ : (bad++, console.log('FEHLER',n)); };
+p.on('pageerror', e => ist('Skript: '+e.message,false));
+await p.goto('file://'+path.join(path.dirname(fileURLToPath(import.meta.url)),'../index.html')); await p.waitForTimeout(700);
+await p.evaluate(() => { for (const k in NATUR) cards.c[k] = 900; cards.rang = 99; $('menu').hidden = true; closeModal(); rtool = {k:'none'}; rpan = null;
+  newGame({mode:'story',level:9,species:'lasius',queen:'fertile',deck:['lasius','flavus','rufa','campo','tetra'],seed:5}); setSpeed(1); setView('under');
+  const c = G.colonies[0], q = c.chambers[0], N = c.nest, Z = [];
+  const A = (x0,x1,y0,y1,z) => { for (let y=y0;y<y1;y++) for (let x=x0;x<x1;x++){ N.t[nIdx(x,y)] = 0; if (z) Z.push([nIdx(x,y),z]); } };
+  A(q.gx+2,q.gx+6,q.gy,q.gy+2,'lager'); A(q.gx-6,q.gx-3,q.gy,q.gy+2,'brut'); A(q.gx-3,q.gx,q.gy,q.gy+2,'rufa'); A(q.gx,q.gx+3,q.gy+2,q.gy+4);
+  N.ver++; c.rev.mv++; for (const [i,z] of Z) if (revBau(c,i,z,true)) N.fit[i] = 1; N.ver++; c.rev.mv++; c.food = 300; c.rev.qf = 0; c.mat.chit = 40; AR.step(30); ncam.ts = 40; ncam.x = q.gx+1; ncam.y = q.gy+2; });
+await p.waitForTimeout(400);
+const ev = f => p.evaluate(f), tap = async s => { await p.locator(s).first().scrollIntoViewIfNeeded(); await p.waitForTimeout(80); await p.tap(s); await p.waitForTimeout(260); };
+const feld = async (dx,dy) => { const [x,y] = await p.evaluate(([dx,dy]) => { const c = G.colonies[0], q = c.chambers[0], L = nestLayout(), a = tileC(L,nIdx(q.gx+dx,q.gy+dy)), r = $('world').getBoundingClientRect(); return document.querySelector('.rot') ? [r.right-a.y,r.top+a.x] : [r.left+a.x,r.top+a.y]; },[dx,dy]); await p.touchscreen.tap(x,y); await p.waitForTimeout(320); };
+await feld(0,0); ist('Königin öffnet ihr Feld', await ev(() => rpan && rpan.k === 'queen' && !modal && !$('rpan').hidden)); ist('Spiel läuft weiter', await ev(async () => { const t = G.t; await new Promise(r => setTimeout(r,300)); return G.t > t; }));
+let n = await ev(() => legen(G.colonies[0],'rufa').q); await tap('[data-ra="one"][data-sp="rufa"]'); ist('Ei bestellen', await ev(() => legen(G.colonies[0],'rufa').q) === n+1);
+await tap('[data-ra="auto"][data-sp="lasius"]'); ist('Immer voll an', await ev(() => G.colonies[0].rev.auto.lasius)); await tap('[data-ra="auto"][data-sp="lasius"]'); ist('Immer voll aus', await ev(() => !G.colonies[0].rev.auto.lasius));
+await tap('[data-ra="info"]'); ist('Info der Königin', await ev(() => modal === 'rsheet' && $('rBody').children.length > 1)); await tap('#rsheet [data-close]'); ist('zurück im Feld', await ev(() => !modal && !$('rpan').hidden));
+await tap('[data-ra="open"][data-sp="lasius"]'); ist('Art öffnen', await ev(() => rpan.sp === 'lasius')); await tap('[data-ra="task"][data-k="graben"]'); ist('Aufgabe Graben', await ev(() => G.colonies[0].rev.task.lasius === 'graben')); await tap('#rpanX'); ist('Schließen', await ev(() => !rpan && $('rpan').hidden));
+await feld(-2,0); ist('Revier antippen', await ev(() => rpan && rpan.sp === 'rufa')); await tap('[data-ra="task"][data-k="wache"]'); ist('Aufgabe Wache', await ev(() => G.colonies[0].rev.task.rufa === 'wache'));
+await tap('[data-ra="auf"]'); ist('Aufwerten startet', await ev(() => !!G.colonies[0].rev.ups.rufa || stOf(G.colonies[0],'rufa') > 1)); await tap('[data-ra="draw"]'); ist('Vergrößern öffnet Bauen', await ev(() => rtool.k === 'bau' && rtool.z === 'rufa' && !rpan)); await tap('[data-rt="none"]');
+await feld(4,0); ist('Lager antippen', await ev(() => rpan && rpan.k === 'lager')); await tap('#rpanX'); await feld(-5,0); ist('Brutstätte antippen', await ev(() => rpan && rpan.k === 'brut')); await tap('#rpanX');
+await tap('[data-rt="dig"]'); ist('Graben an', await ev(() => rtool.k === 'dig')); await feld(3,2); ist('Block markiert', await ev(() => { const N = G.colonies[0].nest; return N.mk.includes(1) || N.dug > 0; }));
+await tap('[data-rt="fill"]'); ist('Zuschütten an', await ev(() => rtool.k === 'fill')); await tap('[data-rt="none"]'); await tap('[data-rt="bau"]'); await tap('[data-bz="campo"]'); ist('Revier wählen', await ev(() => rtool.z === 'campo')); await tap('[data-rt="none"]'); ist('Fertig', await ev(() => rtool.k === 'none' && $('bauwahl').hidden));
+await feld(0,0); await tap('[data-ra="move"]'); ist('Umziehen', await ev(() => rtool.k === 'queen')); await tap('[data-rt="none"]');
+await tap('#btnView'); ist('Nach oben', await ev(() => view !== 'under')); for (const t of ['trail','erase','flag']){ await tap(`[data-t="${t}"]`); ist(t+' an', await p.evaluate(t => tool === t,t)); await tap(`[data-t="${t}"]`); ist(t+' aus', await ev(() => tool === 'pan')); }
+await tap('#btnView'); ist('Ins Nest', await ev(() => view === 'under')); await tap('#rPause'); ist('Pause', await ev(() => speed === 0)); await tap('#rPause'); ist('Weiter', await ev(() => speed === 1)); await tap('#rTempo'); ist('Tempo 2', await ev(() => speed === 2)); await tap('#rTempo'); await tap('#rTempo'); ist('Tempo 1', await ev(() => speed === 1));
+await tap('#rMenu'); n = await ev(() => AUD.on); await tap('#mTon'); ist('Ton', await ev(() => AUD.on) !== n); await tap('#mTon'); await tap('#msheet [data-close]'); ist('Weiterspielen', await ev(() => !modal)); await tap('#rMenu'); await tap('#mHome'); ist('Hauptmenü', await ev(() => !$('menu').hidden || modal === 'menu'));
+ist('keine Fehler im Protokoll', await ev(() => DBG.errors.length === 0)); console.log(`Bedienung ${W}×${H}: ${ok} ok, ${bad} Fehler`); await b.close(); process.exit(bad ? 1 : 0);

@@ -335,7 +335,7 @@ const vorrat = c => { const l = zTiles(c,LAGER); return l.length ? l : queenTile
 const zuVorrat = c => flow(c,'vorrat',vorrat(c),c.rev.mv+'.'+c.chambers[0].gx+'.'+c.chambers[0].gy), zuFeld = (c,i) => flow(c,'f'+i,[i],0);
 const HAND = a => a.task === 'graben' || a.task === 'pflegen';
 function nimm(c,f){ c.food = Math.max(0,c.food-f); if (c.rev.qf > c.food) c.rev.qf = c.food; }
-function rein(c,f,q){ const v = c.food; c.food = Math.max(v, Math.min(revStore(c), v+f)); if (q || !zTiles(c,LAGER).length) c.rev.qf = Math.min(c.food, c.rev.qf+c.food-v); }
+function rein(c,f,q,art){ const v = c.food; if (art && f > 0){ const m = c.rev.mix = c.rev.mix || {crumb:20, leaf:20}; m[art] = (m[art] || 0)+f; let s = 0; for (const k in m) s += m[k]; if (s > 160) for (const k in m) if ((m[k] *= 120/s) < 1) delete m[k]; } c.food = Math.max(v, Math.min(revStore(c), v+f)); if (q || !zTiles(c,LAGER).length) c.rev.qf = Math.min(c.food, c.rev.qf+c.food-v); }
 function beute(c,i,f,ch){   // liegt im Gang, bis eine Arbeiterin es wegträgt
   const D = c.rev.drop, d = D.find(d => d.i === i && !d.a); if (d){ d.f += f; d.ch += ch; } else D.push({i, f, ch, t:G.t, a:null}); }
 const bauJobs = c => { const N = c.nest, l = []; for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i] && frei(c,i)) l.push(i); return l; };
@@ -353,7 +353,7 @@ function tragen(a,k,dt){
   const c = a.c, R = c.rev, N = c.nest, J = a.job, weg = () => { dropBrood(c,a); };
   if (J.k === 'beute'){
     if (!J.p){ const r = go(a,zuFeld(c,J.d.i),k); if (r === null) return weg(); if (r){ J.p = 1; J.amt = J.d.f; J.ch = J.d.ch; a.load = J.ch >= 1 ? 'chit' : 'food'; R.drop.splice(R.drop.indexOf(J.d),1); J.d = null; } return; }
-    const r = go(a,zuVorrat(c),k); if (r === null) return weg(); if (r){ rein(c,J.amt); c.mat.chit += J.ch; a.load = null; a.job = null; } return;
+    const r = go(a,zuVorrat(c),k); if (r === null) return weg(); if (r){ rein(c,J.amt,0,'carcass'); c.mat.chit += J.ch; a.load = null; a.job = null; } return;
   }
   if (!J.p){   // im Vorrat aufnehmen
     const r = go(a,zuVorrat(c),k); if (r === null) return weg(); if (!r) return;
@@ -384,7 +384,7 @@ function digJobs(c){ const N = c.nest, k = N.ver+'|'+c.rev.mv+''; if (c.dj && c.
 function dug(c,i){
   const N = c.nest, v = N.t[i], f = N.it[i]; N.t[i] = 0; N.mk[i] = 0; N.it[i] = 0; delete N.pr[i]; N.ver++; N.dug++; N.last = i;
   if (f === 1){ c.mat.chit += 4; toast('Chitinstück ausgegraben: +4 Chitin','good'); }
-  if (f === 2){ rein(c,20); toast('Samenvorrat ausgegraben: +20 Futter','good'); }
+  if (f === 2){ rein(c,20,0,'leaf'); toast('Samenvorrat ausgegraben: +20 Futter','good'); }
   if (rnd() < .4) sfx('click', .1); return TILE_SOIL[v];
 }
 function revInside(a,k,dt){
@@ -402,7 +402,7 @@ function revInside(a,k,dt){
   if (a.load === 'soil'){ if (go(a, flow(c,'ent',[ENT0()]), k)){ a.load = null; N.hug = (N.hug || 0)+1; } return; }
   if (a.task === 'sammeln' || a.task === 'spaehen'){
     if (a.carry){ if (a.zq === undefined) a.zq = R.qf < BAU.qf || !zTiles(c,LAGER).length; const r = go(a, a.zq ? qMap(c) : zuVorrat(c), k); if (r){   // Futter zuerst an die Königin, was übrig ist ins Lager
-        const amt = a.carry*(a.ck === 'leaf' && F.fx.leaf ? F.fx.leaf : a.ck === 'aphid' && isQ(c,'scent') ? 1.5 : 1); if (a.ck === 'aphid') R.honig = (R.honig || 0)+amt; rein(c,amt,a.zq); if (a.zq) R.fed = G.t; a.zq = undefined; c.st.gathered += amt; a.carry = 0; a.ck = null; } return; }
+        const amt = a.carry*(a.ck === 'leaf' && F.fx.leaf ? F.fx.leaf : a.ck === 'aphid' && isQ(c,'scent') ? 1.5 : 1); if (a.ck === 'aphid') R.honig = (R.honig || 0)+amt; rein(c,amt,a.zq,a.ck); if (a.zq) R.fed = G.t; a.zq = undefined; c.st.gathered += amt; a.carry = 0; a.ck = null; } return; }
     if (heatOn() && !F.fx.heat && (a.inn.i !== ENT0() || a.inn.t < 1)) return amble(a,[],k,c);
     if (go(a, flow(c,'ent',[ENT0()]), k) && (!heatOn() || F.fx.heat)) leave(a); return;
   }
@@ -458,7 +458,7 @@ function invHit(c,a,u,dmg){
 }
 function invDead(c,u,a){
   const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = I ? I.chit : 10;
-  if (u.inn && c.nest.t[u.inn.i] === 0) beute(c,u.inn.i,food,ch); else { rein(c,food); c.mat.chit += ch; }
+  if (u.inn && c.nest.t[u.inn.i] === 0) beute(c,u.inn.i,food,ch); else { rein(c,food,0,'carcass'); c.mat.chit += ch; }
   if (u.k === 'spider'){ G.spiderKills++; toast('Die Wolfsspinne ist besiegt!','good'); sfx('thud',.7); }
 }
 function invStep(c,u,dt){
@@ -484,8 +484,8 @@ function invStep(c,u,dt){
 // ---------- Volk ----------
 function revColony(c,dt){
   const g = G, R = c.rev, n = c.n; for (const k in n) n[k] = 0; for (const a of c.ants) n[a.type]++;
-  nimm(c, c.ants.length*REV.upkeep*(g.S.winter ? 2.5 : 1)*dt); rein(c, dt*c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.aphid || 0), 0));
-  for (const d of R.drop.slice()) if (!d.a && g.t-d.t > 60){ R.drop.splice(R.drop.indexOf(d),1); rein(c,d.f); c.mat.chit += d.ch; }   // niemand da, der trägt: die Sammlerinnen nehmen es im Vorbeigehen mit
+  nimm(c, c.ants.length*REV.upkeep*(g.S.winter ? 2.5 : 1)*dt); rein(c, dt*c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.aphid || 0), 0), 0, 'aphid');
+  for (const d of R.drop.slice()) if (!d.a && g.t-d.t > 60){ R.drop.splice(R.drop.indexOf(d),1); rein(c,d.f,0,'carcass'); c.mat.chit += d.ch; }   // niemand da, der trägt: die Sammlerinnen nehmen es im Vorbeigehen mit
   if (g.steps%300 === 0 && !g.demo && g.t-(R.handT || -99) > 60 && (digJobs(c).s.length || bauJobs(c).length || Object.keys(R.ups).length) && !c.ants.some(HAND)){ R.handT = g.t; toast('Keine Arbeiterin frei. Stelle eine Art auf „Graben“ oder „Pflegen“.','rain'); }
   // Königin legt Eier, solange Futter und Platz da sind
   if (g.steps%30 === 0) for (const sp of R.deck) if (R.auto[sp] && !R.q.includes(sp) && rvReady(c,sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp)) R.q.push(sp);
@@ -549,7 +549,7 @@ function revGoal(g,c,goal){
   return null;
 }
 // ---------- Speichern ----------
-const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wave:R.wave, waveOk:R.waveOk, waveOn:!!R.waveOn, warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, escT:R.escT, beetT:R.beetT, hot:!!R.hot,
+const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wave:R.wave, waveOk:R.waveOk, waveOn:!!R.waveOn, warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, mix:R.mix, honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, escT:R.escT, beetT:R.beetT, hot:!!R.hot,
   qf:r1(R.qf), lv:R.lv, ups:Object.fromEntries(Object.entries(R.ups).map(([k,u]) => [k,{n:u.n, weg:u.da, da:u.da}])), hug:c.nest.hug || 0, drop:[...R.drop.map(d => [d.i,r1(d.f),r1(d.ch)]), ...S.filter(a => a.job && a.inn && (a.load === 'food' || (a.job.k === 'beute' && a.job.p))).map(a => [a.inn.i, r1(a.job.amt || 0), r1(a.job.ch || 0)])],
   fit:String.fromCharCode(...c.nest.fit.map(v => 48+v)), rv:String.fromCharCode(...c.nest.rv.map(v => 48+v)), brood:R.brood.map(b => [R.deck.indexOf(b.sp), Math.round(b.t*1000)/1000, b.home?1:0, b.i]),
   inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2])}; };
@@ -557,7 +557,7 @@ function unpackRev(c,s){
   c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],car:null})), mv:1, maxDeep:0};
   const N = c.nest, R = c.rev, u8 = t => Uint8Array.from(t, ch => ch.charCodeAt(0)-48); for (const k of ['rv','a','fit','hug']) delete R[k];
   N.rv = u8(s.rv); N.pr = {}; N.hug = s.hug ?? N.dug; c.fl = c.rvc = c.dj = c.hof = null;
-  R.lv = s.lv || {}; R.ups = s.ups || {}; R.drop = (s.drop || []).map(d => ({i:d[0], f:d[1], ch:d[2], t:G ? G.t : 0, a:null})); R.qf = s.qf ?? c.food;
+  R.mix = s.mix; R.lv = s.lv || {}; R.ups = s.ups || {}; R.drop = (s.drop || []).map(d => ({i:d[0], f:d[1], ch:d[2], t:G ? G.t : 0, a:null})); R.qf = s.qf ?? c.food;
   if (s.fit) N.fit = u8(s.fit); else {   // Stand von vor dem neuen Nest: Reviere der Kämpferinnen und das Lager bleiben fertig stehen, die übrigen Räume werden freie Fläche
     N.fit = new Uint8Array(NW*NH); for (let i=0;i<N.rv.length;i++) if (N.rv[i]){ if (!isR(s.deck[N.rv[i]-1])) N.rv[i] = 0; else if (N.t[i] === 0) N.fit[i] = 1; else N.rv[i] = 0; }
     c.chambers.forEach((ch,k) => { if (k && ch && ch.type === 'store' && ch.gx !== undefined) for (let y=ch.gy;y<ch.gy+2;y++) for (let x=ch.gx;x<ch.gx+2;x++){ N.rv[nIdx(x,y)] = LAGER; N.fit[nIdx(x,y)] = 1; } }); c.chambers = c.chambers.slice(0,1); c.digSlot = -1; if (c.mat) c.mat.soil = 0;

@@ -1,0 +1,3 @@
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';import fs from 'fs';
+const b=await chromium.launch();
+await Promise.all([[1,'1. Marmoriert'],[2,'2. Mit Stückchen'],[3,'3. Bunte Klumpen']].map(async([a,n])=>{const p=await b.newPage({viewport:{width:1000,height:340},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file:///home/user/CUDI/ameisenreich/index.html');await p.waitForTimeout(600);await p.addScriptTag({content:'(()=>{'+fs.readFileSync(new URL('./futter-paste.js',import.meta.url),'utf8')+'})()'});await p.evaluate(([a,n])=>paste(a,n),[a,n]);await p.waitForTimeout(900);await p.screenshot({path:`p${a}.png`,clip:{x:0,y:42,width:1000,height:298}});await p.close();}));await b.close();

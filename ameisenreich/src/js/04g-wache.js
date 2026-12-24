@@ -121,14 +121,6 @@ function trStep(c,dt){
 }
 
 // ---------- Königin: Zeile einer Verteidigerin, ohne Revier ----------
-function wCardRow(c,sp){
-  const R = c.rev, max = wMax(sp), n = rvPop(c,sp), q = R.q.filter(x => x === sp).length+rvBrood(c,sp);
-  return `<div class="up rcard" style="border-color:${RAR[NATUR[sp].r].c}"><div class="rtop"><img src="${antPic(sp)}" alt=""><div><h3>${SPECIES[sp].n}</h3>${rarTag(sp)}<p>Verteidigerin · ${taskTxt(sp)}</p></div></div>
-    <p class="rst">${n} von ${max} ${max > 1 ? 'Tieren' : 'Tier'}${q ? ' · '+q+' in der Brut' : ''} · braucht kein Revier</p>
-    <div class="rbtn"><button data-ra="one" data-sp="${sp}" ${n+q >= max ? 'disabled' : ''}>1 Ei · ${broodCost(sp)} Futter</button><button data-ra="auto" data-sp="${sp}" class="${R.auto[sp] ? 'on' : ''}">Nachlegen: ${R.auto[sp] ? 'an' : 'aus'}</button></div>
-    ${rsheet.k === 'queen' ? `<div class="rbtn"><button class="lite" data-ra="open" data-sp="${sp}">Fähigkeit</button></div>` : ''}</div>`;
-}
-
 // ---------- Zeichnen ----------
 // Körper der fünf, gemalt mit den Pinseln von pixelAnt: e = Ellipse, l = Linie, T = Farbtöne. bein = Beinfarbe, weit = Spannweite, dick = kräftige Beine
 const WBAU = {

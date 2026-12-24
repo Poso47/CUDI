@@ -200,3 +200,9 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Gelernt:** Die Zeichnungen aus `entwurf-v16` überschrieben `SPECIES`, dadurch blieben Verteidigerinnen im Nest. Sie bekommen jetzt eine Kopie, der Rauchtest prüft das.
 **Balance:** Bot, je 1 bis 3 Läufe. Schwer sind Level 27 und 30 (je 1 von 3 gewonnen).
 **Nächster Schritt:** Rückmeldung zum Nest, dann Etappe 3.
+
+## Neue Bedienung und Futterklumpen
+**Auftrag:** Aufteilung A mit besseren Symbolen, Futter als einfarbige Klumpen je Fundart, im Lager ein bunter Haufen.
+**Ergebnis:** `07d-revier-ui.js` (Leiste, Feld unten, Info), `06c-symbole.js` (erzeugt), `06b-nestbild.js` (Klumpen), `tools/bedien-test.mjs` (38 Prüfungen).
+**Gelernt:** Der Tipp, der ein Feld öffnet, darf darin nichts auslösen. Duelltests brauchen je einen eigenen Server.
+**Nächster Schritt:** Etappe 3 (Level bis 50, Zähmen).

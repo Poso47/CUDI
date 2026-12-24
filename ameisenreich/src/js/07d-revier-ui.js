@@ -1,5 +1,5 @@
 // ---------- Revier-Spiel: Nest zeichnen, Bedienung über die Welt, Karten und Deck ----------
-let rtool = {k:'dig'}, rdrag = null, rsheet = null;
+let rtool = {k:'dig'}, rdrag = null, rsheet = null, rpan = null, rhalt = false, rdown = false;   // rpan = Feld unten beim Antippen, rsheet = Info-Seite
 const revOn = () => G && !G.demo && G.colonies[0].rev;
 const ANTPIC = {};
 function antPic(sp, st = cardLv(sp) || 1){   // kleines Bild der Art für Karten, in ihrer Stufe
@@ -19,11 +19,11 @@ function revRender(c,L,tt){
   rasterZeigen(c,L,tt);
   // Vorräte als Stapel: Futter im Lager und bei der Königin, Chitin daneben
   const q0 = c.chambers[0], qx = ox+(q0.gx+1)*ts, qb = oy+(q0.gy+2)*ts-ts*.16, lag = zTiles(c,LAGER), rest = Math.max(0,c.food-R.qf), ln = lag.filter(i => tileC(L,i).y).sort((a,b) => b-a);
-  let kug = Math.ceil(rest/4); for (const i of ln){ if (kug <= 0) break; const a = tileC(L,i), n = Math.min(10,kug); stapel('food',a.x,a.y+ts*.4,n,ts*.105,4); kug -= n; }
+  let kug = Math.ceil(rest/4), kn = 0; for (const i of ln){ if (kug <= 0) break; const a = tileC(L,i), n = Math.min(10,kug); haufen(R,a.x,a.y+ts*.42,n,ts*.11,4,null,kn); kug -= n; kn += n; }
   const ch = Math.min(15,Math.ceil(c.mat.chit/3)); if (ch){ const i = ln.length ? ln[ln.length-1] : -1, a = i >= 0 ? tileC(L,i) : null; stapel('chit',a ? a.x : qx+ts*.62,a ? a.y+ts*.4 : qb+ts*.02,ch,ts*.1,5); }
-  koenigin(c,L,tt); const qn = Math.min(12,Math.ceil(R.qf/5)); stapel('food',qx-ts*.55,qb+ts*.06,qn,ts*.085,5);
+  koenigin(c,L,tt); const qn = Math.min(12,Math.ceil(R.qf/5)); haufen(R,qx-ts*.55,qb+ts*.06,qn,ts*.09,5,null,7);
   // Beute, die noch im Gang liegt
-  for (const d of R.drop){ const a = tileC(L,d.i); if (d.f >= 1) stapel('food',a.x-ts*.15,a.y+ts*.38,Math.min(6,Math.ceil(d.f/4)),ts*.1,3); if (d.ch >= 1) sorte('chit',a.x+ts*.24,a.y+ts*.28,ts*.13); }
+  for (const d of R.drop){ const a = tileC(L,d.i); if (d.f >= 1) haufen(R,a.x-ts*.15,a.y+ts*.38,Math.min(6,Math.ceil(d.f/4)),ts*.1,3,'carcass'); if (d.ch >= 1) sorte('chit',a.x+ts*.24,a.y+ts*.28,ts*.13); }
   // Brut: nur bei der Königin und in der Brutstätte
   const jeF = {}; let qi = 0; R.brood.forEach((b,k) => { if (b.car && b.car.inn) return; if (b.home){ const j = qi++; return brutZeichnen(b,qx-ts*.1+(j%4)*ts*.24,qb+ts*.08-(j/4|0)*ts*.2,ts*.15,tt,k); } const n = jeF[b.i] = (jeF[b.i] || 0)+1, a = tileC(L,b.i); brutZeichnen(b,a.x+((n-1)%3-1)*ts*.3,a.y+ts*.36-((n-1)/3|0)*ts*.2,ts*.17,tt,k); });
   // Ameisen im Nest
@@ -35,7 +35,7 @@ function revRender(c,L,tt){
     if (w && a.workI !== a.inn.i){ const q = tileC(L,a.workI); an = Math.atan2(q.y-y,q.x-x); x += Math.cos(tt*14+a.no)*1.3; if (run && Math.random() < .5){ const s = ts*(.05+Math.random()*.05); oval(ctx,x+Math.cos(an)*ts*.5+(Math.random()-.5)*ts*.3,y+Math.sin(an)*ts*.5+(Math.random()-.5)*ts*.3,s,s,0,'#b58a58'); } }
     if (a.task === 'speichern' && a.inn.i === a.inn.j){ an = Math.PI/2; y = p.y-ts*.22; }
     nestAnt(a.sp,stOf(c,a.sp),x,y,an,len,w ? tt*9 : p.a !== null ? tt*8+a.no : 0);
-    const hx = x+Math.cos(an)*len*.52, hy = y+Math.sin(an)*len*.52, ld = a.carry ? 'food' : a.load; if (ld && SORTE[ld]) sorte(ld,hx,hy,ts*(ld === 'egg' ? .11 : .13));
+    const hx = x+Math.cos(an)*len*.52, hy = y+Math.sin(an)*len*.52, ld = a.carry ? 'food' : a.load; if (ld === 'food') klumpen([[a.carry && a.ck || a.job && a.job.k === 'beute' && 'carcass' || mixArt(R,a.no),hx,hy,a.no]],ts*.14); else if (ld && SORTE[ld]) sorte(ld,hx,hy,ts*(ld === 'egg' ? .11 : .13));
     if (a.hitT && g.t-a.hitT < .15) oval(ctx,hx,hy,ts*.22,ts*.22,0,NATUR[a.sp].fx.acid ? 'rgba(217,255,138,.8)' : 'rgba(255,241,201,.8)');
     if (a.hp < a.maxHp) bar(x,y-len*.4-4,ts*.7,a.hp/a.maxHp,'#8fd16a');
   }
@@ -74,8 +74,8 @@ const RTUT = {
     {t:'Gebaut wird nur auf freier Fläche. Tippe auf den Hammer und wähle „Brutstätte“.', knopf:'bau', done:c => (rtool.k === 'bau' && rtool.z === 'brut') || zPlan(c,'brut') >= 4},
     {t:'Ziehe über 4 freie Blöcke. Arbeiterinnen holen Futter und bauen damit.', at:freiAt, done:c => zPlan(c,'brut') >= 4},
     {t:'Jetzt fehlt Futter. Tippe auf den Pfeil nach oben.', knopf:'view', done:c => view === 'surface' || c.st.gathered > 5},
-    {t:'Wähle „Spur“ und ziehe eine Linie vom Hügel zum Futter. Sammlerinnen folgen dem Duft.', done:c => c.st.gathered >= 6},
-    {t:'Futter geht zur Königin, erst dann legt sie Eier. Tippe sie im Nest an und schalte „Nachlegen“ ein.', at:qTile, done:c => c.rev.auto.lasius || c.st.born > 0 || c.rev.brood.length > 1},
+    {t:'Wähle „Duftspur“ und ziehe eine Linie vom Hügel zum Futter. Sammlerinnen folgen dem Duft.', done:c => c.st.gathered >= 6},
+    {t:'Futter geht zur Königin, erst dann legt sie Eier. Tippe sie im Nest an und drücke bei ihr auf den grünen Kreis.', at:qTile, done:c => c.rev.auto.lasius || c.st.born > 0 || c.rev.brood.length > 1},
     {t:'Sieh zu: Ei, Larve, Puppe, Ameise. Arbeiterinnen tragen die Eier in die Brutstätte und füttern sie.', done:c => c.st.born >= 3},
   ],
   1:[
@@ -87,22 +87,22 @@ const RTUT = {
   2:[
     {t:'Gleich kommen Räuber. Nur Kämpferinnen brauchen ein Revier. Grabe 6 Blöcke frei, am besten am Weg zur Königin.', knopf:'dig', done:c => zPlan(c,'rufa') > 0 || freiN(c) >= 12},
     {t:'Hammer antippen, „Rote Waldameise“ wählen und über 6 freie Blöcke ziehen.', knopf:'bau', done:c => zPlan(c,'rufa') >= 6},
-    {t:'Tippe das fertige Revier an und schalte „Revier füllen“ ein. Kriegerinnen sammeln nichts, sie beschützen das Volk.', at:c => rvTiles(c,'rufa')[0] ?? -1, done:c => c.rev.auto.rufa || rvPop(c,'rufa')},
-    {t:'Im Revier stellst du die Aufgabe ein: „Kämpfen“ schickt sie bei Gefahr los, „Wache“ stellt sie an den Weg zur Königin. Ziel: 9 bis 18 Blöcke Weg.', done:c => pathLen(c) >= 9 && rvPop(c,'rufa') >= 3},
+    {t:'Tippe das fertige Revier an und drücke „Immer voll“. Kriegerinnen sammeln nichts, sie beschützen das Volk.', at:c => rvTiles(c,'rufa')[0] ?? -1, done:c => c.rev.auto.rufa || rvPop(c,'rufa')},
+    {t:'Tippe das Revier an und wähle die Aufgabe: „Kämpfen“ schickt sie bei Gefahr los, „Wache“ stellt sie an den Weg zur Königin. Ziel: 9 bis 18 Blöcke Weg.', done:c => pathLen(c) >= 9 && rvPop(c,'rufa') >= 3},
   ],
 };
 RTUT[3] = [
-  {t:'Neu: Aufwerten. Besiegte Feinde lassen Chitin fallen. Tippe ein Revier an und wähle „Aufwerten“, dann verändern sich Raum und Tiere.', done:c => Object.keys(c.rev.lv).length > 0 || Object.keys(c.rev.ups).length > 0 || !c.rev.deck.some(sp => aufGeht(c,sp))},
+  {t:'Neu: Aufwerten. Besiegte Feinde lassen Chitin fallen. Tippe ein Revier an und drücke „Aufwerten“, dann verändern sich Raum und Tiere.', done:c => Object.keys(c.rev.lv).length > 0 || Object.keys(c.rev.ups).length > 0 || !c.rev.deck.some(sp => aufGeht(c,sp))},
 ];
 RTUT[6] = [
   {t:'Neu: Dein Volk trägt jetzt fünf Arten. Baue Reviere für zwei kämpfende Arten.', knopf:'bau', done:c => revArten(c.rev.deck).filter(sp => zPlan(c,sp) >= NATUR[sp].min).length >= Math.min(2,revArten(c.rev.deck).length)},
 ];
 RTUT[7] = [
   {t:'Geh nach oben und ziehe eine Spur zu den Blattläusen. Ihr Honigtau wächst immer nach.', done:c => (c.rev.honig || 0) >= 10},
-  {t:'Marienkäfer fressen die Herde. Setze die Fahne neben die Läuse, dann warten deine Kriegerinnen dort.', done:c => !!c.rally || !c.rev.deck.some(sp => NATUR[sp].auf.includes('kampf'))},
+  {t:'Marienkäfer fressen die Herde. Setze mit „Angriff hier“ die Fahne neben die Läuse, dann warten deine Kriegerinnen dort.', done:c => !!c.rally || !c.rev.deck.some(sp => NATUR[sp].auf.includes('kampf'))},
 ];
 RTUT[8] = [
-  {t:'Halte Spuren von den Sandtrichtern fern. Setze die Fahne an einen Trichter, um den Ameisenlöwen anzugreifen.', done:c => !!c.rally || (G.bugKills || 0) > 0},
+  {t:'Halte Spuren von den Sandtrichtern fern. Setze mit „Angriff hier“ die Fahne an einen Trichter, um den Ameisenlöwen anzugreifen.', done:c => !!c.rally || (G.bugKills || 0) > 0},
 ];
 RTUT[13] = [
   {t:'Mittags glüht der Sand. Dann bleiben deine Sammlerinnen im Nest, nur die Silberameise läuft weiter. Bestelle sie bei der Königin.', at:qTile, done:c => !c.rev.deck.includes('cata') || c.rev.auto.cata || rvPop(c,'cata') > 0},
@@ -117,36 +117,85 @@ function revHud(){
   const on = !!revOn(); $('app').classList.toggle('rev', on); $('app').classList.toggle('duel', duelOn()); $('rtut').hidden = true; $('rinfo').hidden = true; $('ralarm').hidden = true; if (!on) return;
   const c = G.colonies[0], R = c.rev, L = G.cfg.story;
   $('ralarm').hidden = !(R.inv.length && view === 'surface' && !modal); if (R.inv.length) $('ralarm').querySelector('b').textContent = R.inv.length+(R.inv.length > 1 ? ' Feinde' : ' Feind')+' im Nest!';
-  $('sPop').textContent = c.ants.length+(revCap(c) ? ' / '+revCap(c) : ''); $('sFood').textContent = Math.floor(c.food)+' / '+revStore(c);
-  const bv = $('btnView'); bv.querySelector('b').textContent = view === 'under' ? 'Nach oben' : 'Ins Nest'; bv.classList.toggle('ab',view !== 'under'); bv.title = bv.querySelector('b').textContent;
-  const T = revTut(c), kn = T && T.knopf; document.querySelectorAll('#bar .ruf').forEach(b => b.classList.remove('ruf')); bv.classList.toggle('ruf',kn === 'view'); if (T && !modal){ $('rtut').hidden = false; if ($('rtutT').textContent !== T.t) $('rtutT').textContent = T.t; }
-  const n = pathLen(c), nx = waveAt(L,R.wave), boss = L.boss && !R.boss ? bossT(L)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
-  const alarm = R.inv.length ? R.inv.length+(R.inv.length > 1 ? ' Feinde' : ' Feind')+' im Nest' : boss !== null && boss < nw ? bossN(L)+' in '+fmtT(boss) : nx ? 'Angriff in '+fmtT(Math.max(0,nw)) : '';
-  const h = `<span title="Weg vom Eingang zur Königin">Weg <b class="${n >= 9 && n <= 18 ? 'g' : 'w'}">${n} · ${pathWord(n)}</b></span>${duelOn() ? duelInfo() : ''}${heatOn() ? '<span class="a">Hitze</span>' : ''}${alarm ? `<span class="${R.inv.length ? 'a' : ''}">${alarm}</span>` : ''}`;
-  $('rinfo').hidden = false; if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
-  revBar(c); if (kn && kn !== 'view' && view === 'under'){ const b = $('buildG').querySelector(`[data-rt="${kn}"]`); if (b) b.classList.add('ruf'); } if (modal === 'rsheet' && rsheet) revSheet();
+  $('sPop').textContent = c.ants.length+(revCap(c) ? ' / '+revCap(c) : ''); $('sFood').textContent = Math.floor(c.food)+' / '+revStore(c); $('sFood').classList.toggle('full',c.food >= revStore(c)-1);
+  const bv = $('btnView'), vn = view === 'under' ? 'Nach oben' : 'Ins Nest'; if (bv.title !== vn || !bv.querySelector('.sy')){ bv.querySelector('.sy')?.remove(); bv.insertAdjacentHTML('afterbegin',sym(view === 'under' ? 'up' : 'down')); bv.title = vn; } bv.querySelector('b').textContent = vn;
+  const T = revTut(c), kn = T && T.knopf; document.querySelectorAll('#app .ruf').forEach(b => b.classList.remove('ruf')); bv.classList.toggle('ruf',kn === 'view'); if (T && !modal){ $('rtut').hidden = false; if ($('rtutT').textContent !== T.t) $('rtutT').textContent = T.t; }
+  const nx = waveAt(L,R.wave), boss = L.boss && !R.boss ? bossT(L)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
+  const alarm = R.inv.length ? R.inv.length+' im Nest' : boss !== null && boss < nw ? 'Boss '+fmtT(Math.max(0,boss)) : nx ? fmtT(Math.max(0,nw)) : '';
+  const at = $('sAtt'); at.hidden = !alarm; at.querySelector('b').textContent = alarm; at.classList.toggle('a',R.inv.length > 0); at.title = R.inv.length ? 'Feinde im Nest' : boss !== null && boss < nw ? bossN(L)+' kommt' : 'Nächster Angriff';
+  $('app').querySelector('.stat-mat').hidden = !abChit(); revZeit();
+  const h = (duelOn() ? duelInfo() : '')+(heatOn() ? '<span class="a">Hitze</span>' : ''); $('rinfo').hidden = !h; if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
+  if (h) $('rinfo').style.top = ($('goals').hidden ? 8 : $('goals').offsetTop+$('goals').offsetHeight+6)+'px';
+  revBar(c); revPan(c); if (kn && kn !== 'view' && view === 'under'){ const b = rpan ? $('rpanX') : $('buildG').querySelector(`[data-rt="${kn}"]`) || (rtool.k !== kn && $('buildG').querySelector('[data-rt="none"]')); if (b) b.classList.add('ruf'); }
 }
-const ICO = {   // eigene Symbole, einfarbig
-  dig:'<path d="M33 9l6 6-13 13 3 3c-1 7-6 10-14 10H8v-7c0-8 3-13 10-14l3 3z"/><path d="M30 6l12 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
-  bau:'<path d="M12 8h17l7 8-6 5-4-4H12z"/><path d="M20 20L10 40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
-  fill:'<path d="M5 38c4-12 10-18 19-18s15 6 19 18z"/><path d="M24 4v11m-6-5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
-  weg:'<path d="M12 12l24 24M36 12L12 36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
-};
-const ico = k => `<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${ICO[k]}</svg>`;
-const abLager = () => G.opts.mode !== 'story' || G.opts.level >= 1, abChit = () => G.opts.mode !== 'story' || G.opts.level >= 3;
+function revZeit(){ const p = $('rPause'), k = speed ? 'pause' : 'spiel'; if (p.dataset.k !== k){ p.dataset.k = k; p.innerHTML = sym(k); p.setAttribute('aria-label', speed ? 'Pause' : 'Weiter'); } p.classList.toggle('a',!speed); $('rTempo').querySelector('b').textContent = (speed || rtempo)+'×'; }
+let rtempo = 1;
+$('rPause').addEventListener('click', () => { if (speed) rtempo = speed; setSpeed(speed ? 0 : rtempo); revZeit(); });
+$('rTempo').addEventListener('click', () => { rtempo = (speed || rtempo)%3+1; setSpeed(rtempo); revZeit(); });
+const tonTxt = () => { $('mTon').textContent = AUD.on ? 'Ton ausschalten' : 'Ton einschalten'; };
+$('rMenu').addEventListener('click', () => { tonTxt(); $('mHome').textContent = duelOn() ? 'Duell verlassen' : 'Speichern und zum Hauptmenü'; openModal('msheet'); });
+$('mTon').addEventListener('click', () => { audToggle(); tonTxt(); });
+$('mHome').addEventListener('click', () => { closeModal(); if (duelOn()){ openSend(); DU.quit = true; renderSend(); } else toMenu(); });
+
+const abLager = () => G.opts.mode !== 'story' || G.opts.level >= 1, abChit = () => G.opts.mode !== 'story' || G.opts.level >= 3, abZug = () => G.opts.mode !== 'story' || G.opts.level >= 1;
+const zSym = z => NATUR[z] ? `<img src="${antPic(z,stOf(G.colonies[0],z))}" alt="">` : sym(z);
+const preis = (k,n) => `<i class="pr">${k ? sym(k) : ''}${n}</i>`;
+const knopf = (attr,bild,n,cl = '',pr = '') => `<button class="rb ${cl}" ${attr}><span>${bild}${pr}</span>${n}</button>`;   // runder Knopf mit Symbol, Preis und einem Wort
 function bauWahl(c){   // was der Hammer bauen kann
-  const l = [['brut','Brutstätte']]; if (abLager()) l.push(['lager','Futterlager']); for (const sp of c.rev.deck) if (isR(sp)) l.push([sp,SPECIES[sp].n]); return l; }
-function revBar(c){
-  const el = $('buildG'), bau = rtool.k === 'bau', b = (k,n) => `<button class="rk${k === 'dig' ? ' gross' : ''}" data-rt="${k}" aria-pressed="${rtool.k === k}" aria-label="${n}" title="${n}">${ico(k)}${rtool.k === k ? `<em>${n}</em>` : ''}</button>`;
-  const h = rtool.k === 'queen' ? `<button class="rk gross" data-rt="none" aria-label="Abbrechen">${ico('weg')}<em>Neue Kammer antippen</em></button>` : (rtool.k === 'dig' && abLager() || rtool.k === 'fill' ? b('fill','Zuschütten') : '')+b('bau','Bauen')+b('dig','Graben');
+  const l = [['brut','Brutstätte']]; if (abLager()) l.push(['lager','Futterlager']); for (const sp of c.rev.deck) if (isR(sp)) l.push([sp,spName(sp)]); return l; }
+function revBar(c){   // unten rechts: nur die Werkzeuge, die gerade gebraucht werden
+  const el = $('buildG'), k0 = rtool.k, b = (k,s,n,cl = '') => `<button class="rk ${cl}" data-rt="${k}" aria-pressed="${k0 === k}" aria-label="${n}">${sym(s)}<b>${n}</b></button>`;
+  const h = k0 === 'dig' || k0 === 'fill' ? (abLager() ? b('fill','fill','Zuschütten','klein') : '')+b('none','ok','Fertig','gn klein')+b('dig','dig','Graben') : k0 === 'bau' ? b('none','ok','Fertig','gn') : k0 === 'queen' ? b('none','weg','Abbrechen','rot2') : b('bau','bau','Bauen')+b('dig','dig','Graben');
   if (el.dataset.h !== h){ el.innerHTML = h; el.dataset.h = h; }
-  const w = $('bauwahl'); w.hidden = !(bau && view === 'under' && !modal); if (w.hidden) return;
+  const w = $('bauwahl'); w.hidden = !((k0 === 'bau' || k0 === 'queen') && view === 'under' && !modal); if (w.hidden) return;
+  if (k0 === 'queen'){ const hq = '<small>Tippe eine freie Fläche von 2 × 2 Blöcken an.</small>'; if (w.dataset.h !== hq) w.innerHTML = w.dataset.h = hq; return; }
   if (!rtool.z || !bauWahl(c).some(z => z[0] === rtool.z)) rtool.z = bauWahl(c)[0][0];
-  const hw = `<div class="bwl">${bauWahl(c).map(([z,n]) => `<button data-bz="${z}" aria-pressed="${rtool.z === z}">${NATUR[z] ? `<img src="${antPic(z,stOf(c,z))}" alt="">` : `<i class="${z}"></i>`}<b>${n}</b></button>`).join('')}</div><small>${NATUR[rtool.z] ? `${zPlan(c,rtool.z)} von mindestens ${NATUR[rtool.z].min} Blöcken · ${NATUR[rtool.z].je >= 1 ? NATUR[rtool.z].je+(NATUR[rtool.z].je > 1 ? ' Tiere' : ' Tier')+' je Block' : '1 Tier auf 2 Blöcken'}` : rtool.z === 'brut' ? `Je Block ${BAU.brut} Eier und Platz für ${BAU.volk} Arbeiterinnen mehr` : `Je Block ${BAU.lager} Futter mehr Platz`} · ${BAU.futter} Futter je Block. Über freie Fläche ziehen.</small>`;
-  if (w.dataset.h !== hw){ w.innerHTML = hw; w.dataset.h = hw; }
+  const z = rtool.z, hw = `<div class="rl">${bauWahl(c).map(([k,n]) => knopf(`data-bz="${k}" aria-pressed="${z === k}"`,zSym(k),n,z === k ? 'on' : '',preis('food',BAU.futter))).join('')}</div><small>${NATUR[z] ? `${Math.min(zPlan(c,z),NATUR[z].min)} von mindestens ${NATUR[z].min} Blöcken` : z === 'brut' ? 'Mehr Platz für Eier und Arbeiterinnen' : 'Mehr Platz für Futter'}. Ziehe über freie Fläche.</small>`;
+  if (w.dataset.h !== hw){ const l = w.querySelector('.rl'), x = l ? l.scrollLeft : 0; w.innerHTML = hw; w.dataset.h = hw; w.querySelector('.rl').scrollLeft = x; }
 }
-$('buildG').addEventListener('click', e => { const b = e.target.closest('[data-rt]'); if (!b || !revOn()) return; const k = b.dataset.rt; rtool = {k:rtool.k === k ? 'none' : k, z:rtool.z}; revHud(); });
+$('buildG').addEventListener('click', e => { const b = e.target.closest('[data-rt]'); if (!b || !revOn()) return; const k = b.dataset.rt; rpan = null; rtool = {k:rtool.k === k ? 'none' : k, z:rtool.z}; revHud(); });
 $('bauwahl').addEventListener('click', e => { const b = e.target.closest('[data-bz]'); if (!b) return; rtool.z = b.dataset.bz; revHud(); });
+
+// ---------- Feld unten: was man antippt, zeigt seine Funktionen als Symbole ----------
+const TSYM = {sammeln:'food', graben:'dig', pflegen:'pflegen', kampf:'duell', wache:'wache', spaehen:'spaehen', speichern:'speichern', patrouille:'wache', beide:'task'};
+function legen(c,sp){   // darf gerade ein Ei gelegt werden? Text = Grund, warum nicht
+  const R = c.rev, q = R.q.filter(x => x === sp).length+rvBrood(c,sp), n = rvPop(c,sp), max = isW(sp) ? wMax(sp) : rvCap(c,sp);
+  return {n, q, max, nein:!isW(sp) && !rvReady(c,sp) ? 'Baue zuerst ein Revier für diese Art.' : n+q < max ? '' : isW(sp) ? 'Mehr Tiere dieser Art gehen nicht.' : isR(sp) ? 'Das Revier ist voll. Vergrößere es.' : 'Kein Platz mehr. Vergrößere die Brutstätte.'}; }
+const zahl = (c,sp) => { const L = legen(c,sp); return sym('volk')+L.n+(isR(sp) || isW(sp) ? ' / '+L.max : '')+(L.q ? `<em>+${L.q}</em>` : ''); };
+function karte(c,sp){   // eine Art im Feld der Königin
+  const L = legen(c,sp), an = c.rev.auto[sp], rdy = isW(sp) || rvReady(c,sp), plan = isR(sp) ? zPlan(c,sp) : 0;
+  return `<div class="rc" style="--rc:${RAR[NATUR[sp].r].c}"><button class="rcb" data-ra="open" data-sp="${sp}" aria-label="${SPECIES[sp].n} öffnen"><img src="${antPic(sp,stOf(c,sp))}" alt=""><b>${spName(sp)}</b><small>${zahl(c,sp)}</small></button>${rdy
+    ? `<div class="rcz"><button class="ei" data-ra="one" data-sp="${sp}" aria-disabled="${!!L.nein}" aria-label="1 Ei für ${broodCost(sp)} Futter">${sym('egg')}${sym('food')}${broodCost(sp)}</button><button class="lo" data-ra="auto" data-sp="${sp}" aria-pressed="${!!an}" aria-label="Immer voll halten">${sym('auto')}</button></div>`
+    : `<button class="ei bauen" data-ra="draw" data-sp="${sp}">${sym('bau')}${plan ? rvTiles(c,sp).length+' / '+Math.max(plan,NATUR[sp].min)+' gebaut' : 'Revier bauen'}</button>`}</div>`; }
+function aufKnopf(c,sp){   // Chitin wertet Raum und Tiere zusammen auf, die Kartenstufe begrenzt
+  if (!abChit() || isW(sp) || !rvReady(c,sp) || stOf(c,sp) >= 5) return ''; const u = c.rev.ups[sp], n = aufCost(c,sp), geht = aufGeht(c,sp);
+  return knopf(`data-ra="auf" data-sp="${sp}" aria-disabled="${!!u || !geht || c.mat.chit < n}"`,sym('star'),'Aufwerten',u ? 'bl on' : 'bl',preis('chit',u ? Math.floor(u.da)+'/'+u.n : n)); }
+const kopfB = (bild,n,sub,pips = '') => `<div class="rh">${bild}<b>${n}</b>${pips}<small>${sub}</small></div>`, strich = '<hr>';
+function panHtml(c){
+  const R = c.rev, p = rpan;
+  if (p.k === 'queen'){ const n = pathLen(c), hung = R.qf < 5; return [`${sym('food')} ${Math.floor(R.qf)} bei der Königin${hung ? '. <b>Sie hungert und legt keine Eier</b>' : ''} · ${sym('egg')} ${R.brood.length} von ${brutCap(c)} Brutplätzen${abZug() ? ` · Weg zu ihr <b class="${n >= 9 && n <= 18 ? 'g' : 'w'}">${n < 0 ? pathWord(n) : n+', '+pathWord(n)}</b>` : ''}`,
+    R.deck.map(sp => karte(c,sp)).join('')+strich+knopf('data-ra="zone" data-k="brut"',sym('brut'),'Brutstätte','ros',preis('food',BAU.futter))+(abZug() ? knopf(`data-ra="move" aria-disabled="${R.inv.length > 0}"`,sym('zieh'),'Umziehen','ros') : '')+knopf('data-ra="info"',sym('info'),'Info')]; }
+  if (p.k === 'lager') return ['',kopfB(sym('lager'),'Futterlager',sym('food')+Math.floor(Math.max(0,c.food-R.qf))+' / '+revStore(c))+knopf('data-ra="zone" data-k="lager"',sym('plus'),'Vergrößern','',preis('food',BAU.futter))+knopf('data-ra="info"',sym('info'),'Info')+strich+knopf('data-ra="auflos" data-k="lager"',sym('weg'),'Auflösen','rot2')];
+  if (p.k === 'brut'){ const B = R.brood.filter(b => !b.home); return ['',kopfB(sym('brut'),'Brutstätte',sym('egg')+B.length+' / '+zTiles(c,BRUT).length*BAU.brut)+knopf('data-ra="zone" data-k="brut"',sym('plus'),'Vergrößern','',preis('food',BAU.futter))+knopf('data-ra="info"',sym('info'),'Info')+strich+knopf(`data-ra="auflos" data-k="brut" aria-disabled="${B.length > 0}"`,sym('weg'),'Auflösen','rot2')]; }
+  const sp = p.sp, N = NATUR[sp], st = stOf(c,sp), L = legen(c,sp), plan = isR(sp) ? zPlan(c,sp) : 0, rdy = isW(sp) || rvReady(c,sp);
+  const pips = abChit() && !isW(sp) ? `<span class="pip" aria-label="Stufe ${st}">${[1,2,3,4,5].map(i => `<i class="${i <= st ? 'v' : ''}"></i>`).join('')}</span>` : '';
+  return ['',kopfB(`<img src="${antPic(sp,st)}" alt="">`,spName(sp),rdy ? zahl(c,sp) : rvTiles(c,sp).length+' / '+Math.max(plan,N.min)+' gebaut',pips)
+    +(rdy ? knopf(`data-ra="one" data-sp="${sp}" aria-disabled="${!!L.nein}"`,sym('egg'),'Ei legen','ros',preis('food',broodCost(sp)))+knopf(`data-ra="auto" data-sp="${sp}" aria-pressed="${!!R.auto[sp]}"`,sym('auto'),'Immer voll',R.auto[sp] ? 'on' : '') : '')
+    +aufKnopf(c,sp)+(isR(sp) ? knopf(`data-ra="draw" data-sp="${sp}"`,sym(rdy ? 'plus' : 'bau'),rdy ? 'Vergrößern' : 'Bauen','',preis('food',BAU.futter)) : '')
+    +(N.auf.length > 1 ? strich+[...N.auf,'beide'].map(k => knopf(`data-ra="task" data-sp="${sp}" data-k="${k}" aria-pressed="${R.task[sp] === k}"`,sym(TSYM[k]),k === 'beide' ? 'Beides' : TASKS[k].n,R.task[sp] === k ? 'on' : '')).join('')+strich : '')
+    +knopf('data-ra="info"',sym('info'),'Info')+(plan ? knopf(`data-ra="auflos" data-k="${sp}" aria-disabled="${rvPop(c,sp)+rvBrood(c,sp) > 0}"`,sym('weg'),'Auflösen','rot2') : '')];
+}
+function revPan(c){ const el = $('rpan'); if (view !== 'under' || rtool.k !== 'none' || G.over) rpan = null; if (!rpan && rcam){ if (Math.abs(ncam.y-rcam.n) < .01) ncam.y = rcam.v; rcam = null; } const an = !!rpan && !modal; $('app').classList.toggle('feld',an); el.hidden = !an; if (!an || rhalt) return;
+  const [s,h] = panHtml(c), B = $('rpanB'), S = $('rpanS'); S.hidden = !s; if (S.dataset.h !== s) S.innerHTML = S.dataset.h = s; if (B.dataset.h !== h){ B.innerHTML = B.dataset.h = h; } el.classList.toggle('breit',rpan.k === 'queen'); mehr(); }
+const mehr = () => { const B = $('rpanB'); $('rpan').classList.toggle('mehr',B.scrollWidth-B.clientWidth-B.scrollLeft > 12); };   // rechts geht es noch weiter
+$('rpanB').addEventListener('scroll', mehr, {passive:true});
+function panFrei(i){   // das Angetippte bleibt über dem Feld sichtbar
+  const el = $('rpan'); if (el.hidden || i < 0) return; const L = nestLayout(), m = tileC(L,i).y, d = Math.min(m+L.ts*.9-(VH-el.offsetHeight-20), m-L.ts*.9); if (d > 0){ const v = ncam.y; ncam.y += d/L.ts; nestLayout(); rcam = {v, n:ncam.y}; } }
+let rcam = null;   // beim Schließen zurück an die alte Stelle, außer man hat selbst geschoben
+{ const el = $('rpan'); el.addEventListener('pointerdown', () => { rhalt = rdown = true; });
+  el.addEventListener('click', e => { if (!rdown && e.detail) e.stopPropagation(); }, true);   // der Tipp, der das Feld öffnet, darf darin nichts auslösen
+  for (const t of ['pointerup','pointercancel']) addEventListener(t, () => { if (rhalt) setTimeout(() => { rhalt = false; }, 60); }); }   // nicht neu zeichnen, solange ein Finger drückt
+$('rpanX').addEventListener('click', () => { rpan = null; revHud(); });
 // ---------- Eingabe im Nest ----------
 let rpinch = null;
 function revPinch(){   // zwei Finger: zoomen und verschieben; ein begonnener Strich zählt dann nicht
@@ -176,47 +225,39 @@ function revUp(){
   const d = rdrag, c = G.colonies[0]; rdrag = null; if (!d || !d.t) return;
   if (d.moved || d.on !== null) return;
   const {x,y} = d.t, i = nIdx(x,y);
+  if (rpan && !(roomAt(c,x,y) === 0 || c.nest.rv[i])){ rpan = null; return revHud(); }
   if (rtool.k === 'queen'){ const e = moveQueen(c,x,y); toast(e || 'Die Königin ist umgezogen.', e ? 'rain' : 'good'); if (!e) rtool = {k:'none'}; revHud(); return; }
-  const r = roomAt(c,x,y); if (r === 0) return openRev({k:'queen'});
-  const z = c.nest.rv[i]; if (z) return openRev(z <= 10 ? {k:'rv', sp:c.rev.deck[z-1]} : {k:z === LAGER ? 'lager' : 'brut'});
+  const r = roomAt(c,x,y); if (r === 0) return openRev({k:'queen'},i);
+  const z = c.nest.rv[i]; if (z) return openRev(z <= 10 ? {k:'rv', sp:c.rev.deck[z-1]} : {k:z === LAGER ? 'lager' : 'brut'},i);
   toast(c.nest.t[i] === 3 ? 'Stein hält jeden auf, auch deine Gräberinnen.' : c.nest.t[i] === 0 ? 'Freie Fläche. Mit dem Hammer kannst du hier bauen.' : rtool.k === 'bau' ? 'Hier ist noch Erde. Grabe zuerst mit der Schaufel frei.' : 'Erde. Mit der Schaufel gräbst du sie weg.');
 }
-function openRev(s){ rsheet = s; rtool = {k:'none', z:rtool.z}; if (s.k === 'queen') G.colonies[0].rev.sawQ = true; openModal('rsheet'); revSheet(); }
-function revCardRow(c,sp){
-  if (isW(sp)) return wCardRow(c,sp);
-  const R = c.rev, rv = isR(sp), have = rv ? rvTiles(c,sp).length : 0, min = NATUR[sp].min, plan = rv ? zPlan(c,sp) : 0, rdy = rvReady(c,sp), q = R.q.filter(x => x === sp).length+rvBrood(c,sp), full = rvPop(c,sp)+q >= rvCap(c,sp), st = stOf(c,sp);
-  return `<div class="up rcard" style="border-color:${RAR[NATUR[sp].r].c}"><div class="rtop"><img src="${antPic(sp,st)}" alt=""><div><h3>${SPECIES[sp].n}</h3>${rarTag(sp)}<p>${taskTxt(sp)} · Stufe ${st}</p></div></div>
-    <p class="rst">${!rv ? `${rvPop(c,sp)} im Volk${q ? ' · '+q+' in der Brut' : ''}${full ? ' · mehr Brutstätte schafft mehr Platz' : ''}` : rdy ? `${rvPop(c,sp)} von ${rvCap(c,sp)} Tieren${q ? ' · '+q+' in der Brut' : ''}` : plan ? `Revier: ${have} von ${Math.max(min,plan)} Blöcken gebaut` : `Braucht ein Revier mit mindestens ${min} Blöcken`}</p>
-    ${rdy ? `<div class="rbtn"><button data-ra="one" data-sp="${sp}" ${full ? 'disabled' : ''}>1 Ei · ${broodCost(sp)} Futter</button><button data-ra="auto" data-sp="${sp}" class="${R.auto[sp] ? 'on' : ''}">${rv ? 'Revier füllen' : 'Nachlegen'}: ${R.auto[sp] ? 'an' : 'aus'}</button></div>` : ''}
-    ${aufBtn(c,sp)}
-    <div class="rbtn">${rv ? `<button class="lite" data-ra="draw" data-sp="${sp}">${plan ? 'Revier vergrößern' : 'Revier bauen'}</button>` : ''}${rsheet.k === 'queen' ? `<button class="lite" data-ra="open" data-sp="${sp}">Aufgabe</button>` : ''}</div></div>`;
-}
-function aufBtn(c,sp){   // Chitin wertet Raum und Tiere zusammen auf, die Kartenstufe begrenzt
-  if (!abChit() || !rvReady(c,sp) || stOf(c,sp) >= 5) return ''; const u = c.rev.ups[sp], n = aufCost(c,sp);
-  if (u) return `<p class="rst">Aufwertung: ${Math.floor(u.da)} von ${u.n} Chitin angekommen</p>`; if (!aufGeht(c,sp)) return `<p class="rst dim">Stufe ${stOf(c,sp)+1} braucht eine höhere Kartenstufe (Karte: ${cardLv(sp)})</p>`;
-  return `<div class="rbtn"><button class="chit" data-ra="auf" data-sp="${sp}" ${c.mat.chit < n ? 'disabled' : ''}>Aufwerten auf Stufe ${stOf(c,sp)+1} · ${Math.floor(c.mat.chit)} / ${n} Chitin</button></div>`;
-}
-function revSheet(){
-  const c = G.colonies[0], R = c.rev, s = rsheet; let t, sub, h;
-  if (s.k === 'queen'){ const n = pathLen(c); t = G.opts.level < 3 ? 'Deine Königin' : QUEENS[c.qKey].n; sub = `Leben ${Math.ceil(c.hp)} / ${c.maxHp} · Futter bei ihr ${Math.floor(R.qf)} · Weg zu ihr: ${n} Blöcke (${pathWord(n)})${R.qf < 5 ? ' · Sie hungert und legt keine Eier' : ''}`;
-    h = (G.opts.level < 3 ? '' : `<p class="qfx" style="border-color:${QUEENS[c.qKey].c}">${RQ[c.qKey].kann}</p>`)+R.deck.map(sp => revCardRow(c,sp)).join('')+`<div class="up"><h3>Brutstätte</h3><p>${R.brood.length} von ${brutCap(c)} Brutplätzen belegt. Bei der Königin liegen ${BAU.brut0}, jeder gebaute Block bringt ${BAU.brut} dazu.</p><button data-ra="zone" data-k="brut">Brutstätte ${zTiles(c,BRUT).length ? 'erweitern' : 'bauen'}</button></div>`+(G.opts.level >= 1 ? `<div class="up"><h3>Umziehen</h3><p>Die Königin zieht in eine freie Fläche von 2 × 2 Blöcken. Ein Weg von 9 bis 18 Blöcken schützt sie, ohne das Volk hungern zu lassen. Ab Tiefe 9 ist es gleichmäßig warm: Dort kostet die Brut am wenigsten (jetzt Tiefe ${qDeep(c)}${broodCost('lasius') > NATUR.lasius.cost ? ', +'+Math.round((depthF(c)-1)*100)+' % Brutkosten' : ''}).</p><button data-ra="move" ${R.inv.length ? 'disabled' : ''}>Neue Kammer wählen</button></div>` : '');
-  } else if (s.k === 'lager'){ const n = zTiles(c,LAGER).length; t = 'Futterlager'; sub = `${Math.floor(Math.max(0,c.food-R.qf))} Futter liegt hier, ${Math.floor(R.qf)} bei der Königin.`;
-    h = `<div class="up"><h3>Platz</h3><p>${n} Blöcke, das Volk kann ${revStore(c)} Futter aufbewahren. Arbeiterinnen tragen von hier Futter zur Königin und zu den Baustellen.</p><button data-ra="zone" data-k="lager">Erweitern</button></div>${abChit() ? `<div class="up"><h3>Chitin</h3><p>${Math.floor(c.mat.chit)} Stück. Damit wertest du Reviere und Tiere auf.</p></div>` : ''}<div class="up"><h3>Auflösen</h3><p>Die Fläche wird wieder frei, das Futter geht zur Königin.</p><button class="lite" data-ra="auflos" data-k="lager">Lager auflösen</button></div>`;
+function openRev(s,i = -1){ rpan = s; rdown = false; rtool = {k:'none', z:rtool.z}; if (s.k === 'queen') G.colonies[0].rev.sawQ = true; $('rpanB').scrollLeft = 0; revHud(); panFrei(i); }
+function revSheet(){   // Info-Seite: nur zum Lesen, die Knöpfe sind im Feld
+  const c = G.colonies[0], R = c.rev, s = rsheet, T = (h,p) => `<div class="up"><h3>${h}</h3><p>${p}</p></div>`; let t, sub, h;
+  if (s.k === 'queen'){ const n = pathLen(c); t = G.opts.level < 3 ? 'Deine Königin' : QUEENS[c.qKey].n; sub = `Leben ${Math.ceil(c.hp)} von ${c.maxHp} · Futter bei ihr ${Math.floor(R.qf)} · Weg zu ihr: ${n} Blöcke (${pathWord(n)})`;
+    h = (G.opts.level < 3 ? '' : T('Ihre Fähigkeit',RQ[c.qKey].kann))+T('Eier','Sie legt nur Eier, wenn genug Futter bei ihr liegt. „Ei legen“ bestellt ein Tier, „Immer voll“ legt von selbst nach. Tippe auf das Bild einer Art, um ihre Aufgabe einzustellen.')+T('Brutstätte',`Bei der Königin ist Platz für ${BAU.brut0} Eier, jeder gebaute Block bringt ${BAU.brut} dazu.`)
+      +(abZug() ? T('Umziehen',`Die Königin zieht in eine freie Fläche von 2 × 2 Blöcken. Ein Weg von 9 bis 18 Blöcken schützt sie, ohne das Volk hungern zu lassen. Ab Tiefe 9 ist es gleichmäßig warm: Dort kostet die Brut am wenigsten (jetzt Tiefe ${qDeep(c)}${broodCost('lasius') > NATUR.lasius.cost ? ', +'+Math.round((depthF(c)-1)*100)+' % Brutkosten' : ''}).`) : '');
+  } else if (s.k === 'lager'){ t = 'Futterlager'; sub = `${Math.floor(Math.max(0,c.food-R.qf))} Futter liegt hier, ${Math.floor(R.qf)} bei der Königin.`;
+    h = T('Platz',`${zTiles(c,LAGER).length} Blöcke. Das Volk kann ${revStore(c)} Futter aufbewahren. Arbeiterinnen tragen von hier Futter zur Königin und zu den Baustellen.`)+T('Futter','Jede Futterart gibt Klumpen in ihrer eigenen Farbe. Alle zählen gleich viel.')+(abChit() ? T('Chitin',`${Math.floor(c.mat.chit)} Stück. Damit wertest du Reviere und Tiere auf.`) : '')+T('Auflösen','Die Fläche wird wieder frei, das Futter geht zur Königin.');
   } else if (s.k === 'brut'){ const n = zTiles(c,BRUT).length, B = R.brood.filter(b => !b.home), z = (a,b) => B.filter(q => q.t >= a && q.t < b).length; t = 'Brutstätte'; sub = `${B.length} von ${n*BAU.brut} Plätzen belegt. Hier wächst die Brut schneller als bei der Königin.`;
-    h = `<div class="up"><h3>Brut</h3><p>${z(0,.3)} Eier · ${z(.3,.7)} Larven · ${z(.7,9)} Puppen${B.some(b => b.hungry) ? ' · Larven hungern, es fehlt Futter' : ''}</p></div><div class="up"><h3>Volk</h3><p>Platz für ${wCap(c)} Arbeiterinnen und Sammlerinnen, ${Math.ceil(wVoll(c))} belegt. Jeder Block schafft ${BAU.volk} Plätze mehr.</p><button data-ra="zone" data-k="brut">Erweitern</button></div><div class="up"><h3>Auflösen</h3><p>Geht nur, wenn keine Brut darin liegt.</p><button class="lite" data-ra="auflos" data-k="brut" ${B.length ? 'disabled' : ''}>Brutstätte auflösen</button></div>`;
-  } else { const sp = s.sp, N = NATUR[sp], cur = R.task[sp]; t = (isW(sp) ? 'Verteidigerin: ' : isR(sp) ? 'Revier: ' : '')+SPECIES[sp].n; sub = N.kann;
-    const opts = N.auf.length > 1 ? [...N.auf,'beide'] : N.auf;
-    h = revCardRow(c,sp)+`<div class="up"><h3>Aufgabe</h3>${opts.map(k => `<button class="task ${cur === k ? 'on' : ''}" data-ra="task" data-sp="${sp}" data-k="${k}"><b>${k === 'beide' ? 'Beides' : TASKS[k].n}</b><span>${k === 'beide' ? 'Die Hälfte macht dies, die andere Hälfte das.' : TASKS[k].d}</span></button>`).join('')}</div>
-      ${isR(sp) && zPlan(c,sp) ? `<div class="up"><h3>Auflösen</h3><p>Geht nur, wenn keine Tiere mehr darin leben.</p><button class="lite" data-ra="auflos" data-k="${sp}" ${rvPop(c,sp)+rvBrood(c,sp) ? 'disabled' : ''}>Revier auflösen</button></div>` : ''}<div class="up nat"><h3>In der Natur</h3><i>${SPECIES[sp].latin}</i><p>${N.natur}</p></div>`; }
-  $('rTitle').textContent = t; $('rSub').textContent = sub; if ($('rBody').innerHTML !== h && $('rBody').dataset.h !== h){ $('rBody').innerHTML = h; $('rBody').dataset.h = h; }
+    h = T('Brut',`${z(0,.3)} Eier · ${z(.3,.7)} Larven · ${z(.7,9)} Puppen${B.some(b => b.hungry) ? ' · Larven hungern, es fehlt Futter' : ''}`)+T('Volk',`Platz für ${wCap(c)} Arbeiterinnen und Sammlerinnen, ${Math.ceil(wVoll(c))} belegt. Jeder Block schafft ${BAU.volk} Plätze mehr.`)+T('Auflösen','Geht nur, wenn keine Brut darin liegt.');
+  } else { const sp = s.sp, N = NATUR[sp]; t = SPECIES[sp].n; sub = N.kann;
+    h = `<div class="up rcard" style="border-color:${RAR[N.r].c}"><div class="rtop"><img src="${antPic(sp,stOf(c,sp))}" alt=""><div>${rarTag(sp)}<p>${isW(sp) ? 'Verteidigerin, braucht kein Revier' : (isR(sp) ? 'Lebt in ihrem Revier' : 'Arbeitet im ganzen Nest')+' · Stufe '+stOf(c,sp)}</p></div></div></div>`+T('Aufgaben',N.auf.map(k => `<b>${TASKS[k].n}</b>: ${TASKS[k].d}.`).join('<br>'))
+      +(isR(sp) ? T('Revier',`Mindestens ${N.min} Blöcke. ${N.je >= 1 ? N.je+(N.je > 1 ? ' Tiere' : ' Tier')+' je Block' : '1 Tier auf 2 Blöcken'}. Auflösen geht nur, wenn keine Tiere mehr darin leben.`) : '')+(abChit() && !isW(sp) && stOf(c,sp) < 5 ? T('Aufwerten',aufGeht(c,sp) ? `Stufe ${stOf(c,sp)+1} kostet ${aufCost(c,sp)} Chitin. Tiere und Revier verändern sich.` : `Stufe ${stOf(c,sp)+1} braucht eine höhere Kartenstufe (Karte: ${cardLv(sp)}).`) : '')
+      +`<div class="up nat"><h3>In der Natur</h3><i>${SPECIES[sp].latin}</i><p>${N.natur}</p></div>`; }
+  $('rTitle').textContent = t; $('rSub').textContent = sub; $('rBody').innerHTML = h;
 }
-$('rBody').addEventListener('click', e => { const b = e.target.closest('[data-ra]'); if (!b || b.disabled) return; const c = G.colonies[0], R = c.rev, sp = b.dataset.sp, a = b.dataset.ra;
-  if (a === 'one') R.q.push(sp); else if (a === 'auto'){ R.auto[sp] = !R.auto[sp]; if (!R.auto[sp]) R.q = R.q.filter(x => x !== sp); } else if (a === 'task') setTask(c,sp,b.dataset.k);
-  else if (a === 'open') rsheet = {k:'rv',sp}; else if (a === 'draw' || a === 'zone'){ rtool = {k:'bau', z:sp || b.dataset.k}; closeModal(); setView('under'); revHud(); if (freiAt(c) < 0) toast('Grabe zuerst mit der Schaufel freie Fläche.'); return; } else if (a === 'move'){ rtool = {k:'queen'}; closeModal(); revHud(); return; }
-  else if (a === 'auf') aufwerten(c,sp); else if (a === 'auflos'){ const id = zoneId(c,b.dataset.k), N = c.nest; for (let i=0;i<N.rv.length;i++) if (N.rv[i] === id){ N.rv[i] = N.fit[i] = 0; delete N.pr[i]; } R.mv++; if (!NATUR[b.dataset.k]) R.qf = b.dataset.k === 'lager' ? c.food : R.qf; closeModal(); revHud(); return; }
-  revSheet(); });
+$('rpanB').addEventListener('click', e => { const b = e.target.closest('[data-ra]'); if (!b || !rpan) return; const c = G.colonies[0], R = c.rev, sp = b.dataset.sp, a = b.dataset.ra, k = b.dataset.k, nein = b.getAttribute('aria-disabled') === 'true';
+  if (nein){ const n = sp && aufCost(c,sp); toast(a === 'one' ? legen(c,sp).nein : a === 'auf' ? (R.ups[sp] ? 'Die Aufwertung läuft. Arbeiterinnen bringen das Chitin.' : !aufGeht(c,sp) ? 'Dafür braucht die Karte eine höhere Stufe.' : 'Es fehlt Chitin: '+Math.floor(c.mat.chit)+' von '+n+'.') : a === 'move' ? 'Umziehen geht erst, wenn keine Feinde im Nest sind.' : k === 'brut' ? 'Auflösen geht nur ohne Brut.' : 'Auflösen geht nur, wenn keine Tiere mehr darin leben.'); return; }
+  rhalt = false;
+  if (a === 'one') R.q.push(sp); else if (a === 'auto'){ R.auto[sp] = !R.auto[sp]; if (!R.auto[sp]) R.q = R.q.filter(x => x !== sp); } else if (a === 'task') setTask(c,sp,k);
+  else if (a === 'open'){ rpan = {k:'rv',sp}; $('rpanB').scrollLeft = 0; } else if (a === 'info'){ rsheet = rpan; revSheet(); openModal('rsheet'); }
+  else if (a === 'draw' || a === 'zone'){ rpan = null; rtool = {k:'bau', z:sp || k}; if (freiAt(c) < 0) toast('Grabe zuerst mit der Schaufel freie Fläche.'); } else if (a === 'move'){ rpan = null; rtool = {k:'queen'}; }
+  else if (a === 'auf') aufwerten(c,sp); else if (a === 'auflos'){ const id = zoneId(c,k), N = c.nest; for (let i=0;i<N.rv.length;i++) if (N.rv[i] === id){ N.rv[i] = N.fit[i] = 0; delete N.pr[i]; } R.mv++; if (!NATUR[k]) R.qf = k === 'lager' ? c.food : R.qf; rpan = null; }
+  revHud(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && rpan && !modal){ rpan = null; revHud(); } });
 
-function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'none'}; begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; ncam.ts = Math.max(nestFit(), VH < 420 ? 40 : 44); ncam.x = NW/2; ncam.y = VH < 420 ? 2.1 : 4.6; hoverT = null; revHud(); }
+function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'none'}; rpan = null; begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; ncam.ts = Math.max(nestFit(), VH < 420 ? 40 : 44); ncam.x = NW/2; ncam.y = VH < 420 ? 2.1 : 4.6; hoverT = null; revHud(); }
 function revEnd(won){
   const i = G.opts.level, L = STORY[i], first = won && i >= cards.won, got = [], K = KAP[kapOf(i)], nq = first ? Object.keys(RQ).filter(k => RQ[k].ab === i+1) : [], lv0 = {}; for (const k in cards.c) lv0[k] = cardLv(k);
   let nk = 0; if (won){ dayRoll(); misAdd('win',1); saveNek(); }

@@ -260,7 +260,7 @@ mini.addEventListener('pointerdown', e => {
 });
 
 // ---------- UI wiring ----------
-document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => setTool(b.dataset.t)));
+document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => setTool(tool === b.dataset.t ? 'pan' : b.dataset.t)));   // nochmal drücken: wieder Karte schieben
 document.querySelectorAll('#speed button').forEach(b => b.addEventListener('click', () => setSpeed(+b.dataset.s)));
 document.querySelectorAll('.brood[data-b]').forEach(b => b.addEventListener('click', () => { if (enqueue(G.colonies[0], b.dataset.b)) updateHud(); }));
 $('btnAuto').addEventListener('click', () => { const c = G.colonies[0]; c.auto = !c.auto; $('btnAuto').setAttribute('aria-pressed', String(c.auto)); });

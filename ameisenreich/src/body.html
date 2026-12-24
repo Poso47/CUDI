@@ -2,15 +2,21 @@
 <div id="app">
   <header id="top">
     <span class="brand">Ameisenreich</span>
-    <div class="stat"><small>Futter</small><b id="sFood">0</b></div>
-    <div class="stat stat-mat"><small>Erde · Chitin</small><b id="sMat" title="Erde aus dem Graben für Kammern, Chitin für Forschung und Ausbau">0 · 0</b></div>
-    <div class="stat"><small>Volk</small><b id="sPop">0</b></div>
+    <div class="stat" title="Futter" data-sym="food"><small>Futter</small><b id="sFood">0</b></div>
+    <div class="stat stat-mat" title="Chitin" data-sym="chit"><small>Erde · Chitin</small><b id="sMat" title="Erde aus dem Graben für Kammern, Chitin für Forschung und Ausbau">0 · 0</b></div>
+    <div class="stat" title="Volk" data-sym="volk"><small>Volk</small><b id="sPop">0</b></div>
     <div class="stat opt-m"><small>Kaste A · S · K</small><b id="sCaste">0 · 0 · 0</b></div>
-    <div class="stat"><small>Königin</small><div class="qbar" id="sQueen"><i></i></div></div>
+    <div class="stat" title="Leben der Königin" data-sym="krone"><small>Königin</small><div class="qbar" id="sQueen"><i></i></div></div>
     <button class="stat lvstat" id="sLvBtn" title="Talentbaum (T)"><small id="sLv">Stufe 1</small><div class="xbar" id="sXp"><i></i></div><span class="tpdot" id="sTp" hidden></span></button>
     <div class="stat"><small id="sYear">Jahr 1</small><b id="sSeason">Frühling</b><div class="sbar" id="sSeasonBar"><i></i></div></div>
     <div class="stat opt-m"><small>Zeit</small><b id="sTime">0:00</b></div>
     <span class="spacer"></span>
+    <div id="revTop">
+      <span class="stat" id="sAtt" title="Nächster Angriff" data-sym="feind" hidden><b></b></span>
+      <button class="stat" id="rPause" aria-label="Pause"></button>
+      <button class="stat" id="rTempo" aria-label="Tempo" data-sym="tempo"><b>1×</b></button>
+      <button class="stat" id="rMenu" aria-label="Menü und Ton" data-sym="menu"></button>
+    </div>
     <div class="seg" id="speed" role="group" aria-label="Spielgeschwindigkeit">
       <button data-s="0" aria-pressed="false" title="Pause (Leertaste)">II</button>
       <button data-s="1" aria-pressed="true">1×</button>
@@ -25,7 +31,7 @@
     <canvas id="world"></canvas>
     <canvas id="mini" width="180" height="120" aria-label="Übersichtskarte"></canvas>
     <div id="toasts"></div>
-    <div id="goals" hidden><h4 id="goalsTitle">Ziele</h4><ul id="goalsList"></ul></div>
+    <div id="goals" hidden data-sym="ziel"><h4 id="goalsTitle">Ziele</h4><ul id="goalsList"></ul></div>
     <div id="hint"></div>
     <div id="abil" hidden></div>
     <div id="lvup" hidden><b id="lvupT">Stufe 2</b><small id="lvupS">+1 Talentpunkt</small></div>
@@ -140,9 +146,9 @@
           <h3>Steuerung</h3>
           <ul>
             <li><b>Bewegen</b>: Karte ziehen, mit zwei Fingern oder dem Mausrad zoomen, auf die Übersichtskarte tippen.</li>
-            <li><b>Spur</b>: Linie vom Bau zum Futter ziehen – Arbeiterinnen folgen dem Duft.</li>
-            <li><b>Verwischen</b>: Spuren löschen, zum Beispiel wenn sie an einem gefährlichen Nest vorbeiführen.</li>
-            <li><b>Fahne</b>: Sammelpunkt für Soldatinnen. Setze sie auf ein Insektennest, um es anzugreifen.</li>
+            <li><b>Duftspur</b>: Linie vom Bau zum Futter ziehen – Arbeiterinnen folgen dem Duft.</li>
+            <li><b>Wegwischen</b>: Spuren löschen, zum Beispiel wenn sie an einem gefährlichen Nest vorbeiführen.</li>
+            <li><b>Angriff hier</b>: Fahne als Sammelpunkt für Soldatinnen. Setze sie auf ein Insektennest, um es anzugreifen.</li>
           </ul>
           <h3>Dein Volk</h3>
           <ul>
@@ -216,6 +222,13 @@
     <button id="ralarm" hidden><b></b><small>Ansehen</small></button>
 <div id="rinfo" hidden></div>
     <div id="bauwahl" hidden></div>
+    <div id="rpan" hidden><p id="rpanS"></p><div id="rpanB"></div><button id="rpanX" aria-label="Schließen">×</button></div>
+    <div class="overlay" id="msheet" hidden>
+      <div class="card sheet" style="max-width:420px"><h2>Menü</h2>
+        <button class="go" data-close>Weiterspielen</button>
+        <button class="go ghost" id="mTon"></button>
+        <button class="go ghost" id="mHome">Speichern und zum Hauptmenü</button></div>
+    </div>
     <div class="overlay" id="rsheet" hidden>
       <div class="card sheet" style="max-width:820px">
         <h2 id="rTitle"></h2>
@@ -240,10 +253,10 @@
   <footer id="bar">
     <div class="group" id="tools" role="group" aria-label="Werkzeug">
       <span class="glabel">Werkzeug</span>
-      <button class="tool" data-t="pan" aria-pressed="true"><svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 4l7 9h-5v9h9v-5l9 7-9 7v-5h-9v9h5l-7 9-7-9h5v-9h-9v5l-9-7 9-7v5h9v-9h-5z"/></svg><b>Bewegen</b><small>Karte ziehen</small></button>
-      <button class="tool" data-t="trail" aria-pressed="false"><svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M7 41c14 0 4-18 17-18S28 8 41 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/></svg><b>Spur</b><small>Duft legen</small></button>
-      <button class="tool" data-t="erase" aria-pressed="false"><svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M27 7l14 14-17 19H13l-7-7z"/></svg><b>Verwischen</b><small>Spuren löschen</small></button>
-      <button class="tool" data-t="flag" aria-pressed="false"><svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M12 5v38" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M15 7l24 8-24 9z"/></svg><b>Fahne</b><small>Soldatinnen</small></button>
+      <button class="tool" data-t="pan" aria-pressed="true"><b>Bewegen</b><small>Karte ziehen</small></button>
+      <button class="tool" data-t="trail" aria-pressed="false" data-sym="trail"><b>Duftspur</b><small>Duft legen</small></button>
+      <button class="tool" data-t="erase" aria-pressed="false" data-sym="erase"><b>Wegwischen</b><small>Spuren löschen</small></button>
+      <button class="tool" data-t="flag" aria-pressed="false" data-sym="flag"><b>Angriff hier</b><small>Soldatinnen</small></button>
     </div>
     <div class="group" id="buildG"></div>
     <div class="group" id="broodG">
@@ -256,8 +269,8 @@
       <button class="brood" data-b="honey"><b>Honigtopf</b><small>ab Stufe 9</small><span class="q"></span></button>
     </div>
     <div class="group">
-      <button class="act" id="btnView" aria-pressed="false"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40V9M11 21L24 8l13 13"/></svg><b>Bau</b><small>Kammern graben</small></button>
-      <button class="act" id="btnDuel"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M9 9l27 27M39 9L12 36M29 39l10-10M9 29l10 10"/></svg><b>Angreifen</b><small>Kriegerinnen losschicken</small></button>
+      <button class="act" id="btnView" aria-pressed="false"><b>Bau</b><small>Kammern graben</small></button>
+      <button class="act" id="btnDuel" data-sym="duell"><b>Angreifen</b><small>Kriegerinnen losschicken</small></button>
       <button class="act" id="btnResearch"><b>Forschung</b><small id="resHint">6 Zweige</small></button>
       <button class="act" id="btnTal"><b>Talente</b><small id="talHint">Stufe 1</small></button>
       <button class="act" id="btnAuto" aria-pressed="false"><b>Auto-Brut</b><small>Arbeiterinnen</small></button>
