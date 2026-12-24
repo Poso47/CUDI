@@ -14,9 +14,10 @@ Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere
 ## 2. Die Formel
 | Bleibt immer gleich | Wird je Volk getauscht |
 |---|---|
-| 5 Rohstoffe, Namen und Symbole | Aussehen des Nestes (Erde, Wabe, …) |
+| 5 Rohstoffe mit festem Zweck | Aussehen des Nestes (Erde, Wabe, …), Name und Bild der ersten beiden Rohstoffe |
 | Ablauf einer Runde, Graben und Bauen | Form des Rasters (Quadrat, Sechseck, …) |
-| Königinnenduft | welche Art auf welchem Platz sitzt |
+| Königinnenduft | wie Eier, Brut und Vorrat liegen, nach dem echten Tier |
+| Zahl und Reihenfolge der Schritte vom Vorrat zum Tier | welche Art auf welchem Platz sitzt |
 | Anzahl, Seltenheit, Größe und Aufgabe jedes Platzes | Name, Zeichnung und echtes Vorbild |
 | Rollen der Gegner und Bosse | welche Tiere diese Rollen spielen |
 | Zucht, Karten, Level, Laden, Duell, Menüs | Farben und kleine Dinge im Biom |
@@ -24,7 +25,7 @@ Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere
 ## 3. Die festen Teile
 
 ### Rohstoffe ✔
-Genau fünf, nie mehr, nie anders benannt. In einer Runde sind höchstens drei zu sehen.
+Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und aussehen, ihr Zweck bleibt gleich. In einer Runde sind höchstens drei zu sehen.
 | Rohstoff | Wofür | Woher | Ab Level |
 |---|---|---|---|
 | Futter (orange Kugel) | bauen, brüten, Königin und Larven füttern | Pilze, Obst, essbare Pflanzen, besiegte Gegner | 1 |
@@ -33,7 +34,24 @@ Genau fünf, nie mehr, nie anders benannt. In einer Runde sind höchstens drei z
 | Erbgut (grüne Kapsel, 4 Seltenheiten) | züchten, später kreuzen | besiegte Gegner | 18 ○ |
 | Nektar (goldener Tropfen) | Waben im Laden | alle Tagesaufgaben, neuer Rang, Kauf | nach Level 1 |
 
-Alles Essbare sieht gleich aus. Alles Getragene wird im Nest sichtbar gestapelt.
+| Platz | Ameise | Biene | Spinne |
+|---|---|---|---|
+| Futter | Futter (orange Kugel) | **Honig** (goldene Zelle, getragen als goldene Kugel), gesammelt an Blüten | offen |
+| Chitin | Chitin (blauer Panzer) | **Propolis** (rotbrauner Klumpen) | offen |
+
+Alles Essbare eines Volkes sieht gleich aus. Alles Getragene wird im Nest sichtbar gelagert: bei Ameisen als Haufen, bei Bienen füllt sich Zelle für Zelle.
+
+### Brut wie beim echten Tier ✔
+| Schritt | Ameise | Biene |
+|---|---|---|
+| Vorrat | Haufen auf dem Boden | in Zellen der Wabe |
+| Königin | wird gefüttert, legt Eier ab | wird gefüttert, steckt den Hinterleib in eine leere Zelle |
+| Ei | Häufchen am Boden | **ein Ei je Zelle, nie lose auf dem Boden** |
+| Larve | liegt in der Kammer, wird gefüttert | liegt gekrümmt in ihrer Zelle, wird dort gefüttert |
+| Puppe | Kokon | Zelle mit Deckel |
+| Schlüpfen | aus dem Kokon | aus der Zelle |
+
+Bei den anderen Bienenarten liegt die Brut so, wie die Art es wirklich macht: Brutspirale (Zuckerbeutelbiene), Wachsnäpfe (Riesenhummel), Holzkammern (Blaue Holzbiene), Sandzellen (Zwergbiene).
 
 ### Ablauf einer Runde ✔
 1. Die Königin startet in einer winzigen Kammer, sie ist zugleich die erste Brutstätte.
@@ -66,12 +84,12 @@ Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
 2. **ein** Boden mit Kante
 3. **ein** großes Zeichen, das das echte Nest zeigt (Nadelhügel, Holzgänge, Brutspirale)
 4. **höchstens drei** kleine Dinge aus der echten Heimat
-5. Tiere und Eier
+5. Tiere und ihre Brut, gelagert wie beim echten Tier
 
 - Nest bleibt Nest: nie Himmel, Horizont oder ganze Landschaft.
-- Die Mitte ist schlicht: Gang, Königin, Eier, Trägerinnen mit Futter.
+- Die Mitte ist schlicht: Gang, Königin, Brut, Vorrat, Trägerinnen.
 - Reviere laufen weich ineinander, keine harte Kante.
-- Nichts zeichnen, was wie ein sechster Rohstoff aussieht (Honig, Pollen, Töpfe).
+- Nichts zeichnen, was wie ein sechster Rohstoff aussieht (Pollen, Töpfe, goldene Tropfen).
 - Farbe wegdenken: Das Biom muss an der Form erkennbar bleiben.
 - **Mutation:** ein Merkmal wächst durch das vorhandene Revier. **Kreuzung:** aus beiden Baustoffen entsteht ein neuer.
 
@@ -113,15 +131,16 @@ Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farb
 ### Was bei den Bienen falsch war
 | Bereich | Vorher | Jetzt wie bei den Ameisen |
 |---|---|---|
-| Rohstoffe | Honig und Propolis | Futter und Chitin |
+| Rohstoffe | Honig, Propolis und dazu Pollen und Töpfe | genau 5, Futter heißt Honig, Chitin heißt Propolis |
+| Brut | Eier lose auf dem Boden | ein Ei je Zelle |
 | Bauen | eigenes Wabensymbol | Schaufel, dann Hammer |
 | Steuern | Schwänzeltanz | Königinnenduft |
 | Gegner | eigene Liste neben den zähmbaren | dieselben 10 Familien |
 | Arten | 6 mit falscher Seltenheit, Aufgaben ohne festen Platz | gleiche Seltenheit, Größe und Aufgabe je Platz |
 | Verteidigerinnen | Jataí selten | gewöhnlich, wie die Rasenameise |
-| Königinnen | Wirkung auf Propolis | dieselben 7 Wirkungen |
+| Königinnen | eigene Wirkungen | dieselben 7 Wirkungen |
 | Kreuzungen | 2 selten, 2 episch, 2 legendär | 1 selten, 3 episch, 2 legendär |
-| Biome | Honig, Pollen, Töpfe, zu viele Dinge | Biom-Rezept |
+| Biome | Pollen, Töpfe, zu viele Dinge | Biom-Rezept |
 
 ### 20 Arten
 | Platz | Ameise | Biene | Aufgaben | Seltenheit | Größe |
@@ -190,6 +209,8 @@ Die Rollen sind Spielregeln. Belegt ist davon nur, was in `NATUR.md` eine Quelle
 |---|---|
 | Volk, Nestmaterial, Rasterform | |
 | Aussehen von Gang und Königinnenkammer | |
+| Name und Bild von Futter und Chitin | |
+| Wie liegen Vorrat, Ei, Larve und Puppe beim echten Tier? | |
 | Platz 1 bis 20: Art, echtes Vorbild, Quelle, Kraft | |
 | Plätze 10 bis 20: Wand, Boden, Nestzeichen, höchstens 3 Dinge | |
 | 5 Verteidigerinnen, 7 Königinnen nach Rolle | |
@@ -203,7 +224,8 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 
 ## 6. Abnahme vor jedem Zeigen
 - [ ] Anzahl, Seltenheit, Größe und Aufgabe stimmen mit Abschnitt 4 überein
-- [ ] nur die 5 Rohstoffe, gleiche Symbole
+- [ ] nur die 5 Rohstoffe, höchstens Futter und Chitin umbenannt
+- [ ] Eier und Vorrat liegen wie beim echten Tier
 - [ ] gleiche Bedienung
 - [ ] Biom-Rezept eingehalten, höchstens drei kleine Dinge
 - [ ] alle Gruppen dabei: Arten, Verteidigerinnen, Gezähmte, Kreuzungen, Mutierte, Gegner
@@ -213,6 +235,7 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 
 ## 7. Eigene Ideen, zu denen das Ja fehlt
 Nichts davon ist festgelegt. Vor der Verwendung fragen.
+- Woher Propolis kommt: in echt von Baumharz und Knospen, nicht von besiegten Gegnern. Vorschlag: Harzstellen draußen, die von Gegnern bewacht werden. So muss man wie beim Chitin dafür kämpfen.
 - Kriegsgrund: Ameisen und Bienen teilen sich eine Linde, die Spinne stiehlt bei beiden.
 - Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
 - Im fremden Nest müssen auch Bienen laufen statt fliegen.
@@ -222,4 +245,4 @@ Nichts davon ist festgelegt. Vor der Verwendung fragen.
 - Mutation „Flügel“ heißt bei Bienen „Schmetterlingsflügel“, weil sie schon Flügel haben.
 - Neuer Spielname, weil „Ameisenreich“ für drei Völker nicht mehr passt.
 
-Zurückgenommen: Honig und Propolis als Rohstoffe, Schwänzeltanz als Steuerung, eigenes Symbol fürs Bauen.
+Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol fürs Bauen.

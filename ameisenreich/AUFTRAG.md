@@ -152,3 +152,7 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Verstanden als:** Aus dem ganzen Ameisen-Projekt einen Leitfaden machen, mit dem jedes Tier 1 zu 1 gleich entsteht. Dann die Bienen in allem abgleichen, nicht nur bei den Biomen. Keine eigenen Zusätze.
 **Ergebnis:** `LEITFADEN.md`, ruhige Bienenbiome (`innenB`), drei Vergleichsbilder (`abSpiel`, `abArten`, `abTiere`). Im Spiel nichts geändert.
 **Danach, erst nach dem Ja:** restliche Bilder je Volk in der Reihenfolge aus Abschnitt 5 des Leitfadens.
+
+### Nachtrag: Brut in der Wabe
+**Verstanden als:** Eier liegen in Zellen und werden dort gelegt, alles näher am echten Tier, auch das Futter. Es bleiben 5 Rohstoffe, bei den Bienen heißt Futter Honig und Chitin Propolis.
+**Ergebnis:** `innenB` neu, Nahaufnahmen `abBrut`, `abSpiel` mit Honig, Propolis und Zellen. Offen: Herkunft von Propolis.
