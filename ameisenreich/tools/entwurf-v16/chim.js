@@ -1,7 +1,7 @@
 (()=>{
 // Mischwesen aus echten Körperteilen: Kopf, Rumpf, Hinterleib, Beine, Flügel, Waffen und Haut kommen getrennt von den Eltern
 const OL='#140b08', M2=(f)=>x=>{for(const s of[1,-1]){x.save();x.scale(1,s);f(x,s);x.restore();}};
-const hx=c=>{c=c.replace('#','');return[0,2,4].map(i=>parseInt(c.substr(i,2),16));}, mix=(a,b,t)=>{a=hx(a);b=hx(b);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');}, lt=(c,t)=>mix(c,'#fff4dc',t), dk=(c,t)=>mix(c,'#1a0820',t);
+const hx=c=>{c=c.replace('#','');if(c.length===3)c=[...c].map(k=>k+k).join('');return[0,2,4].map(i=>parseInt(c.substr(i,2),16));}, mix=(a,b,t)=>{a=hx(a);b=hx(b);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');}, lt=(c,t)=>mix(c,'#fff4dc',t), dk=(c,t)=>mix(c,'#1a0820',t);
 function form(x,P,c,bb,tex,lw=6){ // plastische Form: Verlauf, Muster, Schatten unten, Lichtkante, Glanz, Umriss
  const [a,b,w,h]=bb;x.save();let g=x.createRadialGradient(a+w*.6,b+h*.24,2,a+w*.5,b+h*.5,Math.max(w,h)*.68);g.addColorStop(0,lt(c,.42));g.addColorStop(.38,c);g.addColorStop(1,dk(c,.58));x.fillStyle=g;x.fill(P);x.clip(P);if(tex)tex(x);
  g=x.createLinearGradient(0,b,0,b+h);g.addColorStop(.5,'rgba(20,4,30,0)');g.addColorStop(1,'rgba(20,4,30,.5)');x.fillStyle=g;x.fillRect(a,b,w,h);x.translate(-1,4.5);x.strokeStyle='rgba(255,246,220,.5)';x.lineWidth=5;x.stroke(P);x.restore();x.strokeStyle=OL;x.lineWidth=lw;x.lineJoin='round';x.stroke(P);

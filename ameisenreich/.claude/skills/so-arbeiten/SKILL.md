@@ -1,0 +1,62 @@
+---
+name: so-arbeiten
+description: >
+  Feste Arbeitsweise des Nutzers für dieses Spiel. Bei JEDER Aufgabe zuerst laden: neues Volk, neue Arten,
+  Biome, Fähigkeiten, Kreuzungen, Mutationen, Menüs, Skizzen oder Einbau. Enthält Ablauf, Zählliste,
+  Regeln für Fähigkeiten und Biome und die Endprüfung.
+---
+
+# So arbeiten wir
+
+## Ablauf, immer in dieser Reihenfolge
+1. **Alte Wünsche lesen.** `CLAUDE.md`, `PLAN.md`, `AUFTRAG.md`. Eine neue Idee ersetzt nie still einen alten Wunsch.
+2. **Eigenen Auftrag schreiben.** Den Wunsch in zwei, drei genaue Sätze fassen (`AUFTRAG.md`).
+3. **Zählen, bevor gezeichnet wird.** Ameisen sind das Maß (Liste unten). Fehlt etwas, wird es mitgemacht. „Offen“ gemeldete Teile gelten als nicht fertig.
+4. **Natur nachschlagen.** Jede Art, jede Kraft hat ein echtes Vorbild mit Quelle in `NATUR.md`. Erfundenes als erfunden kennzeichnen.
+5. **Skizzen zuerst**, in der Spielgrafik. Gebaut wird erst nach einem klaren Ja.
+6. **Jedes Bild selbst ansehen** und ausbessern, bevor der Nutzer es sieht.
+7. **Ehrlich bewerten**, aus Sicht des Spielers. Unter 9,5 von 10 weiterarbeiten. Nicht einfach zustimmen.
+8. **Mitdenken:** Was hat der Nutzer vergessen, was macht es besser? Lücken, die ich kenne, gleich schließen.
+9. **Sichern** (Plan, Quellen, Commit, Push), dann kurz auf Deutsch berichten, Ergebnis zuerst, eine klare Frage am Ende.
+
+Gerade aufs Ziel zu, sparsam mit Schritten, nur kostenlose Mittel.
+
+## Zählliste: jedes Volk gleich groß
+| Teil | Anzahl | Bild |
+|---|---|---|
+| Arten | 20 | jede mit eigener Kraft |
+| Verteidigerinnen | 5 | immer draußen |
+| Königinnen | 7 | |
+| Biome für Kämpferinnen | 11 | eigener Boden, eigene Dinge, eigener Rand |
+| Zähmbare Insekten | 10 Familien × 5 Arten = 50 | je Familie 2 gewöhnlich, 1 selten, 1 episch, 1 legendär, eigenes Biom |
+| Mutationen | 16 | 4 je Seltenheit, jede verändert auch das Biom |
+| Kreuzungen als Beispiel | 6 | eigenes Biom aus beiden Eltern |
+| Kräfte im Kampf | 6 | |
+| Larven zur Wahl | 3 | |
+| Generationen bis zur eigenen Art | 3 | |
+| Ausbaustufen, Mischzonen | 3 und 3 | |
+| Insektenbuch | 50 Felder | |
+| Gegner | 11 | |
+
+## Prüfliste: jedes Tier in jedem System
+Reine Arten, Verteidigerinnen, Gezähmte, Kreuzungen, Mutierte, Gegner. Für jede Gruppe: Raum und Biom, Platz, Aufgabe, Brut, Nahrung, Karte und Deck, Duell, Laden, Anzeige, Freischaltung, Seltenheit.
+
+## Fähigkeiten dürfen nicht stumpf sein
+Eine Kraft ist erst fertig, wenn alle fünf Punkte stimmen:
+1. **Vorbild:** echte Eigenschaft der Art.
+2. **Auslöser:** wann passiert es?
+3. **Sichtbar:** was sieht man auf dem Handy ohne Text?
+4. **Entscheidung:** was macht der Spieler deswegen anders?
+5. **Einmalig:** keine zweite Karte kann dasselbe.
+
+Verboten: nur eine Zahl höher („läuft schneller“, „hält mehr aus“), eine Eigenschaft ohne Wirkung im Spiel („wohnt im Schneckenhaus“) und Kräfte für Dinge, die es im Volk nicht gibt.
+
+## Biome müssen sich unterscheiden
+- Nie nur Farbe oder Licht. Boden, Bauform, Pflanzen und Dinge, Rand und Umriss sind je Biom verschieden.
+- Test: Licht und Farbe wegdenken. Erkennt man das Biom noch an der Form?
+- **Nest bleibt Nest:** Ameisen leben in Erde, Bienen in der Wabe. Nie eine Landschaft mit Himmel und Horizont hineinsetzen (vom Nutzer abgelehnt). Stattdessen viele Dinge der echten Heimat einmischen: Rückwand, Boden, Decke, Pflanzen, Baustoffe und die echte Nestform der Art (Beispiel: `tools/entwurf-v16/innen.js`).
+- **Erst wenige Beispiele zeigen**, dann die ganze Reihe zeichnen.
+- Was für ein Volk verbessert wird, gilt auch für die anderen Völker.
+- Passt zur Art und ihrer Kraft. Biome wachsen ineinander, keine harte Kante.
+- **Mutation:** wächst sichtbar durch jedes Biom, in dem das Tier lebt.
+- **Kreuzung:** kein halb und halb, sondern ein neuer Ort, der nur aus diesen beiden Eltern entstehen kann.
