@@ -9,7 +9,7 @@ function antPic(sp){   // kleines Bild der Art für Karten
   x.translate(60,60); x.rotate(-Math.PI/2); x.scale(k,k); x.drawImage(fr,-fr.width/2,-fr.height/2); return ANTPIC[sp] = c.toDataURL();
 }
 const rarTag = sp => { const r = RAR[NATUR[sp].r]; return `<span class="rar" style="color:${r.c}">${r.s} ${r.n}</span>`; };
-const spName = sp => SPECIES[sp].n.replace(/([a-zäöüß]{4,})(ameise)/, '$1\u00ad$2').replace('Blattschneider','Blatt\u00adschneider').replace('Argentinische','Argenti\u00adnische').replace('Schildkröten','Schild\u00adkröten');
+const spName = sp => SPECIES[sp].n.replace(/([a-zäöüß]{4,})(ameise)/, '$1\u00ad$2').replace('Blattschneider','Blatt\u00adschneider').replace('Argentinische','Argenti\u00adnische').replace('Schildkröten','Schild\u00adkröten').replace('Explodierende','Explo\u00addierende');
 const taskTxt = sp => NATUR[sp].auf.map(t => TASKS[t].n).join(' · ');
 function pathWord(n){ return n < 0 ? 'zu' : n <= 5 ? 'zu kurz' : n <= 8 ? 'knapp' : n <= 18 ? 'gut' : 'sehr lang'; }
 
@@ -90,7 +90,7 @@ const RTUT = {
   ],
 };
 RTUT[6] = [
-  {t:'Neu: Dein Volk trägt jetzt vier Arten. Zeichne für jede ein Revier ein.', at:qTile, done:c => c.rev.deck.every(sp => planned(c,sp) >= NATUR[sp].min)},
+  {t:'Neu: Dein Volk trägt jetzt fünf Arten. Zeichne für jede ein Revier ein.', at:qTile, done:c => revArten(c.rev.deck).every(sp => planned(c,sp) >= NATUR[sp].min)},
 ];
 RTUT[7] = [
   {t:'Geh nach oben und ziehe eine Spur zu den Blattläusen. Ihr Honigtau wächst immer nach.', done:c => (c.rev.honig || 0) >= 10},
@@ -168,6 +168,7 @@ function revUp(){
 }
 function openRev(s){ rsheet = s; if (s.k === 'queen') G.colonies[0].rev.sawQ = true; openModal('rsheet'); revSheet(); }
 function revCardRow(c,sp){
+  if (isW(sp)) return wCardRow(c,sp);
   const R = c.rev, id = rvId(c,sp), have = rvTiles(c,sp).length, min = NATUR[sp].min, plan = planned(c,sp), rdy = have >= min, q = R.q.filter(x => x === sp).length+rvBrood(c,sp), full = rvPop(c,sp)+q >= rvCap(c,sp);
   return `<div class="up rcard" style="border-color:${rcol[id-1]}"><div class="rtop"><img src="${antPic(sp)}" alt=""><div><h3>${SPECIES[sp].n}</h3>${rarTag(sp)}<p>${taskTxt(sp)}</p></div></div>
     <p class="rst">${rdy ? `${rvPop(c,sp)} von ${rvCap(c,sp)} Tieren${q ? ' · '+q+' in der Brut' : ''}` : plan ? `Revier: ${have} von ${min} Blöcken frei gegraben` : `Braucht ein Revier mit mindestens ${min} Blöcken`}</p>
@@ -178,7 +179,7 @@ function revSheet(){
   const c = G.colonies[0], R = c.rev, s = rsheet; let t, sub, h;
   if (s.k === 'queen'){ const n = pathLen(c); t = G.opts.level < 3 ? 'Deine Königin' : QUEENS[c.qKey].n; sub = `Leben ${Math.ceil(c.hp)} / ${c.maxHp} · Futter ${Math.floor(c.food)} · Weg zu ihr: ${n} Blöcke (${pathWord(n)})${c.food < 5 ? ' · Sie hungert und legt keine Eier' : ''}`;
     h = (G.opts.level < 3 ? '' : `<p class="qfx" style="border-color:${QUEENS[c.qKey].c}">${RQ[c.qKey].kann}</p>`)+R.deck.map(sp => revCardRow(c,sp)).join('')+(G.opts.level >= 1 ? `<div class="up"><h3>Umziehen</h3><p>Die Königin zieht in eine freie Fläche von 2 × 2 Blöcken. Ein Weg von 9 bis 18 Blöcken schützt sie, ohne das Volk hungern zu lassen. Ab Tiefe 9 ist es gleichmäßig warm: Dort kostet die Brut am wenigsten (jetzt Tiefe ${qDeep(c)}${broodCost('lasius') > NATUR.lasius.cost ? ', +'+Math.round((depthF(c)-1)*100)+' % Brutkosten' : ''}).</p><button data-ra="move" ${R.inv.length ? 'disabled' : ''}>Neue Kammer wählen</button></div>` : '');
-  } else { const sp = s.sp, N = NATUR[sp], cur = R.task[sp]; t = 'Revier: '+SPECIES[sp].n; sub = N.kann;
+  } else { const sp = s.sp, N = NATUR[sp], cur = R.task[sp]; t = (isW(sp) ? 'Verteidigerin: ' : 'Revier: ')+SPECIES[sp].n; sub = N.kann;
     const opts = N.auf.length > 1 ? [...N.auf,'beide'] : N.auf;
     h = revCardRow(c,sp)+`<div class="up"><h3>Aufgabe</h3>${opts.map(k => `<button class="task ${cur === k ? 'on' : ''}" data-ra="task" data-sp="${sp}" data-k="${k}"><b>${k === 'beide' ? 'Beides' : TASKS[k].n}</b><span>${k === 'beide' ? 'Die Hälfte macht dies, die andere Hälfte das.' : TASKS[k].d}</span></button>`).join('')}</div>
       <div class="up nat"><h3>In der Natur</h3><i>${SPECIES[sp].latin}</i><p>${N.natur}</p></div>`; }
@@ -196,7 +197,7 @@ function revEnd(won){
   if (first){ nk = L.rang > cards.rang ? RANG_N : 0; if (nk) nektar(nk, 'Rang '+L.rang+' erreicht'); cards.won = i+1; try { navigator.storage.persist().catch(() => {}); } catch(e){} if (L.rang) cards.rang = Math.max(cards.rang,L.rang); if (L.gibt) got.push(giveCard(L.gibt)); if (L.wabe) for (let k=0;k<3;k++) got.push(giveCard(rollCard())); if (cards.deck.length < rvn()) for (const g of got) if (cards.deck.length < rvn() && !cards.deck.includes(g.k)) cards.deck.push(g.k); saveCards(); }
   const last = i >= STORY.length-1, c = G.colonies[0]; if (won && last) achGive('herrscher');
   $('endTitle').textContent = won ? (i === K.bis ? 'Kapitel '+(kapOf(i)+1)+' geschafft: '+K.n : 'Level geschafft') : 'Deine Königin ist gefallen';
-  $('endSub').textContent = won ? (first ? (L.rang ? 'Rang '+L.rang+': '+rvn()+' Reviere und Kartenstufe '+(cards.rang+1)+'. ' : '')+(nk ? '+'+nk+' Nektar. ' : '')+'Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
+  $('endSub').textContent = won ? (first ? (L.rang ? 'Rang '+L.rang+': Kartenstufe '+(cards.rang+1)+'. ' : '')+(PLATZ.includes(i+1) ? 'Neuer Platz im Deck, jetzt '+rvn()+'. ' : '')+(nk ? '+'+nk+' Nektar. ' : '')+'Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
   $('endStars').innerHTML = got.map((g,k) => `<span class="won r${NATUR[g.k].r}" style="--rc:${RAR[NATUR[g.k].r].c};animation-delay:${.25+k*.45}s"><img src="${antPic(g.k)}" alt=""><b>${spName(g.k)}</b><small>${RAR[NATUR[g.k].r].s} ${g.neu ? 'Neu!' : cardLv(g.k) > (lv0[g.k] || 1) ? 'Stufe '+cardLv(g.k)+' erreicht!' : lvInfo(g.k).max ? 'höchste Stufe' : 'noch '+lvInfo(g.k).noch+' bis Stufe '+(cardLv(g.k)+1)}</small></span>`).join('')+nq.map(k => `<span class="won qw" style="--rc:${QUEENS[k].c};--qc:${QUEENS[k].c};animation-delay:${.25+got.length*.45}s"><i></i><b>${QUEENS[k].n}</b><small>Neue Königin</small></span>`).join('');
   $('endStats').innerHTML = [['Spielzeit',fmtT(G.t)],['Futter gesammelt',Math.floor(c.st.gathered)],['Ameisen geschlüpft',c.st.born],['Gegner besiegt',c.st.kills],['Eigene Verluste',c.st.lost],['Blöcke gegraben',c.nest.dug]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
   if (won && !last){ $('btnAgain').textContent = STORY[i+1].deck ? 'Nächstes Level' : 'Deck wählen'; endAction = () => { settings.story = i+1; saveSettings(); if (STORY[i+1].deck) beginStory(i+1); else { $('end').hidden = true; showMenu('prep'); } }; }

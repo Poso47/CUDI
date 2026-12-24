@@ -19,6 +19,15 @@ Die Wirkung jeder Königin ist eine Spielregel. Der Naturtext dazu ist belegt, a
 - Ameisenlöwe wirft Sand: https://www.colorado.edu/asmagazine/2017/06/02/ingenious-predator-digs-pit-traps
 - Erfunden: Der Trichter des Riesen wächst ohne Ende, und Schnappkieferameisen springen im Spiel sicher aus jeder Falle.
 
+## Verteidigerinnen der Ameisen
+Seiten im Dezember 2026 geöffnet und gelesen, wenn nichts anderes dabeisteht.
+- Rasenameise (Tetramorium caespitum): Kämpfe zwischen Nachbarvölkern mit Tausenden Arbeiterinnen. Ob eine kämpft, hängt davon ab, ob sie kurz zuvor Schwestern getroffen hat https://pmc.ncbi.nlm.nih.gov/articles/PMC5112987 · dunkelbraun bis schwärzlich, Beine und Fühler gelblich braun https://de.wikipedia.org/wiki/Gemeine_Rasenameise
+- Herzgasterameise (Crematogaster): herzförmiger Hinterleib, wird bei Gefahr gehoben, Gift wird aufgestrichen und vertreibt andere Ameisen https://en.wikipedia.org/wiki/Crematogaster · Farben nach Crematogaster scutellaris, roter Kopf, schwarzer Hinterleib https://en.wikipedia.org/wiki/Crematogaster_scutellaris . In echt ist auch die Brust schwarz, im Spiel ist sie dunkelrot, damit man die Teile unterscheiden kann.
+- Matabele-Ameise (Megaponera analis): trägt Verletzte heim, sehr schwer Verletzte bleiben zurück https://en.wikipedia.org/wiki/Megaponera · Schwestern lecken im Nest die Wunden, ohne Pflege starben 80 statt 10 von 100 innerhalb von 24 Stunden https://pmc.ncbi.nlm.nih.gov/articles/PMC5829198 . Farbe und helle Streifen am Hinterleib sind nicht belegt, nur vereinfacht gezeichnet.
+- Explodierende Ameise (Colobopsis explodens): rötlich braun, kleine Arbeiterinnen spannen den Hinterleib an, bis er reißt, und sterben. Das Sekret ist klebrig und leuchtend gelb https://pmc.ncbi.nlm.nih.gov/articles/PMC5919914 . Der gelbe Hinterleib von außen ist übertrieben gezeichnet.
+- Riesenameise (Dinoponera): 3 bis 4 cm, jagt allein, starker Stich https://en.wikipedia.org/wiki/Dinoponera · kohlschwarz, Nachbarinnen verhaken sich an der Reviergrenze mit den Kiefern https://en.wikipedia.org/wiki/Dinoponera_gigantea
+- Erfunden: alle Zahlen und Obergrenzen, dass die Arten ein gemeinsames Volk bilden und nur draußen wachen, die Reihe, die den Weg versperrt, und das Teilen von Treffern darin, dass Gegner vor dem Gift zurücklaufen, die Pflege am Eingang und auch für andere Arten, dass Kleber große Käfer und Spinnen festhält und dass die Riesenameise immer den stärksten Angreifer hält. In echt pflegen sich Matabele-Ameisen nur untereinander.
+
 ## Bienenvolk (Entwurf v17)
 Deutsche Namen „Räuberbiene“, „Kriegerbiene“, „Geierbiene“, „Nachtbiene“, „Beißbiene“ und „Zuckerbeutelbiene“ sind frei übersetzt.
 - Streit um Honigtau: https://en.wikipedia.org/wiki/Honeydew_(secretion) , https://antwiki.org/wiki/Honeydew_Gatherers · Bienen fächeln Ameisen weg: https://www.scientificamerican.com/article/honeybees-defend-their-hive-by-slapping-invading-ants/

@@ -95,7 +95,7 @@ function nearBug(a,range){
 const nearNest = (a,range) => { for (const n of G.nests) if (!n.gone && Math.hypot(n.x-a.x,n.y-a.y) < range) return n; return null; };
 
 function bite(b,t,dmg){
-  t.hp -= dmg*(1+.14*b.T)*TUNE.insDmg*(t.c ? M(t.c,'spdr') : 1); if (rnd() < .5) fxHit(t.x,t.y,'#e0573f');
+  t.hp -= wTeilen(t, dmg*(1+.14*b.T)*TUNE.insDmg*(t.c ? M(t.c,'spdr') : 1)); if (rnd() < .5) fxHit(t.x,t.y,'#e0573f');
   if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; fxDeath(t.x,t.y,t.c.color,t.c.spKey,t.type); if (t.carry) dropCrumb(t.x,t.y,t.carry); }
 }
 function bugMove(b,dist){
@@ -107,6 +107,7 @@ function bugStep(b,dt,i){
   const g = G, I = INSECTS[b.k], n = b.n, beh = I.beh, winter = g.S && g.S.winter && g.biome !== 'cave';
   if (b.cd > 0) b.cd -= dt;
   if (b.play > 0){ b.play -= dt; return; }
+  if (wHalt(b,dt)) return;
   if (!n){ b.od -= dt; if (b.od <= 0) b.hp = -1; }   // Nest weg: das Tier irrt umher und verschwindet
   const hx = n ? n.x : b.x, hy = n ? n.y : b.y, hd = Math.hypot(hx-b.x,hy-b.y), alarm = n && g.t-(n.alarm ?? -99) < 5;
   const hurt = g.t-(b.lh ?? -99) < 3;

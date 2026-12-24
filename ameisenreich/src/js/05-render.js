@@ -123,7 +123,7 @@ function antSprites(col, spKey){
 }
 // Pixel-Art-Ameise: Kopf (+x), Brust, Stielchen, Hinterleib in Volksfarbe, 6 Beine im Dreifußgang, Fühler, 1-Pixel-Umriss
 function pixelAnt(col, sp){
-  const out = {photo:true}, shape = sp.shape || 'std';
+  const out = {photo:true}, shape = sp.shape || 'std', WB = sp.wa && WBAU[Object.keys(SPECIES).find(k => SPECIES[k] === sp)];   // Verteidigerinnen: eigener Körperbau
   const tone = (c) => { const [r,g,b] = hex(c); const t = (k) => k < 0 ? [r*(1+k)|0, g*(1+k)|0, b*(1+k)|0] : [r+(255-r)*k|0, g+(255-g)*k|0, b+(255-b)*k|0]; return [t(.28), t(-.05), t(-.42), t(-.68)]; };
   for (const type of TYPE_IDX){
     out[type] = [];
@@ -145,25 +145,26 @@ function pixelAnt(col, sp){
       const line = (x0,y0,x1,y1,c) => { x0 = C+x0*u; y0 = C+y0*u; x1 = C+x1*u; y1 = C+y1*u; const n = Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))); for (let i=0;i<=n;i++) put(x0+(x1-x0)*i/n, y0+(y1-y0)*i/n, c); };
       // Körper
       const gr = type === 'scout' ? [4.0,3.0] : type === 'nurse' ? [4.2,3.4] : [4.6,3.6];
-      if (type === 'honey'){ ell(-4.6,0,6.3,5.6,TG); ell(-6.2,-2.2,1.6,1.1,[[255,236,170],[255,236,170],[255,236,170],[255,236,170]]); }
+      if (WB) WB.k(ell,tone); else if (type === 'honey'){ ell(-4.6,0,6.3,5.6,TG); ell(-6.2,-2.2,1.6,1.1,[[255,236,170],[255,236,170],[255,236,170],[255,236,170]]); }
       else ell(-5.6,0,gr[0]*(slim?.92:1),gr[1]*(slim?.85:1),TG);
-      ell(-1.2,0,1.0,.9,TB);
+      if (!WB){ ell(-1.2,0,1.0,.9,TB);
       ell(1.3,0,2.5*(slim?1.1:1),1.6,TB);
-      ell(big ? 5.4 : 5.0, 0, big ? 3.1 : 2.4, big ? 3.0 : 2.3, TB);
+      ell(big ? 5.4 : 5.0, 0, big ? 3.1 : 2.4, big ? 3.0 : 2.3, TB); }
       // Umriss um den Körper
       const ol = [];
       for (let py=0;py<N;py++) for (let px=0;px<N;px++){ if (body[py*N+px]) continue;
         if ((px > 0 && body[py*N+px-1]) || (px < N-1 && body[py*N+px+1]) || (py > 0 && body[(py-1)*N+px]) || (py < N-1 && body[(py+1)*N+px])) ol.push([px,py]); }
       for (const [px,py] of ol){ const o = (py*N+px)*4; d[o]=OUT[0]; d[o+1]=OUT[1]; d[o+2]=OUT[2]; d[o+3]=255; }
       // Beine (Dreifußgang), Fühler, Kiefer – dunkle Pixel-Linien
-      const sw = Math.sin(f*Math.PI/2)*(type === 'honey' ? .4 : 1.6), spread = slim ? 9.2 : 7.6;
+      const sw = Math.sin(f*Math.PI/2)*(type === 'honey' ? .4 : 1.6), spread = WB ? WB.weit : slim ? 9.2 : 7.6, LEG = WB ? hex(WB.bein) : OUT;
       [[2.3,4.6],[1.3,.6],[.3,-4.2]].forEach(([bx,fx],i) => { for (const side of [-1,1]){
         const setA = (i === 1) === (side > 0), w = setA ? sw : -sw;
         const kx = bx+fx*.45+w*.5, ky = side*(spread*.55), ex = bx+fx+w, ey = side*spread;
-        if (!body[Math.round(C+ky*u)*N+Math.round(C+kx*u)]) {} line(bx, side*1.2, kx, ky, OUT); line(kx, ky, ex, ey, OUT); } });
+        if (!body[Math.round(C+ky*u)*N+Math.round(C+kx*u)]) {} if (WB && WB.dick) for (const o of [1/u,-1/u]){ line(bx+o, side*1.2, kx+o, ky, LEG); line(kx+o, ky, ex+o*.6, ey, LEG); } line(bx, side*1.2, kx, ky, LEG); line(kx, ky, ex, ey, LEG); } });
+      if (WB) WB.l(line,OUT,1/u);
       const hx = big ? 7.6 : 6.6;
       for (const side of [-1,1]){ line(hx, side*1.1, hx+1.8, side*2.9, OUT); line(hx+1.8, side*2.9, hx+3.2+Math.sin(f)*.3, side*2.2, OUT);
-        if (big) line(hx+.4, side*1.3, hx+1.9, side*.3, OUT); }
+        if (big && !WB) line(hx+.4, side*1.3, hx+1.9, side*.3, OUT); }
       x.putImageData(img,0,0); out[type].push(cv);
     }
   }
@@ -386,6 +387,7 @@ function render(){
   for (const f of g.foods) if (inView(f.x,f.y)) drawFood(f, tt);
   for (const s of g.spiders) if (s.kind === 'pit' && inView(s.x,s.y) && (!fogOn || seen(s.x,s.y))) drawPit(s, tt);
   if (g.ev && g.ev.k === 'shoe') drawShoe(g.ev, 0);
+  wBoden();
 
   // Ameisen: Schatten gebündelt, dann Sprites
   const sprites = z >= .55;
@@ -435,7 +437,7 @@ function render(){
   }
   for (const b of g.bugs) if (inView(b.x,b.y) && (!fogOn || seen(b.x,b.y))) drawBug(b, tt);
   for (const n of g.nests) if (inView(n.x,n.y) && (!fogOn || seen(n.x,n.y))) drawInsLabel(n);
-  fxDraw(1);
+  wOben(); fxDraw(1);
   for (const c of g.colonies){
     if (!c.rally || !c.alive) continue;
     if (fogOn && !c.isPlayer) continue;
