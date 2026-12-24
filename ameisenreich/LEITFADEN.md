@@ -39,7 +39,7 @@ Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und 
 | Futter (Klumpen, je Fundart eine Farbe; im Lager eine goldene Masse) | bauen, brüten, Königin und Larven füttern | Pilze, Obst, essbare Pflanzen, besiegte Gegner | 1 |
 | Chitin (braune Käferflügel) | verbessern und aufrüsten | besiegte Insekten | 4 ○ |
 | Blütenduft (rosa Blüte) | anlocken und zähmen | seltene Blüten draußen | 20 ✔ |
-| Erbgut (grüne Kapsel, 4 Seltenheiten) | züchten, später kreuzen | besiegte Gegner | 18 ○ |
+| Erbgut (grüne Kapsel, 4 Seltenheiten) | züchten, später kreuzen | besiegte Gegner | mit der Zucht, Level offen ○ |
 | Nektar (goldener Tropfen) | Waben im Laden | alle Tagesaufgaben, neuer Rang, Kauf | nach Level 1 |
 
 | Platz | Ameise | Biene | Spinne |
@@ -94,7 +94,7 @@ Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einf
 - Querschnitt mit Tiefe: heller Himmel, dichtes Gras, Erdhügel als Eingang, darunter das ganze Nest in Erde.
 - Ein zusammenhängender Umriss mit runden Ecken, dunkle Rückwand oben, heller Boden mit Kante. Im Raster gebaut, aber nie blockig gezeichnet.
 - Das Raster erscheint nur, solange die Schaufel oder der Hammer an ist. Markierte Blöcke sind gelb.
-- Runde Knöpfe am rechten Rand, die Schaufel groß unten, aktiv ist gelb. Der Hammer kommt dazu ○.
+- Bedienung nach **Aufteilung A** ✔: Knöpfe links und rechts bei den Daumen, Mitte frei, nur die gerade nötigen Werkzeuge, aktiv ist gelb.
 
 ### Reviere und Platz ✔
 Nur Kämpferinnen haben ein Revier, ohne Revier kein Tier dieser Art. Wie viele hineinpassen, richtet sich nach ihrer Größe. Das Revier verändert sich farblich **und** im Material und vermischt sich mit der Erde.
@@ -105,8 +105,8 @@ Nur Kämpferinnen haben ein Revier, ohne Revier kein Tier dieser Art. Wie viele 
 | groß | 1 |
 | riesig | 1 auf 2 Blöcken |
 
-### Biom-Rezept (Regeln teils ✔, die Biome selbst sind noch offen)
-**Stand der Zustimmung:** Die vier Ameisenräume im Bild `vorlagen/biome_ameisen.jpg` (Rote Waldameise, Rossameise, Weberameise, Treiberameise) sind bestätigt ✔ (24.12.: „Die gefallen mir so“). Motive und Deko bleiben genau so (nur die Übergänge werden weich ✔) und sie sind die **Grundlage für alle anderen Biome im Ameisen-Team** ✔: jede Kämpferin, jedes gezähmte Insekt, jede Kreuzung, jede Mutation. Zu den 79 übrigen Biomen (24.12.): **„Grundsätzlich ja, aber mache bessere Übergänge und weniger Schnickschnack“** ✔. Orte und Wände bleiben also, die Räume werden ruhiger und fließen weicher ineinander. Die elf Bienenbiome haben noch kein Ja. Neue Biome erst zeigen, dann bauen.
+### Biom-Rezept (Ameisen-Biome ✔ und im Spiel, Bienen-Biome noch ohne Ja)
+**Stand der Zustimmung:** Die vier Ameisenräume im Bild `vorlagen/biome_ameisen.jpg` (Rote Waldameise, Rossameise, Weberameise, Treiberameise) sind bestätigt ✔ (24.12.: „Die gefallen mir so“). Motive und Deko bleiben genau so (nur die Übergänge werden weich ✔) und sie sind die **Grundlage für alle anderen Biome im Ameisen-Team** ✔: jede Kämpferin, jedes gezähmte Insekt, jede Kreuzung, jede Mutation. Zu den 79 übrigen Biomen (24.12.): **„Grundsätzlich ja, aber mache bessere Übergänge und weniger Schnickschnack“** ✔. Orte und Wände bleiben also, die Räume werden ruhiger und fließen weicher ineinander. Nach der Überarbeitung **bestätigt ✔** (24.12.). Die elf Bienenbiome haben noch kein Ja. Neue Biome erst zeigen, dann bauen.
 
 Aufbau eines Reviers (von mir aus seinen Aussagen zusammengefasst ○, einzeln Festgelegtes mit ✔):
 1. **eine** ruhige Rückwand, durchgehend aus dem Material, in dem die Art lebt. Der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete. **Bei den Bienen ist das Wabenmuster in jedem Biom zu sehen** ✔: dasselbe Raster wie in der Mitte, das Biom färbt die Zellen und füllt einen Teil davon mit seinem Material.
@@ -162,7 +162,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 | Revier | eigenes Material der Familie | neuer Baustoff aus beiden Eltern | wie die Art, ein Merkmal wächst hinein |
 | Platz | nach Größe | aus der Größe der Eltern | Riesenwuchs doppelt |
 | Aufgabe | feste Aufgabe der Art | höchstens 2, nur von den Eltern | wie die Art |
-| So kommt es ins Nest | zieht von draußen ein | schlüpft im eigenen Revier | wie die Art |
+| So kommt es ins Nest | zieht von draußen ein, kostet Futter, bei stärkeren und selteneren auch Chitin ✔ | schlüpft im eigenen Revier | wie die Art |
 | Karte | durch Zähmen oder aus einer unbekannten Larve | nur durch Zucht | nur durch Zucht, selten |
 
 ### Zucht, Kreuzung, Mutation
@@ -170,7 +170,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 - Der Spieler züchtet und kreuzt frei, nicht nach festen Vorgaben. Es entstehen Karten, die es vorher nicht gab ✔. Werte passen sich geregelt an, damit nichts zu stark wird ✔.
 - Kreuzungen dürfen nicht stumpf und langweilig sein ✔. Umsetzung ○: Körperteile beider Eltern und eine eigene Kraft statt eines umgefärbten Ameisenkörpers.
 - Erbgut gibt es in vier Seltenheiten ✔.
-- Zucht ab 18, Kreuzung ab 30 ○. Nur verwandte Gruppen lassen sich kreuzen, je seltener, desto schwerer ✔.
+- Startlevel der Zucht offen ○: Die alte 18 läge vor dem Zähmen (20) und den Larven (25). Kreuzung ab 30 ○. Nur verwandte Gruppen lassen sich kreuzen, je seltener, desto schwerer ✔.
 - Erfolg Zucht / Kreuzung: gewöhnlich 95 / 60 %, selten 62 / 39 %, episch 32 / 20 %, legendär 11 / 7 %. Jeder Fehlschlag gibt 5 Punkte dazu ○.
 - Drei Larven zur Wahl, nach drei Generationen eine eigene Art mit eigenem Namen und eigener Karte ○.
 - Neue Kraft: Elternteil A gibt das WIE, Elternteil B das WAS ○.
@@ -276,7 +276,7 @@ Vorschläge, noch kein Ja (siehe Biom-Rezept). Ameisen in Erde, Bienen mit durch
 | 19 | Bulldoggenameise | Kieselwand ○ | Heide, Banksia, Kieshügel ○ | Riesenhummel | Moos und Gras | Farn, Amancay, Pilze |
 | 20 | Patronenameise | verzweigte Baumwurzeln ○ | Brettwurzel, Farn, Helikonie, Liane ○ | Wallace-Riesenbiene | Tropenholz | Nestfarn, Pilze |
 
-### Alle übrigen Biome im Ameisen-Team ○
+### Alle übrigen Biome im Ameisen-Team ✔
 Gezeichnet auf der Grundlage der vier bestätigten Räume (24.12.), **bestätigt ✔ nach der Überarbeitung** (weichere Übergänge, weniger Deko). 7 Kämpferinnen, 50 gezähmte Arten, 6 Kreuzungen, 16 Mutationen: 79 Räume in 18 Bildern. Verteidigerinnen leben draußen und haben kein Revier. Code: `tools/entwurf-v16/waende.js` (Wände) und `reviere.js` (Räume), Szenen `revA`, `revB`, `rev0` bis `rev9`, `revX1`, `revX2`, `revM0` bis `revM3`.
 
 | Familie | Gewöhnlich 1 | Gewöhnlich 2 | Selten | Episch | Legendär |
@@ -410,19 +410,19 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Etappe 1 im Spiel (24.12.):** Nestansicht nach Vorlage, Graben mit Schaufel und Raster, Bauen auf freier Fläche, Reviere nur für 11 kämpfende Arten mit Platz nach Größe, 5 Stufen in der Runde (Chitin ab Level 4) und bei Karten, Brutstätte und Futterlager, sichtbares Tragen und Stapeln. Futter draußen: Pilze, Nüsse, Ähren, Obst, Beeren, besiegte Gegner, Honigtau von Blattläusen.
 **Nest im Spiel ✔** ("Das Nest passt so"). **Schwierigkeit ✔:** Das Spiel wird immer schwerer, bleibt aber immer schaffbar. Level 27 und 30 bleiben schwer.
-**Bedienung (Auftrag):** Alles über klare Symbole wie bei der Schaufel, übersichtlich verteilt und einfach zu verstehen. Erst Skizzen, dann bauen. Skizzen vom 24.12. in `vorlagen/bedienung/`, **Aufteilung A ✔** (Knöpfe links und rechts bei den Daumen, Mitte frei). Erste Symbole abgelehnt ("mit besseren Symbolen"), neue Symbole ○. **Futter ist eine bunte Paste ✔** (keine Kugel, egal was gefressen wurde, getragen wird ein **einfarbiger Klumpen**, jede Futterart hat ihre eigene feste Farbe, im Lager stapeln sich die Klumpen zu einem **bunten Haufen**). Bleibt eine einzige Ressource. **Symbole ✔:** aus den 5 Motiven je Symbol wählt Claude das jeweils klarste und baut es ein. Nicht als Tropfen zeichnen, der gehört zu Nektar.
+**Bedienung (Auftrag):** Alles über klare Symbole wie bei der Schaufel, übersichtlich verteilt und einfach zu verstehen. Erst Skizzen, dann bauen. Skizzen vom 24.12. in `vorlagen/bedienung/`, **Aufteilung A ✔** (Knöpfe links und rechts bei den Daumen, Mitte frei). Eingebaut. Aussehen von Futter und Chitin: siehe unten, die goldene Masse hat den bunten Haufen ersetzt. Futter bleibt eine einzige Ressource. **Symbole ✔:** aus den 5 Motiven je Symbol wählt Claude das jeweils klarste und baut es ein. Nicht als Tropfen zeichnen, der gehört zu Nektar.
 
 **Bedienung, eingebaut am 24.12.:** Kopfleiste mit Symbolen (Futter, Chitin, Volk, Königin, nächster Angriff, Pause, Tempo, Menü). Unten links Ansicht wechseln, unten rechts nur die gerade nötigen Werkzeuge. Antippen von Königin, Revier, Lager oder Brutstätte öffnet unten ein Feld mit Symbolen, das Nest bleibt sichtbar und das Spiel läuft weiter ✔ (bestätigt). Texte stehen nur hinter „Info“. Symbole kommen aus `tools/symbole-bauen.mjs`, Test: `tools/bedien-test.mjs`. Futterfarben: `KLUMP` in `06b-nestbild.js`.
 
 **Aussehen von Futter und Chitin ✔ („Beides von der 6“, eingebaut und bestätigt am 24.12.):** Futter ist im Lager eine goldene Masse, die vom Boden hochsteigt: Die Höhe zeigt, wie voll das Lager ist. Darin höchstens zwei gedeckte Nebenfarben nach dem, was gefunden wurde. Getragen wird es als einfarbiger Klumpen je Fundart. Chitin sind braune Käferflügel, im Lager als kleiner Stapel links. Gilt auch bei der Königin, für Beute, Funde und Symbole. Skizze: `vorlagen/bedienung/futter_chitin_6.jpg`.
 
-**Ablauf beim Zähmen ✔ (24.12., vom Nutzer aus den fünf Wegen kombiniert):** Wilde Tiere tauchen **zufällig** auf → bis zu einem Punkt **schwächen** (grüner Bereich) → **Freundschaft** mit Lieblingsfutter → mit der **Duftspur zum Nest** führen → Karte, Revier bauen, Einzug, Insektenbuch. Je stärker und seltener, desto mehr Lieblingsfutter und desto schwerer insgesamt. Bild: `vorlagen/zaehmen/Ablauf.jpg` ✔. Tiere tauchen **überall auf der Karte** auf, nicht nur beim Nest, und sind nicht leicht zu bekommen ✔. Die Duftspur kostet **Blütenduft**, eine Blüte reicht nur ein begrenztes Stück: weit weg heißt mehr Blüten ✔. **Ab Level 20** ✔. Zahlen ○: Häufigkeit 78/17/4/1 von 100, Futter 3/6/10/16 Klumpen, große Tiere 2 mehr, Duftspur 20/15/11/8 Sekunden, Räuber 0/1/2/3, eine Blüte reicht 260 Schritte, nach 60 Sekunden Kampf flieht das Tier. **Eingebaut am 24.12.** in `01b-zahm.js` (die 50 Arten), `04h-zahm.js` (Ablauf), `07h-zahm-ui.js` (Bedienung). Einzug kostet Futter, ob auch Blütenduft: ○. Fähigkeiten der zehn Familien ○.
+**Ablauf beim Zähmen ✔ (24.12., vom Nutzer aus den fünf Wegen kombiniert):** Wilde Tiere tauchen **zufällig** auf → bis zu einem Punkt **schwächen** (grüner Bereich) → **Freundschaft** mit Lieblingsfutter → mit der **Duftspur zum Nest** führen → Karte, Revier bauen, Einzug, Insektenbuch. Je stärker und seltener, desto mehr Lieblingsfutter und desto schwerer insgesamt. Bild: `vorlagen/zaehmen/Ablauf.jpg` ✔. Tiere tauchen **überall auf der Karte** auf, nicht nur beim Nest, und sind nicht leicht zu bekommen ✔. Die Duftspur kostet **Blütenduft**, eine Blüte reicht nur ein begrenztes Stück: weit weg heißt mehr Blüten ✔. **Ab Level 20** ✔. Zahlen ○: Häufigkeit 78/17/4/1 von 100, Futter 3/6/10/16 Klumpen, große Tiere 2 mehr, Duftspur 20/15/11/8 Sekunden, Räuber 0/1/2/3, eine Blüte reicht 260 Schritte, nach 60 Sekunden Kampf flieht das Tier. **Eingebaut am 24.12.** in `01b-zahm.js` (die 50 Arten), `04h-zahm.js` (Ablauf), `07h-zahm-ui.js` (Bedienung). **Einzug ✔:** nur Futter, bei stärkeren und selteneren dazu Chitin, nie Blütenduft (Chitin noch nicht eingebaut, Mengen ○). **Fähigkeiten ✔:** Jede der 50 Arten bekommt eine eigene, je seltener, desto besser. Heute hat noch jede Familie nur eine gemeinsame. Erst die Liste zeigen, dann bauen.
 
 **Unbekannte Larven ✔ (24.12.):** Man findet sie, zieht sie groß und sieht erst nach dem Auswachsen, was es ist. In vier Seltenheiten wie alles andere. Bild: `vorlagen/zaehmen/Larven.jpg` ✔. Draußen überall auf der Karte oder beim Graben, nicht einfach zu bekommen, die Seltenheit ist sichtbar, die Art nicht, die Puppe zeigt nur den Schatten. **Heraus kommen kann alles: jede Ameise und jedes zähmbare Insekt** der Seltenheit ✔. **Ab Level 25** ✔. Zahlen ○: Futter 20/40/75/120, Wachstum 1/1/2/3 Level, Larve bleibt zwischen den Leveln erhalten, höchstens drei zugleich. **Eingebaut am 24.12.**, Skizzencode: `tools/entwurf-v16/zaehmen2.js`.
 
 **Ordnung im Nest ✔ (Auftrag vom 24.12.):** Futter ist nicht zu bunt. Nichts überlappt: Futter, Chitin und Brut haben feste Plätze am Boden, wartende Ameisen verteilen sich, Namen weichen einander und den Anzeigen aus, Meldungen stehen im Nest oben rechts. Gilt für jedes Volk.
 **Zahlen im Spiel ○ (von mir gesetzt, beim Testen anpassbar):** 3 Futter je Block, 4 Plätze und 3 Eier je Brutblock, 40 Futter je Lagerblock, 24 % je Stufe, Chitin 6/12/20/32, kleinstes Revier 4/6/6/8 Blöcke, drei Wachposten je Art.
-**Noch nicht im Spiel:** Level 32 bis 50, Zucht, Kreuzung, Mutationen, Erbgut, Belohnung für volle Familien im Insektenbuch, neue Lobby, fünf weitere Modi, Bienen, Spinnen.
+**Noch nicht im Spiel:** Level 32 bis 50, eigene Fähigkeiten der 50 Arten, Chitin beim Einzug, Zucht, Kreuzung, Mutationen, Erbgut, Belohnung für volle Familien im Insektenbuch, neue Lobby, fünf weitere Modi, Bienen, Spinnen.
 | Wann | Entscheidung | Gilt seitdem |
 |---|---|---|
 | 23.12. | Skizze 1 und 3 fürs Nest | `vorlagen/nest_1.jpg`, `nest_2.jpg` |
@@ -439,6 +439,10 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 24.12. | Aufwerten mit Chitin, Kartenstufe begrenzt, 5 statt 9 Kartenstufen. 79 Biome bestätigt, weiche Übergänge auch für die vier ersten Räume | 5 Stufen, Biom-Rezept |
 | 24.12. | 5 Stufen für Biome und Tiere, beide verändern sich beim Aufwerten, je seltener desto kreativer | 5 Stufen |
 | 24.12. | 79 Biome grundsätzlich ja, aber bessere Übergänge und weniger Schnickschnack | Biom-Rezept |
+| 24.12. | Nest bestätigt, Bedienung Aufteilung A mit Symbolen, Spiel läuft bei offenem Feld weiter | Nestansicht, Bedienung |
+| 24.12. | Futter als goldene Masse, Chitin als Käferflügel (Skizze 6) | Rohstoffe |
+| 24.12. | Zähmen ab 20, Larven ab 25, Tiere überall auf der Karte, Blüte wirkt begrenzt | Zähmen, Larven |
+| 24.12. | 50 eigene Fähigkeiten, je seltener, desto besser. Einzug kostet Futter, bei starken und seltenen auch Chitin | Zähmen |
 | 24.12. | Verteidigerinnen, 4 bis 10 Plätze, Duell mit 5 oder 10 Karten bestätigt, dazu eigenes Duell-Deck | Karten, Duell |
 
 **Nie wieder als Vorlage nehmen:** Reviere aus der Farbfüllung (`z_Reviere_1`, `z_Reviere_2`), die Biome in `1_Nest`, `2_Biome`, `3_Biome`, Landschaften mit Himmel (`x_Biome`), die sechs Bienennester (`W_Bienennest_Auswahl`) und die Bilder B1 bis B11.

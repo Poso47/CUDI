@@ -10,7 +10,7 @@ description: >
 
 ## Ablauf, immer in dieser Reihenfolge
 0. **Unsicher? Erst fragen, dann auf die Antwort warten.** Nichts auf Verdacht machen.
-1. **Zuerst `LEITFADEN.md` lesen**, er ist bindend. Dann alte Wünsche: `CLAUDE.md`, `PLAN.md`, `AUFTRAG.md`. Eine neue Idee ersetzt nie still einen alten Wunsch.
+1. **Zuerst `LEITFADEN.md` lesen**, er ist bindend. Bei jeder neuen Entscheidung mit `grep` **alle** Stellen zum selben Thema suchen und anpassen, nicht nur unten anhängen: Alte und neue Regel dürfen nie nebeneinander stehen. Dann alte Wünsche: `CLAUDE.md`, `PLAN.md`, `AUFTRAG.md`. Eine neue Idee ersetzt nie still einen alten Wunsch.
 2. **Eigenen Auftrag schreiben.** Den Wunsch in zwei, drei genaue Sätze fassen (`AUFTRAG.md`).
 3. **Zählen, bevor gezeichnet wird.** Ameisen sind das Maß (Liste unten). Fehlt etwas, wird es mitgemacht. „Offen“ gemeldete Teile gelten als nicht fertig.
 4. **Natur nachschlagen.** Jede Art, jede Kraft hat ein echtes Vorbild mit Quelle in `NATUR.md`. Erfundenes als erfunden kennzeichnen. Die Natur ist aber nur Inspiration, keine Pflicht: Geht es um Geschichte und Spielgefühl, zählt zuerst der starke Spielgrund.
