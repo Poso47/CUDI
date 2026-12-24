@@ -84,7 +84,7 @@ Nur Kämpferinnen haben ein Revier. Sammlerinnen und Arbeiterinnen sind immer in
 Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
 1. **eine** Rückwand, durchgehend aus dem Baustoff der Art, der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete
 2. **ein** Boden mit Kante
-3. **ein** Zeichen, das das echte Nest dieser Art zeigt (Nadelhügel, Holzgänge, Spiralwabe), Ton in Ton mit der Wand
+3. **Gewachsenes** aus der echten Heimat der Art als ruhige Deko in der Wand: Pilze, Farne, Moos, Ranken, Blüten. **Keine Rohre, Gänge, Löcher oder Bauwerke** ✔ (die vier bestätigten Ameisenräume bleiben, wie sie sind)
 4. **höchstens drei** kleine Dinge aus der echten Heimat
 5. die Tiere der Art, **keine Eier**
 
@@ -92,7 +92,7 @@ Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
 - Die Mitte ist schlicht: Gang, Königin, Brut, Vorrat, Trägerinnen.
 - Reviere laufen weich ineinander, keine harte Kante.
 - Nichts zeichnen, was wie ein sechster Rohstoff aussieht (Pollen, Töpfe, goldene Tropfen).
-- **Dezent bleiben:** keine dicken schwarzen Linien in der Wand, keine großen Rohre oder Muster, wenig Kontrast. Die Tiere stehen im Vordergrund, nicht die Wand. Lieber eine Pflanze als drei.
+- **Dezent bleiben:** keine dicken schwarzen Linien in der Wand, keine Rohre und keine Muster, wenig Kontrast. Die Tiere stehen im Vordergrund, nicht die Wand. Lieber eine Pflanze als drei.
 - Farbe wegdenken: Das Biom muss an der Form erkennbar bleiben.
 - **Mutation:** ein Merkmal wächst durch das vorhandene Revier. **Kreuzung:** aus beiden Baustoffen entsteht ein neuer.
 
@@ -231,7 +231,7 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 - [ ] Eier und Vorrat liegen wie beim echten Tier
 - [ ] keine Eier in den Biomen, nur bei der Königin und in Brutstätten
 - [ ] gleiche Bedienung
-- [ ] Biom-Rezept eingehalten, höchstens drei kleine Dinge
+- [ ] Biom-Rezept eingehalten, höchstens drei kleine Dinge, Deko nur natürlich und pflanzlich
 - [ ] alle Gruppen dabei: Arten, Verteidigerinnen, Gezähmte, Kreuzungen, Mutierte, Gegner
 - [ ] keine eigene Idee ungefragt dabei
 - [ ] nur geändert, was genannt wurde
