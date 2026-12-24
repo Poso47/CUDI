@@ -1,0 +1,225 @@
+# Leitfaden: So entsteht jedes Volk
+
+Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere Tier), tauscht nur das Aussehen und die Tiere aus. Regeln, Anzahl, Rohstoffe und Bedienung bleiben 1 zu 1 gleich.
+
+**✔** = vom Auftraggeber festgelegt · **○** = Vorschlag, den er gesehen, aber noch nicht ausdrücklich bestätigt hat
+
+## 1. Zusammenarbeit
+1. Dieser Leitfaden gilt. Abweichen nur, wenn der Auftraggeber es sagt.
+2. **Eigene Ideen erst fragen, nie einfach einbauen.** Sie stehen gesammelt in Abschnitt 7.
+3. Nur ändern, was er nennt. Was ihm gefallen hat, bleibt unberührt.
+4. Erst Skizze, dann Ja, dann bauen.
+5. Neue Wünsche von ihm kommen hier hinein und gelten sofort für **alle** Völker.
+
+## 2. Die Formel
+| Bleibt immer gleich | Wird je Volk getauscht |
+|---|---|
+| 5 Rohstoffe, Namen und Symbole | Aussehen des Nestes (Erde, Wabe, …) |
+| Ablauf einer Runde, Graben und Bauen | Form des Rasters (Quadrat, Sechseck, …) |
+| Königinnenduft | welche Art auf welchem Platz sitzt |
+| Anzahl, Seltenheit, Größe und Aufgabe jedes Platzes | Name, Zeichnung und echtes Vorbild |
+| Rollen der Gegner und Bosse | welche Tiere diese Rollen spielen |
+| Zucht, Karten, Level, Laden, Duell, Menüs | Farben und kleine Dinge im Biom |
+
+## 3. Die festen Teile
+
+### Rohstoffe ✔
+Genau fünf, nie mehr, nie anders benannt. In einer Runde sind höchstens drei zu sehen.
+| Rohstoff | Wofür | Woher | Ab Level |
+|---|---|---|---|
+| Futter (orange Kugel) | bauen, brüten, Königin und Larven füttern | Pilze, Obst, essbare Pflanzen, besiegte Gegner | 1 |
+| Chitin (blauer Panzer) | verbessern und aufrüsten | besiegte Insekten | 4 ○ |
+| Blütenduft (rosa Blüte) | anlocken und zähmen | seltene Blüten draußen | 10 ○ |
+| Erbgut (grüne Kapsel, 4 Seltenheiten) | züchten, später kreuzen | besiegte Gegner | 18 ○ |
+| Nektar (goldener Tropfen) | Waben im Laden | alle Tagesaufgaben, neuer Rang, Kauf | nach Level 1 |
+
+Alles Essbare sieht gleich aus. Alles Getragene wird im Nest sichtbar gestapelt.
+
+### Ablauf einer Runde ✔
+1. Die Königin startet in einer winzigen Kammer, sie ist zugleich die erste Brutstätte.
+2. Arbeiterinnen tragen Futter zu ihr. Ohne Futter kein Ei. Dann Ei, Larve, Puppe, Tier.
+3. **Schaufel** antippen, Raster erscheint, Blöcke markieren, Arbeiterinnen räumen sie frei.
+4. **Hammer** antippen, Revier wählen, auf freie Blöcke ziehen. Kostet Futter.
+5. Königin oder Revier antippen, um Tiere zu brüten. Alles Gebaute ist antippbar.
+6. Gegner laufen durch die Gänge zur Königin. Stirbt sie, ist die Runde verloren.
+
+Brutstätte: bei der Königin erweitern oder getrennt bauen.
+
+### Steuerung: Königinnenduft ○
+Drei Dufttropfen auf Futter, Graben, Brut und Schutz verteilen. Finger halten ruft Hilfe an diese Stelle. Jede Art folgt nur Düften, die zu ihren Aufgaben passen.
+
+### Nestansicht ✔
+Querschnitt mit Tiefe, ein zusammenhängender Umriss, Rückwand, Boden mit Kante. Im Raster gebaut, aber nicht blockig gezeichnet.
+
+### Reviere und Platz ✔
+Nur Kämpferinnen haben ein Revier. Sammlerinnen und Arbeiterinnen sind immer in Bewegung, ohne Aufgabe warten sie bei der Königin.
+| Größe | Tiere je Block |
+|---|---|
+| klein | 4 |
+| mittel | 2 |
+| groß | 1 |
+| riesig | 1 auf 2 Blöcken |
+
+### Biom-Rezept ✔ (Vorlage: `N1_Ameisen`, bestätigt)
+Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
+1. **eine** Rückwand, durchgehend aus dem Baustoff der Art
+2. **ein** Boden mit Kante
+3. **ein** großes Zeichen, das das echte Nest zeigt (Nadelhügel, Holzgänge, Brutspirale)
+4. **höchstens drei** kleine Dinge aus der echten Heimat
+5. Tiere und Eier
+
+- Nest bleibt Nest: nie Himmel, Horizont oder ganze Landschaft.
+- Die Mitte ist schlicht: Gang, Königin, Eier, Trägerinnen mit Futter.
+- Reviere laufen weich ineinander, keine harte Kante.
+- Nichts zeichnen, was wie ein sechster Rohstoff aussieht (Honig, Pollen, Töpfe).
+- Farbe wegdenken: Das Biom muss an der Form erkennbar bleiben.
+- **Mutation:** ein Merkmal wächst durch das vorhandene Revier. **Kreuzung:** aus beiden Baustoffen entsteht ein neuer.
+
+### 20 Arten ✔
+9 gewöhnlich, 7 selten, 3 episch, 1 legendär. 9 für den Alltag, 11 Kämpferinnen mit Revier (1 klein, 5 mittel, 3 groß, 2 riesig). Aufgaben: sammeln, graben, pflegen, kämpfen, wachen, spähen, speichern. Jede Art macht nur ihre eigenen. Die Plätze stehen in Abschnitt 4.
+
+### 5 Verteidigerinnen ✔
+Immer draußen auf Patrouille, eigene Karten. Seltenheit 2 gewöhnlich, 1 selten, 1 episch, 1 legendär.
+
+### 7 Königinnen ✔
+Mehr Brut (von Anfang an) · hält mehr aus (Level 3) · sammelt besser (5) · kämpft stärker (6) · stärkerer Duft (8) · schwer zu treffen (10) · gut im Winter (12).
+
+### Gegner und zähmbare Insekten ✔
+Es sind **dieselben** 10 Familien, je 5 Arten (2 gewöhnlich, 1 selten, 1 episch, 1 legendär). Dazu 1 Herdenräuber, 3 Sonderlinge und 7 Bosse, einer je Welt. Jede Familie hat ein festes Verhalten.
+
+### Zucht, Kreuzung, Mutation
+- Zucht ab 18, Kreuzung ab 30 ○. Nur verwandte Gruppen lassen sich kreuzen, je seltener, desto schwerer ✔.
+- Erfolg Zucht / Kreuzung: gewöhnlich 95 / 60 %, selten 62 / 39 %, episch 32 / 20 %, legendär 11 / 7 %. Jeder Fehlschlag gibt 5 Punkte dazu ○.
+- Drei Larven zur Wahl, nach drei Generationen eine eigene Art mit eigenem Namen und eigener Karte ○.
+- Neue Kraft: Elternteil A gibt das WIE, Elternteil B das WAS ○.
+- 16 Mutationen, 4 je Seltenheit ✔. Sechs gezeichnete Beispielkreuzungen: 1 selten, 3 episch, 2 legendär.
+
+### Karten, Level, Laden, Duell
+- Jedes Tier, jede Kreuzung ist nur als Karte spielbar ✔. Karten dienen dem Sammeln und dem Deck, es gibt keine Kartenhand ✔.
+- Start mit 4 Karten, höchstens 10 ✔. Neue Plätze nach Level 6, 13, 17, 25, 35, 45 ○.
+- Höchstens Level 50 ✔, heute 31 gebaut, 7 Welten. Aufstieg nur über die Geschichte ✔. Hauptkarten kommen nie aus Glück ✔.
+- 5 Waben: 3, 10, 30, 80, 200 Karten für 60, 180, 480, 1120, 2400 Nektar ✔ (Preise ○).
+- Je Karte: 81,95 % gewöhnlich, 17 % selten, 0,9 % episch, 0,15 % legendär ○.
+- Duell mit 5 oder 10 Karten, getrennte Suche, bewusst nicht ausgeglichen ✔.
+
+### Fähigkeiten
+Echtes Vorbild mit Quelle in `NATUR.md` · klarer Auslöser · ohne Text sichtbar · ändert, was der Spieler tut · gibt es kein zweites Mal. Nie nur eine höhere Zahl ✔.
+
+### Zeichenstil ✔
+Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farbe **und** Symbol: ● gewöhnlich, ◆ selten, ▲ episch, ★ legendär.
+
+## 4. Abgleich Ameise und Biene
+
+### Was bei den Bienen falsch war
+| Bereich | Vorher | Jetzt wie bei den Ameisen |
+|---|---|---|
+| Rohstoffe | Honig und Propolis | Futter und Chitin |
+| Bauen | eigenes Wabensymbol | Schaufel, dann Hammer |
+| Steuern | Schwänzeltanz | Königinnenduft |
+| Gegner | eigene Liste neben den zähmbaren | dieselben 10 Familien |
+| Arten | 6 mit falscher Seltenheit, Aufgaben ohne festen Platz | gleiche Seltenheit, Größe und Aufgabe je Platz |
+| Verteidigerinnen | Jataí selten | gewöhnlich, wie die Rasenameise |
+| Königinnen | Wirkung auf Propolis | dieselben 7 Wirkungen |
+| Kreuzungen | 2 selten, 2 episch, 2 legendär | 1 selten, 3 episch, 2 legendär |
+| Biome | Honig, Pollen, Töpfe, zu viele Dinge | Biom-Rezept |
+
+### 20 Arten
+| Platz | Ameise | Biene | Aufgaben | Seltenheit | Größe |
+|---|---|---|---|---|---|
+| 1 | Schwarze Wegameise | Westliche Honigbiene | sammeln, graben | ● | |
+| 2 | Gelbe Wiesenameise | Hosenbiene | graben, pflegen | ● | |
+| 3 | Geisterameise | Nachtbiene | spähen, sammeln | ● | |
+| 4 | Argentinische Ameise | Erdhummel | sammeln | ● | |
+| 5 | Grüne Metallameise | Seidenbiene | sammeln, pflegen | ● | |
+| 6 | Ernteameise | Schneckenhausbiene | sammeln, spähen | ● | |
+| 7 | Blattschneiderameise | Blattschneiderbiene | sammeln, pflegen | ◆ | |
+| 8 | Honigtopfameise | Geierbiene | speichern | ◆ | |
+| 9 | Silberameise | Prachtbiene | sammeln | ▲ | |
+| 10 | Feuerameise | Zwergbiene | kämpfen | ● | klein |
+| 11 | Rote Waldameise | Zuckerbeutelbiene | kämpfen, wachen | ● | mittel |
+| 12 | Rossameise | Blaue Holzbiene | wachen, kämpfen | ● | groß |
+| 13 | Weberameise | Kap-Honigbiene | pflegen, kämpfen | ◆ | mittel |
+| 14 | Goldene Dornameise | Kriegerbiene | wachen, kämpfen | ◆ | mittel |
+| 15 | Treiberameise | Afrikanische Honigbiene | kämpfen | ◆ | mittel |
+| 16 | Schildkrötenameise | Riesenhonigbiene | wachen | ◆ | groß |
+| 17 | Schnappkieferameise | Neon-Kuckucksbiene | kämpfen | ◆ | groß |
+| 18 | Wanderameise | Räuberbiene | kämpfen | ▲ | mittel |
+| 19 | Bulldoggenameise | Riesenhummel | kämpfen, spähen | ▲ | riesig |
+| 20 | Patronenameise | Wallace-Riesenbiene | kämpfen, wachen | ★ | riesig |
+
+### Verteidigerinnen und Königinnen
+| Rolle | Ameise | Biene |
+|---|---|---|
+| Gruppe hält zusammen ● | Rasenameise | Jataí-Wächterin |
+| drängt Angreifer zurück ● | Herzgasterameise | Garten-Wollbiene |
+| hilft den anderen ◆ | Matabele-Ameise | Zwerghonigbiene |
+| trifft alle um sich ▲ | Explodierende Ameise | Östliche Honigbiene |
+| hält den Stärksten fest ★ | Riesenameise | Beißbiene |
+| mehr Brut | Mutterkönigin | Honigkönigin |
+| hält mehr aus | Panzerkönigin | Klippenkönigin |
+| sammelt besser | Sammlerkönigin | Harzkönigin |
+| kämpft stärker | Kriegerkönigin | Schimmerkönigin |
+| stärkerer Duft | Duftkönigin | Kap-Königin |
+| schwer zu treffen | Schattenkönigin | Nachtkönigin |
+| gut im Winter | Frostkönigin | Hummelkönigin |
+
+### Gegner und Zähmbare
+| Rolle | Ameise | Biene |
+|---|---|---|
+| fliegt und überfällt | Wespen | Libellen |
+| kommt in Massen | Termiten | Schwebfliegen |
+| stiehlt Futter | Schaben | Nachtfalter |
+| bewacht das Nest | Ohrwürmer | Leuchtkäfer |
+| zieht als Schwarm | Heuschrecken | Zikaden |
+| friedlich, viele | Wanzen | Tagfalter |
+| verspritzt Gift | Bombardierkäfer | Marienkäfer |
+| lauert und packt zu | Fangschrecken | Netzflügler |
+| stellt sich tot | Panzerkäfer | Gespenstschrecken |
+| stark gepanzert | Hirschkäfer | Rosenkäfer |
+| Herdenräuber | Marienkäfer | Ölkäfer |
+| Sonderling, Jäger | Wolfsspinne | Hornisse |
+| Sonderling, Falle | Ameisenlöwe | Raubwanze |
+| Sonderling, frisst Futter | Laufkäfer | Beutenkäfer |
+
+Bosse der 7 Welten: zwei Sonderlinge (Jäger, Falle), danach die Anführer der Rollen Schwarm, Lauer, Flieger, stellt sich tot und Masse.
+
+Die Rollen sind Spielregeln. Belegt ist davon nur, was in `NATUR.md` eine Quelle hat.
+
+## 5. Steckbrief für ein neues Tier (kopieren und ausfüllen)
+| Feld | Eintrag |
+|---|---|
+| Volk, Nestmaterial, Rasterform | |
+| Aussehen von Gang und Königinnenkammer | |
+| Platz 1 bis 20: Art, echtes Vorbild, Quelle, Kraft | |
+| Plätze 10 bis 20: Wand, Boden, Nestzeichen, höchstens 3 Dinge | |
+| 5 Verteidigerinnen, 7 Königinnen nach Rolle | |
+| 10 Familien × 5 Arten nach Rolle, dazu 1 Herdenräuber, 3 Sonderlinge, 7 Bosse | |
+| 16 Mutationen am eigenen Körperbau | |
+| 6 Beispielkreuzungen (1 ◆, 3 ▲, 2 ★) | |
+
+Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel keine Königin), nicht selbst lösen, sondern fragen.
+
+**Bilder je Volk, in dieser Reihenfolge:** Biome-Probe (4 Reviere) · Spielablauf · 20 Arten · Verteidigerinnen, Königinnen, Familien · alle 11 Reviere · 50 Arten · 16 Mutationen · 6 Kreuzungen · Larven und Generationen · Stufen und Mischzonen · Kräfte im Kampf · Insektenbuch.
+
+## 6. Abnahme vor jedem Zeigen
+- [ ] Anzahl, Seltenheit, Größe und Aufgabe stimmen mit Abschnitt 4 überein
+- [ ] nur die 5 Rohstoffe, gleiche Symbole
+- [ ] gleiche Bedienung
+- [ ] Biom-Rezept eingehalten, höchstens drei kleine Dinge
+- [ ] alle Gruppen dabei: Arten, Verteidigerinnen, Gezähmte, Kreuzungen, Mutierte, Gegner
+- [ ] keine eigene Idee ungefragt dabei
+- [ ] nur geändert, was genannt wurde
+- [ ] jedes Bild selbst angesehen
+
+## 7. Eigene Ideen, zu denen das Ja fehlt
+Nichts davon ist festgelegt. Vor der Verwendung fragen.
+- Kriegsgrund: Ameisen und Bienen teilen sich eine Linde, die Spinne stiehlt bei beiden.
+- Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
+- Im fremden Nest müssen auch Bienen laufen statt fliegen.
+- Zweites Volk im selben Konto, Nektar gemeinsam.
+- Mischzonen zwischen zwei Revieren mit Bonus, Wirkung ab Ausbaustufe 3.
+- Neue Kräfte für die Karten, die heute stumpf sind, bei Ameisen und Bienen.
+- Mutation „Flügel“ heißt bei Bienen „Schmetterlingsflügel“, weil sie schon Flügel haben.
+- Neuer Spielname, weil „Ameisenreich“ für drei Völker nicht mehr passt.
+
+Zurückgenommen: Honig und Propolis als Rohstoffe, Schwänzeltanz als Steuerung, eigenes Symbol fürs Bauen.

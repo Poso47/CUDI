@@ -1,7 +1,9 @@
 # Ameisenreich – Regeln (gelten dauerhaft)
 
 - **Gerade aufs Ziel zu.** Nicht drumherum arbeiten, keine Umwege, keine Nebenbaustellen – außer der Nutzer sagt es ausdrücklich.
-- **Bekannte Lücken gleich miterledigen.** Wenn beim Umsetzen klar ist, was zum Auftrag noch fehlt oder besser sein muss, sofort einbauen und testen, statt es am Ende als Vorschlag oder „nicht geprüft“ zu melden.
+- **`LEITFADEN.md` ist bindend** für jedes Volk: Ameisen sind das Maß, 1 zu 1 gleiche Regeln, Rohstoffe, Anzahl und Bedienung.
+- **Eigene Ideen vorher fragen**, nie ungefragt mit den Wünschen des Nutzers vermischen. Nur ändern, was er nennt.
+- **Bekannte Lücken gleich miterledigen.** (Lücken im Auftrag, keine eigenen Ideen.) Wenn beim Umsetzen klar ist, was zum Auftrag noch fehlt oder besser sein muss, sofort einbauen und testen, statt es am Ende als Vorschlag oder „nicht geprüft“ zu melden.
 - Bericht: kurz, Deutsch, Ergebnis zuerst. Nichts behaupten, was nicht geprüft ist.
 - Nur kostenlose Mittel, nur Assets mit geprüfter freier Lizenz (`CREDITS.md`). Eigene Grafik, keine Kopie fremder Spiele.
 - Quellen in `src/`, dann `./build.sh`, dann `node tools/smoke.mjs`. Balance: `node tools/revier-bot.mjs` (Geschichte), `node tools/bot.mjs` (freies Spiel). Aufbau und Verlauf: `AUFTRAG.md`.
@@ -10,5 +12,5 @@
 - **Immer alle Tiere mitdenken.** Vor jeder Skizze, jedem Vorschlag und jedem Umbau die Prüfliste „Jedes Tier in jedem System“ in `PLAN.md` durchgehen: reine Ameisen, Verteidigerinnen, gezähmte Insekten, Kreuzungen, Mutationen und Gegner, jeweils in Raum, Platz, Aufgabe, Brut, Nahrung, Deck, Duell, Laden, Anzeige und Freischaltung. Nichts fest auf eine Artenliste bauen, sondern aus dem Erbgut ableiten.
 - **Muss bei allen laufen.** Das Spiel wird veröffentlicht. Vor jeder Aktualisierung `node tools/smoke.mjs` und `node tools/geraete-test.mjs` (alte Browser, gesperrter Speicher, kaputte Stände, zwei Fenster, 11 Bildschirmgrößen), bei Änderungen am Duell auch `node tools/suche-test.mjs`. Neue Browserfunktionen nur mit Ersatz in `00-compat.js`.
 - **Immer zuerst Skizzen, dann bauen.** Neue Inhalte und Ansichten erst als Bild zeigen, gebaut wird nach dem Ja des Nutzers.
-- **Drei Völker.** Ameise, Biene, Spinne in gleicher Größe (Tabelle v17 in `PLAN.md`). Jede neue Idee für alle drei durchdenken, Volk ist im Code nur Daten.
+- **Drei Völker.** Ameise, Biene, Spinne in gleicher Größe (`LEITFADEN.md`). Jede neue Idee für alle drei durchdenken, Volk ist im Code nur Daten.
 - **Feste Arbeitsweise.** Vor jeder Aufgabe `.claude/skills/so-arbeiten/SKILL.md` lesen und den Ablauf samt Zählliste einhalten.

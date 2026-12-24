@@ -9,14 +9,14 @@ description: >
 # So arbeiten wir
 
 ## Ablauf, immer in dieser Reihenfolge
-1. **Alte Wünsche lesen.** `CLAUDE.md`, `PLAN.md`, `AUFTRAG.md`. Eine neue Idee ersetzt nie still einen alten Wunsch.
+1. **Zuerst `LEITFADEN.md` lesen**, er ist bindend. Dann alte Wünsche: `CLAUDE.md`, `PLAN.md`, `AUFTRAG.md`. Eine neue Idee ersetzt nie still einen alten Wunsch.
 2. **Eigenen Auftrag schreiben.** Den Wunsch in zwei, drei genaue Sätze fassen (`AUFTRAG.md`).
 3. **Zählen, bevor gezeichnet wird.** Ameisen sind das Maß (Liste unten). Fehlt etwas, wird es mitgemacht. „Offen“ gemeldete Teile gelten als nicht fertig.
 4. **Natur nachschlagen.** Jede Art, jede Kraft hat ein echtes Vorbild mit Quelle in `NATUR.md`. Erfundenes als erfunden kennzeichnen.
 5. **Skizzen zuerst**, in der Spielgrafik. Gebaut wird erst nach einem klaren Ja.
 6. **Jedes Bild selbst ansehen** und ausbessern, bevor der Nutzer es sieht.
 7. **Ehrlich bewerten**, aus Sicht des Spielers. Unter 9,5 von 10 weiterarbeiten. Nicht einfach zustimmen.
-8. **Mitdenken:** Was hat der Nutzer vergessen, was macht es besser? Lücken, die ich kenne, gleich schließen.
+8. **Mitdenken heißt fragen.** Fehlt etwas aus dem Auftrag, gleich miterledigen. Eine eigene Idee nie einbauen, sondern in Abschnitt 7 des Leitfadens eintragen und im Bericht fragen.
 9. **Sichern** (Plan, Quellen, Commit, Push), dann kurz auf Deutsch berichten, Ergebnis zuerst, eine klare Frage am Ende.
 
 Gerade aufs Ziel zu, sparsam mit Schritten, nur kostenlose Mittel.
@@ -36,7 +36,7 @@ Gerade aufs Ziel zu, sparsam mit Schritten, nur kostenlose Mittel.
 | Generationen bis zur eigenen Art | 3 | |
 | Ausbaustufen, Mischzonen | 3 und 3 | |
 | Insektenbuch | 50 Felder | |
-| Gegner | 11 | |
+| Gegner | dieselben 10 Familien + 1 Herdenräuber, 3 Sonderlinge, 7 Bosse | |
 
 ## Prüfliste: jedes Tier in jedem System
 Reine Arten, Verteidigerinnen, Gezähmte, Kreuzungen, Mutierte, Gegner. Für jede Gruppe: Raum und Biom, Platz, Aufgabe, Brut, Nahrung, Karte und Deck, Duell, Laden, Anzeige, Freischaltung, Seltenheit.
@@ -56,7 +56,7 @@ Verboten: nur eine Zahl höher („läuft schneller“, „hält mehr aus“), e
 - Test: Licht und Farbe wegdenken. Erkennt man das Biom noch an der Form?
 - **Nest bleibt Nest:** Ameisen leben in Erde, Bienen in der Wabe. Nie eine Landschaft mit Himmel und Horizont hineinsetzen (vom Nutzer abgelehnt). Stattdessen viele Dinge der echten Heimat einmischen: Rückwand, Boden, Decke, Pflanzen, Baustoffe und die echte Nestform der Art (Beispiel: `tools/entwurf-v16/innen.js`).
 - **Nur ändern, was der Nutzer nennt.** Kritik an den Biomen heißt: nur die Biome ändern. Wabe, Nestform und Ansicht sind festgelegt und bleiben. Keine neuen Grundideen vorschlagen, wenn er nicht danach fragt.
-- **Bienenbiom:** Die Wabe läuft von der Stockmitte aus und geht nach außen in den Baustoff der Art über (Harz, Sand, Moos, Holz), dazu Boden, Decke, Pflanzen und die echte Nestform (`innen.js`, `wabe()`).
+- **Kein Schnickschnack:** Biom-Rezept aus `LEITFADEN.md`. Eine Wand, ein Boden, ein Nestzeichen, höchstens drei kleine Dinge. Nichts, was wie ein zusätzlicher Rohstoff aussieht.
 - **Erst wenige Beispiele zeigen**, dann die ganze Reihe zeichnen.
 - Was für ein Volk verbessert wird, gilt auch für die anderen Völker.
 - Passt zur Art und ihrer Kraft. Biome wachsen ineinander, keine harte Kante.

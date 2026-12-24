@@ -147,3 +147,8 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 ### v17: Drei Völker (Entwurf)
 - **Auftrag an mich:** „Mach alles, was es für Ameisen gibt, in gleicher Größe für Bienen, mit eigener Spielweise und einem logischen Kriegsgrund. Erst Skizzen. Danach dasselbe für Spinnen.“
 - **Stand:** 11 Bienen-Skizzen (`B1` bis `B11`), im Spiel nichts geändert. Zeichnen: `cd tools/entwurf-v16; O=<Ordner> F=volkswahl,bienenstock,bauenB,bienen20,bienenVK,familien,geschichte,duellB,kreuzB,revierB,mutB node zeichnen.mjs`
+
+## Auftrag: Leitfaden und Abgleich der Bienen (v17)
+**Verstanden als:** Aus dem ganzen Ameisen-Projekt einen Leitfaden machen, mit dem jedes Tier 1 zu 1 gleich entsteht. Dann die Bienen in allem abgleichen, nicht nur bei den Biomen. Keine eigenen Zusätze.
+**Ergebnis:** `LEITFADEN.md`, ruhige Bienenbiome (`innenB`), drei Vergleichsbilder (`abSpiel`, `abArten`, `abTiere`). Im Spiel nichts geändert.
+**Danach, erst nach dem Ja:** restliche Bilder je Volk in der Reihenfolge aus Abschnitt 5 des Leitfadens.
