@@ -184,3 +184,8 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Auftrag:** Wird aufgewertet, verändern sich Biom und Tier sichtbar mit, insgesamt 5 Stufen, je seltener desto kreativer.
 **Ergebnis:** 8 Beispiele (`tools/entwurf-v16/fuenf.js`, Szenen `st5a` bis `st5d`), je Seltenheit eine Ameise und ein Insekt. Noch nicht im Spiel.
 **Nächster Schritt:** nach dem Ja alle übrigen Arten zeichnen, dann mit dem neuen Nest einbauen (Etappe 1).
+
+## Alle Legendären in 5 Stufen
+**Auftrag:** Zeigen, wie die Legendären aussehen, danach entscheidet der Nutzer über das Go für alle Arten.
+**Ergebnis:** 12 Arten in 6 Bildern (`legendaer.js`, Szenen `leg1` bis `leg6`), noch nicht im Spiel. Aufwerten mit Chitin und die 79 Biome sind bestätigt.
+**Nächster Schritt:** nach dem Go die übrigen Arten zeichnen, dann Etappe 1 einbauen.

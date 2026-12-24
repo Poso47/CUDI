@@ -106,7 +106,7 @@ Nur Kämpferinnen haben ein Revier, ohne Revier kein Tier dieser Art. Wie viele 
 | riesig | 1 auf 2 Blöcken |
 
 ### Biom-Rezept (Regeln teils ✔, die Biome selbst sind noch offen)
-**Stand der Zustimmung:** Die vier Ameisenräume im Bild `vorlagen/biome_ameisen.jpg` (Rote Waldameise, Rossameise, Weberameise, Treiberameise) sind bestätigt ✔ (24.12.: „Die gefallen mir so“). Sie bleiben genau so und sind die **Grundlage für alle anderen Biome im Ameisen-Team** ✔: jede Kämpferin, jedes gezähmte Insekt, jede Kreuzung, jede Mutation. Zu den 79 übrigen Biomen (24.12.): **„Grundsätzlich ja, aber mache bessere Übergänge und weniger Schnickschnack“** ✔. Orte und Wände bleiben also, die Räume werden ruhiger und fließen weicher ineinander. Die elf Bienenbiome haben noch kein Ja. Neue Biome erst zeigen, dann bauen.
+**Stand der Zustimmung:** Die vier Ameisenräume im Bild `vorlagen/biome_ameisen.jpg` (Rote Waldameise, Rossameise, Weberameise, Treiberameise) sind bestätigt ✔ (24.12.: „Die gefallen mir so“). Motive und Deko bleiben genau so (nur die Übergänge werden weich ✔) und sie sind die **Grundlage für alle anderen Biome im Ameisen-Team** ✔: jede Kämpferin, jedes gezähmte Insekt, jede Kreuzung, jede Mutation. Zu den 79 übrigen Biomen (24.12.): **„Grundsätzlich ja, aber mache bessere Übergänge und weniger Schnickschnack“** ✔. Orte und Wände bleiben also, die Räume werden ruhiger und fließen weicher ineinander. Die elf Bienenbiome haben noch kein Ja. Neue Biome erst zeigen, dann bauen.
 
 Aufbau eines Reviers (von mir aus seinen Aussagen zusammengefasst ○, einzeln Festgelegtes mit ✔):
 1. **eine** ruhige Rückwand, durchgehend aus dem Material, in dem die Art lebt. Der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete. **Bei den Bienen ist das Wabenmuster in jedem Biom zu sehen** ✔: dasselbe Raster wie in der Mitte, das Biom färbt die Zellen und füllt einen Teil davon mit seinem Material.
@@ -120,7 +120,7 @@ Aufbau eines Reviers (von mir aus seinen Aussagen zusammengefasst ○, einzeln F
 - **Reviere verschmelzen weich ineinander und mit der Erde** ✔, keine harte Kante.
 - Nichts zeichnen, was wie ein sechster Rohstoff aussieht (Pollen, Töpfe, goldene Tropfen).
 - **Dezent bleiben, kein Schnickschnack** ✔. Meine Umsetzung ○: keine dicken schwarzen Linien in der Wand, wenig Kontrast. Die Tiere stehen im Vordergrund, nicht die Wand. Lieber eine Pflanze als drei.
-- **So sehen Übergang und Ruhe aus** ○ (Zeichenweise `tools/entwurf-v16/ruhig.js`, gezeigt am 24.12., Ja steht aus): Zwei Räume mischen sich auf gut einem Block Breite, unregelmäßig statt als Linie. Der Baustoff läuft schwach in die Erde aus. Kein farbiger Leuchtrand, ein schmaler Erdrand reicht. Der Boden läuft an Stufen flach aus. Je Raum: Nestzeichen, eine Pflanze, ein Ding in der Ecke gegenüber. Eine Mutation zeigt sich an wenigen Stellen.
+- **So sehen Übergang und Ruhe aus** ✔ (Zeichenweise `tools/entwurf-v16/ruhig.js`, gezeigt am 24.12., bestätigt ✔: auch die vier zuerst bestätigten Räume bekommen dieselben weichen Übergänge und den schmalen Erdrand): Zwei Räume mischen sich auf gut einem Block Breite, unregelmäßig statt als Linie. Der Baustoff läuft schwach in die Erde aus. Kein farbiger Leuchtrand, ein schmaler Erdrand reicht. Der Boden läuft an Stufen flach aus. Je Raum: Nestzeichen, eine Pflanze, ein Ding in der Ecke gegenüber. Eine Mutation zeigt sich an wenigen Stellen.
 - **Trotzdem deutlich verschieden, nie nur Licht oder Farbe** ✔. Probe ○: Farbe wegdenken, das Biom muss an der Form erkennbar bleiben.
 - **Mutation:** ein Merkmal wächst durch das vorhandene Revier. **Kreuzung:** aus beiden Baustoffen entsteht ein neuer.
 
@@ -132,9 +132,10 @@ Welche Wand und welche Pflanzen zu welcher Art gehören, steht in Abschnitt 4.
 - **Je seltener die Art, desto kreativer die Verwandlung** ✔ (24.12.).
 - Dabei gelten alle Biom-Regeln weiter: dezent, höchstens drei kleine Dinge, keine Eier, keine Rohre, nur Gewachsenes, nie nur Farbe oder Licht.
 - So steigert sich die Seltenheit ○: gewöhnlich **wächst** (gleicher Ort, größer und fester), selten **baut um** (neue Bauform), episch **wird lebendig**, legendär **wird zum Naturwunder**. Raum und Tier erzählen dieselbe Verwandlung.
-- Acht Beispiele gezeichnet (24.12.), Ja steht aus ○: Feuerameise, Gemeine Wespe · Schildkrötenameise, Hirschkäfer · Wanderameise, Orchideenmantis · Patronenameise, Blaue Rucksacktermite. Szenen `st5a` bis `st5d` in `tools/entwurf-v16/fuenf.js`. Danach alle übrigen Arten, dann Einbau.
+- Acht Beispiele gezeichnet (24.12.: „jaa die sind gut“ ✔): Feuerameise, Gemeine Wespe · Schildkrötenameise, Hirschkäfer · Wanderameise, Orchideenmantis · Patronenameise, Blaue Rucksacktermite. Szenen `st5a` bis `st5d` in `tools/entwurf-v16/fuenf.js`. Das Go für alle übrigen Arten hängt an den Legendären.
+- **Alle übrigen Legendären** gezeichnet, Ja steht aus ○ (`tools/entwurf-v16/legendaer.js`, Szenen `leg1` bis `leg6`): Tarantulafalke, Nashornschabe, Riesenohrwurm, Riesenweta, Picasso-Wanze, Fühlerkäfer, Teufelsblume, Teuflischer Eisenkäfer, Giraffen-Hirschkäfer, Riesenameise (nur Tier), Glutwespe, Schattenfächer. Die Verwandlungen sind erfunden, von der Natur nur angeregt.
 - Ohne Revier (Sammlerinnen, Gräberinnen, Verteidigerinnen, Königinnen) verändert sich nur das Tier ○. Kreuzungen und Mutierte haben dieselben 5 Stufen, das Merkmal der Mutation wächst mit ○.
-- Wodurch aufgewertet wird, ist offen ○. Vorschlag: In der Runde wertet Chitin das Revier auf, Raum und Tiere darin verändern sich zusammen. Die Stufe der Karte begrenzt, wie weit das geht. Karten haben heute bis zu 9 Stufen im Spiel, sie bekämen dann ebenfalls 5.
+- **Wodurch aufgewertet wird** ✔ (24.12., „jaa gute Idee“): In der Runde wertet Chitin das Revier auf, Raum und Tiere darin verändern sich zusammen. Die Stufe der Karte begrenzt, wie weit das geht. Aus den bis zu 9 Kartenstufen im Spiel werden 5.
 - Sechseckige Platten nie als gleichmäßiges Muster, das gehört den Bienen. Keine Löcher in der Wand. Ketten und Tropfen dürfen nicht wie Eier aussehen.
 
 ### 20 Arten ✔
@@ -275,7 +276,7 @@ Vorschläge, noch kein Ja (siehe Biom-Rezept). Ameisen in Erde, Bienen mit durch
 | 20 | Patronenameise | verzweigte Baumwurzeln ○ | Brettwurzel, Farn, Helikonie, Liane ○ | Wallace-Riesenbiene | Tropenholz | Nestfarn, Pilze |
 
 ### Alle übrigen Biome im Ameisen-Team ○
-Gezeichnet auf der Grundlage der vier bestätigten Räume (24.12.), **noch kein Ja**. 7 Kämpferinnen, 50 gezähmte Arten, 6 Kreuzungen, 16 Mutationen: 79 Räume in 18 Bildern. Verteidigerinnen leben draußen und haben kein Revier. Code: `tools/entwurf-v16/waende.js` (Wände) und `reviere.js` (Räume), Szenen `revA`, `revB`, `rev0` bis `rev9`, `revX1`, `revX2`, `revM0` bis `revM3`.
+Gezeichnet auf der Grundlage der vier bestätigten Räume (24.12.), **bestätigt ✔ nach der Überarbeitung** (weichere Übergänge, weniger Deko). 7 Kämpferinnen, 50 gezähmte Arten, 6 Kreuzungen, 16 Mutationen: 79 Räume in 18 Bildern. Verteidigerinnen leben draußen und haben kein Revier. Code: `tools/entwurf-v16/waende.js` (Wände) und `reviere.js` (Räume), Szenen `revA`, `revB`, `rev0` bis `rev9`, `revX1`, `revX2`, `revM0` bis `revM3`.
 
 | Familie | Gewöhnlich 1 | Gewöhnlich 2 | Selten | Episch | Legendär |
 |---|---|---|---|---|---|
@@ -417,6 +418,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 24.12. | keine Rohre, nur Natürliches und Pflanzliches | Bienenbiome |
 | 24.12. | Wabenmuster in jedem Bienenbiom | Biom-Rezept |
 | 24.12. | alle fünf Kriegsgründe werden Spielmodi, Duell bleibt | Spielmodi |
+| 24.12. | Aufwerten mit Chitin, Kartenstufe begrenzt, 5 statt 9 Kartenstufen. 79 Biome bestätigt, weiche Übergänge auch für die vier ersten Räume | 5 Stufen, Biom-Rezept |
 | 24.12. | 5 Stufen für Biome und Tiere, beide verändern sich beim Aufwerten, je seltener desto kreativer | 5 Stufen |
 | 24.12. | 79 Biome grundsätzlich ja, aber bessere Übergänge und weniger Schnickschnack | Biom-Rezept |
 | 24.12. | Verteidigerinnen, 4 bis 10 Plätze, Duell mit 5 oder 10 Karten bestätigt, dazu eigenes Duell-Deck | Karten, Duell |
