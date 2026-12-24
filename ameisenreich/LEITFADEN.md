@@ -240,7 +240,7 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 ## 7. Eigene Ideen, zu denen das Ja fehlt
 Nichts davon ist festgelegt. Vor der Verwendung fragen.
 - Welche Tiere die Harzstellen bewachen. Sechs Möglichkeiten stehen in `abWaechter` (`L6_Waechter`), Vorschlag: gemischt, am Anfang leicht, später stärker.
-- Kriegsgrund: Ameisen und Bienen teilen sich eine Linde, die Spinne stiehlt bei beiden.
+- Kriegsgrund für alle drei Völker: der letzte Harzbaum (`abKrieg`, `L7_Harzbaum`). Ameisen halten damit ihr Nest gesund, Bienen dichten den Stock ab, Spinnen jagen dort, weil Beute am Harz kleben bleibt. Kein neuer Rohstoff. Ersetzt die frühere Idee mit der Linde.
 - Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
 - Im fremden Nest müssen auch Bienen laufen statt fliegen.
 - Zweites Volk im selben Konto, Nektar gemeinsam.
