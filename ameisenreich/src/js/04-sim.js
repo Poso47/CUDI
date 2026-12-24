@@ -51,7 +51,7 @@ function nearestEnemy(a,range,anyColony){
   for (let gy=Math.max(0,cy-rc); gy<=Math.min(g.HH-1,cy+rc); gy++)
     for (let gx=Math.max(0,cx-rc); gx<=Math.min(g.HW-1,cx+rc); gx++)
       for (const o of g.buckets[gy*g.HW+gx]){
-        if (o.dead || (!anyColony && o.c === a.c)) continue;
+        if (o.dead || (!anyColony && o.c === a.c) || (anyColony && o.sp && kUns(o))) continue;
         const dx = o.x-a.x, dy = o.y-a.y, d2 = dx*dx+dy*dy;
         if (d2 < bd){ bd = d2; best = o; }
       }
@@ -147,7 +147,7 @@ function step(dt){
   insectStep(dt); zStep(dt);
   eventsStep(dt); fxStep(dt);
   if (g.steps % 60 === 0) achCheck();
-  for (const c of g.colonies) if (c.ants.some(a => a.dead)) c.ants = c.ants.filter(a => !a.dead);
+  for (const c of g.colonies) if (c.ants.some(a => a.dead) && (!c.rev || (kTote(c), true))) c.ants = c.ants.filter(a => !a.dead);
   if (g.spiders.some(s => s.gone)) g.spiders = g.spiders.filter(s => !s.gone);
   if (g.spiders.some(s => s.hp <= 0)){
     for (const s of g.spiders) if (s.hp <= 0){
@@ -358,7 +358,7 @@ function workerAI(a){
     if (f){
       steerTo(a,f.x,f.y,.35);
       if (Math.hypot(f.x-a.x,f.y-a.y) < f.r+3){
-        const take = Math.min(f.amount, (c.rev ? REV.load*stF(a.sp) : TYPES.worker.carry)+c.up.crop+carryAdd(c)+CA(c,'worker','carry'));
+        const take = Math.min(f.amount, (c.rev ? REV.load*stF(a.sp)*kLast(a) : TYPES.worker.carry)+c.up.crop+carryAdd(c)+CA(c,'worker','carry'));
         if (take >= 1){ f.amount -= take; a.carry = take; a.ck = f.kind; a.state = 1; a.str = 1; a.a += Math.PI; }
       }
     } else if (!follow(a,c.foodP)) wander(a,.5);

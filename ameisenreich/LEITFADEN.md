@@ -429,7 +429,9 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Ordnung im Nest ✔ (Auftrag vom 24.12.):** Futter ist nicht zu bunt. Nichts überlappt: Futter, Chitin und Brut haben feste Plätze am Boden, wartende Ameisen verteilen sich, Namen weichen einander und den Anzeigen aus, Meldungen stehen im Nest oben rechts. Gilt für jedes Volk.
 **Zahlen im Spiel ○ (von mir gesetzt, beim Testen anpassbar):** 3 Futter je Block, 4 Plätze und 3 Eier je Brutblock, 40 Futter je Lagerblock, 24 % je Stufe, Chitin 6/12/20/32, kleinstes Revier 4/6/6/8 Blöcke, drei Wachposten je Art.
-**Noch nicht im Spiel:** Level 32 bis 50, eigene Fähigkeiten der 50 Arten, Zucht, Kreuzung, Mutationen, Erbgut, Belohnung für volle Familien im Insektenbuch, neue Lobby, fünf weitere Modi, Bienen, Spinnen.
+**Seit v13 im Spiel:** die 50 eigenen Fähigkeiten (`ZKRAFT` in `01b-zahm.js`, Wirkung in `04i-kraft.js`, Test `tools/kraft-test.mjs`) und die Belohnung im Insektenbuch (15 Nektar je Familie ○, Goldrahmen).
+
+**Noch nicht im Spiel:** Level 32 bis 50, Zucht, Kreuzung, Mutationen, Erbgut, neue Lobby, neue Königin, neuer Laden, fünf weitere Modi, Bienen, Spinnen.
 | Wann | Entscheidung | Gilt seitdem |
 |---|---|---|
 | 23.12. | Skizze 1 und 3 fürs Nest | `vorlagen/nest_1.jpg`, `nest_2.jpg` |

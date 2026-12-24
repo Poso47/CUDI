@@ -43,7 +43,9 @@ function revRender(c,L,tt){
   for (const d of D){ if (!kD && d.y > kY) kZ(); const {a,p,len} = d; if (p.a !== null) a.na = p.a; let an = a.na ?? 0, x = d.x, y = d.y; const w = a.workT !== undefined && g.t-a.workT < .2;
     if (w && a.workI !== a.inn.i){ const q = tileC(L,a.workI); an = Math.atan2(q.y-y,q.x-x); x += Math.cos(tt*14+a.no)*1.3; if (run && Math.random() < .5){ const s = ts*(.05+Math.random()*.05); oval(ctx,x+Math.cos(an)*ts*.5+(Math.random()-.5)*ts*.3,y+Math.sin(an)*ts*.5+(Math.random()-.5)*ts*.3,s,s,0,'#b58a58'); } }
     if (a.task === 'speichern' && a.inn.i === a.inn.j){ an = Math.PI/2; y = p.y-ts*.22; }
+    if (a.sp === 'o1' && R.inv.length) y = p.y-ts*.3;
     nestAnt(a.sp,stOf(c,a.sp),x,y,an,len,w ? tt*9 : p.a !== null ? tt*8+a.no : 0);
+    kTier(a,x,y,an,len);
     const hx = x+Math.cos(an)*len*.52, hy = y+Math.sin(an)*len*.52, ld = a.carry ? 'food' : a.load; if (ld === 'food') klumpen([[a.carry && a.ck || a.job && a.job.k === 'beute' && 'carcass' || mixArt(R,a.no),hx,hy,a.no]],ts*.14); else if (ld && SORTE[ld]) sorte(ld,hx,hy,ts*(ld === 'egg' ? .11 : ld === 'chit' ? .17 : .13));
     if (a.hitT && g.t-a.hitT < .15) oval(ctx,hx,hy,ts*.22,ts*.22,0,NATUR[a.sp].fx.acid ? 'rgba(217,255,138,.8)' : 'rgba(255,241,201,.8)');
     if (a.hp < a.maxHp) bar(x,y-len*.4-4,ts*.7,a.hp/a.maxHp,'#8fd16a');
@@ -57,7 +59,7 @@ function revRender(c,L,tt){
     else { const fr = insSprite(u.k,u.T,((u.ph|0)%6+6)%6), w = u.king ? ts*2.7 : Math.min(ts*1.9, bugSz(u.k,u.T)*1.68*ts/16), q = w/fr.width; ctx.save(); ctx.translate(x,y); ctx.rotate(u.na ?? 1.57); ctx.scale(q,q); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); }
     if (u.hitT && g.t-u.hitT < .12) oval(ctx,x,y,ts*.4,ts*.4,0,'rgba(255,255,255,.45)');
     bar(x,y-ts*(big ? 1.1 : .7),ts*(big ? 2 : .9),u.hp/u.maxHp,'#ff6a4a'); });
-  zNest(c,L);
+  zNest(c,L); kNestBild(c,L,tt);
   // Aufwertung fertig: Schein über dem Revier
   if (R.neu && g.t-R.neu.t < 2.5){ const l = isR(R.neu.sp) ? rvTiles(c,R.neu.sp) : queenTiles(c), k = (g.t-R.neu.t)/2.5; ctx.fillStyle = `rgba(255,240,170,${.5*(1-k)})`; for (const i of l){ const a = tileC(L,i); ctx.beginPath(); ctx.arc(a.x,a.y,ts*(.4+k*.7),0,6.283); ctx.fill(); } }
   // Namen über den Bereichen: passen sich der Breite an, weichen einander aus und bleiben unter keiner Anzeige liegen

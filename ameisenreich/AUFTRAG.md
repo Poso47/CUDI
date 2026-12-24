@@ -216,3 +216,8 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 ## 50 eigene Fähigkeiten, Chitin beim Einzug, Lobby
 **Auftrag:** Der Reihe nach: 50 Fähigkeiten (je seltener, desto besser), Chitin beim Einzug, Insektenbuch, Lobby, Schwerpunkt des Volks. Lobby-Skizzen noch einmal zeigen.
 **Stand:** Chitin eingebaut (`zChit` in `04h-zahm.js`). Fähigkeiten als Bilder gezeigt, warten auf Ja. Lobby-Skizzen gezeigt, warten auf Antwort.
+
+## Königin, Schatzkammer, Lobby (Skizzen) und 50 Fähigkeiten (gebaut)
+**Auftrag:** Lobby außer Bild 3 weiter ausarbeiten, Königin spannender und wächst mit dem ganzen Nest, Laden neu mit Marketing und mehr Farbe, darf stärker machen. Fähigkeiten und Insektenbuch bestätigt.
+**Stand:** Skizzen in `vorlagen/koenigin`, `vorlagen/laden`, `vorlagen/lobby_neu` (Quelle `tools/entwurf-lobby`), Ja steht aus. Gebaut: 50 Fähigkeiten, Insektenbuch-Belohnung.
+**Offen:** bessere Fähigkeiten für acht Ameisen, die nur eine Zahl haben (lasius, tapino, lino, pogono, myrmeco, atta, oeco, cata). Erst nach dem Ja.

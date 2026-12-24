@@ -7,10 +7,11 @@ const jobs = []; for (const st of styles.split(',')) for (const l of lv === 'all
 const b = await chromium.launch(), out = []; let bad = 0;
 const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.newPage({viewport:{width:900,height:700}}); p.on('pageerror', e => { bad++; console.log('FEHLER', e.message); });
   await p.goto('file://'+page0); await p.waitForTimeout(500);
-  out.push({...j, ...await p.evaluate(({st,l,seed,wache}) => {
+  out.push({...j, ...await p.evaluate(({st,l,seed,wache,tier}) => {
     const mem = {}, LOG = []; store.set = (k,v) => { mem[k] = v; }; store.get = k => mem[k] ?? null; speed = 0;
     for (const k of ['lasius','flavus','rufa','campo']) cards.c[k] = 1; cards.won = l; cards.rang = 1+KAP.filter(k => k.bis < l).length; if (cards.rang > 2){ cards.c.pogono = cards.c.cata = 1; } for (const k in cards.c) cards.c[k] = 1+Math.floor(Math.max(0,l-3)*.28);   // Karten, die ein Spieler bis hier im Mittel doppelt hat
     const deck = STORY[l].deck || (l > 12 ? ['lasius','flavus','rufa','campo','cata'] : l > 5 ? ['lasius','flavus','rufa','campo'] : ['lasius','rufa',l === 3 ? 'flavus' : 'campo']);
+    if (tier) for (const k of tier.split(',')){ cards.c[k] = 1; deck.splice(deck.indexOf('cata') >= 0 ? deck.indexOf('cata') : deck.length,1,k); }   // TIER=w0,z0: gezähmte Arten mitnehmen
     if (wache && !STORY[l].deck) for (const k of ['tetra','crema','mega','explo','dino']) if (deck.length < rvn()){ cards.c[k] = 1; deck.push(k); }
     newGame({mode:'story', level:l, species:'lasius', queen:'fertile', deck, seed}); setView('under');
     const c = G.colonies[0], N = c.nest, R = c.rev, path = [];
@@ -47,7 +48,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
       if (G.t >= (path.lt || 0)){ path.lt = G.t+30; LOG.push(Math.round(G.t)+':'+use.map(s => rvPop(c,s)+'/'+rvCap(c,s)).join(' ')+' F'+Math.round(c.food)+' B'+R.brood.length+' q'+R.q.length+' W'+pathLen(c)+' H'+Math.round(c.hp)+' E'+R.inv.length+'+'+G.bugs.filter(b=>b.wave).length+' k'+c.st.kills+' t'+c.st.lost+' n'+G.nests.map(n=>n.k[0]+Math.round(n.hp)+'b'+nestBugs(n)).join(',')+G.spiders.map(s=>' P'+Math.round(s.hp)+'@'+Math.round(Math.hypot(s.x-c.x,s.y-c.y))).join('')+(c.rally?' ZIEL '+c.ants.filter(a=>a.task==='kampf'&&!a.inn&&Math.hypot(a.x-c.rally.x,a.y-c.rally.y)<90).length:'')); } const w = c.ants.filter(a => a.task === 'kampf').length; const lion = G.spiders.find(s => s.big), pit = G.spiders.filter(s => s.kind === 'pit').sort((a,b) => Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0], lb = G.bugs.find(b => b.herd && b.hp > 0), tg = G.nests[0] || (lb && w >= 4 ? lb : null) || (pit && w >= (lion ? 9 : 8) ? pit : w >= 10 && G.spiders.find(s => s.kind === 'beetle') || null); c.rally = tg && (w >= 10 || tg !== G.nests[0]) && !R.inv.length && !(l > 12 && (R.waveOn || (waveAt(STORY[l],R.wave) || {t:1e9}).t-G.t < 20)) ? {x:tg.x, y:tg.y, col:null} : null;
     }
     return {log:LOG, win:G.over && c.alive && c.hp > 0, t:Math.round(G.t), hp:Math.round(G.minHp*100), weg:pathLen(c), volk:c.ants.length, futter:Math.round(c.st.gathered), geb:c.st.born, tot:c.st.lost, kills:c.st.kills, wellen:R.waveOk, ziele:goalInfo().map(g => Math.floor(g.cur)+'/'+g.tgt).join(' '), err:DBG.errors.length ? DBG.errors[0].msg.slice(0,200) : ''};
-  }, j)}); await p.close(); } };
+  }, {...j,tier:process.env.TIER || ''})}); await p.close(); } };
 await Promise.all([1,2,3,4].map(work)); await b.close();
 for (const st of styles.split(',')) for (let l=0;l<31;l++){ const r = out.filter(o => o.st === st && o.l === l); if (!r.length) continue; const m = k => r.map(x => x[k]).join(','); console.log(`${st.padEnd(5)} L${l+1} Sieg ${r.filter(x => x.win).length}/${r.length} Zeit ${m('t')} minKönigin% ${m('hp')} Weg ${m('weg')} Volk ${m('volk')} Futter ${m('futter')} geb ${m('geb')} tot ${m('tot')} besiegt ${m('kills')} Ziele ${r.map(x => x.ziele).join(' | ')} ${r.map(x => x.err).filter(Boolean)[0] || ''}`); }
 if (process.argv[5] && process.argv[5] !== '-') for (const o of out) console.log(o.st,o.l+1,o.seed,'\n  '+o.log.join('\n  '));

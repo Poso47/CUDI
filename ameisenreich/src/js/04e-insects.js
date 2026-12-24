@@ -57,12 +57,12 @@ function hitBug(att,b,dmg){
   const I = INSECTS[b.k], c = att.c;
   if (I.fly && rnd() < .2) return;
   if (b.z && b.z.ph !== 1) return; let arm = b.z ? .1+.08*b.z.r : bugArm(b.k,b.T); if (b.play > 0) arm = Math.min(.93, arm+.15);
-  arm *= 1-.1*c.up.jaw;
+  arm *= 1-.1*c.up.jaw; if (b.umg > G.t) arm = 0;
   const d = dmg*(1+.25*(att.rk||0))*(1-arm)*(att.type ? CM(c, att.type === 'nest' ? 'soldier' : att.type, 'beast') : 1); b.hp -= b.z ? zSchaden(b,d) : d; if (att.sp) zTrifft(att,b,dmg);
   b.lh = G.t; if (b.n) b.n.alarm = G.t;
   if (rnd() < .3) fxHit(b.x,b.y, arm > .4 ? '#cfe0ea' : '#fff1c9');
   if (I.beh === 'dead' && b.play <= 0 && rnd() < .12) b.play = 3;
-  if (b.hp <= 0){ if (b.z) zVerloren(b);
+  if (b.hp <= 0){ if (b.z) zVerloren(b); kSieg(att);
     c.st.kills++; gainXp(c, 5+b.maxHp*.12*(1+arm)); if (c.mat) c.mat.chit += I.chit*(1+.15*b.T);
     dropCrumb(b.x,b.y,I.food+b.carry); fxDust(b.x,b.y,4,b.r); if (I.chit >= 2.5 && c.isPlayer) fxText(b.x,b.y-14,'+'+Math.round(I.chit*(1+.15*b.T))+' Chitin','#9fe0d6');
     vetUp(att);
@@ -95,7 +95,7 @@ function nearBug(a,range){
 const nearNest = (a,range) => { for (const n of G.nests) if (!n.gone && Math.hypot(n.x-a.x,n.y-a.y) < range) return n; return null; };
 
 function bite(b,t,dmg){
-  t.hp -= wTeilen(t, dmg*(1+.14*b.T)*TUNE.insDmg*(t.c ? M(t.c,'spdr') : 1)); if (rnd() < .5) fxHit(t.x,t.y,'#e0573f');
+  kVon = b; t.hp -= wTeilen(t, dmg*(1+.14*b.T)*TUNE.insDmg*(t.c ? M(t.c,'spdr') : 1)); kVon = null; if (rnd() < .5) fxHit(t.x,t.y,'#e0573f');
   if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; fxDeath(t.x,t.y,t.c.color,t.c.spKey,t.type); if (t.carry) dropCrumb(t.x,t.y,t.carry); }
 }
 function bugMove(b,dist){
@@ -107,7 +107,7 @@ function bugStep(b,dt,i){
   const g = G, I = INSECTS[b.k], n = b.n, beh = I.beh, winter = g.S && g.S.winter && g.biome !== 'cave';
   if (b.cd > 0) b.cd -= dt;
   if (b.play > 0){ b.play -= dt; return; }
-  if (wHalt(b,dt)) return; if (b.z) return zTier(b,dt); if (b.jagd) return zJagd(b,dt);
+  if (kBug(b,dt)) return; if (wHalt(b,dt)) return; if (b.z) return zTier(b,dt); if (b.jagd) return zJagd(b,dt);
   if (!n){ b.od -= dt; if (b.od <= 0) b.hp = -1; }   // Nest weg: das Tier irrt umher und verschwindet
   const hx = n ? n.x : b.hut ? b.hut.x : b.x, hy = n ? n.y : b.hut ? b.hut.y : b.y, hd = Math.hypot(hx-b.x,hy-b.y), alarm = n && g.t-(n.alarm ?? -99) < 5;
   const hurt = g.t-(b.lh ?? -99) < 3;

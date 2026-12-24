@@ -36,20 +36,19 @@ function frei2(a,dist){   // fliegen und springen: Steine zählen nicht, nur der
 // ---------- Fähigkeiten der gezähmten Arten ----------
 const nahBrut = (c,i) => queenTiles(c).some(q => tdist(q,i) < 4) || zTiles(c,BRUT).some(q => tdist(q,i) < 4);
 function zTreffer(c,a,u,dmg){   // Treffer im Nest
-  const f = NATUR[a.sp].fx; a.lt = G.t;
-  if (f.leim) u.leim = f.leim;
+  const f = NATUR[a.sp].fx; a.lt = G.t; if (isZ(a.sp)) kTreffer(c,a,u,dmg);
   if (f.wolke) for (const o of c.rev.inv) if (o !== u && o.hp > 0 && tdist(o.inn.i,u.inn.i) < 2) invHit(c,a,o,dmg,true);
   if (f.wurf && !u.king && G.t-(a.wt ?? -99) > f.wurf){ a.wt = G.t; const m = flow(c,'ent',[ENT0()]); let i = u.inn.i; for (let k=0;k<2;k++){ const n = nb4(i).find(j => m[j] >= 0 && m[j] < m[i]); if (n === undefined) break; i = n; } u.inn = {i, j:i, t:1}; u.stun = Math.max(u.stun || 0,.4); }
 }
 let zNeben = false;
 function zTrifft(a,b,dmg){   // Treffer draußen
-  const f = NATUR[a.sp] && NATUR[a.sp].fx; if (!f || zNeben) return; a.lt = G.t;
+  const f = NATUR[a.sp] && NATUR[a.sp].fx; if (!f || zNeben) return; a.lt = G.t; if (isZ(a.sp)) kTreffer(a.c,a,b,dmg);
   if (f.wolke){ zNeben = true; for (const o of G.bugs.slice()) if (o !== b && o.hp > 0 && !o.z && Math.hypot(o.x-b.x,o.y-b.y) < 26) hitBug(a,o,dmg); zNeben = false; }
   if (f.wurf && !b.king && !b.z && G.t-(a.wt ?? -99) > f.wurf){ a.wt = G.t; const w = Math.atan2(b.y-a.y,b.x-a.x), x = b.x+Math.cos(w)*34, y = b.y+Math.sin(w)*34; if (!blocked(x,y)){ b.x = x; b.y = y; } }
 }
 function zSchutz(a,d){
-  const f = NATUR[a.sp] && NATUR[a.sp].fx; if (!f) return d; if (a.tot > G.t) return 0;
-  if (!a.inn && f.haken && rnd() < f.haken) return 0; if (!a.inn && f.flug) d *= .5;
+  const f = NATUR[a.sp] && NATUR[a.sp].fx; if (!f) return d; if (a.tot > G.t) return 0; d = kGebissen(a,d); if (!d) return 0;
+  if (!a.inn && f.flug) d *= .5;
   if (f.tot && a.hp-d < a.maxHp*.3 && G.t-(a.tot || -99) > 20){ a.tot = G.t+f.tot; return 0; }
   return d;
 }

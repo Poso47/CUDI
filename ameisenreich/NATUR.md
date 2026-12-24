@@ -79,7 +79,7 @@ Hier genannt ist nur, was die Quelle wirklich sagt. Alles Übrige ist angelehnt.
 - Flut: Feuerameisen bilden Flöße https://www.nationalgeographic.com/animals/article/151006-fire-ants-rafts-south-carolina-flooding · Spinnen flohen 2010 in Pakistan auf Bäume https://www.nationalgeographic.com/science/article/110331-pakistan-flood-spider-trees-webs · wilde Honigbienen wohnen in hohlen Bäumen https://link.springer.com/article/10.1007/s10841-023-00530-7
 - Diebstahl: eingeschleppte Ameisen überfallen Bienenstöcke und nehmen Honig https://www.wgtn.ac.nz/news/2023/01/ant-raids-killing-beehives . Der gemeinsame Dieb ist reine Spielgeschichte.
 
-## Vorbilder für die 50 Fähigkeiten der gezähmten Insekten (Vorschlag)
+## Vorbilder für die 50 Fähigkeiten der gezähmten Insekten
 - Alarmduft der Gemeinen Wespe https://eprints.soton.ac.uk/459545/ · Feldwespe streicht Ameisen-Abwehrduft auf den Neststiel https://link.springer.com/article/10.1007/BF01240534 · Riesenhornisse markiert Beutenester für Schwestern https://www.nature.com/articles/377334a0
 - Kompasstermite, Wärme im Bau https://link.springer.com/content/pdf/10.1007%2FBF00317628.pdf · Kopftrommeln, untersucht an Macrotermes natalensis, einer Verwandten der Kriegstermite https://cob.silverchair.com/jeb/article/216/17/3249/11623/Vibrational-long-distance-communication-in-the
 - Deutsche Schabe, fressende Tiere ziehen andere an https://pmc.ncbi.nlm.nih.gov/articles/PMC3139617 · Sandohrwurm, Echsen spucken ihn aus (Insekten schreckt der Geruch in echt offenbar nicht) https://link.springer.com/10.1007/s00114-015-1288-1
