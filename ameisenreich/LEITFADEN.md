@@ -16,7 +16,8 @@ Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere
 7. **Gleicher Mehrwert für jedes Volk** ✔. Jedes Volk ist spielbar, also bekommt auch die Spinne einen vollwertigen eigenen Vorteil, nie nur Futter.
 8. **Unsicher? Erst fragen, dann warten** ✔. Nichts machen, was er nicht wollte, und nicht auf Verdacht weiterarbeiten.
 9. **Der Kriegsgrund muss spielbar sein** ✔. Worum die Völker kämpfen, muss in einem eigenen Spielmodus wirklich umkämpft werden.
-10. **Immer der letzte Stand** ✔. Vor jedem Bau und jeder Skizze prüfen: Passt die Vorlage zu diesem Leitfaden? Alte Skizzen (Abschnitt 8) nie wieder als Vorlage nehmen.
+10. **✔ nur mit einem klaren Ja von ihm.** Schweigen, ein Themenwechsel oder „gezeigt“ ist kein Ja. Im Zweifel ○ und fragen.
+11. **Immer der letzte Stand** ✔. Vor jedem Bau und jeder Skizze prüfen: Passt die Vorlage zu diesem Leitfaden? Alte Skizzen (Abschnitt 8) nie wieder als Vorlage nehmen.
 
 ## 2. Die Formel
 | Bleibt immer gleich | Wird je Volk getauscht |
@@ -93,7 +94,7 @@ Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einf
 - Querschnitt mit Tiefe: heller Himmel, dichtes Gras, Erdhügel als Eingang, darunter das ganze Nest in Erde.
 - Ein zusammenhängender Umriss mit runden Ecken, dunkle Rückwand oben, heller Boden mit Kante. Im Raster gebaut, aber nie blockig gezeichnet.
 - Das Raster erscheint nur, solange die Schaufel oder der Hammer an ist. Markierte Blöcke sind gelb.
-- Runde Knöpfe am rechten Rand: Hammer, darunter groß die Schaufel. Aktiv ist gelb.
+- Runde Knöpfe am rechten Rand, die Schaufel groß unten, aktiv ist gelb. Der Hammer kommt dazu ○.
 
 ### Reviere und Platz ✔
 Nur Kämpferinnen haben ein Revier, ohne Revier kein Tier dieser Art. Wie viele hineinpassen, richtet sich nach ihrer Größe. Das Revier verändert sich farblich **und** im Material und vermischt sich mit der Erde.
@@ -104,11 +105,13 @@ Nur Kämpferinnen haben ein Revier, ohne Revier kein Tier dieser Art. Wie viele 
 | groß | 1 |
 | riesig | 1 auf 2 Blöcken |
 
-### Biom-Rezept ✔ (gilt für Ameisen, Bienen und jedes weitere Volk)
-Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
+### Biom-Rezept (Regeln teils ✔, die Biome selbst sind noch offen)
+**Stand der Zustimmung:** Ein Ja gab es nur einmal, am 24.12. zu vier Ameisenräumen im Bild `N1_Ameisen` (Rote Waldameise, Rossameise, Weberameise, Treiberameise): „Das bei den Ameisen passt“. Danach fielen dort nur die Eier weg. Für die sieben anderen Ameisenbiome und für alle elf Bienenbiome gibt es **kein** Ja. Ohne Ja wird kein Biom ins Spiel gebaut.
+
+Aufbau eines Reviers (von mir aus seinen Aussagen zusammengefasst ○, einzeln Festgelegtes mit ✔):
 1. **eine** ruhige Rückwand, durchgehend aus dem Material, in dem die Art lebt. Der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete. **Bei den Bienen ist das Wabenmuster in jedem Biom zu sehen** ✔: dasselbe Raster wie in der Mitte, das Biom färbt die Zellen und füllt einen Teil davon mit seinem Material.
 2. **ein** Boden mit Kante
-3. **nur Gewachsenes** als Deko: Pilze, Farne, Moos, Gras, Ranken, Blüten. **Keine Rohre, Gänge, Löcher, Nestkugeln, Hügel, Ketten oder andere Bauwerke** ✔
+3. **nur Gewachsenes** als Deko: Pilze, Farne, Moos, Gras, Ranken, Blüten. **Keine Rohre, natürlich und pflanzlich** ✔ (gesagt bei den Bienen). Ob deshalb auch bei den vier Ameisenräumen Holzlöcher, Nadelhügel, Seidenkugel und Ameisenketten wegfallen, ist offen ○
 4. **höchstens drei** kleine Dinge
 5. die Tiere der Art, **keine Eier** ✔
 
@@ -116,8 +119,8 @@ Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
 - Die Mitte ist schlicht: Gang, Königin, Brut, Vorrat, Trägerinnen.
 - **Reviere verschmelzen weich ineinander und mit der Erde** ✔, keine harte Kante.
 - Nichts zeichnen, was wie ein sechster Rohstoff aussieht (Pollen, Töpfe, goldene Tropfen).
-- **Dezent bleiben** ✔: keine dicken schwarzen Linien in der Wand, wenig Kontrast. Die Tiere stehen im Vordergrund, nicht die Wand. Lieber eine Pflanze als drei.
-- **Trotzdem deutlich verschieden** ✔: Farbe wegdenken, das Biom muss an der Form erkennbar bleiben. Nie nur Licht oder Farbe ändern.
+- **Dezent bleiben, kein Schnickschnack** ✔. Meine Umsetzung ○: keine dicken schwarzen Linien in der Wand, wenig Kontrast. Die Tiere stehen im Vordergrund, nicht die Wand. Lieber eine Pflanze als drei.
+- **Trotzdem deutlich verschieden, nie nur Licht oder Farbe** ✔. Probe ○: Farbe wegdenken, das Biom muss an der Form erkennbar bleiben.
 - **Mutation:** ein Merkmal wächst durch das vorhandene Revier. **Kreuzung:** aus beiden Baustoffen entsteht ein neuer.
 
 Welche Wand und welche Pflanzen zu welcher Art gehören, steht in Abschnitt 4.
@@ -151,7 +154,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 ### Zucht, Kreuzung, Mutation
 - Reihenfolge: erst sammeln, dann züchten, **viel später** kreuzen ✔.
 - Der Spieler züchtet und kreuzt frei, nicht nach festen Vorgaben. Es entstehen Karten, die es vorher nicht gab ✔. Werte passen sich geregelt an, damit nichts zu stark wird ✔.
-- Eine Kreuzung ist nie nur ein umgefärbter Ameisenkörper: Körperteile beider Eltern und eine eigene Kraft ✔.
+- Kreuzungen dürfen nicht stumpf und langweilig sein ✔. Umsetzung ○: Körperteile beider Eltern und eine eigene Kraft statt eines umgefärbten Ameisenkörpers.
 - Erbgut gibt es in vier Seltenheiten ✔.
 - Zucht ab 18, Kreuzung ab 30 ○. Nur verwandte Gruppen lassen sich kreuzen, je seltener, desto schwerer ✔.
 - Erfolg Zucht / Kreuzung: gewöhnlich 95 / 60 %, selten 62 / 39 %, episch 32 / 20 %, legendär 11 / 7 %. Jeder Fehlschlag gibt 5 Punkte dazu ○.
@@ -170,7 +173,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 - Hauptkarten, die man zum Weiterkommen braucht, kommen nie aus Glück ✔.
 
 **Laden**
-- Eigenes Fenster nur für den Laden ✔. 5 Waben mit 3, 10, 30, 80, 200 Karten ✔ für 60, 180, 480, 1120, 2400 Nektar ○. Dieselbe Karte kann mehrfach kommen ✔.
+- Eigenes Fenster nur für den Laden ✔. 5 Wabenpakete ✔ mit 3, 10, 30, 80, 200 Karten für 60, 180, 480, 1120, 2400 Nektar ○. Dieselbe Karte kann mehrfach kommen ✔.
 - Nektar gibt es nicht nebenbei: erst wenn **alle** Tagesaufgaben erledigt sind, bei einem neuen Rang oder als Kauf ✔.
 
 **Duell**
@@ -242,8 +245,8 @@ Zahlen (drei Minuten, fünf Wurzeln) ○. Noch zu fragen: zu zweit oder zu dritt
 | 19 | Bulldoggenameise | Riesenhummel | kämpfen, spähen | ▲ | riesig |
 | 20 | Patronenameise | Wallace-Riesenbiene | kämpfen, wachen | ★ | riesig |
 
-### Die 11 Biome
-Nach dem Biom-Rezept. Ameisen in Erde, Bienen mit durchgehendem Wabenmuster.
+### Die 11 Biome ○
+Vorschläge, noch kein Ja (siehe Biom-Rezept). Ameisen in Erde, Bienen mit durchgehendem Wabenmuster ✔.
 | Platz | Ameise | Wand | Pflanzen | Biene | Wand | Pflanzen |
 |---|---|---|---|---|---|---|
 | 10 | Feuerameise | rote Krümelerde ○ | Graswurzeln, Gras ○ | Zwergbiene | Wüstensand | Kaktus, Gras, Wurzeln |
@@ -350,11 +353,11 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 23.12. | erst graben, dann bauen, nur Kämpferinnen mit Revier, Platz nach Größe | Ablauf, Reviere |
 | 23.12. | Futter nur von Pilzen, Obst, essbaren Pflanzen und Gegnern | Rohstoffe |
 | 23.12. | erste Biome abgelehnt, sie sollen zur Art passen und verschmelzen | Biom-Rezept |
-| 24.12. | Heimat der Art ins Nest mischen, bei den Ameisen bestätigt | Biom-Rezept |
+| 24.12. | Heimat der Art ins Nest mischen, zu vier Ameisenräumen: „passt“ | Biom-Rezept |
 | 24.12. | zu viel Schnickschnack, dezenter bleiben | Biom-Rezept |
 | 24.12. | keine Eier in den Biomen | Brut, Biom-Rezept |
-| 24.12. | keine Rohre, nur Natürliches und Pflanzliches | Biom-Rezept, jetzt auch bei den Ameisen |
+| 24.12. | keine Rohre, nur Natürliches und Pflanzliches (bei den Bienen gesagt) | Biom-Rezept, für die Ameisen offen |
 | 24.12. | Wabenmuster in jedem Bienenbiom | Biom-Rezept |
 | 24.12. | alle fünf Kriegsgründe werden Spielmodi, Duell bleibt | Spielmodi |
 
-**Nie wieder als Vorlage nehmen:** Reviere aus der Farbfüllung (`z_Reviere_1`, `z_Reviere_2`), die Biome in `1_Nest`, `2_Biome`, `3_Biome`, Landschaften mit Himmel (`x_Biome`), die sechs Bienennester (`W_Bienennest_Auswahl`), die Bilder B1 bis B11 und das erste Ameisenbild `N1` mit Holzlöchern, Harztropfen, Nadelhügel, Seidenkugel und Ameisenketten.
+**Nie wieder als Vorlage nehmen:** Reviere aus der Farbfüllung (`z_Reviere_1`, `z_Reviere_2`), die Biome in `1_Nest`, `2_Biome`, `3_Biome`, Landschaften mit Himmel (`x_Biome`), die sechs Bienennester (`W_Bienennest_Auswahl`) und die Bilder B1 bis B11.
