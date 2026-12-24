@@ -2,7 +2,7 @@
 // gut = Weg 9+ und Kriegerinnen, kurz = Königin bleibt oben, ohne = keine Kriegerinnen. wache = freie Plätze mit Verteidigerinnen füllen
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import url from 'url';
-const [lv='alle', runs='3', styles='gut,kurz,ohne'] = process.argv.slice(2), page0 = url.fileURLToPath(new URL('../index.html', import.meta.url));
+const [lv='alle', runs='3', styles='gut,kurz,ohne'] = process.argv.slice(2), page0 = url.fileURLToPath(new URL(process.env.INDEX || '../index.html', import.meta.url));
 const jobs = []; for (const st of styles.split(',')) for (const l of lv === 'alle' ? [...Array(31).keys()].map(i => i+1) : lv.split(',').flatMap(x => { const [a,z=a] = x.split('-').map(Number); return [...Array(z-a+1).keys()].map(i => i+a); })) for (let r=0;r<+runs;r++) jobs.push({st,l:l-1,seed:1000+r*77,wache:process.argv[6] === 'wache'});
 const b = await chromium.launch(), out = []; let bad = 0;
 const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.newPage({viewport:{width:900,height:700}}); p.on('pageerror', e => { bad++; console.log('FEHLER', e.message); });

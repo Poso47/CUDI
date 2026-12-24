@@ -529,6 +529,7 @@ function foodSprite(f){
   return null;
 }
 function drawFood(f, tt){
+  if (f.kind === 'sugar' || f.kind === 'crumb' || f.kind === 'leaf' || f.kind === 'cake') return futter(f);
   const F = FOOD[f.kind], sp = IMG.atlas && foodSprite(f);
   if (sp && ATLAS[sp[0]]){
     const k = Math.max(0, f.amount)/f.max, sc = sp[2] === 1 ? 1 : 1-sp[2]+sp[2]*Math.sqrt(k);

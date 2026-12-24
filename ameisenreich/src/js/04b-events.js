@@ -53,5 +53,5 @@ function startPicnic(){
   for (let i=0;i<3;i++){ const a = rnd()*6.283; makeFood(p.x+Math.cos(a)*30*i, p.y+Math.sin(a)*30*i, i ? 'crumb' : 'cake'); }
   g.ev = {k:'picnic', x:p.x, y:p.y, t:0};
   fxText(p.x,p.y-20,'Picknick!','#ffd37a'); fxRing(p.x,p.y,'#ffd37a');
-  toast('Picknick-Reste! Jemand hat Kuchenkrümel verloren.','good');
+  toast('Picknick-Reste! Jemand hat einen Apfel und Nüsse verloren.','good');
 }

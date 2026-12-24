@@ -21,7 +21,7 @@ function revRender(c,L,tt){
   const q0 = c.chambers[0], qx = ox+(q0.gx+1)*ts, qb = oy+(q0.gy+2)*ts-ts*.16, lag = zTiles(c,LAGER), rest = Math.max(0,c.food-R.qf), ln = lag.filter(i => tileC(L,i).y).sort((a,b) => b-a);
   let kug = Math.ceil(rest/4); for (const i of ln){ if (kug <= 0) break; const a = tileC(L,i), n = Math.min(10,kug); stapel('food',a.x,a.y+ts*.4,n,ts*.105,4); kug -= n; }
   const ch = Math.min(15,Math.ceil(c.mat.chit/3)); if (ch){ const i = ln.length ? ln[ln.length-1] : -1, a = i >= 0 ? tileC(L,i) : null; stapel('chit',a ? a.x : qx+ts*.62,a ? a.y+ts*.4 : qb+ts*.02,ch,ts*.1,5); }
-  koenigin(c,L,tt); const qn = Math.min(15,Math.ceil(R.qf/4)); stapel('food',qx-ts*.62,qb+ts*.06,qn,ts*.095,5);
+  koenigin(c,L,tt); const qn = Math.min(12,Math.ceil(R.qf/5)); stapel('food',qx-ts*.55,qb+ts*.06,qn,ts*.085,5);
   // Beute, die noch im Gang liegt
   for (const d of R.drop){ const a = tileC(L,d.i); if (d.f >= 1) stapel('food',a.x-ts*.15,a.y+ts*.38,Math.min(6,Math.ceil(d.f/4)),ts*.1,3); if (d.ch >= 1) sorte('chit',a.x+ts*.24,a.y+ts*.28,ts*.13); }
   // Brut: nur bei der Königin und in der Brutstätte
@@ -69,8 +69,8 @@ const RTUT = {
   0:[
     {t:'Das ist deine Königin. Tippe sie an.', at:qTile, done:c => c.rev.sawQ},
     {t:'Tippe auf die Schaufel. In der Erde erscheint ein Raster.', knopf:'dig', done:c => rtool.k === 'dig' || c.nest.dug > 3 || c.nest.mk.includes(1)},
-    {t:'Ziehe neben der Königin über mindestens 4 Blöcke. Gelbe Blöcke räumen deine Arbeiterinnen weg.', at:besides, done:c => c.nest.mk.filter(v => v === 1).length >= 4 || freiN(c) >= 7},
-    {t:'Sie tragen die Erde Block für Block nach oben. Warte, bis die Fläche frei ist.', done:c => freiN(c) >= 7},
+    {t:'Ziehe neben der Königin über mindestens 4 Blöcke. Gelbe Blöcke räumen deine Arbeiterinnen weg.', at:besides, done:c => c.nest.mk.filter(v => v === 1).length+c.nest.dug >= 4},
+    {t:'Sie tragen die Erde Block für Block nach oben. Warte, bis die Fläche frei ist.', done:c => c.nest.dug >= 4},
     {t:'Gebaut wird nur auf freier Fläche. Tippe auf den Hammer und wähle „Brutstätte“.', knopf:'bau', done:c => (rtool.k === 'bau' && rtool.z === 'brut') || zPlan(c,'brut') >= 4},
     {t:'Ziehe über 4 freie Blöcke. Arbeiterinnen holen Futter und bauen damit.', at:freiAt, done:c => zPlan(c,'brut') >= 4},
     {t:'Jetzt fehlt Futter. Tippe auf den Pfeil nach oben.', knopf:'view', done:c => view === 'surface' || c.st.gathered > 5},
@@ -216,14 +216,14 @@ $('rBody').addEventListener('click', e => { const b = e.target.closest('[data-ra
   else if (a === 'auf') aufwerten(c,sp); else if (a === 'auflos'){ const id = zoneId(c,b.dataset.k), N = c.nest; for (let i=0;i<N.rv.length;i++) if (N.rv[i] === id){ N.rv[i] = N.fit[i] = 0; delete N.pr[i]; } R.mv++; if (!NATUR[b.dataset.k]) R.qf = b.dataset.k === 'lager' ? c.food : R.qf; closeModal(); revHud(); return; }
   revSheet(); });
 
-function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'none'}; begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; ncam.ts = Math.max(nestFit(), VH < 420 ? 40 : 44); ncam.x = NW/2; ncam.y = VH < 420 ? 3 : 5.6; hoverT = null; revHud(); }
+function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'none'}; begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; ncam.ts = Math.max(nestFit(), VH < 420 ? 40 : 44); ncam.x = NW/2; ncam.y = VH < 420 ? 2.1 : 4.6; hoverT = null; revHud(); }
 function revEnd(won){
   const i = G.opts.level, L = STORY[i], first = won && i >= cards.won, got = [], K = KAP[kapOf(i)], nq = first ? Object.keys(RQ).filter(k => RQ[k].ab === i+1) : [], lv0 = {}; for (const k in cards.c) lv0[k] = cardLv(k);
   let nk = 0; if (won){ dayRoll(); misAdd('win',1); saveNek(); }
   if (first){ nk = L.rang > cards.rang ? RANG_N : 0; if (nk) nektar(nk, 'Rang '+L.rang+' erreicht'); cards.won = i+1; try { navigator.storage.persist().catch(() => {}); } catch(e){} if (L.rang) cards.rang = Math.max(cards.rang,L.rang); if (L.gibt) got.push(giveCard(L.gibt)); if (L.wabe) for (let k=0;k<3;k++) got.push(giveCard(rollCard())); if (cards.deck.length < rvn()) for (const g of got) if (cards.deck.length < rvn() && !cards.deck.includes(g.k)) cards.deck.push(g.k); saveCards(); }
   const last = i >= STORY.length-1, c = G.colonies[0]; if (won && last) achGive('herrscher');
   $('endTitle').textContent = won ? (i === K.bis ? 'Kapitel '+(kapOf(i)+1)+' geschafft: '+K.n : 'Level geschafft') : 'Deine Königin ist gefallen';
-  $('endSub').textContent = won ? (first ? (L.rang ? 'Rang '+L.rang+': Kartenstufe '+(cards.rang+1)+'. ' : '')+(PLATZ.includes(i+1) ? 'Neuer Platz im Deck, jetzt '+rvn()+'. ' : '')+(nk ? '+'+nk+' Nektar. ' : '')+'Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
+  $('endSub').textContent = won ? (first ? (L.rang ? 'Rang '+L.rang+(LVR.includes(L.rang) ? ': Kartenstufe '+(LVR.indexOf(L.rang)+1)+' ist jetzt möglich' : '')+'. ' : '')+(PLATZ.includes(i+1) ? 'Neuer Platz im Deck, jetzt '+rvn()+'. ' : '')+(nk ? '+'+nk+' Nektar. ' : '')+'Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
   $('endStars').innerHTML = got.map((g,k) => `<span class="won r${NATUR[g.k].r}" style="--rc:${RAR[NATUR[g.k].r].c};animation-delay:${.25+k*.45}s"><img src="${antPic(g.k)}" alt=""><b>${spName(g.k)}</b><small>${RAR[NATUR[g.k].r].s} ${g.neu ? 'Neu!' : cardLv(g.k) > (lv0[g.k] || 1) ? 'Stufe '+cardLv(g.k)+' erreicht!' : lvInfo(g.k).max ? 'höchste Stufe' : 'noch '+lvInfo(g.k).noch+' bis Stufe '+(cardLv(g.k)+1)}</small></span>`).join('')+nq.map(k => `<span class="won qw" style="--rc:${QUEENS[k].c};--qc:${QUEENS[k].c};animation-delay:${.25+got.length*.45}s"><i></i><b>${QUEENS[k].n}</b><small>Neue Königin</small></span>`).join('');
   $('endStats').innerHTML = [['Spielzeit',fmtT(G.t)],['Futter gesammelt',Math.floor(c.st.gathered)],['Ameisen geschlüpft',c.st.born],['Gegner besiegt',c.st.kills],['Eigene Verluste',c.st.lost],['Blöcke gegraben',c.nest.dug]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
   if (won && !last){ $('btnAgain').textContent = STORY[i+1].deck ? 'Nächstes Level' : 'Deck wählen'; endAction = () => { settings.story = i+1; saveSettings(); if (STORY[i+1].deck) beginStory(i+1); else { $('end').hidden = true; showMenu('prep'); } }; }

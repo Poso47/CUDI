@@ -70,7 +70,7 @@ const GROESSE = {klein:{je:4, min:4}, mittel:{je:2, min:6}, 'groß':{je:1, min:6
 for (const k in NATUR) if (NATUR[k].gr) Object.assign(NATUR[k], GROESSE[NATUR[k].gr]);
 const isR = sp => !!(NATUR[sp] && NATUR[sp].gr);   // nur Kämpferinnen haben ein Revier
 const LAGER = 20, BRUT = 21;   // Zonen im Raster neben den Revieren 1 bis 10
-const BAU = {futter:5, zeit:2.6, lager:40, brut:3, volk:4, volk0:20, brut0:6, qf:45, chit:4};   // Futter je Block, Bauzeit, Lagerplatz, Eier und Volk je Block, Volk und Eier am Anfang, Vorrat bei der Königin, Chitin je Weg
+const BAU = {futter:3, zeit:2.6, lager:40, brut:3, volk:4, volk0:20, brut0:6, qf:45, chit:4};   // Futter je Block, Bauzeit, Lagerplatz, Eier und Volk je Block, Volk und Eier am Anfang, Vorrat bei der Königin, Chitin je Weg
 const AUF = [6,12,20,32];   // Chitin für Stufe 2 bis 5
 const isQ = (c,k) => c.qKey === k;
 const qFree = (k,won) => RQ[k].ab <= (won ?? cards.won);
@@ -188,7 +188,8 @@ const giveCard = k => { const neu = !cards.c[k]; cards.c[k] = (cards.c[k] || 0)+
 function revStart(c, L, deck){
   c.rev = {deck, task:{}, auto:{}, q:[], brood:[], inv:[], eggT:0, wave:0, waveOk:0, boss:false, mv:1, maxDeep:0, lv:{}, ups:{}, drop:[]};
   for (const sp of deck) c.rev.task[sp] = NATUR[sp].auf.length > 1 && sp === 'lasius' ? 'beide' : NATUR[sp].auf[0];
-  c.nest.rv = new Uint8Array(NW*NH); c.nest.fit = new Uint8Array(NW*NH); c.nest.pr = {}; const duel0 = G.opts.mode === 'duel'; c.food = duel0 ? 60 : 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((duel0 ? REV.queenHp*2*(1+.06*(cards.rang-1)) : REV.queenHp)*(isQ(c,'armor') ? 1.6 : 1)); c.mat = {soil:0, chit:0}; c.rev.qf = c.food;
+  c.nest.rv = new Uint8Array(NW*NH); c.nest.fit = new Uint8Array(NW*NH); c.nest.pr = {}; const duel0 = G.opts.mode === 'duel'; c.food = duel0 ? 60 : 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((duel0 ? REV.queenHp*2*(1+.06*(cards.rang-1)) : REV.queenHp)*(isQ(c,'armor') ? 1.6 : 1)); c.mat = {soil:0, chit:duel0 ? 12 : Math.round(Math.max(0,G.opts.level-6)*1.2)};   // Startpaket zum Aufwerten, wächst mit dem Level
+  c.rev.qf = c.food;
   for (const sp in L.ants) if (sp === 'lasius' || deck.includes(sp)) for (let i=0;i<L.ants[sp]+(duel0 ? 0 : kapOf(G.opts.level));i++) revAnt(c, deck.includes(sp) ? sp : deck.find(s => NATUR[s].auf.includes('sammeln')) || deck[0], ENT0());
   const g = G, k0 = kapOf(g.opts.level), near = (a,b,w=0) => findFree(rnd, 300, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); if (w && g.foods.some(f => Math.hypot(f.x-c.x,f.y-c.y) < 450 && Math.min(Math.hypot(f.x-x,f.y-y), Math.hypot((f.x+c.x)/2-x,(f.y+c.y)/2-y)) < w)) return false; return d > a && d < b && g.spiders.every(s => Math.hypot(s.x-x,s.y-y) > 130); });
   for (let i=0;i<(L.aphids || 0);i++){ const p = near(240,400); if (p){ makeFood(p.x,p.y,'aphid',90); reveal(p.x,p.y,3); } }
@@ -424,9 +425,13 @@ function revInside(a,k,dt){
     }
   }
   if (HAND(a) && brutZiel(c) && R.brood.some(b => b.home && !b.car)){ if (go(a,qMap(c),k)) takeEgg(a); return; }
-  if (a.task === 'wache'){ const p = guardPost(c,a.sp); if (p >= 0){ go(a, flow(c,'post'+a.sp,[p],p), k); return; } }
+  if (a.task === 'wache' && posten(c,a)){ const p = guardPost(c,a.sp); if (p >= 0){ go(a, flow(c,'post'+a.sp,[p],p), k); return; } }
   if (a.task === 'patrouille' || (a.task === 'kampf' && kampfLos(c))){ if (go(a, flow(c,'ent',[ENT0()]), k)) leave(a); return; }
   const [n,l] = heim(c,a); if (l.length && !l.includes(a.inn.i)) go(a, flow(c,'heim'+n,l,R.mv+'.'+c.chambers[0].gx+'.'+c.chambers[0].gy), k); else amble(a,l,k,c);
+}
+function posten(c,a){   // drei Tiere je Art stehen Posten, die anderen warten im Revier und stürmen bei Alarm los
+  const k = (G.steps/60|0)+'|'+c.ants.length; if (!c.po || c.po.k !== k){ const m = {}; for (const o of c.ants) if (o.task === 'wache' && !o.dead && (m[o.sp] = m[o.sp] || []).length < 3) m[o.sp].push(o); c.po = {k,m}; }
+  return (c.po.m[a.sp] || []).includes(a);
 }
 function heim(c,a){   // Wartet eine Ameise: Kämpferinnen im Revier, Honigtöpfe im Lager, alle anderen bei der Königin
   if (isR(a.sp)) return [a.sp, rvTiles(c,a.sp)]; if (a.task === 'speichern' && zTiles(c,LAGER).length) return ['lager', zTiles(c,LAGER)];
