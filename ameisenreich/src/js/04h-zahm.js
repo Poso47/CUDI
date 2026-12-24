@@ -7,6 +7,7 @@ const LT = {futter:[20,40,75,120], level:[1,1,2,3], max:3, takt:[170,90]};
 const zAn = () => !!(G && G.opts.mode === 'story' && G.cfg.story && G.opts.level+1 >= ZAB && G.colonies[0].rev), lAn = () => zAn() && G.opts.level+1 >= LAB;
 const zGross = sp => ({'groß':1, riesig:1})[NATUR[sp].gr] || 0, zGr = sp => ({klein:.95, mittel:1.25, 'groß':1.65, riesig:2.1})[NATUR[sp].gr];
 const zBedarf = sp => ZT.futter[NATUR[sp].r]+2*zGross(sp), zMag = sp => ZFAM[SPECIES[sp].zahm].mag;
+const ZCHIT = {r:[0,2,4,7], gr:{'groß':1, riesig:3}}, zChit = sp => isZ(sp) ? ZCHIT.r[NATUR[sp].r]+(ZCHIT.gr[NATUR[sp].gr] || 0) : 0;   // Chitin beim Einzug: je seltener und größer, desto mehr
 const zFrisch = () => ({next:35+rnd()*25, blt:[], bt:5, lar:[], lt:60+rnd()*60, gr:0, duft:1, neu:[], n:0});
 const zz = () => G.zz || (G.zz = zFrisch());
 const zWild = () => G.bugs.find(b => b.z && b.hp > 0) || null;
@@ -53,7 +54,7 @@ function zSchutz(a,d){
   return d;
 }
 function zEinzug(c,sp){   // Gezähmte legen keine Eier bei der Königin: sie kommen von draußen und ziehen ein
-  nimm(c,broodCost(sp)); const a = revAnt(c,sp,ENT0()), p = edgeSpot(c); a.inn = null; a.x = p.x; a.y = p.y; a.a = Math.atan2(c.y-p.y,c.x-p.x); c.st.born++; c.rev.eggT = REV.eggT; return a; }
+  nimm(c,broodCost(sp)); c.mat.chit -= zChit(sp); const a = revAnt(c,sp,ENT0()), p = edgeSpot(c); a.inn = null; a.x = p.x; a.y = p.y; a.a = Math.atan2(c.y-p.y,c.x-p.x); c.st.born++; c.rev.eggT = REV.eggT; return a; }
 
 // ---------- Wildes Tier ----------
 function zNeu(sp){   // rein zufällig irgendwo auf der Karte

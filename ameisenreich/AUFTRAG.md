@@ -212,3 +212,7 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Ergebnis:** `01b-zahm.js`, `04h-zahm.js`, `07h-zahm-ui.js`, Prüfung mit `tools/zahm-test.mjs` (alle vier Seltenheiten, Larven, alle 50 Arten).
 **Gelernt:** `ctx.filter` auf der ganzen Karte kostete 5 Sekunden je Weltaufbau. Filter immer auf das kleine Bild anwenden.
 **Nächster Schritt:** Level 32 bis 50.
+
+## 50 eigene Fähigkeiten, Chitin beim Einzug, Lobby
+**Auftrag:** Der Reihe nach: 50 Fähigkeiten (je seltener, desto besser), Chitin beim Einzug, Insektenbuch, Lobby, Schwerpunkt des Volks. Lobby-Skizzen noch einmal zeigen.
+**Stand:** Chitin eingebaut (`zChit` in `04h-zahm.js`). Fähigkeiten als Bilder gezeigt, warten auf Ja. Lobby-Skizzen gezeigt, warten auf Antwort.
