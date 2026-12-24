@@ -12,6 +12,8 @@ Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere
 5. Neue Wünsche von ihm kommen hier hinein und gelten sofort für **alle** Völker.
 6. **Die Natur ist Inspiration, keine Pflicht** ✔. Wir halten uns nicht zu 100 % daran. Erfundenes bleibt als erfunden gekennzeichnet.
 7. **Gleicher Mehrwert für jedes Volk** ✔. Jedes Volk ist spielbar, also bekommt auch die Spinne einen vollwertigen eigenen Vorteil, nie nur Futter.
+8. **Unsicher? Erst fragen, dann warten** ✔. Nichts machen, was er nicht wollte, und nicht auf Verdacht weiterarbeiten.
+9. **Der Kriegsgrund muss spielbar sein** ✔. Worum die Völker kämpfen, muss in einem eigenen Spielmodus wirklich umkämpft werden.
 
 ## 2. Die Formel
 | Bleibt immer gleich | Wird je Volk getauscht |
