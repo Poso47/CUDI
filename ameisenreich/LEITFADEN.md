@@ -37,7 +37,7 @@ Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und 
 | Platz | Ameise | Biene | Spinne |
 |---|---|---|---|
 | Futter | Futter (orange Kugel) | **Honig** (goldene Zelle, getragen als goldene Kugel), gesammelt an Blüten | offen |
-| Chitin | Chitin (blauer Panzer) | **Propolis** (rotbrauner Klumpen) | offen |
+| Chitin | Chitin (blauer Panzer) aus besiegten Insekten | **Propolis** (rotbrauner Klumpen) von bewachten Harzstellen draußen: erst die Wächter besiegen, dann holen Arbeiterinnen das Harz ✔ | offen |
 
 Alles Essbare eines Volkes sieht gleich aus. Alles Getragene wird im Nest sichtbar gelagert: bei Ameisen als Haufen, bei Bienen füllt sich Zelle für Zelle.
 
@@ -82,9 +82,9 @@ Nur Kämpferinnen haben ein Revier. Sammlerinnen und Arbeiterinnen sind immer in
 
 ### Biom-Rezept ✔ (Vorlage: `N1_Ameisen`, bestätigt)
 Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
-1. **eine** Rückwand, durchgehend aus dem Baustoff der Art
+1. **eine** Rückwand, durchgehend aus dem Baustoff der Art, der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete
 2. **ein** Boden mit Kante
-3. **ein** großes Zeichen, das das echte Nest zeigt (Nadelhügel, Holzgänge, Brutspirale)
+3. **ein** Zeichen, das das echte Nest dieser Art zeigt (Nadelhügel, Holzgänge, Spiralwabe), Ton in Ton mit der Wand
 4. **höchstens drei** kleine Dinge aus der echten Heimat
 5. die Tiere der Art, **keine Eier**
 
@@ -92,6 +92,7 @@ Jedes Revier besteht aus genau diesen Teilen, nicht mehr:
 - Die Mitte ist schlicht: Gang, Königin, Brut, Vorrat, Trägerinnen.
 - Reviere laufen weich ineinander, keine harte Kante.
 - Nichts zeichnen, was wie ein sechster Rohstoff aussieht (Pollen, Töpfe, goldene Tropfen).
+- **Dezent bleiben:** keine dicken schwarzen Linien in der Wand, keine großen Rohre oder Muster, wenig Kontrast. Die Tiere stehen im Vordergrund, nicht die Wand. Lieber eine Pflanze als drei.
 - Farbe wegdenken: Das Biom muss an der Form erkennbar bleiben.
 - **Mutation:** ein Merkmal wächst durch das vorhandene Revier. **Kreuzung:** aus beiden Baustoffen entsteht ein neuer.
 
@@ -238,7 +239,7 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 
 ## 7. Eigene Ideen, zu denen das Ja fehlt
 Nichts davon ist festgelegt. Vor der Verwendung fragen.
-- Woher Propolis kommt: in echt von Baumharz und Knospen, nicht von besiegten Gegnern. Vorschlag: Harzstellen draußen, die von Gegnern bewacht werden. So muss man wie beim Chitin dafür kämpfen.
+- Welche Tiere die Harzstellen bewachen. In der Skizze sind es Rosenkäfer.
 - Kriegsgrund: Ameisen und Bienen teilen sich eine Linde, die Spinne stiehlt bei beiden.
 - Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
 - Im fremden Nest müssen auch Bienen laufen statt fliegen.

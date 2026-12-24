@@ -156,3 +156,7 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 ### Nachtrag: Brut in der Wabe
 **Verstanden als:** Eier liegen in Zellen und werden dort gelegt, alles näher am echten Tier, auch das Futter. Es bleiben 5 Rohstoffe, bei den Bienen heißt Futter Honig und Chitin Propolis.
 **Ergebnis:** `innenB` neu, Nahaufnahmen `abBrut`, `abSpiel` mit Honig, Propolis und Zellen. Offen: Herkunft von Propolis. Danach korrigiert: keine Eier mehr in den Biomen, bei Ameisen und Bienen.
+
+## Restliche Bienenreviere
+**Auftrag:** Die 7 fehlenden Bienenreviere zeichnen, Propolis von bewachten Harzstellen. Danach: näher an der Bienenart, als Biom, bei allen. Danach: dezenter.
+**Ergebnis:** alle 11 Reviere in `heimat.js` (`innenB`, `innenC`, `innenD`), ruhige Wände, ein Nestzeichen je Art. Harzstelle in `abHarz`. Das Spiel ist unverändert.
