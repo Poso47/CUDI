@@ -1,10 +1,190 @@
 {
- "erzeugt": "2026-12-23T12:26:02Z",
+ "erzeugt": "2026-12-24T12:35:15Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 51,
- "neu": 13,
+ "anzahl": 47,
+ "neu": 5,
  "ideen": [
+  {
+   "id": "idee-63b441e6",
+   "bereich": "ranking",
+   "titel": "Die größten Auslegerbrücken der Welt",
+   "thema": "Eine Übersicht der größten Auslegerbrücken weltweit nach Spannweite und Länge.",
+   "begruendung": "Stützt sich auf den Wikipedia-Trend 'Liste der größten Auslegerbrücken'.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q133327 heißt 'spacetime', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Eine Übersicht der größten Auslegerbrücken weltweit nach Spannweite und Länge."
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-24T12:34:13Z",
+   "recherche": [
+    {
+     "text": "Flüssigerdgas (LNG): Katar, einer der größten LNG-Exporteure der Welt, schickt fast seine gesamte Produktion durch dieses Nadelöhr – wichtig für die Energieversorgung Europas und Asiens.",
+     "status": "einzeln",
+     "datum": "2026-12-24",
+     "quellen": [
+      {
+       "quelle": "schiffsradar24.de",
+       "url": "https://schiffsradar24.de/strasse-von-hormus/",
+       "datum": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "text": "Nach Angaben des chinesischen Verkehrsministeriums besitzt sie die weltweit größte Hauptspannweite unter den bereits in Betrieb befindlichen Schrägseilbrücken mit Stahl-UHPC-Verbundträgern.",
+     "status": "einzeln",
+     "datum": "2026-12-23",
+     "quellen": [
+      {
+       "quelle": "ingenieur.de",
+       "url": "https://www.ingenieur.de/25-prozent-duenneres-stahlblech-wie-china-einen-neuen-brueckenrekord-erreicht-b7385a5e-503c-4e6f-a9c2-c6a88b92364a/",
+       "datum": "2026-12-23"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-5dc7f033",
+   "bereich": "erklaer",
+   "titel": "Wie funktioniert der Darts-Modus?",
+   "thema": "Erklärung des Regelwerks und Ablaufs bei grossen Darts-Turnieren.",
+   "begruendung": "Stützt sich auf den Wikipedia-Trend 'PDC World Darts Championship 2027'.",
+   "quelle": {
+    "name": "PDC World Darts Championship 2027",
+    "typ": "trend",
+    "score": 76.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Erklärung des Regelwerks und Ablaufs bei grossen Darts-Turnieren."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-24T12:34:13Z",
+   "recherche": [
+    {
+     "text": "Die Darts-WM ist ein K.-o.-Turnier mit 128 Spielern.",
+     "status": "einzeln",
+     "datum": "2026-12-24",
+     "quellen": [
+      {
+       "quelle": "darts-heute.com",
+       "url": "https://darts-heute.com/darts-wm-spielplan/",
+       "datum": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "text": "Darts-WM Spielplan 2026/27: Alle Spieltage & Uhrzeiten",
+     "status": "einzeln",
+     "datum": "2026-12-24",
+     "quellen": [
+      {
+       "quelle": "darts-heute.com",
+       "url": "https://darts-heute.com/darts-wm-spielplan/",
+       "datum": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-e6e40a4a",
+   "bereich": "reportage",
+   "titel": "Handelspause verlängert: USA und China",
+   "thema": "Die Verlängerung der Zollpause zwischen den USA und China im Außenhandel.",
+   "begruendung": "Stützt sich auf die bestätigte Nachricht 'Außenhandel: USA und China verlängern Pause im Zollstreit'.",
+   "quelle": {
+    "name": "Außenhandel: USA und China verlängern Pause im Zollstreit",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die Verlängerung der Zollpause zwischen den USA und China im Außenhandel.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-24T12:34:13Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-c1c6af2c",
+   "bereich": "reportage",
+   "titel": "Ebola-frei: Kenia meldet Erfolg",
+   "thema": "Kenia erklärt sich nach 42 Tagen ohne neue Fälle für frei von Ebola.",
+   "begruendung": "Stützt sich auf die bestätigte Nachricht 'Kenya declares itself free of Ebola after 42 days with no new cases'.",
+   "quelle": {
+    "name": "Kenya declares itself free of Ebola after 42 days with no new cases",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Wikipedia · DW"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Kenia erklärt sich nach 42 Tagen ohne neue Fälle für frei von Ebola.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-24T12:34:13Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-52c47f0e",
+   "bereich": "reportage",
+   "titel": "Weihnachtswaffenruhe in Ukraine und Russland",
+   "thema": "Inkrafttreten einer zweitägigen Weihnachtswaffenruhe nach schwerem Bombardement.",
+   "begruendung": "Stützt sich auf die bestätigte Nachricht 'Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment'.",
+   "quelle": {
+    "name": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Inkrafttreten einer zweitägigen Weihnachtswaffenruhe nach schwerem Bombardement.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-24T12:34:13Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-93c9469f",
    "bereich": "ranking",
@@ -1158,32 +1338,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-1e7bcec0",
-   "bereich": "reportage",
-   "titel": "Reform der Regionalliga beschlossen",
-   "thema": "Der DFB führt das Kompassmodell ein: Was die Regionalliga-Reform für den Fußball bedeutet.",
-   "begruendung": "Stützt sich auf die bestätigte Meldung 'DFB beschließt Regionalliga-Reform - Kompassmodell kommt' der Tagesschau.",
-   "quelle": {
-    "name": "DFB beschließt Regionalliga-Reform - Kompassmodell kommt",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Der DFB führt das Kompassmodell ein: Was die Regionalliga-Reform für den Fußball bedeutet.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-19T10:50:29Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-c80733d2",
    "bereich": "fakten",
    "titel": "Wie Darmbakterien unser Denken beeinflussen",
@@ -1260,214 +1414,6 @@
      ]
     }
    ]
-  },
-  {
-   "id": "idee-210c039a",
-   "bereich": "reportage",
-   "titel": "Gerichtsurteil: Bewährungsstrafe für Ex-Minister",
-   "thema": "Ex-Verkehrsminister Scheuer zu Bewährungsstrafe verurteilt",
-   "begruendung": "Die Meldung ist durch zwei Quellen bei der Tagesschau bestätigt, und Andreas Scheuer verzeichnet hohe Wikipedia-Aufrufe.",
-   "quelle": {
-    "name": "Andreas Scheuer",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Ex-Verkehrsminister Scheuer zu Bewährungsstrafe verurteilt",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-18T11:25:46Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-0a3e1019",
-   "bereich": "ranking",
-   "titel": "Die gigantischsten Auslegerbrücken",
-   "thema": "Größte Auslegerbrücken der Welt nach Spannweite oder Länge",
-   "begruendung": "Der Eintrag 'Liste der größten Auslegerbrücken' belegt Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-16 mit 33.533 Aufrufen.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 85.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "vorlage",
-   "hinweis": "passende Vorlage „groesste-inseln“",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "vorlage": "groesste-inseln"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-17T11:44:42Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-3855c86b",
-   "bereich": "fakten",
-   "titel": "Fakten über die Topplatzierung von Avengers",
-   "thema": "Hintergründe zu den meistgelesenen Marvel-Filmen bei Wikipedia",
-   "begruendung": "Der Eintrag 'Avengers: Doomsday' war am 2026-12-16 Platz 1 der meistgelesenen Wikipedia-Seiten (de) mit 43.056 Aufrufen und Platz 1 (en) mit 1.499.071 Aufrufen.",
-   "quelle": {
-    "name": "Avengers: Doomsday",
-    "typ": "trend",
-    "score": 99.0,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Hintergründe zu den meistgelesenen Marvel-Filmen bei Wikipedia",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-17T11:44:42Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-d3c99626",
-   "bereich": "fakten",
-   "titel": "Was hinter der Top-Wikipedia-Seite steckt",
-   "thema": "Hintergründe zum Thema Secret Wars bei Wikipedia",
-   "begruendung": "Der Eintrag 'Avengers: Secret Wars' belegte am 2026-12-16 Platz 7 der meistgelesenen Wikipedia-Seiten (en) mit 163.040 Aufrufen.",
-   "quelle": {
-    "name": "Avengers: Secret Wars",
-    "typ": "trend",
-    "score": 76.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Hintergründe zum Thema Secret Wars bei Wikipedia",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-17T11:44:42Z"
-  },
-  {
-   "id": "idee-b6cce118",
-   "bereich": "story",
-   "titel": "Der alltägliche Kampf mit dem Wordle-Rätsel",
-   "thema": "Die tägliche Anspannung beim Lösen des bekannten Buchstaben-Spiels",
-   "begruendung": "Der Trend 'wordle hint dec 16' verzeichnet über 200 Suchen auf Platz 3 der Google-Trends (US) laut New York Times.",
-   "quelle": {
-    "name": "wordle hint dec 16",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Die tägliche Anspannung beim Lösen des bekannten Buchstaben-Spiels",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-17T11:44:42Z"
-  },
-  {
-   "id": "idee-333f04ea",
-   "bereich": "story",
-   "titel": "Wenn die Technik im Alltag plötzliche Macken hat",
-   "thema": "Der Moment, in dem man auf ein dringendes Software-Update wartet",
-   "begruendung": "Der Trend 'xiaomi software update' belegt Platz 5 der Google-Trends (DE) mit über 200 Suchen laut Giga.",
-   "quelle": {
-    "name": "xiaomi software update",
-    "typ": "trend",
-    "score": 73.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "story",
-    "wunsch": "Der Moment, in dem man auf ein dringendes Software-Update wartet",
-    "stimmung": "auto",
-    "sprache": "de",
-    "laenge": "3min"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-17T11:44:42Z"
-  },
-  {
-   "id": "idee-3ac48e6a",
-   "bereich": "erklaer",
-   "titel": "Wie die Darts-Weltmeisterschaft funktioniert",
-   "thema": "Der Ablauf und die Faszination der PDC World Darts Championship",
-   "begruendung": "Der Eintrag '2027 PDC World Darts Championship' belegt Platz 11 der meistgelesenen Wikipedia-Seiten (de) mit 16.893 Aufrufen und Platz 15 (en) mit 71.720 Aufrufen.",
-   "quelle": {
-    "name": "2027 PDC World Darts Championship",
-    "typ": "trend",
-    "score": 86.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Der Ablauf und die Faszination der PDC World Darts Championship"
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-17T11:44:42Z"
-  },
-  {
-   "id": "idee-f8f7e0cf",
-   "bereich": "reportage",
-   "titel": "Tödlicher Vorfall nach Polizeiflucht in Weißenfels",
-   "thema": "Polizeieinsatz und tödlicher Unfall in Sachsen-Anhalt",
-   "begruendung": "Der Trend 'weißenfels' belegt Platz 1 der Google-Trends (DE) mit über 200 Suchen nach einer Meldung von MDR.de.",
-   "quelle": {
-    "name": "weißenfels",
-    "typ": "trend",
-    "score": 100.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Polizeieinsatz und tödlicher Unfall in Sachsen-Anhalt",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-17T11:44:42Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   }
  ]
 }
