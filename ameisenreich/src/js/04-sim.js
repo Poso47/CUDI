@@ -438,7 +438,7 @@ function soldierAI(a,dmg){
 }
 
 function spiderStep(s,dt){
-  const g = G;
+  const g = G; if (wHalt(s,dt)) return;
   if (s.boss){ const p = g.colonies[0], d = Math.hypot(p.x-s.x,p.y-s.y);
     if (d < NEST_R+8){ invade(p,'spider',0,s.hp,s.maxHp,true); p.rev.waveOn = true; s.gone = true; return; }
     if (!nearestEnemy({x:s.x,y:s.y,c:null},15,true)){ steerTo(s,p.x,p.y,.2); s.ph += 34*dt*.25; move(s,34*dt); return; } }
@@ -449,7 +449,7 @@ function spiderStep(s,dt){
   if (t){
     steerTo(s,t.x,t.y,.2); spd = 34;
     if (Math.hypot(t.x-s.x,t.y-s.y) < 16 && s.cd <= 0){
-      t.hp -= TUNE.spiderBite*(t.c ? M(t.c,'spdr') : 1); s.cd = 1.1; fxHit(t.x,t.y,'#e0573f');
+      t.hp -= wTeilen(t, TUNE.spiderBite*(t.c ? M(t.c,'spdr') : 1)); s.cd = 1.1; fxHit(t.x,t.y,'#e0573f');
       if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; s.eat = 3; if (t.carry) dropCrumb(t.x,t.y,t.carry); }
     }
   } else wander(s,.3);
@@ -460,7 +460,7 @@ function spiderStep(s,dt){
 
 // Laufkäfer: frisst Futterstellen leer, beißt nur zurück, wenn Ameisen ihn bedrängen
 function beetleStep(s,dt){
-  const g = G;
+  const g = G; if (wHalt(s,dt)) return;
   if (s.cd > 0) s.cd -= dt;
   let food = null, fd = 260;
   for (const f of g.foods){ if (f.regen || f.amount < 1) continue; const d = Math.hypot(f.x-s.x,f.y-s.y); if (d < fd){ fd = d; food = f; } }

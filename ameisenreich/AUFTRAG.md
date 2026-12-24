@@ -169,3 +169,8 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 ### Speichern mit zwei Fenstern
 **Fehler:** Jedes Fenster schrieb seinen ganzen Stand. Ein stillgelegter Tab überschrieb beim Zurückkehren Nektar und Karten des anderen.
 **Lösung:** `store.teil()` in `02-state.js` liest vor jedem Schreiben und führt beide Änderungen zusammen (`store.mix`). Nur für Karten und Nektar. Test: `node tools/geraete-test.mjs F`. Grenze: Schreiben beide Fenster im selben Augenblick, kann noch etwas verloren gehen.
+
+## Etappe 2: Verteidigerinnen, Kartenplätze, Duell 5/10, Duell-Deck
+**Auftrag:** Wie gezeigt einbauen, dazu ein eigenes Duell-Deck.
+**Ergebnis:** `04g-wache.js` (Verteidigerinnen), `PLATZ` und `rvn()` (Plätze), `DU.n` (Größe des Duells), `cards.duel` (Duell-Deck je Größe, Seite `ddeck`). Ohne eigene Wahl schlägt das Spiel ein Duell-Deck aus dem Level-Deck vor.
+**Tests:** `geraete-test.mjs` lässt sich teilen (`G 1/3`). Bot mit Verteidigerinnen: `revier-bot.mjs 4,7 2 gut - wache`.

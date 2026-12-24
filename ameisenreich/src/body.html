@@ -67,6 +67,10 @@
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Duell</h2></header>
         <div class="scroll" id="duelBody"></div>
       </section>
+      <section class="pg" data-p="ddeck" hidden>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Duell-Deck</h2><span class="cnt" id="ddN"></span></header>
+        <div class="scroll"><div class="slots" id="ddNow"></div><p class="warn" id="ddWarn"></p><p class="lbl" id="ddL"></p><div class="strip" id="ddStrip"></div></div>
+      </section>
       <section class="pg" data-p="more" hidden>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Mehr</h2></header>
         <nav class="tiles big"><button data-go="free"><b>Freies Spiel</b><small>Eigene Regeln, jede Welt</small></button><button data-go="ach"><b>Erfolge</b><small id="achCount"></small></button><button data-go="help"><b>Anleitung</b><small>Alles zum Nachlesen</small></button></nav>
@@ -110,7 +114,8 @@
       <section class="pg" data-p="help" hidden>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Anleitung</h2></header><div class="scroll help"><h3>Geschichte: Königin, Reviere, Karten</h3>
           <ul>
-            <li><b>Karten</b> sammelst du in der Geschichte. Aus ihnen stellst du dein Deck zusammen: 3 Arten am Anfang, 4 ab Rang 2, 5 ab Rang 3. Es braucht eine Art, die sammelt, und eine, die gräbt.</li>
+            <li><b>Karten</b> sammelst du in der Geschichte. Aus ihnen stellst du dein Deck zusammen: 4 Plätze am Anfang, einer mehr nach Level 6, 13, 17, 25, 35 und 45. Es braucht eine Art, die sammelt, und eine, die gräbt.</li>
+            <li><b>Verteidigerinnen</b> brauchen kein Revier und zählen als normale Karte. Sie schlüpfen bei der Königin, gehen hinaus und bleiben draußen. Dort laufen sie um den Eingang und halten Angreifer auf. Jede hat eine eigene Fähigkeit.</li>
             <li><b>Revier</b>: Jede Art braucht einen eigenen, frei gegrabenen Bereich mit Mindestgröße. Erst dann legt die Königin Eier für sie. Mehr Blöcke heißt mehr Tiere.</li>
             <li><b>Doppelte Karten</b>: Zwei doppelte Karten heben eine Art um eine Stufe. Jede Stufe macht sie 12 % besser. Dein Rang begrenzt die höchste Stufe.</li>
             <li><b>Königinnen</b>: Sieben Königinnen warten in der Geschichte. Ab Level 4 wählst du vor dem Start eine aus.</li>
@@ -125,7 +130,7 @@
           <ul>
             <li><b>Nektar</b> ist die Währung im Spiel. Du bekommst ihn erst, wenn alle drei Tagesaufgaben fertig sind, dazu für jeden neuen Rang.</li>
             <li><b>Waben</b> enthalten Zufallskarten, oft mehrere von derselben Art. Gleiche Karten heben die Stufe, höchstens bis zu deinem Rang + 1.</li>
-            <li><b>Duell</b> (nach Kapitel 1): Beide beginnen mit einer Königin und wenigen Ameisen, brüten und bauen wie in einer normalen Runde. Mit „Angreifen“ schickst du Kriegerinnen in das andere Nest. Deine Kartenstufen und dein Rang zählen voll. Nach 15 Minuten verlieren beide Königinnen langsam Leben, damit es ein Ende gibt.</li>
+            <li><b>Duell</b> (nach Kapitel 1): Beide beginnen mit einer Königin und wenigen Ameisen, brüten und bauen wie in einer normalen Runde. Vorher wählst du 5 oder 10 Karten, dein Gegner spielt mit derselben Zahl. 10 Karten gehen erst mit 10 Plätzen. Fürs Duell hast du ein eigenes Deck, für jede Größe eins. Mit „Angreifen“ schickst du Kriegerinnen in das andere Nest. Verteidigerinnen kannst du nicht losschicken. Sie halten fremde Kriegerinnen schon vor dem Eingang auf. Deine Kartenstufen und dein Rang zählen voll. Nach 15 Minuten verlieren beide Königinnen langsam Leben, damit es ein Ende gibt.</li>
           </ul>
           <h3>Ziel im freien Spiel</h3>
           <p>Führe dein Volk vom ersten Krümel zur Herrschaft: Futter sammeln, Brut aufziehen, Bau ausgraben, forschen – und die Nester wilder Insekten zerstören. Fällt deine Königin, ist das Spiel verloren.</p>

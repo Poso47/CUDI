@@ -48,6 +48,12 @@ const SPECIES = {
   cephal:  {n:'Schildkrötenameise',   latin:'Cephalotes atratus',       col:'#1f2e22', shape:'big',  sz:1.15, home:'swamp',   d:'Lebende Panzer: +50 % Leben, Bau hält mehr aus. Gemächlich.', mod:{hp:1.5, shp:1.3, spd:.85, qhp:1.3}},
   dorylus: {n:'Treiberameise',        latin:'Dorylus wilverthi',        col:'#94401a', shape:'big',  sz:1.05, home:'volcano', d:'Wanderhorden: starke Kiefer, schnelle Brut, kaum Vorräte.', mod:{dmg:1.25, hatch:.85, store:.6, spd:1.05}},
   polyrh:  {n:'Goldene Dornameise',   latin:'Polyrhachis ammon',        col:'#d4a62a', shape:'std',  sz:1,    home:'cave',    d:'Goldene Dornen schützen: Spinnen beißen 40 % schwächer, +10 % Leben.', mod:{spdr:.6, hp:1.1, scent:1.2}},
+  // Verteidigerinnen (wa:1): nur als Karte in Geschichte und Duell, nicht als eigenes Volk. Körper in 04g-wache.js
+  tetra:   {n:'Rasenameise',          latin:'Tetramorium caespitum',    col:'#5f3d28', shape:'std',  sz:.85,  home:'meadow',  wa:1, d:'', mod:{}},
+  crema:   {n:'Herzgasterameise',     latin:'Crematogaster scutellaris',col:'#d8401f', shape:'std',  sz:.9,   home:'forest',  wa:1, d:'', mod:{}},
+  mega:    {n:'Matabele-Ameise',      latin:'Megaponera analis',        col:'#39404c', shape:'slim', sz:1.15, home:'desert',  wa:1, d:'', mod:{}},
+  explo:   {n:'Explodierende Ameise', latin:'Colobopsis explodens',     col:'#a24a25', shape:'std',  sz:.95,  home:'jungle',  wa:1, d:'', mod:{}},
+  dino:    {n:'Riesenameise',         latin:'Dinoponera gigantea',      col:'#2b2636', shape:'big',  sz:1.5,  home:'jungle',  wa:1, d:'', mod:{}},
 };
 // 7 Königinnen: wirken zusätzlich zur Art
 const QUEENS = {
@@ -79,7 +85,7 @@ const BIOMES = {
 };
 const BIOME_KEYS = Object.keys(BIOMES);
 const LEVEL_BIOMES = ['forest','meadow','forest','desert','jungle','swamp','meadow','volcano','cave'];
-const SP_KEYS = Object.keys(SPECIES);
+const SP_KEYS = Object.keys(SPECIES).filter(k => !SPECIES[k].wa);
 // start = Nester zu Beginn, max = gleichzeitig, goal = zu zerstörende Nester
 const DIFF = {easy:{start:2,max:3,goal:3}, normal:{start:3,max:4,goal:5}, hard:{start:4,max:6,goal:8}};
 const SIZES = {small:{w:1800,h:1200}, medium:{w:2400,h:1600}, large:{w:3200,h:2200}};

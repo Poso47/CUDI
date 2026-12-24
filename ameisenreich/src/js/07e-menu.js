@@ -2,7 +2,7 @@
 let pgStack = [], cardSel = 'lasius', kapSel = null;
 const page = () => $('menu').dataset.pg;
 function goPage(p, fresh){ if (!fresh && p !== page()) pgStack.push(page()); $('menu').dataset.pg = p; if (p !== 'map') kapSel = null;
-  document.querySelectorAll('#menu .pg').forEach(s => { s.hidden = s.dataset.p !== p; }); if (!fresh) syncMenu(); renderDuel(); }
+  document.querySelectorAll('#menu .pg').forEach(s => { s.hidden = s.dataset.p !== p; }); if (!fresh) syncMenu(); renderDuel(); renderDDeck(); }
 $('menu').addEventListener('click', e => { const g = e.target.closest('[data-go]'), b = e.target.closest('[data-back]'), k = e.target.closest('[data-kap]');
   if (g){ if (g.id === 'btnPlay'){ settings.story = Math.min(cards.won,STORY.length-1); saveSettings(); } goPage(g.dataset.go); } else if (b){ const p = pgStack.pop() || 'home'; goPage(p,true); syncMenu(); } else if (k && !k.disabled){ kapSel = kapNow()+(+k.dataset.kap); const K = KAP[kapSel]; settings.story = Math.min(K.bis, Math.max(K.von, Math.min(cards.won,STORY.length-1))); saveSettings(); renderStory(); } });
 const kapNow = () => kapSel ?? kapOf(settings.story);
@@ -18,7 +18,7 @@ function queenPic(k){   // Königin als Bild: großer Hinterleib in ihrer Farbe,
   return QPIC[k] = c.toDataURL();
 }
 const bossPic = i => { const kb = STORY[i].king ? STORY[i].king.k : STORY[i].nestX > 2 ? STORY[i].nests[0] : null; if (kb) return `<img src="${insSprite(kb,3,1).toDataURL()}" alt="">`; if (STORY[i].lion) return '<i class="pitpic"></i>'; const s = spiderSprites()[0]; return s && s.toDataURL ? `<img src="${s.toDataURL()}" alt="">` : ''; };
-const kcard = (k,extra='') => `<button class="kc r${NATUR[k].r}" ${extra} style="--rc:${RAR[NATUR[k].r].c}"><img src="${antPic(k)}" alt=""><b>${spName(k)}</b><small>${taskTxt(k)}</small></button>`;
+const kcard = (k,extra='') => `<button class="kc r${NATUR[k].r}" ${extra} style="--rc:${RAR[NATUR[k].r].c}"><img src="${antPic(k)}" alt=""><b>${spName(k)}</b><small>${taskTxt(k)}</small><i class="rs">${RAR[NATUR[k].r].s}</i></button>`;
 const foes = L => [...new Set([...(L.waves || []).map(w => w.k), ...(L.nests || []), ...(L.herd ? ['ladybug'] : [])])].map(k => INSECTS[k].pl).concat(L.pits ? ['Ameisenlöwen'] : [], L.lion ? ['der Riesen-Ameisenlöwe'] : [], L.beetles ? ['Laufkäfer'] : [], L.king ? [L.king.n] : L.boss ? ['die Wolfsspinne'] : []);
 function renderStory(){
   if (settings.story > cards.won || settings.story >= STORY.length) settings.story = Math.min(cards.won, STORY.length-1);
@@ -38,8 +38,9 @@ function renderStory(){
   $('btnNext').textContent = fix ? 'Level starten' : 'Weiter';
   // Vorbereitung
   $('prepT').textContent = L.n; const f = foes(L); $('prepFoe').innerHTML = f.length ? 'Dich erwarten: <b>'+f.join(', ')+'</b>' : '';
-  $('deckNow').innerHTML = `<button class="kc qslot" data-go="queen" style="--rc:${QUEENS[Q].c}"><img src="${queenPic(Q)}" alt=""><b>${QUEENS[Q].n}</b><small>Ändern</small></button>`+Array.from({length:max},(_,j) => cards.deck[j] ? kcard(cards.deck[j],`data-out="${cards.deck[j]}"`) : '<div class="kc empty"><b>Frei</b></div>').join('');
-  const ok = deckOk(cards.deck), full = cards.deck.length >= max, rest = Object.keys(NATUR).filter(k => cards.c[k] && !cards.deck.includes(k)); $('prepWarn').textContent = ok ? '' : 'Es fehlt noch eine Art, die '+(cards.deck.some(s => NATUR[s].auf.includes('sammeln')) ? 'gräbt.' : 'sammelt.');
+  const zu = platzAb(), felder = max+(zu ? 1 : 0); $('deckNow').className = 'slots'+(felder > 5 ? ' eng' : ''); $('deckNow').style.setProperty('--n', Math.ceil(felder/2));
+  $('deckNow').innerHTML = `<button class="kc qslot" data-go="queen" style="--rc:${QUEENS[Q].c}"><img src="${queenPic(Q)}" alt=""><b>${QUEENS[Q].n}</b><small>Ändern</small></button>`+Array.from({length:max},(_,j) => cards.deck[j] ? kcard(cards.deck[j],`data-out="${cards.deck[j]}"`) : '<div class="kc empty"><b>Frei</b></div>').join('')+(zu ? `<div class="kc empty zu"><i class="schloss"></i><b>nach Level ${zu}</b></div>` : '');
+  const nrv = (!fix && L.goals.find(g => g.k === 'rv') || {v:0}).v, platz = revArten(cards.deck).length >= nrv, ok = deckOk(cards.deck) && platz, full = cards.deck.length >= max, rest = Object.keys(NATUR).filter(k => cards.c[k] && !cards.deck.includes(k)); $('prepWarn').textContent = ok ? '' : !platz ? 'Dieses Level braucht '+nrv+' Arten mit eigenem Revier. Verteidigerinnen haben keins.' : 'Es fehlt noch eine Art, die '+(cards.deck.some(s => NATUR[s].auf.includes('sammeln')) ? 'gräbt.' : 'sammelt.');
   $('stripL').textContent = !rest.length ? 'Alle deine Karten sind im Deck' : full ? 'Zum Tauschen zuerst oben eine Karte antippen' : 'Antippen, um eine Art ins Deck zu nehmen';
   $('deckStrip').innerHTML = rest.map(k => kcard(k,`data-in="${k}" ${full ? 'disabled' : ''}`)).join(''); $('btnStory').disabled = !ok;
   // Karten
@@ -47,7 +48,7 @@ function renderStory(){
   $('cardsH').textContent = Object.keys(cards.c).length+' von '+Object.keys(NATUR).length+' gefunden · Rang '+cards.rang;
   $('cardGrid').innerHTML = Object.keys(NATUR).sort((a,b) => (!!cards.c[b]-!!cards.c[a]) || NATUR[a].r-NATUR[b].r).map(k => { const own = cards.c[k], r = RAR[NATUR[k].r]; return `<button class="kc r${NATUR[k].r} ${own ? '' : 'no'} ${cards.deck.includes(k) ? 'ind' : ''}" data-kc="${k}" aria-pressed="${cardSel === k}" style="--rc:${r.c}"><img src="${antPic(k)}" alt=""><b>${own ? SPECIES[k].n : 'Unbekannt'}</b><small>${r.s} ${own ? 'Stufe '+cardLv(k) : r.n}</small></button>`; }).join('');
   const k = cardSel, N = NATUR[k], own = cards.c[k], inD = cards.deck.includes(k);
-  $('cardInfo').innerHTML = own ? `<div class="scroll"><h3>${SPECIES[k].n}</h3><p class="lat"><i>${SPECIES[k].latin}</i> ${rarTag(k)}</p><p><b>${taskTxt(k)}</b> · Revier ab ${N.min} Blöcken · ${N.cost} Futter</p><p>${N.kann}</p><p class="lvl">${lvTxt(k)}</p><details><summary>In der Natur</summary><p>${N.natur}</p></details></div><button class="go" data-deck="${k}" ${!inD && full ? 'disabled' : ''}>${inD ? 'Aus dem Deck nehmen' : full ? 'Deck ist voll' : 'Ins Deck nehmen'}</button>` : `<h3>Unbekannte Art</h3><p>${rarTag(k)}</p><p>${HAUPT.includes(k) ? 'Diese Karte bekommst du nur in einer Prüfung.' : 'Diese Karte kann in jeder Belohnung mit Zufallskarten stecken.'}</p>`;
+  $('cardInfo').innerHTML = own ? `<div class="scroll"><h3>${SPECIES[k].n}</h3><p class="lat"><i>${SPECIES[k].latin}</i> ${rarTag(k)}</p><p><b>${taskTxt(k)}</b> · ${isW(k) ? 'bis zu '+wMax(k)+(wMax(k) > 1 ? ' Tiere' : ' Tier')+', kein Revier' : 'Revier ab '+N.min+' Blöcken'} · ${N.cost} Futter</p><p>${N.kann}</p><p class="lvl">${lvTxt(k)}</p><details><summary>In der Natur</summary><p>${N.natur}</p></details></div><button class="go" data-deck="${k}" ${!inD && full ? 'disabled' : ''}>${inD ? 'Aus dem Deck nehmen' : full ? 'Deck ist voll' : 'Ins Deck nehmen'}</button>` : `<h3>Unbekannte Art</h3><p>${rarTag(k)}</p><p>${HAUPT.includes(k) ? 'Diese Karte bekommst du nur in einer Prüfung.' : 'Diese Karte kann in jeder Belohnung mit Zufallskarten stecken.'}</p>`;
   // Königinnen
   $('queenGrid').innerHTML = Object.keys(RQ).map(q => { const fr = qFree(q); return `<button class="kc ${fr ? '' : 'no'}" data-rq="${q}" aria-pressed="${q === Q}" style="--rc:${QUEENS[q].c}" ${fr ? '' : 'disabled'}><img src="${queenPic(q)}" alt=""><b>${QUEENS[q].n}</b><small>${fr ? (q === Q ? 'Gewählt' : 'Wählen') : 'nach Level '+RQ[q].ab}</small></button>`; }).join('');
   $('queenInfo').innerHTML = `<h3>${QUEENS[Q].n}</h3><p>${RQ[Q].kann}</p><details><summary>In der Natur</summary><p>${RQ[Q].natur}</p></details>`;

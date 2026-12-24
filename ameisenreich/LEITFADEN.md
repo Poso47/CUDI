@@ -106,7 +106,7 @@ Nur Kämpferinnen haben ein Revier, ohne Revier kein Tier dieser Art. Wie viele 
 | riesig | 1 auf 2 Blöcken |
 
 ### Biom-Rezept (Regeln teils ✔, die Biome selbst sind noch offen)
-**Stand der Zustimmung:** Die vier Ameisenräume im Bild `vorlagen/biome_ameisen.jpg` (Rote Waldameise, Rossameise, Weberameise, Treiberameise) sind bestätigt ✔ (24.12.: „Die gefallen mir so“). Sie bleiben genau so und sind die **Grundlage für alle anderen Biome im Ameisen-Team** ✔: jede Kämpferin, jedes gezähmte Insekt, jede Kreuzung, jede Mutation. Die elf Bienenbiome haben noch kein Ja. Neue Biome erst zeigen, dann bauen.
+**Stand der Zustimmung:** Die vier Ameisenräume im Bild `vorlagen/biome_ameisen.jpg` (Rote Waldameise, Rossameise, Weberameise, Treiberameise) sind bestätigt ✔ (24.12.: „Die gefallen mir so“). Sie bleiben genau so und sind die **Grundlage für alle anderen Biome im Ameisen-Team** ✔: jede Kämpferin, jedes gezähmte Insekt, jede Kreuzung, jede Mutation. Zu den 79 übrigen Biomen (24.12.): **„Grundsätzlich ja, aber mache bessere Übergänge und weniger Schnickschnack“** ✔. Orte und Wände bleiben also, die Räume werden ruhiger und fließen weicher ineinander. Die elf Bienenbiome haben noch kein Ja. Neue Biome erst zeigen, dann bauen.
 
 Aufbau eines Reviers (von mir aus seinen Aussagen zusammengefasst ○, einzeln Festgelegtes mit ✔):
 1. **eine** ruhige Rückwand, durchgehend aus dem Material, in dem die Art lebt. Der ganze Raum ist das Biom, kein Gegenstand vor einer Tapete. **Bei den Bienen ist das Wabenmuster in jedem Biom zu sehen** ✔: dasselbe Raster wie in der Mitte, das Biom färbt die Zellen und füllt einen Teil davon mit seinem Material.
@@ -129,7 +129,7 @@ Welche Wand und welche Pflanzen zu welcher Art gehören, steht in Abschnitt 4.
 9 gewöhnlich, 7 selten, 3 episch, 1 legendär. 9 für den Alltag, 11 Kämpferinnen mit Revier (1 klein, 5 mittel, 3 groß, 2 riesig). Aufgaben: sammeln, graben, pflegen, kämpfen, wachen, spähen, speichern. Jede Art hat eine eigene Besonderheit, die keine andere hat. Die Plätze stehen in Abschnitt 4.
 
 ### 5 Verteidigerinnen ✔
-Vollwertige Karten wie alle anderen. Immer draußen auf Patrouille, bei einem Angriff verteidigen sie das Nest. Kein Revier. Seltenheit 2 gewöhnlich, 1 selten, 1 episch, 1 legendär.
+Vollwertige Karten wie alle anderen. Immer draußen auf Patrouille, bei einem Angriff verteidigen sie das Nest. Kein Revier. Seltenheit 2 gewöhnlich, 1 selten, 1 episch, 1 legendär. Arten, Fähigkeiten und Obergrenzen sind bestätigt und eingebaut ✔ (24.12.): Rasenameise sperrt mit Schwestern den Weg (6), Herzgasterameise treibt zurück (6), Matabele-Ameise pflegt Verletzte (4), Explodierende Ameise klebt fest (3), Riesenameise hält den Stärksten (1).
 
 ### 7 Königinnen ✔
 Mehr Brut (von Anfang an) · hält mehr aus (Level 3) · sammelt besser (5) · kämpft stärker (6) · stärkerer Duft (8) · schwer zu treffen (10) · gut im Winter (12).
@@ -165,7 +165,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 ### Karten, Level, Laden, Duell
 **Karten**
 - Jedes Tier, jede Kreuzung ist nur als Karte spielbar ✔. Karten dienen dem Sammeln und dem Deck, es gibt keine Kartenhand ✔. Im Spiel ruft man eine Art nur über die Königin oder ihr Revier auf ✔.
-- Start mit 4 Karten, höchstens 10 ✔. Neue Plätze nach Level 6, 13, 17, 25, 35, 45 ○, bei den letzten drei sind die Abstände größer ✔.
+- Start mit 4 Karten, höchstens 10 ✔. Neue Plätze nach Level 6, 13, 17, 25, 35, 45 ✔ (eingebaut), bei den letzten drei sind die Abstände größer ✔.
 - Bekannte Karten kommen öfter als neue, episch und legendär sind sehr selten ✔. Je Karte: 81,95 % gewöhnlich, 17 % selten, 0,9 % episch, 0,15 % legendär ○.
 
 **Level**
@@ -179,7 +179,8 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 **Duell**
 - Beide starten mit einer Königin und müssen ihr Volk erst züchten, wie in einer normalen Runde ✔.
 - Bewusst nicht ausgeglichen: Wer weiter ist und bessere Karten hat, ist im Vorteil ✔.
-- Gegen Freunde und gegen jeden auf der Welt ✔. Vor der Suche 5 oder 10 Karten wählen, getrennte Suche ✔.
+- Gegen Freunde und gegen jeden auf der Welt ✔. Vor der Suche 5 oder 10 Karten wählen, getrennte Suche ✔ (eingebaut).
+- **Eigenes Duell-Deck** ✔ (24.12., eingebaut), unabhängig vom Deck für die Level. Je Größe eins: 5 und 10.
 
 ### Fähigkeiten
 Echtes Vorbild mit Quelle in `NATUR.md` · klarer Auslöser · ohne Text sichtbar · ändert, was der Spieler tut · gibt es kein zweites Mal. Nie nur eine höhere Zahl ✔.
@@ -404,5 +405,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 24.12. | keine Rohre, nur Natürliches und Pflanzliches | Bienenbiome |
 | 24.12. | Wabenmuster in jedem Bienenbiom | Biom-Rezept |
 | 24.12. | alle fünf Kriegsgründe werden Spielmodi, Duell bleibt | Spielmodi |
+| 24.12. | 79 Biome grundsätzlich ja, aber bessere Übergänge und weniger Schnickschnack | Biom-Rezept |
+| 24.12. | Verteidigerinnen, 4 bis 10 Plätze, Duell mit 5 oder 10 Karten bestätigt, dazu eigenes Duell-Deck | Karten, Duell |
 
 **Nie wieder als Vorlage nehmen:** Reviere aus der Farbfüllung (`z_Reviere_1`, `z_Reviere_2`), die Biome in `1_Nest`, `2_Biome`, `3_Biome`, Landschaften mit Himmel (`x_Biome`), die sechs Bienennester (`W_Bienennest_Auswahl`) und die Bilder B1 bis B11.

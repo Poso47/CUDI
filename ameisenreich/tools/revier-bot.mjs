@@ -1,16 +1,17 @@
-// Bot für das Revier-Spiel: node tools/revier-bot.mjs [Level 1-31|alle] [Läufe] [gut|kurz|ohne]
-// gut = Weg 9+ und Kriegerinnen, kurz = Königin bleibt oben, ohne = keine Kriegerinnen
+// Bot für das Revier-Spiel: node tools/revier-bot.mjs [Level, z. B. 1-5 oder 6,13|alle] [Läufe] [gut|kurz|ohne] [log|-] [wache]
+// gut = Weg 9+ und Kriegerinnen, kurz = Königin bleibt oben, ohne = keine Kriegerinnen. wache = freie Plätze mit Verteidigerinnen füllen
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import url from 'url';
 const [lv='alle', runs='3', styles='gut,kurz,ohne'] = process.argv.slice(2), page0 = url.fileURLToPath(new URL('../index.html', import.meta.url));
-const jobs = []; for (const st of styles.split(',')) for (const l of lv === 'alle' ? [...Array(31).keys()].map(i => i+1) : lv.split(',').map(Number)) for (let r=0;r<+runs;r++) jobs.push({st,l:l-1,seed:1000+r*77});
+const jobs = []; for (const st of styles.split(',')) for (const l of lv === 'alle' ? [...Array(31).keys()].map(i => i+1) : lv.split(',').flatMap(x => { const [a,z=a] = x.split('-').map(Number); return [...Array(z-a+1).keys()].map(i => i+a); })) for (let r=0;r<+runs;r++) jobs.push({st,l:l-1,seed:1000+r*77,wache:process.argv[6] === 'wache'});
 const b = await chromium.launch(), out = []; let bad = 0;
 const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.newPage({viewport:{width:900,height:700}}); p.on('pageerror', e => { bad++; console.log('FEHLER', e.message); });
   await p.goto('file://'+page0); await p.waitForTimeout(500);
-  out.push({...j, ...await p.evaluate(({st,l,seed}) => {
+  out.push({...j, ...await p.evaluate(({st,l,seed,wache}) => {
     const mem = {}, LOG = []; store.set = (k,v) => { mem[k] = v; }; store.get = k => mem[k] ?? null; speed = 0;
     for (const k of ['lasius','flavus','rufa','campo']) cards.c[k] = 1; cards.won = l; cards.rang = 1+KAP.filter(k => k.bis < l).length; if (cards.rang > 2){ cards.c.pogono = cards.c.cata = 1; } for (const k in cards.c) cards.c[k] = 1+Math.floor(Math.max(0,l-3)*.28);   // Karten, die ein Spieler bis hier im Mittel doppelt hat
     const deck = STORY[l].deck || (l > 12 ? ['lasius','flavus','rufa','campo','cata'] : l > 5 ? ['lasius','flavus','rufa','campo'] : ['lasius','rufa',l === 3 ? 'flavus' : 'campo']);
+    if (wache && !STORY[l].deck) for (const k of ['tetra','crema','mega','explo','dino']) if (deck.length < rvn()){ cards.c[k] = 1; deck.push(k); }
     newGame({mode:'story', level:l, species:'lasius', queen:'fertile', deck, seed}); setView('under');
     const c = G.colonies[0], N = c.nest, R = c.rev, path = [];
     const F = deck.filter(s => ['kampf','wache'].includes(NATUR[s].auf[0])), use = deck.filter(s => st !== 'ohne' || !F.includes(s));
@@ -28,7 +29,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
     while (!G.over && G.t < 1700){
       AR.step(30);
       if (G.t < nextT) continue; nextT = G.t+4;
-      use.forEach((sp,i) => { if (i > 0 && c.ants.length < 8) return; const n0 = Math.max(NATUR[sp].min, sp === 'lasius' ? 6 : 4), cap = rvCap(c,sp), full = cap && rvPop(c,sp) >= cap-1; if (planned(c,sp) < n0) grow(sp,n0); else if (full && !(sp === 'flavus' && l > 5) && planned(c,sp) === rvTiles(c,sp).length && planned(c,sp) < (sp === 'lasius' ? 12 : 14)) grow(sp,planned(c,sp)+2); R.auto[sp] = (i === 0 || l < 3 || rvPop(c,'lasius') >= 12 || rvPop(c,sp) < (sp === 'flavus' ? 2 : 0) || (sp === 'cata' && STORY[l].heat && rvPop(c,'lasius') >= 8)) && !(sp === 'flavus' && l > 5 && rvPop(c,sp) >= 6); if (!R.auto[sp]) R.q = R.q.filter(x => x !== sp); });
+      use.forEach((sp,i) => { if (i > 0 && c.ants.length < 8) return; if (isW(sp)){ R.auto[sp] = rvPop(c,'lasius') >= 12 && F.reduce((s,k) => s+rvPop(c,k),0) >= 4; if (!R.auto[sp]) R.q = R.q.filter(x => x !== sp); return; } /* erst Futter und Kriegerinnen im Nest */ const n0 = Math.max(NATUR[sp].min, sp === 'lasius' ? 6 : 4), cap = rvCap(c,sp), full = cap && rvPop(c,sp) >= cap-1; if (planned(c,sp) < n0) grow(sp,n0); else if (full && !(sp === 'flavus' && l > 5) && planned(c,sp) === rvTiles(c,sp).length && planned(c,sp) < (sp === 'lasius' ? 12 : 14)) grow(sp,planned(c,sp)+2); R.auto[sp] = (i === 0 || l < 3 || rvPop(c,'lasius') >= 12 || rvPop(c,sp) < (sp === 'flavus' ? 2 : 0) || (sp === 'cata' && STORY[l].heat && rvPop(c,'lasius') >= 8)) && !(sp === 'flavus' && l > 5 && rvPop(c,sp) >= 6); if (!R.auto[sp]) R.q = R.q.filter(x => x !== sp); });
       if (path.sam && rvPop(c,'flavus') >= 2 && c.rev.task.lasius !== 'sammeln') setTask(c,'lasius','sammeln');
       if (STORY[l].goals.some(g => g.k === 'stock') && R.waveOk >= 2){   // Vorrat: Futterlager graben und bauen, danach Brut anhalten
         if (!path.st){ const o = i => N.t[i] !== 3 && N.t[i] !== 0 && !N.rv[i]; for (let i=NW*3;i<NW*(NH-2) && !path.st;i++) if (i%NW < NW-1 && [i,i+1,i+NW,i+NW+1].every(o) && [i-1,i+2,i-NW,i+NW*2].some(j => N.t[j] === 0 && flow(c,'ent',[ENT0()])[j] >= 0)){ path.st = i; for (const j of [i,i+1,i+NW,i+NW+1]) revMark(c,j,1); } }
@@ -43,5 +44,5 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
   }, j)}); await p.close(); } };
 await Promise.all([1,2,3,4].map(work)); await b.close();
 for (const st of styles.split(',')) for (let l=0;l<31;l++){ const r = out.filter(o => o.st === st && o.l === l); if (!r.length) continue; const m = k => r.map(x => x[k]).join(','); console.log(`${st.padEnd(5)} L${l+1} Sieg ${r.filter(x => x.win).length}/${r.length} Zeit ${m('t')} minKönigin% ${m('hp')} Weg ${m('weg')} Volk ${m('volk')} Futter ${m('futter')} geb ${m('geb')} tot ${m('tot')} besiegt ${m('kills')} Ziele ${r.map(x => x.ziele).join(' | ')} ${r.map(x => x.err).filter(Boolean)[0] || ''}`); }
-if (process.argv[5]) for (const o of out) console.log(o.st,o.l+1,o.seed,'\n  '+o.log.join('\n  '));
+if (process.argv[5] && process.argv[5] !== '-') for (const o of out) console.log(o.st,o.l+1,o.seed,'\n  '+o.log.join('\n  '));
 process.exit(bad ? 1 : 0);
