@@ -172,7 +172,7 @@ Vorschläge dazu: Plätze 5/6/7/8/9/10 nach Level 6/13/17/25/35/45 · großes Du
 | Aufgabe | feste Aufgaben | feste Aufgabe der Art | höchstens 2, nur von den Eltern | wie die Art |
 | Verteidigerin | 5 Arten | nein, außer Kreuzung | wenn ein Elternteil Verteidigerin ist | wie die Art |
 | Brut | Königin legt Ei, Futter | zieht von draußen ein, Futter und Blütenduft | schlüpft im eigenen Raum aus der Puppe | wie die Art |
-| Karte | Waben, Belohnung | nur durch Zähmen | nur durch Zucht, nach 3 Generationen | nur durch Zucht, selten |
+| Karte | Waben, Belohnung | durch Zähmen oder aus einer unbekannten Larve | nur durch Zucht, nach 3 Generationen | nur durch Zucht, selten |
 | Deck | frei | zählt als normaler Platz | mit Mutationen: höchstens 2 von 5, 4 von 10 | siehe Kreuzung |
 | Duell | Art und Stufe | Art und Stufe | Erbgut wird mitgeschickt, sonst sieht der Gegner sie nicht | Erbgut wird mitgeschickt |
 | Anzeige | Kartenrand Sand | Rand grün | Rand rosa | Rand türkis |

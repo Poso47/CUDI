@@ -163,7 +163,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 | Platz | nach Größe | aus der Größe der Eltern | Riesenwuchs doppelt |
 | Aufgabe | feste Aufgabe der Art | höchstens 2, nur von den Eltern | wie die Art |
 | So kommt es ins Nest | zieht von draußen ein | schlüpft im eigenen Revier | wie die Art |
-| Karte | nur durch Zähmen | nur durch Zucht | nur durch Zucht, selten |
+| Karte | durch Zähmen oder aus einer unbekannten Larve | nur durch Zucht | nur durch Zucht, selten |
 
 ### Zucht, Kreuzung, Mutation
 - Reihenfolge: erst sammeln, dann züchten, **viel später** kreuzen ✔.
@@ -416,7 +416,9 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Aussehen von Futter und Chitin ✔ („Beides von der 6“, eingebaut und bestätigt am 24.12.):** Futter ist im Lager eine goldene Masse, die vom Boden hochsteigt: Die Höhe zeigt, wie voll das Lager ist. Darin höchstens zwei gedeckte Nebenfarben nach dem, was gefunden wurde. Getragen wird es als einfarbiger Klumpen je Fundart. Chitin sind braune Käferflügel, im Lager als kleiner Stapel links. Gilt auch bei der Königin, für Beute, Funde und Symbole. Skizze: `vorlagen/bedienung/futter_chitin_6.jpg`.
 
-**Ablauf beim Zähmen ○ (Ja steht aus):** Fünf Wege in `vorlagen/zaehmen/5_Wege.jpg`: Duftblume, Duftspur, Schwächen, Freundschaft, Gelege hüten. Danach bei jedem Weg gleich: Karte, Revier bauen, Einzug von draußen, Feld im Insektenbuch. Vorschlag: nach Seltenheit mischen. Code: `tools/entwurf-v16/zaehmen.js`.
+**Ablauf beim Zähmen ✔ (24.12., vom Nutzer aus den fünf Wegen kombiniert):** Wilde Tiere tauchen **zufällig** auf → bis zu einem Punkt **schwächen** (grüner Bereich) → **Freundschaft** mit Lieblingsfutter → mit der **Duftspur zum Nest** führen → Karte, Revier bauen, Einzug, Insektenbuch. Je stärker und seltener, desto mehr Lieblingsfutter und desto schwerer insgesamt. Bild: `vorlagen/zaehmen/Ablauf.jpg` (Ja zum Bild steht aus). Zahlen ○: Häufigkeit 78/17/4/1 von 100, Futter 3/6/10/16 Klumpen, große Tiere 2 mehr, Duftspur 20/15/11/8 Sekunden, Räuber 0/1/2/3, ab Level 10, Duftspur kostet Blütenduft.
+
+**Unbekannte Larven ✔ (24.12.):** Man findet sie, zieht sie groß und sieht erst nach dem Auswachsen, was es ist. In vier Seltenheiten wie alles andere. Bild: `vorlagen/zaehmen/Larven.jpg` (Ja zum Bild steht aus). Vorschlag ○: draußen oder beim Graben finden, die Seltenheit ist sichtbar, die Art nicht, Puppe zeigt nur den Schatten, heraus kommt eines der 50 zähmbaren Insekten. Zahlen ○: Futter 20/40/75/120, Wachstum 1/1/2/3 Level, Larve bleibt zwischen den Leveln erhalten. Code: `tools/entwurf-v16/zaehmen2.js`.
 
 **Ordnung im Nest ✔ (Auftrag vom 24.12.):** Futter ist nicht zu bunt. Nichts überlappt: Futter, Chitin und Brut haben feste Plätze am Boden, wartende Ameisen verteilen sich, Namen weichen einander und den Anzeigen aus, Meldungen stehen im Nest oben rechts. Gilt für jedes Volk.
 **Zahlen im Spiel ○ (von mir gesetzt, beim Testen anpassbar):** 3 Futter je Block, 4 Plätze und 3 Eier je Brutblock, 40 Futter je Lagerblock, 24 % je Stufe, Chitin 6/12/20/32, kleinstes Revier 4/6/6/8 Blöcke, drei Wachposten je Art.
