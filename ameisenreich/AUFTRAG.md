@@ -174,3 +174,8 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Auftrag:** Wie gezeigt einbauen, dazu ein eigenes Duell-Deck.
 **Ergebnis:** `04g-wache.js` (Verteidigerinnen), `PLATZ` und `rvn()` (Plätze), `DU.n` (Größe des Duells), `cards.duel` (Duell-Deck je Größe, Seite `ddeck`). Ohne eigene Wahl schlägt das Spiel ein Duell-Deck aus dem Level-Deck vor.
 **Tests:** `geraete-test.mjs` lässt sich teilen (`G 1/3`). Bot mit Verteidigerinnen: `revier-bot.mjs 4,7 2 gut - wache`.
+
+## Biome ruhiger, Übergänge weicher
+**Auftrag:** 79 Biome behalten, aber „bessere Übergänge und weniger Schnickschnack“. Die vier bestätigten Räume nicht anfassen.
+**Ergebnis:** `tools/entwurf-v16/ruhig.js` zeichnet alle 79 Räume. Gewicht je Raum auf einem 2-px-Raster, mit Wolken verzogen und normiert. Ohne `ctx.filter`, damit die Rechnung so ins Spiel kann (Etappe 1).
+**Nächster Schritt:** erst nach dem Ja des Nutzers mit dem neuen Nest einbauen.
