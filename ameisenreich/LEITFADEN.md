@@ -133,6 +133,18 @@ Echtes Vorbild mit Quelle in `NATUR.md` · klarer Auslöser · ohne Text sichtba
 ### Zeichenstil ✔
 Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farbe **und** Symbol: ● gewöhnlich, ◆ selten, ▲ episch, ★ legendär.
 
+### Kriegsgründe und Spielmodi ✔ (noch nicht im Spiel, erst Skizzen)
+Alle fünf werden eigene Spielmodi. Das Duell bleibt unverändert daneben bestehen.
+| Modus | Grund | Ziel |
+|---|---|---|
+| Splitterraub | Bernsteinherz: Riesenkraft, Fliegen, Zauberseide | Splitter aus dem gegnerischen Nest holen |
+| Tauziehen und Ausbrüten | Urei: schlüpft als Rieseninsekt des eigenen Volks | Ei heimziehen und bis zum Schlüpfen verteidigen |
+| Kronenjagd | Krone der Urkönigin: wilde Insekten gehorchen | Krone insgesamt drei Minuten halten |
+| Eroberung | der letzte gesunde Baum | die meisten der fünf Wurzeln halten |
+| Überleben | die lange Nacht, Glutsteine geben Wärme | letztes Volk auf der schrumpfenden Karte |
+
+Zahlen (drei Minuten, fünf Wurzeln) ○. Noch zu fragen: zu zweit oder zu dritt, welcher Modus zuerst, ab welchem Level.
+
 ## 4. Abgleich Ameise und Biene
 
 ### Was bei den Bienen falsch war
