@@ -36,7 +36,8 @@ Gerade aufs Ziel zu, sparsam mit Schritten, nur kostenlose Mittel.
 | Kräfte im Kampf | 6 | |
 | Larven zur Wahl | 3 | |
 | Generationen bis zur eigenen Art | 3 | |
-| Ausbaustufen, Mischzonen | 3 und 3 | |
+| Stufen je Tier und je Biom | 5 | beim Aufwerten sichtbar anders, je seltener desto kreativer |
+| Mischzonen | 3 | |
 | Insektenbuch | 50 Felder | |
 | Gegner | dieselben 10 Familien + 1 Herdenräuber, 3 Sonderlinge, 7 Bosse | |
 

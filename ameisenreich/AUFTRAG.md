@@ -179,3 +179,8 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Auftrag:** 79 Biome behalten, aber „bessere Übergänge und weniger Schnickschnack“. Die vier bestätigten Räume nicht anfassen.
 **Ergebnis:** `tools/entwurf-v16/ruhig.js` zeichnet alle 79 Räume. Gewicht je Raum auf einem 2-px-Raster, mit Wolken verzogen und normiert. Ohne `ctx.filter`, damit die Rechnung so ins Spiel kann (Etappe 1).
 **Nächster Schritt:** erst nach dem Ja des Nutzers mit dem neuen Nest einbauen.
+
+## 5 Stufen für Biome und Tiere
+**Auftrag:** Wird aufgewertet, verändern sich Biom und Tier sichtbar mit, insgesamt 5 Stufen, je seltener desto kreativer.
+**Ergebnis:** 8 Beispiele (`tools/entwurf-v16/fuenf.js`, Szenen `st5a` bis `st5d`), je Seltenheit eine Ameise und ein Insekt. Noch nicht im Spiel.
+**Nächster Schritt:** nach dem Ja alle übrigen Arten zeichnen, dann mit dem neuen Nest einbauen (Etappe 1).

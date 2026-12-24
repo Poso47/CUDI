@@ -126,6 +126,17 @@ Aufbau eines Reviers (von mir aus seinen Aussagen zusammengefasst ○, einzeln F
 
 Welche Wand und welche Pflanzen zu welcher Art gehören, steht in Abschnitt 4.
 
+### 5 Stufen für Biome und Tiere
+- **Wird aufgewertet, verändert sich das Biom sichtbar mit** ✔ (24.12.).
+- **Jede Ameise und jedes Insekt hat insgesamt 5 Stufen** ✔ (24.12.).
+- **Je seltener die Art, desto kreativer die Verwandlung** ✔ (24.12.).
+- Dabei gelten alle Biom-Regeln weiter: dezent, höchstens drei kleine Dinge, keine Eier, keine Rohre, nur Gewachsenes, nie nur Farbe oder Licht.
+- So steigert sich die Seltenheit ○: gewöhnlich **wächst** (gleicher Ort, größer und fester), selten **baut um** (neue Bauform), episch **wird lebendig**, legendär **wird zum Naturwunder**. Raum und Tier erzählen dieselbe Verwandlung.
+- Acht Beispiele gezeichnet (24.12.), Ja steht aus ○: Feuerameise, Gemeine Wespe · Schildkrötenameise, Hirschkäfer · Wanderameise, Orchideenmantis · Patronenameise, Blaue Rucksacktermite. Szenen `st5a` bis `st5d` in `tools/entwurf-v16/fuenf.js`. Danach alle übrigen Arten, dann Einbau.
+- Ohne Revier (Sammlerinnen, Gräberinnen, Verteidigerinnen, Königinnen) verändert sich nur das Tier ○. Kreuzungen und Mutierte haben dieselben 5 Stufen, das Merkmal der Mutation wächst mit ○.
+- Wodurch aufgewertet wird, ist offen ○. Vorschlag: In der Runde wertet Chitin das Revier auf, Raum und Tiere darin verändern sich zusammen. Die Stufe der Karte begrenzt, wie weit das geht. Karten haben heute bis zu 9 Stufen im Spiel, sie bekämen dann ebenfalls 5.
+- Sechseckige Platten nie als gleichmäßiges Muster, das gehört den Bienen. Keine Löcher in der Wand. Ketten und Tropfen dürfen nicht wie Eier aussehen.
+
 ### 20 Arten ✔
 9 gewöhnlich, 7 selten, 3 episch, 1 legendär. 9 für den Alltag, 11 Kämpferinnen mit Revier (1 klein, 5 mittel, 3 groß, 2 riesig). Aufgaben: sammeln, graben, pflegen, kämpfen, wachen, spähen, speichern. Jede Art hat eine eigene Besonderheit, die keine andere hat. Die Plätze stehen in Abschnitt 4.
 
@@ -386,7 +397,7 @@ Nichts davon ist festgelegt. Vor der Verwendung fragen.
 - Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
 - Im fremden Nest müssen auch Bienen laufen statt fliegen.
 - Zweites Volk im selben Konto, Nektar gemeinsam.
-- Mischzonen zwischen zwei Revieren mit Bonus, Wirkung ab Ausbaustufe 3.
+- Mischzonen zwischen zwei Revieren mit Bonus, Wirkung ab Stufe 3 von 5.
 - Neue Kräfte für die Karten, die heute stumpf sind, bei Ameisen und Bienen.
 - Mutation „Flügel“ heißt bei Bienen „Schmetterlingsflügel“, weil sie schon Flügel haben.
 - Neuer Spielname, weil „Ameisenreich“ für drei Völker nicht mehr passt.
@@ -406,6 +417,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 24.12. | keine Rohre, nur Natürliches und Pflanzliches | Bienenbiome |
 | 24.12. | Wabenmuster in jedem Bienenbiom | Biom-Rezept |
 | 24.12. | alle fünf Kriegsgründe werden Spielmodi, Duell bleibt | Spielmodi |
+| 24.12. | 5 Stufen für Biome und Tiere, beide verändern sich beim Aufwerten, je seltener desto kreativer | 5 Stufen |
 | 24.12. | 79 Biome grundsätzlich ja, aber bessere Übergänge und weniger Schnickschnack | Biom-Rezept |
 | 24.12. | Verteidigerinnen, 4 bis 10 Plätze, Duell mit 5 oder 10 Karten bestätigt, dazu eigenes Duell-Deck | Karten, Duell |
 
