@@ -1,12 +1,88 @@
 {
- "erzeugt": "2026-12-23T23:19:36Z",
+ "erzeugt": "2026-12-24T06:28:39Z",
  "anzahl": 7,
  "nur_ausland": 0,
  "hinweise": [
-  "Dawn: nicht erreichbar (HTTPError: 403 Client Error: Forbidden for url: https://www.dawn.com/feeds/home)"
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Reparationen, Russland und die AfD: Warum Polen zunehmend kritisch auf Deutschland blickt",
+   "kurz": "Das Trauma des deutschen Überfalls prägt noch immer Polens Verhältnis zu dem Nachbarland. Warschau fordert mehr Anerkennung – für sein Leid, aber ebenso für…",
+   "link": "https://www.nzz.ch/international/reparationen-russland-und-die-afd-warum-polen-zunehmend-kritisch-auf-deutschland-blickt-ld.10097055",
+   "sprache": "de",
+   "zeit": "2026-12-24T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Russland"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Reparationen, Russland und die AfD: Warum Polen zunehmend kritisch auf Deutschland blickt"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Reparationen, Russland und die AfD: Warum Polen zunehmend kritisch auf Deutschland blickt",
+     "link": "https://www.nzz.ch/international/reparationen-russland-und-die-afd-warum-polen-zunehmend-kritisch-auf-deutschland-blickt-ld.10097055",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "SERIE - «Ich wünsche mir ein Ende der ständigen Nörgelei», sagt Deutschlands Chef-Innovator",
+   "kurz": "Im Auftrag der deutschen Regierung sucht Rafael Laguna nach Dingen, die die Welt verändern könnten. Er sagt, Deutschland müsse optimistischer sein, brauche…",
+   "link": "https://www.nzz.ch/wirtschaft/ich-wuensche-mir-ein-ende-der-staendigen-noergelei-sagt-deutschlands-chef-innovator-ld.10087700",
+   "sprache": "de",
+   "zeit": "2026-12-24T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): SERIE - «Ich wünsche mir ein Ende der ständigen Nörgelei», sagt Deutschlands Chef-Innovator"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "SERIE - «Ich wünsche mir ein Ende der ständigen Nörgelei», sagt Deutschlands Chef-Innovator",
+     "link": "https://www.nzz.ch/wirtschaft/ich-wuensche-mir-ein-ende-der-staendigen-noergelei-sagt-deutschlands-chef-innovator-ld.10087700",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Flu, COVID-19 infections rise across Europe ahead of holidays",
    "kurz": "Spain’s influenza incidence nearly doubles in a week as Germany records estimated 8.4 million new respiratory infections",
@@ -123,45 +199,6 @@
    ]
   },
   {
-   "titel": "Two Latvians held in Germany over suspected Ukraine - linked plot",
-   "kurz": "",
-   "link": "http://www.laosnews.net/news/279519136/two-latvians-held-in-germany-over-suspected-ukraine-linked-plot",
-   "sprache": "en",
-   "zeit": "2026-12-23T14:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "United States"
-   ],
-   "laender_einig": [
-    "United States"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Ukraine"
-   ],
-   "zusammenfassung": [
-    "laosnews.net (United States): Two Latvians held in Germany over suspected Ukraine - linked plot"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "laosnews.net",
-     "land": "United States",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Two Latvians held in Germany over suspected Ukraine - linked plot",
-     "link": "http://www.laosnews.net/news/279519136/two-latvians-held-in-germany-over-suspected-ukraine-linked-plot",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Heidi Klum bei \"Germany's Got Talent\" auf Netflix dabei",
    "kurz": "Nonfiction-Direktorin kündigt Show für alle Generationen an",
    "link": "https://www.derstandard.at/story/3000000355792/heidi-klum-bei-germanys-got-talent-auf-netflix-dabei?ref=rss",
@@ -194,49 +231,6 @@
      "titel": "Heidi Klum bei \"Germany's Got Talent\" auf Netflix dabei",
      "link": "https://www.derstandard.at/story/3000000355792/heidi-klum-bei-germanys-got-talent-auf-netflix-dabei?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Tesla-Fahrzeuge dürfen in Deutschland und der Schweiz nun teilautonom fahren",
-   "kurz": "Die Regierungen in Bern und Berlin erlauben Tesla Assisted Driving. Kunden können das System im Monatsabonnement bestellen.",
-   "link": "https://www.nzz.ch/mobilitaet/tesla-bekommt-vor-weihnachten-gruenes-licht-fuers-teilautonome-fahren-in-deutschland-und-der-schweiz-ld.10100469",
-   "sprache": "de",
-   "zeit": "2026-12-23T16:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Tesla-Fahrzeuge dürfen in Deutschland und der Schweiz nun teilautonom fahren"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Tesla-Fahrassistent erhält Zulassung in Deutschland",
-     "link": "https://www.tagesschau.de/wirtschaft/technologie/tesla-vorstufe-autonomes-fahren-assistenzsystem-100.html"
-    }
-   ],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Tesla-Fahrzeuge dürfen in Deutschland und der Schweiz nun teilautonom fahren",
-     "link": "https://www.nzz.ch/mobilitaet/tesla-bekommt-vor-weihnachten-gruenes-licht-fuers-teilautonome-fahren-in-deutschland-und-der-schweiz-ld.10100469",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -281,70 +275,6 @@
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Deutsche Bank": {
-   "name": "Deutsche Bank",
-   "wikidata": "https://www.wikidata.org/wiki/Q66048",
-   "beschreibung": "German global banking and financial services company",
-   "verbindungen": [
-    {
-     "eigenschaft": "Eigentümer",
-     "wert": "BlackRock",
-     "link": "https://www.wikidata.org/wiki/Q219635",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Eigentümer",
-     "wert": "Capital Group Companies",
-     "link": "https://www.wikidata.org/wiki/Q505275",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Eigentümer",
-     "wert": "Cerberus Capital Management",
-     "link": "https://www.wikidata.org/wiki/Q289362",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Verband deutscher Pfandbriefbanken",
-     "link": "https://www.wikidata.org/wiki/Q1584881",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Cash Group",
-     "link": "https://www.wikidata.org/wiki/Q961426",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Linux Foundation",
-     "link": "https://www.wikidata.org/wiki/Q858851",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Deutscher Dialogmarketing Verband",
-     "link": "https://www.wikidata.org/wiki/Q1204711",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Bundesverband deutscher Banken",
-     "link": "https://www.wikidata.org/wiki/Q1009084",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Bundesnetzwerk Bürgerschaftliches Engagement",
-     "link": "https://www.wikidata.org/wiki/Q1006424",
-     "beendet": null
-    }
-   ]
-  },
-  "Van Gogh": {
-   "keine_treffer": true
-  },
   "Gogh Auction": {
    "keine_treffer": true
   },
@@ -1549,6 +1479,12 @@
    "keine_treffer": true
   },
   "Xiang Biao": {
+   "keine_treffer": true
+  },
+  "Warum Polen": {
+   "keine_treffer": true
+  },
+  "Deutschlands Chef": {
    "keine_treffer": true
   }
  }
