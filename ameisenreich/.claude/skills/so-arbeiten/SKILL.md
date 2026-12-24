@@ -55,6 +55,8 @@ Verboten: nur eine Zahl höher („läuft schneller“, „hält mehr aus“), e
 - Nie nur Farbe oder Licht. Boden, Bauform, Pflanzen und Dinge, Rand und Umriss sind je Biom verschieden.
 - Test: Licht und Farbe wegdenken. Erkennt man das Biom noch an der Form?
 - **Nest bleibt Nest:** Ameisen leben in Erde, Bienen in der Wabe. Nie eine Landschaft mit Himmel und Horizont hineinsetzen (vom Nutzer abgelehnt). Stattdessen viele Dinge der echten Heimat einmischen: Rückwand, Boden, Decke, Pflanzen, Baustoffe und die echte Nestform der Art (Beispiel: `tools/entwurf-v16/innen.js`).
+- **Nur ändern, was der Nutzer nennt.** Kritik an den Biomen heißt: nur die Biome ändern. Wabe, Nestform und Ansicht sind festgelegt und bleiben. Keine neuen Grundideen vorschlagen, wenn er nicht danach fragt.
+- **Bienenbiom:** Die Wabe läuft von der Stockmitte aus und geht nach außen in den Baustoff der Art über (Harz, Sand, Moos, Holz), dazu Boden, Decke, Pflanzen und die echte Nestform (`innen.js`, `wabe()`).
 - **Erst wenige Beispiele zeigen**, dann die ganze Reihe zeichnen.
 - Was für ein Volk verbessert wird, gilt auch für die anderen Völker.
 - Passt zur Art und ihrer Kraft. Biome wachsen ineinander, keine harte Kante.
