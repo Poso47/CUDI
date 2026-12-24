@@ -165,3 +165,7 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 **Auftrag:** Die vier Ameisenräume gefallen. Auf dieser Grundlage alle übrigen Biome zeichnen: jede Art, jedes gezähmte Insekt, alles, was ein Biom braucht.
 **Verstanden als:** 7 Kämpferinnen, 50 gezähmte Arten, 6 Kreuzungen, 16 Mutationen. Gleiche Bauweise wie `innenA`, jede Wand mit eigener Form, keine Eier, nichts, was wie ein Rohstoff aussieht. Erst zeigen, dann bauen.
 **Ergebnis:** 79 Räume in 18 Bildern. Zeichnen: `cd tools/entwurf-v16; O=<Ordner> F=revA,revB,rev0,…,rev9,revX1,revX2,revM0,…,revM3 node zeichnen.mjs`. Das Spiel ist unverändert.
+
+### Speichern mit zwei Fenstern
+**Fehler:** Jedes Fenster schrieb seinen ganzen Stand. Ein stillgelegter Tab überschrieb beim Zurückkehren Nektar und Karten des anderen.
+**Lösung:** `store.teil()` in `02-state.js` liest vor jedem Schreiben und führt beide Änderungen zusammen (`store.mix`). Nur für Karten und Nektar. Test: `node tools/geraete-test.mjs F`. Grenze: Schreiben beide Fenster im selben Augenblick, kann noch etwas verloren gehen.

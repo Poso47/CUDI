@@ -146,7 +146,7 @@ function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden
   o.deck = [...new Set(Array.isArray(o.deck) ? o.deck : [])].filter(k => o.c[k]); if (!o.deck.length) o.deck = ['lasius']; return o;
 }
 const cards = Object.assign(CARDS0(), store.safe('ameisenreich.karten.v1', cleanCards));
-const saveCards = () => store.set('ameisenreich.karten.v1', cards);
+const cardT = store.teil('ameisenreich.karten.v1', cards, cleanCards), saveCards = cardT.save;
 // So viele gleiche Karten braucht eine Art insgesamt für Stufe 1, 2, 3 … je Seltenheit. Höchstens Rang + 1.
 const LVN = [[1,3,5,7,12,20,34,56,90],[1,3,5,7,10,15,22,32,45],[1,2,3,4,5,7,9,12,16],[1,2,3,4,5,6,7,8,10]];
 if (!cards.v2){ for (const k in cards.c) if (NATUR[k]) cards.c[k] = Math.max(cards.c[k], LVN[NATUR[k].r][Math.min(8,cards.rang,Math.floor((cards.c[k]-1)/2))]); cards.v2 = 1; saveCards(); }   // alte Sammlungen behalten ihre Stufe

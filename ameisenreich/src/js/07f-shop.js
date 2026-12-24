@@ -7,10 +7,10 @@ function cleanNek(s){
   o.n = Math.max(0,Math.floor(o.n)); o.done = Number.isFinite(o.done) ? Math.max(0,o.done) : 0; for (const k of ['log','mis','sold']) if (!Array.isArray(o[k])) o[k] = []; if (!o.cnt || typeof o.cnt !== 'object') o.cnt = {}; o.mis = o.mis.filter(m => m && MIS[m.k]); if (!o.mis.length) o.day = ''; return o;
 }
 const NEK = NEK0();
-const saveNek = () => store.set('ameisenreich.nektar.v1', NEK);
+const saveNek = () => nekT.save();
 const esc = s => String(s).replace(/[&<>"']/g, m => '&#'+m.charCodeAt(0)+';');
 const NKI = '<svg class="nk" viewBox="0 0 20 24" aria-label="Nektar"><path d="M10 1C13 7 18 11 18 16a8 7 0 0 1-16 0C2 11 7 7 10 1Z" fill="#ffb62e" stroke="#4a2a08" stroke-width="2"/><path d="M6 16a4 4 0 0 0 3 4" fill="none" stroke="#fff3cf" stroke-width="2" stroke-linecap="round"/></svg>';
-function nektar(d, why){ if (NEK.n+d < 0) return false; NEK.n += d; NEK.log.unshift([Date.now(), d, why]); NEK.log.length = Math.min(NEK.log.length,40); saveNek(); return true; }
+function nektar(d, why){ nekT.pull(); if (NEK.n+d < 0) return false; NEK.n += d; NEK.log.unshift([Date.now(), d, why]); NEK.log.length = Math.min(NEK.log.length,40); saveNek(); return true; }
 const DAY_N = 20, WEEK_N = 60, RANG_N = 100;   // alle drei Tagesaufgaben, jeder siebte volle Tag, jeder neue Rang
 
 const MIS = {
@@ -18,10 +18,10 @@ const MIS = {
   dig:{v:80, t:n => n+' Blöcke graben'}, win:{v:2, t:n => n === 1 ? 'Ein Level gewinnen' : n+' Level gewinnen'}, duel:{v:1, t:() => 'Ein Duell zu Ende spielen'},
 };
 Object.assign(NEK, store.safe('ameisenreich.nektar.v1', cleanNek));
+// Hat nur eines der Fenster schon den neuen Tag, gilt dessen Tagesblock ganz
+const nekT = store.teil('ameisenreich.nektar.v1', NEK, cleanNek, (n,b,a,m) => { if (a.day !== m.day){ const s = m.day !== b.day ? m : a; for (const k of ['day','mis','cnt','got','sold']) n[k] = s[k]; } return n; });
 // Zweites Fenster oder zweiter Tab: Änderungen sofort übernehmen, sonst überschreibt das ältere Fenster Karten und Nektar
-addEventListener('storage', e => { const k = e.key, v = k && store.get(k); if (!v) return;
-  if (k === 'ameisenreich.karten.v1'){ const n = cleanCards(v); if (n) Object.assign(cards, n); } else if (k === 'ameisenreich.nektar.v1'){ const n = cleanNek(v); if (n) Object.assign(NEK, n); } else return;
-  if (!$('menu').hidden) try { syncMenu(); } catch(x){ dbgError(x,'fenster'); } });
+addEventListener('storage', e => { const T = {'ameisenreich.karten.v1':cardT, 'ameisenreich.nektar.v1':nekT}[e.key]; if (T && T.pull() && !$('menu').hidden) try { syncMenu(); } catch(x){ dbgError(x,'fenster'); } });
 const today = () => { const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
 const duelFree = () => cards.won >= 6;
 function dayRoll(){   // neuer Tag: drei Aufgaben und drei Angebote, für den ganzen Tag gleich
@@ -92,7 +92,7 @@ function renderShop(){
 $('shopTabs').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b){ shopTab = b.dataset.st; renderShop(); } });
 $('shopL').addEventListener('click', e => { const b = e.target.closest('[data-pk],[data-off]'); if (!b || b.disabled) return;
   if (b.dataset.pk){ packSel = +b.dataset.pk; return renderShop(); }
-  const o = NEK.sold[+b.dataset.off]; if (!o || o.out || !nektar(-o.p, o.n+' × '+SPECIES[o.k].n)) return; o.out = true; saveNek(); giveStacks([[o.k,o.n]], 'Angebot des Tages'); renderShop(); });
+  nekT.pull(); const i = +b.dataset.off, o = NEK.sold[i]; if (!o || o.out || !nektar(-o.p, o.n+' × '+SPECIES[o.k].n)) return; NEK.sold[i].out = true; saveNek(); giveStacks([[o.k,o.n]], 'Angebot des Tages'); renderShop(); });
 $('packB').addEventListener('click', e => { const b = e.target.closest('[data-buy],[data-pk]'); if (!b || b.disabled) return; packSel = -1; if (b.dataset.buy) buyPack(+b.dataset.buy); renderShop(); });
-$('questB').addEventListener('click', e => { if (!e.target.closest('#misGet') || !misAll() || NEK.got) return; NEK.got = true; NEK.done++; nektar(DAY_N, 'Alle Tagesaufgaben'); if (NEK.done%7 === 0) nektar(WEEK_N, 'Siebter voller Tag'); sfx('thud',.5); renderShop(); });
+$('questB').addEventListener('click', e => { if (!e.target.closest('#misGet')) return; nekT.pull(); if (!misAll() || NEK.got) return renderShop(); NEK.got = true; NEK.done++; nektar(DAY_N, 'Alle Tagesaufgaben'); if (NEK.done%7 === 0) nektar(WEEK_N, 'Siebter voller Tag'); sfx('thud',.5); renderShop(); });
 dayRoll();

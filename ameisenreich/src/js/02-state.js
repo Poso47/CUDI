@@ -27,6 +27,19 @@ const store = {
   // Wertvolle Daten (Karten, Nektar): säubern, bei Schaden die letzte gute Fassung nehmen
   safe(k, clean){ const roh = store.get(k), a = roh && clean(roh); if (a){ store.set(k+'.sicher', a); return a; } return clean(store.get(k+'.sicher') || {}) || {}; },
   del(k){ try { localStorage.removeItem(k); } catch(e){} },
+  // Zwei Fenster: vor dem Schreiben lesen und beide Änderungen zusammenführen. b = letzter gemeinsamer Stand, a = was jetzt gespeichert ist, m = dieses Fenster
+  mix(b,a,m,k){
+    const g = JSON.stringify; if (g(a) === g(b)) return m; if (g(m) === g(b) || m === undefined) return a;
+    if (typeof a === 'number' && typeof m === 'number') return ['won','rang','v2'].includes(k) ? Math.max(a,m) : Math.max(0, a+m-(typeof b === 'number' ? b : 0));
+    if (k === 'log'){ const da = new Set(a.map(g)); return [...a, ...m.filter(e => !da.has(g(e)))].sort((x,y) => y[0]-x[0]).slice(0,40); }
+    if (!a || !m || typeof a !== 'object' || typeof m !== 'object' || ((Array.isArray(a) || Array.isArray(m)) && k !== 'sold')) return m;
+    const o = Array.isArray(m) ? [] : {}; for (const q of new Set([...Object.keys(a), ...Object.keys(m)])) o[q] = store.mix(b ? b[q] : undefined, a[q], m[q], q); return o;
+  },
+  teil(k, o, clean, fix = x => x){   // gemeinsam genutzte Daten: pull übernimmt fremde Änderungen, save schreibt den zusammengeführten Stand
+    const kopie = x => JSON.parse(JSON.stringify(x)); let b = kopie(o);
+    const pull = () => { const r = store.get(k), a = r && clean(r); if (!a || JSON.stringify(a) === JSON.stringify(b)) return false; const n = clean(fix(store.mix(b,a,o),b,a,o)); if (n) Object.assign(o,n); b = kopie(a); return true; };
+    return {pull, save(){ pull(); const ok = store.set(k,o); if (ok) b = kopie(o); return ok; }};
+  },
 };
 
 // ---------- state ----------
