@@ -62,5 +62,13 @@ const P3=[()=>{harzstelle(0);zeigC(kaefer(),128,72,74,.1);zeigC(kaefer(),118,136
  ()=>{harzstelle(1);zeigC(kaefer(),128,96,86,.05);reset();bee('harz',188,66,56,2.6);bee('harz',194,122,56,3.6);bee('harz',112,148,56,-1.1);stern(166,94,13);stern(122,128,9);},
  ()=>{harzstelle(2);for(const [a,b,t] of [[92,84,3.0],[158,60,.12],[214,96,.05],[150,132,.2]]){bee('honig',a,b,60,t);if(t<1)IC.propolis(ctx,a-Math.cos(t)*6,b+17,7.5);else IC.propolis(ctx,a+2,b+16,6);reset();}}];
 const T3=[['Harzstelle mit Wächtern','Rosenkäfer sitzen am Harz'],['Kämpferinnen besiegen sie','Erst dann ist das Harz frei'],['Arbeiterinnen holen Harz','Im Nest wird es Propolis']];
+// Wer bewacht das Harz? Sechs Möglichkeiten zum Aussuchen
+const WA=[['Waldameisen','holen selbst Harz ins Nest','Bienen gegen Ameisen',()=>{for(const [a,b,t] of [[112,46,.2],[164,88,.1],[112,112,-.1],[178,144,-.3],[214,48,.3]]){ctx.save();underAnt(a,b,t,48/22*1.6,SPECIES.rufa.col,'rufa','soldier');ctx.restore();reset();}}],
+ ['Raubwanzen','jagen Bienen mit Harz','heimtückischer Gegner',()=>{zeigC(NV(5,WM),128,66,84,.1);zeigC(NV(5,WM),168,124,84,-.15);}],
+ ['Hirschkäfer','trinken Baumsaft','gehören bisher zu den Ameisen',()=>{zeigC(NV(9,2),156,90,150,0);}],
+ ['Hornissen','trinken Baumsaft','fliegen und greifen schnell an',()=>{zeigC(NV(0,2),124,62,92,.15);zeigC(NV(0,2),180,124,92,-.15);}],
+ ['Rosenkäfer','haben einen dicken Panzer','halten viel aus',()=>{zeigC(kaefer(),130,64,80,.1);zeigC(kaefer(),172,124,80,-.15);}],
+ ['Gemischt','am Anfang leichte Wächter','später immer stärkere',()=>{zeigC(kaefer(),106,40,54,.1);zeigC(NV(5,WM),134,132,76,-.1);zeigC(NV(0,2),196,78,98,.05);}]],WM=3;
+window.abWaechter=()=>{const I=WA.map((q,i)=>{harzstelle(0);reset();q[3]();reset();return {c:snap(),x:10+(i%3)*277,y:44+(i/3|0)*252,w:W,h:H};});compose(844,552,I,()=>{Tx('Wer bewacht das Harz?',14,24,20,'#ffd24a');WA.forEach((q,i)=>{const x=14+(i%3)*277,y=240+(i/3|0)*252;ctx.lineWidth=2;el(ctx,x+11,y+1,12,12,0,'#ffb42e','#fff0c0');Tx(i+1+'',x+11,y+2,14,'#3a1c06','center',700,false);Tx(q[0],x+30,y,16,'#ffd24a');Tx(q[1],x+30,y+19,13.5,'#ffeed2','left',600,false);Tx(q[2],x+30,y+35,13.5,'#ffeed2','left',600,false);});});out('L6_Waechter');};
 window.abHarz=()=>{const I=P3.map((f,i)=>{f();return {c:snap(),x:10+i*277,y:44,w:W,h:H};});compose(844,284,I,()=>{Tx('Propolis: dafür musst du kämpfen, wie beim Chitin',14,24,20,'#ffd24a');T3.forEach((t,i)=>{const x=14+i*277,y=240;ctx.lineWidth=2;el(ctx,x+11,y+9,12,12,0,'#ffb42e','#fff0c0');Tx(i+1+'',x+11,y+10,14,'#3a1c06','center',700,false);Tx(t[0],x+30,y,15,'#ffd24a');Tx(t[1],x+30,y+20,13.5,'#ffeed2','left',600,false);});});out('L5_Propolis');};
 })();
