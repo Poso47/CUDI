@@ -187,13 +187,13 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 - Hauptkarten, die man zum Weiterkommen braucht, kommen nie aus Glück ✔.
 
 **Königin** ✔ (25.12.)
-- Sieht heute zu langweilig aus und wird neu gestaltet. Sie wird im Laufe des Spiels verbessert, abhängig vom **ganzen Nest**. Erst Skizzen.
+- Sieht heute zu langweilig aus und wird neu gestaltet. Sie wird im Laufe des Spiels verbessert, abhängig vom **ganzen Nest**. Skizzen in `vorlagen/koenigin/`, Ja steht aus ○: Volk → Hinterleib, Reviere → Krone, Vorräte → Goldadern, Wehr → Kragen und Stacheln; 5 Stufen Jung-, Nest-, Volks-, Reichs-, Urkönigin; jede der sieben hat eine eigene Gestalt. Schwellen, Boni ○.
 
 **Insektenbuch** ✔ (25.12.)
 - Belohnung je volle Familie: einmalig wenig Nektar und ein goldener Rahmen für alle fünf Karten, keine stärkeren Werte. Menge ○.
 
 **Laden**
-- **Komplett neu ausarbeiten ✔ (25.12.):** stark auf Vermarktung ausgelegt, viel mit Farben spielen, Gestaltung darf übertreiben, alles soll hochwertiger aussehen und heißen. Kaufen darf stärker machen („pay2win“) ✔. Nektar nicht ständig verschenken ✔. Von mir gesetzt ○: Chancen und Preise bleiben immer ehrlich sichtbar, keine falschen Rabatte oder Uhren.
+- **Komplett neu ausarbeiten ✔ (25.12.):** stark auf Vermarktung ausgelegt, viel mit Farben spielen, Gestaltung darf übertreiben, alles soll hochwertiger aussehen und heißen. Kaufen darf stärker machen („pay2win“) ✔. Nektar nicht ständig verschenken ✔. Von mir gesetzt ○: Chancen und Preise bleiben immer ehrlich sichtbar, keine falschen Rabatte oder Uhren. Skizzen in `vorlagen/laden/`, Ja steht aus ○: Name Schatzkammer, vier Bereiche (Schaufenster, Edelwaben, Wunschkarten, Nektar), Bernstein-, Gold-, Rubin-, Kronen-, Ewige Wabe, Reichspass 9,99 €, Gründerschatz 4,99 €, Wunschkarte 55 / 1500 / 6000 Nektar (selten / episch / legendär), nur schon entdeckte Karten, nie gezähmte Tiere.
 - Eigenes Fenster nur für den Laden ✔. 5 Wabenpakete ✔ mit 3, 10, 30, 80, 200 Karten für 60, 180, 480, 1120, 2400 Nektar ○. Dieselbe Karte kann mehrfach kommen ✔.
 - Nektar gibt es nicht nebenbei: erst wenn **alle** Tagesaufgaben erledigt sind, bei einem neuen Rang oder als Kauf ✔.
 

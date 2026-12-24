@@ -1,0 +1,3 @@
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:1500,height:1130}});p.on('pageerror',e=>console.log(e.message));await p.setContent('<body style="margin:0;background:#c8965e;display:grid;grid-template-columns:repeat(4,1fr)">');await p.addScriptTag({path:'koenigin.js'});
+await p.evaluate(()=>{for(let i=1;i<6;i++)A({v:i,r:i,l:i,w:i});for(const q in QF)A({q,v:5,r:5,l:5,w:5});function A(o){const c=KOEN(o);c.style.width='100%';document.body.append(c);}});await p.screenshot({path:'/tmp/claude-0/s/097251974305/scratchpad/kq.png'});await b.close();
