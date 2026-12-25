@@ -2,11 +2,11 @@
 const GESCH = [
   'Ganz allein, tief in der Erde. Ein Ei, ein Rest Futter, mehr ist nicht geblieben. Hier unten sucht euch noch niemand.',
   'Oben suchen Späher nach Karmina. Die Gelbe Wiesenameise gräbt mehr als doppelt so schnell: Bring die Königin tiefer in Sicherheit.',
-  'Ohrwürmer haben den Duft der Larve gefunden. Sie laufen durch deine Gänge zu Königin und Brut. Lange Wege und Kriegerinnen halten sie auf.',
+  'Ohrwürmer haben deine Brut gerochen. Sie laufen durch deine Gänge zu Königin und Brut. Lange Wege und Kriegerinnen halten sie auf.',
   'Zwei Nester im Laub. Feuerwanzen sind friedlich, Ohrwürmer nicht: Schicke die Fahne erst los, wenn du mindestens 12 Kriegerinnen hast. Dein Deck wählst du ab jetzt selbst.',
   'Regen wäscht jede Spur weg. Schaben stehlen dein Lager leer, danach kommen Bombardierkäfer mit kochend heißem Spray.',
   'Nyxaras beste Jägerin ist im Wald. Sie baut kein Netz, sie sucht zu Fuß. Baue so, dass sie die Königin nie erreicht.',
-  'Hinter dem Wald liegt die Wiese, und die Larve ist unruhig. Heuschrecken sind neu hier: schnell, viele und hungrig.',
+  'Die Bernsteinlarve ist unruhig und zieht euch hinaus auf die Wiese. Heuschrecken sind neu hier: schnell, viele und hungrig.',
   'Blattläuse geben Honigtau, der nie versiegt. Marienkäfer fressen sie auf. Stelle die Fahne deiner Kriegerinnen neben die Herde.',
   'Ameisenlöwen lauern am Grund ihrer Trichter. Führe Spuren um sie herum. Waldameisen treffen sie mit Säure vom Rand aus.',
   'Zwei Heuschreckenschwärme und ihre Nachbarn, die Ohrwürmer, fressen die Wiese kahl. Zerstöre alle drei Nester, bevor nichts mehr übrig ist.',
@@ -54,7 +54,7 @@ const GESCH = [
 STORY.forEach((L,i) => { L.story = GESCH[i]; });
 // Wendung am Ende des Kapitels, erscheint nach der Prüfung
 const WENDE = [
-  'Die Wolfsspinne hatte Karmina schon vor sich und ließ sie leben. Sie hat nur gesucht. Was wollte sie finden?',
+  'Die Wolfsspinne wollte nie zu Karmina. Sie bewachte etwas: eine Larve, die wie Bernstein glüht. Ihr nehmt sie mit.',
   'Die Larve ruft, und zwei Stimmen antworten. Jedes Volk glaubt, die anderen hätten sein Kind gestohlen.',
   'Der Verrat kam von innen: Eine Ameise aus deinem eigenen Volk hat nachts die Tür geöffnet.',
   'Das Kind hat sich eingesponnen. Nachts laufen deine Ameisen im Schlaf zu ihm.',

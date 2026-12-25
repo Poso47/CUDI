@@ -11,7 +11,7 @@
 - Volkslevel kommen durch EXP, daneben gibt es Level für die Geschichte.
 
 - Grundsatz der Geschichte ist gut ✔, sie soll spannender werden ✔.
-- **Ablauf beim ersten Start ✔ (25.12., neue Reihenfolge):** Film 1 → die drei Königinnen stehen da, Volk wählen → Film 2: die gewählte Königin schafft die Flucht und entdeckt dabei die Larve → Tutorial. Die Wahl kommt **vor** der Larve. Ab der Wahl gelten Geschichte, Tiere und alle Möglichkeiten dieses Volks.
+- **Ablauf beim ersten Start ✔ (25.12., neue Reihenfolge):** Film 1 → die drei Königinnen stehen da, Volk wählen → Film 2 → Tutorial. **Neu seit 26.12. ✔ (Ameise):** In Film 2 verliert Karmina die Schlacht, zwei Beine und einen Fühler, stirbt unter der Erde und hinterlässt eine Königinlarve, die sich von ihr ernährt. Mit dieser jungen, gewöhnlichen Königin beginnt das Spiel. Die Bernsteinlarve wird erst später gefunden (Level 6 ○). Ab der Wahl gelten Geschichte, Tiere und alle Möglichkeiten dieses Volks.
 - Der Film soll länger, besser und flüssiger animiert sein ✔. Aus der Geschichte mehr herausholen ✔.
 - Die drei Königinnen: mächtiger, cooler, epischer ✔. **Abgelehnt:** die Bösewichte (`maechtig.js`) und die Heldinnen (`helden.js`). Gewünscht ist ein **Mittelding aus beiden ✔**, die Ausführung steht zur Wahl ○.
 
@@ -19,7 +19,8 @@
 60 Bilder je Sekunde, laufende Beine, schlagende Flügel, Kamerafahrten. Im Spiel selbst gezeichnet, überspringbar. Noch ohne Ton.
 - **Film 1 (70 Sekunden):** Weltenbaum, der Bund, das Herz bricht, Kälte und Hunger, drei Anklagen, Aufmarsch, Schlacht, Königin gegen Königin, der Baum fällt und die Zeit bleibt stehen.
 - **Teamwahl (10 Sekunden Vorschau):** im stillstehenden Augenblick, „Wen führst du?“.
-- **Film 2 (45 Sekunden, je Volk eigene Rettung):** Karmina gräbt sich unter das Feuer, Lavinia fliegt durch die brennende Krone, Nyxara schwingt am Faden über die Flammen. Danach verliert sie Volk, Zuhause und Krone, findet unter einer Wurzel die Larve und beginnt neu. Das letzte Bild geht in die erste Aufgabe über.
+- **Film 2 der Ameisen ✔ (79 Sekunden, Bildfolge `vorlagen/start/film_ende.jpg`):** Blick in ihr Gesicht, Sturmlauf, Zweikampf mit Nyxara in Zeitlupe (Beine, Fühler und Krone fallen ab), ihr Volk fällt, Flucht mit letztem Bissen, Eingraben, Zusammenbruch, die letzte Kraft, Stille, die Larve frisst, Kokon, die junge Königin. Sie trägt den Namen ihrer Mutter ○, darum heißt sie in der Geschichte weiter Karmina.
+- **Film 2 der anderen Völker (noch zu bauen, in derselben Art) ○:** Lavinia fliegt durch die brennende Krone, Nyxara schwingt am Faden über die Flammen. Das letzte Bild geht in die erste Aufgabe über.
 - **Königinnen:** Karmina ○, Lavinia ✔, Nyxara ○. Charakter: `CHARAKTER.md`. Echter, wuchtiger Insektenkörper in Rüstung, ruhiger stolzer Blick. Quelle `tools/geschichte/mitte.js`, von vorn und von der Seite.
 - **○ Die gewählte Königin ist die spielbare:** Sie verliert die Krone und wird mit den Stufen wieder mächtig (passt zu „die Königin soll sich im Laufe des Spiels verbessern“).
 - Solange Bienen und Spinnen noch nicht gebaut sind, darf die Teamwahl nur anbieten, was wirklich spielbar ist.
@@ -36,11 +37,11 @@ Unter dem Weltenbaum lag das Bernsteinherz. Es hielt das Land warm und gehörte 
 **Die Wahrheit:** Niemand hat gestohlen. Das Herz war ein Gelege. Aus ihm kamen die drei Larven, die später zur ersten Kreuzung der Welt werden. Alle wollten helfen, und genau daraus wurde der Krieg.
 
 ## Drei Larven ○
-Aus dem Herzen fielen **drei** Larven. Jede Königin rettet auf der Flucht eine und hält sie für die einzige. Darum passt derselbe Anfang für alle drei Völker.
+Aus dem Herzen fielen **drei** Larven. Jedes Volk findet später eine und hält sie für die einzige. Darum passt derselbe Anfang für alle drei Völker.
 
 | Story-Level | Was geschieht | Was im Spiel öffnet |
 |---|---|---|
-| Film 2 | Die Königin findet ihre Larve. Sie ruft, in der Ferne antwortet etwas. | Tutorial |
+| 6 ○ | Die Wolfsspinne bewachte eine Larve, die wie Bernstein glüht. Das Volk nimmt sie mit. | |
 | 7 | Die Larve ruft wieder, und zwei andere antworten. Jedes Volk glaubt, die anderen hätten sein Kind gestohlen. | **Duell** |
 | 21 | Sie verpuppt sich im Nest des Spielers. | |
 | 36 | Alle drei Hüllen sind leer. Die drei Kinder sind zu einem Wesen geworden, der ersten Kreuzung der Welt. | **Kreuzung** |
@@ -51,7 +52,7 @@ Aussehen: Ameisenkörper, Flügel aus Spinnenseide, Hinterleib aus leuchtenden W
 **Empfehlung zu Duell und Kreuzung (der Nutzer hat nach meiner Meinung gefragt):** Die Larven lösen bei Level 7 das Duell aus. Aus denselben Larven wird bei 36 die erste Kreuzung, und ab da kreuzt der Spieler selbst. So hängen Duell und Kreuzung an einem Faden, und das eigene Kreuzen kommt viel später als die Zucht.
 
 ## Spannung: jedes Kapitel endet mit einer Wendung ○
-1. Mischwald: Die Wolfsspinne lässt die Königin leben. Sie sucht etwas.
+1. Mischwald: Die Wolfsspinne wollte nie zur Königin. Sie bewachte die Bernsteinlarve.
 2. Blumenwiese: Deine Larve ruft, und zwei andere antworten. Alle greifen an. **Duell.**
 3. Wüste: Jemand verrät das Lager, eine aus dem eigenen Volk.
 4. Dschungel: Das Kind spinnt sich ein. Nachts laufen die Ameisen im Schlaf zu ihm.

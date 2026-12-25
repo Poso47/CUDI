@@ -61,8 +61,8 @@ def anfressen(namen,A,L,k):   # Löcher mit ausgerissenem Rand
             bmesh.ops.delete(bm,geom=weg,context='VERTS')
             for _ in range(6): bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if v.is_boundary],factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
             bm.to_mesh(b.data); bm.free()
-def k_beinteil():   # abgerissenes Bein und Fühler
-    be=Netz(risse(chitin('beinpanzer',rau=.45),'#ff8a1e',2.6,.024,5,.8)); bein(be,(-.7,0,.5),(.1,0,1.0),(1.0,0,.4),.13,hx('#5a1410'),1,0,[]); be.kugel((-.74,0,.5),.12,hx('#c8421a')); be.fertig('beine')
+def k_beinteil():   # abgerissenes Bein: art=karmina (mit Glut), ameise, spinne
+    art=o.get('art','karmina'); be=Netz(risse(chitin('beinpanzer',rau=.45),'#ff8a1e',2.6,.024,5,.8) if art=='karmina' else chitin('chitin',rau=.42)); d={'karmina':.13,'ameise':.1,'spinne':.085}[art]; bein(be,(-.7,0,.5),(.1,0,1.0),(1.0,0,.4),d,hx({'karmina':'#5a1410','ameise':'#a02416','spinne':'#33277a'}[art]),1,0,[]); be.kugel((-.74,0,.5),d*.95,hx('#6a78c8' if art=='spinne' else '#c8421a')); be.fertig('beine')
 def k_karmina():
     global LID; LID=hx('#1c0a08'); stein,tief,glut=mi(hx('#3a2420'),hx('#5a1410'),GL),hx('#120506'),'#ff8a1e' if GL>.1 else '#1c0c08'; pz=risse(chitin('panzer',rau=.5,bump=.6,coat=.12),glut,2.6,.034,7*GL,1); fein=risse(chitin('panzer2',rau=.5,coat=.12),glut,3.6,.026,6*GL,1)
     farbe=lambda p,n:mi(mi(stein,hx('#7a2414'),max(0,n.z)*.45),tief,max(0,-n.z)*.6)
