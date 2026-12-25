@@ -259,4 +259,42 @@ Auftrag: die drei neuen Königinnen bauen, je Anlass 10 Sprüche für jede. Erle
 ## 25.12. Bewegung und Bedienfeld
 Wunsch: „die Insekten brauchen richtige Animationen … benutze Blender vernünftig … das selbe gilt für Bedienfelder … Es soll mit den Symbolen etc. bedienbar sein“.
 Auftrag: Alle Tiere bekommen Gelenkmodelle aus Blender mit eigenen Bewegungen je Aufgabe. Das Feld im Spiel wird nur über bewegte Symbole bedient, ohne Sätze.
-Stand: Ja für alles (25.12.): Insekten so einbauen, Bedienfeld so einbauen (Info und Auflösen auf langem Drücken), Schlacht, Blitz und Riss im Herz samt Musik „Titan“ in den Film. **Insekten gebaut** (`05i-tierwerk.js`). **Bedienfeld gebaut** (`07da-feld.js`, dazu Zähmen, Ziele und Anleitung mit Symbolen). **Bewegung in Menüs und Fenstern gebaut** (`07m-leben.js`). Danach: Film, alle Tests, Fassung 24, dann nach Erde und Wiese fragen.
+Stand: Ja für alles (25.12.): Insekten so einbauen, Bedienfeld so einbauen (Info und Auflösen auf langem Drücken), Schlacht, Blitz und Riss im Herz samt Musik „Titan“ in den Film. **Insekten gebaut** (`05i-tierwerk.js`). **Bedienfeld gebaut** (`07da-feld.js`, dazu Zähmen, Ziele und Anleitung mit Symbolen). **Bewegung in Menüs und Fenstern gebaut** (`07m-leben.js`). **Film gebaut** (`07j-film.js`, Musik `assets/musik`). Danach: alle Tests, Fassung 24, dann nach Erde und Wiese fragen.
+
+## 25.12. abends: Großer Umbau (Sprachnachricht des Nutzers, Punkt für Punkt)
+Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürzungen echte, sichtbare Abläufe machen. Aussehen erst als Skizze, klare Regeln direkt bauen.
+
+**A Aussehen, erst Skizze, dann Ja**
+- [ ] 1 Erde im Nest aus Blender, nicht mehr matschig und knetig
+- [ ] 2 Welt draußen: Wiese, Bäume, Büsche, Äste, Steine, alles stimmig
+- [ ] 3 Futter neu aus Blender, richtige Größe, verbindet sich mit dem Raum
+- [ ] 4 Symbole neu, aus den Ameisen gebaut (toter Kopf, Kampf mit VS)
+- [ ] 5 Königinnenkammer und Brutstätte mit eigenem Biom, kein rosa Leuchten
+- [ ] 6 Futterlager mit eigenem Biom
+- [ ] 7 Duftspur schön und als ungefähre Richtung
+- [ ] 8 Lobby lebendig: Himmel, Sonne, Wolken, Wetter der Spielwelt, Bäume, laufende Tiere
+- [ ] 9 Sichtbare Verletzungen (Fühler, Beine), langsamer je schwerer
+- [ ] 10 Baustelle in Stufen
+
+**B Abläufe**
+- [ ] 11 Start nur mit Königin, ein Arbeiterinnen-Ei, Rest Futter für die erste Sammlerin
+- [ ] 12 Bauen: Futter holen, tragen, arbeiten, zurück; gemeinsam; stärkere Arten tragen mehr
+- [ ] 13 Arbeiterinnen sammeln nicht, bei vielen teilen sie sich auf
+- [ ] 14 Graben ein wenig schneller
+- [ ] 15 Umzug der Königin als Animation, Animation für jede Tätigkeit
+- [ ] 16 Ein Block reicht für das erste Kampftier (große mehr), nah an der Königin erlaubt, ein Block Abstand, Kreuzungen dürfen fließen
+- [ ] 17 Duftspur: natürliche Bewegung statt gerader Linie
+- [ ] 18 Feindliche Nester draußen, Trupp zieht sichtbar heran, auf der Wiese aufzuhalten, Ziele Futter, Brut, Chitin, Königin
+- [ ] 19 Überfälle zufällig verteilt und häufiger, Anzahl nach Level
+
+**C Bedienung und Einstieg**
+- [ ] 20 Keine aufploppenden Kommentare, keine Namen im Nest
+- [ ] 21 Anleitung klappt zu einem Knopf zusammen
+- [ ] 22 Eine kompakte Anleitung statt drei Level, danach echte Level
+- [ ] 23 Ruckeln und Ladezeit: Ursache finden und beheben
+
+**D Karten, Laden, Geschichte**
+- [ ] 24 Oberkategorien, Pflichtrollen im Deck
+- [ ] 25 Zweite, seltene Währung
+- [ ] 26 Gratiswabe alle 24 Stunden und kleine Geschenke
+- [ ] 27 Film: Königin flieht verletzt, legt mit letzter Kraft das eine Ei

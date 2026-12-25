@@ -47,5 +47,10 @@ Regen-Rauschen wird im Spiel erzeugt.
 |---|---|---|
 | `assets/fonts/fredoka-latin-500/700-normal.woff2` | Fredoka, The Fredoka Project Authors (github.com/hafontia/Fredoka-One), über @fontsource | SIL Open Font License 1.1 (`assets/fonts/OFL-Fredoka.txt`) |
 
+## Filmmusik (Fassung 24)
+| Datei | Quelle | Lizenz |
+|---|---|---|
+| `assets/musik/film1.mp3`, `assets/musik/film2.mp3` | "Titan" by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au. Bearbeitet: gekürzt, auf die Szenen geschnitten, überblendet, kleiner gerechnet | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Nennung auch im Spiel unter „Mehr“ |
+
 ## Entwicklungshilfen (nicht im Spiel enthalten)
 - Skills in `.claude/skills/`: [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), Stand `2edd54a`, Abhishek Barali und Mitwirkende, Apache-2.0, unverändert (`LICENSE` und `NOTICE` liegen bei).

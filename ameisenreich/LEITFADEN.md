@@ -64,31 +64,37 @@ Bei den Bienen liegt alles **in** der Zelle, nie obendrauf: Zellen haben Rand, W
 **Eier, Larven und Puppen gibt es nur bei der Königin und in gebauten Brutstätten.** In den Biomen der Kämpferinnen liegt nie Brut, auch nichts Kleines, Helles, das wie ein Ei aussieht. Das gilt für jedes Volk.
 
 ### Ablauf einer Runde ✔
-1. Die Königin startet in einer winzigen Kammer, sie ist zugleich die erste Brutstätte.
+1. **Start nur mit der Königin ✔ (25.12. abends):** Sie ist verletzt und erschöpft von der Flucht und legt mit letzter Kraft **ein einziges** Ei: eine Arbeiterin. Dazu ein kleiner Rest Futter, er reicht für die erste Sammlerin. Erst wenn die geschlüpft ist, kommt Futter herein. Klein anfangen, stärker werden. Die Kammer der Königin **ist** die erste Brutstätte ✔, man muss zum Brüten keine bauen. Weitere Brutstätten sind zusätzlich: mehrere Tiere gleichzeitig brüten und Arten, die länger brauchen ✔.
 2. Arbeiterinnen tragen Futter zu ihr. Ohne Futter kein Ei. Dann Ei, Larve, Puppe, Tier.
 3. **Graben:** Schaufel antippen, das Raster wird in der Erde sichtbar, Blöcke markieren. Arbeiterinnen laufen hin und räumen Block für Block.
-4. **Bauen, genauso im Raster:** Erst muss die Fläche frei von Erde sein, dann Hammer antippen, Revier wählen, auf freie Blöcke ziehen. Kostet Futter. Die nötigen Ameisen laufen sichtbar hin und arbeiten.
+4. **Bauen, genauso im Raster:** Erst muss die Fläche frei von Erde sein, dann Hammer antippen, Revier wählen, auf freie Blöcke ziehen. Kostet Futter. **Echter Bauablauf ✔ (25.12. abends):** Arbeiterinnen gehen zum Futterlager, nehmen einen Klumpen (stärkere Arten mehrere, maßvoll), tragen ihn zur Baustelle, bauen sichtbar, gehen zurück und holen mehr, bis alles fertig ist. Man sieht den Raum Stück für Stück wachsen. Sie arbeiten **gemeinsam** an einer Stelle; sind es viele, teilen sie sich auf Bauen, Brutpflege und Graben auf. Das Prinzip holen, tragen, arbeiten, zurück gilt für alles.
 5. Königin oder Revier antippen, um Tiere zu brüten. Alles Gebaute ist antippbar und zeigt seine Funktionen.
-6. Gegner greifen das Nest an und laufen durch die Gänge zur Königin, **sie greifen aber auch die Brut an ✔ (25.12.)**: Jeder zweite Eindringling sucht zuerst Eier, Larven und Puppen (Anteil ○). Stirbt die Königin, ist die Runde verloren; verlorene Brut kostet Nachwuchs. Wie der Spieler gräbt, ist deshalb seine Verteidigung.
+6. **Angriffe mit sichtbarem Verlauf ✔ (25.12. abends, ersetzt „jeder zweite sucht zuerst die Brut“):** Fremde Insekten haben draußen eigene kleine Nester (einfacher als unseres, sie laufen von selbst). Von dort macht sich ein Trupp auf den Weg, zieht sichtbar über die Wiese, findet unser Nest, geht durch den Eingang und durch die Gänge. **Schon auf der Wiese kann man ihn aufhalten.** Ziele der Reihe nach: Futter, Brut, Chitin, Königin; ist die Königin viel näher, gleich sie. Endziel bleibt immer die Königin, stirbt sie, ist die Runde verloren. **Abstände zufällig ✔:** mal oft, mal selten, insgesamt häufiger als bisher; die Anzahl wächst mit dem Level. Wie der Spieler gräbt, ist seine Verteidigung.
 
 Brutstätte: bei der Königin erweitern oder getrennt bauen. Aussehen: **Lehmwiegen ✔ (25.12.)**, jedes Tier liegt in seiner eigenen Mulde (Bild 3 in `vorlagen/nest_neu/1_Brutstaette.jpg`), im Spiel seit 25.12.
 
 **Wer macht was** ✔
-- Jede Art macht nur ihre eigenen Aufgaben. Eine Kriegerin sammelt nie.
+- Jede Art macht nur ihre eigenen Aufgaben. Eine Kriegerin sammelt nie, **eine Arbeiterin auch nicht ✔ (25.12. abends)**.
+- **Oberkategorien für alle Karten ✔ (25.12. abends):** Arbeiterin, Sammlerin, Kriegerin, Verteidigerin, Späherin, Entdeckerin (Einteilung im Einzelnen ○). Jedes Deck muss die wichtigsten enthalten, so wie ein echtes Nest sie braucht (welche Pflicht sind ○).
+- **Jede Tätigkeit hat eine sichtbare Animation ✔**, auch der Umzug der Königin.
+- **Verletzungen sieht man ✔ (25.12. abends):** Im Kampf verlieren Tiere Fühler oder Beine. Je schwerer verletzt, desto deutlicher sichtbar und desto langsamer.
 - Sammlerinnen und Arbeiterinnen sind immer in Bewegung. Ohne Aufgabe warten Arbeiterinnen bei der Königin.
 - Alles, was getragen wird, sieht man beim Tragen und danach als Stapel im Nest.
 
 **Tempo und Einstieg** ✔
-- Ameisen nicht zu schnell, Futterquellen weit genug weg. Man darf nicht durchrennen können. **Laufen, Graben und Bauen langsamer ✔ (25.12.)**, genaue Werte ○: `TEMPO` .65 bremst das ganze Spiel gleichmäßig, dazu `REV.home` 1.6, `RWORK` und `BAU.zeit` 9.
+- Ameisen nicht zu schnell, Futterquellen weit genug weg. Man darf nicht durchrennen können. **Laufen, Graben und Bauen langsamer ✔ (25.12.)**, **Graben inzwischen wieder ein wenig schneller ✔ (25.12. abends)**, genaue Werte ○: `TEMPO` .65 bremst das ganze Spiel gleichmäßig, dazu `REV.home` 1.6, `RWORK` und `BAU.zeit` 9.
 - **Kamera ✔ (25.12.):** Start nah bei der Königin, je größer das Nest, desto weiter zoomt sie heraus. Wer selbst zoomt oder schiebt, behält seine Ansicht, bis das Nest weiter wächst.
 - **Funde in der Erde sind versteckt ✔ (25.12.):** Man sieht sie erst, wenn der Block weg ist.
-- Der Anfang ist leicht und wird Schritt für Schritt erklärt. Danach wird es spürbar schwerer, nichts wird geschenkt.
+- **Eine Anleitung statt vieler ✔ (25.12. abends):** Die Anleitungen der ersten drei Level kommen kompakt in **ein** erstes Level, samt Karten und Laden. Danach nur noch ein kurzer Hinweis, wenn etwas Neues freigeschaltet wird. Jedes weitere Level ist ein richtiges Level mit Herausforderung und Aufgaben.
+- Der Anfang ist leicht und wird erklärt. Danach wird es spürbar schwerer, nichts wird geschenkt.
 - Neues wird nach und nach freigeschaltet, auch Rohstoffe. Nie alles auf einmal zeigen.
 
 **Bedienung** ✔
 - Handy im Querformat, wenige Zeichen statt vieler Knöpfe.
 - Alles passiert in der Spielwelt selbst, nicht in Listen.
 - **Texte verschwinden von selbst ✔ (25.12.):** höchstens zwei Meldungen, keine doppelt, beim Ansichtswechsel weg. Jeder Schritt der Anleitung lässt sich schließen und springt weiter, wenn man schon weiter ist. Kein Feld verdeckt die Stelle, an der man baut.
+- **Nichts ploppt mehr ins Bild ✔ (25.12. abends):** Kommentare und Sprüche dürfen die Sicht nicht versperren (Form ○). **Keine Namen im Nest:** „Königin“ und andere Namen erscheinen erst beim Antippen. Die Anleitung klappt zu einem kleinen Knopf („Tipp“) zusammen und lässt sich jederzeit wieder öffnen.
+- **Immer flüssig ✔:** kein Hängen, kein langes Laden, kein Ruckeln.
 
 ### Steuerung
 Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einfach ✔. Form dafür ○: **Königinnenduft**, drei Dufttropfen auf Futter, Graben, Brut und Schutz verteilen. Finger halten ruft Hilfe an diese Stelle ○. Jede Art folgt nur Düften, die zu ihren Aufgaben passen. **Im Spiel seit Fassung 21** (ab Level 5 der Geschichte ○, im Duell immer): Königin antippen, „Schwerpunkt“, einen der vier Düfte antippen. Ein Tropfen ist normal, jeder weitere +8 %, keiner −8 % (Schutz beginnt ohne Tropfen bei normal) ○. Arten mit „Beides“ teilen sich nach dem stärkeren Duft auf. Das Hilferufen mit dem Finger ist nicht gebaut ○. Regeln: `04eg-duft.js`, Test: `tools/duft-test.mjs`.
@@ -101,7 +107,7 @@ Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einf
 - Bedienung nach **Aufteilung A** ✔: Knöpfe links und rechts bei den Daumen, Mitte frei, nur die gerade nötigen Werkzeuge, aktiv ist gelb.
 
 ### Reviere und Platz ✔
-Nur Kämpferinnen haben ein Revier, ohne Revier kein Tier dieser Art. Wie viele hineinpassen, richtet sich nach ihrer Größe. Das Revier verändert sich farblich **und** im Material und vermischt sich mit der Erde.
+**Alles Gebaute hat ein Revier mit eigenem Aussehen ✔ (25.12. abends):** auch die Kammer der Königin (nicht mehr rosa leuchtend, sondern als Brutstätte), Brutstätte und Futterlager. Tiere mit eigenem Revier sind nur Kämpferinnen, ohne Revier kein Tier dieser Art. **Ein einziger Block reicht für das erste Tier**, nur große Arten brauchen mehr. Kämpferreviere dürfen nah an der Königin liegen. Zwischen zwei Revieren bleibt immer ein Block Abstand, nur Reviere gekreuzter Tiere dürfen ineinanderfließen ✔. Wie viele hineinpassen, richtet sich nach ihrer Größe. Das Revier verändert sich farblich **und** im Material und vermischt sich mit der Erde.
 | Größe | Tiere je Block |
 |---|---|
 | klein | 4 |
@@ -121,7 +127,7 @@ Aufbau eines Reviers (von mir aus seinen Aussagen zusammengefasst ○, einzeln F
 
 - Nest bleibt Nest: nie Himmel, Horizont oder ganze Landschaft.
 - Die Mitte ist schlicht: Gang, Königin, Brut, Vorrat, Trägerinnen.
-- **Reviere verschmelzen weich ineinander und mit der Erde** ✔, keine harte Kante.
+- **Reviere verschmelzen weich mit der Erde** ✔, keine harte Kante. Ineinander nur bei gekreuzten Tieren ✔ (25.12. abends), sonst ein Block Abstand.
 - Nichts zeichnen, was wie ein sechster Rohstoff aussieht (Pollen, Töpfe, goldene Tropfen).
 - **Dezent bleiben, kein Schnickschnack** ✔. Meine Umsetzung ○: keine dicken schwarzen Linien in der Wand, wenig Kontrast. Die Tiere stehen im Vordergrund, nicht die Wand. Lieber eine Pflanze als drei.
 - **So sehen Übergang und Ruhe aus** ✔ (Zeichenweise `tools/entwurf-v16/ruhig.js`, gezeigt am 24.12., bestätigt ✔: auch die vier zuerst bestätigten Räume bekommen dieselben weichen Übergänge und den schmalen Erdrand): Zwei Räume mischen sich auf gut einem Block Breite, unregelmäßig statt als Linie. Der Baustoff läuft schwach in die Erde aus. Kein farbiger Leuchtrand, ein schmaler Erdrand reicht. Der Boden läuft an Stufen flach aus. Je Raum: Nestzeichen, eine Pflanze, ein Ding in der Ecke gegenüber. Eine Mutation zeigt sich an wenigen Stellen.
@@ -211,6 +217,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 **Laden**
 - **Komplett neu ausarbeiten ✔ (25.12.):** stark auf Vermarktung ausgelegt, viel mit Farben spielen, Gestaltung darf übertreiben, alles soll hochwertiger aussehen und heißen. Kaufen darf stärker machen („pay2win“) ✔. Nektar nicht ständig verschenken ✔. Von mir gesetzt ○: Chancen und Preise bleiben immer ehrlich sichtbar, keine falschen Rabatte oder Uhren. **Alles bestätigt ✔ (25.12.)**, Bilder in `vorlagen/laden/`: Name Schatzkammer, vier Bereiche (Schaufenster, Edelwaben, Wunschkarten, Nektar), Bernstein-, Gold-, Rubin-, Kronen-, Ewige Wabe, Reichspass 9,99 €, Gründerschatz 4,99 €, Wunschkarte 55 / 1500 / 6000 Nektar (selten / episch / legendär), nur schon entdeckte Karten, nie gezähmte Tiere.
 - Eigenes Fenster nur für den Laden ✔. 5 Wabenpakete ✔ mit 3, 10, 30, 80, 200 Karten für 60, 180, 480, 1120, 2400 Nektar ○. Dieselbe Karte kann mehrfach kommen ✔.
+- **Zweite Währung ✔ (25.12. abends):** deutlich seltener als Nektar, fast nur durch Kaufen, wenige Errungenschaften, den Reichspass und später Werbevideos. Name und Aussehen ○. **Kleine Geschenke ✔:** etwa alle 24 Stunden eine Gratiswabe, bewusst nur kleine Anreize, nichts, was süchtig machen soll.
 - Nektar gibt es nicht nebenbei: erst wenn **alle** Tagesaufgaben erledigt sind, bei einem neuen Rang oder als Kauf ✔.
 
 **Duell**
@@ -223,6 +230,8 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 Echtes Vorbild mit Quelle in `NATUR.md` · klarer Auslöser · ohne Text sichtbar · ändert, was der Spieler tut · gibt es kein zweites Mal. Nie nur eine höhere Zahl ✔.
 
 ### Zeichenstil ✔
+**Alles auf dem Niveau der Blender-Ameisen ✔ (25.12. abends):** Erde (jetzt „matschig und knetig“), Wiese, Futter, Bäume, Büsche, Äste, Duftspur und Landschaft kommen aus Blender und passen in Licht, Größe und Stil zu den Tieren. **Symbole neu ✔:** aus den Ameisen des Spiels gebaut, sie zeigen, was sie bedeuten (Tote: toter Ameisenkopf, Kampf: zwei Ameisen mit VS). Das alte Futter ist abgelehnt. Skizzen zuerst.
+
 Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farbe **und** Symbol: ● gewöhnlich, ◆ selten, ▲ episch, ★ legendär.
 
 **Bedienfelder, Knöpfe und Fenster ✔ (25.12.):** Das jetzige Aussehen „sieht zu sehr nach KI aus“ und wird überall ersetzt, also bei allen Knöpfen, Feldern und aufgehenden Fenstern. Neues Aussehen ○: Skizzen gezeigt (25.12., `vorlagen/bedienfelder/`): A Holz, Rinde und Harz (empfohlen), B gebrannter Lehm, C Bernstein in Chitin. **Entschieden ✔ (25.12.): eine Kombination aus allen dreien** als ein passendes Design; **Skizze D bestätigt ✔ (25.12., `D_kombi_*.jpg`)**, gilt für alle Knöpfe, Felder und Fenster. Aufgaben der Materialien ✔: Rinde = Rahmen und obere Leiste, Lehm = Zierband, zweite Knöpfe und Auswahlkarten, helles Holz = Lesefläche, Chitin = Titel, Anzeigen und Fassungen, Bernstein = wichtigster Knopf und alles, was an oder gewählt ist. Aufteilung und Symbole bleiben wie bestätigt. **Im Spiel seit Fassung 22.**
@@ -500,7 +509,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. | **Film, ehrlicher Stand (Nutzer fragte nach):** läuft fehlerfrei, etwa 7 von 10. Offen: Königinnen in der Teamwahl größer und mächtiger (✔ gewünscht), Schlacht ohne Haufen und mit verschiedenen Haltungen, Blitz und Riss im Herz ausarbeiten, richtige Filmmusik (kostenlose Lizenz), Aussehen der Königinnen im Film: neue Modelle ✔ (25.12., siehe unten), Bienen und Spinnen noch gesperrt. Reihenfolge ○: nach Design und Splitterraub | Film |
 | 25.12. | **Fassung 22:** Design D auf allen Seiten und Fenstern eingebaut, Splitterraub als zweite Duellart | Bedienung, Duell |
 | 25.12. | **Fassung 23:** neue Königinnen Karmina, Lavinia, Nyxara in Film und Teamwahl, 330 Sprüche, Sprechblase im Nest, im Duell und am Levelende | Film, Charakter |
-| 25.12. | **Skizzen Schlacht, Blitz, Riss im Herz gezeigt** (`vorlagen/film_szenen/`, Code `tools/geschichte/film-szenen.js`), **so in den Film einbauen ✔ (25.12.)**. Filmmusik: **„Titan“ von Scott Buckley ✔ (25.12.)**, CC BY 4.0, Nennung in `CREDITS.md` | Film |
+| 25.12. | **Skizzen Schlacht, Blitz, Riss im Herz gezeigt** (`vorlagen/film_szenen/`, Code `tools/geschichte/film-szenen.js`), **so in den Film einbauen ✔ (25.12.)**. Filmmusik: **„Titan“ von Scott Buckley ✔ (25.12.)**, CC BY 4.0, Nennung in `CREDITS.md`. **Gebaut (Fassung 24):** Schlacht mit Bilderreihen aus Blender (`b_ameise`, `b_spinne`, `b_biene`: ducken, aufbäumen, zuschlagen), Blitz, Bruch des Herzens; Musik auf die Szenen geschnitten (`assets/musik`), der stärkste Schlag trifft den Zusammenprall, in der Teamwahl läuft eine Schleife. Nennung im Spiel unter „Mehr“ | Film |
 | 25.12. | **Alles braucht richtige Bewegung ✔ (Nutzer):** Insekten bekommen echte Animationen aus Blender (Laufen, Tragen, Graben, Kämpfen, Ruhen), auch Bedienfelder und alles andere, was sich bewegen sollte. Muster gezeigt (`vorlagen/bewegung/1_insekten.mp4`), **so einbauen ✔ (25.12.)**: Gelenkmodelle in `tools/natur3d/tiere.py` (Hüfte, Knie, Fuß, Kopf, Kiefer, Fühler, Hinterleib), Bewegungen Laufen 12 Bilder, Tragen 12, Graben 10, Ruhen und Putzen 16, Beißen 12, Sterben 10, Fliegen 6, Umriss im Stil des Spiels (`tierpack.py`). Muster: Waldameise, Soldatin, Spinne, Marienkäfer. Gilt danach für alle: Arten, Verteidigerinnen, Gezähmte, Kreuzungen, Mutationen, Gegner, Bosse, Königinnen, Brut **Gebaut:** Baukasten in `src/js/05i-tierwerk.js` (Blender-Teile `assets/gfx/teile.webp`, Gelenkkurven `src/js/05h-rig.js` aus `tools/natur3d/teile.py`). Jede Art, Stufe, Zucht und Mutation wird im Spiel eingefärbt, zusammengesetzt und in kleine Einzelbilder vorgezeichnet; die Zeichnungen der 5 Stufen bleiben und bewegen sich mit. Die Füße folgen dem wirklichen Weg. Speichergrenze 64 MB (kleine Geräte 36 MB). Wolfsspinne, Marienkäfer und Netzherrin sind fertige Blender-Bilderreihen. **Menüs und Fenster (gebaut, `07m-leben.js`):** Tiere, Königinnen und Bosse auf Karten bewegen sich (`tierL`, `koenL`, `bossL` statt stehender Bilder), angetippte Karten schnappen zu, Seiten und Fenster kommen mit Bewegung herein, Karten laufen zwischen Deck und Vorrat, Knöpfe federn. In der Lobby laufen Töchter in den Farben der Königin, Fackeln flackern. Wer am Gerät „Bewegung reduzieren“ einstellt, bekommt ruhige Bilder; schwache Geräte sparen von selbst. | Grafik, Bedienung |
 | 25.12. | **Bedienfeld im Spiel abgelehnt:** „da steht alles einfach so da“. Bedient wird über Symbole statt über Sätze und Wörter ✔. Neue Skizze gezeigt (`vorlagen/bewegung/2_bedienfeld.mp4`, `3_bedienfeld.jpg`, Quelle `tools/bedien-entwurf/`), **so einbauen ✔ (25.12.)**: ein Feld für alles, links Königin und Deck als lebende Bilder, rechts nur die Handlungen der Auswahl als Symbole. Ring = wie voll, Zahl = wie viele, Eimulden, Bausteine und Tropfen statt Sätzen, nur der Name des Gewählten bleibt als Wort. Info und Auflösen liegen auf langem Drücken ✔. **Eingebaut am 25.12.** (`src/js/07da-feld.js`): Langes Drücken zeigt bei jedem Symbol auch seinen Namen, das Zähmen-Feld, die Ziele und die Anleitung nutzen dieselben Symbole | Bedienung |
 | 25.12. | **Film: Ja zu den vier Punkten ✔** (Königinnen in der Teamwahl größer und mächtiger, Schlacht ohne Haufen, Blitz und Riss, Filmmusik), erst Skizzen. 3D-Königinnen: Ja am 25.12. **zurückgenommen**, siehe nächste Zeile. Danach den Nutzer fragen, was ihn an **Erde und Wiese** stört (gefallen ihm nicht), und nach seinen Wünschen verbessern; vorher nichts daran ändern | Film, Erde, Wiese |
@@ -510,3 +519,4 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 24.12. | Verteidigerinnen, 4 bis 10 Plätze, Duell mit 5 oder 10 Karten bestätigt, dazu eigenes Duell-Deck | Karten, Duell |
 
 **Nie wieder als Vorlage nehmen:** Reviere aus der Farbfüllung (`z_Reviere_1`, `z_Reviere_2`), die Biome in `1_Nest`, `2_Biome`, `3_Biome`, Landschaften mit Himmel (`x_Biome`), die sechs Bienennester (`W_Bienennest_Auswahl`) und die Bilder B1 bis B11.
+| 25.12. abends | **Großer Umbau (27 Punkte, Liste in `AUFTRAG.md`):** Welt, Futter und Symbole aus Blender · Start nur mit verletzter Königin · echte Bau-, Trage- und Angriffsabläufe · sichtbare Verletzungen · Kategorien der Karten · eine kompakte Anleitung · zweite Währung und Geschenke · lebendige Lobby mit Himmel, Wetter, Bäumen und Tieren · Duftspur als Richtung statt gerader Linie · keine Namen und aufploppenden Texte · immer flüssig | alles |

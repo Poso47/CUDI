@@ -16,10 +16,16 @@ for a in('tag','brand','schnee'): J['boden_'+a]=('boden',1500,'art=%s schatten=0
 J.update(herz=('herz',300,'schatten=0',0,86),larve=('larve',420,'',0,84),wurzel=('wurzel',900,'art=schnee',0,80),tanne=('tanne',300,'schatten=0',0,78),tanne_s=('tanne',300,'art=schnee schatten=0',0,78),kahl=('kahl',300,'art=brand schatten=0',0,80))
 J['krone']=('k_hornkrone',260,'schatten=0',0,84); J['stamm']=('baum',1280,'rahmen=0,1.3,4.4 hoch=640 schatten=0',0,76)
 J['netzherrin']=('k_netz',420,'neig=90 schatten=0 rahmen=-.3,0,4.6',8,84)   # Endgegnerin, gehört mit dunklem Umriss (wie tierpack.py) nach assets/gfx/netzherrin.webp
+# Kampf: jedes Bild mit eigener Haltung (Neigung, Höhe, vorderes und hinteres Greifbein): ducken, aufbäumen, zuschlagen, zurück
+K={}
+KA=[(13,.18,.20,.10),(19,.23,.46,.30),(27,.30,.72,.56),(29,.32,.80,.66),(17,.20,.16,.02),(8,.12,-.16,-.24),(7,.11,-.08,-.12),(10,.15,.06,.02)]
+J['b_ameise']=('k_ameise',460,'soldat=1 vorn=14 rahmen=-.1,1.4,5.2 hoch=356',8,76); K['b_ameise']=['auf=%g hub=%g nah=%g fern=%g'%k for k in KA]
+J['b_spinne']=('k_spinne',490,'soldat=1 vorn=18 rahmen=0,1.4,5.4 hoch=327',8,76); K['b_spinne']=['auf=%g hub=%g nah=%g fern=%g'%(a*.9,h,n,f) for a,h,n,f in KA]
+J['b_biene']=('k_biene',400,'soldat=1 flug=1 stich=1 vorn=10 rahmen=0,1.35,4.8 hoch=370 schatten=0',6,76); K['b_biene']=['auf=%g phase=%g'%(a,(i%3)/3+.05) for i,a in enumerate((12,18,25,28,20,12))]
 R=[]
 for n,(m,px,s,ph,g) in J.items():
     if nur and not re.search(nur,n): continue
-    for i in range(max(1,ph)): R.append((n,i,[P,D+'/modelle.py',m,f'{T}/{n}_{i}.png',str(px),*s.split(),'kerne=1','proben=%d'%(28 if px>500 else 20)]+(['phase=%.4f'%(i/ph)] if ph else [])))
+    for i in range(max(1,ph)): R.append((n,i,[P,D+'/modelle.py',m,f'{T}/{n}_{i}.png',str(px),*s.split(),'kerne=1','proben=%d'%(28 if px>500 else 20)]+(K[n][i].split() if n in K else ['phase=%.4f'%(i/ph)] if ph else [])))
 def lauf(r):
     e=subprocess.run(r[2],capture_output=True,text=True); ok=e.returncode==0 and os.path.exists(r[2][3]); print('ok' if ok else 'FEHLER '+(e.stderr+e.stdout)[-300:],r[0],r[1],flush=True)
 with ThreadPoolExecutor(3) as X: list(X.map(lauf,R))
