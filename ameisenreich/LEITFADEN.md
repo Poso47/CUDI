@@ -275,8 +275,8 @@ Zahlen (drei Minuten, fünf Wurzeln) ○. Freischaltung über die Geschichte vor
 ### 20 Arten
 | Platz | Ameise | Biene | Aufgaben | Seltenheit | Größe |
 |---|---|---|---|---|---|
-| 1 | Schwarze Wegameise | Westliche Honigbiene | sammeln, graben | ● | |
-| 2 | Gelbe Wiesenameise | Hosenbiene | graben, pflegen | ● | |
+| 1 | Schwarze Wegameise | Westliche Honigbiene | graben, bauen | ● | |
+| 2 | Gelbe Wiesenameise | Hosenbiene | sammeln | ● | |
 | 3 | Geisterameise | Nachtbiene | spähen, sammeln | ● | |
 | 4 | Argentinische Ameise | Erdhummel | sammeln | ● | |
 | 5 | Grüne Metallameise | Seidenbiene | sammeln, pflegen | ● | |
@@ -460,7 +460,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 **Zahlen im Spiel ○ (von mir gesetzt, beim Testen anpassbar):** 3 Futter je Block, 4 Plätze und 3 Eier je Brutblock, 40 Futter je Lagerblock, 24 % je Stufe, Chitin 6/12/20/32, kleinstes Revier 4/6/6/8 Blöcke, drei Wachposten je Art.
 **Seit v13 im Spiel:** die 50 eigenen Fähigkeiten (`ZKRAFT` in `01b-zahm.js`, Wirkung in `04i-kraft.js`, Test `tools/kraft-test.mjs`) und die Belohnung im Insektenbuch (15 Nektar je Familie ○, Goldrahmen).
 
-**Acht Ameisen-Fähigkeiten, im Spiel seit 25.12. ✔:** Schwarze Wegameise *Staffellauf* (die nächste Sammlerin übernimmt Weg und Last) · Geisterameise *Eierretterin* (trägt bedrohte Brut weg und später zurück) · Argentinische Ameise *Superkolonie* (ab drei Tieren kommen kämpfende Gastschwestern und gehen danach wieder) · Ernteameise *Ährenfeld* (bis drei nachwachsende Felder) · Blattschneiderameise *Pilzgarten* (gibt von selbst Futter) · Weberameise *Seidenhülle* (schützt bedrohte Brut) · Honigtopfameise *Lebender Topf* (füttert Larven, wenn das Lager leer ist) · Silberameise *Sonnenlauf* (holt regelmäßig Hitzebeute und ist dabei unangreifbar). Zahlen ○ in `src/js/04j-volk.js`.
+**Acht Ameisen-Fähigkeiten, im Spiel seit 25.12. ✔:** Gelbe Wiesenameise *Staffellauf* (die nächste Sammlerin übernimmt Weg und Last) · Geisterameise *Eierretterin* (trägt bedrohte Brut weg und später zurück) · Argentinische Ameise *Superkolonie* (ab drei Tieren kommen kämpfende Gastschwestern und gehen danach wieder) · Ernteameise *Ährenfeld* (bis drei nachwachsende Felder) · Blattschneiderameise *Pilzgarten* (gibt von selbst Futter) · Weberameise *Seidenhülle* (schützt bedrohte Brut) · Honigtopfameise *Lebender Topf* (füttert Larven, wenn das Lager leer ist) · Silberameise *Sonnenlauf* (holt regelmäßig Hitzebeute und ist dabei unangreifbar). Zahlen ○ in `src/js/04j-volk.js`.
 
 **Schatzkammer, im Spiel seit 25.12. ✔:** Schaufenster, Edelwaben, Wunschkarten, Nektar und Öffnen in drei Schritten nach `vorlagen/laden`. Alles für Euro steht als „Noch nicht kaufbar“ da, es gibt kein Bezahlsystem.
 
@@ -527,4 +527,4 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. nachts | **Fassung 24:** neuer Film (Schlacht, Blitz, Riss, Musik „Titan“), schnelleres Laden, Meldungen in der Leiste, Anleitung als „Tipp“, keine Namen und kein Rosa im Nest, Graben schneller. Alle Tests grün. Testspieler in Level 6: 5 von 14 (vorher 2 von 12) | Spiel |
 | 26.12. | **Harmonie ✔ (Nutzer: „das sieht alles nur so dahingelegt aus“).** Jedes Ding gehört in seine Umgebung: gleiche Blickrichtung, gleiches Licht, Schatten zur selben Seite, Gras und Krümel wachsen oder liegen davor, Farbe vom Boden färbt ab, Dinge stehen in sinnvollen Gruppen (Pilz am Ast, Beere am Strauch). Im Nest steckt alles in Wand oder Boden. Gilt für Nest, Wiese, Lobby. Neue Skizzen Nest, Wiese, Lobby gezeigt (`vorlagen/welt/harmonie_1..3`) ○ | Aussehen |
 | 26.12. | **Symbole zeigen die Ausführung ✔ (Nutzer: „müssen besser zur Ausführung passen“).** Man sieht die Handlung, die der Knopf auslöst. Die Köpfe-Symbole vom 25.12. sind abgelehnt. Grundlage ist A „Das Ding selbst“ ✔ (Nutzer 26.12.), aber schöner und nicht KI-haft: flache Farben, ein harter Schatten, lebendige Tuschelinie, keine Glanzpunkte und Verläufe. Neue Zeichnung ○ | Bedienung |
-| 26.12. | **Schwarze Wegameise ist reine Arbeiterin (graben, bauen), erste Sammlerin ist die Gelbe Wiesenameise, von Anfang an dabei ✔** | Karten, Ablauf |
+| 26.12. | **Schwarze Wegameise ist reine Arbeiterin (graben, bauen), erste Sammlerin ist die Gelbe Wiesenameise, von Anfang an dabei ✔. Im Spiel.** Die Fähigkeiten sind mitgewandert ○: Staffellauf gehört jetzt der Sammlerin, Wurzelläuse der Arbeiterin. Jedes Deck enthält immer eine Arbeiterin und eine Sammlerin | Karten, Ablauf |

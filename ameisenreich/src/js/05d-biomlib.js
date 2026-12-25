@@ -1395,8 +1395,8 @@ N('g3','Regenbogen-Hirschkäfer',2,'weißes Holz|bunter Panzer','ein Regenbogenp
 N('kristall','Kristallzange (Kreuzung)',2,'Kristalle im Stein|Kristallzange','erste Kristallbögen|Zange wächst','Zange formt sich|Kristallschultern','Zange wächst hoch|Kristallrücken','Zange schließt sich|Kristallpanzer');
 N('geweih','Geweihameise (Kreuzung)',2,'Jahresringe|Geweih','Geweih sprießt|Geweih wächst','Äste verzweigen sich|Schulterdornen','Geweih treibt aus|Blätter am Geweih','Geweihbaum blüht|lebender Baum');
 N('maske','Maskenpanzer (Kreuzung)',2,'Augensteine|Augenmuster','zwei Augen|Kopfdornen','Augen erwachen|rote Dornen','Gesicht aus Stein|Federkranz','Maske lebt|Federkrone');
-N('lasius','Schwarze Wegameise',0,'sammelt und gräbt|schwarzer Panzer','lernt|Kiefer wachsen','wird stärker|zwei Ringe','erfahren|Dornen','Meisterin|breiter Kopf');
-N('flavus','Gelbe Wiesenameise',0,'gräbt und pflegt|gelber Leib','lernt|Grabkiefer','wird stärker|Grabdornen','erfahren|Rückenschild','Meisterin|goldene Grabmeisterin');
+N('lasius','Schwarze Wegameise',0,'gräbt und baut|schwarzer Panzer','lernt|Kiefer wachsen','wird stärker|zwei Ringe','erfahren|Dornen','Meisterin|breiter Kopf');
+N('flavus','Gelbe Wiesenameise',0,'sammelt Futter|gelber Leib','lernt|Tragkiefer','wird stärker|Dornen','erfahren|Rückenschild','Meisterin|goldene Sammlerin');
 N('tapino','Geisterameise',0,'fast durchsichtig|heller Leib','lernt|feine Ringe','wird stärker|dunkler Kopf','erfahren|erste Schleier','Meisterin|Geisterschleier');
 N('lino','Argentinische Ameise',0,'viele Schwestern|schlanker Leib','lernt|zwei Ringe','wird stärker|Kiefer wachsen','erfahren|Dornen','Meisterin|Rückenschild');
 N('rhyti','Grüne Metallameise',0,'schillernd|grüner Glanz','lernt|helle Ringe','wird stärker|Dornen','erfahren|blauer Schild','Meisterin|Metallpanzer');

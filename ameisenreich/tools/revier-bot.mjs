@@ -10,7 +10,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
   out.push({...j, ...await p.evaluate(({st,l,seed,wache,tier}) => {
     const mem = {}, LOG = []; store.set = (k,v) => { mem[k] = v; }; store.get = k => mem[k] ?? null; speed = 0;
     for (const k of ['lasius','flavus','rufa','campo']) cards.c[k] = 1; cards.won = l; cards.rang = 1+KAP.filter(k => k.bis < l).length; if (cards.rang > 2){ cards.c.pogono = cards.c.cata = 1; } for (const k in cards.c) cards.c[k] = 1+Math.floor(Math.max(0,l-3)*.28);   // Karten, die ein Spieler bis hier im Mittel doppelt hat
-    const deck = STORY[l].deck || (l > 12 ? ['lasius','flavus','rufa','campo','cata'] : l > 5 ? ['lasius','flavus','rufa','campo'] : ['lasius','rufa',l === 3 ? 'flavus' : 'campo']);
+    const deck = STORY[l].deck || (l > 12 ? ['lasius','flavus','rufa','campo','cata'] : l > 5 ? ['lasius','flavus','rufa','campo'] : ['lasius','flavus','rufa','campo']);
     if (l > 30){ cards.vl = l; for (const k of ['solen','odonto','dorylus']){ cards.c[k] = cards.c.pogono; deck.push(k); } if (l > 36){ cards.c.eciton = 3; deck.push('eciton'); } }   // Level 32 bis 50: 8 bis 9 Karten
     if (tier) for (const k of tier.split(',')){ cards.c[k] = 1; deck.splice(deck.indexOf('cata') >= 0 ? deck.indexOf('cata') : deck.length,1,k); }   // TIER=w0,z0: gezähmte Arten mitnehmen
     if (wache && !STORY[l].deck) for (const k of ['tetra','crema','mega','explo','dino']) if (deck.length < rvn()){ cards.c[k] = 1; deck.push(k); }
@@ -30,20 +30,18 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
       if (best < 0) break; P.push(best); } };
     const bauen = () => { for (const z in PL) for (const i of PL[z]) if (N.t[i] === 0){ if (!N.rv[i]) revBau(c,i,z,true); } else if (!N.mk[i]) revMark(c,i,1); };
     if (F.length && deck.includes('campo')) setTask(c,'campo',[8,9,11,15,17,18,19,21,23,25,26,28,30].includes(l) ? 'kampf' : 'wache');
-    if (l > 2 && deck.includes('flavus')) path.sam = 1;
     let nextT = 0;
     while (!G.over && G.t < 1700){
       AR.step(30);
       if (G.t < nextT) continue; nextT = G.t+4;
-      const lagerN = (l < 1 ? 0 : 4)+(l > 2 ? 4 : 0)+(l > 12 ? 4 : 0)+(STORY[l].goals.some(g => g.k === 'stock') ? 8 : 0), pop = wVoll(c), sam = rvPop(c,'lasius');
+      const lagerN = (l < 1 ? 0 : 4)+(l > 2 ? 4 : 0)+(l > 12 ? 4 : 0)+(STORY[l].goals.some(g => g.k === 'stock') ? 8 : 0), pop = wVoll(c), sam = rvPop(c,'flavus');
       grow('brut', 4); if (l >= 1 && c.st.born >= 2) grow('lager', Math.min(lagerN, revStore(c)*.75 < c.food ? 99 : 4)); if (pop > wCap(c)-3 && c.food > 30) grow('brut', Math.min(l > 5 ? 14 : 10, (PL.brut||[]).length+1));
       if (c.st.born >= (l > 1 ? 2 : 0)) use.filter(isR).forEach((sp,k) => { const n0 = NATUR[sp].min; if (k && !rvReady(c,use.filter(isR)[k-1])) return; if (rvReady(c,sp) && rvPop(c,sp) >= rvCap(c,sp)-1 && zPlan(c,sp) < (l > 5 ? 12 : 9)) grow(sp,(PL[sp]||[]).length+1); else grow(sp,n0); });
       if (path.goal && !path.dug && (l < 3 || sam >= 6)){ path.dug = 1; for (const i of [...path,path.goal+1,path.goal+NW,path.goal+NW+1]) if (N.t[i]) revMark(c,i,1); }
       if (path.pit && path.dug && qDeep(c) >= 9 && !N.mk.some(m => m === 1)){ const B = gbZ(c), n = STORY[l].flut.v+(STORY[l].flut.plus||0)*B.fl+3; if (path.pit.filter(i => N.t[i] === 0).length < n){ const i = path.pit.find(i => N.t[i] && nb4(i).some(j => N.t[j] === 0)); if (i !== undefined) revMark(c,i,1); } }
       bauen();
-      use.forEach((sp,i) => { let an; if (isW(sp)) an = sam >= 12 && F.reduce((s,k) => s+rvPop(c,k),0) >= 4; else if (isR(sp)) an = rvReady(c,sp) && sam >= (l > 5 ? 8 : 5); else if (sp === 'flavus') an = rvPop(c,sp) < (l > 5 ? 5 : 4) && sam >= 3; else if (sp === 'cata') an = !STORY[l].heat ? sam >= 14 && rvPop(c,sp) < 5 : sam >= 6; else an = sam < (F.some(k => rvReady(c,k) && rvPop(c,k) < rvCap(c,k)) ? 14+l*.4 : 99);
+      use.forEach((sp,i) => { let an; if (isW(sp)) an = sam >= 12 && F.reduce((s,k) => s+rvPop(c,k),0) >= 4; else if (isR(sp)) an = rvReady(c,sp) && sam >= (l > 5 ? 8 : 5); else if (sp === 'lasius') an = rvPop(c,sp) < (l > 5 ? 7 : 5) && sam >= 4; else if (sp === 'cata') an = !STORY[l].heat ? sam >= 14 && rvPop(c,sp) < 5 : sam >= 6; else an = sam < (F.some(k => rvReady(c,k) && rvPop(c,k) < rvCap(c,k)) ? 14+l*.4 : 99);
         R.auto[sp] = !!an; if (!an) R.q = R.q.filter(x => x !== sp); });
-      if (path.sam && rvPop(c,'flavus') >= 2 && R.task.lasius !== 'sammeln') setTask(c,'lasius','sammeln');
       if (STORY[l].goals.some(g => g.k === 'stock') && R.waveOk >= 3) for (const k of R.deck){ R.auto[k] = rvPop(c,k) < 6; if (!R.auto[k]) R.q = R.q.filter(x => x !== k); }
       if (l >= 3) for (const sp of [...F,...use]) if (Object.keys(R.ups).length < 1) aufwerten(c,sp);
       if (path.goal && qDeep(c) < 9 && !R.inv.length) moveQueen(c,path.goal%NW,(path.goal/NW)|0);
