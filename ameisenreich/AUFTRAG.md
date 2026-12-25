@@ -224,3 +224,6 @@ Wunsch: Fähigkeiten schaltet das Aufsteigen des ganzen Volkes frei; einzelne Ka
 
 ## 25.12. Rückmeldung vom Testen
 Tempo von Laufen, Graben und Bauen deutlich senken, ohne die Schwierigkeit zu ändern. Kamera startet nah bei der Königin und zoomt mit dem Nest heraus, Funde bleiben versteckt. Texte gehen weg und verdecken nichts. Brutstätte und Eingang (innen und oben passend) zuerst als Skizzen.
+
+## 25.12. Schatzkammer, Lehmwiegen, acht Fähigkeiten, Feinde an der Brut (gebaut)
+**Auftrag:** Bestätigte Skizzen einbauen, Feinde greifen auch die Brut an. Danach Skizzen: Hügel je Biom, sieben deutlich verschiedene Königinnen mit Fähigkeiten nach Seltenheit, drei hochwertige Lobbybilder nach demselben Grundsatz.

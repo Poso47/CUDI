@@ -172,7 +172,7 @@ function zSchatten(sp){ if (ZS[sp]) return ZS[sp]; let q = null; const s = isZ(s
 function zPuppe(x,X,Y,s,l){   // im Kokon ist nur der Schatten zu sehen
   oval(x,X,Y,s*1.7,s*1.2,0,'rgba(255,220,130,.3)'); x.lineWidth = Math.max(1,s*.12); oval(x,X,Y,s*1.35,s*.86,-.06,'#e9c98e','#3d1a0e'); x.globalAlpha = .5; x.drawImage(zSchatten(l.sp),X-s*.85,Y-s*.85,s*1.7,s*1.7); x.globalAlpha = 1; }
 function zNest(c,L){   // Larven liegen in der Brutstätte, ohne Brutstätte bei der Königin
-  if (!lAn() || !cards.lar.length) return; const {ts} = L, l = zTiles(c,BRUT).filter(i => c.nest.t[i+NW] !== 0).concat(queenTiles(c)[2]);
+  if (!lAn() || !cards.lar.length) return; const {ts} = L, B = zTiles(c,BRUT), leer = i => c.rev.brood.filter(b => !b.home && !b.car && b.i === i).length, l = B.slice().sort((x,y) => leer(x)-leer(y) || y-x).concat(queenTiles(c)[2]);
   cards.lar.forEach((v,k) => { const a = tileC(L,l[Math.min(k,l.length-1)]), n = LT.futter[v.r], x = a.x+(l.length < 3 ? (k-1)*ts*.35 : 0), y = a.y+ts*.2; if (v.f >= n) zPuppe(ctx,x,y,ts*.27,v); else { zLarve(ctx,x,y,ts*.26,v.r); bar(x,y-ts*.52,ts*.6,v.f/n,'#8fd36a'); } });
 }
 function zZeichnen(b,tt){

@@ -18,6 +18,7 @@ description: >
 6. **Jedes Bild selbst ansehen** und ausbessern, bevor der Nutzer es sieht.
 7. **Ehrlich bewerten**, aus Sicht des Spielers. Unter 9,5 von 10 weiterarbeiten. Nicht einfach zustimmen.
 8. **Mitdenken heißt fragen.** Fehlt etwas aus dem Auftrag, gleich miterledigen. Eine eigene Idee nie einbauen, sondern in Abschnitt 7 des Leitfadens eintragen und im Bericht fragen.
+   **Immer gleich das Beste geben (Regel vom 25.12.).** Mehrere Möglichkeiten zuerst selbst vergleichen und die beste liefern, nie eine schwächere mit dem Hinweis, es ginge noch besser. Wünscht der Nutzer eine Auswahl, ist jede davon auf bestem Stand und eine Empfehlung dabei.
 9. **Leitfaden sofort nachführen.** Jede Entscheidung, jede Ablehnung und jedes neue „so soll es sein“ kommt in `LEITFADEN.md`, **bevor** weitergearbeitet wird, und gilt rückwirkend auch für die Ameisen. Vor jedem Bau prüfen, ob die Vorlage der letzte Stand ist (Abschnitt 8).
 10. **Sichern** (Plan, Quellen, Commit, Push), dann kurz auf Deutsch berichten, Ergebnis zuerst, eine klare Frage am Ende.
 

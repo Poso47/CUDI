@@ -439,7 +439,7 @@ function render(){
   }
   for (const b of g.bugs) if (inView(b.x,b.y) && (!fogOn || seen(b.x,b.y))) b.z ? zZeichnen(b,tt) : drawBug(b, tt);
   for (const n of g.nests) if (inView(n.x,n.y) && (!fogOn || seen(n.x,n.y))) drawInsLabel(n);
-  wOben(); zOben(tt); kOben(tt); fxDraw(1);
+  wOben(); zOben(tt); kOben(tt); vOben(tt); fxDraw(1);
   for (const c of g.colonies){
     if (!c.rally || !c.alive) continue;
     if (fogOn && !c.isPlayer) continue;

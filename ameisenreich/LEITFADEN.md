@@ -69,9 +69,9 @@ Bei den Bienen liegt alles **in** der Zelle, nie obendrauf: Zellen haben Rand, W
 3. **Graben:** Schaufel antippen, das Raster wird in der Erde sichtbar, Blöcke markieren. Arbeiterinnen laufen hin und räumen Block für Block.
 4. **Bauen, genauso im Raster:** Erst muss die Fläche frei von Erde sein, dann Hammer antippen, Revier wählen, auf freie Blöcke ziehen. Kostet Futter. Die nötigen Ameisen laufen sichtbar hin und arbeiten.
 5. Königin oder Revier antippen, um Tiere zu brüten. Alles Gebaute ist antippbar und zeigt seine Funktionen.
-6. Gegner greifen das Nest an und laufen durch die Gänge zur Königin. Stirbt sie, ist die Runde verloren. Wie der Spieler gräbt, ist deshalb seine Verteidigung.
+6. Gegner greifen das Nest an und laufen durch die Gänge zur Königin, **sie greifen aber auch die Brut an ✔ (25.12.)**: Jeder zweite Eindringling sucht zuerst Eier, Larven und Puppen (Anteil ○). Stirbt die Königin, ist die Runde verloren; verlorene Brut kostet Nachwuchs. Wie der Spieler gräbt, ist deshalb seine Verteidigung.
 
-Brutstätte: bei der Königin erweitern oder getrennt bauen. Sie bekommt ein eigenes Aussehen ✔ (25.12.), welches ○ (`vorlagen/nest_neu/1_Brutstaette.jpg`).
+Brutstätte: bei der Königin erweitern oder getrennt bauen. Aussehen: **Lehmwiegen ✔ (25.12.)**, jedes Tier liegt in seiner eigenen Mulde (Bild 3 in `vorlagen/nest_neu/1_Brutstaette.jpg`), im Spiel seit 25.12.
 
 **Wer macht was** ✔
 - Jede Art macht nur ihre eigenen Aufgaben. Eine Kriegerin sammelt nie.
@@ -95,7 +95,7 @@ Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einf
 
 ### Nestansicht ✔ (Vorlage: `vorlagen/nest_1.jpg` und `nest_2.jpg`, Skizze 1 und 3 kombiniert)
 - Querschnitt mit Tiefe: heller Himmel, dichtes Gras, Erdhügel als Eingang, darunter das ganze Nest in Erde.
-- **Ein- und Ausgang neu ✔ (25.12.):** Der Gang mündet offen in den Hügel, nie ein Deckel darauf. Innen und von oben dasselbe Bild. Aussehen ○ (`vorlagen/nest_neu/2_Eingang.jpg`).
+- **Ein- und Ausgang neu ✔ (25.12.):** Der Gang mündet offen in den Hügel, nie ein Deckel darauf. Innen und von oben dasselbe Bild. **Er ist immer ein Hügel und passt sich draußen immer dem Biom an ✔**, kreativ, je Biom ein eigener. Skizzen in `vorlagen/huegel/`, Ja steht aus ○.
 - Ein zusammenhängender Umriss mit runden Ecken, dunkle Rückwand oben, heller Boden mit Kante. Im Raster gebaut, aber nie blockig gezeichnet.
 - Das Raster erscheint nur, solange die Schaufel oder der Hammer an ist. Markierte Blöcke sind gelb.
 - Bedienung nach **Aufteilung A** ✔: Knöpfe links und rechts bei den Daumen, Mitte frei, nur die gerade nötigen Werkzeuge, aktiv ist gelb.
@@ -192,12 +192,13 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 
 **Königin** ✔ (25.12.)
 - Sieht heute zu langweilig aus und wird neu gestaltet. Sie wird im Laufe des Spiels verbessert, abhängig vom **ganzen Nest**. Skizzen in `vorlagen/koenigin/`, Ja steht aus ○: Volk → Hinterleib, Reviere → Krone, Vorräte → Goldadern, Wehr → Kragen und Stacheln; 5 Stufen Jung-, Nest-, Volks-, Reichs-, Urkönigin; jede der sieben hat eine eigene Gestalt. Schwellen, Boni ○.
+- **Sie wächst in jeder Runde neu ✔ (25.12.).** Die sieben müssen sich im Aussehen **deutlich mehr unterscheiden** ✔ und jede hat eigene, für eine Königin wichtige Fähigkeiten; je seltener, desto besser ✔. Neue Skizzen in `vorlagen/koenigin_neu/`, Ja steht aus ○.
 
 **Insektenbuch** ✔ (25.12.)
 - Belohnung je volle Familie: einmalig wenig Nektar und ein goldener Rahmen für alle fünf Karten, keine stärkeren Werte. Menge ○.
 
 **Laden**
-- **Komplett neu ausarbeiten ✔ (25.12.):** stark auf Vermarktung ausgelegt, viel mit Farben spielen, Gestaltung darf übertreiben, alles soll hochwertiger aussehen und heißen. Kaufen darf stärker machen („pay2win“) ✔. Nektar nicht ständig verschenken ✔. Von mir gesetzt ○: Chancen und Preise bleiben immer ehrlich sichtbar, keine falschen Rabatte oder Uhren. Skizzen in `vorlagen/laden/`, Ja steht aus ○: Name Schatzkammer, vier Bereiche (Schaufenster, Edelwaben, Wunschkarten, Nektar), Bernstein-, Gold-, Rubin-, Kronen-, Ewige Wabe, Reichspass 9,99 €, Gründerschatz 4,99 €, Wunschkarte 55 / 1500 / 6000 Nektar (selten / episch / legendär), nur schon entdeckte Karten, nie gezähmte Tiere.
+- **Komplett neu ausarbeiten ✔ (25.12.):** stark auf Vermarktung ausgelegt, viel mit Farben spielen, Gestaltung darf übertreiben, alles soll hochwertiger aussehen und heißen. Kaufen darf stärker machen („pay2win“) ✔. Nektar nicht ständig verschenken ✔. Von mir gesetzt ○: Chancen und Preise bleiben immer ehrlich sichtbar, keine falschen Rabatte oder Uhren. **Alles bestätigt ✔ (25.12.)**, Bilder in `vorlagen/laden/`: Name Schatzkammer, vier Bereiche (Schaufenster, Edelwaben, Wunschkarten, Nektar), Bernstein-, Gold-, Rubin-, Kronen-, Ewige Wabe, Reichspass 9,99 €, Gründerschatz 4,99 €, Wunschkarte 55 / 1500 / 6000 Nektar (selten / episch / legendär), nur schon entdeckte Karten, nie gezähmte Tiere.
 - Eigenes Fenster nur für den Laden ✔. 5 Wabenpakete ✔ mit 3, 10, 30, 80, 200 Karten für 60, 180, 480, 1120, 2400 Nektar ○. Dieselbe Karte kann mehrfach kommen ✔.
 - Nektar gibt es nicht nebenbei: erst wenn **alle** Tagesaufgaben erledigt sind, bei einem neuen Rang oder als Kauf ✔.
 
@@ -406,7 +407,7 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 Nichts davon ist festgelegt. Vor der Verwendung fragen.
 - Welche Tiere die Harzstellen bewachen. Sechs Möglichkeiten stehen in `abWaechter` (`L6_Waechter`), Vorschlag: gemischt, am Anfang leicht, später stärker.
 - Fünf Spielmodi: zu zweit oder zu dritt, welcher zuerst, ab welchem Level.
-- Neue Lobby und Menüs: von den elf Skizzen in `vorlagen/lobby/` ist **nur Bild 3 bestätigt ✔** (das Nest ist das Menü). Alle anderen neu ausarbeiten (25.12.).
+- Neue Lobby und Menüs: von den elf Skizzen in `vorlagen/lobby/` ist **nur Bild 3 bestätigt ✔** (das Nest ist das Menü). Die zweite Runde in `vorlagen/lobby_neu/` stimmt im Grundsatz, sieht aber **hingeklatscht** aus: besser ausarbeiten, drei neue Skizzen auf demselben Grundsatz (25.12.), `vorlagen/lobby_drei/`, Ja steht aus ○.
 - Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
 - Im fremden Nest müssen auch Bienen laufen statt fliegen.
 - Zweites Volk im selben Konto, Nektar gemeinsam.
@@ -435,7 +436,11 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 **Zahlen im Spiel ○ (von mir gesetzt, beim Testen anpassbar):** 3 Futter je Block, 4 Plätze und 3 Eier je Brutblock, 40 Futter je Lagerblock, 24 % je Stufe, Chitin 6/12/20/32, kleinstes Revier 4/6/6/8 Blöcke, drei Wachposten je Art.
 **Seit v13 im Spiel:** die 50 eigenen Fähigkeiten (`ZKRAFT` in `01b-zahm.js`, Wirkung in `04i-kraft.js`, Test `tools/kraft-test.mjs`) und die Belohnung im Insektenbuch (15 Nektar je Familie ○, Goldrahmen).
 
-**Noch nicht im Spiel:** Level 32 bis 50, Zucht, Kreuzung, Mutationen, Erbgut, neue Lobby, neue Königin, neuer Laden, fünf weitere Modi, Bienen, Spinnen.
+**Acht Ameisen-Fähigkeiten, im Spiel seit 25.12. ✔:** Schwarze Wegameise *Staffellauf* (die nächste Sammlerin übernimmt Weg und Last) · Geisterameise *Eierretterin* (trägt bedrohte Brut weg und später zurück) · Argentinische Ameise *Superkolonie* (ab drei Tieren kommen kämpfende Gastschwestern und gehen danach wieder) · Ernteameise *Ährenfeld* (bis drei nachwachsende Felder) · Blattschneiderameise *Pilzgarten* (gibt von selbst Futter) · Weberameise *Seidenhülle* (schützt bedrohte Brut) · Honigtopfameise *Lebender Topf* (füttert Larven, wenn das Lager leer ist) · Silberameise *Sonnenlauf* (holt regelmäßig Hitzebeute und ist dabei unangreifbar). Zahlen ○ in `src/js/04j-volk.js`.
+
+**Schatzkammer, im Spiel seit 25.12. ✔:** Schaufenster, Edelwaben, Wunschkarten, Nektar und Öffnen in drei Schritten nach `vorlagen/laden`. Alles für Euro steht als „Noch nicht kaufbar“ da, es gibt kein Bezahlsystem.
+
+**Noch nicht im Spiel:** Level 32 bis 50, Zucht, Kreuzung, Mutationen, Erbgut, neue Lobby, neue Königin, Hügel je Biom, fünf weitere Modi, Bienen, Spinnen.
 | Wann | Entscheidung | Gilt seitdem |
 |---|---|---|
 | 23.12. | Skizze 1 und 3 fürs Nest | `vorlagen/nest_1.jpg`, `nest_2.jpg` |
@@ -457,6 +462,8 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 24.12. | Zähmen ab 20, Larven ab 25, Tiere überall auf der Karte, Blüte wirkt begrenzt | Zähmen, Larven |
 | 24.12. | 50 eigene Fähigkeiten, je seltener, desto besser. Einzug kostet Futter, bei starken und seltenen auch Chitin | Zähmen |
 | 25.12. | 50 Fähigkeiten bestätigt. Von der Lobby nur Bild 3. Königin neu und wächst mit dem Nest. Laden komplett neu, edel, darf stärker machen. Insektenbuch mit wenig Nektar | Karten, Laden, Königin |
+| 25.12. | Lehmwiegen, Hügel je Biom, Königin wächst je Runde neu und mit eigenen Fähigkeiten, Schatzkammer bestätigt, Lobby hochwertiger, acht Ameisen-Fähigkeiten. **Regel: immer gleich die beste Lösung geben** | Nest, Königin, Laden, Lobby, Arbeitsweise |
+| 25.12. | Feinde greifen auch die Brut an | Ablauf, Brut |
 | 25.12. | Alles langsamer, Kamera folgt dem Nest, Funde versteckt, Texte gehen weg, Brutstätte und Eingang neu | Tempo, Bedienung, Nest |
 | 24.12. | Verteidigerinnen, 4 bis 10 Plätze, Duell mit 5 oder 10 Karten bestätigt, dazu eigenes Duell-Deck | Karten, Duell |
 

@@ -87,3 +87,9 @@ Hier genannt ist nur, was die Quelle wirklich sagt. Alles Übrige ist angelehnt.
 - Afrikanischer Bombardier zielt in fast jede Richtung https://nhm.ac.uk/discover/bombardier-beetles-and-their-caustic-chemical-cannon.html · Asiatischer Bombardier wird von Kröten lebend ausgespuckt https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals · Fühlerkäfer täuschen Ameisen mit Duft und Lauten https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4496082/
 - Orchideenmantis lockt mehr Bestäuber an als Blüten https://www.journals.uchicago.edu/doi/10.1086/673858 · Teufelsblume, bunte Drohgebärde https://en.wikipedia.org/wiki/Flower_mantis · Totenkäfer-Verwandte, Abwehrsekret https://link.springer.com/article/10.1007/BF00603963 · Kopfhornschröter, Männchen bewacht den Brutgang https://ukbeetles.co.uk/sinodendron-cylindricum
 - Alle anderen sind in `tools/entwurf-v16/kraefte50.mjs` mit 0 markiert: frei erfunden, angelehnt oder nicht geprüft.
+
+## Acht Ameisen-Fähigkeiten (25.12.)
+- Ährenfeld: Samen keimen bei Ernteameisen https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5125654/ · Pflanzen an den Abfallhaufen https://link.springer.com/doi/10.1007/BF00384792 · https://antwiki.org/wiki/The_Ants_Chapter_18
+- Seidenhülle: Weberameisen nutzen Larvenseide zum Nestbau https://en.wikipedia.org/wiki/Weaver_ant . Dass sie Brut einhüllen, ist **angelehnt, nicht belegt**.
+- Sonnenlauf: https://en.wikipedia.org/wiki/Saharan_silver_ant · https://www.nature.com/articles/357586a0 . Unangreifbar in der Hitze ist Spielregel.
+- **Angelehnt, ohne eigene Quelle:** Staffellauf, Eierretterin, kämpfende Gastschwestern der Superkolonie.

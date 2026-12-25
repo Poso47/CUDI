@@ -131,7 +131,7 @@ function bugStep(b,dt,i){
     b.ph += spd*dt*.3; return bugMove(b,spd*dt);
   }
   if (beh === 'herd' && !(t && !t.dead && hurt && Math.hypot(t.x-b.x,t.y-b.y) < 26)){   // Marienkäfer: frisst Blattläuse, satt zieht er weiter
-    let f = null, fd = 1e9; for (const o of g.foods) if (o.regen && o.amount >= 1){ const d = Math.hypot(o.x-b.x,o.y-b.y); if (d < fd){ fd = d; f = o; } }
+    let f = null, fd = 1e9; for (const o of g.foods) if (o.kind === 'aphid' && o.amount >= 1){ const d = Math.hypot(o.x-b.x,o.y-b.y); if (d < fd){ fd = d; f = o; } }
     if (f && fd > f.r+4){ steerTo(b,f.x,f.y,.2); wander(b,.15); b.ph += spd*dt*.3; return bugMove(b,spd*dt); }
     if (f){ f.amount = Math.max(0,f.amount-1.1*dt); b.carry += 1.1*dt; if (b.carry > 60){ b.carry = 0; b.hp = -1; } return; }
     wander(b,.4); b.ph += spd*dt*.2; return bugMove(b,spd*.6*dt);

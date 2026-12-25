@@ -94,12 +94,17 @@ function bodenB(y,q,L,R,s){   // läuft zu offenen Seiten flach aus und steigt a
   const g = y.createLinearGradient(0,q.y-w*.36,0,q.y+4); g.addColorStop(0,mixC(L.b[0],'#6a4028',.14)); g.addColorStop(1,mixC(L.b[1],'#4a2818',.3)); y.fillStyle = g; y.fill(); y.clip(); if (L.tx) L.tx(y,q.x0-4,q.y-w*.24,q.x1-q.x0+8,q.y+4,R,s); y.restore();
   y.strokeStyle = alphaC(mixC(L.b[0],'#ffffff',.35),.5); y.lineWidth = 2; y.lineJoin = 'round'; y.beginPath(); P.forEach((p,i) => i ? y.lineTo(p[0],p[1]) : y.moveTo(p[0],p[1])); y.stroke();
 }
+// Brutstätte: Wände aus Lehm, in jedem Block drei Wiegen. Jedes Tier liegt in seiner eigenen
+const BRUTBIO = {b:['#e8b088','#a86a48'], ruhe:.12, w:(y,x,o,w,h,R,s) => { y.fillStyle = '#b87850'; y.fillRect(x,o,w,h); for (let k=0,v=o;v<o+h;k++,v+=s*(.5+R()*.5)){ y.strokeStyle = k%2 ? 'rgba(255,214,170,.16)' : 'rgba(84,40,20,.16)'; y.lineWidth = s*.2; y.beginPath(); y.moveTo(x,v); for (let a=0;a<=w;a+=s) y.lineTo(x+a,v+Math.sin(a*.02+k*1.7)*s*.22); y.stroke(); } },
+  tx:(y,x,o,w,u,R) => { for (let i=0;i<w*(u-o)/46;i++) oval(y,x+R()*w,o+R()*(u-o),1.4+R()*1.5,1+R(),0,R() < .5 ? '#ffe0c0' : '#b87450'); }};
+const wiege = n => [[-.24,-.16],[.24,-.16],[0,.23]][n] || [((n%3)-1)*.2,.02];
+function wiegeBild(x,a,b,s){ const r = s*.205; oval(x,a,b,r*1.14,r*.92,0,'#dc9e70','#4a2410'); oval(x,a,b+r*.08,r*.88,r*.66,0,'#6b3620'); x.save(); x.beginPath(); x.ellipse(a,b+r*.08,r*.88,r*.66,0,0,6.283); x.clip(); oval(x,a,b+r*.85,r,r*.6,0,'#b87450'); x.restore(); x.strokeStyle = 'rgba(255,226,190,.75)'; x.lineWidth = Math.max(1,s*.03); x.beginPath(); x.ellipse(a,b,r*1.03,r*.8,0,3.6,5.2); x.stroke(); }
 function raumBild(c,id){
   const N = c.nest, Z = []; for (let i=0;i<N.rv.length;i++) if (N.rv[i] === id) Z.push(i); if (!Z.length) return null;
   const da = (x,y) => inNest(x,y) && (N.t[nIdx(x,y)] === 0), zu = (x,y) => inNest(x,y) && N.rv[nIdx(x,y)] === id, XY = Z.map(i => [i%NW,(i/NW)|0]);
   const art = raumArt(c,id), key = art+'|'+XY.map(([x,y]) => x+'.'+y+(da(x,y+1) ? 1 : 0)+(da(x,y-1) ? 1 : 0)+(da(x-1,y) ? 1 : 0)+(da(x+1,y) ? 1 : 0)).join(); let r = RBILD[id]; if (r && r.key === key) return r;
   const xs = XY.map(p => p[0]), ys = XY.map(p => p[1]), bx = Math.min(...xs)-RMAR, by = Math.min(...ys)-RMAR, b = {x:bx, y:by, w:Math.max(...xs)+1+RMAR-bx, h:Math.max(...ys)+1+RMAR-by}, W = b.w*NB, H = b.h*NB, Q = NB/1.78;
-  const [t,y] = mkCv(W,H), [d,z] = mkCv(W,H); r = RBILD[id] = {key, b, t, d, c0:'#d8a566', Z}; const LL = biom(), L = LL && (LL.BIO[art] || LL.BIO[art.replace(/^s5_(\w+)_\d$/,'r_$1')]);
+  const [t,y] = mkCv(W,H), [d,z] = mkCv(W,H); r = RBILD[id] = {key, b, t, d, c0:'#d8a566', Z}; const LL = biom(), L = id === BRUT ? BRUTBIO : LL && (LL.BIO[art] || LL.BIO[art.replace(/^s5_(\w+)_\d$/,'r_$1')]);
   if (!L || !L.b){ y.fillStyle = id === LAGER ? '#a9cbd6' : id === BRUT ? '#ea8fc0' : rcol[id-1]; r.c0 = id === LAGER ? '#c3d3cf' : id === BRUT ? '#f0b0c8' : '#d8a566'; y.globalAlpha = .55; y.fillRect(0,0,W,H); return r; }   // Lager und Brutstätte: Sandboden mit eigenem Schimmer
   r.c0 = L.b[0]; const sd = 6*7+id;
   for (const x of [y,z]){ x.lineJoin = x.lineCap = 'round'; }
@@ -115,6 +120,7 @@ function raumBild(c,id){
     if (L.nest){ const U = []; for (const [x,q] of (L.oben ? de : bo).slice().sort((p,q) => p[1]-q[1] || p[0]-q[0])){ const u = U[U.length-1]; if (u && u[1] === q && u[0]+u[2] === x) u[2]++; else U.push([x,q,1]); } U.sort((p,q) => q[2]-p[2]); const u = U[0]; if (u){ const p = [u[0]+(u[2]-1)/2,u[1]]; weg.push(p); stell(L.nest,p,L.oben,u[2] > 1 ? 1.22 : .8); } }
     const st = (L.st || []).filter(q => !leer(q)), ha = (L.ha || []).filter(q => !leer(q)), fern = k => (p,q) => { const n = weg[k < 0 ? weg.length-1 : k] || [mi,0]; return ab(q,n)-ab(p,n) || p[0]-q[0]; };
     if (id <= 10){ if (st[0]) stell(st[0],nimm(bo,fern(0)),0,1.12); if (ha[0] && !L.oben) stell(ha[0],nimm(de,fern(-1)),1,1.05); else if (st[1]) stell(st[1],nimm(bo,fern(-1)),0,.98); }
+    if (id === BRUT) for (const i of Z) for (let n=0;n<3;n++){ const p = wiege(n); wiegeBild(z,(i%NW+.5+p[0]-b.x)*NB,(((i/NW)|0)+.5+p[1]-b.y)*NB,NB); }
   } catch(e){ DBG.errors.push({t:0, msg:'Raum '+art+': '+e.message}); }
   return r;
 }

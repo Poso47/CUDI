@@ -1,8 +1,17 @@
-// Prüft für jede der 50 gezähmten Arten, ob genau ihre Fähigkeit wirkt. Aufruf: node tools/kraft-test.mjs [Arten durch Komma] [Bilderordner]
+// Prüft für jede der 50 gezähmten und 8 eigenen Arten, dazu Angriffe auf die Brut,, ob genau ihre Fähigkeit wirkt. Aufruf: node tools/kraft-test.mjs [Arten durch Komma] [Bilderordner]
 import { createRequire } from 'module'; import path from 'path'; import { fileURLToPath } from 'url';
 const { chromium } = createRequire(import.meta.url)('playwright'), out = process.argv[3], b = await chromium.launch();
 const url = 'file://'+path.join(path.dirname(fileURLToPath(import.meta.url)),'../index.html');
 const T = {
+  lasius:x => { const o = x.sammler(3), f = x.futter(200); Object.assign(o[0],{x:f.x,y:f.y,carry:4,ck:'fruit',fo:f}); o[0].hp = 0; o[0].dead = true; x.lauf(7); const h = x.c.ants.find(a => a.erbe); if (!h) return x.sag('kein Erbe'); let k = 0; while (!h.carry && k++ < 1500) x.lauf(1); return h.carry === 4 && !h.erbe; },
+  tapino:x => { const a = x.rein(2), l = x.brut(2,false), u = x.inv('earwig',1,900)[0]; u.brut = true; u.inn = x.ort(x.am(l[0].i),0); u.stun = 6; x.lauf(400); const s = l.filter(b => b.flu).length; x.c.rev.inv = []; x.c.rev.waveOn = false; x.lauf(1500); return s === 2 && l.every(b => x.c.nest.rv[b.i] === BRUT || b.home || b.out); },
+  lino:x => { x.rein(4); x.inv('earwig',1,900); const n = x.c.ants.length; x.lauf(7); const g = x.c.ants.filter(a => a.gast); const s = g.length; x.lauf(60); x.c.rev.inv = []; x.c.rev.waveOn = false; G.bugs = []; x.lauf(1200); return s >= 3 && g[0].task === 'kampf' && !x.c.ants.some(a => a.gast); },
+  pogono:x => { const a = x.rein(1)[0]; vErnte(a,45); const f = G.foods.find(f => f.kind === 'leaf' && f.regen); if (!f) return false; const v = f.amount; x.lauf(200); return f.amount > v; },
+  atta:x => { const a = x.rein(3); vErnte(a[0],60); const g = x.c.rev.garten; x.c.food = 5; x.c.ants = a; x.lauf(300); return g > 10 && x.c.food > 5; },
+  oeco:x => { const a = x.rein(1)[0], l = x.brut(3,true), u = x.inv('earwig',1,900)[0]; u.brut = true; a.inn = x.ort(x.am(l[0].i),0); u.inn = x.ort(x.am(l[0].i),0); a.cd = 99; x.lauf(7); const s = l.every(b => b.seide > G.t); x.lauf(200); return s && l.every(b => !b.hp); },
+  myrmeco:x => { const a = x.rein(1)[0]; x.lauf(1500); const v = a.bauch, l = x.brut(2,true); for (const b of l) b.t = .35; x.c.ants = [a]; x.c.food = 0; x.c.rev.qf = 0; x.lauf(200); return v > 10 && a.bauch < v && l.every(b => !b.hungry && b.t > .36); },
+  cata:x => { const a = x.raus(1)[0]; G.colonies[0].rev.sonT = G.t-999; x.lauf(7); const f = kk(x.c).sonne && kk(x.c).sonne.f, d = f && Math.hypot(a.x-f.x,a.y-f.y); x.lauf(100); return !!f && kUns(a) && (a.carry > 0 || Math.hypot(a.x-f.x,a.y-f.y) < d-30); },
+  rhyti:x => { const l = x.brut(3,true), u = x.inv('earwig',2,900); const n = x.c.rev.brood.length, q = x.c.hp; x.c.ants = []; for (const o of u) o.inn = x.ort(x.am(l[0].i),0); x.lauf(2500); return u[1].brut && !u[0].brut && l.some(b => !x.c.rev.brood.includes(b) && !b.out); },
   w0:x => { const a = x.rein(4), u = x.inv('stag',1,900)[0]; a[0].inn = x.ort(u); x.beiss(a[0],u); return kk(x.c).ziel.e === u && kk(x.c).ziel.fam === 'w' && kZiel(x.c,a[1]) === u; },
   w1:x => { x.rein(1); x.lauf(6); const u = x.inv('earwig',1,60)[0], i = rvTiles(x.c,'w1')[0]; u.inn = {i,j:i,t:1}; x.lauf(2); return u.stun > 2; },
   w2:x => { const a = x.rein(4), w = x.drau('wasp',2,260,true), d = Math.hypot(w[0].x-x.c.x,w[0].y-x.c.y); let min = 1e9, k = false; for (let i=0;i<500;i++){ x.lauf(1); if (w.some(o => o.kleb > 0)) k = true; } return k && a.some(o => !o.inn || o.hp > 0); },
@@ -63,6 +72,7 @@ const bau = sp => { cards.c[sp] = 40; for (const k of ['lasius','flavus','rufa',
     inv:(k,n,hp) => { const v = R.inv.length; for (let i=0;i<n;i++) invade(c,k,0,hp,hp,true,false); return R.inv.slice(v); }, ort:(u,t = 0) => { if (!t) return {i:u.inn.i,j:u.inn.i,t:1}; let i = u.inn.i; const d = u.sp ? m : qMap(c); for (let k=0;k<t;k++){ const j = nb4(i).find(j => d[j] >= 0 && d[j] === d[i]-1); if (j === undefined) break; i = j; } return {i,j:i,t:1}; },
     drau:(k,n,r,w) => Array.from({length:n},() => { const p = findFree(Math.random,200,(x,y) => Math.abs(Math.hypot(x-c.x,y-c.y)-r) < 40), o = addBug({k,T:0,x:p.x,y:p.y}); Object.assign(o,{n:null,od:9999,x:p.x,y:p.y}); if (w){ o.wave = true; o.raid = 9999; } return o; }),
     futter:r => { const p = findFree(Math.random,300,(x,y) => Math.abs(Math.hypot(x-c.x,y-c.y)-r) < 40 && !nearFood(x,y,40)); return makeFood(p.x,p.y,'fruit',200); },
+    am:i => ({inn:{i}}), brut:(n,st) => { const q = c.chambers[0]; if (st){ const l2 = [nIdx(q.gx+2,q.gy+2),nIdx(q.gx+3,q.gy+2)]; for (const i of l2) if (revBau(c,i,'brut',true)) N.fit[i] = 1; R.mv++; } else { const i = nIdx(q.gx+3,q.gy+2); if (revBau(c,i,'brut',true)) N.fit[i] = 1; R.mv++; } const B = zTiles(c,BRUT); const o = Array.from({length:n},(_,k) => ({sp:'lasius',t:.05,home:false,i:B[k%B.length],car:null})); R.brood.push(...o); return o; },
     beiss:(a,u,d = 9) => { kVon = u; a.hp -= zSchutz(a,d); kVon = null; }};
   return x; };
 const L = (process.argv[2] ? process.argv[2].split(',') : Object.keys(T)); let ok = 0, bad = 0;

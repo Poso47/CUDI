@@ -3,6 +3,7 @@
 - **Gerade aufs Ziel zu.** Nicht drumherum arbeiten, keine Umwege, keine Nebenbaustellen – außer der Nutzer sagt es ausdrücklich.
 - **`LEITFADEN.md` ist bindend** für jedes Volk: Ameisen sind das Maß, 1 zu 1 gleiche Regeln, Rohstoffe, Anzahl und Bedienung.
 - **Eigene Ideen vorher fragen**, nie ungefragt mit den Wünschen des Nutzers vermischen. Nur ändern, was er nennt.
+- **Immer gleich die beste Lösung geben.** Möglichkeiten zuerst selbst vergleichen und die beste liefern, nicht erst auf Nachfrage.
 - **Bekannte Lücken gleich miterledigen.** (Lücken im Auftrag, keine eigenen Ideen.) Wenn beim Umsetzen klar ist, was zum Auftrag noch fehlt oder besser sein muss, sofort einbauen und testen, statt es am Ende als Vorschlag oder „nicht geprüft“ zu melden.
 - Bericht: kurz, Deutsch, Ergebnis zuerst. Nichts behaupten, was nicht geprüft ist.
 - Nur kostenlose Mittel, nur Assets mit geprüfter freier Lizenz (`CREDITS.md`). Eigene Grafik, keine Kopie fremder Spiele.

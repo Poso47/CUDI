@@ -64,7 +64,7 @@ function kDraussen(a,spd,dt){
   if (!a.carry && a.state === 0 && K.ruf && K.ruf.bis > g.t){ if (K.ruf.f.amount < 2) K.ruf = null; else if (!nearFood(a.x,a.y,34)){ zSchritt(a,zWeg('ruf',K.ruf.f.x,K.ruf.f.y),spd*dt); return true; } }
   return false;
 }
-const kTempo = a => a.inn ? 1 : (a.sing > G.t ? 1.25 : 1)*(a.sp === 'h3' && kk(a.c).schwarm ? 1.3 : 1);
+const kTempo = a => a.inn ? 1 : (a.sp === 'cata' && kk(a.c).sonne && kk(a.c).sonne.bis > G.t ? 1.3 : 1)*(a.sing > G.t ? 1.25 : 1)*(a.sp === 'h3' && kk(a.c).schwarm ? 1.3 : 1);
 const kLast = a => a.sp === 'h4' ? 7 : a.sp === 'h3' && kk(a.c).schwarm ? 2 : 1;
 // ---------- Sie trifft einen Feind ----------
 function kTreffer(c,a,e,dmg){
@@ -106,6 +106,7 @@ function kGebissen(a,d){
 }
 // ---------- Tod: Rucksack, letztes Opfer, Rückkehr ----------
 function kTote(c){
+  vTote(c);
   for (const a of c.ants){ if (!a.dead || a.hp > 0 || !isZ(a.sp)) continue;
     if (a.sp === 't4'){ for (const e of kNahe(c,a,2)){ e.ven = Math.min(14,4+a.age/30)*(kBoss(e) ? .5 : 1); e.venA = a; } kFx(c,a,'puff',1.6,'#4a8aff'); }
     if (a.sp === 'o2' && a.inn){ let n = 0; for (const b of c.rev.brood.slice()) if (n < 3 && !b.car && tdist(b.i,a.inn.i) <= 4){ n++; c.rev.brood.splice(c.rev.brood.indexOf(b),1); const o = revAnt(c,b.sp,b.i); o.wut = G.t+20; c.st.born++; kFx(c,o,'ring',1.2,'#ffc4e6'); } }
@@ -148,7 +149,8 @@ function kFeind(c,u,dt){
 function kSperre(c,u,dt){   // Lehmpfropf: erst durchgraben
   const P = kk(c).pf; if (!P) return false; const q = qMap(c), i = u.inn.i; if (P.l.has(i) || !nb4(i).some(j => P.l.has(j) && q[j] < q[i]) || u.inn.t < 1) return false;
   P.hp -= (kBoss(u) ? 14 : kKlein(u) ? 2 : 5)*dt; u.hitA = G.t; if (P.hp <= 0){ kk(c).pf = null; toast('Der Lehmpfropf ist durchbrochen.','danger'); } return true; }
-function kWegZu(c,u){ const a = kk(c).bluete; if (!a || a.dead || !a.inn || kBoss(u) || (INSECTS[u.k] && INSECTS[u.k].beh === 'thief')) return qMap(c); const m = flow(c,'bl'+a.inn.i,[a.inn.i],0); return m[u.inn.i] >= 0 && m[u.inn.i] < 9 ? m : qMap(c); }
+function kWegZu(c,u){ const m = kWegZu0(c,u); if (m !== qMap(c) || !u.brut) return m; const b = brutWeg(c); return b && b[u.inn.i] >= 0 ? b : m; }
+function kWegZu0(c,u){ const a = kk(c).bluete; if (!a || a.dead || !a.inn || kBoss(u) || (INSECTS[u.k] && INSECTS[u.k].beh === 'thief')) return qMap(c); const m = flow(c,'bl'+a.inn.i,[a.inn.i],0); return m[u.inn.i] >= 0 && m[u.inn.i] < 9 ? m : qMap(c); }
 const kBeissbar = (u,a,l) => !kUns(a) && !(u.ekel && isZ(a.sp) && u.ekel[zFam(a)]) && !(a.sp === 'o1' && l.length > 1);
 function kBug(b,dt){   // Gift draußen
   if (b.ven > 0){ const n = Math.ceil(b.ven); b.ven -= dt; if (Math.ceil(b.ven) !== n && b.venA) kSchaden(b.venA.c,b.venA,b,5); } return b.hp <= 0; }
@@ -170,6 +172,7 @@ function kNestBild(c,L,tt){
   if (K.ziel && K.ziel.mark && K.ziel.bis > G.t && K.ziel.e.inn && K.ziel.e.hp > 0){ const a = at(K.ziel.e.inn.i), r = ts*(.55+.05*Math.sin(tt*6)); ctx.strokeStyle = '#ff4aa0'; ctx.lineWidth = Math.max(2,ts*.06); for (let n=0;n<4;n++){ ctx.beginPath(); ctx.arc(a.x,a.y,r,n*1.571+.3,n*1.571+1.27); ctx.stroke(); } }
   for (const f of K.fx){ const a = at(f.i), k = (G.t-f.t)/f.d, al = 1-k; if (k < 0 || k > 1) continue; ctx.globalAlpha = al;
     if (f.art === 'ring'){ ctx.strokeStyle = f.f; ctx.lineWidth = Math.max(2,ts*.09*al+1); ctx.beginPath(); ctx.arc(a.x,a.y,ts*(.4+k*1.6),0,6.283); ctx.stroke(); }
+    else if (f.art === 'faden'){ const b = at(f.j); ctx.strokeStyle = f.f; ctx.lineWidth = Math.max(2,ts*.06); ctx.setLineDash([ts*.12,ts*.12]); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.quadraticCurveTo((a.x+b.x)/2,Math.min(a.y,b.y)-ts*.4,b.x,b.y); ctx.stroke(); ctx.setLineDash([]); }
     else if (f.art === 'text' || f.art === 'plus') nText(f.art === 'plus' ? '+' : f.f,a.x,a.y-ts*(.6+k*.7),Math.max(12,ts*.38),f.art === 'plus' ? f.f : '#fff1c9');
     else if (f.art === 'wolke'){ for (let i=0;i<c.nest.t.length;i++) if (c.nest.t[i] === 0 && tdist(i,f.i) <= 2){ const b = at(i); ctx.globalAlpha = .24*Math.min(1,al*3); for (let n=0;n<3;n++) oval(ctx,b.x+Math.sin(tt*.9+n*2.1+i)*ts*.16,b.y+Math.cos(tt*.7+n*1.7+i)*ts*.14,ts*(.5+.1*(i*7%3)),ts*.46,0,f.f); } }
     else { const w = false, R = w ? 2 : f.art === 'puff' ? .5+k : .5; ctx.globalAlpha = (w ? .5 : .65)*Math.min(1,al*2); for (let n=0;n<(w ? 12 : 6);n++) oval(ctx,a.x+Math.cos(n*2.4+(w ? tt*.4 : 0))*ts*R*(.3+(n%4)*.22),a.y+Math.sin(n*2.4+(w ? tt*.4 : 0))*ts*R*(.25+(n%3)*.22)+(f.art === 'leim' ? ts*.3 : 0),ts*(w ? .42 : .17),ts*(w ? .34 : .13),0,f.f); }
