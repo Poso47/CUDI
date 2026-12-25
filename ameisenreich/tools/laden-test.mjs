@@ -19,7 +19,7 @@ const R = await p.evaluate(() => {
   NEK.ser = 3; NEK.day = 'x'; NEK.mis = [{k:'dig',v:5}]; NEK.cnt = {dig:9}; dayRoll(); ok('Voller Tag: morgen schwerer',NEK.ser === 4); NEK.day = 'x'; NEK.mis = [{k:'dig',v:50}]; NEK.cnt = {dig:9}; dayRoll(); ok('Halber Tag: morgen leichter',NEK.ser === 2); NEK.day = 'x'; NEK.mis = [{k:'dig',v:50}]; NEK.cnt = {}; dayRoll(); ok('Pause kostet nichts',NEK.ser === 2);
   // Geschenk
   const sum = () => Object.values(cards.c).reduce((q,n) => q+n,0); setz(10); NEK.gn = 0; const G7 = []; for (let i=1;i<=7;i++){ NEK.ges = ''; const s = sum(); gesHol(); G7.push(sum()-s); const s2 = sum(); gesHol(); if (sum() !== s2) ok('Nur einmal je Tag',false); } ok('Geschenk: sechsmal 1, dann 3 Karten',G7.join() === '1,1,1,1,1,1,3',G7.join());
-  document.getElementById('wabe').hidden = true; for (const kaputt of [{lei:5,ser:'x',gn:-3,ges:7},{lei:{food:-1,quatsch:3},ser:99}]){ Object.assign(NEK,kaputt); try { cleanNek(NEK); } catch(e){ ok('Kaputter Stand',false,e.message); } ok('Kaputter Stand geheilt',NEK.ser >= 0 && NEK.ser <= 10 && NEK.gn >= 0 && !NEK.lei.quatsch); }
+  document.getElementById('wabe').hidden = true; for (const kaputt of [{lei:5,ser:'x',gn:-3,ges:7},{lei:{food:-1,quatsch:3},ser:99}]){ let h = {}; try { h = cleanNek(Object.assign({},NEK,kaputt)); } catch(e){ ok('Kaputter Stand',false,e.message); } ok('Kaputter Stand geheilt',h.ser >= 0 && h.ser <= 10 && h.gn >= 0 && !h.lei.quatsch && !h.lei.food && typeof h.ges === 'string',JSON.stringify(h.lei)+h.ser); }
   return A;
 });
 // Kaufen mit echten Tippern

@@ -61,7 +61,7 @@ const PACK = [
 const POTS = [[100,'0,99','Honigkuss'],[550,'4,99','Sonnenkelch'],[1200,'9,99','Königskrug'],[2600,'19,99','Goldquelle'],[7000,'49,99','Nektarozean']], WUNSCH = [0,55,1500,6000];   // geplante Aufladung, noch ohne Bezahlung
 // Was im Juwel steckt, wächst mit dem Volkslevel. Alles Frühere bleibt drin. Selbst gekreuzte Arten gibt es nie zu kaufen
 const INHALT = [[1,'Ameisen'],[ZAB,'Insekten'],[AUFAB.zucht,'Erbgut'],[AUFAB.mut,'Mutationen']], inOffen = i => cards.vl >= INHALT[i][0], ZTEIL = .4;
-const packSp = (r,not) => inOffen(1) && Math.random() < ZTEIL && rollSp(r,not,'nur') || rollSp(r,not);
+const packSp = (r,not) => inOffen(1) && Math.random() < ZTEIL && rollSp(r,not,'nur') || rollSp(r,not) || inOffen(1) && rollSp(r,not,'nur');
 function packMut(l){   // eine der gezogenen Arten kommt mutiert, als fertige eigene Linie
   if (cards.zu.length >= ZU.max) return null; const L = l.map(x => x[0]).filter(zuRein), a = L[Math.random()*L.length|0]; if (!a) return null; const W = ZWERTE.map((k,i) => i).filter(i => ZWERTE[i] !== 'last' || NATUR[a].auf.includes('sammeln')), v = [0,1,2].map(() => W[Math.random()*W.length|0]);
   const g = zuPruef({a, b:null, w:0, v, f:-1, m:zuMutWurf(true), r:NATUR[a].r, n:''}); if (!g) return null; const id = zuMeld(g); if (cards.zu.some(o => zuId(o) === id)) return null; cards.zu.push(g); if (!cards.mb.includes(g.m)) cards.mb.push(g.m); cards.c[id] = 1; return id;
@@ -70,6 +70,7 @@ function packExtra(P,l){ const x = {}; if (inOffen(2)){ x.erb = P.eg.slice(); x.
 function rollPack(P){
   const q = [0,0,0,0]; for (let i=0;i<P.n;i++) q[rollR(cards.vl)]++;
   while (q[2] < (P.e || 0) && q[0]){ q[0]--; q[2]++; cards.pe = 0; } while (q[1] < (P.r || 0) && q[0]){ q[0]--; q[1]++; }
+  for (const r of [3,2,1]) if (q[r] && !rollSp(r,[],inOffen(1))){ q[r-1] += q[r]; q[r] = 0; }   // Seltenheit noch leer (Hauptkarten kommen nur aus Prüfungen): eine darunter
   const out = new Map(), left = () => P.s-out.size;
   for (const r of [3,2,1,0]){ let m = q[r]; if (!m) continue; const later = [2,1,0].filter(x => x < r && q[x]).length, max = r > 1 ? 1 : r === 1 ? Math.max(1,Math.round(P.s*.35)) : P.s;
     const k = Math.max(1, Math.min(max, m, left()-later)), sp = []; for (let i=0;i<k;i++){ const x = packSp(r,sp); if (x) sp.push(x); }

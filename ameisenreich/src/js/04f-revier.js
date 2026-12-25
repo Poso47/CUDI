@@ -222,7 +222,7 @@ function rollSp(r, not=[], alles=false){   // alles: auch zähmbare Insekten, f�
   const p = own.length && neu.length ? (Math.random() < .6 ? own : neu) : pool;   // bekannte Karten kommen öfter
   return p[(Math.random()*p.length)|0];
 }
-const rollCard = () => rollSp(rollR());
+const rollCard = () => { let r = rollR(cards.vl), k; while (!(k = rollSp(r)) && r > 0) r--; return k; };
 // Insektenbuch: volle Familie = einmal wenig Nektar und goldener Rahmen, keine stärkeren Werte
 const FAM_N = 15, famVoll = f => ZFAM[f].a.every((_,i) => cards.c[f+i]), famGold = k => isZ(k) && cards.fam.includes(SPECIES[k].zahm);
 function famCheck(){ cardT.pull(); for (const f in ZFAM) if (!cards.fam.includes(f) && famVoll(f)){ cards.fam.push(f); saveCards(); nektar(FAM_N,'Familie vollständig: '+ZFAM[f].n); toast(ZFAM[f].n+' vollständig! +'+FAM_N+' Nektar und goldener Rahmen','good'); sfx('thud',.5); } }

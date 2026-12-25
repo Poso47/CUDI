@@ -296,23 +296,24 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 **D Karten, Laden, Geschichte**
 - [ ] 24 Oberkategorien, Pflichtrollen im Deck
 - [ ] 25 Zweite, seltene Währung
-- [ ] 26 Gratiswabe alle 24 Stunden und kleine Geschenke
+- [x] 26 Gratiswabe alle 24 Stunden und kleine Geschenke
 - [ ] 27 Film, Schlacht: Beine und Fühler fallen ab, kurz, hart und episch, kein Disney-Film (Wirkung wie im Anime, aber unser Stil)
 - [ ] 28 Film, Flucht (zuerst Ameise, danach Biene und Spinne genauso): Königin schwer ramponiert, kommt kaum voran, findet unterwegs etwas Futter, gräbt sich ein, hinterlässt mit letzter Kraft eine **gewöhnliche** Königinnenlarve, die sich von der eigenen Mutter ernährt. Mit dieser gewöhnlichen Königin startet das Spiel
 
 ## 26.12.: Schatzkammer, Aufgaben, Duell und Karten verbessern (Nutzer)
 „Die Schatzkammer, Aufgaben, Duell und Karten müssen auch verbessert werden.“ Alle vier Bereiche im neuen Look (Methode der Königin, getuschte Symbole). Erst Skizzen, gebaut wird nach dem Ja.
-- [ ] Schatzkammer
-- [ ] Aufgaben
-- [ ] Duell
-- [ ] Karten
+- [x] Schatzkammer
+- [x] Aufgaben
+- [x] Duell
+- [x] Karten
 
 ## 26.12.: Vier Bereiche einbauen (Fassung 27)
 Schatzkammer (4 Seiten, wachsender Inhalt, Geschenk der Königin), Aufgaben (werden schwerer, passen sich an), Duell und Karten nach `vorlagen/welt/` im getuschten Stil einbauen. Bedienung, Preise und Freischaltungen bleiben.
-- [ ] Tuschewerkzeug ins Spiel, Schrift
-- [ ] Schatzkammer samt Öffnen und Geschenk
-- [ ] Juwelen mit Insekten, Erbgut, Mutation nach Volkslevel
-- [ ] Aufgaben: Schwierigkeit
-- [ ] Duell, Karten
-- [ ] Alle Tests, Fassung 27
+- [x] Tuschewerkzeug ins Spiel, Schrift
+- [x] Schatzkammer samt Öffnen und Geschenk
+- [x] Juwelen mit Insekten, Erbgut, Mutation nach Volkslevel
+- [x] Aufgaben: Schwierigkeit
+- [x] Duell, Karten
+- [x] Alle Tests, Fassung 27
 
+Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bilder mit `tools/bereiche-bilder.mjs`. Offen aus dem Großen Umbau: 9 bis 12, 15 bis 19, 22 bis 25, 27 und 28.
