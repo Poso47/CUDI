@@ -340,6 +340,7 @@ def splitter():   # Bruchstück des Bernsteinherzens mit Einschluss. farbe=0 Rie
                 n.rohr(P,[.036]*13,hx('#fffdf4') if v>0 else hx('#ffeccc'),6)
         for a,l in((.7,1.0),(1.75,1.1),(2.7,.8),(3.7,.9),(5.3,.95)): n.rohr([(C(a)*.28,y,S(a)*.5-.08),(C(a)*l*.55,y+.04,S(a)*l*.72-.04),(C(a)*l*.82,y,S(a)*l*.98)],[.03,.018,.014],hx('#fffaf0'),6)
         n.fertig('seide')
+exec(open(__file__.replace('modelle.py','welt.py')).read())
 exec(open(__file__.replace('modelle.py','koenigin.py')).read()) if N.startswith('k_') or N=='larve' else globals()[N]()
 if SN and N in('tanne','stumpf','stein'): schneedecke()
 # ---- Bild
