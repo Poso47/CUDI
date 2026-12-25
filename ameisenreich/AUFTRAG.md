@@ -274,7 +274,7 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [x] 7 Duftspur schön und als ungefähre Richtung
 - [x] 8 Lobby lebendig: Himmel, Sonne, Wolken, Wetter der Spielwelt, Bäume, laufende Tiere
 - [x] 9 Sichtbare Verletzungen: Beine, Fühler, Kiefer und Teile des Hinterleibs fehlen, in drei Stufen, langsamer je schwerer, Blutspur, wächst beim Erholen nach. Keine Risse
-- [ ] 10 Baustelle in Stufen
+- [ ] 10 Baustelle in Stufen: Skizze `vorlagen/baustelle/baustelle.jpg` (Quelle `tools/entwurf-bau/`), Ja steht aus
 
 **B Abläufe**
 - [x] 11 Start nur mit Königin, ein Arbeiterinnen-Ei, Rest Futter für die erste Sammlerin

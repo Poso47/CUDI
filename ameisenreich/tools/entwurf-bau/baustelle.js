@@ -1,0 +1,20 @@
+// Sichtbarer Bau: Reisig-Gerüst, dann Lage für Lage Lehm aus dem Baustoff der Art, zuletzt Einrichtung. Entsteht aus dem fertigen Raumbild, gilt darum für jede Art, Kreuzung und Mutation
+const BAUV = {};   // je Raum: Lehmklumpen im Ton des Raums
+function zweig(x,a,b,c,d,w,s){ const mx = (a+c)/2+(hash2(s,3,1)-.5)*w*5, my = (b+d)/2+(hash2(s,5,2)-.5)*w*3; for (const [f,k] of [['#24100a',w*1.75],['#8a5a32',w]]){ x.strokeStyle = f; x.lineWidth = k; x.beginPath(); x.moveTo(a,b); x.quadraticCurveTo(mx,my,c,d); x.stroke(); } x.strokeStyle = '#c08a50'; x.lineWidth = w*.34; x.beginPath(); x.moveTo(a-w*.2,b); x.quadraticCurveTo(mx-w*.25,my,c-w*.2,d); x.stroke(); }
+function lehmK(x,a,b,r,c,s){ x.beginPath(); for (let i=0;i<8;i++){ const t = i/8*6.283+hash2(s,i,4), q = r*(.82+hash2(s,i,7)*.36); x[i ? 'lineTo' : 'moveTo'](a+Math.cos(t)*q*1.12,b+Math.sin(t)*q*.88); } x.closePath(); x.fillStyle = c; x.fill(); x.strokeStyle = '#24100a'; x.lineWidth = r*.26; x.stroke(); x.fillStyle = 'rgba(30,8,2,.3)'; x.beginPath(); x.ellipse(a+r*.2,b+r*.34,r*.66,r*.32,0,0,6.283); x.fill(); }
+function baustellen(c,L,tt){
+  const N = c.nest, {ts,ox,oy} = L, Zo = {}; for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i] && N.t[i] === 0) (Zo[N.rv[i]] = Zo[N.rv[i]] || []).push(i);
+  for (const k in Zo){ const id = +k, r = raumBild(c,id); if (!r) continue; const T = Zo[k], soll = new Set(T), zu = (x,y) => soll.has(nIdx(x,y)), ton = mixC(r.c0,'#7a4626',.35), hell = mixC(r.c0,'#c08a54',.4);
+    const hoch = i => Math.min(1,(N.pr[i] || 0)/BAU.zeit), X = i => ox+(i%NW)*ts, Y = i => oy+((i/NW)|0)*ts; ctx.save(); if (NEST.p){ const u = ts/NB; ctx.translate(ox,oy); ctx.scale(u,u); ctx.clip(NEST.p); ctx.scale(1/u,1/u); ctx.translate(-ox,-oy); } ctx.lineJoin = ctx.lineCap = 'round';
+    // 1. Gerüst aus Reisig, jede Stelle anders gesteckt
+    for (const i of T){ const q = hoch(i); if (q >= 1) continue; const x = X(i), y = Y(i), h = n => hash2(i,n,11)-.5, w = ts*.034, li = !zu(i%NW-1,(i/NW)|0), re = !zu(i%NW+1,(i/NW)|0);
+      zweig(ctx,x+ts*(.14+h(1)*.1),y+ts*.97,x+ts*(.2+h(2)*.16),y+ts*(.1+h(3)*.12),w,i); zweig(ctx,x+ts*(.72+h(4)*.14),y+ts*.97,x+ts*(.66+h(5)*.2),y+ts*(.16+h(6)*.16),w*.9,i+9);
+      zweig(ctx,x+ts*(li ? .06 : -.08),y+ts*(.62+h(7)*.14),x+ts*(re ? .92 : 1.08),y+ts*(.5+h(8)*.16),w*.85,i+17); if (hash2(i,9,2) > .45) zweig(ctx,x+ts*.1,y+ts*(.3+h(9)*.1),x+ts*.86,y+ts*(.24+h(10)*.2),w*.7,i+31); }
+    // 2. Lehm wächst Lage für Lage nach oben, Oberkante krumm und noch feucht
+    ctx.save(); ctx.beginPath(); const rand = []; for (const i of T){ const q = hoch(i); if (!q) continue; const x = X(i), y = Y(i), n = 6, P = []; const fr = d => { const g = i%NW+d, h = (i/NW)|0; return !zu(g,h) && inNest(g,h) && N.t[nIdx(g,h)] === 0 && N.rv[nIdx(g,h)] !== id; }, lf = fr(-1), rf = fr(1), voll = zu(i%NW,((i/NW)|0)-1) && hoch(nIdx(i%NW,((i/NW)|0)-1)) > 0; for (let u=0;u<=n;u++){ const v = u/n, ab = voll ? 0 : Math.max(lf ? Math.pow(Math.max(0,1-v/.6),1.6) : 0,rf ? Math.pow(Math.max(0,1-(1-v)/.6),1.6) : 0); P.push([x+ts*v,Math.min(y+ts,y+ts*(1-q)+ab*ts*(q*.96)+(hash2(i%NW*n+u,(i/NW)|0,5)-.5)*ts*.13)]); } ctx.moveTo(x,y+ts); for (const p of P) ctx.lineTo(...p); ctx.lineTo(x+ts,y+ts); ctx.closePath(); const ob = (i/NW|0)-1; if (q < 1 || zu(i%NW,ob) && hoch(nIdx(i%NW,ob)) <= 0 || (lf || rf) && !voll) rand.push([i,P]); if (voll) for (const [f,e] of [[lf,0],[rf,1]]) if (f) rand.push([i+500,[0,.25,.5,.75,1].map(v => [x+ts*(e+(hash2(i,v*8,31)-.5)*.1)-ts*.06,y+ts*v])]); }
+    ctx.save(); ctx.clip(); const b = r.b; ctx.drawImage(r.t,ox+b.x*ts,oy+b.y*ts,b.w*ts,b.h*ts); ctx.drawImage(r.d,ox+b.x*ts,oy+b.y*ts,b.w*ts,b.h*ts); ctx.restore(); ctx.restore();
+    for (const [i,P] of rand){ ctx.beginPath(); P.forEach((p,n) => ctx[n ? 'lineTo' : 'moveTo'](p[0],p[1]+ts*.05)); ctx.strokeStyle = alphaC('#3a1808',.42); ctx.lineWidth = ts*.12; ctx.stroke();
+      P.forEach((p,n) => { if (n < P.length-1) lehmK(ctx,p[0]+ts*.08,p[1]+ts*.02,ts*(.066+hash2(i,n,21)*.034),n%3 ? ton : hell,i*7+n); }); }
+    // 3. Fertige Blöcke in der Baustelle: Fugen verstreichen
+    ctx.restore(); }
+}
