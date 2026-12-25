@@ -11,6 +11,7 @@ const R1='#a83020',T1=(o)=>ahn({c:'#8c2c40',h:'#ffd0dc',farbe:i=>mix('#a03048','
 const mit=(o,p)=>x=>{const s=KW.stufe();if(p.b){beinWeg(x,o,s);}else{if(p.g)geweih(x,s,1);ahn(o)(x);}if(p.r)blueten(x,s);if(p.g)geweih(x,s);if(p.b)bein(x,s);};
 const beinWeg=(x,o,s)=>{bein(x,s,1);if(s&&o)ahn({...o,ohneHinter:1})(x);};
 Object.assign(KN,{s_g:mit({c:'#8f3020',zahnlos:1},{g:1}),s_r:mit({c:'#9a2c34',h:'#ffd0dc',farbe:i=>mix('#a03048','#f0a0bc',i*.12)},{r:1}),s_b:mit({c:'#8a3a20'},{b:1}),s_a:mit({c:'#8c2c40',h:'#ffd0dc',farbe:i=>mix('#a03048','#f0a0bc',i*.2),li:'#ffe8d0',gl:'#ffc06a',auge:'#ffd24a',zahnlos:1},{g:1,r:1,b:1})});
+window.STF={geweih,blueten,bein,ast};
 const N=['Jungkönigin','Nestkönigin','Volkskönigin','Reichskönigin','Urkönigin'];
 const reihe=(k,y,w,t,sub,T)=>[1,2,3,4,5].map((s,i)=>q(k,270+i*202,y,w,'',T[i],s)).join('')+`<div class="a" style="left:26px;top:${y+34}px;width:150px;${TX}"><b style="font-size:23px;color:#ffd24a">${t}</b><div style="font-size:15.5px;font-weight:600">${sub}</div></div>`;
 SEITE.F1=()=>NBILD({raeume:[[184,92,1000,492,56]],tiefe:16})+kz('','Jedes Körperteil wächst mit','').replace('. ','')+N.map((n,i)=>`<div class="a" style="left:${170+i*202}px;top:60px;width:200px;text-align:center;font-size:17px;font-weight:700;${TX}">${i+1}. ${n}</div>`).join('')
