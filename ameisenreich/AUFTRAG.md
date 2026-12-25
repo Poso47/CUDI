@@ -233,3 +233,4 @@ Tempo von Laufen, Graben und Bauen deutlich senken, ohne die Schwierigkeit zu ä
 ## 25.12. 15 Königinnen, Hügel, fließende Lobby
 **Auftrag:** Acht weitere Königinnen (zusammen 15, genau 3 legendär) als echte Ameisen mit kleiner Hilfe fürs Volk, eigenem Hügel und 5 Stufen. Lobby 1 schöner und fließender.
 **Stand:** Skizzen in `vorlagen/koenigin_neu`, `vorlagen/huegel`, `vorlagen/lobby_koenigin`, Ja steht aus. Danach alles zusammen einbauen.
+**Go (25.12.):** einbauen, Freischaltung bis Level 50 verteilen. Dazu fünf Ideen für Mutation und Kreuzung der Königin nur als Skizze zeigen.
