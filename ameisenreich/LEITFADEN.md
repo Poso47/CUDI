@@ -180,7 +180,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 - Erfolg Zucht / Kreuzung: gewöhnlich 95 / 60 %, selten 62 / 39 %, episch 32 / 20 %, legendär 11 / 7 %. Jeder Fehlschlag gibt 5 Punkte dazu ○.
 - Drei Larven zur Wahl, nach drei Generationen eine eigene Art mit eigenem Namen und eigener Karte ○.
 - Neue Kraft: Elternteil A gibt das WIE, Elternteil B das WAS ○.
-- **Königinnen mutieren und kreuzen: 5 Vorschläge gezeigt (25.12.), Wahl steht aus ○**, Bilder `vorlagen/koenigin_misch/`, Quelle `tools/entwurf-lobby/misch.js`: 1 Hochzeitsflug (zwei Königinnen), 2 Königinnenfutter (Mutation aus drei Larven), 3 Wandlung (Wahl mitten in der Runde, nur für diese Runde), 4 Bund der Arten (Königin mit gezähmtem Tier), 5 Dynastie (drei Generationen). Empfehlung: 2 für Mutationen, 1 für Kreuzungen, 5 später als Fernziel. Fähigkeiten bleiben nur unterstützend ✔. Nichts davon bauen ohne Ja.
+- **Königinnen mutieren und kreuzen ✔ (25.12.): Kombination aus 4 Bund der Arten und 5 Dynastie.** Wie genau umgesetzt wird ○: drei Möglichkeiten in `vorlagen/koenigin_dynastie/` (Quelle `tools/entwurf-lobby/dynastie.js`): 1 Drei Erbstücke (je Generation Kopf, Rücken oder Beine), 2 Die Prinzessin (Tochter wächst über drei Level in einer Thronkammer), 3 Ahnenhalle (Stammbaum mit Häusern). Empfehlung: Körperteile aus 1, Aufzucht aus 2, die Halle später, gebaut wird erst nach dem Ja. Gezeigt waren 5 Vorschläge, Bilder `vorlagen/koenigin_misch/`, Quelle `tools/entwurf-lobby/misch.js`: 1 Hochzeitsflug (zwei Königinnen), 2 Königinnenfutter (Mutation aus drei Larven), 3 Wandlung (Wahl mitten in der Runde, nur für diese Runde), 4 Bund der Arten (Königin mit gezähmtem Tier), 5 Dynastie (drei Generationen). Fähigkeiten bleiben nur unterstützend ✔. Nichts davon bauen ohne Ja.
 - 16 Mutationen, 4 je Seltenheit ✔. Sechs gezeichnete Beispielkreuzungen: 1 selten, 3 episch, 2 legendär.
 
 ### Karten, Level, Laden, Duell
@@ -469,6 +469,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. | Feinde greifen auch die Brut an | Ablauf, Brut |
 | 25.12. | **Lobby 1 „Goldener Abend“ ✔.** Königinnen sehen noch nicht nach Ameise aus, neu zeichnen. Fähigkeiten verbessern. **Der Hügel richtet sich nach der Königin, nicht mehr nach dem Biom des Levels ✔**, jede bringt ihr passendes Biom mit | Lobby, Königin, Nest |
 | 25.12. | **Go: 15 Königinnen, Fähigkeiten, Hügel und Lobby einbauen ✔**, Freischaltung bis Level 50 verteilt ✔. Gewünscht: 5 Ideen für Mutationen und Kreuzungen bei der Königin, erst als Skizze | Königin, Nest, Lobby |
+| 25.12. | **Königinnen: Bund der Arten und Dynastie zusammen ✔**, drei Möglichkeiten zur Umsetzung gewünscht | Königin, Zucht |
 | 25.12. | **Eingebaut (Fassung 16):** 15 Königinnen mit Wachstum und Fähigkeiten, Hügel je Königin, neue Lobby. Prüfung: `tools/koenigin-test.mjs`. Wer schon eine Königin hatte, behält sie. Level 32 bis 50 fehlen, deshalb sind Gift bis Sterne noch nicht erreichbar | Königin, Nest, Lobby |
 | 25.12. | **15 Königinnen statt 7, davon nur 3 legendär ✔.** Hügel je Königin bestätigt ✔, einbauen. Lobby 1 ja, aber schöner, bessere Übergänge, fließender ✔ | Königin, Nest, Lobby |
 | 25.12. | **Königinnen-Fähigkeiten nur unterstützend, die ersten waren zu stark ✔** | Königin |
