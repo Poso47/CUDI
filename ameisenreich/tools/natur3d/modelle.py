@@ -299,6 +299,47 @@ def kristall():   # Kristallgruppe mit geschliffenen Kanten. farbe=0..2
         for k in range(6):
             q=(k+1)%6; hell=.25+.5*((k*37+i*17)%10)/10; c0,c1=mi(hx(F[0]),hx(F[1]),hell*.35),mi(hx(F[0]),hx(F[1]),hell); A=[m.pt(W[0][k][0],c0),m.pt(W[0][q][0],c0),m.pt(W[1][q][0],c1),m.pt(W[1][k][0],c1)]; m.f.append(tuple(A)); m.f.append((m.pt(W[1][k][0],c1),m.pt(W[1][q][0],c1),m.pt(sp,mi(hx(F[1]),(1,1,1),.35))))
     m.fertig('kr'); g.fertig('fels',1)
+def splitter():   # Bruchstück des Bernsteinherzens mit Einschluss. farbe=0 Riesenkraft (Hornkäfer), 1 Flügel, 2 Seide
+    import bmesh
+    f=int(o.get('farbe',0)); sc.cycles.film_transparent_glass=False; sc.cycles.max_bounces=14; sc.cycles.transmission_bounces=10
+    U=[[(-.78,-.62),(-.1,-1.12),(.7,-.86),(1.02,.02),(.6,.72),(.2,1.22),(-.86,.72)],[(-.5,-.95),(.02,-1.35),(.62,-.55),(1.0,.62),(.52,1.4),(-.35,.86),(-.92,.3)],[(-.5,-1.1),(.42,-.92),(.95,-.3),(.72,.52),(-.05,1.32),(-.5,.5),(-1.0,.0)]][f]
+    bm=bmesh.new(); r_=random.Random(f+3)
+    for x,z in U: bm.verts.new((x,r_.uniform(-.1,.12),z))
+    for k,(x,z) in enumerate(U): bm.verts.new((x*.72+r_.uniform(-.05,.05),-.42+r_.uniform(-.05,.07),z*.76+r_.uniform(-.05,.05))); bm.verts.new((x*.6,.42+r_.uniform(-.08,.05),z*.62))
+    bmesh.ops.convex_hull(bm,input=bm.verts); bmesh.ops.dissolve_limit(bm,angle_limit=.12,verts=bm.verts,edges=bm.edges); me=bpy.data.meshes.new('sp'); bm.to_mesh(me); g=bpy.data.objects.new('sp',me); sc.collection.objects.link(g)
+    q=g.modifiers.new('b','BEVEL'); q.width=.035; q.segments=2
+    m=bpy.data.materials.new('harz'); m.use_nodes=True; t=m.node_tree; b=t.nodes['Principled BSDF']; I=b.inputs; I['Base Color'].default_value=(*hx(['#ffb648','#ffd460','#ffcf78'][f]),1); I['Roughness'].default_value=.04; I['Transmission Weight'].default_value=1; I['IOR'].default_value=1.18; I['Coat Weight'].default_value=1; I['Coat Roughness'].default_value=.03; me.materials.append(m)
+    n=t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=2.2; u=t.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.12; t.links.new(n.outputs[0],u.inputs['Height']); t.links.new(u.outputs[0],I['Normal'])
+    k=Netz(None); gl=bpy.data.materials.new('glut'); gl.use_nodes=True; e=gl.node_tree.nodes['Principled BSDF']; vc=gl.node_tree.nodes.new('ShaderNodeVertexColor'); vc.layer_name='c'; gl.node_tree.links.new(vc.outputs[0],e.inputs['Emission Color']); e.inputs['Emission Strength'].default_value=1; e.inputs['Base Color'].default_value=(0,0,0,1); k.m=gl   # Glut hinter dem Einschluss
+    X=[p[0]*.8 for p in U]; Y=[p[1]*.8 for p in U]; M=k.pt((0,.2,.0),hx('#ffe9a0')); W=[[k.pt((X[i]*h,.2+.08*h,Y[i]*h),hx(c)) for i in range(7)] for h,c in((.5,'#ffcc48'),(.85,'#f09a1c'),(1.08,['#b04a06','#c07008','#b86414'][f]))]
+    for i in range(7): j=(i+1)%7; k.f.append((M,W[0][i],W[0][j])); [k.f.append((W[h][i],W[h+1][i],W[h+1][j],W[h][j])) for h in(0,1)]
+    k.fertig('glut')
+    if f==0:
+        n=Netz(stoff('kaefer',.3,0,.7,bump=.08,fleck=.1)); c=hx('#2a0f06'); y=-.12
+        n.kugel((0,y,-.3),(.34,.13,.42),c); n.kugel((0,y,.13),(.29,.13,.2),c); n.kugel((0,y,.34),(.14,.1,.12),c); n.rohr([(0,y,.36),(.01,y-.03,.56),(.0,y-.02,.72)],[.07,.06,.05],c)
+        for v in(-1,1):
+            n.rohr([(0,y,.68),(v*.09,y,.76),(v*.2,y,.8)],[.05,.04,.015],c); n.rohr([(v*.12,y,.22),(v*.2,y,.42),(v*.12,y,.58)],[.05,.035,.012],c)
+            for a,d,h in((.12,.34,.2),(-.18,.06,0),(-.45,-.42,-.3)): n.rohr([(v*.22,y,a),(v*.5,y,a+(d-a)*.4+.06),(v*.62,y,d+h*.4)],[.05,.04,.018],c)
+        n.fertig('kaefer',1)
+    elif f==1:
+        def hell(n_,st): h=stoff(n_,.2,0,.6,bump=0,fleck=.04); b_=h.node_tree.nodes['Principled BSDF']; b_.inputs['Emission Strength'].default_value=st; h.node_tree.links.new([q for q in h.node_tree.nodes if q.type=='VERTEX_COLOR'][0].outputs[0],b_.inputs['Emission Color']); return h
+        n=Netz(hell('fl',.55)); ad=Netz(stoff('ad',.4,bump=0)); c=hx('#6a2c08'); y=-.12; Z0=V((-.12,y,-.72))
+        for w,l,br in((.42,1.75,.27),(-.38,1.3,.25)):   # zwei Flügel, an einem Gelenk, Spitzen rund
+            D=V((S(w),0,C(w))); Q=V((C(w),0,-S(w))); F=lambda q:br*(S(math.pi*min(1,q)**1.35)**.55 if 0<q<1 else .02); P=[Z0+D*l*i/16+V((0,-.02*(w>0),0)) for i in range(17)]; n.blatt(P,F,lambda q,e_:mi(hx('#fffbe6'),hx('#ffe6a0'),q*.7),.04,tuple(Q))
+            for e_ in(-1,1): ad.rohr([p_+Q*e_*F(i/16)+V((0,-.03,0)) for i,p_ in enumerate(P)],[.026]*17,c,6)
+            for e_,b0 in((-.35,13),(.4,14)): ad.rohr([P[i]+Q*e_*F(i/16)+V((0,-.03,0)) for i in range(b0)],lambda t:.02-.012*t,c,6)
+        ad.kugel(Z0+V((0,-.03,-.04)),(.12,.09,.13),c); n.fertig('fl'); ad.fertig('ad')
+    else:
+        def hell(n_,st): h=stoff(n_,.35,0,.3,bump=0,fleck=.05); b_=h.node_tree.nodes['Principled BSDF']; b_.inputs['Emission Strength'].default_value=st; h.node_tree.links.new([q for q in h.node_tree.nodes if q.type=='VERTEX_COLOR'][0].outputs[0],b_.inputs['Emission Color']); return h
+        n=Netz(hell('seide',.4)); y=-.05; K=lambda z:.4*math.sqrt(max(0,1-(z/.62)**2))   # Kokon: Spindel, schräg umwickelt
+        n.kugel((0,y,-.08),(.38,.17,.6),hx('#c9a878'))
+        for v,m_ in((1,9),(-1,5)):
+            for i in range(m_):
+                z=-.5+i*1.0/(m_-1); P=[]
+                for k_ in range(13): x=-1+k_/6; zz=z+v*.13*x; h_=K(zz); P.append((x*h_,y-.19*math.sqrt(max(0,1-x*x))*(h_/.4)-.02-(.02 if v<0 else 0),zz-.08))
+                n.rohr(P,[.036]*13,hx('#fffdf4') if v>0 else hx('#ffeccc'),6)
+        for a,l in((.7,1.0),(1.75,1.1),(2.7,.8),(3.7,.9),(5.3,.95)): n.rohr([(C(a)*.28,y,S(a)*.5-.08),(C(a)*l*.55,y+.04,S(a)*l*.72-.04),(C(a)*l*.82,y,S(a)*l*.98)],[.03,.018,.014],hx('#fffaf0'),6)
+        n.fertig('seide')
 exec(open(__file__.replace('modelle.py','koenigin.py')).read()) if N.startswith('k_') or N=='larve' else globals()[N]()
 if SN and N in('tanne','stumpf','stein'): schneedecke()
 # ---- Bild
@@ -307,7 +348,7 @@ if o.get('schatten','1')=='1': bpy.ops.mesh.primitive_plane_add(size=60); bpy.co
 def sonne(rx,rz,st,c,w): l=bpy.data.lights.new('s','SUN'); l.energy=st; l.color=c; l.angle=math.radians(w); q=bpy.data.objects.new('s',l); q.rotation_euler=(math.radians(rx),0,math.radians(rz)); sc.collection.objects.link(q)
 if o.get('licht')=='oben': sonne(42,-145,4.4,(1,.92,.78),5); sonne(12,0,.8,(.8,.88,1),60)   # Sprites von oben: Schatten unten rechts wie im Atlas
 else: sonne(50,-40,4.6,(1,.88,.68),4); sonne(66,140,2.4,(1,.78,.5),10); sonne(70,30,.7,(.6,.75,1),30)
-w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.55,.7,1,1); w.node_tree.nodes['Background'].inputs[1].default_value=(.3 if N.startswith('k_') else .5)
+w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=((1,.8,.5,1) if N=='splitter' else (.55,.7,1,1)); w.node_tree.nodes['Background'].inputs[1].default_value=(.3 if N.startswith('k_') else .5)
 c=bpy.data.cameras.new('k'); c.type='ORTHO'; k=bpy.data.objects.new('k',c); sc.collection.objects.link(k); sc.camera=k; n=math.radians(float(o.get('neig',9))); B=max(b[0]-a[0],b[2]-a[2]+.1)*1.16; c.ortho_scale=B; m=V(((a[0]+b[0])/2,0,(a[2]+b[2])/2)); k.location=m+V((0,-30*C(n),30*S(n))); k.rotation_euler=(math.pi/2-n,0,0); c.clip_end=200
 if 'rahmen' in o: X,Z,B=[float(v) for v in o['rahmen'].split(',')]; c.ortho_scale=B; k.location=V((X,0,Z))+V((0,-30*C(n),30*S(n)))
 r=sc.render; r.engine='CYCLES'; r.film_transparent=True; r.resolution_x=PX; r.resolution_y=int(o.get('hoch',PX)); r.image_settings.color_mode='RGBA'; r.filepath=O; r.threads_mode='FIXED'; r.threads=int(o.get('kerne',1)); sc.cycles.samples=int(o.get('proben',48)); sc.cycles.use_denoising=True; sc.view_settings.view_transform='Standard'; sc.view_settings.look='Medium High Contrast' if N.startswith('k_') else 'None'; bpy.ops.render.render(write_still=True)
