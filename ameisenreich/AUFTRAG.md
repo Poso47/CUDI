@@ -290,7 +290,7 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 **C Bedienung und Einstieg**
 - [x] 20 Keine aufploppenden Kommentare, keine Namen im Nest
 - [x] 21 Anleitung klappt zu einem Knopf zusammen
-- [ ] 22 Eine kompakte Anleitung statt drei Level, danach echte Level
+- [ ] 22 Eine kompakte Anleitung statt drei Level, danach echte Level. Führerin ist die Mutter als Geist (letzter Wille), sie fragt nach dem Schlüpfen den Spielernamen ab, die Königin heißt danach so. Zuerst Skizze
 - [ ] 23 Ruckeln und Ladezeit: Ursache finden und beheben
 
 **D Karten, Laden, Geschichte**
