@@ -90,8 +90,8 @@ def k_lavinia():
     for e in range(6): q=e/6*TAU; sp.blatt([ls[1]+(T.to_3x3()@V((-.32*t/8,S(q)*(.13+.16*S(t/8*2.6)),C(q)*(.13+.16*S(t/8*2.6))))) for t in range(9)],lambda t:.06*(1-t)**.7+.002,gc,.4,T.to_3x3()@V((0,C(q),-S(q))),6)
     sp.fertig('lanze')
     b=form('brust',[((.18,0,1.28),(.48,.45,.45),braun),((-.2,0,1.18),(.24,.24,.24),braun),((.62,0,1.3),(.2,.22,.22),braun)],ch,.026,6); faerben(b,lambda p,n:braun)
-    mh=lambda p:mi(hx('#f08c08'),hx('#ffe68a'),max(0,min(1,(p.z-.85)*1.0+R.uniform(-.25,.35)))); haare(flaeche(b,3000,lambda p,n:p.x<.3),.18,mh,.007,(-.5,0,.1)); haare(flaeche(b,5200,lambda p,n:p.x>.22),.40,mh,.0085,(-1.25,0,.22))
-    kf=form('kopf',[((1.0,0,1.44),(.32,.38,.38),braun),((1.14,0,1.2),(.22,.25,.27),braun)],ch,.022,7); faerben(kf,lambda p,n:mi(braun,hx('#8a4a10'),max(0,n.z)*.5)); haare(flaeche(kf,1100,lambda p,n:p.x<1.12 and abs(n.y)<.8),.12,hx('#ffcf6a'),.0045,(-.5,0,.2))
+    mh=lambda p:mi(hx('#ff9a08'),hx('#fff0a0'),max(0,min(1,(p.z-.85)*1.0+R.uniform(-.25,.35)))); haare(flaeche(b,3000,lambda p,n:p.x<.3),.18,mh,.007,(-.5,0,.1)); haare(flaeche(b,5200,lambda p,n:p.x>.22),.40,mh,.0085,(-1.25,0,.22))
+    kf=form('kopf',[((1.0,0,1.44),(.32,.38,.38),braun),((1.14,0,1.2),(.22,.25,.27),braun)],ch,.022,7); faerben(kf,lambda p,n:mi(hx('#b8700e'),hx('#ffc24a'),max(0,min(1,.5+n.z*.4+(p.x-1.15)*.9)))); haare(flaeche(kf,2400,lambda p,n:p.x<1.2 and abs(n.y)<.85),.085,hx('#ffd87a'),.005,(-.5,0,.25))
     mk=Netz(gm)   # goldene Stirnplatte
     [mk.blatt([(1.17,0,1.80),(1.31,0,1.70),(1.385,0,1.56),(1.40,0,1.42),(1.395,0,1.28),(1.375,0,1.16)],lambda t:(.17*(1-t)**.9+.012)*(1+.25*S(t*3)),gc,-.6,(0,1,0),10)]+[mk.rohr([(1.36,e*.05,1.62),(1.32,e*.2,1.70),(1.2,e*.34,1.80),(1.02,e*.40,1.92)],[.03,.045,.04,.004],gc,12) for e in(-1,1)]; mk.fertig('maske'); stein3((1.385,0,1.6),.06,'#ff5a14',(1,0,.35))
     for e in(-1,1): waben_auge((1.06,e*.3,1.46),(.18,.125,.27),(0,e,0),'#a02a06','#ffb02a')
@@ -135,7 +135,11 @@ def k_nyxara():
     au=Netz(glueh(stoff('augen',.05,0,1,bump=0,fleck=0),'#3ab0ff',2.6)); ri=Netz(chitin('rand',rau=.2,coat=.8))
     for x,y,z,r in((.86,.13,1.3,.085),(.74,.32,1.26,.065),(.74,.14,1.48,.06),(.58,.34,1.42,.05)):
         for e in(-1,1): d=V((x-.5,e*y,z-1.2)).normalized(); p=V((x,e*y,z)); ri.kugel(p-d*.03,r*1.28,(.006,.004,.02),n=20); au.kugel(p+d*.02,r,lambda d_,q:mi(hx('#1a5aff'),hx('#c8f4ff'),max(0,d_.dot(d))**2),n=20)
-    for e in(-1,1): horn(ri,[(.93,e*.05,1.40),(.92,e*.2,1.43),(.82,e*.36,1.52),(.66,e*.46,1.68)],.06,(.01,.006,.03),hx('#8a9aff'))
+    if o.get('ruhig','0')=='1':   # halb geschlossene Lider: gleichgültiger Blick
+        for x,y,z,r in((.86,.13,1.3,.085),(.74,.32,1.26,.065),(.74,.14,1.48,.06),(.58,.34,1.42,.05)):
+            for e in(-1,1): d=V((x-.5,e*y,z-1.2)).normalized(); ri.kugel(V((x,e*y,z))+d*.022+V((-.004,0,r*.62)),(r*1.2,r*1.2,r*.82),hx('#1a1240'),n=24)
+    else:
+      for e in(-1,1): horn(ri,[(.93,e*.05,1.40),(.92,e*.2,1.43),(.82,e*.36,1.52),(.66,e*.46,1.68)],.06,(.01,.006,.03),hx('#8a9aff'))
     au.fertig('augen'); ri.fertig('rand'); kn=Netz(ch); za=Netz(glueh(stoff('zahn',.15,.2,.8,bump=.05),'#8ac8ff',.35))
     for e in(-1,1): kn.rohr([V((.78,e*.13,1.1)),V((.98,e*.15,1.0)),V((1.04,e*.13,.8))],[.13,.15,.09],nacht,16); za.rohr(bogen((1.05,e*.12,.79),(.92,e*.05,.4),.08,10,(1,0,0)),lambda t:.055*(1-t)+.002,hx('#eaf2ff'),12); kn.rohr([V((.64,e*.28,1.02)),V((.98,e*.42,1.16)),V((1.2,e*.36,.94)),V((1.28,e*.3,.7))],[.055,.06,.055,.02],vio,12)
     kn.fertig('klauen'); za.fertig('zahn'); be=Netz(chitin('klinge',rau=.28,coat=.5,bump=.04,fleck=.1,glanz=.8)); sil=hx('#b8c8ff')
@@ -143,7 +147,7 @@ def k_nyxara():
         for e in(-1,1):
             H=V((h[0],e*h[1],h[2])); g2=V((g[0],e*g[1]*.85,g[2])); f2=V((ft[0],e*ft[1]*.8,ft[2]))
             if AUF:
-                if i==0: g2=H+V((.62,e*.55,.72 if e<0 else .5)); f2=g2+V((.95,-e*.05,.30 if e<0 else -.05))
+                if i==0 and o.get('ruhig','0')=='0': g2=H+V((.62,e*.55,.72 if e<0 else .5)); f2=g2+V((.95,-e*.05,.30 if e<0 else -.05))
                 else: f2=DREHI@f2
             klinge(be,H,g2,f2,.125,nacht,sil,e)
     be.fertig('beine'); se=glueh(stoff('seide',.4,.3,.3,bump=0,fleck=.05),'#cfe0ff',.06); k=Netz(se); tau_=Netz(glueh(stoff('tau',.03,0,1,bump=0,fleck=0,glanz=1),'#8ad4ff',.9)); M0=V((.46,0,1.56)); W_=[]; NZ=11
@@ -154,7 +158,7 @@ def k_nyxara():
             a,b=W_[j][lv],W_[(j+1)%NZ][lv]; k.rohr(bogen(a,b,-.07,8),lambda t:.009,hx('#f4f8ff'),6)
             for u in(.3,.5,.7): tau_.kugel(a.lerp(b,u)+V((0,0,-.07*S(u*3.14)-.012)),.017,hx('#c8efff'),n=10)
     k.rohr([M0+V((C(i/40*TAU)*.27,S(i/40*TAU)*.29,0)) for i in range(41)],lambda t:.035,hx('#e8f0ff'),12); k.fertig('krone')
-    m=stoff('schleier',.5,.2,0,bump=0,fleck=.05,haar=.4); glueh(m,'#9ab8ff',.12); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.13; n=Netz(m); g=Netz(se); L=[]; NU,NV=60,72   # Schleier von der Krone über den Rücken
+    m=stoff('schleier',.5,.2,0,bump=0,fleck=.05,haar=.4); glueh(m,'#9ab8ff',.12); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.3; n=Netz(m); g=Netz(se); L=[]; NU,NV=60,72   # Schleier von der Krone über den Rücken
     Ax,Zx=V((.3,0,1.8)),V((-2.9,0,1.5))
     for i in range(NU+1):
         t=i/NU; w=[]
