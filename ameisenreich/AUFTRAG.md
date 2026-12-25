@@ -265,21 +265,21 @@ Stand: Ja für alles (25.12.): Insekten so einbauen, Bedienfeld so einbauen (Inf
 Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürzungen echte, sichtbare Abläufe machen. Aussehen erst als Skizze, klare Regeln direkt bauen.
 
 **A Aussehen, erst Skizze, dann Ja**
-- [ ] 1 Erde im Nest im Stil der Königin, nicht mehr matschig und knetig
-- [ ] 2 Welt draußen: Wiese, Bäume, Büsche, Äste, Steine, alles stimmig
-- [ ] 3 Futter neu im Stil der Königin, richtige Größe, verbindet sich mit dem Raum
-- [ ] 4 Symbole neu, aus den Ameisen gebaut (toter Kopf, Kampf mit VS)
-- [ ] 5 Königinnenkammer und Brutstätte mit eigenem Biom, kein rosa Leuchten
-- [ ] 6 Futterlager mit eigenem Biom
-- [ ] 7 Duftspur schön und als ungefähre Richtung
-- [ ] 8 Lobby lebendig: Himmel, Sonne, Wolken, Wetter der Spielwelt, Bäume, laufende Tiere
+- [x] 1 Erde im Nest im Stil der Königin, nicht mehr matschig und knetig
+- [x] 2 Welt draußen: Wiese, Bäume, Büsche, Äste, Steine, alles stimmig
+- [x] 3 Futter neu im Stil der Königin, richtige Größe, verbindet sich mit dem Raum
+- [x] 4 Symbole neu, von Hand getuscht, zeigen die Handlung (ersetzt die Köpfe)
+- [x] 5 Königinnenkammer und Brutstätte mit eigenem Biom, kein rosa Leuchten
+- [x] 6 Futterlager mit eigenem Biom
+- [x] 7 Duftspur schön und als ungefähre Richtung
+- [x] 8 Lobby lebendig: Himmel, Sonne, Wolken, Wetter der Spielwelt, Bäume, laufende Tiere
 - [ ] 9 Sichtbare Verletzungen (Fühler, Beine), langsamer je schwerer
 - [ ] 10 Baustelle in Stufen
 
 **B Abläufe**
 - [ ] 11 Start nur mit Königin, ein Arbeiterinnen-Ei, Rest Futter für die erste Sammlerin
 - [ ] 12 Bauen: Futter holen, tragen, arbeiten, zurück; gemeinsam; stärkere Arten tragen mehr
-- [ ] 13 Arbeiterinnen sammeln nicht, bei vielen teilen sie sich auf
+- [x] 13 Arbeiterinnen sammeln nicht, bei vielen teilen sie sich auf
 - [x] 14 Graben ein wenig schneller
 - [ ] 15 Umzug der Königin als Animation, Animation für jede Tätigkeit
 - [ ] 16 Ein Block reicht für das erste Kampftier (große mehr), nah an der Königin erlaubt, ein Block Abstand, Kreuzungen dürfen fließen

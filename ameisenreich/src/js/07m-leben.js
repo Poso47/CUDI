@@ -81,12 +81,16 @@ function lobAmeise(x,p,C,tt,o){   // Seitenansicht im Strich der Königin. p zä
   for (const [h,fu,t] of LBEIN) bein(h,fu,t,0); }
 const lobStern = (x,a,b,r,al) => { x.globalAlpha = al; x.fillStyle = '#fffbe8'; x.beginPath(); for (let i=0;i<8;i++){ const w = i*Math.PI/4, q = i&1 ? r*.2 : r; x[i ? 'lineTo' : 'moveTo'](a+Math.cos(w)*q,b+Math.sin(w)*q); } x.closePath(); x.fill(); x.globalAlpha = 1; };
 const LGL = {}, lobGl = (x,a,b,r,c,al) => { let g = LGL[c]; if (!g){ const [cv,z] = mkCv(96,96), q = z.createRadialGradient(48,48,0,48,48,48); q.addColorStop(0,c); q.addColorStop(1,c+'00'); z.fillStyle = q; z.fillRect(0,0,96,96); g = LGL[c] = cv; } x.globalAlpha = Math.max(0,al); x.drawImage(g,a-r,b-r,2*r,2*r); x.globalAlpha = 1; };
+// Wetter über der Wiese: im Frost fällt Schnee, im Vulkan steigt Asche, Wüste und Tiefe bleiben trocken, sonst zieht alle zwei Minuten ein Schauer durch
+function lobWetter(x,tt,b){ if (b === 'desert' || b === 'cave' || b === 'stern' || b === 'sonne') return; const u = tt%120, st = b === 'frost' || b === 'volcano' ? 1 : Math.max(0,Math.min(1,(u-70)/4,(98-u)/4)); if (!st) return;
+  x.save(); x.beginPath(); x.rect(0,-20,1200,150); x.clip(); if (b === 'frost' || b === 'volcano'){ const auf = b === 'volcano' ? -1 : 1; x.fillStyle = auf < 0 ? 'rgba(255,150,70,.8)' : 'rgba(255,255,255,.92)'; x.beginPath(); for (let i=0;i<70;i++){ const a = (hash2(i,1,9)*1240+Math.sin(tt*.7+i)*14+tt*6)%1240-20, y = ((hash2(i,2,9)*160+auf*tt*(9+hash2(i,3,9)*12))%160+160)%160-20, r = 1.1+hash2(i,4,9)*1.7; x.moveTo(a+r,y); x.arc(a,y,r,0,6.283); } x.fill(); }
+  else { x.fillStyle = `rgba(52,74,104,${.26*st})`; x.fillRect(0,-20,1200,150); x.strokeStyle = `rgba(214,232,250,${.62*st})`; x.lineWidth = 1.6; x.lineCap = 'round'; x.beginPath(); for (let i=0;i<90;i++){ const y = (hash2(i,2,9)*170+tt*(330+hash2(i,3,9)*90))%170-24, a = hash2(i,1,9)*1240-y*.22; x.moveTo(a,y); x.lineTo(a-3.2,y+14); } x.stroke(); } x.restore(); }
 function lobDraussen(x,tt,q){   // Wolken ziehen, zwei Ameisen laufen durchs Gras, Blütenstaub treibt. Bei Königinnen der Nacht leuchten stattdessen Sterne
   const b = hugArt(q), nacht = b === 'stern' || b === 'cave' || b === 'volcano', W = kw('wolke'); x.save(); x.beginPath(); x.rect(0,-20,1200,128); x.clip();
   if (!nacht) for (const [a,y,w,v,al] of [[120,44,170,5,.96],[470,24,120,3.4,.85],[760,50,146,4.4,.92],[1080,28,104,3,.8]]){ const u = ((a+tt*v+200)%1600)-200; x.globalAlpha = al; x.drawImage(W,u-w/2,y-w*.25,w,w*.5); }
   else for (let i=0;i<34;i++) lobStern(x,hash2(i,1,3)*1200,4+hash2(i,2,3)*76,1.5+hash2(i,3,3)*3,.35+.5*Math.sin(tt*(1+hash2(i,4,3))+i)**2); x.restore(); x.globalAlpha = 1;
   const C = lobFarben(q); for (const [a0,a1,v,z] of [[60,470,15,0],[1150,735,13,5]]){ const l = Math.abs(a1-a0), u = (tt*v+z*30)%(2*l), hin = u < l, a = a0+(hin ? u : 2*l-u)*Math.sign(a1-a0); x.save(); x.translate(a,113); const s = .56; x.scale((hin ? 1 : -1)*Math.sign(a1-a0)*s,s); lobAmeise(x,u/(18.4*s),C,tt,{z,c:hin ? '' : ['berry','crumb'][z/5|0],steht:false}); x.restore(); }
-  lobGras(x,b); }
+  lobGras(x,b); lobWetter(x,tt,b); }
 const LGR0 = {}; function lobGras(x,b){ if (!LGR0[b]){ const [c,y] = mkCv(1600,66), W = WELT[b] || WELT.meadow; y.scale(4/3,4/3); if (W.b[3] > .15){ const R = mulberry32(4); for (let i=0;i<230*Math.min(1,W.b[3]+.2);i++){ const a = R()*1200; if (a > 500 && a < 700) continue; buschMal(y,W,R()*6|0,a,24+R()*14,1.5+R()*.8); } } LGR0[b] = c; } x.drawImage(LGR0[b],0,102,1200,49.5); }
 function lobLeben(t,still){
   const cv = $('lobT'); if (!cv) return;
