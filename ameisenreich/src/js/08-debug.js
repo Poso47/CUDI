@@ -1,4 +1,4 @@
-// ---------- Debug-Werkzeug (F2, ?debug, 5× auf „Ameisenreich“ tippen oder Einstellungen → Fehlerbericht) ----------
+// ---------- Debug-Werkzeug (F2, ?debug, 5× auf „Ameisenreich“ tippen oder Mehr → Fehlerbericht) ----------
 // Zweck: Werte live ändern, Fehler fangen und als Bericht kopieren, Cheats zum schnellen Testen.
 // Fehler: mit Quelldatei und Zeile, Zusammenhang und letzten Aktionen, bleibt über Neuladen erhalten. Neue Prüfungen: PRUEF.push([Bereich, Name, Funktion]).
 const DBG = {on:false, errors:[], simMs:0, renMs:0, fps:60, el:null, tick:0, spur:[], lang:0, alt:store.get('ameisenreich.log') || null,
@@ -22,7 +22,7 @@ function dbgError(e, where){
   if (alt){ alt.n++; if (alt.n > 3 && alt.n % 60) return; }
   else if (DBG.errors.length < 30) DBG.errors.push({n:1, t:G ? Math.round(G.t) : 0, where:where||'', kurz, quelle:wo, lage:dbgLage(), spur:DBG.spur.slice(-12), msg});
   if (!alt) try { store.set('ameisenreich.log', {build:BUILD, wann:new Date().toISOString(), fehler:DBG.errors.slice(-10)}); } catch(_){}
-  if (DBG.errors.length === 1 && !alt) try { toast('Ein Fehler ist aufgetreten. Einstellungen → Fehlerbericht.','danger'); } catch(_){}
+  if (DBG.errors.length === 1 && !alt) try { toast('Ein Fehler ist aufgetreten. Mehr → Fehlerbericht.','danger'); } catch(_){}
   if (DBG.on) dbgRender(true);
 }
 window.addEventListener('error', e => dbgError(e.error || e.message, (e.filename||'').split('/').pop()+' '+dbgOrt(e.lineno)));
@@ -48,7 +48,7 @@ function dbgReport(){
 }
 function dbgCopy(txt, label){
   const done = () => toast(label+' kopiert – einfach in den Chat einfügen.','good');
-  const fallback = () => { const ta = $('dbgOut'); ta.hidden = false; ta.value = txt; ta.focus(); ta.select(); try { document.execCommand('copy'); done(); } catch(_){ toast('Text markiert – bitte selbst kopieren.'); } };
+  const fallback = () => { let ta = $('dbgOut'); if (!ta || !DBG.on){ ta = document.createElement('textarea'); ta.style.cssText = 'position:fixed;inset:20% 10%;width:80%;height:50%;z-index:500'; ta.onblur = () => ta.remove(); document.body.appendChild(ta); } ta.hidden = false; ta.value = txt; ta.focus(); ta.select(); try { document.execCommand('copy'); done(); } catch(_){ toast('Text markiert – bitte selbst kopieren.'); } };
   try { navigator.clipboard.writeText(txt).then(done, fallback); } catch(_){ fallback(); }
 }
 // ---- Selbsttest: jeder Bereich einmal durch, Ergebnis als Liste
