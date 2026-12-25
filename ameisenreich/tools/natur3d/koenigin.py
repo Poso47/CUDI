@@ -43,7 +43,7 @@ def bein(n,h,g,f,w,c,seite,i,haar,gm=None,geh=1):   # Hüfte, Knie, Fuß
     h,g,f=V(h),V(g),V(f)
     if LAUF: q=(PH+i*.5+(0 if seite<0 else .5))*TAU*1; f.x+=S(q)*.3*geh; f.z+=max(0,C(q))*.26*geh; g.x+=S(q)*.14*geh; g.z+=max(0,C(q))*.12*geh
     if AUF and not FLUG:   # hintere Füße bleiben am Boden, das vorderste Paar greift an
-        if i==0: hoch=(.34 if seite<0 else -.02)+SW*seite; h0=V(h); g=h0+V((.6,seite*.5,.34+hoch*.5)); f=g+V((.78,seite*.1,.1+hoch))
+        if i==0: hoch=(float(o.get('nah',.34)) if seite<0 else float(o.get('fern',-.02)))+SW*seite; h0=V(h); g=h0+V((.6,seite*.5,.34+hoch*.5)); f=g+V((.78,seite*.1,.1+hoch))
         else: f=DREHI@f; g=g.lerp((h+f)*.5+V((0,0,.55)),.35)
     if FLUG: s=S(PH*TAU+i)*.05; g=h+V((-.22+s,seite*.22,-.3)); f=g+V((-.45+s,seite*.02,-.42))
     d=lambda t,q:mi(c,tuple(v*.22 for v in c),.85*max(0,t-.55)*2.0+.3*(t<.08))
@@ -239,6 +239,7 @@ def k_netz():   # Netzherrin: Ameisenkörper, Flügel aus Seide, Hinterleib aus 
     krone3(Matrix.Translation((.93,0,1.71)),.25,.46,'#eef2ff','#ffb02a')
 def k_krone(): krone3(Matrix(),.6,1.05,'#ffb62e','#ff2a1a')
 def larve(): larve3((0,0,.5),1.6,.15)
+exec(open(__file__.replace('modelle.py','reich.py')).read())
 globals()[N]()
 if 'vorn' in o or AUF:
     e=bpy.data.objects.new('dreh',None); sc.collection.objects.link(e)
