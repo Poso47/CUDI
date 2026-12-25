@@ -265,9 +265,9 @@ Stand: Ja für alles (25.12.): Insekten so einbauen, Bedienfeld so einbauen (Inf
 Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürzungen echte, sichtbare Abläufe machen. Aussehen erst als Skizze, klare Regeln direkt bauen.
 
 **A Aussehen, erst Skizze, dann Ja**
-- [ ] 1 Erde im Nest aus Blender, nicht mehr matschig und knetig
+- [ ] 1 Erde im Nest im Stil der Königin, nicht mehr matschig und knetig
 - [ ] 2 Welt draußen: Wiese, Bäume, Büsche, Äste, Steine, alles stimmig
-- [ ] 3 Futter neu aus Blender, richtige Größe, verbindet sich mit dem Raum
+- [ ] 3 Futter neu im Stil der Königin, richtige Größe, verbindet sich mit dem Raum
 - [ ] 4 Symbole neu, aus den Ameisen gebaut (toter Kopf, Kampf mit VS)
 - [ ] 5 Königinnenkammer und Brutstätte mit eigenem Biom, kein rosa Leuchten
 - [ ] 6 Futterlager mit eigenem Biom
