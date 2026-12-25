@@ -299,3 +299,10 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [ ] 26 Gratiswabe alle 24 Stunden und kleine Geschenke
 - [ ] 27 Film, Schlacht: Beine und Fühler fallen ab, kurz, hart und episch, kein Disney-Film (Wirkung wie im Anime, aber unser Stil)
 - [ ] 28 Film, Flucht (zuerst Ameise, danach Biene und Spinne genauso): Königin schwer ramponiert, kommt kaum voran, findet unterwegs etwas Futter, gräbt sich ein, hinterlässt mit letzter Kraft eine **gewöhnliche** Königinnenlarve, die sich von der eigenen Mutter ernährt. Mit dieser gewöhnlichen Königin startet das Spiel
+
+## 26.12.: Schatzkammer, Aufgaben, Duell und Karten verbessern (Nutzer)
+„Die Schatzkammer, Aufgaben, Duell und Karten müssen auch verbessert werden.“ Alle vier Bereiche im neuen Look (Methode der Königin, getuschte Symbole). Erst Skizzen, gebaut wird nach dem Ja.
+- [ ] Schatzkammer
+- [ ] Aufgaben
+- [ ] Duell
+- [ ] Karten

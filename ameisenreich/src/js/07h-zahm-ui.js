@@ -1,6 +1,4 @@
 // ---------- Bedienung beim Zähmen: Feld unten auf der Oberfläche, Zähler für Blütenduft, Anleitungen ----------
-SYM.duft = '<g stroke="#2a1408" stroke-width="5">'+[0,1,2,3,4].map(i => `<ellipse cx="48" cy="25" rx="13" ry="18" fill="#ff86c8" transform="rotate(${i*72} 48 48)"/>`).join('')+'<circle cx="48" cy="48" r="12" fill="#ffe36a"/></g>';
-SYM.herz = '<path d="M48 84C4 54 12 16 34 16c8 0 12 6 14 11 2-5 6-11 14-11 22 0 30 38-14 68z" fill="#ff5a8a" stroke="#2a1408" stroke-width="5" stroke-linejoin="round"/>';
 document.querySelector('.stat-mat').insertAdjacentHTML('afterend','<div class="stat" id="sDuftW" title="Blütenduft" hidden>'+sym('duft')+'<b id="sDuft">0</b></div>');
 $('stage').insertAdjacentHTML('beforeend','<div id="zpan" hidden></div>');
 let zZu = null;   // weggetipptes Tier

@@ -123,19 +123,5 @@ function feldHinweis(){   // die ersten Male steht über dem Feld, dass Halten e
   if ((settings.halt || 0) >= 3 || !$('rtut').hidden) return; settings.halt = (settings.halt || 0)+1; saveSettings();
   const t = $('rtipp'), P = lage($('rpan')); t.textContent = 'Halte ein Symbol gedrückt: Dann steht da, was es macht.'; t.hidden = false; t.style.left = Math.max(8,P.x+(P.w-t.offsetWidth)/2)+'px'; t.style.top = Math.max(50,P.y-t.offsetHeight-40)+'px'; clearTimeout(langN); langN = setTimeout(() => { t.hidden = true; },4200); }
 
-// ---- Weitere Symbole: Uhr und die Ziele der Geschichte
-{ const K = 'stroke="#2a1408" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"', G_ = (d,f) => `<path d="${d}" fill="${f}" ${K}/>`, W_ = (d,w = 4,f = '#fff',o = .85) => `<path d="${d}" fill="none" stroke="${f}" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  Object.assign(SYM,{
-    uhr:G_('M40 6h16v12h-16z','url(#sy-gW)')+G_('M74 20l8 8-7 7-8-8z','url(#sy-gW)')+`<circle cx="48" cy="55" r="34" fill="url(#sy-gW)" ${K}/><circle cx="48" cy="55" r="24" fill="url(#sy-gC)" ${K}/>`+W_('M48 55V40M48 55l10 7',6,'#2a1408',1)+W_('M20 44c4-9 10-14 18-17'),
-    ei:G_('M48 8C68 8 82 34 82 56a34 32 0 0 1-68 0C14 34 28 8 48 8z','url(#sy-gC)')+W_('M29 38c3-9 8-14 14-17',6),
-    rueck:G_('M44 10v18c26 0 42 14 42 34 0 14-8 22-18 26 6-20-4-32-24-32v18L8 42z','url(#sy-gG)')+W_('M22 41L37 25M50 36c12 1 20 6 25 14',5),
-    welle:G_('M5 88C5 50 26 18 58 18c18 0 30 11 32 25-9-8-23-7-26 3-4 13 12 17 27 13v29z','url(#sy-gB)')+W_('M18 70c4-20 16-36 34-41',5)+W_('M46 74c10 6 24 6 36 0',5),
-    schnee:[9,4].map(w => `<g transform="translate(48 48)" fill="none" stroke="${w > 5 ? '#2a1408' : '#e6f6ff'}" stroke-width="${w+(w > 5 ? 3 : 1)}" stroke-linecap="round" stroke-linejoin="round">${[0,60,120].map(a => `<path transform="rotate(${a})" d="M0-40V40M-11-33L0-23 11-33M-11 33L0 23 11 33"/>`).join('')}</g>`).join(''),
-    blatt:G_('M12 84C2 44 30 10 86 10 92 62 58 96 22 78','#e8932a')+W_('M12 84C30 58 50 40 72 24M40 52l-4-22M50 42l24 4M30 66l26 6',5,'#7a3208',.9)+W_('M24 46c8-14 20-22 34-26',4,'#ffe0a0',.8),
-    netz:[8,3.6].map((w,i) => `<g fill="none" stroke="${i ? '#fff' : '#2a1408'}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"><path d="M48 6V90M8 24L88 72M88 24L8 72"/><path d="M48 20Q60 32 74 34 68 48 74 62 58 66 48 78 38 66 22 62 28 48 22 34 38 32 48 20z"/><path d="M48 34Q54 40 61 41 58 48 61 55 53 57 48 63 43 57 35 55 38 48 35 41 43 40 48 34z"/></g>`).join(''),
-    honig:G_('M48 6C64 32 80 46 80 63a32 29 0 0 1-64 0C16 46 32 32 48 6z','url(#sy-gG)')+W_('M27 60c0 11 7 18 16 21',6)+`<path d="M58 40c6 8 10 14 11 20" fill="none" stroke="#b96a08" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>`,
-    trichter:`<ellipse cx="48" cy="58" rx="42" ry="30" fill="url(#sy-gS)" ${K}/><ellipse cx="48" cy="60" rx="30" ry="20" fill="#c08a4a" ${K} stroke-width="3"/><ellipse cx="48" cy="62" rx="18" ry="11" fill="#5e3416" ${K} stroke-width="3"/>`+G_('M42 64C28 56 24 38 34 26c-1 14 6 20 14 26M54 64c14-8 18-26 8-38 1 14-6 20-14 26','url(#sy-gR)'),
-    sieg:G_('M20 90V10','none')+G_('M22 12c18-10 32 10 58 0-6 14-6 24 0 38-26 10-40-10-58 0z','url(#sy-gR)')+W_('M30 20c10-4 18 0 26 3',4)
-  }); }
 // Ziele als Symbole. Der Text steht dahinter, wenn man die Ziele antippt
 const ZSYM = {gather:'food', stock:'lager', lager:'lager', brut:'brut', pop:'volk', level:'star', chambers:'bau', rv:'bau', deep:'zieh', spider:'feind', conquer:'sieg', survive:'uhr', bugs:'feind', kills:'feind', boss:'feind', waves:'wache', honig:'honig', lion:'trichter', laub:'blatt', flut:'welle', frost:'schnee', netze:'netz', duel:'krone', research:'star'};
