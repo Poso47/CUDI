@@ -497,6 +497,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. | Königinnen: nur passive Fähigkeiten, `vorlagen/koenigin_neu/2_Faehigkeiten.jpg` neu | Königin |
 | 25.12. | Skizzen gezeigt, Ja steht aus ○: sieben Hügel, sieben Königinnen (inzwischen je 15, siehe oben), drei Lobbys `vorlagen/lobby_drei` | Nest, Königin, Lobby |
 | 25.12. | Alles langsamer, Kamera folgt dem Nest, Funde versteckt, Texte gehen weg, Brutstätte und Eingang neu | Tempo, Bedienung, Nest |
+| 25.12. | **Film, ehrlicher Stand (Nutzer fragte nach):** läuft fehlerfrei, etwa 7 von 10. Offen: Königinnen in der Teamwahl größer und mächtiger (✔ gewünscht), Schlacht ohne Haufen und mit verschiedenen Haltungen, Blitz und Riss im Herz ausarbeiten, richtige Filmmusik (kostenlose Lizenz), Ja zu den 3D-Königinnen im Film steht aus, Bienen und Spinnen noch gesperrt. Reihenfolge ○: nach Design und Splitterraub | Film |
 | 24.12. | Verteidigerinnen, 4 bis 10 Plätze, Duell mit 5 oder 10 Karten bestätigt, dazu eigenes Duell-Deck | Karten, Duell |
 
 **Nie wieder als Vorlage nehmen:** Reviere aus der Farbfüllung (`z_Reviere_1`, `z_Reviere_2`), die Biome in `1_Nest`, `2_Biome`, `3_Biome`, Landschaften mit Himmel (`x_Biome`), die sechs Bienennester (`W_Bienennest_Auswahl`) und die Bilder B1 bis B11.

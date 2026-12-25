@@ -19,7 +19,7 @@
 60 Bilder je Sekunde, laufende Beine, schlagende Flügel, Kamerafahrten. Im Spiel selbst gezeichnet, überspringbar. Noch ohne Ton.
 - **Film 1 (70 Sekunden):** Weltenbaum, der Bund, das Herz bricht, Kälte und Hunger, drei Anklagen, Aufmarsch, Schlacht, Königin gegen Königin, der Baum fällt und die Zeit bleibt stehen.
 - **Teamwahl (10 Sekunden Vorschau):** im stillstehenden Augenblick, „Wen führst du?“.
-- **Film 2 (54 Sekunden, je Volk eigene Rettung):** Karmina gräbt sich unter das Feuer, Aurelia fliegt durch die brennende Krone, Nyxara schwingt am Faden über die Flammen. Danach verliert sie Volk, Zuhause und Krone, findet unter einer Wurzel die Larve und beginnt neu. Das letzte Bild geht in die erste Aufgabe über.
+- **Film 2 (45 Sekunden, je Volk eigene Rettung):** Karmina gräbt sich unter das Feuer, Aurelia fliegt durch die brennende Krone, Nyxara schwingt am Faden über die Flammen. Danach verliert sie Volk, Zuhause und Krone, findet unter einer Wurzel die Larve und beginnt neu. Das letzte Bild geht in die erste Aufgabe über.
 - **Königinnen (Namen ○):** Karmina, Aurelia, Nyxara. Echter, wuchtiger Insektenkörper in Rüstung, ruhiger stolzer Blick. Quelle `tools/geschichte/mitte.js`, von vorn und von der Seite.
 - **○ Die gewählte Königin ist die spielbare:** Sie verliert die Krone und wird mit den Stufen wieder mächtig (passt zu „die Königin soll sich im Laufe des Spiels verbessern“).
 - Solange Bienen und Spinnen noch nicht gebaut sind, darf die Teamwahl nur anbieten, was wirklich spielbar ist.
