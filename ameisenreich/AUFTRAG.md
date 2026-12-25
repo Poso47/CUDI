@@ -334,3 +334,4 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Erfolge einbauen (Nektar nur für die vier schwersten, `src/js/07b-ach.js`, Bilder `tusche-bauen.mjs nur=^erf`)
 - [x] Spielstart mit Königin allein einbauen (`alleinStart`, `alleinSchritt` in `04f-revier.js`, Test `tools/start-test.mjs`)
 - [x] (Fassung 30) Film umbauen (Ja 26.12.): 8 Bilder aus `film_ende.jpg`, die Schlacht episch und detailliert, Gliedmaßen fallen ab; Bernsteinlarve in der Geschichte erst später finden lassen
+- [ ] Film als echtes Blender-Video: Figuren mit Gelenken, flüssige Bewegung, echte Kamera. Zuerst der Zweikampf als Probe, nach dem Ja der ganze Film.
