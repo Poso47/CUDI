@@ -333,4 +333,4 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Bildfolge Film: Schlacht, Flucht, letzte Larve, sie frisst die Mutter, Kokon, junge Königin (`tools/entwurf-start/ende.mjs`)
 - [x] Erfolge einbauen (Nektar nur für die vier schwersten, `src/js/07b-ach.js`, Bilder `tusche-bauen.mjs nur=^erf`)
 - [x] Spielstart mit Königin allein einbauen (`alleinStart`, `alleinSchritt` in `04f-revier.js`, Test `tools/start-test.mjs`)
-- [ ] Film umbauen (Ja 26.12.): 8 Bilder aus `film_ende.jpg`, die Schlacht episch und detailliert, Gliedmaßen fallen ab; Bernsteinlarve in der Geschichte erst später finden lassen
+- [x] (Fassung 30) Film umbauen (Ja 26.12.): 8 Bilder aus `film_ende.jpg`, die Schlacht episch und detailliert, Gliedmaßen fallen ab; Bernsteinlarve in der Geschichte erst später finden lassen

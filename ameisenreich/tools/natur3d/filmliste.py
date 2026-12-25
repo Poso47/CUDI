@@ -28,6 +28,7 @@ J['b_karmina']=('k_karmina',640,ZK,8,78); K['b_karmina']=K['b_ameise']
 J['b_nyxara']=('k_nyxara',680,'vorn=18 schatten=0 rahmen=-.3,1.75,6.2 hoch=461',8,78); K['b_nyxara']=K['b_spinne']
 J['x_karmina']=('k_karmina',640,ZK+' wund=1 krone=0 auf=24 hub=.2 nah=.5 fern=.6',0,82)
 J['w_karmina']=('k_karmina',600,'schatten=0 wund=1 krone=0 rahmen=-.1,1.26,5.6 hoch=420',8,78)
+J['v_karmina']=('k_karmina',800,'schatten=0 wund=1 krone=0 umhang=0 rahmen=-.1,1.26,5.6 hoch=560',0,82)
 for n,sw in dict(d1='glut=1',d2='glut=.35',d3='glut=0',d4='glut=0 frass=.35',d5='glut=0 frass=.65',d6='glut=0 frass=1.05').items(): J[n+'_karmina']=('k_karmina',800,'wund=1 liegt=1 umhang=0 krone=0 rahmen=-.1,1.26,5.6 hoch=560 '+sw,0,82)
 for a in('karmina','ameise','spinne'): J['g_'+a]=('k_beinteil',340 if a=='karmina' else 220,'art=%s schatten=0 rahmen=.15,.55,2.4 hoch=%d'%(a,160 if a=='karmina' else 103),0,82)
 J['p_ameise']=('k_ameise',460,'soldat=1 schatten=0 vorn=14 rahmen=-.1,1.4,5.2 hoch=356 auf=17 hub=.2 nah=.16 fern=.02',0,78); J['p_spinne']=('k_spinne',490,'soldat=1 schatten=0 vorn=18 rahmen=0,1.4,5.4 hoch=327 auf=15 hub=.2 nah=.16 fern=.02',0,78)   # fliegend, ohne Bodenschatten
