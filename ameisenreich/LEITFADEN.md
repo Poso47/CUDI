@@ -554,3 +554,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 - `node tools/rundgang.mjs <Ordner> neu|mitte|ende|tiere [Breite Höhe]` fotografiert jede Seite und jedes Fenster und meldet abgeschnittene Texte, Knöpfe außerhalb des Bildes, kaputte Wörter und schief sitzende Tiere. Die Bilder danach selbst ansehen.
 - Text und Knöpfe bleiben innerhalb des Papiers, Meldungen verdecken nie die Leiste, die Weltkarte hat keine Kachelkanten.
 - Wartende Ameisen stehen nicht im Schacht und nie genau übereinander.
+
+## Vorschläge vom 26.12., noch ohne Ja ○
+- **Spielstart (Skizze `vorlagen/start/spielstart.jpg`):** sechs Augenblicke: allein, ein einziges Ei (Arbeiterin), sie gräbt den Weg nach oben, der Rest Futter reicht genau für die erste Sammlerin, Duftspur zur Beere, das Nest wächst und die Kamera geht zurück. Offen ○: Ist die Königin im Spiel die **junge** aus der letzten Larve (Vorschlag: ja, jung und schwach; verletzt ist die Mutter im Film)?
+- **Neue Erfolge (Skizze `vorlagen/start/erfolge.jpg`):** 12 Trophäen auf Erdstufen: Aus einem Ei, Maulwurf, Volles Haus, Kein Kratzer, Bossjägerin, Duellheldin, Splitterdiebin, Bändigerin, Überraschungsei, Eigene Linie, Hofstaat, Das Bernsteinherz. Belohnung offen ○ (Vorschlag: kleine einmalige Nektarmenge nur bei den vier schwersten).

@@ -326,3 +326,7 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Meldungen verdecken die Leiste nicht; Ameisen stehen nicht im Raster im Schacht
 - [ ] Offen, Nutzer fragen: Erfolge passen noch zum alten Spiel
 
+## 26.12.: Skizzen Spielstart und Erfolge
+- [x] Spielstart als Bildfolge in echter Spielgrafik (`tools/entwurf-start/start.mjs`)
+- [x] Zwölf neue Erfolge als Trophäen (`tools/entwurf-start/erfolge.js`)
+- [ ] Ja des Nutzers, dann zweiter Durchgang „Nicht nach KI“, dann bauen

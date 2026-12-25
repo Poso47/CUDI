@@ -134,4 +134,5 @@ s5_waechst(x){hoehle(x,1,'lila');const E=[['Ab Volkslevel 1','Ameisen','#f08a24'
  wort(x,'Je höher dein Volkslevel, desto besser die Karten.',422,357,15.5,{j:.4});},
 s6_vergleich(x){hoehle(x,2,'blau');const z=Object.keys(SPECIES).filter(isZ),L=['lasius','atta','cata',z[3],z[27]||z[5]];
  [['So sind sie im Spiel',0],['Flach getuscht',1]].forEach(([t,f])=>{const b=140+f*148;schnur(x,[[14,b-62],[430,b-50],[832,b-62]],3.4);(f?['Flach','getuscht']:['So wie jetzt','im Spiel']).forEach((t,i)=>wort(x,t,84,b-10+i*22,19,{f:'#ffd23a',max:130}));L.forEach((s,i)=>{const a=212+i*132;kart(x,s,a,b,92,{n:i+3,flach:f,d:[-.04,.03,-.02,.04,-.03][i],g:['#e7cf9c','#cfe09a','#d8c8e0','#e6b98a','#e2c07e'][i],st:2});klammer(x,a,b-[55,53,52,53,55][i]-6);});});}});
+if(typeof EXTRA==='function')EXTRA(seiten,{kammer,erde,kopfE,stufe,fl,kurve,linie,wort,ameise,haufen,krone,kart,tier,queen:B.queen,sy,strich,stein,Z,T});
 }
