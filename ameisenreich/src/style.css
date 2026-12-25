@@ -555,3 +555,12 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 @media (prefers-reduced-motion:reduce){.expb u,.est span.an{animation:none}}
 .node .stern{position:absolute;left:50%;top:calc(100% - 5px);transform:translateX(-50%);display:flex;filter:drop-shadow(0 1px 1px #170a08)}
 @media (max-width:700px){.fbtn{padding:8px 14px;font-size:17px}}
+
+#endWende{margin:.2em auto .1em;max-width:34em;padding:.5em .9em;border-left:4px solid #ffb52a;background:rgba(255,181,42,.12);border-radius:10px;font-style:italic;color:#ffe6b8;text-align:left}
+.kbild{display:block;width:100%;height:100%;background-size:400% 100%;background-position:0 0;transform:rotate(-90deg)}
+
+.sziel{display:flex;flex-wrap:wrap;gap:.2em .9em;font-size:.86em;color:var(--muted)}
+.sziel span{display:inline-flex;align-items:center;gap:.3em;opacity:.75}
+.sziel .an{opacity:1;color:#ffd36a}
+.sziel svg{width:1.3em;height:1.3em;filter:grayscale(1)}
+.sziel .an svg{filter:none}

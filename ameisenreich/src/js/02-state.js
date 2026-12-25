@@ -233,7 +233,7 @@ function serialize(){
     spiderKills:g.spiderKills, bugKills:g.bugKills||0, stat:g.stat, goalDone:g.goalDone, minHp:g.minHp, cam:{...cam},
     label:(g.cfg.title || '')+' · '+(BIOMES[g.biome] || BIOMES.forest).n+' · '+SPECIES[g.colonies[0].spKey].n, savedAt:Date.now(),
     fog:Array.from(g.fog).join(''),
-    foods:g.foods.map(f => ({x:r1(f.x),y:r1(f.y),kind:f.kind,amount:r1(f.amount),max:f.max,regen:f.regen,seed:f.seed,r:r1(f.r)})),
+    foods:g.foods.map(f => ({x:r1(f.x),y:r1(f.y),kind:f.kind,amount:r1(f.amount),max:f.max,regen:f.regen,seed:f.seed,r:r1(f.r),laub:f.laub > 0 ? r1(f.laub) : undefined,feind:f.feind || undefined})),
     spiders:g.spiders.map(s => ({kind:s.kind,x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0,big:s.big && r1(s.big),boss:s.boss})), nextBeetle:g.nextBeetle,
     colonies:g.colonies.map(c => ({food:r1(c.food), hp:r1(c.hp), maxHp:c.maxHp, lastHit:c.lastHit, queue:c.queue, hatchT:c.hatchT,
       up:c.up, alive:c.alive, auto:c.auto, st:c.st, chambers:c.chambers, digSlot:c.digSlot, nest:c.nest ? packNest(c.nest) : null, mat:c.mat ? {soil:r1(c.mat.soil), chit:r1(c.mat.chit)} : null, rev:c.rev ? packRev(c) : undefined, xp:r1(c.xp), lv:c.lv, tp:c.tp, tal:c.tal, cd:c.cd, buff:c.buff,

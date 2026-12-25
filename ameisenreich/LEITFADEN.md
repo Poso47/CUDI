@@ -192,7 +192,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 - Bekannte Karten kommen öfter als neue, episch und legendär sind sehr selten ✔. Je Karte: 81,95 % gewöhnlich, 17 % selten, 0,9 % episch, 0,15 % legendär ○.
 
 **Level**
-- Höchstens Level 50 ✔, heute 31 gebaut, 7 Welten. **Zwei getrennte Zähler ✔ (25.12.): Volkslevel durch EXP, Story-Level durch die Geschichte.** Geschichte, Kampagne und Story sind dasselbe ✔. Hauptgeschichte „Das Bernsteinherz“, EXP-Zahlen und Ablauf: `GESCHICHTE.md` (bindend, soweit dort ✔). **Einzige Grenze ist Volkslevel 50 ✔, kein Deckel je Kapitel.** Früher galt „Aufstieg nur über die Geschichte“, das ist ersetzt.
+- Höchstens Level 50 ✔, alle 50 im Spiel, 11 Welten. **Zwei getrennte Zähler ✔ (25.12.): Volkslevel durch EXP, Story-Level durch die Geschichte.** Geschichte, Kampagne und Story sind dasselbe ✔. Hauptgeschichte „Das Bernsteinherz“, EXP-Zahlen und Ablauf: `GESCHICHTE.md` (bindend, soweit dort ✔). **Einzige Grenze ist Volkslevel 50 ✔, kein Deckel je Kapitel.** Früher galt „Aufstieg nur über die Geschichte“, das ist ersetzt.
 - Hauptkarten, die man zum Weiterkommen braucht, kommen nie aus Glück ✔.
 
 **Königin** ✔ (25.12.)
@@ -445,7 +445,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Schatzkammer, im Spiel seit 25.12. ✔:** Schaufenster, Edelwaben, Wunschkarten, Nektar und Öffnen in drei Schritten nach `vorlagen/laden`. Alles für Euro steht als „Noch nicht kaufbar“ da, es gibt kein Bezahlsystem.
 
-**Noch nicht im Spiel:** Level 32 bis 50, Zucht, Kreuzung, Mutationen, Erbgut, fünf weitere Modi, Bienen, Spinnen.
+**Noch nicht im Spiel:** Zucht, Kreuzung, Mutationen, Erbgut, fünf weitere Modi, Bienen, Spinnen.
 | Wann | Entscheidung | Gilt seitdem |
 |---|---|---|
 | 23.12. | Skizze 1 und 3 fürs Nest | `vorlagen/nest_1.jpg`, `nest_2.jpg` |
@@ -477,6 +477,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. | **Grafik anheben ✔:** Die flachen Pflanzen und Dinge sind „nicht gut“ und „stumpf“. Überall gilt: Dinge sehen aus wie in echt, mit Form, Material, Licht und Schatten; Details ja, Schnickschnack nein. Königinnen und Film müssen zur Engine passen. Quelle: eigene 3D-Modelle in `tools/natur3d/`, alle im selben Licht | Alles Sichtbare |
 | 25.12. | **Bauauftrag ✔:** Königinnen, Film 1, Teamwahl, Film 2 und neue Grafik einbauen, der Nutzer schaut später. Dazu ein Debug-Werkzeug für das große Projekt. Danach alle offenen Punkte des Spiels abarbeiten | Alles |
 | 25.12. | **30 Körperteile ✔.** Gezeigt, Ja steht aus ○: Level 32 bis 50 in vier Gebieten mit je einer Regel: Herbstwald 32–36 (Laubfall, Hirschkönig), Flussufer 37–41 (Hochwasser, Sandohrwurm), Frostland 42–45 (Bodenfrost, Rote Mordwanze), Weltenbaum 46–50 (Spinnennetze, Netzherrin). Skizzen `vorlagen/level_32_50/`, Quelle `tools/entwurf-level/`. Hauptkarten der vier Prüfungen ✔: Wanderameise, Explodierende Ameise, Patronenameise, Riesenameise | Geschichte, Königin |
+| 25.12. | **Eingebaut (Fassung 18):** Film 1, Teamwahl, Flucht mit 3D-Bildern (`07j-film.js`, Modelle `tools/natur3d`) · Volkslevel mit EXP und drei Sterne je Level (`04l-volkslevel.js`, Zielzeiten vom Bot) · Texte aller 50 Level und die Wendung je Kapitel (`04n-geschichte.js`) · Level 32 bis 50 mit Laubfall, Hochwasser, Bodenfrost, Spinnennetzen und eigenen Anführern (`04m-gebiete.js`) · Debug-Werkzeug mit Fehlerbericht und Selbsttest (`08-debug.js`). Namen, Zahlen und Texte sind Vorschläge ○. Zerstören lassen sich die Netze auch im Nest, beides zählt fürs Ziel | Alles |
 | 25.12. | **Kreuzung bei den Karten ✔, Erbstücke bei der Kreuzung ✔, Level nach sinnvoller Reihenfolge ✔.** Eingebaut (Fassung 17): gesperrte Bereiche als Erde mit Aufbruch, Kartenbereich als Kammer | Lobby, Zucht, Königin |
 | 25.12. | **Drei Erbstücke ✔, mit Veränderung je Stufe ✔. Zucht und Mutation in der Lobby im Bereich Karten ✔. Gesperrte Bereiche der Lobby sind noch Erde, als freischaltbar gekennzeichnet, und brechen beim Erreichen des Levels mit Animation auf ✔** | Königin, Zucht, Lobby |
 | 25.12. | **Königinnen: Bund der Arten und Dynastie zusammen ✔**, drei Möglichkeiten zur Umsetzung gewünscht | Königin, Zucht |

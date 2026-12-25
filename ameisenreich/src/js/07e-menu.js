@@ -11,10 +11,10 @@ const lvTxt = k => { const v = lvInfo(k); return `<b>Stufe ${v.lv}</b>${v.lv > 1
 if (settings.story == null) settings.story = 0;
 const QPIC = {};
 const queenPic = (k,st = 5) => QPIC[k+st] || (QPIC[k+st] = koenBild(k,st,360).toDataURL());
-const bossPic = i => { const kb = STORY[i].king ? STORY[i].king.k : STORY[i].nestX > 2 ? STORY[i].nests[0] : null; if (kb) return `<img src="${insSprite(kb,3,1).toDataURL()}" alt="">`; if (STORY[i].lion) return '<i class="pitpic"></i>'; const s = spiderSprites()[0]; return s && s.toDataURL ? `<img src="${s.toDataURL()}" alt="">` : ''; };
+const bossPic = i => { { const K = STORY[i].king; if (K && K.bild && ASSETS[K.bild]) return `<i class="kbild" style="background-image:url(${ASSETS[K.bild]})"></i>`; if (K && K.sp) return `<img src="${antPic(K.sp,5)}" alt="">`; } const kb = STORY[i].king ? STORY[i].king.k : STORY[i].nestX > 2 ? STORY[i].nests[0] : null; if (kb) return `<img src="${insSprite(kb,3,1).toDataURL()}" alt="">`; if (STORY[i].lion) return '<i class="pitpic"></i>'; const s = spiderSprites()[0]; return s && s.toDataURL ? `<img src="${s.toDataURL()}" alt="">` : ''; };
 let cardArt = 'ameise', queenSel = null, queenSt = 5;
 const kcard = (k,extra='') => `<button class="kc r${NATUR[k].r}${isZ(k) ? ' zahm' : ''}${famGold(k) ? ' fgold' : ''}" ${extra} style="--rc:${RAR[NATUR[k].r].c}"><img src="${antPic(k)}" alt=""><b>${spName(k)}</b><small>${taskTxt(k)}</small><i class="rs">${RAR[NATUR[k].r].s}</i></button>`;
-const foes = L => [...new Set([...(L.waves || []).map(w => w.k), ...(L.nests || []), ...(L.herd ? ['ladybug'] : [])])].map(k => INSECTS[k].pl).concat(L.pits ? ['Ameisenlöwen'] : [], L.lion ? ['der Riesen-Ameisenlöwe'] : [], L.beetles ? ['Laufkäfer'] : [], L.king ? [L.king.n] : L.boss ? ['die Wolfsspinne'] : []);
+const foes = L => [...new Set([...(L.waves || []).map(w => w.k), ...(L.nests || []), ...(L.herd ? ['ladybug'] : [])])].map(k => INSECTS[k].pl).concat(L.pits ? ['Ameisenlöwen'] : [], L.lion ? ['der Riesen-Ameisenlöwe'] : [], L.beetles ? ['Laufkäfer'] : [], L.kings ? L.kings.map(k => k.n) : L.king ? [L.king.n] : L.boss ? ['die Wolfsspinne'] : []);
 function renderStory(){
   if (settings.story > cards.won || settings.story >= STORY.length) settings.story = Math.min(cards.won, STORY.length-1);
   const i = settings.story, L = STORY[i], fix = L.deck, kn = kapNow(), K = KAP[kn], n = K.bis-K.von+1, max = rvn();
@@ -27,7 +27,7 @@ function renderStory(){
   let d = ''; for (let j=0;j<n;j++){ const [x,y] = pt(j); if (!j) d = `M${x} ${y}`; else { const [a,b] = pt(j-1), m = (a+x)/2; d += ` C${m} ${b} ${m} ${y} ${x} ${y}`; } }
   $('storyList').innerHTML = `<div class="mbg" style="background-image:url(${src});filter:${B.grade || 'none'}"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}"/></svg>`+STORY.slice(K.von,K.bis+1).map((q,j) => { const k = K.von+j, [x,y] = pt(j), st = k > cards.won ? 'lock' : k < cards.won ? 'done' : 'now';
     return `<button class="node ${st} ${j === n-1 ? 'boss' : ''}" data-st="${k}" aria-pressed="${i === k}" aria-label="Level ${j+1}: ${q.n}${st === 'lock' ? ', gesperrt' : ''}" style="left:${x}%;top:${y}%" ${st === 'lock' ? 'disabled' : ''}>${j === n-1 ? bossPic(k) : `<b>${j+1}</b>`}${k < cards.won ? sternBild(sternN(k)) : ''}</button>`; }).join('');
-  $('storyBrief').innerHTML = `<h3>${L.n}</h3><p>${L.story}</p>${L.gibt || L.wabe ? `<p class="rew">${i < cards.won ? 'Belohnung schon erhalten' : 'Belohnung: '+[L.gibt ? 'Karte '+SPECIES[L.gibt].n : '', L.wabe ? '3 Zufallskarten' : ''].filter(Boolean).join(' und ')}</p>` : ''}`;
+  $('storyBrief').innerHTML = `<h3>${L.n}</h3><p>${L.story}</p><p class="sziel">${STERNE.map((s,j) => `<span class="${((cards.st || {})[i]||0)>>j&1 ? 'an' : ''}">${sym('star')} ${j === 2 ? 'Unter '+fmtT(parT(i)) : s[0]}</span>`).join('')}</p>${L.gibt || L.wabe ? `<p class="rew">${i < cards.won ? 'Belohnung schon erhalten' : 'Belohnung: '+[L.gibt ? 'Karte '+SPECIES[L.gibt].n : '', L.wabe ? '3 Zufallskarten' : ''].filter(Boolean).join(' und ')}</p>` : ''}`;
   $('btnNext').textContent = fix ? 'Level starten' : 'Weiter';
   // Vorbereitung
   $('prepT').textContent = L.n; const f = foes(L); $('prepFoe').innerHTML = f.length ? 'Dich erwarten: <b>'+f.join(', ')+'</b>' : '';

@@ -201,6 +201,36 @@ def k_spinne():
     schultern('#c8d2f4','#4ab8ff',.2,.36,1.24,.8)
     if KR: krone3(Matrix.Translation((.52,0,1.42))@Matrix.Rotation(.1,4,'Y'),.215,.5,'#ccd6f8','#3aa8ff')
     if o.get('larve','0')=='1': larve3((-1.15,-.1,2.28),.85,.1)
+def k_netz():   # Netzherrin: Ameisenkörper, Flügel aus Seide, Hinterleib aus leuchtenden Waben
+    rot,tief,hell=hx('#4a1a5e'),hx('#160620'),hx('#9a4ab0'); ch=chitin('chitin')
+    def wabe(t,k,q,j):
+        u,v=t*9.5,q*3.2; r=round(v/.87); a=u-(.5 if r%2 else 0); d=max(abs(a-round(a)),abs(v-r*.87)*1.1); return mi(hx('#ffc44a'),hx('#3a1408'),max(0,min(1,(d-.3)*9)))
+    hl=hinterleib(ch,(-.62,0,1.1),1.95,.72,.72,-.06,wabe,hx('#ffb03a'),3)
+    lm=stoff('wabenglut',.2,.3,.8,bump=0,fleck=0); lm.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(*hx('#ff9a1e'),1); lm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.55; g=Netz(lm)
+    for i in range(5):
+        for e in range(-2,3):
+            if abs(e)==2 and i in(0,4): continue
+            x=-1.0-i*.28-(.14 if e%2 else 0); w=1-((x+1.62)/1.15)**2; y=e*.24
+            if w>0 and abs(y)<.6*w: g.kugel((x,y,1.13+.6*max(.05,w-(y/.72)**2)**.5),(.1,.1,.035),hx('#e8860e'),0,1,18)
+    g.fertig('zellen')
+    b=form('brust',[((.3,0,1.2),(.42,.33,.33),rot),((.02,0,1.12),(.3,.27,.25),rot),((-.22,0,1.06),(.2,.19,.2),rot),((.58,0,1.2),(.17,.19,.19),rot),((.18,0,1.36),(.22,.2,.15),rot)],ch,.022,7); faerben(b,lambda p,n:mi(mi(rot,hell,max(0,n.z)*.4),tief,max(0,min(.85,max(0,-n.z)*.7+.9*(abs(p.x-.13)<.014))))); haare(flaeche(b,900,lambda p,n:n.z>0),.1,hx('#e0c8ff'),.0034)
+    s=form('stiel',[((-.45,0,1.04),(.1,.12,.12),rot),((-.52,0,1.2),(.065,.13,.17),rot),((-.62,0,1.06),(.1,.1,.1),rot)],ch,.018,4); faerben(s,lambda p,n:rot)
+    kf=form('kopf',[((1.02,0,1.4),(.36,.38,.33),rot),((.9,.14,1.5),(.25,.22,.24),rot),((.9,-.14,1.5),(.25,.22,.24),rot),((1.24,0,1.3),(.2,.27,.2),rot)],ch,.022,8); faerben(kf,lambda p,n:mi(mi(rot,hell,max(0,n.z)*.45),tief,max(0,-n.z)*.55))
+    au=Netz(stoff('glut2',.1,0,1,bump=0,fleck=0)); 
+    for q,(x,y,z,r) in enumerate([(1.12,.27,1.55,.085),(1.24,.15,1.55,.07),(1.0,.34,1.52,.06),(1.3,.05,1.5,.045)]):
+        for e in(-1,1): au.kugel((x,e*y,z),r,hx('#7af0ff'),n=20)
+    k=au.m.node_tree.nodes['Principled BSDF']; k.inputs['Emission Color'].default_value=(*hx('#3ad8ff'),1); k.inputs['Emission Strength'].default_value=1.2; au.fertig('augen')
+    kn=Netz(stoff('horn',.3,.25,.6,bump=.2,bs=26,fleck=.15))
+    for e in(-1,1): kn.rohr([V((1.3,e*.2,1.24)),V((1.5,e*.3,1.2)),V((1.7,e*.24,1.13)),V((1.82,e*.08,1.05))],[.1,.1,.07,.008],lambda t,q:mi(hx('#e8e0ff'),hx('#2a0e3a'),max(0,t-.5)*1.8),16,.62)
+    kn.fertig('kiefer',1); f=Netz(ch)
+    for e in(-1,1): fuehler(f,(1.2,e*.13,1.56),(1.4,e*.42,1.9),(1.98,e*.62,1.76),.034,rot,'#7af0ff')
+    be=Netz(ch); hr=[]
+    for i,(h,g,ft) in enumerate([((.5,.18,1.03),(.95,.78,1.42),(1.5,1.3,.03)),((.18,.2,.98),(.2,1.0,1.36),(.3,1.66,.03)),((-.12,.18,.98),(-.62,.86,1.1),(-1.1,1.46,.03))]):
+        for e in(-1,1): bein(be,(h[0],e*h[1],h[2]),(g[0],e*g[1],g[2]),(ft[0],e*ft[1],ft[2]),.088,rot,e,i,hr)
+    be.fertig('beine'); f.fertig('fuehler'); haare(hr,.09,hx('#c8a8f0'),.005,(0,0,0))
+    m=fluegelstoff(); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.34; am=stoff('ader',.45,.1,.3,bump=0)
+    for e in(-1,1): fluegel3((.12,e*.24,1.7),2.5,.5,(-.8,e*.72,.12),(.6,e*.8,0),'#ffffff','#dfe8ff','#b8c8ff',m,am); fluegel3((-.08,e*.26,1.62),1.7,.36,(-.62,e*.95,.06),(.8,e*.6,0),'#ffffff','#dfe8ff','#b8c8ff',m,am)
+    krone3(Matrix.Translation((.93,0,1.71)),.25,.46,'#eef2ff','#ffb02a')
 def k_krone(): krone3(Matrix(),.6,1.05,'#ffb62e','#ff2a1a')
 def larve(): larve3((0,0,.5),1.6,.15)
 globals()[N]()

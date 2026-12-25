@@ -59,10 +59,11 @@ function revRender(c,L,tt){
     if (big){ const s = {x:0,y:0,a:0,ph:u.ph,hp:1,maxHp:1}; ctx.save(); ctx.translate(x,y); ctx.rotate(u.na ?? 1.57); ctx.scale(ts/22,ts/22); drawSpider(s); ctx.restore(); }
     else if (INV_X[u.k] && isZ(INV_X[u.k].sp)){ ctx.strokeStyle = 'rgba(255,60,40,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x,y+ts*.1,ts*.5,ts*.3,0,0,6.283); ctx.stroke(); nestAnt(INV_X[u.k].sp,1,x,y,u.na ?? 1.57,antLen(INV_X[u.k].sp)*ts,0); }
     else if (INV_X[u.k]) underAnt(x,y,u.na ?? 1.57, antLen(INV_X[u.k].sp)*ts/15, '#ff3b2e', INV_X[u.k].sp, 'soldier');
+    else if (u.king && kingBild(kingOf(gbL(),R),x,y,u.na ?? 1.57,ts*2.5,u.ph)){}
     else { const fr = insSprite(u.k,u.T,((u.ph|0)%6+6)%6), w = u.king ? ts*2.7 : Math.min(ts*1.9, bugSz(u.k,u.T)*1.68*ts/16), q = w/fr.width; ctx.save(); ctx.translate(x,y); ctx.rotate(u.na ?? 1.57); ctx.scale(q,q); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); }
     if (u.hitT && g.t-u.hitT < .12) oval(ctx,x,y,ts*.4,ts*.4,0,'rgba(255,255,255,.45)');
-    bar(x,y-ts*(big ? 1.1 : .7),ts*(big ? 2 : .9),u.hp/u.maxHp,'#ff6a4a'); });
-  zNest(c,L); kNestBild(c,L,tt);
+    bar(x,y-ts*(big ? 1.1 : u.king ? 1.45 : .7),ts*(big ? 2 : .9),u.hp/u.maxHp,'#ff6a4a'); });
+  gNest(c,L,tt); zNest(c,L); kNestBild(c,L,tt);
   if (R.fund && g.t-R.fund.t < 2){ const F = R.fund, k = (g.t-F.t)/2, a = tileC(L,F.i), y = a.y-ts*k*.9; ctx.globalAlpha = Math.min(1,(1-k)*2.5); for (let j=0;j<7;j++){ const w = j*.9+k; ctx.strokeStyle = 'rgba(255,232,150,.8)'; ctx.lineWidth = ts*.05; ctx.beginPath(); ctx.moveTo(a.x+Math.cos(w)*ts*(.35+k*.3),y+Math.sin(w)*ts*(.35+k*.3)); ctx.lineTo(a.x+Math.cos(w)*ts*(.5+k*.4),y+Math.sin(w)*ts*(.5+k*.4)); ctx.stroke(); } if (F.k === 'chit') sorte('chit',a.x,y,ts*.24); else klumpen([0,1,2].map(j => ['leaf',a.x+(j-1)*ts*.2,y+(j%2)*ts*.13,j]),ts*.13); nText('+'+F.n,a.x+ts*.5,y-ts*.32,Math.max(12,ts*.3),'#fff3b0'); ctx.globalAlpha = 1; }
   // Aufwertung fertig: Schein über dem Revier
   if (R.neu && g.t-R.neu.t < 2.5){ const l = isR(R.neu.sp) ? rvTiles(c,R.neu.sp) : queenTiles(c), k = (g.t-R.neu.t)/2.5; ctx.fillStyle = `rgba(255,240,170,${.5*(1-k)})`; for (const i of l){ const a = tileC(L,i); ctx.beginPath(); ctx.arc(a.x,a.y,ts*(.4+k*.7),0,6.283); ctx.fill(); } }
@@ -145,11 +146,11 @@ function revHud(){
   $('sPop').textContent = c.ants.length+(revCap(c) ? ' / '+revCap(c) : ''); $('sFood').textContent = Math.floor(c.food)+' / '+revStore(c); $('sFood').classList.toggle('full',c.food >= revStore(c)-1);
   const bv = $('btnView'), vn = view === 'under' ? 'Nach oben' : 'Ins Nest'; if (bv.title !== vn || !bv.querySelector('.sy')){ bv.querySelector('.sy')?.remove(); bv.insertAdjacentHTML('afterbegin',sym(view === 'under' ? 'up' : 'down')); bv.title = vn; } bv.querySelector('b').textContent = vn;
   const T = revTut(c), kn = T && T.knopf; document.querySelectorAll('#app .ruf').forEach(b => b.classList.remove('ruf')); bv.classList.toggle('ruf',kn === 'view'); if (T && !modal && R.tutZu !== R.tut && (!rpan || T.at === qTile)){ $('rtut').hidden = false; if ($('rtutT').textContent !== T.t) $('rtutT').textContent = T.t; }
-  const nx = waveAt(L,R.wave), boss = L.boss && !R.boss ? bossT(L)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
+  const nx = waveAt(L,R.wave), boss = L.boss && !R.boss ? bossT(L,R)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
   const alarm = R.inv.length ? R.inv.length+' im Nest' : boss !== null && boss < nw ? 'Boss '+fmtT(Math.max(0,boss)) : nx ? fmtT(Math.max(0,nw)) : '';
   const at = $('sAtt'); at.hidden = !alarm; at.querySelector('b').textContent = alarm; at.classList.toggle('a',R.inv.length > 0); at.title = R.inv.length ? 'Feinde im Nest' : boss !== null && boss < nw ? bossN(L)+' kommt' : 'Nächster Angriff';
   $('app').querySelector('.stat-mat').hidden = !abChit(); revZeit(); zahmHud();
-  const h = (duelOn() ? duelInfo() : '')+(heatOn() ? '<span class="a">Hitze</span>' : ''); $('rinfo').hidden = !h; if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
+  const h = (duelOn() ? duelInfo() : '')+(heatOn() ? '<span class="a">'+(frostOn() ? 'Schneesturm' : 'Hitze')+'</span>' : '')+(R0gb() >= 1 ? '<span class="a">Hochwasser</span>' : ''); $('rinfo').hidden = !h; if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
   if (h) $('rinfo').style.top = ($('goals').hidden ? 8 : $('goals').offsetTop+$('goals').offsetHeight+6)+'px';
   chips = ['goals','rinfo','rtut'].map($).filter(e => e && !e.hidden && e.offsetWidth).map(e => { const l = e.id === 'rtut' && getComputedStyle(e).transform !== 'none' ? e.offsetLeft-e.offsetWidth/2 : e.offsetLeft; return [l-2,e.offsetTop-2,l+e.offsetWidth+2,e.offsetTop+e.offsetHeight+2]; });
   revBar(c); revPan(c); if (kn && kn !== 'view' && view === 'under'){ const b = rpan ? $('rpanX') : $('buildG').querySelector(`[data-rt="${kn}"]`) || (rtool.k !== kn && $('buildG').querySelector('[data-rt="none"]')); if (b) b.classList.add('ruf'); }
@@ -293,6 +294,7 @@ function revEnd(won){
   const last = i >= STORY.length-1, c = G.colonies[0]; if (won && last) achGive('herrscher');
   $('endTitle').textContent = won ? (i === K.bis ? 'Kapitel '+(kapOf(i)+1)+' geschafft: '+K.n : 'Level geschafft') : 'Deine Königin ist gefallen';
   $('endSub').textContent = won ? (first ? (L.rang ? 'Rang '+L.rang+(LVR.includes(L.rang) ? ': Kartenstufe '+(LVR.indexOf(L.rang)+1)+' ist jetzt möglich' : '')+'. ' : '')+(nk ? '+'+nk+' Nektar. ' : '')+'Neue Karten für deine Sammlung:' : got.length ? 'Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
+  { const w = won && i === K.bis; $('endWende').hidden = !w; $('endWende').textContent = w ? WENDE[kapOf(i)] : ''; }
   $('endExp').innerHTML = E.html;
   $('endStars').innerHTML = got.map((g,k) => `<span class="won r${NATUR[g.k].r}" style="--rc:${RAR[NATUR[g.k].r].c};animation-delay:${.25+k*.45}s"><img src="${antPic(g.k)}" alt=""><b>${spName(g.k)}</b><small>${RAR[NATUR[g.k].r].s} ${g.neu ? 'Neu!' : cardLv(g.k) > (lv0[g.k] || 1) ? 'Stufe '+cardLv(g.k)+' erreicht!' : lvInfo(g.k).max ? 'höchste Stufe' : 'noch '+lvInfo(g.k).noch+' bis Stufe '+(cardLv(g.k)+1)}</small></span>`).join('')+nq.map(k => `<span class="won qwn" style="--rc:${RAR[QUEENS[k].r].c};animation-delay:${.25+got.length*.45}s"><img src="${queenPic(k)}" alt=""><b>${QUEENS[k].n}</b><small>Neue Königin</small></span>`).join('');
   $('endStats').innerHTML = [['Spielzeit',fmtT(G.t)],['Futter gesammelt',Math.floor(c.st.gathered)],['Ameisen geschlüpft',c.st.born],['Gegner besiegt',c.st.kills],['Eigene Verluste',c.st.lost],['Blöcke gegraben',c.nest.dug]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
@@ -302,3 +304,5 @@ function revEnd(won){
 }
 
 $('ralarm').addEventListener('click', () => { setView('under'); revHud(); });
+
+function R0gb(){ const c = G.colonies[0]; return c && c.rev && c.rev.gb ? c.rev.gb.v || 0 : 0; }

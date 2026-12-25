@@ -2,7 +2,7 @@
 const VL_MAX = 50, volkLv = () => cards.vl, expBed = n => 100+20*(n-1);
 const EXPT = {sieg:.7, stern:.1, duell:.1, neu:.06, aufgabe:.05, niederlage:.04, nochmal:.04, modus:.12};   // Anteil am Bedarf des genannten Levels
 // Zielzeit je Story-Level in Minuten für den dritten Stern, gemessen mit tools/revier-bot.mjs
-const PAR = [];
+const PAR = [4,7,13,8,26,15,14,8,7,12,18,12,14,10,10,10,16,7,13,9,18,18,10,9,17,11,13,18,12,22,9,6,11,12,21,17,15,16,13,21,16,13,10,10,16,16,21,20,30,17];
 const parT = i => (PAR[i] || 14)*60;
 const STERNE = [['Königin fast unverletzt','mindestens 70 % Leben'],['Wenig Verluste','höchstens jede vierte Ameise verloren'],['Schnell','']];
 function sterneVon(){ const c = G.colonies[0], i = G.opts.level; return [(G.minHp ?? c.hp/c.maxHp) >= .7, c.st.lost <= Math.max(2,(c.st.born+6)*.25), G.t <= parT(i)]; }

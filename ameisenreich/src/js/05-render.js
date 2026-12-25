@@ -386,6 +386,7 @@ function render(){
   }
   for (const n of g.nests) if (n.x > x0-60 && n.x < x1+60 && n.y > y0-60 && n.y < y1+60 && (!fogOn || seen(n.x,n.y))) drawInsNest(n, tt);
   for (const f of g.foods) if (inView(f.x,f.y)) drawFood(f, tt);
+  gBoden();
   for (const s of g.spiders) if (s.kind === 'pit' && inView(s.x,s.y) && (!fogOn || seen(s.x,s.y))) drawPit(s, tt);
   if (g.ev && g.ev.k === 'shoe') drawShoe(g.ev, 0);
   wBoden();
@@ -454,7 +455,7 @@ function render(){
   // Bildschirm: Licht, Wetter, Vignette
   ctx.setTransform(DPR,0,0,DPR,0,0);
   drawLighting(nightAmount());
-  drawWeather(S, tt);
+  drawWeather(S, tt); gHimmel();
   if (!vignette){
     vignette = ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.45,VW/2,VH/2,Math.hypot(VW,VH)*.6);
     vignette.addColorStop(0,'rgba(0,0,0,0)'); vignette.addColorStop(1,'rgba(0,0,0,.38)');

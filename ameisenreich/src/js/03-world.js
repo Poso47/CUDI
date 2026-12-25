@@ -69,7 +69,7 @@ const GLOW_COL = {shr:['#39f0ff','#ff4fd8','#9dff3a','#ffb43a'], cry:['#8a5cff',
 function drawDecor(x, si, R){
   const g = G, B = BIOMES[g.biome] || BIOMES.forest, set = B.decor || DECOR[si], tot = set.reduce((s,d) => s+d[4], 0);
   const n = Math.round(g.W*g.H/(B.decor ? 13000 : 16000));
-  const hasF = 'filter' in x; if (hasF) x.filter = TEMPERATE[g.biome] ? SEASON_FX[si] : 'saturate(1.2) contrast(1.05)';
+  const hasF = 'filter' in x; if (hasF) x.filter = B.decorFx ? B.decorFx : TEMPERATE[g.biome] ? SEASON_FX[si] : 'saturate(1.2) contrast(1.05)';
   const items = [];
   for (let i=0;i<n;i++){
     const px = R()*g.W, py = R()*g.H;
@@ -200,6 +200,7 @@ function renderBackground(){
   }
   // 8) Felsen: Kontaktschatten, Körper mit Licht, Kante, Risse, Moos
   if (PIX_ON()) toonGround(cv);
+  gKarte(x, R);
   if (B.pools) drawPools(x, R);
   if (B.lava) drawLava(x, R);
   if (IMG.atlas) drawDecor(x, si, R);
@@ -263,7 +264,7 @@ function drawRock(x, rk, si, R){
       atl(x, v, rk.x, rk.y, rk.r*(v === 'stump' ? 2.5 : 2.35), rot);
       if (hasF) x.filter = 'none';
     } else atl(x, pick(), rk.x, rk.y, rk.r*2.35, rot);
-    if (si === 3 && TEMPERATE[G.biome]){ // Schneehaube
+    if ((si === 3 && TEMPERATE[G.biome]) || BIOMES[G.biome].schnee){ // Schneehaube
       const cx = rk.x+LX*rk.r*.25, cy = rk.y+LY*rk.r*.25, sg = x.createRadialGradient(cx, cy, 1, cx, cy, rk.r*.6);
       sg.addColorStop(0,'rgba(240,246,255,.38)'); sg.addColorStop(1,'rgba(240,246,255,0)');
       x.fillStyle = sg; x.beginPath(); x.arc(cx, cy, rk.r*.6, 0, 6.283); x.fill();

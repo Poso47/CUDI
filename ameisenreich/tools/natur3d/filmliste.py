@@ -11,6 +11,7 @@ J['k_ameise']=('k_ameise',260,q(260)+' soldat=1',8,72); J['k_spinne']=('k_spinne
 for a in('tag','brand','schnee'): J['boden_'+a]=('boden',1500,'art=%s schatten=0 rahmen=0,.35,11 hoch=460'%a,0,74); J['baum_'+a]=('baum',820,'art=%s rahmen=.1,2.75,6.6 hoch=760 schatten=0'%a,0,80)
 J.update(herz=('herz',300,'schatten=0',0,86),larve=('larve',420,'',0,84),wurzel=('wurzel',900,'art=schnee',0,80),tanne=('tanne',300,'schatten=0',0,78),tanne_s=('tanne',300,'art=schnee schatten=0',0,78),kahl=('kahl',300,'art=brand schatten=0',0,80))
 J['krone']=('k_krone',260,'schatten=0',0,84); J['stamm']=('baum',1280,'rahmen=0,1.3,4.4 hoch=640 schatten=0',0,76)
+J['netzherrin']=('k_netz',300,'neig=90 schatten=0 rahmen=-.3,0,4.6',4,84)   # Endgegnerin, gehört nach assets/gfx/netzherrin.webp
 R=[]
 for n,(m,px,s,ph,g) in J.items():
     if nur and not re.search(nur,n): continue

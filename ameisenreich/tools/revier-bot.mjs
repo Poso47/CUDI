@@ -3,7 +3,7 @@
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import url from 'url';
 const [lv='alle', runs='3', styles='gut,kurz,ohne'] = process.argv.slice(2), page0 = url.fileURLToPath(new URL(process.env.INDEX || '../index.html', import.meta.url));
-const jobs = []; for (const st of styles.split(',')) for (const l of lv === 'alle' ? [...Array(31).keys()].map(i => i+1) : lv.split(',').flatMap(x => { const [a,z=a] = x.split('-').map(Number); return [...Array(z-a+1).keys()].map(i => i+a); })) for (let r=0;r<+runs;r++) jobs.push({st,l:l-1,seed:1000+r*77,wache:process.argv[6] === 'wache'});
+const jobs = []; for (const st of styles.split(',')) for (const l of lv === 'alle' ? [...Array(50).keys()].map(i => i+1) : lv.split(',').flatMap(x => { const [a,z=a] = x.split('-').map(Number); return [...Array(z-a+1).keys()].map(i => i+a); })) for (let r=0;r<+runs;r++) jobs.push({st,l:l-1,seed:1000+r*77,wache:process.argv[6] === 'wache'});
 const b = await chromium.launch(), out = []; let bad = 0;
 const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.newPage({viewport:{width:900,height:700}}); p.on('pageerror', e => { bad++; console.log('FEHLER', e.message); });
   await p.goto('file://'+page0); await p.waitForTimeout(500);
@@ -11,6 +11,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
     const mem = {}, LOG = []; store.set = (k,v) => { mem[k] = v; }; store.get = k => mem[k] ?? null; speed = 0;
     for (const k of ['lasius','flavus','rufa','campo']) cards.c[k] = 1; cards.won = l; cards.rang = 1+KAP.filter(k => k.bis < l).length; if (cards.rang > 2){ cards.c.pogono = cards.c.cata = 1; } for (const k in cards.c) cards.c[k] = 1+Math.floor(Math.max(0,l-3)*.28);   // Karten, die ein Spieler bis hier im Mittel doppelt hat
     const deck = STORY[l].deck || (l > 12 ? ['lasius','flavus','rufa','campo','cata'] : l > 5 ? ['lasius','flavus','rufa','campo'] : ['lasius','rufa',l === 3 ? 'flavus' : 'campo']);
+    if (l > 30){ cards.vl = l; for (const k of ['solen','odonto','dorylus']){ cards.c[k] = cards.c.pogono; deck.push(k); } if (l > 36){ cards.c.eciton = 3; deck.push('eciton'); } }   // Level 32 bis 50: 8 bis 9 Karten
     if (tier) for (const k of tier.split(',')){ cards.c[k] = 1; deck.splice(deck.indexOf('cata') >= 0 ? deck.indexOf('cata') : deck.length,1,k); }   // TIER=w0,z0: gezähmte Arten mitnehmen
     if (wache && !STORY[l].deck) for (const k of ['tetra','crema','mega','explo','dino']) if (deck.length < rvn()){ cards.c[k] = 1; deck.push(k); }
     newGame({mode:'story', level:l, species:'lasius', queen:'fertile', deck, seed}); setView('under');
@@ -20,6 +21,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
       const ok = i => N.t[i] !== 3, prev = new Map([[ENT0(),-1]]), q = [ENT0()]; let goal = -1;
       for (let h=0;h<q.length;h++){ const i = q[h], x = i%NW, y = (i/NW)|0; if (y >= 10 && [i,i+1,i+NW,i+NW+1].every(ok) && x < NW-1){ goal = i; break; } for (const n of nb4(i)) if (ok(n) && !prev.has(n)){ prev.set(n,i); q.push(n); } }
       for (let i=goal;i>=0;i=prev.get(i)) path.push(i); path.goal = goal; path.dug = 0;
+      if (STORY[l].flut && goal >= 0){ const gx = goal%NW, gy = (goal/NW)|0, P = []; for (let y=gy+2;y<Math.min(NH-1,gy+8);y++) for (let x=gx-1;x<gx+3;x++){ const i = y*NW+x; if (x > 0 && x < NW-1 && N.t[i] !== 3) P.push(i); } path.pit = P; }
     }
     const tabu = i => path.includes(i) || i === ENT0() || queenTiles(c).includes(i) || i < NW || (i%NW === cx && i < NW*4) || (path.goal && [path.goal,path.goal+1,path.goal+NW,path.goal+NW+1].includes(i));
     const PL = {};   // Zone → Blöcke: erst graben, dann auf freier Fläche bauen
@@ -37,6 +39,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
       grow('brut', 4); if (l >= 1 && c.st.born >= 2) grow('lager', Math.min(lagerN, revStore(c)*.75 < c.food ? 99 : 4)); if (pop > wCap(c)-3 && c.food > 30) grow('brut', Math.min(l > 5 ? 14 : 10, (PL.brut||[]).length+1));
       if (c.st.born >= (l > 1 ? 2 : 0)) use.filter(isR).forEach((sp,k) => { const n0 = NATUR[sp].min; if (k && !rvReady(c,use.filter(isR)[k-1])) return; if (rvReady(c,sp) && rvPop(c,sp) >= rvCap(c,sp)-1 && zPlan(c,sp) < (l > 5 ? 12 : 9)) grow(sp,(PL[sp]||[]).length+1); else grow(sp,n0); });
       if (path.goal && !path.dug && (l < 3 || sam >= 6)){ path.dug = 1; for (const i of [...path,path.goal+1,path.goal+NW,path.goal+NW+1]) if (N.t[i]) revMark(c,i,1); }
+      if (path.pit && path.dug && qDeep(c) >= 9 && !N.mk.some(m => m === 1)){ const B = gbZ(c), n = STORY[l].flut.v+(STORY[l].flut.plus||0)*B.fl+3; if (path.pit.filter(i => N.t[i] === 0).length < n){ const i = path.pit.find(i => N.t[i] && nb4(i).some(j => N.t[j] === 0)); if (i !== undefined) revMark(c,i,1); } }
       bauen();
       use.forEach((sp,i) => { let an; if (isW(sp)) an = sam >= 12 && F.reduce((s,k) => s+rvPop(c,k),0) >= 4; else if (isR(sp)) an = rvReady(c,sp) && sam >= (l > 5 ? 8 : 5); else if (sp === 'flavus') an = rvPop(c,sp) < (l > 5 ? 5 : 4) && sam >= 3; else if (sp === 'cata') an = !STORY[l].heat ? sam >= 14 && rvPop(c,sp) < 5 : sam >= 6; else an = sam < (F.some(k => rvReady(c,k) && rvPop(c,k) < rvCap(c,k)) ? 14+l*.4 : 99);
         R.auto[sp] = !!an; if (!an) R.q = R.q.filter(x => x !== sp); });
@@ -50,6 +53,6 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
     return {log:LOG, win:G.over && c.alive && c.hp > 0, t:Math.round(G.t), hp:Math.round(G.minHp*100), weg:pathLen(c), volk:c.ants.length, futter:Math.round(c.st.gathered), geb:c.st.born, tot:c.st.lost, kills:c.st.kills, wellen:R.waveOk, ziele:goalInfo().map(g => Math.floor(g.cur)+'/'+g.tgt).join(' '), err:DBG.errors.length ? DBG.errors[0].msg.slice(0,200) : ''};
   }, {...j,tier:process.env.TIER || ''})}); await p.close(); } };
 await Promise.all([1,2,3,4].map(work)); await b.close();
-for (const st of styles.split(',')) for (let l=0;l<31;l++){ const r = out.filter(o => o.st === st && o.l === l); if (!r.length) continue; const m = k => r.map(x => x[k]).join(','); console.log(`${st.padEnd(5)} L${l+1} Sieg ${r.filter(x => x.win).length}/${r.length} Zeit ${m('t')} minKönigin% ${m('hp')} Weg ${m('weg')} Volk ${m('volk')} Futter ${m('futter')} geb ${m('geb')} tot ${m('tot')} besiegt ${m('kills')} Ziele ${r.map(x => x.ziele).join(' | ')} ${r.map(x => x.err).filter(Boolean)[0] || ''}`); }
+for (const st of styles.split(',')) for (let l=0;l<50;l++){ const r = out.filter(o => o.st === st && o.l === l); if (!r.length) continue; const m = k => r.map(x => x[k]).join(','); console.log(`${st.padEnd(5)} L${l+1} Sieg ${r.filter(x => x.win).length}/${r.length} Zeit ${m('t')} minKönigin% ${m('hp')} Weg ${m('weg')} Volk ${m('volk')} Futter ${m('futter')} geb ${m('geb')} tot ${m('tot')} besiegt ${m('kills')} Ziele ${r.map(x => x.ziele).join(' | ')} ${r.map(x => x.err).filter(Boolean)[0] || ''}`); }
 if (process.argv[5] && process.argv[5] !== '-') for (const o of out) console.log(o.st,o.l+1,o.seed,'\n  '+o.log.join('\n  '));
 process.exit(bad ? 1 : 0);

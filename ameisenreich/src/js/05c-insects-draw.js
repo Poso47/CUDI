@@ -80,6 +80,7 @@ function drawBug(b,tt){
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(b.x+2+up*.4,b.y+3+up*.6,sz*.46,sz*.22,b.a,0,6.283); ctx.fill();
   if (I.beh === 'ambush' && b.idle && G.t-(b.hit ?? -9) > 2) ctx.globalAlpha = .45;
+  if (b.king && kingBild(kingOf(gbL(),G.colonies[0].rev),b.x,b.y,b.a,w*1.05,b.ph)){ ctx.restore(); if (b.hp < b.maxHp) bar(b.x,b.y-sz*.6,Math.max(12,sz*.9),b.hp/b.maxHp,'#e0573f'); return; }
   ctx.translate(b.x,b.y-up); ctx.rotate(b.a); if (b.play > 0) ctx.scale(1,-.8);
   ctx.drawImage(fr,-w/2,-w/2,w,w); ctx.restore();
   if (b.carry){ ctx.fillStyle = '#f0d9a0'; ctx.strokeStyle = '#4a3418'; ctx.lineWidth = .8; ctx.beginPath(); ctx.arc(b.x+Math.cos(b.a)*sz*.55,b.y+Math.sin(b.a)*sz*.55,2.4,0,6.283); ctx.fill(); ctx.stroke(); }

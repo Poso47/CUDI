@@ -56,7 +56,7 @@ function cachedPath(name, arr, val, ts, th, noise){   // nur neu rechnen, wenn s
   let h = ts; for (let i=0;i<arr.length;i++) if (arr[i] === val) h = (h*31+i+7)|0; const c = pathCache[name]; if (c && c.h === h) return c.p;
   const p = h === ts ? null : fieldPath((x,y) => inNest(x,y) && arr[nIdx(x,y)] === val, ts, th, noise); pathCache[name] = {h,p}; return p;
 }
-const EARTH = {forest:[[163,108,61],[90,53,31]], meadow:[[146,104,62],[80,52,30]], desert:[[196,150,92],[128,84,48]], jungle:[[128,78,48],[66,38,26]], swamp:[[98,88,62],[48,44,34]], volcano:[[104,72,64],[48,30,32]], cave:[[98,84,104],[44,38,56]]};
+const EARTH = {forest:[[163,108,61],[90,53,31]], meadow:[[146,104,62],[80,52,30]], desert:[[196,150,92],[128,84,48]], jungle:[[128,78,48],[66,38,26]], swamp:[[98,88,62],[48,44,34]], volcano:[[104,72,64],[48,30,32]], cave:[[98,84,104],[44,38,56]], herbst:[[172,104,52],[92,48,28]], fluss:[[182,146,98],[104,76,52]], frost:[[150,142,146],[78,74,88]], baum:[[132,86,62],[62,38,40]]};
 let earthCv = null, earthKey = '';
 function earthLayer(L){   // durchgehende Erde: Schichten, Lehmadern, Kiesel, Felsen
   const {ts,W,H} = L, DPR = L.q || dprNow(), t = G.colonies[0].nest.t, key = [ts,DPR,G.opts.seed,G.opts.mode,G.opts.level,G.biome].join(); if (key === earthKey) return earthCv; earthKey = key;

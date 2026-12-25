@@ -15,7 +15,7 @@
 - Der Film soll länger, besser und flüssiger animiert sein ✔. Aus der Geschichte mehr herausholen ✔.
 - Die drei Königinnen: mächtiger, cooler, epischer ✔. **Abgelehnt:** die Bösewichte (`maechtig.js`) und die Heldinnen (`helden.js`). Gewünscht ist ein **Mittelding aus beiden ✔**, die Ausführung steht zur Wahl ○.
 
-## Film 1, Teamwahl, Film 2 ○ (`vorlagen/geschichte/`: `Film_Ameise.mp4`, `Flucht_Biene.mp4`, `Flucht_Spinne.mp4`, Bilder 12 bis 17)
+## Film 1, Teamwahl, Film 2 ○ (im Spiel: `src/js/07j-film.js`, Bilder `vorlagen/geschichte/`; der alte Zeichenfilm in `tools/geschichte/` ist überholt)
 60 Bilder je Sekunde, laufende Beine, schlagende Flügel, Kamerafahrten. Im Spiel selbst gezeichnet, überspringbar. Noch ohne Ton.
 - **Film 1 (70 Sekunden):** Weltenbaum, der Bund, das Herz bricht, Kälte und Hunger, drei Anklagen, Aufmarsch, Schlacht, Königin gegen Königin, der Baum fällt und die Zeit bleibt stehen.
 - **Teamwahl (10 Sekunden Vorschau):** im stillstehenden Augenblick, „Wen führst du?“.

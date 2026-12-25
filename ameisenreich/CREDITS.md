@@ -6,6 +6,7 @@ Wir nennen die Quellen trotzdem gern.
 | Datei | Quelle | Lizenz |
 |---|---|---|
 | `assets/gfx/ant_std.png`, `ant_big.png`, `ant_slim.png`, `spider_walk.webp`, `nest.webp`, `nest_dead.webp`, Leuchtpilze und Kristalle im Atlas | eigene 3D-Modelle (three.js, `tools/assets3d/creatures.html`), von oben gerendert | eigenes Werk |
+| `assets/film/*`, `assets/gfx/netzherrin.webp` | eigene 3D-Modelle (tools/natur3d), gerendert mit Blender | eigene Arbeit |
 | `assets/gfx/ground_spring.jpg` | Poly Haven „Brown Mud Leaves 01“, polyhaven.com/a/brown_mud_leaves_01 | CC0 |
 | `assets/gfx/ground_summer.jpg` | Poly Haven „Forest Ground 04“, polyhaven.com/a/forest_ground_04 | CC0 |
 | `assets/gfx/ground_autumn.jpg` | Poly Haven „Leaves Forest Ground“, polyhaven.com/a/leaves_forest_ground | CC0 |

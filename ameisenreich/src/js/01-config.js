@@ -92,8 +92,16 @@ const BIOMES = {
     rocks:['moon0','moon1','moon2'], rockFx:'brightness(.45) contrast(1.2) sepia(.3)', decor:[['twig',3,52,80,2],['qbr',1,40,56,2],['bark',4,26,38,1]]},
   cave:   {n:'Pilzhöhle',   d:'Ewige Nacht. Leuchtpilze und Kristalle spenden buntes Licht.', tex:'ground_cave', grade:'saturate(.9) brightness(.55) hue-rotate(195deg) contrast(1.2)', wash:'rgba(60,30,120,.2)', dark:.66, amb:[8,4,22], spores:true,
     rocks:['moon0','moon1','moon2'], rockFx:'brightness(.5) hue-rotate(200deg) saturate(.6)', decor:[['shr',4,24,36,4],['cry',3,24,34,2.5],['root',3,50,70,1.5]]},
+  herbst: {n:'Herbstwald', d:'Goldenes Laub überall. Der Wind deckt Futterstellen zu.', tex:'ground_autumn', grade:'saturate(1.35) contrast(1.06) brightness(1.02)', wash:'rgba(240,140,40,.10)', dark:.06, amb:[22,12,18], wie:'forest', herbst:true,
+    rocks:['mrock0','mrock1','mrock2','rock6','rock7'], decor:[['bark',4,30,44,2],['twig',3,52,80,2.5],['shr',4,28,44,2.5],['fern',4,48,66,1],['root',3,50,70,1.2]]},
+  fluss:  {n:'Flussufer',  d:'Saftiges Gras am Wasser. Steigt der Fluss, läuft er ins Nest.', tex:'ground_meadow', grade:'saturate(1.3) hue-rotate(20deg) contrast(1.05)', wash:'rgba(80,190,200,.12)', dark:.04, amb:[6,18,34], wie:'swamp', fluss:true,
+    rocks:['rock0','rock1','rock2','rock6','rock8'], decor:[['weed',4,44,60,3],['grass',2,40,56,4],['proot',2,64,84,1.2],['clov',1,34,44,1.5],['shell',1,20,28,1]]},
+  frost:  {n:'Frostland',  d:'Schnee und harter Boden. Bei Sturm müssen alle nach Hause.', tex:'ground_summer', grade:'saturate(.2) brightness(2.15) contrast(.8)', wash:'rgba(196,226,255,.34)', dark:.02, amb:[12,20,44], wie:'forest', schnee:true,
+    rocks:['rock0','rock1','rock2','rock3','rock4'], rockFx:'saturate(.35) brightness(1.15)', decorFx:'saturate(.35) brightness(1.25) hue-rotate(20deg)', decor:[['twig',3,48,74,2],['bark',4,26,40,1.5],['grass',2,30,42,1.5]]},
+  baum:   {n:'Weltenbaum', d:'Riesige Wurzeln, Leuchtpilze und Netze. Hier begann alles.', tex:'ground_jungle', grade:'saturate(1.5) hue-rotate(38deg) contrast(1.12) brightness(.92)', wash:'rgba(120,70,190,.14)', dark:.34, amb:[14,10,30], wie:'jungle', spores:true, wurzeln:true,
+    rocks:['mrock0','mrock1','mrock2','mrock3'], decor:[['fern',4,64,86,3],['root',3,64,94,3],['shr',4,24,38,3],['cal',4,56,76,1.5]]},
 };
-const BIOME_KEYS = Object.keys(BIOMES);
+const BIOME_KEYS = Object.keys(BIOMES);   // die letzten vier haben eigene Regeln (04m-gebiete.js)
 const LEVEL_BIOMES = ['forest','meadow','forest','desert','jungle','swamp','meadow','volcano','cave'];
 const SP_KEYS = Object.keys(SPECIES).filter(k => !SPECIES[k].wa);   // die Zähmbaren kommen erst in 01b dazu, sie sind kein eigenes Volk
 // start = Nester zu Beginn, max = gleichzeitig, goal = zu zerstörende Nester
