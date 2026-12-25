@@ -71,7 +71,7 @@ function feldBilder(t,sofort){   // lebende Bilder: 15-mal je Sekunde und nur im
   if (!sofort && t-fbT < 66) return; const F = !$('rpan').hidden ? $('rpanB') : !$('bauwahl').hidden ? $('bauwahl') : !$('zpan').hidden ? $('zpan') : null, c = G && !G.demo && G.colonies[0]; if (!F || !c || !c.rev) return; fbT = t;
   const tt = t/1000, px = Math.round(66*Math.min(3,window.devicePixelRatio || 1));
   F.querySelectorAll('canvas[data-tier]').forEach((e,i) => { if (e.width !== px) e.width = e.height = px; const x = e.getContext('2d'), sp = e.dataset.tier; x.clearRect(0,0,px,px); x.imageSmoothingQuality = 'high';
-    if (sp === 'queen'){ const b = koenBild(c.qKey,qSt(c),620,c.qe,KPH.n < 16 ? 0 : (KPH.o|0)%16), w = px*1.02, h = w*b.height/b.width; x.drawImage(b,(px-w)/2,(px-h)/2,w,h); return; }
+    if (sp === 'queen'){ const b = KPH.c && KPH.id === c.qKey+qSt(c)+(c.qe || '') ? KPH.c : koenBild(c.qKey,qSt(c),620,c.qe), w = px*1.02, h = w*b.height/b.width; x.drawImage(b,(px-w)/2,(px-h)/2,w,h); return; }
     const st = stOf(c,sp), u = (tt-fbAb)/.7, [k,p] = rpan && rpan.sp === sp && u < 1 ? ['biss',u] : ['ruhe',tt/(2.5+(i*7%5)*.2)+i*.37];
     if (!twZeig(sp,st,k,p,px*.5,px*.5,-.6,px*1.12,x)){ const q = FBILD[sp+st] || (FBILD[sp+st] = Object.assign(new Image(),{src:antPic(sp,st)})); if (q.complete && q.width) x.drawImage(q,px*.08,px*.08,px*.84,px*.84); } }); }
 

@@ -191,7 +191,7 @@ function rasterZeigen(c,L,tt){   // Schaufel: Raster in der Erde, markierte Blö
   for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i]){ const id = N.rv[i], col = id === LAGER ? '#8fd0ff' : id === BRUT ? '#ffb0dc' : rcol[id-1], q = Math.min(1,(N.pr[i] || 0)/BAU.zeit), x = ox+(i%NW)*ts, y = oy+((i/NW)|0)*ts; ctx.save(); ctx.beginPath(); kasten(i,2); ctx.fillStyle = alphaC(col,.2); ctx.fill(); if (q){ ctx.clip(); ctx.fillStyle = alphaC(col,.6); ctx.fillRect(x,y+ts*(1-q),ts,ts*q); ctx.restore(); ctx.save(); } ctx.beginPath(); kasten(i,2); ctx.setLineDash([ts*.2,ts*.14]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore(); }
 }
 function koenigin(c,L,tt){   // Seitenansicht, atmet leicht und wird mit jeder Stufe größer
-  const q = c.chambers[0], {ts,ox,oy} = L, st = qSt(c), b = koenBild(c.qKey,st,620,c.qe,koenPhase(c,tt)), w = ts*(1.95+st*.13), h = w*b.height/b.width, x = ox+(q.gx+1)*ts, y = oy+(q.gy+1.6)*ts, at = 1, neu = G.t-(c.rev.qstT ?? -99);
+  const q = c.chambers[0], {ts,ox,oy} = L, st = qSt(c), b = koenJetzt(c,tt), w = ts*(1.95+st*.13), h = w*b.height/b.width, x = ox+(q.gx+1)*ts, y = oy+(q.gy+1.6)*ts, at = 1, neu = G.t-(c.rev.qstT ?? -99);
   if (neu < 3){ const k = 1-neu/3, g = ctx.createRadialGradient(x,y-h*.4,0,x,y-h*.4,ts*2.2); g.addColorStop(0,alphaC(QUEENS[c.qKey].c,.8*k)); g.addColorStop(1,alphaC(QUEENS[c.qKey].c,0)); ctx.fillStyle = g; ctx.fillRect(x-ts*2.2,y-h*.4-ts*2.2,ts*4.4,ts*4.4); }
   ctx.save(); ctx.translate(x,y); ctx.scale(1/at,at); ctx.drawImage(b,-w*268/620,-h*388/430,w,h); ctx.restore();
   if (c.hp < c.maxHp) bar(x,y-h*.98,ts*1.4,c.hp/c.maxHp,'#8fd16a');

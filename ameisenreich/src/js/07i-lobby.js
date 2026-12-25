@@ -33,18 +33,18 @@ function lobSitz(){   // füllt jeden Bildschirm: breite schneiden Himmel und Bo
   const s = Math.min(Math.max(W/1200,H/600), W/1090, H/500), hoch = 600*s, B = $('lobB'), top = hoch < H ? (H-hoch)*.42 : (H-hoch)*.4;
   B.style.transform = `translate(${(W-1200*s)/2}px,${top}px) scale(${s})`; B.style.setProperty('--k', Math.max(1,.72/s).toFixed(3)); e.style.setProperty('--lt', Math.max(0,top)+'px'); e.style.setProperty('--lb', Math.max(0,H-hoch-top)+'px');
 }
-const lobKarte = (k,i,n) => { const w = wandBild(k); return `<i class="lk" style="--rc:${RAR[NATUR[k].r].c};--n:${i-(n-1)/2};${w ? `background-image:url(${w})` : ''}"><img src="${antPic(k)}" alt=""></i>`; };
+const lobKarte = (k,i,n) => { const w = wandBild(k); return `<i class="lk" style="--rc:${RAR[NATUR[k].r].c};--n:${i-(n-1)/2};${w ? `background-image:url(${w})` : ''}">${tierL(k)}</i>`; };
 function renderLobby(){
   lobPruef(); const zuR = lobZu(), off = r => !zuR.includes(r); const Q = cards.queen, n = Math.min(cards.won,STORY.length-1), da = cards.won > 0, D = cards.deck.slice(0,3), F = cards.deck.filter(k => !isZ(k)), neu = cards.lar.length;
   $('homeSub').textContent = da ? `Volkslevel ${cards.vl}, Rang ${cards.rang}` : 'Führe dein Volk vom ersten Krümel zur Herrschaft.';
-  $('lobQ').disabled = !da; $('lobQ').classList.toggle('erst',!da); $('lobQ').querySelector('b').textContent = da ? (settings.duelName || '').trim().slice(0,14) || QUEENS[Q].n : 'Ameisenreich'; $('lobQ').querySelector('i').innerHTML = da ? `<img src="${queenPic(Q)}" alt="">` : '';
+  $('lobQ').disabled = !da; $('lobQ').classList.toggle('erst',!da); $('lobQ').querySelector('b').textContent = da ? (settings.duelName || '').trim().slice(0,14) || QUEENS[Q].n : 'Ameisenreich'; setze($('lobQ').querySelector('i'),da ? koenL(Q) : '');
   $('lobQ').style.setProperty('--exp',Math.round(expTeil()*100)+'%');
-  $('lobN').innerHTML = da ? NKI+tsd(NEK.n) : ''; $('lobN').hidden = !da; if (!$('lobM').innerHTML) $('lobM').innerHTML = sym('menu');
+  $('lobN').innerHTML = da ? NKI+tsd(NEK.n) : ''; zahlPop($('lobN'),NEK.n); $('lobN').hidden = !da; if (!$('lobM').innerHTML) $('lobM').innerHTML = sym('menu');
   $('playInfo').textContent = cards.won >= STORY.length ? 'Alle Level geschafft' : `Level ${n+1}: ${STORY[n].n}`;
-  const T = (t,z) => `<b class="ls">${t}${z ? `<u>${z}</u>` : ''}</b>`, raum = (r,go,t,z,h) => `<button class="lr ${r}${lobNeu(r)}" data-go="${go}" aria-label="${t}">${h}${T(t,z)}</button>`;
-  $('homeNav').innerHTML = (off('ka') ? raum('ka','cards','Karten',neu || '','<span class="lks">'+D.map((k,i) => lobKarte(k,i,D.length)).join('')+'</span>') : '')+(off('sc') ? raum('sc','shop','Schatzkammer','','<span class="lw">'+edelWabe(PACK[2])+'</span>') : '')
-    +(off('du') ? raum('du','duel','Duell','',[0,1].map(i => F[i % F.length] ? `<img class="lt t${i}" src="${antPic(F[i % F.length])}" alt="">` : '').join('')) : '')+zuR.map(r => erdSchild(r,LRAUM[r].n,AUFAB[r] === Math.min(...zuR.map(q => AUFAB[q])),'r-'+r)).join('')
-    +`<i class="lq"><img src="${queenPic(Q)}" alt=""></i>`;
+  const T = (t,z) => `<b class="ls">${t}${z ? `<u>${z}</u>` : ''}</b>`, raum = (r,go,t,z,h) => `<button class="lr ${r}${lobNeu(r)}" data-id="r-${r}" data-go="${go}" aria-label="${t}">${h}${T(t,z)}</button>`;
+  setze($('homeNav'),(off('ka') ? raum('ka','cards','Karten',neu || '','<span class="lks">'+D.map((k,i) => lobKarte(k,i,D.length)).join('')+'</span>') : '')+(off('sc') ? raum('sc','shop','Schatzkammer','','<span class="lw">'+edelWabe(PACK[2])+'</span>') : '')
+    +(off('du') ? raum('du','duel','Duell','',[0,1].map(i => F[i % F.length] ? tierL(F[i % F.length],cardLv(F[i % F.length]) || 1,{cl:'lt t'+i}) : '').join('')) : '')+zuR.map(r => erdSchild(r,LRAUM[r].n,AUFAB[r] === Math.min(...zuR.map(q => AUFAB[q])),'r-'+r)).join('')
+    +`<i class="lq" data-id="lq">${koenL(Q)}</i>`);
   lobBild(Q); lobSitz();
 }
 function lobAufgaben(){ const f = misAll() && !NEK.got, h = $('homeQ'); h.hidden = !cards.auf.includes('au'); h.style.animationDelay = LAUF.au ? Math.round(LAUF.au+LDAU*.5-performance.now())+'ms' : ''; h.className = 'lr au'+(LAUF.au ? ' neu' : '')+(f ? ' rdy' : ''); h.innerHTML = `<b class="ls">Aufgaben${NEK.got ? '' : `<u>${f ? '!' : misN()+'/'+NEK.mis.length}</u>`}</b>`; h.setAttribute('aria-label', f ? 'Aufgaben, Belohnung abholen' : 'Aufgaben'); }

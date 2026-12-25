@@ -24,7 +24,7 @@ function tierZucht(L,g,st){
   return t; }
 
 const TW = {F:224, vor:1.25, max:64, set:{}, jobs:[], n:0, plan:[]};   // F = Bildkante, vor = Platz für Sprünge und Bisse, max und n = Speicher in MB, plan = Arten, die als Nächstes auftreten
-if (navigator.deviceMemory && navigator.deviceMemory <= 3){ TW.F = 160; TW.max = 36; }
+if (navigator.deviceMemory && navigator.deviceMemory <= 3){ TW.F = 160; TW.max = 36; } else if (navigator.deviceMemory >= 8) TW.max = 110;
 function twBein(x,h,k,f,r,w,t,dorn){   // Schenkel, Schiene und Fuß zwischen den Gelenkpunkten
   const seg = (n,a,b,lw,l0) => { const T = TEIL[n], c = tpTeil(n,t.leg), l = Math.hypot(b[0]-a[0],b[1]-a[1]); x.save(); x.translate(a[0],a[1]); x.rotate(Math.atan2(b[1]-a[1],b[0]-a[0])); x.scale(Math.max(6,l)/l0/T[4],lw/T[4]); x.drawImage(c,-T[5],-T[6]); x.restore(); };
   x.save(); x.translate(f[0],f[1]); x.rotate(r); const T = TEIL.fuss, s = 66*Math.max(.8,w)/T[4]; x.scale(s,s); x.drawImage(tpTeil('fuss',t.leg),-T[5],-T[6]); x.restore();
@@ -65,11 +65,11 @@ function twRand(t,akt,n){   // wie viel vom Rahmen braucht diese Bewegung? Klein
 function twBild(s,i){ if (s.b[i]) return; const t = twT(s.sp,s.st); if (!t){ s.aus = 1; return; } const F = TW.F*s.gr; if (!s.fertig){ s.r = twRand(t,s.akt,s.n); s.mb = s.n*F*F*4*(s.r[2]-s.r[0])*(s.r[3]-s.r[1])/1048576; TW.n += s.mb; twPlatz(s); }
   const [c,x] = mkCv(F*(s.r[2]-s.r[0]),F*(s.r[3]-s.r[1])); twRahmen(x,t,F,s.r); twMal(x,t,s.akt,i); s.b[i] = c; s.fertig++; }
 function twPlatz(neu){ while (TW.n > TW.max){ let a = null; for (const k in TW.set){ const s = TW.set[k]; if (s.fertig && s !== neu && (!a || s.t < a.t)) a = s; } if (!a || a.t > performance.now()-1500) break; TW.n -= a.mb; a.b.forEach(tpFrei); delete TW.set[a.k]; } }
-function twTick(){   // höchstens 4 ms je Durchgang: erst ein Bild von jeder Bewegung, dann vier, dann der Rest, zuletzt was bald gebraucht wird
+function twTick(ms = 4){   // höchstens 4 ms je Durchgang: erst ein Bild von jeder Bewegung, dann vier, dann der Rest, zuletzt was bald gebraucht wird
   if (TW.g !== G){ TW.g = G; TW.plan = []; const c = G && !G.demo && G.colonies.find(c => c.rev); if (c){ const S = G.cfg.story || {}, T = feindSt(insT()); TW.plan = [...c.rev.deck.map(sp => [sp,stOf(c,sp)]), ...[...new Set([...(S.waves || []).map(w => w.k),...(S.nests || [])])].filter(k => FEINDTIER[k]).map(k => [FEINDTIER[k],T])]; } }
   if (!TW.jobs.length){ if (TW.plan.length && G && !G.demo){ const [sp,st] = TW.plan.shift(); if (twAn(sp) && !TW.set[sp+'.'+st+'.lauf'] && TW.n < TW.max*.8) twSatz(sp,st,'lauf'); } return; }
-  const t = performance.now(); do { TW.jobs = TW.jobs.filter(s => TW.set[s.k] === s && !s.aus && s.fertig < s.n); let s = null, w = 9; for (const j of TW.jobs){ const v = !j.fertig ? 0 : j.fertig < 4 ? 1 : 2; if (v < w){ w = v; s = j; } } if (!s) break;
-    let i = 0; if (s.fertig){ const d = Math.max(1,s.n >> 2); i = [0,2,1,3].map(q => q*d).find(q => q < s.n && !s.b[q]); if (i === undefined){ i = 0; while (s.b[i]) i++; } } twBild(s,i); } while (performance.now()-t < 4); }
+  const t = performance.now(); do { TW.jobs = TW.jobs.filter(s => TW.set[s.k] === s && !s.aus && s.fertig < s.n); let s = null, w = 9; for (const j of TW.jobs){ const v = ms > 4 ? j.fertig ? 0 : 1 : !j.fertig ? 0 : j.fertig < 4 ? 1 : 2; if (v < w){ w = v; s = j; } } if (!s) break;
+    let i = 0; if (s.fertig){ const d = Math.max(1,s.n >> 2); i = [0,2,1,3].map(q => q*d).find(q => q < s.n && !s.b[q]); if (i === undefined){ i = 0; while (s.b[i]) i++; } } twBild(s,i); } while (performance.now()-t < ms); }
 function twErsatz(sp,st,akt){ const S = TW.set; for (const k of [sp+'.'+st+'.lauf',sp+'.'+st+'.ruhe',sp+'.'+(st-1)+'.'+akt,sp+'.'+(st-1)+'.lauf',sp+'.'+(st-1)+'.ruhe']){ const s = S[k]; if (s && s.fertig) return s; } return null; }   // bis das erste Bild da ist: nächstliegende Bewegung derselben Art
 function twZeig(sp,st,akt,ph,x,y,an,w,X = ctx,gr = 1){   // w = Bildbreite der Zeichnung ohne Rand. false = diese Art lässt sich nicht zeichnen
   let s = twSatz(sp,st,akt,gr); if (s.aus) return false; const eins = akt === 'biss' || akt === 'tot'; let fest = false; if (!s.fertig){ s = twErsatz(sp,st,akt); if (!s) return true; fest = eins; }
