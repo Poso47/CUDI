@@ -59,7 +59,7 @@ Sieg = Zuchtnektar für einen Versuch, Gegner = Gene, eigene Arten = Lücken im 
 ## Herz des Spiels: neuer Vorschlag (Entscheidung offen)
 Ersetzt die früheren fünf Wege und deren Freischaltung.
 
-Feste Vorgaben: Jedes Insekt und jede Kreuzung ist nur als Karte spielbar. Aufstieg nur über die Story. Reihenfolge Sammeln → Züchten → viel später Kreuzen. Einfacher, geführter Einstieg, danach deutlich schwerer. Für die breite Masse.
+Feste Vorgaben: Jedes Insekt und jede Kreuzung ist nur als Karte spielbar. Volkslevel steigt durch EXP, daneben eigene Story-Level (seit 25.12., siehe `GESCHICHTE.md`). Reihenfolge Sammeln → Züchten → viel später Kreuzen. Einfacher, geführter Einstieg, danach deutlich schwerer. Für die breite Masse.
 
 Fünf neue Wege: 1 **Kartennest** (Empfehlung) · 2 Jahreszeiten-Deck · 3 Expedition · 4 Königinnen-Duell · 5 lebendes Album.
 

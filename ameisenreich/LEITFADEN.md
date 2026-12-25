@@ -192,7 +192,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 - Bekannte Karten kommen öfter als neue, episch und legendär sind sehr selten ✔. Je Karte: 81,95 % gewöhnlich, 17 % selten, 0,9 % episch, 0,15 % legendär ○.
 
 **Level**
-- Höchstens Level 50 ✔, heute 31 gebaut, 7 Welten. Aufstieg nur über die Geschichte ✔. Geschichte, Kampagne und Story sind dasselbe ✔.
+- Höchstens Level 50 ✔, heute 31 gebaut, 7 Welten. **Zwei getrennte Zähler ✔ (25.12.): Volkslevel durch EXP, Story-Level durch die Geschichte.** Geschichte, Kampagne und Story sind dasselbe ✔. Hauptgeschichte „Das Bernsteinherz“, EXP-Zahlen und Ablauf: `GESCHICHTE.md` (bindend, soweit dort ✔). Früher galt „Aufstieg nur über die Geschichte“; der Deckel je Kapitel soll das erhalten ○.
 - Hauptkarten, die man zum Weiterkommen braucht, kommen nie aus Glück ✔.
 
 **Königin** ✔ (25.12.)
@@ -235,7 +235,7 @@ Alle fünf werden eigene Spielmodi. Das Duell bleibt unverändert daneben besteh
 | Eroberung | der letzte gesunde Baum | die meisten der fünf Wurzeln halten |
 | Überleben | die lange Nacht, Glutsteine geben Wärme | letztes Volk auf der schrumpfenden Karte |
 
-Zahlen (drei Minuten, fünf Wurzeln) ○. Noch zu fragen: zu zweit oder zu dritt, welcher Modus zuerst, ab welchem Level.
+Zahlen (drei Minuten, fünf Wurzeln) ○. Freischaltung über die Geschichte vorgeschlagen ○ (`GESCHICHTE.md`). Noch zu fragen: zu zweit oder zu dritt, welcher Modus zuerst, ab welchem Level.
 
 ## 4. Abgleich Ameise und Biene
 
@@ -471,7 +471,8 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. | Feinde greifen auch die Brut an | Ablauf, Brut |
 | 25.12. | **Lobby 1 „Goldener Abend“ ✔.** Königinnen sehen noch nicht nach Ameise aus, neu zeichnen. Fähigkeiten verbessern. **Der Hügel richtet sich nach der Königin, nicht mehr nach dem Biom des Levels ✔**, jede bringt ihr passendes Biom mit | Lobby, Königin, Nest |
 | 25.12. | **Go: 15 Königinnen, Fähigkeiten, Hügel und Lobby einbauen ✔**, Freischaltung bis Level 50 verteilt ✔. Gewünscht: 5 Ideen für Mutationen und Kreuzungen bei der Königin, erst als Skizze | Königin, Nest, Lobby |
-| 25.12. | **30 Körperteile ✔.** Gezeigt, Ja steht aus ○: Level 32 bis 50 in vier Gebieten mit je einer Regel: Herbstwald 32–36 (Laubfall, Hirschkönig), Flussufer 37–41 (Hochwasser, Sandohrwurm), Frostland 42–45 (Bodenfrost, Rote Mordwanze), Weltenbaum 46–50 (Spinnennetze, Netzherrin). Skizzen `vorlagen/level_32_50/`, Quelle `tools/entwurf-level/`. Hauptkarten der vier Prüfungen als Vorschlag ○: Wanderameise, Explodierende Ameise, Patronenameise, Riesenameise | Geschichte, Königin |
+| 25.12. | **Eine Hauptgeschichte für alle drei Völker, je Team eine andere Sicht ✔.** Beginn mit Krieg, Kampf, Hunger, dann Neuaufbau ✔. Kreuzung im Lauf der Geschichte, möglichst passend zum Duell ✔. Netzherrin ist eine Kreuzung ✔. Volkslevel durch EXP, daneben Story-Level ✔. Sichere Karten der letzten vier Prüfungen ✔. Ausarbeitung und Skizzen gezeigt ○ (`GESCHICHTE.md`, `vorlagen/geschichte/`) | Geschichte, Level, EXP |
+| 25.12. | **30 Körperteile ✔.** Gezeigt, Ja steht aus ○: Level 32 bis 50 in vier Gebieten mit je einer Regel: Herbstwald 32–36 (Laubfall, Hirschkönig), Flussufer 37–41 (Hochwasser, Sandohrwurm), Frostland 42–45 (Bodenfrost, Rote Mordwanze), Weltenbaum 46–50 (Spinnennetze, Netzherrin). Skizzen `vorlagen/level_32_50/`, Quelle `tools/entwurf-level/`. Hauptkarten der vier Prüfungen ✔: Wanderameise, Explodierende Ameise, Patronenameise, Riesenameise | Geschichte, Königin |
 | 25.12. | **Kreuzung bei den Karten ✔, Erbstücke bei der Kreuzung ✔, Level nach sinnvoller Reihenfolge ✔.** Eingebaut (Fassung 17): gesperrte Bereiche als Erde mit Aufbruch, Kartenbereich als Kammer | Lobby, Zucht, Königin |
 | 25.12. | **Drei Erbstücke ✔, mit Veränderung je Stufe ✔. Zucht und Mutation in der Lobby im Bereich Karten ✔. Gesperrte Bereiche der Lobby sind noch Erde, als freischaltbar gekennzeichnet, und brechen beim Erreichen des Levels mit Animation auf ✔** | Königin, Zucht, Lobby |
 | 25.12. | **Königinnen: Bund der Arten und Dynastie zusammen ✔**, drei Möglichkeiten zur Umsetzung gewünscht | Königin, Zucht |

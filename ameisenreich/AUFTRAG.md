@@ -234,3 +234,6 @@ Tempo von Laufen, Graben und Bauen deutlich senken, ohne die Schwierigkeit zu ä
 **Auftrag:** Acht weitere Königinnen (zusammen 15, genau 3 legendär) als echte Ameisen mit kleiner Hilfe fürs Volk, eigenem Hügel und 5 Stufen. Lobby 1 schöner und fließender.
 **Stand:** Skizzen in `vorlagen/koenigin_neu`, `vorlagen/huegel`, `vorlagen/lobby_koenigin`, Ja steht aus. Danach alles zusammen einbauen.
 **Go (25.12.):** einbauen, Freischaltung bis Level 50 verteilen. Dazu fünf Ideen für Mutation und Kreuzung der Königin nur als Skizze zeigen.
+
+## Auftrag 25.12.: Hauptgeschichte und zwei Arten von Leveln
+Eine Geschichte für Ameise, Biene und Spinne ausarbeiten, je Team aus eigener Sicht, Beginn mit Krieg, Kampf, Hunger, dann Neuaufbau. Kreuzung und Duell in der Handlung verankern, die Netzherrin als Kreuzung. Volkslevel (EXP) und Story-Level trennen und durchrechnen. Nur Konzept und Skizzen, Bau erst nach dem Ja. Ergebnis: `GESCHICHTE.md`, `vorlagen/geschichte/`.
