@@ -29,10 +29,18 @@ function twBein(x,h,k,f,r,w,t,dorn){   // Schenkel, Schiene und Fuß zwischen de
   const seg = (n,a,b,lw,l0) => { const T = TEIL[n], c = tpTeil(n,t.leg), l = Math.hypot(b[0]-a[0],b[1]-a[1]); x.save(); x.translate(a[0],a[1]); x.rotate(Math.atan2(b[1]-a[1],b[0]-a[0])); x.scale(Math.max(6,l)/l0/T[4],lw/T[4]); x.drawImage(c,-T[5],-T[6]); x.restore(); };
   x.save(); x.translate(f[0],f[1]); x.rotate(r); const T = TEIL.fuss, s = 66*Math.max(.8,w)/T[4]; x.scale(s,s); x.drawImage(tpTeil('fuss',t.leg),-T[5],-T[6]); x.restore();
   seg(dorn ? 'dornbein' : 'schiene',k,f,74*w,1); seg('schenkel',h,k,68*w,1); }
-function twMal(x,t,akt,i){   // ein Bild einer Bewegung, Mitte = Bildmitte, Einheit = Zeichnung
+// Sichtbare Verletzungen: Je schwerer, desto mehr fehlt. 'lauf#1' = ein Fühler ab, '#2' = dazu ein Bein, '#3' = beide Fühler und zwei Beine. Tiere, deren Fühler zum Kopf gehören, verlieren dafür ein Bein mehr. 'm' am Ende = andere Körperseite. Mit den Wunden werden sie langsamer (wundTempo)
+let WUNDEN = false;   // wartet auf das Ja zum Bild vorlagen/verletzung.jpg
+const wundStufe = a => !WUNDEN || !(a.maxHp > 0) || a.dead || a.hp <= 0 ? 0 : a.hp < a.maxHp*.3 ? 3 : a.hp < a.maxHp*.52 ? 2 : a.hp < a.maxHp*.76 ? 1 : 0, wundTempo = a => [1,.94,.8,.62][wundStufe(a)];
+const BEINAB = [1,4,3];   // vorn rechts, hinten links, Mitte rechts
+const twOhne = akt => akt.split('#')[0];
+function twStumpf(x,a,b,w,col){ x.fillStyle = '#1a0a08'; x.beginPath(); x.arc(a,b,w,0,6.283); x.fill(); x.fillStyle = '#e8b48a'; x.beginPath(); x.arc(a,b,w*.5,0,6.283); x.fill(); }
+function twMal(x,t,akt0,i){   // ein Bild einer Bewegung, Mitte = Bildmitte, Einheit = Zeichnung
+  const [akt,vz] = akt0.split('#'), wund = parseInt(vz) || 0, ab = BEINAB.slice(0,Math.max(0,wund-(t.fuehler ? 1 : 0)));
   const A = RIG[akt], z = A[i%A.length], ph = i/A.length, W = v => v/100, ox = t.ox, U = t.U, sk = t.sk, dreh = z[3]/100, bauch = dreh < 0, ameise = t.legs === 'ameise', dick = ameise ? t.dick : t.legs === 'dick' ? 1.12 : .8, HO = 8;
   x.translate(ox-U/2,0); x.scale(sk,sk);
   const beine = () => { x.save(); if (t.lb !== 1) x.scale(1,t.lb); for (let j=0;j<6;j++){ const q = 15+j*7, P = (a) => [z[q+a]+HO,z[q+a+1]], e = j&1 ? 1 : -1; let h = P(0), k = P(2), f = P(4), r = W(z[q+6]);
+      if (ab.includes(j)){ const m = [h[0]+(k[0]-h[0])*.62,h[1]+(k[1]-h[1])*.62], T = TEIL.schenkel; x.save(); x.translate(h[0],h[1]); x.rotate(Math.atan2(m[1]-h[1],m[0]-h[0])); x.scale(Math.hypot(m[0]-h[0],m[1]-h[1])/T[4],62*dick/T[4]); x.drawImage(tpTeil('schenkel',t.leg),-T[5],-T[6]); x.restore(); twStumpf(x,m[0],m[1],8.5*dick); continue; }
       if (t.legs === 'sprung' && j >= 4){ const R0 = RIG.ruhe[0], dx = z[q+4]-R0[q+4], dy = (z[q+5]-R0[q+5]); if (akt === 'tot' && ph > .3){ f = [-70,e*40]; k = [-104,e*74]; } else if (akt === 'flug'){ f = [-206,e*52]; k = [-120,e*46]; } else { f = [-190+dx,e*140+dy]; k = [-112+dx*.55,e*94]; } h = [-4,e*18]; twBein(x,h,k,f,Math.PI-e*.3,1.25,t,1); continue; }
       twBein(x,h,k,f,r,dick,t,dick > 1); } x.restore(); };
   const stueck = (c,a,b,y0,y1) => { const s = c.width/U, X = v => ox+v*sk, l = Math.max(0,X(a)*s), r = Math.min(c.width,X(b)*s), o = Math.max(0,(U/2+y0*sk)*s), u = Math.min(c.height,(U/2+y1*sk)*s); if (r-l > 1 && u-o > 1) x.drawImage(c,l,o,r-l,u-o,(l/s-ox)/sk,(o/s-U/2)/sk,(r-l)/s/sk,(u-o)/s/sk); };
@@ -49,7 +57,8 @@ function twMal(x,t,akt,i){   // ein Bild einer Bewegung, Mitte = Bildmitte, Einh
     hin(() => { if (t.schw){ stueck(t.koerper,t.schw,c0+3,-B,B); for (const e of [1,-1]) um(t.schw,e*12,-e*(akt === 'biss' ? .4*Math.sin(ph*Math.PI) : .06*Math.sin(ph*6.28)),1,1,() => stueck(t.koerper,-B,t.schw+2,e > 0 ? 0 : -B,e > 0 ? B : 0)); } else stueck(t.koerper,-B,c0+3,-B,B); });
     if (t.wingTop) fl();
     stueck(t.koerper,c0-1,c1+3,-B,B);
-    kopf(() => { if (t.fuehler) for (const [j,e] of [[0,-1],[1,1]]){ const T = TEIL.schaft, G = TEIL.geissel, rh = akt === 'ruhe' ? .3 : 1, ma = e*98, mb = -e*80, a = ma+(z[11+j*2]-ma)*rh, b = mb+(z[12+j*2]-mb)*rh; x.save(); x.translate(112,e*20); x.rotate(W(a)); const s = 62/T[4]; x.save(); x.scale(s,s*1.25); x.drawImage(tpTeil('schaft',t.fuehler),-T[5],-T[6]); x.restore(); x.translate(56,0); x.rotate(W(b)); x.scale(60/G[4],e*76/G[4]); x.drawImage(tpTeil('geissel',t.fuehler),-G[5],-G[6]); x.restore(); }
+    kopf(() => { if (t.fuehler) for (const [j,e] of [[0,-1],[1,1]]){ const T = TEIL.schaft, G = TEIL.geissel, rh = akt === 'ruhe' ? .3 : 1, ma = e*98, mb = -e*80, a = ma+(z[11+j*2]-ma)*rh, b = mb+(z[12+j*2]-mb)*rh; x.save(); x.translate(112,e*20); x.rotate(W(a)); const s = 62/T[4]; x.save(); x.scale(s,s*1.25); x.drawImage(tpTeil('schaft',t.fuehler),-T[5],-T[6]); x.restore(); if (wund > (e < 0 ? 0 : 2)){ twStumpf(x,30,0,6); x.restore(); continue; }
+      x.translate(56,0); x.rotate(W(b)); x.scale(60/G[4],e*76/G[4]); x.drawImage(tpTeil('geissel',t.fuehler),-G[5],-G[6]); x.restore(); }
       const hx = c2 || B; stueck(t.koerper,c1,hx,-B,B); if (c2) for (const e of [1,-1]) um(c2-6,e*14,e*(kie*.45+(ameise ? 0 : W(z[14]+70)*.12)),1,1,() => stueck(t.koerper,c2-1,B,e > 0 ? 0 : -B,e > 0 ? B : 0)); });
     if (bauch){ x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(24,10,6,.42)'; x.fillRect(-280,-260,560,520); x.globalCompositeOperation = 'source-over'; } });
   if (bauch) beine(); }
@@ -57,7 +66,7 @@ const twTeile = {};
 function twT(sp,st){ const k = sp+'.'+st; let t = twTeile[k]; delete twTeile[k]; if (!t){ const n = Object.keys(twTeile); if (n.length > 9) delete twTeile[n[0]]; try { t = tierTeile(sp,st); } catch(e){ t = {aus:1}; DBG.errors.push({t:0,msg:'Tier '+k+': '+e.message}); } } twTeile[k] = t; return t.aus ? null : t; }   // die zehn zuletzt gebrauchten Baukästen
 function twRahmen(x,t,F,r = [0,0]){ const s = F/(t.U*TW.vor)*(t.gr || 1); x.setTransform(s,0,0,s,F/2-Math.round(F*r[0]),F/2-Math.round(F*r[1])); x.imageSmoothingQuality = 'high'; }
 const twAn = sp => !!(IMG.teile && biom() && SPECIES[sp] && (isG(sp) || LIB.F5.ANT[sp] || LIB.F5.TIER[sp]));
-function twSatz(sp,st,akt,gr = 1){ const k = sp+'.'+st+'.'+akt+(gr > 1 ? '.g' : ''); let s = TW.set[k]; if (!s){ s = TW.set[k] = {k,sp,st,akt,gr,n:RIG[akt].length,b:[],fertig:0,t:0}; TW.jobs.push(s); } s.t = performance.now(); return s; }   // b = ein kleines Bild je Schritt (ein großer Streifen wäre beim Zeichnen viel teurer), gr 2 = doppelt so scharf, nur für Bosse
+function twSatz(sp,st,akt,gr = 1){ const k = sp+'.'+st+'.'+akt+(gr > 1 ? '.g' : ''); let s = TW.set[k]; if (!s){ s = TW.set[k] = {k,sp,st,akt,gr,n:RIG[twOhne(akt)].length,b:[],fertig:0,t:0}; TW.jobs.push(s); } s.t = performance.now(); return s; }   // b = ein kleines Bild je Schritt (ein großer Streifen wäre beim Zeichnen viel teurer), gr 2 = doppelt so scharf, nur für Bosse
 function twRand(t,akt,n){   // wie viel vom Rahmen braucht diese Bewegung? Klein vorgezeichnet und nachgemessen, spart zwei Drittel Speicher
   const N = 72; if (!TW.mess){ const c = document.createElement('canvas'); c.width = c.height = N; TW.mess = c.getContext('2d',{willReadFrequently:true}); } const x = TW.mess; x.setTransform(1,0,0,1,0,0); x.globalAlpha = 1; x.clearRect(0,0,N,N);
   for (let k=0;k<6;k++){ x.save(); twRahmen(x,t,N); twMal(x,t,akt,Math.min(n-1,Math.round(k*(n-1)/5))); x.restore(); } x.setTransform(1,0,0,1,0,0); const p = x.getImageData(0,0,N,N).data; let a = N, b = N, c = 0, d = 0;
@@ -71,10 +80,10 @@ function twTick(ms = 4){   // höchstens 4 ms je Durchgang: erst ein Bild von je
   const t = performance.now(); do { TW.jobs = TW.jobs.filter(s => TW.set[s.k] === s && !s.aus && s.fertig < s.n); let s = null, w = 9; for (const j of TW.jobs){ const v = ms > 4 ? j.fertig ? 0 : 1 : !j.fertig ? 0 : j.fertig < 4 ? 1 : 2; if (v < w){ w = v; s = j; } } if (!s) break;
     let i = 0; if (s.fertig){ const d = Math.max(1,s.n >> 2); i = [0,2,1,3].map(q => q*d).find(q => q < s.n && !s.b[q]); if (i === undefined){ i = 0; while (s.b[i]) i++; } } twBild(s,i); } while (performance.now()-t < ms); }
 function twErsatz(sp,st,akt){ const S = TW.set; for (const k of [sp+'.'+st+'.lauf',sp+'.'+st+'.ruhe',sp+'.'+(st-1)+'.'+akt,sp+'.'+(st-1)+'.lauf',sp+'.'+(st-1)+'.ruhe']){ const s = S[k]; if (s && s.fertig) return s; } return null; }   // bis das erste Bild da ist: nächstliegende Bewegung derselben Art
-function twZeig(sp,st,akt,ph,x,y,an,w,X = ctx,gr = 1){   // w = Bildbreite der Zeichnung ohne Rand. false = diese Art lässt sich nicht zeichnen
-  let s = twSatz(sp,st,akt,gr); if (s.aus) return false; const eins = akt === 'biss' || akt === 'tot'; let fest = false; if (!s.fertig){ s = twErsatz(sp,st,akt); if (!s) return true; fest = eins; }
+function twZeig(sp,st,akt,ph,x,y,an,w,X = ctx,gr = 1){ let kipp = 1; if (akt.endsWith('m') && akt.includes('#')){ akt = akt.slice(0,-1); kipp = -1; }   // w = Bildbreite der Zeichnung ohne Rand. false = diese Art lässt sich nicht zeichnen
+  let s = twSatz(sp,st,akt,gr); if (s.aus) return false; const eins = twOhne(akt) === 'biss' || akt === 'tot'; let fest = false; if (!s.fertig){ s = twErsatz(sp,st,akt); if (!s) return true; fest = eins; }
   let i = fest ? 0 : eins ? Math.min(s.n-1,Math.max(0,ph)*s.n|0) : (((ph%1)+1)%1*s.n)|0; if (!s.b[i]) for (let d=1;d<s.n;d++){ if (s.b[(i+d)%s.n]){ i = (i+d)%s.n; break; } if (s.b[(i-d+s.n)%s.n]){ i = (i-d+s.n)%s.n; break; } }
-  const q = w*TW.vor; X.save(); X.translate(x,y); X.rotate(an); X.drawImage(s.b[i],q*(s.r[0]-.5),q*(s.r[1]-.5),q*(s.r[2]-s.r[0]),q*(s.r[3]-s.r[1])); X.restore(); return true; }
+  const q = w*TW.vor; X.save(); X.translate(x,y); X.rotate(an); if (kipp < 0) X.scale(1,-1); X.drawImage(s.b[i],q*(s.r[0]-.5),q*(s.r[1]-.5),q*(s.r[2]-s.r[0]),q*(s.r[3]-s.r[1])); X.restore(); return true; }
 function tierBild(sp,st,px = 460,g){   // stehendes Bild für Karten und Listen, gleiches Tier wie im Spiel
   if (!IMG.teile || !biom() || !g && !twAn(sp)) return null; try { const t = g ? tierZucht(LIB,g,st) : twT(sp,st); if (!t) return null; const [c,x] = mkCv(px,px); const s = px/t.U*(t.gr || 1); x.setTransform(s,0,0,s,px/2,px/2); x.imageSmoothingQuality = 'high'; twMal(x,t,'ruhe',0); return randUm(c,px*.009); } catch(e){ return null; } }
 // Ganzes Tier samt Fühlern, Kopf nach oben, genau in der Mitte: für Karten und Listen. tierMass = [Mitte längs, Mitte quer, Länge, Breite] in Zeichnungsbreiten, in Ruhe gemessen
@@ -87,7 +96,7 @@ function tierKarte(sp,st,px){   // stehendes, eingepasstes Bild
 const STREIF = {ladybug:'marien', spider:'wolf'};
 const STRB = {};
 function streifBild(n,i){ const k = n+i; if (STRB[k]) return STRB[k]; const im = IMG[n], F = im.height, K = Math.min(F,TW.F < 200 ? 280 : F), [c,x] = mkCv(K,K); x.imageSmoothingQuality = 'high'; x.drawImage(im,i*F,0,F,F,0,0,K,K); return STRB[k] = c; }
-function twStreif(n,akt,ph,x,y,an,w,X = ctx){ const q = IMG[n+'_'+akt] ? n+'_'+akt : n+'_lauf', im = IMG[q]; if (!im) return false; const z = im.width/im.height|0, i = akt === 'biss' || akt === 'tot' ? Math.min(z-1,Math.max(0,ph)*z|0) : (((ph%1)+1)%1*z)|0; X.save(); X.translate(x,y); X.rotate(an); X.drawImage(streifBild(q,i),-w/2,-w/2,w,w); X.restore(); return true; }
+function twStreif(n,akt,ph,x,y,an,w,X = ctx){ akt = twOhne(akt); const q = IMG[n+'_'+akt] ? n+'_'+akt : n+'_lauf', im = IMG[q]; if (!im) return false; const z = im.width/im.height|0, i = akt === 'biss' || akt === 'tot' ? Math.min(z-1,Math.max(0,ph)*z|0) : (((ph%1)+1)%1*z)|0; X.save(); X.translate(x,y); X.rotate(an); X.drawImage(streifBild(q,i),-w/2,-w/2,w,w); X.restore(); return true; }
 // Gegner: dieselben Tiere wie die zähmbaren, die Panzerstufe ist die sichtbare Stufe
 const FEINDTIER = {firebug:'z0', termite:'t0', roach:'s0', earwig:'o0', locust:'h0', wasp:'w0', bombard:'b0', mantis:'m0', ironclad:'k4', stag:'g2'};
 const feindSt = T => Math.max(1,Math.min(5,(T|0)+1));
@@ -107,4 +116,5 @@ function bissFx(x,y,an,u,s,saeure){ if (u < 0 || u > 1) return; ctx.save(); ctx.
   else for (const [f,b] of [['rgba(60,24,8,.55)',.16],['#fff3cc',.075]]) for (let i=0;i<7;i++){ const w = i*.898+.3, l = i&1 ? .75 : 1; ctx.strokeStyle = f; ctx.lineWidth = Math.max(.8,s*b*(1-u*.6)); ctx.beginPath(); ctx.moveTo(Math.cos(w)*s*(.14+u*.42)*l,Math.sin(w)*s*(.14+u*.42)*l); ctx.lineTo(Math.cos(w)*s*(.3+u*.5)*l,Math.sin(w)*s*(.3+u*.5)*l); ctx.stroke(); }
   ctx.restore(); }
 // Welche Bewegung gerade passt. w = arbeitet mit den Kiefern
-function twAkt(a,geht,w,last){ const t = G.t, bt = Math.max(a.bisT ?? -9,a.hitA ?? -9); if (t-bt < .6 && t >= bt) return ['biss',(t-bt)/.6]; if (w) return ['grab',performance.now()/700+(a.no || 0)*.13]; if (geht) return [last ? 'trag' : 'lauf',a.zp || 0]; return ['ruhe',performance.now()/3600+(a.no || 0)*.271]; }
+function twAkt(a,geht,w,last){ const r = twAkt0(a,geht,w,last), v = wundStufe(a); if (v) r[0] += '#'+v+((a.wS ??= Math.random() < .5) ? 'm' : ''); return r; }
+function twAkt0(a,geht,w,last){ const t = G.t, bt = Math.max(a.bisT ?? -9,a.hitA ?? -9); if (t-bt < .6 && t >= bt) return ['biss',(t-bt)/.6]; if (w) return ['grab',performance.now()/700+(a.no || 0)*.13]; if (geht) return [last ? 'trag' : 'lauf',a.zp || 0]; return ['ruhe',performance.now()/3600+(a.no || 0)*.271]; }

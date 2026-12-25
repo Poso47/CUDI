@@ -10,7 +10,7 @@ description: >
 
 ## Ablauf, immer in dieser Reihenfolge
 0. **Unsicher? Erst fragen, dann auf die Antwort warten.** Nichts auf Verdacht machen.
-1. **Zuerst `LEITFADEN.md` lesen**, er ist bindend. Bei jeder neuen Entscheidung mit `grep` **alle** Stellen zum selben Thema suchen und anpassen, nicht nur unten anhängen: Alte und neue Regel dürfen nie nebeneinander stehen. Dann alte Wünsche: `CLAUDE.md`, `PLAN.md`, `AUFTRAG.md`. Eine neue Idee ersetzt nie still einen alten Wunsch.
+1. **Zuerst die passenden Stellen in `LEITFADEN.md` lesen** (mit `grep`), er ist bindend. Bei jeder neuen Entscheidung mit `grep` **alle** Stellen zum selben Thema suchen und anpassen, nicht nur unten anhängen: Alte und neue Regel dürfen nie nebeneinander stehen. Dann alte Wünsche: `CLAUDE.md`, `PLAN.md`, `AUFTRAG.md`. Eine neue Idee ersetzt nie still einen alten Wunsch.
 2. **Eigenen Auftrag schreiben.** Den Wunsch in zwei, drei genaue Sätze fassen (`AUFTRAG.md`).
 3. **Zählen, bevor gezeichnet wird.** Ameisen sind das Maß (Liste unten). Fehlt etwas, wird es mitgemacht. „Offen“ gemeldete Teile gelten als nicht fertig.
 4. **Natur nachschlagen.** Jede Art, jede Kraft hat ein echtes Vorbild mit Quelle in `NATUR.md`. Erfundenes als erfunden kennzeichnen. Die Natur ist aber nur Inspiration, keine Pflicht: Geht es um Geschichte und Spielgefühl, zählt zuerst der starke Spielgrund.
@@ -24,6 +24,15 @@ description: >
 10. **Sichern** (Plan, Quellen, Commit, Push), dann kurz auf Deutsch berichten, Ergebnis zuerst, eine klare Frage am Ende.
 
 Gerade aufs Ziel zu, sparsam mit Schritten, nur kostenlose Mittel.
+
+## Sparsam
+- **Nicht alles lesen.** `LEITFADEN.md` ist 85 KB groß: mit `grep -n <Thema>` die Stelle suchen und nur diese lesen. Ganz lesen nur nach langer Pause oder bei Widerspruch. Dasselbe gilt für `src/js/04f-revier.js`, `06c-symbole.js` und `05d-biomlib.js`.
+- **Sammeln, dann testen.** Zusammengehörige Änderungen in einem Zug einbauen, zwischendurch nur der passende Einzeltest, am Ende einmal `tools/alles-testen.sh <Ordner>`. Kein voller Testlauf nach jeder Kleinigkeit.
+- **Nur Fehler zeigen.** Testausgaben in Dateien, in den Verlauf kommt nur, was rot ist.
+- **Bilder bündeln.** Ein Bogen mit vielen kleinen Bildern statt einzelner Bilder. Erst klein und grob prüfen, groß rechnen erst, wenn der Ablauf stimmt.
+- **Lange Rechnungen im Hintergrund**, dabei an unabhängigen Punkten weiterarbeiten. Geschwindigkeit (`geraete`) erst messen, wenn nichts mehr nebenher rechnet.
+- **Skills nur einmal je Sitzung lesen**, nicht vor jeder Aufgabe erneut.
+- **Eine Stelle je Wahrheit.** Entscheidungen in `LEITFADEN.md`, offene Punkte in `AUFTRAG.md`. Nicht doppelt aufschreiben.
 
 ## Zählliste: jedes Volk gleich groß
 | Teil | Anzahl | Bild |

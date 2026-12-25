@@ -124,8 +124,8 @@ const RTUT = {
     {t:'Tippe die Königin an, dann {zieh} und die neue Kammer. Je länger der Weg, desto sicherer ist sie.', at:qTile, feld:['koen','move'], done:c => qDeep(c) >= 9},
   ],
   2:[
-    {t:'Gleich kommen Räuber. Nur Kämpferinnen brauchen ein Revier. Grabe 6 Blöcke frei, am besten am Weg zur Königin.', knopf:'dig', done:c => zPlan(c,'rufa') > 0 || freiN(c) >= 12},
-    {t:'Tippe auf {bau}, wähle die Rote Waldameise und ziehe über 6 freie Blöcke.', knopf:'bau', done:c => zPlan(c,'rufa') >= 6},
+    {t:'Gleich kommen Räuber. Nur Kämpferinnen brauchen ein Revier. Ein Block reicht für die ersten zwei. Grabe 3 Blöcke frei, am besten am Weg zur Königin.', knopf:'dig', done:c => zPlan(c,'rufa') > 0 || freiN(c) >= 9},
+    {t:'Tippe auf {bau}, wähle die Rote Waldameise und ziehe über 3 freie Blöcke.', knopf:'bau', done:c => zPlan(c,'rufa') >= 3},
     {t:'Tippe das fertige Revier an und dann {auto}. Kriegerinnen sammeln nichts, sie beschützen das Volk.', at:c => rvTiles(c,'rufa')[0] ?? -1, feld:['rufa','auto'], done:c => c.rev.auto.rufa || rvPop(c,'rufa')},
     {t:'Tippe das Revier an: {duell} schickt sie bei Gefahr los, {wache} stellt sie an den Weg zur Königin. Ziel: 9 bis 18 Blöcke Weg.', at:c => rvTiles(c,'rufa')[0] ?? -1, feld:['rufa','task'], done:c => pathLen(c) >= 9 && rvPop(c,'rufa') >= 3},
   ],
@@ -168,7 +168,7 @@ function revHud(){
   $('sPop').textContent = c.ants.length+(revCap(c) ? ' / '+revCap(c) : ''); $('sFood').textContent = Math.floor(c.food)+' / '+revStore(c); $('sFood').classList.toggle('full',c.food >= revStore(c)-1);
   const bv = $('btnView'), vn = view === 'under' ? 'Nach oben' : 'Ins Nest'; if (bv.title !== vn || !bv.querySelector('.sy')){ bv.querySelector('.sy')?.remove(); bv.insertAdjacentHTML('afterbegin',sym(view === 'under' ? 'up' : 'down')); bv.title = vn; bv.setAttribute('aria-label',vn); bv.querySelector('b').textContent = vn; }
   const T = revTut(c), kn = T && T.knopf; document.querySelectorAll('#app .ruf').forEach(b => b.classList.remove('ruf')); bv.classList.toggle('ruf',kn === 'view'); if (T && !modal && settings.tippZu){ $('rtutK').hidden = false; $('rtutK').classList.toggle('neu',R.tutZu !== R.tut); } else if (T && !modal && (!rpan || T.at)){ $('rtut').hidden = false; if ($('rtutT')._t !== T.t){ $('rtutT')._t = T.t; $('rtutT').innerHTML = mitSym(T.t); } }
-  const nx = waveAt(L,R.wave), boss = L.boss && !R.boss ? bossT(L,R)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
+  const nx = waveAt(L,R.wave,R.wz), boss = L.boss && !R.boss ? bossT(L,R)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
   const alarm = R.inv.length ? R.inv.length+' im Nest' : boss !== null && boss < nw ? 'Boss '+fmtT(Math.max(0,boss)) : nx ? fmtT(Math.max(0,nw)) : '';
   const at = $('sAtt'); at.hidden = !alarm; at.querySelector('b').textContent = alarm; at.classList.toggle('a',R.inv.length > 0); at.title = R.inv.length ? 'Feinde im Nest' : boss !== null && boss < nw ? bossN(L)+' kommt' : 'Nächster Angriff';
   $('app').querySelector('.stat-mat').hidden = !abChit(); revZeit(); zahmHud(); raubHud();
@@ -202,7 +202,7 @@ function nestZoom(p,f){ camAuto = false; const L = nestLayout(), x = (p.x-L.ox)/
 function revDown(p){
   const c = G.colonies[0], t = nestPick(p.x,p.y); hoverT = t; rdrag = {p, t, on:null, moved:false, pan:true}; if (!t) return;
   const i = nIdx(t.x,t.y), N = c.nest;
-  if (rtool.k === 'bau'){ if (N.rv[i] === zoneId(c,rtool.z) && !N.fit[i]) rdrag.on = false; else if (!N.rv[i] && frei(c,i)) rdrag.on = true; }
+  if (rtool.k === 'bau'){ if (N.rv[i] === zoneId(c,rtool.z) && !N.fit[i]) rdrag.on = false; else if (!N.rv[i] && frei(c,i)){ if (zuNah(c,i,rtool.z)) toast('Zwischen zwei Revieren bleibt ein Block frei.','rain'); else rdrag.on = true; } }
   else if (rtool.k === 'dig' && diggable(N.t[i])) rdrag.on = N.mk[i] !== 1;
   else if (rtool.k === 'fill' && (N.t[i] === 0 || N.mk[i] === 2)) rdrag.on = N.mk[i] !== 2;
   if (rdrag.on !== null) revPaint(t);
@@ -240,7 +240,7 @@ function revSheet(){   // Info-Seite: nur zum Lesen, die Knöpfe sind im Feld
     h = T('Brut',`${z(0,.3)} Eier · ${z(.3,.7)} Larven · ${z(.7,9)} Puppen${B.some(b => b.hungry) ? ' · Larven hungern, es fehlt Futter' : ''}`)+T('Volk',`Platz für ${wCap(c)} Arbeiterinnen und Sammlerinnen, ${Math.ceil(wVoll(c))} belegt. Jeder Block schafft ${BAU.volk} Plätze mehr.`)+T('Auflösen','Geht nur, wenn keine Brut darin liegt.');
   } else { const sp = s.sp, N = NATUR[sp]; t = SPECIES[sp].n; sub = N.kann;
     h = `<div class="up rcard" style="border-color:${RAR[N.r].c}"><div class="rtop">${tierL(sp,stOf(c,sp))}<div>${rarTag(sp)}<p>${isW(sp) ? 'Verteidigerin, braucht kein Revier' : (isR(sp) ? 'Lebt in ihrem Revier' : 'Arbeitet im ganzen Nest')+' · Stufe '+stOf(c,sp)}</p></div></div></div>`+T('Aufgaben',N.auf.map(k => `<b>${TASKS[k].n}</b>: ${TASKS[k].d}.`).join('<br>'))
-      +(isZ(sp) ? T('Einzug',`Kostet ${broodCost(sp)} Futter${zChit(sp) ? ` und ${zChit(sp)} Chitin` : ''}. Es kommt von draußen und legt keine Eier.`) : '')+(isR(sp) ? T('Revier',`Mindestens ${N.min} Blöcke. ${N.je >= 1 ? N.je+(N.je > 1 ? ' Tiere' : ' Tier')+' je Block' : '1 Tier auf 2 Blöcken'}. Auflösen geht nur, wenn keine Tiere mehr darin leben.`) : '')+(abChit() && !isW(sp) && stOf(c,sp) < 5 ? T('Aufwerten',aufGeht(c,sp) ? `Stufe ${stOf(c,sp)+1} kostet ${aufCost(c,sp)} Chitin. Tiere und Revier verändern sich.` : `Stufe ${stOf(c,sp)+1} braucht eine höhere Kartenstufe (Karte: ${cardLv(sp)}).`) : '')
+      +(isZ(sp) ? T('Einzug',`Kostet ${broodCost(sp)} Futter${zChit(sp) ? ` und ${zChit(sp)} Chitin` : ''}. Es kommt von draußen und legt keine Eier.`) : '')+(isR(sp) ? T('Revier',`${N.min > 1 ? `Mindestens ${N.min} Blöcke.` : 'Ein Block reicht für den Anfang.'} ${N.je >= 1 ? N.je+(N.je > 1 ? ' Tiere' : ' Tier')+' je Block' : '1 Tier auf 2 Blöcken'}. Auflösen geht nur, wenn keine Tiere mehr darin leben.`) : '')+(abChit() && !isW(sp) && stOf(c,sp) < 5 ? T('Aufwerten',aufGeht(c,sp) ? `Stufe ${stOf(c,sp)+1} kostet ${aufCost(c,sp)} Chitin. Tiere und Revier verändern sich.` : `Stufe ${stOf(c,sp)+1} braucht eine höhere Kartenstufe (Karte: ${cardLv(sp)}).`) : '')
       +`<div class="up nat"><h3>In der Natur</h3><i>${SPECIES[sp].latin}</i><p>${N.natur}</p></div>`; }
   $('rTitle').textContent = t; $('rSub').textContent = sub; $('rBody').innerHTML = h;
 }

@@ -8,7 +8,7 @@ await Promise.all([
     const [x,y] = await p.evaluate(() => { const L = nestLayout(), a = tileC(L,queenTiles(G.colonies[0])[0]), r = document.querySelector('canvas').getBoundingClientRect(); return [a.x+r.left,a.y+r.top]; }); await p.touchscreen.tap(x,y); await p.waitForTimeout(500);
     ok(await p.evaluate(() => { const R = G.colonies[0].rev; return R.brood.length === 1 && NATUR[R.brood[0].sp].auf[0] === 'graben' && $('rpan').hidden !== false; }),'Antippen: genau ein Ei, eine Arbeiterin, kein Feld davor');
     ok(await p.evaluate(() => { const a = {...AR.serialize(), savedAt:0}; AR.newGame(AR.G.opts,JSON.parse(JSON.stringify(a))); return G.colonies[0].rev.solo === 2; }),'Neu laden behält den Anfang');
-    ok(await p.evaluate(() => { for (let i=0;i<900 && !G.colonies[0].ants.length;i++) AR.step(3); return G.colonies[0].ants.length === 1 && G.colonies[0].rev.solo === 3; }),'Die erste Arbeiterin schlüpft');
+    ok(await p.evaluate(() => { for (let i=0;i<900 && !G.colonies[0].ants.length;i++) AR.step(3); AR.step(1); return G.colonies[0].ants.length === 1 && G.colonies[0].rev.solo === 3; }),'Die erste Arbeiterin schlüpft');
     ok(await p.evaluate(() => { AR.step(900); return G.colonies[0].rev.solo === 3 && G.colonies[0].ants.length === 1; }),'Ohne Weg nach oben passiert nichts von selbst');
     ok(await p.evaluate(() => { const c = G.colonies[0]; for (const i of schacht(c)) revMark(c,i,1); for (let i=0;i<900 && c.rev.solo;i++) AR.step(3); return !c.rev.solo && pathLen(c) === 3; }),'Sie gräbt den Weg frei, dann ist er offen');
     ok(await p.evaluate(() => { const c = G.colonies[0]; const f = Math.floor(c.food/broodCost('flavus',c)); return f >= 1 && f < 3; }),'Der Rest Futter reicht für die erste Sammlerin');

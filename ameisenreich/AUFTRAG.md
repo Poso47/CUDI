@@ -273,19 +273,19 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [x] 6 Futterlager mit eigenem Biom
 - [x] 7 Duftspur schön und als ungefähre Richtung
 - [x] 8 Lobby lebendig: Himmel, Sonne, Wolken, Wetter der Spielwelt, Bäume, laufende Tiere
-- [ ] 9 Sichtbare Verletzungen (Fühler, Beine), langsamer je schwerer
+- [ ] 9 Sichtbare Verletzungen: Fühler und Beine fehlen, in drei Stufen, langsamer je schwerer. **Keine Risse** (Nutzer 26.12.). Eingebaut, aber aus (`WUNDEN` in `05i-tierwerk.js`), Bild `vorlagen/verletzung/verletzung.jpg` wartet auf das Ja
 - [ ] 10 Baustelle in Stufen
 
 **B Abläufe**
-- [ ] 11 Start nur mit Königin, ein Arbeiterinnen-Ei, Rest Futter für die erste Sammlerin
-- [ ] 12 Bauen: Futter holen, tragen, arbeiten, zurück; gemeinsam; stärkere Arten tragen mehr
+- [x] 11 Start nur mit Königin, ein Arbeiterinnen-Ei, Rest Futter für die erste Sammlerin
+- [x] 12 Bauen: Futter holen, tragen, arbeiten, zurück; gemeinsam; stärkere Arten tragen mehr
 - [x] 13 Arbeiterinnen sammeln nicht, bei vielen teilen sie sich auf
 - [x] 14 Graben ein wenig schneller
 - [ ] 15 Umzug der Königin als Animation, Animation für jede Tätigkeit
-- [ ] 16 Ein Block reicht für das erste Kampftier (große mehr), nah an der Königin erlaubt, ein Block Abstand, Kreuzungen dürfen fließen
-- [ ] 17 Duftspur: natürliche Bewegung statt gerader Linie
+- [x] 16 Ein Block reicht für das erste Kampftier (große mehr), nah an der Königin erlaubt, ein Block Abstand, Kreuzungen dürfen fließen
+- [x] 17 Duftspur: natürliche Bewegung statt gerader Linie
 - [ ] 18 Feindliche Nester draußen, Trupp zieht sichtbar heran, auf der Wiese aufzuhalten, Ziele Futter, Brut, Chitin, Königin
-- [ ] 19 Überfälle zufällig verteilt und häufiger, Anzahl nach Level
+- [x] 19 Überfälle zufällig verteilt und häufiger, Anzahl nach Level
 
 **C Bedienung und Einstieg**
 - [x] 20 Keine aufploppenden Kommentare, keine Namen im Nest
