@@ -1,0 +1,19 @@
+// Rohbilder der neuen Gebiete aus der echten Engine. node szene.mjs <Zielordner>
+import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs';import path from 'path';import {fileURLToPath} from 'url';
+const d=path.dirname(fileURLToPath(import.meta.url)),b=await chromium.launch(),O=process.argv[2];
+const S={
+ herbst:{B:{...{base:'forest'}},s:2,q:'fungus',foe:['stag','stag','earwig'],inv:['stag','earwig'],deck:['lasius','rufa','campo','g0']},
+ fluss:{gr:1,B:{base:'meadow'},s:-1,q:'water',foe:['earwig','earwig','earwig','roach'],inv:['earwig','earwig'],deck:['lasius','solen','campo','rufa']},
+ frost:{B:{base:'forest'},s:3,q:'frost',foe:['firebug','ironclad','ironclad'],inv:['firebug','ironclad'],deck:['lasius','rufa','campo','oeco']},
+ baum:{B:{base:'jungle',dark:.34,spores:true,decor:[['fern',4,64,86,3],['root',3,64,94,3],['shr',4,24,38,3],['cal',4,56,76,1.5]]},s:-1,q:'stars',foe:['mantis','wasp','termite','termite'],inv:['mantis','wasp'],deck:['lasius','rufa','odonto','oeco']}};
+await Promise.all(Object.entries(S).map(async([n,o])=>{const p=await b.newPage({viewport:{width:640,height:400},deviceScaleFactor:2});p.on('pageerror',e=>console.log(n,'ERR',e.message));await p.goto('file://'+path.resolve(d,'../../index.html'));await p.waitForTimeout(1200);
+ const r=await p.evaluate(o=>{const {base,...x}=o.B;BIOMES.neu={...BIOMES[base],...x};if(TEMPERATE[base])TEMPERATE.neu=1;for(const k of o.deck)cards.c[k]=40;cards.won=31;const L=STORY[19],K=KAP[kapOf(19)];K.biome='neu';L.nests=[];L.seasons=o.s>=0;$('menu').hidden=true;closeModal();newGame({mode:'story',level:19,species:'lasius',queen:o.q,deck:o.deck});setSpeed(0);const g=G,c=g.colonies[0],N=c.nest,q=c.chambers[0],R=c.rev;g.biome='neu';if(o.s>=0)g.t=SEASON_LEN*(o.s+.3);
+  const X=(a,b,w=1,h=1)=>{for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++)N.t[nIdx(x,y)]=0;};const cx=NW>>1;for(let i=0;i<N.t.length;i++)if(N.t[i]===2)N.t[i]=1;q.gy=Math.max(q.gy,4);
+  X(cx,0,1,q.gy+1);X(cx-5,q.gy+3,12,1);X(cx-1,q.gy,3,4);X(cx-7,q.gy+2,4,3);X(cx+4,q.gy+2,4,3);X(cx-4,q.gy+3,1,4);X(cx-5,q.gy+6,4,2);X(cx+4,q.gy+4,1,3);X(cx+3,q.gy+6,4,2);
+  const bau=(a,b,w,h,id)=>{for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++){const i=nIdx(x,y);N.rv[i]=id;N.fit[i]=1;}};bau(cx-7,q.gy+2,4,3,2);bau(cx+4,q.gy+2,4,3,3);bau(cx-5,q.gy+6,4,2,BRUT);if(!o.gr)bau(cx+3,q.gy+6,4,2,LAGER);N.ver++;R.mv++;c.food=90;c.rev.qst=5;
+  const l=[];for(let i=0;i<N.t.length;i++)if(N.t[i]===0&&N.rv[i]>1&&N.rv[i]<4)l.push(i);for(let i=0;i<8;i++){const m=l.filter(j=>N.rv[j]===2+i%2);revAnt(c,o.deck[1+i%2],m[(1+(i>>1)*3)%m.length]);}for(const k of o.inv)try{invade(c,k,1,400,400,true,false);}catch(e){}
+  if(g.fog&&g.fog.fill)g.fog.fill(1);if(g.vis&&g.vis.fill)g.vis.fill(1);o.foe.forEach((k,i)=>{const w=[[190,-70],[215,30],[-215,-85],[-200,70]][i];const b={k,T:1,n:null,x:c.x+w[0],y:c.y+w[1],a:Math.atan2(-w[1],-w[0]),hp:bugHp(k,1),cd:0,ph:i,raid:0,carry:0,play:0,tg:null,od:0};b.maxHp=b.hp;b.r=bugSz(k,1)*.42;G.bugs.push(b);});renderBackground();
+  return {fog:Object.keys(g).filter(k=>/fog|vis|seen|expl/i.test(k)),fe:window.FE,W:g.W,H:g.H,c:[c.x,c.y],q:[q.gx,q.gy]};},o);console.log(n,JSON.stringify(r));
+ await p.evaluate(()=>[...document.querySelectorAll('canvas')].filter(c=>c.clientWidth>600).forEach(c=>c.classList.add('zeig')));await p.addStyleTag({content:'body *{visibility:hidden!important}canvas.zeig{visibility:visible!important}'});
+ for(const v of['surface','under']){await p.evaluate(v=>{closeModal();const c=G.colonies[0];setView(v);if(v==='under'){ncam.ts=34;ncam.x=c.chambers[0].gx+1;ncam.y=c.chambers[0].gy+2.45;rtool.k='zeig';camAuto=false;}else{cam.x=c.x-300;cam.y=c.y-210;}},v);await p.waitForTimeout(900);await p.screenshot({path:`${O}/${n}_${v}.png`,clip:{x:0,y:40,width:640,height:360}});}
+ console.log(n,await p.evaluate(()=>JSON.stringify(DBG.errors).slice(0,300)));}));await b.close();

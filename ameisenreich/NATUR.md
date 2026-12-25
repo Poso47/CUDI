@@ -95,3 +95,9 @@ Hier genannt ist nur, was die Quelle wirklich sagt. Alles Übrige ist angelehnt.
 - Seidenhülle: Weberameisen nutzen Larvenseide zum Nestbau https://en.wikipedia.org/wiki/Weaver_ant . Dass sie Brut einhüllen, ist **angelehnt, nicht belegt**.
 - Sonnenlauf: https://en.wikipedia.org/wiki/Saharan_silver_ant · https://www.nature.com/articles/357586a0 . Unangreifbar in der Hitze ist Spielregel.
 - **Angelehnt, ohne eigene Quelle:** Staffellauf, Eierretterin, kämpfende Gastschwestern der Superkolonie.
+
+## Vorbilder für Level 32 bis 50 (Skizze, 25.12.)
+- **Hochwasser und Grube:** Harpegnathos saltator hat Nester, in denen Regenwasser in eine eigene Kammer abläuft, weg von Volk und Brut. Andere Arten verstopfen den Eingang oder bauen Wälle. https://pmc.ncbi.nlm.nih.gov/articles/PMC4562246
+- **Sandohrwurm** (Labidura riparia): bis 26 Millimeter, reiner Fleischfresser, lebt an Küsten und sandigen Flussufern. https://idw-online.de/de/news881100
+- **Netze am Nesteingang:** Die Spinne Steatoda fulva spinnt Netze vor Nester von Ernteameisen, die ersten Ameisen bleiben hängen (Suchtreffer, Hölldobler 1970). https://groups.csail.mit.edu/mac/projects/psyche/77/77-202.html
+- **Erfunden:** Weltenbaum, Netzherrin, Hirschkönig, Laubfall über dem Futter, Netze in den Gängen. Bodenfrost ist angelehnt, nicht einzeln belegt.
