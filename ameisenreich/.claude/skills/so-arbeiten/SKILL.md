@@ -29,7 +29,7 @@ Gerade aufs Ziel zu, sparsam mit Schritten, nur kostenlose Mittel.
 |---|---|---|
 | Arten | 20 | jede mit eigener Kraft |
 | Verteidigerinnen | 5 | immer draußen |
-| Königinnen | 7 | |
+| Königinnen | 15 | genau 3 legendär, jede mit eigener kleiner Hilfe fürs Volk, eigenem Hügel samt Biom und 5 Stufen |
 | Biome für Kämpferinnen | 11 | eigene Wand, eigener Boden, eigene Pflanzen |
 | Zähmbare Insekten | 10 Familien × 5 Arten = 50 | je Familie 2 gewöhnlich, 1 selten, 1 episch, 1 legendär, eigenes Biom |
 | Mutationen | 16 | 4 je Seltenheit, jede verändert auch das Biom |

@@ -229,3 +229,7 @@ Tempo von Laufen, Graben und Bauen deutlich senken, ohne die Schwierigkeit zu ä
 **Auftrag:** Bestätigte Skizzen einbauen, Feinde greifen auch die Brut an. Danach Skizzen: Hügel je Biom, sieben deutlich verschiedene Königinnen mit Fähigkeiten nach Seltenheit, drei hochwertige Lobbybilder nach demselben Grundsatz.
 **Stand:** Gebaut und getestet, Spiel aktualisiert (v15). Skizzen liegen in `vorlagen/huegel`, `vorlagen/koenigin_neu`, `vorlagen/lobby_drei`, Ja steht aus.
 **Stand:** Lobby 1 bestätigt. Königinnen als echte Ameisen, nur unterstützende Fähigkeiten, Hügel je Königin gezeichnet. Nach dem Ja alle drei zusammen einbauen.
+
+## 25.12. 15 Königinnen, Hügel, fließende Lobby
+**Auftrag:** Acht weitere Königinnen (zusammen 15, genau 3 legendär) als echte Ameisen mit kleiner Hilfe fürs Volk, eigenem Hügel und 5 Stufen. Lobby 1 schöner und fließender.
+**Stand:** Skizzen in `vorlagen/koenigin_neu`, `vorlagen/huegel`, `vorlagen/lobby_koenigin`, Ja steht aus. Danach alles zusammen einbauen.
