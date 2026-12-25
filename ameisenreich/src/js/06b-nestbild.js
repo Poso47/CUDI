@@ -26,31 +26,26 @@ const SORTE = {
   chitE(x,a,b,r){ fluegel(x,a,b,r*.86,'#a9612f','#f0c890'); }   // in der Erde: heller Rand, damit man es findet
 };
 // Futter: jede Fundart gibt einen einfarbigen Klumpen, im Lager verschmelzen sie zu einer Schicht
-const KLUMP = {sugar:'#efdcb4', crumb:'#b5804c', berry:'#9a6478', leaf:'#dfb553', aphid:'#a7b160', cake:'#c9694c', carcass:'#c58d7a', fruit:'#d98f4e'}, KLB = {};
-function klumpBild(k,s,rand){ const id = k+s+rand; if (KLB[id]) return KLB[id]; const [q,x] = mkCv(80,80), r = 24; x.translate(40,40); x.beginPath();
-  for (let i=0;i<=40;i++){ const w = i/40*6.2832, d = r*(1+.09*Math.sin(w*3+s*2+1)+.05*Math.sin(w*5+s*4)), a = Math.cos(w)*d*1.12, b = Math.sin(w)*d*(Math.sin(w) > 0 ? .8 : .94); i ? x.lineTo(a,b) : x.moveTo(a,b); } x.closePath();
-  if (rand){ x.lineJoin = 'round'; x.lineWidth = 11; x.strokeStyle = x.fillStyle = '#3d1a0e'; x.fill(); x.stroke(); }
-  else { x.fillStyle = KLUMP[k]; x.fill(); x.clip(); x.fillStyle = 'rgba(61,26,14,.24)'; x.beginPath(); x.ellipse(0,24,32,10,0,0,6.283); x.fill(); x.fillStyle = 'rgba(255,248,230,.55)'; x.beginPath(); x.ellipse(-9,-11,6.5,3.4,-.5,0,6.283); x.fill(); }
-  return KLB[id] = q; }
-function klumpen(L,r){ const w = r*80/24; for (const rand of [1,0]) for (const [k,x,y,s] of L) ctx.drawImage(klumpBild(rand ? '' : KLUMP[k] ? k : 'crumb',s%3,rand),x-w/2,y-w/2,w,w); }   // erst alle Ränder, dann die Farben: so verschmilzt der Haufen
+const KLUMP = {sugar:'#efdcb4', crumb:'#b5804c', berry:'#9a6478', leaf:'#dfb553', aphid:'#a7b160', cake:'#c9694c', carcass:'#c58d7a', fruit:'#d98f4e'};
+function klumpen(L,r){ for (const [k,x,y,s] of L) kwLeg(ctx,'klump',k === 'leaf' ? GOLD[s%4] : KLUMP[k] || KLUMP.crumb,s%3,x,y,r); }
 const MIX0 = {leaf:3, crumb:2, sugar:1};
 function mixArt(R,n){ const m = R.mix || MIX0, l = Object.keys(m).sort((a,b) => m[b]-m[a] || (a < b ? -1 : 1)), v = (n*.618034+.13)%1; return l[v < .62 || l.length < 2 ? 0 : v < .87 || l.length < 3 ? 1 : 2] || 'crumb'; }   // eine Hauptfarbe und höchstens zwei Nebenfarben, kein Regenbogen
 const mixTop = R => { const m = R.mix || MIX0; return Object.keys(m).filter(k => k !== 'leaf').sort((a,b) => m[b]-m[a] || (a < b ? -1 : 1)); };
-function schicht(x,x0,x1,yb,h,l,r,ts,R){   // Futter als eine goldene Masse vom Boden aus. l und r: Seite läuft frei aus, sonst stößt sie an die Wand
-  const w = x1-x0, n = Math.max(2,Math.round(w/(ts*.42))), a = l ? x0+Math.min(ts*.3,w*.26) : x0-ts*.5, b = r ? x1-Math.min(ts*.3,w*.26) : x1+ts*.5, d = (b-a)/n, T = mixTop(R), bu = Math.min(ts*.09,h*.28);
-  const f = () => { x.beginPath(); x.moveTo(l ? x0 : a,yb); if (l) x.quadraticCurveTo(x0+(a-x0)*.35,yb-h*.95,a,yb-h); else x.lineTo(a,yb-h); for (let i=1;i<=n;i++) x.quadraticCurveTo(a+d*(i-.5),yb-h-bu*(1.4+.6*Math.sin(i*2.3)),a+d*i,yb-h); if (r) x.quadraticCurveTo(x1-(x1-b)*.35,yb-h*.95,x1,yb); else x.lineTo(b,yb); x.closePath(); };
-  x.save(); x.lineJoin = 'round'; f(); x.fillStyle = KLUMP.leaf; x.fill(); x.save(); x.clip();
-  if (T[0]){ x.globalAlpha = .55; x.strokeStyle = KLUMP[T[0]]; x.lineWidth = Math.max(ts*.05,h*.24); x.beginPath(); x.moveTo(x0-ts,yb-h*.42); x.bezierCurveTo(x0+w*.3,yb-h*.66,x0+w*.65,yb-h*.16,x1+ts,yb-h*.42); x.stroke(); }
-  const S = (h*w)/(ts*ts); for (let i=0;i<Math.min(60,6+S*22);i++){ const u = (i*.618034+.21)%1, v = (i*.754878+.4)%1; x.globalAlpha = .55; x.fillStyle = i%3 ? '#f3dfaa' : KLUMP[T[1]] || '#b5804c'; x.beginPath(); x.ellipse(x0+w*u,yb-h*v,ts*(.035+.02*((i*7)%3)/2),ts*.03,0,0,6.283); x.fill(); }
-  x.globalAlpha = 1; x.fillStyle = 'rgba(70,28,10,.16)'; x.fillRect(x0-ts,yb-h*.13,w+ts*2,h); x.restore(); f(); x.strokeStyle = '#33170b'; x.lineWidth = Math.max(1.4,ts*.05); x.stroke(); x.restore(); }
+const GOLD = ['#e2a93c','#eec05a','#d8953a','#f0d084'];
+function schicht(x,x0,x1,yb,h,l,r,ts,R){   // Futter als Schüttung: einzelne Klumpen liegen auf dem Boden. l und r: Seite läuft frei aus, sonst lehnt sie an der Wand
+  const w = x1-x0, a0 = l ? x0 : x0-ts*.12, a1 = r ? x1 : x1+ts*.12, T = mixTop(R), g = Math.min(ts*.135,Math.max(ts*.075,h*.5)), n = Math.ceil((a1-a0)/g), m = Math.ceil(h/g)+1;
+  const top = a => { const e = Math.min(ts*.7,w*.42), u = l ? Math.min(1,(a-x0)/e) : 1, v = r ? Math.min(1,(x1-a)/e) : 1; return h*Math.sqrt(Math.max(0,u))*Math.sqrt(Math.max(0,v))*(.94+.1*Math.sin(a/ts*2.6+1)); };
+  x.fillStyle = '#7a4418'; x.beginPath(); x.moveTo(a0+g*.4,yb); for (let i=0;i<=n;i++){ const a = Math.min(a1-g*.4,a0+i*g); x.lineTo(a,yb-Math.max(0,top(a)-g*.75)); } x.lineTo(a1-g*.4,yb); x.fill();
+  for (let j=m;j>=0;j--) for (let i=0;i<n;i++){ const h1 = hash2(i,j,3), h2 = hash2(i,j,7), v = hash2(i,j,11), a = a0+(i+.5+(h1-.5)*.8+(j&1 ? .25 : -.25))*g, b = (j+(h2-.5)*.6)*g*.86; if (b > top(a)-g*.45 && j) continue; const q = g*(.56+.34*h2);
+    kwLeg(x,'klump',v < .72 || !T.length ? GOLD[v*97%4|0] : KLUMP[v < .91 || !T[1] ? T[0] : T[1]],(i*7+j*3)%3,a,yb-b-q*.35,q); } }
 const LAG = {key:'', cv:null, v:null, of:null};
 function lagerBild(c,l,voll,chP,eng){   // die Kammer füllt sich: an die Wände angepasst, neu gemalt nur wenn sich die Höhe sichtbar ändert
   const R = c.rev, N = c.nest; if (LAG.of !== c){ LAG.of = c; LAG.v = voll; } LAG.v += (voll-LAG.v)*.08; if (Math.abs(voll-LAG.v) < .004) LAG.v = voll;
   const q = LAG.v > 0 ? Math.max(1,Math.round(LAG.v*48)) : 0, key = [NEST.key,q,chP,eng ? 1 : 0,mixTop(R).slice(0,2)].join('|'), X = l.map(i => i%NW), Y = l.map(i => (i/NW)|0), bx = Math.min(...X), by = Math.min(...Y), W = Math.max(...X)+1-bx, H = Math.max(...Y)+1-by;
   if (key !== LAG.key || !LAG.cv){ LAG.key = key; if (!LAG.cv) LAG.cv = mkCv(8,8)[0]; const v = LAG.cv; v.width = W*NB; v.height = H*NB; const x = v.getContext('2d'), S = new Set(l), bo = amBoden(c,l).slice().sort((a,b) => a-b), offen = i => N.t[i] === 0; if (q && NEST.p){ x.save(); x.translate(-bx*NB,-by*NB); x.clip(NEST.p);
       for (let k=0;k<bo.length;k++){ const a = bo[k]; let e = a; while (bo[k+1] === e+1 && (e+1)%NW) { k++; e++; } let hh = 9; for (let i=a;i<=e;i++){ let n = 0; while (S.has(i-n*NW)) n++; hh = Math.min(hh,n); }
-        let x0 = (a%NW)*NB, li = offen(a-1); if (a === chP){ if (a === e) continue; x0 += NB*.86; li = true; } else if (eng){ x0 += NB*.42; li = true; } schicht(x,x0,((e%NW)+1)*NB,((a/NW|0)+1)*NB-NB*.1,Math.max(NB*.12,(hh*NB-NB*.48)*q/48),li,offen(e+1),NB,R); }
-      x.globalCompositeOperation = 'destination-out'; x.lineWidth = NB*.17; x.stroke(NEST.p); x.restore(); } }
+        let x0 = (a%NW)*NB, li = offen(a-1); if (a === chP){ if (a === e) continue; x0 += NB*.86; li = true; } else if (eng){ x0 += NB*.42; li = true; } schicht(x,x0,((e%NW)+1)*NB,((a/NW|0)+1)*NB-NB*.02,Math.max(NB*.12,(hh*NB-NB*.48)*q/48),li,offen(e+1),NB,R); }
+      x.restore(); } }
   return {cv:LAG.cv, bx, by, W, H}; }
 function fluegelH(x,y,n,r){ let k = 0; for (const [m,dy] of [[3,0],[2,1],[1,2]]) for (let i=0;i<m && k<n;i++,k++) sorte(['chit1','chit2','chit'][k%3],x+(i-(m-1)/2)*r*1.5,y-r*.52-dy*r*.8,r); }   // Chitin: flacher Stapel Deckflügel
 const SORTB = {};
@@ -84,23 +79,24 @@ function bodenB(y,q,L,R,s){   // läuft zu offenen Seiten flach aus und steigt a
   y.strokeStyle = alphaC(mixC(L.b[0],'#ffffff',.35),.5); y.lineWidth = 2; y.lineJoin = 'round'; y.beginPath(); P.forEach((p,i) => i ? y.lineTo(p[0],p[1]) : y.moveTo(p[0],p[1])); y.stroke();
 }
 // Brutstätte: Wände aus Lehm, in jedem Block drei Wiegen. Jedes Tier liegt in seiner eigenen
-const BRUTBIO = {b:['#e8b088','#a86a48'], ruhe:.12, w:(y,x,o,w,h,R,s) => { y.fillStyle = '#b87850'; y.fillRect(x,o,w,h); for (let k=0,v=o;v<o+h;k++,v+=s*(.5+R()*.5)){ y.strokeStyle = k%2 ? 'rgba(255,214,170,.16)' : 'rgba(84,40,20,.16)'; y.lineWidth = s*.2; y.beginPath(); y.moveTo(x,v); for (let a=0;a<=w;a+=s) y.lineTo(x+a,v+Math.sin(a*.02+k*1.7)*s*.22); y.stroke(); } },
+const BRUTBIO = {b:['#e8b088','#a86a48'], ruhe:.12, w:(y,x,o,w,h,R,s) => { y.fillStyle = kwMus(y,'gangwand',.47); y.fillRect(x,o,w,h); y.fillStyle = 'rgba(170,84,44,.3)'; y.fillRect(x,o,w,h); for (let k=0,v=o;v<o+h;k++,v+=s*(.5+R()*.5)){ y.strokeStyle = k%2 ? 'rgba(255,214,170,.16)' : 'rgba(84,40,20,.16)'; y.lineWidth = s*.2; y.beginPath(); y.moveTo(x,v); for (let a=0;a<=w;a+=s) y.lineTo(x+a,v+Math.sin(a*.02+k*1.7)*s*.22); y.stroke(); } },
   tx:(y,x,o,w,u,R) => { for (let i=0;i<w*(u-o)/46;i++) oval(y,x+R()*w,o+R()*(u-o),1.4+R()*1.5,1+R(),0,R() < .5 ? '#ffe0c0' : '#b87450'); }};
-const wiege = n => [[-.24,-.16],[.24,-.16],[0,.23]][n] || [((n%3)-1)*.2,.02];
-function wiegeBild(x,a,b,s){ const r = s*.205; oval(x,a,b,r*1.14,r*.92,0,'#dc9e70','#4a2410'); oval(x,a,b+r*.08,r*.88,r*.66,0,'#6b3620'); x.save(); x.beginPath(); x.ellipse(a,b+r*.08,r*.88,r*.66,0,0,6.283); x.clip(); oval(x,a,b+r*.85,r,r*.6,0,'#b87450'); x.restore(); x.strokeStyle = 'rgba(255,226,190,.75)'; x.lineWidth = Math.max(1,s*.03); x.beginPath(); x.ellipse(a,b,r*1.03,r*.8,0,3.6,5.2); x.stroke(); }
+const wiege = n => [[-.31,.2],[0,.24],[.31,.2]][n] || [((n%3)-1)*.2,.02];
+function wiegeBild(x,a,b,s,n){ const i = kw('wiege3'), w = s*.4; if (n%3 === 0) for (let k=0;k<30;k++){ const u = hash2(k,n,8), v = hash2(k,n,9); kwLeg(x,v < .3 ? 'scholle' : 'krume',['#a06a3c','#8c5630','#b07844'][k%3],k%4,a+(u*1.04-.21)*s,b+s*(.1+.12*v),s*(.035+.04*hash2(k,n,7))); } x.drawImage(i,a-w/2,b-w*.5,w,w); for (let k=0;k<9;k++){ const u = k/4-1; kwLeg(x,'krume',['#b98350','#a06a3c','#8c5630'][k%3],k%4,a+u*s*.16,b+s*(.145-.04*u*u)+hash2(k,n,3)*s*.02,s*(.026+.022*hash2(k,n,5))); } }   // Lehmschale, in den Boden geformt
+const LAGERBIO = {b:['#c0a866','#8a7038'], ruhe:0, w:(y,x,o,w,h) => { y.fillStyle = kwMus(y,'gangwand',.47); y.fillRect(x,o,w,h); y.fillStyle = 'rgba(92,92,24,.34)'; y.fillRect(x,o,w,h); }};
 function raumBild(c,id){
   const N = c.nest, Z = []; for (let i=0;i<N.rv.length;i++) if (N.rv[i] === id) Z.push(i); if (!Z.length) return null;
   const da = (x,y) => inNest(x,y) && (N.t[nIdx(x,y)] === 0), zu = (x,y) => inNest(x,y) && N.rv[nIdx(x,y)] === id, XY = Z.map(i => [i%NW,(i/NW)|0]);
   const art = raumArt(c,id), key = art+'|'+XY.map(([x,y]) => x+'.'+y+(da(x,y+1) ? 1 : 0)+(da(x,y-1) ? 1 : 0)+(da(x-1,y) ? 1 : 0)+(da(x+1,y) ? 1 : 0)).join(); let r = RBILD[id]; if (r && r.key === key) return r;
   const xs = XY.map(p => p[0]), ys = XY.map(p => p[1]), bx = Math.min(...xs)-RMAR, by = Math.min(...ys)-RMAR, b = {x:bx, y:by, w:Math.max(...xs)+1+RMAR-bx, h:Math.max(...ys)+1+RMAR-by}, W = b.w*NB, H = b.h*NB, Q = NB/1.78;
-  const [t,y] = mkCv(W,H), [d,z] = mkCv(W,H); r = RBILD[id] = {key, b, t, d, c0:'#d8a566', Z}; const LL = biom(), L = id === BRUT ? BRUTBIO : LL && id <= 10 && isG(c.rev.deck[id-1]) ? zuRaum(c.rev.deck[id-1],stOf(c,c.rev.deck[id-1])) : LL && (LL.BIO[art] || LL.BIO[art.replace(/^s5_(\w+)_\d$/,'r_$1')]);
+  const [t,y] = mkCv(W,H), [d,z] = mkCv(W,H); r = RBILD[id] = {key, b, t, d, c0:'#d8a566', Z}; const LL = biom(), L = id === BRUT ? BRUTBIO : id === LAGER ? LAGERBIO : LL && id <= 10 && isG(c.rev.deck[id-1]) ? zuRaum(c.rev.deck[id-1],stOf(c,c.rev.deck[id-1])) : LL && (LL.BIO[art] || LL.BIO[art.replace(/^s5_(\w+)_\d$/,'r_$1')]);
   if (!L || !L.b){ y.fillStyle = id === LAGER ? '#a9cbd6' : id === BRUT ? '#c98a58' : rcol[id-1]; r.c0 = id === LAGER ? '#c3d3cf' : id === BRUT ? '#e0b088' : '#d8a566'; y.globalAlpha = .55; y.fillRect(0,0,W,H); return r; }   // Lager und Brutstätte: Sandboden mit eigenem Schimmer
   r.c0 = L.b[0]; const sd = 6*7+id;
   for (const x of [y,z]){ x.lineJoin = x.lineCap = 'round'; }
   try {
     y.save(); if (L.w) L.w(y,0,0,W,H,mulberry32(sd),Q); else { y.fillStyle = L.b[1]; y.fillRect(0,0,W,H); } y.restore(); y.fillStyle = alphaC(mixC(L.b[0],L.b[1],.55),L.ruhe ?? .32); y.fillRect(0,0,W,H);
     const lauf = []; for (const [x,q] of XY.filter(([x,q]) => !da(x,q+1) && !zu(x,q+1)).sort((p,q) => p[1]-q[1] || p[0]-q[0])){ const l = lauf[lauf.length-1]; if (l && l.r === q && l.c1 === x-1) l.c1 = x; else lauf.push({r:q,c0:x,c1:x}); }
-    for (const l of lauf){ const lo = da(l.c0-1,l.r), ro = da(l.c1+1,l.r); y.save(); bodenB(y,{x0:(l.c0-(lo && !da(l.c0-1,l.r+1) ? 1 : 0)-b.x)*NB, x1:(l.c1+1+(ro && !da(l.c1+1,l.r+1) ? 1 : 0)-b.x)*NB, y:(l.r+1-b.y)*NB, l:lo && da(l.c0-1,l.r+1), re:ro && da(l.c1+1,l.r+1)},L,mulberry32(sd+5),Q); y.restore(); }
+    if (id !== LAGER) for (const l of lauf){ const lo = da(l.c0-1,l.r), ro = da(l.c1+1,l.r); y.save(); bodenB(y,{x0:(l.c0-(lo && !da(l.c0-1,l.r+1) ? 1 : 0)-b.x)*NB, x1:(l.c1+1+(ro && !da(l.c1+1,l.r+1) ? 1 : 0)-b.x)*NB, y:(l.r+1-b.y)*NB, l:lo && da(l.c0-1,l.r+1), re:ro && da(l.c1+1,l.r+1)},L,mulberry32(sd+5),Q); y.restore(); }
     // höchstens drei Dinge: Nestzeichen, eine Pflanze, ein Ding gegenüber
     const RO = mulberry32(sd+3), leer = f => !f || f.toString() === '()=>{}' || f === LL.PFL.wurzel, bo = XY.filter(([x,q]) => !da(x,q+1)), de = XY.filter(([x,q]) => !da(x,q-1)), mi = xs.reduce((s,v) => s+v,0)/xs.length, ab = (p,q) => Math.abs(p[0]-q[0])*1.2+Math.abs(p[1]-q[1]), s = Q*1.05, weg = [];
     z.save(); if (L.mitte) L.mitte(z,RMAR*NB,RMAR*NB,W-2*RMAR*NB,H-2*RMAR*NB,Q,RO); z.restore();
@@ -109,7 +105,7 @@ function raumBild(c,id){
     if (L.nest){ const U = []; for (const [x,q] of (L.oben ? de : bo).slice().sort((p,q) => p[1]-q[1] || p[0]-q[0])){ const u = U[U.length-1]; if (u && u[1] === q && u[0]+u[2] === x) u[2]++; else U.push([x,q,1]); } U.sort((p,q) => q[2]-p[2]); const u = U[0]; if (u){ const p = [u[0]+(u[2]-1)/2,u[1]]; weg.push(p); stell(L.nest,p,L.oben,u[2] > 1 ? 1.22 : .8); } }
     const st = (L.st || []).filter(q => !leer(q)), ha = (L.ha || []).filter(q => !leer(q)), fern = k => (p,q) => { const n = weg[k < 0 ? weg.length-1 : k] || [mi,0]; return ab(q,n)-ab(p,n) || p[0]-q[0]; };
     if (id <= 10){ if (st[0]) stell(st[0],nimm(bo,fern(0)),0,1.12); if (ha[0] && !L.oben) stell(ha[0],nimm(de,fern(-1)),1,1.05); else if (st[1]) stell(st[1],nimm(bo,fern(-1)),0,.98); }
-    if (id === BRUT) for (const i of Z) for (let n=0;n<3;n++){ const p = wiege(n); wiegeBild(z,(i%NW+.5+p[0]-b.x)*NB,(((i/NW)|0)+.5+p[1]-b.y)*NB,NB); }
+    if (id === BRUT) for (const i of Z) for (let n=0;n<3;n++){ const p = wiege(n); wiegeBild(z,(i%NW+.5+p[0]-b.x)*NB,(((i/NW)|0)+.5+p[1]-b.y)*NB,NB,i*3+n); }
   } catch(e){ DBG.errors.push({t:0, msg:'Raum '+art+': '+e.message}); }
   return r;
 }
@@ -122,13 +118,28 @@ function eingangBild(x,S,erde){   // Gras und Hügel mit dem Eingang, wächst mi
   const R3 = mulberry32(4); for (let k=0;k<26;k++){ const u = (R3()-.5)*1.5, v = R3(); oval(x,mx+u*mw*(1-v*.55),-hh*v*.85*(1-Math.abs(u)*.5),2.4,2,0,R3() < .5 ? 'rgba(60,32,12,.4)' : 'rgba(255,225,175,.45)'); }
   oval(x,mx,-hh,ts*.3,ts*.1,0,'#2a1408');
 }
+// Rand der Höhle. Alles hängt nur am Ort, damit beim Graben nichts umspringt. ton(Zone) gibt die Farbe des Raums
+const SAUM = {rufa:['nadel','#a8743a','#c8924c','#8c5c2a','#d8a860']}, LAUB = ['blatt','#6f7a2c','#8f8a34','#a8843a','#5f7a30'], NORM = Array.from({length:8}, (_,i) => [Math.cos(i*.7854),Math.sin(i*.7854)]);
+function kanteBild(x,c,p,ton){
+  const q = 14, w = NW*q, h = NH*q, N = c.nest, [,m] = mkCv(w,h); m.scale(q/NB,q/NB); m.fillStyle = '#fff'; m.fill(p); const D = m.getImageData(0,0,w,h).data, f = q/NB, A = (a,b) => { a = a*f|0; b = b*f|0; return a >= 0 && b >= 0 && a < w && b < h && D[(b*w+a)*4+3] > 127; };
+  const g = NB*.12, n = Math.ceil(NW*NB/g), k = Math.ceil(NH*NB/g), da = new Map(), S = [], B = [], H = NH*NB, zo = (a,b) => { const u = Math.floor(a/NB), v = Math.floor(b/NB); if (!inNest(u,v)) return 0; const i = nIdx(u,v); return N.t[i] === 0 && N.fit[i] ? N.rv[i] : 0; };
+  for (let j=0;j<k;j++) for (let i=0;i<n;i++){ const a = (i+.5+(hash2(i,j,1)-.5)*.9)*g, b = (j+.5+(hash2(i,j,2)-.5)*.9)*g; if (b < NB*.1 || A(a,b)) continue; let X = 0, Y = 0; for (const [u,v] of NORM) if (A(a+u*NB*.15,b+v*NB*.15)){ X += u; Y += v; } if (!X && !Y) continue; const l = Math.hypot(X,Y) || 1; X /= l; Y /= l;
+    const s = hash2(i,j,3), r = NB*(.07+s*s*.15); let eng = false; for (let v=-3;v<=0 && !eng;v++) for (let u=-3;u<=3;u++){ const o = da.get((j+v)*n+i+u); if (o && Math.hypot(o[0]-a,o[1]-b) < (o[2]+r)*.66){ eng = true; break; } }
+    const z = zo(a+X*NB*.4,b+Y*NB*.4), sa = z === LAGER ? LAUB : z && z <= 10 ? SAUM[c.rev.deck[z-1]] : null; if (sa && Y > -.75) for (let e=0;e<(sa === LAUB ? 1 : 2);e++){ const t = hash2(i,j,20+e), d = NB*(sa === LAUB ? .04+.12*t : .02+.34*t); S.push([d,sa,a+X*d,b+Y*d,Math.atan2(Y,X)+(sa === LAUB ? 0 : 1.571)+(hash2(i,j,30+e)-.5)*.9,NB*(sa === LAUB ? .19+.1*t : .18+.05*t),1+(t*97%4|0)]); }
+    if (eng) continue; da.set(j*n+i,[a,b,r]); B.push([a,b,r,z,Y,i*5+j*3]); }
+  S.sort((a,b) => b[0]-a[0]); for (const [,sa,a,b,t,r,e] of S) kwLeg(x,sa[0],sa[e],e,a,b,r,t);
+  const TON = {}; B.sort((a,b) => a[1]-b[1]); for (const [a,b,r,z,Y,s] of B){ const e = Math.min(3,b/H*4|0), u = Y < -.6 ? 1 : 0, id = z+'.'+e+'.'+u; let col = TON[id]; if (!col){ const t = z && ton(z); col = KW.zeug.mix(u ? '#a87042' : '#8a5030','#4a2418',e*.11); if (t) col = KW.zeug.mix(col,hexC(t),.3); TON[id] = col; } kwLeg(x,'scholle',col,s%7,a,b,r); }
+  const K = []; for (let u=1;u<w-1;u++) for (let v=q;v<h-1;v++) if (D[(v*w+u)*4+3] > 127 && D[((v+1)*w+u)*4+3] <= 127) for (let e=0;e<2;e++){ const t = hash2(u,v,40+e); K.push([(u+hash2(u,v,50+e))/f,(v+1)/f+NB*(.05*hash2(u,v,60+e)-.03),NB*(.022+t*t*.055),t]); }
+  K.sort((a,b) => a[1]-b[1]); for (const [a,b,r,t] of K) kwLeg(x,'krume',['#c08a56','#b98350','#a5703f','#8c5630'][t*89%4|0],t*53%4|0,a,b,r);
+}
+const hexC = c => c[0] === '#' ? c : '#'+c.match(/[\d.]+/g).slice(0,3).map(v => Math.round(v).toString(16).padStart(2,'0')).join('');
 // ---------- Das ganze Nest ----------
 const PAL_N = {w:'#5e3a22', f:'#d8a566', l:'#e9b77c'}, NEST = {key:'', cv:null, sc:null};
 function nestBild(c,S){
   const N = c.nest, R = c.rev, key = [G.opts.seed,G.opts.mode,G.opts.level,G.biome,S.i,N.ver,R.mv,Math.min(8,(N.hug || 0)/8|0),c.chambers[0].gx,c.chambers[0].gy,NEST.nr,c.qKey].join('|');
   if (key === NEST.key) return NEST.cv;
   const W = NW*NB, H = (NH+NO)*NB, w = NW*NQ, h = NH*NQ, ts = NB, cx = NW>>1, t = N.t;
-  if (!NEST.cv){ NEST.cv = mkCv(W,H)[0]; NEST.sc = [mkCv(W,H-NO*NB)[0],mkCv(W,H-NO*NB)[0]]; }
+  if (!NEST.cv){ NEST.cv = mkCv(W,H)[0]; NEST.sc = [mkCv(W,H-NO*NB)[0]]; }
   const x = NEST.cv.getContext('2d'); x.setTransform(1,0,0,1,0,0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0,0,W,H); x.setTransform(1,0,0,1,0,NO*NB); x.lineCap = x.lineJoin = 'round'; x.imageSmoothingEnabled = true;
   x.drawImage(erdeBild(),0,0);
   const offen = []; for (let i=0;i<t.length;i++) if (t[i] === 0) offen.push(i);
@@ -141,33 +152,35 @@ function nestBild(c,S){
   x.save(); x.beginPath(); x.rect(0,4,W,H); x.clip();
   ids.forEach((id,k) => { const r = rb[k], b = r.b, A = weich(feld(Z[id]),w,h,Math.round(NQ*.3)), [e,y] = mkCv(b.w*NB,b.h*NB); y.drawImage(r.t,0,0); y.fillStyle = alphaC(mixC(r.c0,'#4a2818',.6),.5); y.fillRect(0,0,e.width,e.height); y.globalCompositeOperation = 'destination-in'; y.drawImage(maskeB(A,b,(v,i) => (v+(NE[i]-.5)*.5-.1)*1.9),0,0,e.width,e.height); x.globalAlpha = .58; x.drawImage(e,b.x*NB,b.y*NB); }); x.restore();
   // 2. Höhle: dunkle Rückwand unter jeder Decke, heller Sandboden
-  const p = fieldPath((a,b) => b < 0 ? a === cx : inNest(a,b) && t[nIdx(a,b)] === 0, ts, .5), [C1,C2] = NEST.sc; NEST.p = p;
-  x.save(); x.beginPath(); x.rect(0,-1,W,H); x.clip(); x.strokeStyle = 'rgba(18,8,4,.32)'; x.lineWidth = ts*.36; x.stroke(p);
+  const p = fieldPath((a,b) => b < 0 ? a === cx : inNest(a,b) && t[nIdx(a,b)] === 0, ts, .5), [C1] = NEST.sc; NEST.p = p;
+  x.save(); x.beginPath(); x.rect(0,-1,W,H); x.clip(); const VO = weich(feld(offen),w,h,Math.round(NQ*.34)), ganz = {x:0,y:0,w:NW,h:NH}, dunkel = f => { const m = maskeB(VO,ganz,f), z = m.getContext('2d'); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#200a03'; z.fillRect(0,0,m.width,m.height); return m; }; x.drawImage(dunkel(v => v*1.15),0,ts*.06,W,H-NO*NB);
   const y = C1.getContext('2d'); y.setTransform(1,0,0,1,0,0); y.globalCompositeOperation = 'source-over'; y.globalAlpha = 1; y.clearRect(0,0,W,H); y.lineJoin = 'round';
-  y.save(); y.clip(p); y.fillStyle = PAL_N.w; y.fillRect(0,0,W,H); y.fillStyle = 'rgba(10,4,2,.22)'; y.fillRect(0,0,W,H);
-  y.save(); y.translate(0,ts*.4); y.strokeStyle = 'rgba(15,6,2,.35)'; y.lineWidth = ts*.14; y.stroke(p); y.clip(p); y.fillStyle = PAL_N.f; y.fillRect(0,-ts,W,H); const Rk = mulberry32(5); for (let k=0;k<NW*NH*2;k++) oval(y,Rk()*W,Rk()*H,ts*(.03+Rk()*.05),ts*(.02+Rk()*.03),0,Rk() < .5 ? 'rgba(255,250,225,.3)' : 'rgba(90,40,10,.16)'); y.restore();
+  y.save(); y.clip(p); y.fillStyle = kwMus(y,'gangwand',.47); y.fillRect(0,-ts,W,H+ts); y.fillStyle = 'rgba(74,32,12,.24)'; y.fillRect(0,-ts,W,H+ts);
   // Königin: warmes Licht im Sand, kein farbiges Leuchten
-  const q = c.chambers[0], qx = (q.gx+1)*ts, qy = (q.gy+1.1)*ts, qg = y.createRadialGradient(qx,qy,0,qx,qy,ts*1.7); qg.addColorStop(0,'rgba(255,222,164,.42)'); qg.addColorStop(1,'rgba(255,222,164,0)'); y.fillStyle = qg; y.fillRect(qx-ts*2,qy-ts*2,ts*4,ts*4);
+  const q = c.chambers[0], qx = (q.gx+1)*ts, qy = (q.gy+1.1)*ts, qg = y.createRadialGradient(qx,qy,0,qx,qy,ts*3.4); qg.addColorStop(0,'rgba(255,217,160,.5)'); qg.addColorStop(1,'rgba(255,217,160,0)'); y.fillStyle = qg; y.fillRect(qx-ts*4,qy-ts*4,ts*8,ts*8);
   // 3. Reviere nach Gewicht darüber
   ids.forEach((id,k) => { const r = rb[k], b = r.b, A = GW[k]; for (let i=0;i<vor.length;i++) vor[i] += A[i]; const [e,z] = mkCv(b.w*NB,b.h*NB); z.drawImage(r.t,0,0); z.globalCompositeOperation = 'destination-in'; r.m = maskeB(A,b,(v,i) => vor[i] > .001 ? v/vor[i]*Math.min(1,vor[i]*3) : 0); z.drawImage(r.m,0,0,e.width,e.height); y.drawImage(e,b.x*NB,b.y*NB); });
   ids.forEach((id,k) => { const r = rb[k]; if (id <= 10 ? Z[id].length >= NATUR[R.deck[id-1]].min : true) y.drawImage(r.d,r.b.x*NB,r.b.y*NB); });
   // Schatten unter der Decke
-  y.strokeStyle = 'rgba(20,8,2,.17)'; y.lineWidth = ts*.46; y.stroke(p); y.save(); y.translate(0,ts*.1); y.strokeStyle = 'rgba(20,8,2,.2)'; y.lineWidth = ts*.24; y.stroke(p); y.restore(); y.restore(); x.drawImage(C1,0,0);
-  // 4. Eine Kontur für alles, im Ton des Raums, den sie umschließt
-  const z = C2.getContext('2d'); z.setTransform(1,0,0,1,0,0); z.globalCompositeOperation = 'source-over'; z.clearRect(0,0,W,H); z.lineJoin = 'round'; z.strokeStyle = PAL_N.l; z.lineWidth = ts*.17; z.stroke(p); z.globalCompositeOperation = 'source-atop';
-  ids.forEach((id,k) => { const r = rb[k], [e,o] = mkCv(r.m.width,r.m.height); o.drawImage(r.m,0,0); o.globalCompositeOperation = 'source-in'; o.fillStyle = mixC(r.c0,'#c08a5c',.45); o.fillRect(0,0,e.width,e.height); z.drawImage(e,r.b.x*NB,r.b.y*NB,r.b.w*NB,r.b.h*NB); });
-  x.drawImage(C2,0,0); x.strokeStyle = '#231108'; x.lineWidth = ts*.08; x.stroke(p); x.restore();
+  y.drawImage(dunkel(v => Math.pow(Math.max(0,1-v),1.25)*.95),ts*.05,ts*.12,W,H-NO*NB); y.restore(); x.drawImage(C1,0,0);
+  // 4. Rand: dünne dunkle Linie, darauf halb in der Erde steckende Schollen, am Boden Krümel
+  x.strokeStyle = '#2a1108'; x.lineWidth = ts*.07; x.stroke(p); x.restore(); kanteBild(x,c,p,id => { const k = ids.indexOf(id); return k < 0 ? null : rb[k].c0; });
   // 5. Gras und Hügel: der Eingang wächst mit jedem Block Erde
   (H7() ? H7().seite[hugArt(c.qKey)] : eingangBild)(x,S,(N.hug || 0)); NEST.key = key; return NEST.cv;
 }
 let erdeK = '', erdeC = null;
-function erdeBild(){ const k = [G.opts.seed,G.opts.mode,G.opts.level,G.biome].join(); if (k !== erdeK){ erdeK = k; earthKey = ''; const v = earthLayer({ts:NB, W:NW*NB, H:NH*NB, q:1}); const [c,x] = mkCv(v.width,v.height); x.drawImage(v,0,0); erdeC = c; wurzelnUndFunde(x); } return erdeC; }
-function wurzelnUndFunde(x){   // Bögen im Boden wie in der Skizze. Wurzeln zeichnet nestFunde, weil sie weggegraben werden können
-  const R = mulberry32((G.opts.seed|0)+31); x.lineCap = 'round'; x.strokeStyle = 'rgba(50,26,12,.42)'; x.lineWidth = NB*.05; for (let k=0;k<11;k++){ const a = R()*NW*NB, b = (1+R()*(NH-2))*NB, s = R() < .5 ? 1 : -1; for (let j=0;j<3;j++){ x.beginPath(); x.moveTo(a+j*NB*.22,b); x.quadraticCurveTo(a+j*NB*.22-s*NB*.13,b+NB*.35,a+j*NB*.22+s*NB*.06,b+NB*.72); x.stroke(); } }
-}
+function erdeBild(){ const k = [G.opts.seed,G.opts.mode,G.opts.level,G.biome].join(); if (k === erdeK) return erdeC; erdeK = k; const W = NW*NB, H = NH*NB, [c,x] = mkCv(W,H), t = G.colonies[0].nest.t, E = EARTH[G.biome], sd = G.opts.seed|0;
+  x.fillStyle = kwMus(x,'erdwand',.47); x.fillRect(0,0,W,H); const ton = (f,al,op) => { x.globalCompositeOperation = op; x.globalAlpha = al; x.fillStyle = f; x.fillRect(0,0,W,H); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; };
+  if (E && G.biome !== 'forest') ton(`rgb(${E[0].join(',')})`,.62,'color');
+  // Lehm: rötliche, dichtere Erde
+  const LE = []; for (let i=0;i<t.length;i++) if (t[i] === 2) LE.push(i); if (LE.length){ const m = maskeB(weich(feld(LE),NW*NQ,NH*NQ,Math.round(NQ*.3)),{x:0,y:0,w:NW,h:NH},v => v*1.2-.1), z = m.getContext('2d'); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#b0401c'; z.fillRect(0,0,m.width,m.height); x.globalAlpha = .4; x.drawImage(m,0,0,W,H); x.globalAlpha = 1; }
+  const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(40,20,8,.5)'); g.addColorStop(.05,'rgba(255,206,140,.08)'); g.addColorStop(.4,'rgba(60,24,10,.14)'); g.addColorStop(1,'rgba(24,8,16,.56)'); x.fillStyle = g; x.fillRect(0,0,W,H);
+  // Fels: jeder Block ein großer Brocken, dazwischen kleine
+  for (let i=0;i<t.length;i++) if (t[i] === 3){ const u = i%NW, v = (i/NW)|0, a = (u+.5+(hash2(u,v,sd)-.5)*.14)*NB, b = (v+.5+(hash2(u,v,sd+1)-.5)*.14)*NB, z = KW.zeug.mix(['#8f8a86','#7d7a7a','#9a928a'][(u*5+v*3)%3],'#241a1c',v/NH*.42); x.fillStyle = 'rgba(24,8,4,.5)'; x.beginPath(); x.ellipse(a+2,b+NB*.14,NB*.62,NB*.52,0,0,6.283); x.fill(); kwLeg(x,'fels',z,(u*3+v*7)%5,a,b,NB*.55); if (hash2(u,v,sd+2) < .6) kwLeg(x,'fels',z,(u+v)%5,a+NB*(hash2(u,v,sd+3) < .5 ? -.42 : .42),b+NB*.42,NB*.15); }
+  return erdeC = c; }
 function nestFunde(c,L){
   const N = c.nest, {ts,ox,oy} = L, s = ts/22; ctx.lineCap = 'round';
-  for (let pass=0;pass<2;pass++){ ctx.strokeStyle = pass ? '#9a6a3c' : '#3a1f0e'; ctx.lineWidth = ts*(pass ? .13 : .23); ctx.beginPath(); for (let i=0;i<N.t.length;i++) if (N.t[i] === 4){ const a = tileC(L,i), y = (i/NW)|0; ctx.moveTo(a.x, y === 0 ? oy : a.y-ts*.5); ctx.quadraticCurveTo(a.x+ts*.25,a.y,a.x,a.y+ts*.5); } ctx.stroke(); }
+  for (let pass=0;pass<2;pass++){ ctx.strokeStyle = pass ? '#b98a5a' : '#2c1408'; ctx.lineWidth = ts*(pass ? .075 : .15); ctx.beginPath(); for (let i=0;i<N.t.length;i++) if (N.t[i] === 4){ const a = tileC(L,i), y = (i/NW)|0; ctx.moveTo(a.x, y === 0 ? oy : a.y-ts*.5); ctx.quadraticCurveTo(a.x+ts*.25,a.y,a.x,a.y+ts*.5); } ctx.stroke(); }
   // Fundstücke bleiben unsichtbar, bis der Block weg ist
 }
 function renderNest(c,L,S,tt){   // Hintergrund: Himmel, Erde bis zum Bildrand, Nest
@@ -191,8 +204,8 @@ function rasterZeigen(c,L,tt){   // Schaufel: Raster in der Erde, markierte Blö
   for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i]){ const id = N.rv[i], col = id === LAGER ? '#8fd0ff' : id === BRUT ? '#ffd9a0' : rcol[id-1], q = Math.min(1,(N.pr[i] || 0)/BAU.zeit), x = ox+(i%NW)*ts, y = oy+((i/NW)|0)*ts; ctx.save(); ctx.beginPath(); kasten(i,2); ctx.fillStyle = alphaC(col,.2); ctx.fill(); if (q){ ctx.clip(); ctx.fillStyle = alphaC(col,.6); ctx.fillRect(x,y+ts*(1-q),ts,ts*q); ctx.restore(); ctx.save(); } ctx.beginPath(); kasten(i,2); ctx.setLineDash([ts*.2,ts*.14]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore(); }
 }
 function koenigin(c,L,tt){   // Seitenansicht, atmet leicht und wird mit jeder Stufe größer
-  const q = c.chambers[0], {ts,ox,oy} = L, st = qSt(c), b = koenJetzt(c,tt), w = ts*(1.95+st*.13), h = w*b.height/b.width, x = ox+(q.gx+1)*ts, y = oy+(q.gy+1.6)*ts, at = 1, neu = G.t-(c.rev.qstT ?? -99);
-  if (neu < 3){ const k = 1-neu/3, g = ctx.createRadialGradient(x,y-h*.4,0,x,y-h*.4,ts*2.2); g.addColorStop(0,alphaC(QUEENS[c.qKey].c,.8*k)); g.addColorStop(1,alphaC(QUEENS[c.qKey].c,0)); ctx.fillStyle = g; ctx.fillRect(x-ts*2.2,y-h*.4-ts*2.2,ts*4.4,ts*4.4); }
+  const q = c.chambers[0], {ts,ox,oy} = L, st = qSt(c), b = koenJetzt(c,tt), w = ts*(1.95+st*.13), h = w*b.height/b.width, x = ox+(q.gx+1)*ts, y = oy+(q.gy+1.9)*ts, at = 1, neu = G.t-(c.rev.qstT ?? -99);
+  if (neu < 3){ const k = 1-neu/3, g = ctx.createRadialGradient(x,y-h*.4,0,x,y-h*.4,ts*2.2); g.addColorStop(0,`rgba(255,214,120,${.7*k})`); g.addColorStop(1,'rgba(255,214,120,0)'); ctx.fillStyle = g; ctx.fillRect(x-ts*2.2,y-h*.4-ts*2.2,ts*4.4,ts*4.4); }
   ctx.save(); ctx.translate(x,y); ctx.scale(1/at,at); ctx.drawImage(b,-w*268/620,-h*388/430,w,h); ctx.restore();
   if (c.hp < c.maxHp) bar(x,y-h*.98,ts*1.4,c.hp/c.maxHp,'#8fd16a');
 }

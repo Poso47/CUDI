@@ -31,7 +31,7 @@ function revRender(c,L,tt){
   // Brut: jedes Tier behält seinen Platz, solange es wächst
   const voll = {}; for (const b of R.brood){ const f = b.home ? 'q' : b.i; if (b.car && b.car.inn){ b.sf = null; continue; } if (b.sf === f && !(voll[f] = voll[f] || new Set()).has(b.sl)) voll[f].add(b.sl); else b.sf = null; }
   const eier = []; R.brood.forEach((b,k) => { if (b.car && b.car.inn) return; const f = b.home ? 'q' : b.i, S = voll[f] = voll[f] || new Set(); if (b.sf !== f){ let n = 0; while (S.has(n)) n++; S.add(n); b.sf = f; b.sl = n; }
-    if (b.home) eier.push([b,k]); else { const a = tileC(L,b.i), w = N.rv[b.i] === BRUT, p = w ? wiege(b.sl) : [(b.sl%3-1)*.27,.38], x = a.x+p[0]*ts, y = a.y+(p[1]+(w ? .09 : 0))*ts; brutZeichnen(b,x,y,ts*(w ? .105 : .118),tt,k); brutZeichen(b,x,y-ts*.07,ts); } });
+    if (b.home) eier.push([b,k]); else { const a = tileC(L,b.i), w = N.rv[b.i] === BRUT, p = w ? wiege(b.sl) : [(b.sl%3-1)*.27,.38], x = a.x+p[0]*ts, y = a.y+(p[1]+(w ? .045 : 0))*ts; brutZeichnen(b,x,y,ts*(w ? .105 : .118),tt,k); brutZeichen(b,x,y-ts*.07,ts); } });
   // Ameisen im Nest
   const pos = u => { const p = tileC(L,u.inn.i), q = tileC(L,u.inn.j), k = u.inn.i === u.inn.j ? 0 : Math.min(1,u.inn.t); return {x:p.x+(q.x-p.x)*k, y:p.y+(q.y-p.y)*k, a:u.inn.i === u.inn.j ? null : Math.atan2(q.y-p.y,q.x-p.x)}; };
   const SL = {klein:[[-.25,-.2],[.25,-.2],[-.25,.26],[.25,.26]], mittel:[[-.2,-.14],[.2,.24]], 'groß':[[0,.08]], riesig:[[0,.08]]};

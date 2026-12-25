@@ -63,7 +63,7 @@ function twRand(t,akt,n){   // wie viel vom Rahmen braucht diese Bewegung? Klein
   for (let k=0;k<6;k++){ x.save(); twRahmen(x,t,N); twMal(x,t,akt,Math.min(n-1,Math.round(k*(n-1)/5))); x.restore(); } x.setTransform(1,0,0,1,0,0); const p = x.getImageData(0,0,N,N).data; let a = N, b = N, c = 0, d = 0;
   for (let i=0;i<N*N;i++) if (p[i*4+3] > 6){ const u = i%N, v = (i/N)|0; if (u < a) a = u; if (u > c) c = u; if (v < b) b = v; if (v > d) d = v; } if (c < a) return [0,0,1,1]; return [Math.max(0,a-3)/N,Math.max(0,b-3)/N,Math.min(N,c+4)/N,Math.min(N,d+4)/N]; }
 function twBild(s,i){ if (s.b[i]) return; const t = twT(s.sp,s.st); if (!t){ s.aus = 1; return; } const F = TW.F*s.gr; if (!s.fertig){ s.r = twRand(t,s.akt,s.n); s.mb = s.n*F*F*4*(s.r[2]-s.r[0])*(s.r[3]-s.r[1])/1048576; TW.n += s.mb; twPlatz(s); }
-  const [c,x] = mkCv(F*(s.r[2]-s.r[0]),F*(s.r[3]-s.r[1])); twRahmen(x,t,F,s.r); twMal(x,t,s.akt,i); s.b[i] = c; s.fertig++; }
+  const [c,x] = mkCv(F*(s.r[2]-s.r[0]),F*(s.r[3]-s.r[1])); twRahmen(x,t,F,s.r); twMal(x,t,s.akt,i); s.b[i] = randUm(c,F*.0125); s.fertig++; }
 function twPlatz(neu){ while (TW.n > TW.max){ let a = null; for (const k in TW.set){ const s = TW.set[k]; if (s.fertig && s !== neu && (!a || s.t < a.t)) a = s; } if (!a || a.t > performance.now()-1500) break; TW.n -= a.mb; a.b.forEach(tpFrei); delete TW.set[a.k]; } }
 function twTick(ms = 4){   // höchstens 4 ms je Durchgang: erst ein Bild von jeder Bewegung, dann vier, dann der Rest, zuletzt was bald gebraucht wird
   if (TW.g !== G){ TW.g = G; TW.plan = []; const c = G && !G.demo && G.colonies.find(c => c.rev); if (c){ const S = G.cfg.story || {}, T = feindSt(insT()); TW.plan = [...c.rev.deck.map(sp => [sp,stOf(c,sp)]), ...[...new Set([...(S.waves || []).map(w => w.k),...(S.nests || [])])].filter(k => FEINDTIER[k]).map(k => [FEINDTIER[k],T])]; } }
@@ -76,7 +76,7 @@ function twZeig(sp,st,akt,ph,x,y,an,w,X = ctx,gr = 1){   // w = Bildbreite der Z
   let i = fest ? 0 : eins ? Math.min(s.n-1,Math.max(0,ph)*s.n|0) : (((ph%1)+1)%1*s.n)|0; if (!s.b[i]) for (let d=1;d<s.n;d++){ if (s.b[(i+d)%s.n]){ i = (i+d)%s.n; break; } if (s.b[(i-d+s.n)%s.n]){ i = (i-d+s.n)%s.n; break; } }
   const q = w*TW.vor; X.save(); X.translate(x,y); X.rotate(an); X.drawImage(s.b[i],q*(s.r[0]-.5),q*(s.r[1]-.5),q*(s.r[2]-s.r[0]),q*(s.r[3]-s.r[1])); X.restore(); return true; }
 function tierBild(sp,st,px = 460,g){   // stehendes Bild für Karten und Listen, gleiches Tier wie im Spiel
-  if (!IMG.teile || !biom() || !g && !twAn(sp)) return null; try { const t = g ? tierZucht(LIB,g,st) : twT(sp,st); if (!t) return null; const [c,x] = mkCv(px,px); const s = px/t.U*(t.gr || 1); x.setTransform(s,0,0,s,px/2,px/2); x.imageSmoothingQuality = 'high'; twMal(x,t,'ruhe',0); return c; } catch(e){ return null; } }
+  if (!IMG.teile || !biom() || !g && !twAn(sp)) return null; try { const t = g ? tierZucht(LIB,g,st) : twT(sp,st); if (!t) return null; const [c,x] = mkCv(px,px); const s = px/t.U*(t.gr || 1); x.setTransform(s,0,0,s,px/2,px/2); x.imageSmoothingQuality = 'high'; twMal(x,t,'ruhe',0); return randUm(c,px*.009); } catch(e){ return null; } }
 // Fertig gerenderte Blender-Streifen: Marienkäfer und Wolfsspinne
 const STREIF = {ladybug:'marien', spider:'wolf'};
 const STRB = {};
