@@ -146,7 +146,7 @@ function newGame(opts, saved){
   for (const o of old.slice(list.length)) addNest(pickInsect(RN), o.x, o.y, insT());
   g.nestGoal = g.nests.length; g.insMax = cfg.nests ? (cfg.goals.some(q => q.k === 'kills') ? cfg.nests.length : 0) : cfg.max;
   g.sites = [...g.colonies, ...g.nests].map(o => ({x:o.x, y:o.y}));
-  g.bg = null; renderBackground();
+  g.bg = null; g.bgKey = -1; if (!g.demo) renderBackground();   // hinter dem Menü sieht man sie nicht: dann erst rechnen, wenn sie gebraucht wird
 
   if (cfg.story){ g.nextEv = 1e9; g.insMax = 0; revStart(g.colonies[0], cfg.story, opts.deck); for (const p of g.start || []) reveal(p.x,p.y,2); }
   else for (const c of g.colonies){

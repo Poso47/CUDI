@@ -370,6 +370,7 @@ function render(){
   ctx.fillStyle = '#120d09'; ctx.fillRect(0,0,VW,VH);
   if (!g) return;
   if ((g.seasons ? S.i : 1) !== g.bgKey && !g.bgPending){ g.bgPending = true; setTimeout(() => { if (G === g){ renderBackground(); g.bgPending = false; } }, 0); }
+  if (!g.bg) return;
   const z = cam.z, tt = performance.now()/1000;
   let shx = 0, shy = 0;
   if (g.shake > 0){ shx = (Math.random()-.5)*g.shake*14; shy = (Math.random()-.5)*g.shake*14; }

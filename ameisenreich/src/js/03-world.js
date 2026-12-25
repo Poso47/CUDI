@@ -28,7 +28,7 @@ function toonize(img, sx, sy, sw, sh, ol, keep){
     for (let x0=0;x0<W;x0++){ let run = -1e9; for (let y=0;y<H;y++){ if (h[y*W+x0]) run = y; if (y-run <= ol && !m[y*W+x0]){ const o = (y*W+x0)*4; d[o] = OUTLINE[0]; d[o+1] = OUTLINE[1]; d[o+2] = OUTLINE[2]; d[o+3] = 255; } }
       run = 1e9; for (let y=H-1;y>=0;y--){ if (h[y*W+x0]) run = y; if (run-y <= ol && !m[y*W+x0]){ const o = (y*W+x0)*4; d[o] = OUTLINE[0]; d[o+1] = OUTLINE[1]; d[o+2] = OUTLINE[2]; d[o+3] = 255; } } }
   }
-  x.putImageData(id,0,0); c.pad = pad; return c;
+  x.putImageData(id,0,0); const o = document.createElement('canvas'); o.width = W; o.height = H; o.getContext('2d').drawImage(c,0,0); o.pad = pad; c.width = c.height = 1; return o;   // Kopie im Grafikspeicher
 }
 const pxScale = () => G && G.W*G.H*4 > 1.7e7 ? 1.25 : 1.6;   // Bildpunkte je Welt-Einheit bei Zoom 1
 function shrink(img, sx, sy, sw, sh, tw, th){ const t = document.createElement('canvas'); t.width = tw; t.height = th; const x = t.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(img, sx, sy, sw, sh, 0, 0, tw, th); return t; }
@@ -118,7 +118,8 @@ function renderBackground(){
   const R = mulberry32(seed*31+5);
   const SCL = PIX_ON() ? pxScale() : 1;   // Pixel-Stil: Boden direkt in Pixelauflösung zeichnen
   if (!g.bg || g.bg.scl !== SCL){ g.bg = document.createElement('canvas'); g.bg.width = Math.ceil(g.W*SCL); g.bg.height = Math.ceil(g.H*SCL); g.bg.scl = SCL; }
-  const cv = g.bg, x = cv.getContext('2d', {willReadFrequently:true}); x.setTransform(SCL,0,0,SCL,0,0);
+  const cv = g.bg, x = cv.getContext('2d');   // nie willReadFrequently: sonst liegt die Wiese im Arbeitsspeicher und wird in jedem Bild neu übertragen
+  x.setTransform(SCL,0,0,SCL,0,0);
   // 1) Farbfeld aus Rauschen (klein rechnen, weich hochskalieren)
   const SW = Math.ceil(g.W/6), SH = Math.ceil(g.H/6);
   const lo = document.createElement('canvas'); lo.width = SW; lo.height = SH;
