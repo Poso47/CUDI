@@ -150,7 +150,8 @@ Welche Wand und welche Pflanzen zu welcher Art gehören, steht in Abschnitt 4.
 Vollwertige Karten wie alle anderen. Immer draußen auf Patrouille, bei einem Angriff verteidigen sie das Nest. Kein Revier. Seltenheit 2 gewöhnlich, 1 selten, 1 episch, 1 legendär. Arten, Fähigkeiten und Obergrenzen sind bestätigt und eingebaut ✔ (24.12.): Rasenameise sperrt mit Schwestern den Weg (6), Herzgasterameise treibt zurück (6), Matabele-Ameise pflegt Verletzte (4), Explodierende Ameise klebt fest (3), Riesenameise hält den Stärksten (1).
 
 ### 7 Königinnen ✔
-Mehr Brut (von Anfang an) · hält mehr aus (Level 3) · sammelt besser (5) · kämpft stärker (6) · stärkerer Duft (8) · schwer zu treffen (10) · gut im Winter (12).
+**Neu ab 25.12.:** deutlich verschiedene Gestalten ✔, wachsen jede Runde neu mit dem Nest ✔, je eine eigene wichtige Fähigkeit, je seltener desto stärker ✔. Skizzen `vorlagen/koenigin_neu` (Quelle `tools/entwurf-lobby/koenigin7.js`), Ja steht aus ○. Vorschlag ○: Mutter *Zwillinge* und Sammler *Erntetanz* (gewöhnlich), Krieger *Kriegsruf* und Panzer *Festung* (selten), Duft *Betörung* und Frost *Eiszeit* (episch), Schatten *Zweites Leben* (legendär, zuletzt mit Level 12, Frost dafür mit Level 10, Reihenfolge ○). Die alten Werte bleiben als Grundwert ○.
+Bisherige Werte: Mehr Brut (von Anfang an) · hält mehr aus (Level 3) · sammelt besser (5) · kämpft stärker (6) · stärkerer Duft (8) · schwer zu treffen (10) · gut im Winter (12).
 
 ### Gegner und zähmbare Insekten ✔
 Es sind **dieselben** 10 Familien, je 5 Arten (2 gewöhnlich, 1 selten, 1 episch, 1 legendär). Dazu 1 Herdenräuber, 3 Sonderlinge und 7 Bosse, einer je Welt.
@@ -464,6 +465,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. | 50 Fähigkeiten bestätigt. Von der Lobby nur Bild 3. Königin neu und wächst mit dem Nest. Laden komplett neu, edel, darf stärker machen. Insektenbuch mit wenig Nektar | Karten, Laden, Königin |
 | 25.12. | Lehmwiegen, Hügel je Biom, Königin wächst je Runde neu und mit eigenen Fähigkeiten, Schatzkammer bestätigt, Lobby hochwertiger, acht Ameisen-Fähigkeiten. **Regel: immer gleich die beste Lösung geben** | Nest, Königin, Laden, Lobby, Arbeitsweise |
 | 25.12. | Feinde greifen auch die Brut an | Ablauf, Brut |
+| 25.12. | Skizzen gezeigt, Ja steht aus ○: sieben Hügel `vorlagen/huegel`, sieben Königinnen `vorlagen/koenigin_neu`, drei Lobbys `vorlagen/lobby_drei` | Nest, Königin, Lobby |
 | 25.12. | Alles langsamer, Kamera folgt dem Nest, Funde versteckt, Texte gehen weg, Brutstätte und Eingang neu | Tempo, Bedienung, Nest |
 | 24.12. | Verteidigerinnen, 4 bis 10 Plätze, Duell mit 5 oder 10 Karten bestätigt, dazu eigenes Duell-Deck | Karten, Duell |
 
