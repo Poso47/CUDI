@@ -17,7 +17,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
     newGame({mode:'story', level:l, species:'lasius', queen:'fertile', deck, seed}); setView('under');
     const c = G.colonies[0], N = c.nest, R = c.rev, path = [];
     const F = deck.filter(isR), use = deck.filter(s => st !== 'ohne' || !F.includes(s)), cx = NW>>1;
-    if (st !== 'kurz' && l > 0){   // Gang nach unten zu neuer Kammer
+    if (st !== 'kurz'){   // Gang nach unten zu neuer Kammer
       const ok = i => N.t[i] !== 3, prev = new Map([[ENT0(),-1]]), q = [ENT0()]; let goal = -1;
       for (let h=0;h<q.length;h++){ const i = q[h], x = i%NW, y = (i/NW)|0; if (y >= 10 && [i,i+1,i+NW,i+NW+1].every(ok) && x < NW-1){ goal = i; break; } for (const n of nb4(i)) if (ok(n) && !prev.has(n)){ prev.set(n,i); q.push(n); } }
       for (let i=goal;i>=0;i=prev.get(i)) path.push(i); path.goal = goal; path.dug = 0;
@@ -35,8 +35,8 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
       AR.step(30);
       if (R.solo){ R.sawQ = true; if (c.ants.length) for (const i of schacht(c)) revMark(c,i,1); continue; }   // Level 1 beginnt eingegraben
       if (G.t < nextT) continue; nextT = G.t+4;
-      const lagerN = (l < 1 ? 0 : 4)+(l > 2 ? 4 : 0)+(l > 12 ? 4 : 0)+(STORY[l].goals.some(g => g.k === 'stock') ? 8 : 0), pop = wVoll(c), sam = rvPop(c,'flavus');
-      grow('brut', 4); if (l >= 1 && c.st.born >= 2) grow('lager', Math.min(lagerN, revStore(c)*.75 < c.food ? 99 : 4)); if (pop > wCap(c)-3 && c.food > 30) grow('brut', Math.min(l > 5 ? 14 : 10, (PL.brut||[]).length+1));
+      const lagerN = 4+(l > 2 ? 4 : 0)+(l > 12 ? 4 : 0)+(STORY[l].goals.some(g => g.k === 'stock') ? 8 : 0), pop = wVoll(c), sam = rvPop(c,'flavus');
+      grow('brut', 4); if (c.st.born >= 2) grow('lager', Math.min(lagerN, revStore(c)*.75 < c.food ? 99 : 4)); if (pop > wCap(c)-3 && c.food > 30) grow('brut', Math.min(l > 5 ? 14 : 10, (PL.brut||[]).length+1));
       if (c.st.born >= (l > 1 ? 2 : 0)) use.filter(isR).forEach((sp,k) => { const n0 = NATUR[sp].min; if (k && !rvReady(c,use.filter(isR)[k-1])) return; if (rvReady(c,sp) && rvPop(c,sp) >= rvCap(c,sp)-1 && zPlan(c,sp) < (l > 5 ? 12 : 9)) grow(sp,(PL[sp]||[]).length+1); else grow(sp,n0); });
       if (path.goal && !path.dug && (l < 3 || sam >= 6)){ path.dug = 1; for (const i of [...path,path.goal+1,path.goal+NW,path.goal+NW+1]) if (N.t[i]) revMark(c,i,1); }
       if (path.pit && path.dug && qDeep(c) >= 9 && !N.mk.some(m => m === 1)){ const B = gbZ(c), n = STORY[l].flut.v+(STORY[l].flut.plus||0)*B.fl+3; if (path.pit.filter(i => N.t[i] === 0).length < n){ const i = path.pit.find(i => N.t[i] && nb4(i).some(j => N.t[j] === 0)); if (i !== undefined) revMark(c,i,1); } }

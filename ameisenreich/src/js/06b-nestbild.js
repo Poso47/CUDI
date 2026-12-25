@@ -169,14 +169,41 @@ function nestBild(c,S){
   (H7() ? H7().seite[hugArt(c.qKey)] : eingangBild)(x,S,(N.hug || 0)); NEST.key = key; return NEST.cv;
 }
 let erdeK = '', erdeC = null;
+// Fels: benachbarte Steinblöcke sind ein einziger Felsen mit einem Umriss, großen Bruchflächen und wenigen Rissen. Erde und Kiesel greifen über seinen Rand
+function felsBild(x,t,W,H,sd){
+  const F = []; for (let i=0;i<t.length;i++) if (t[i] === 3) F.push(i); if (!F.length) return; const ist = (a,b) => inNest(a,b) && t[nIdx(a,b)] === 3, B = NB, h = (a,b,k) => hash2(a,b,sd+k), OL = '#1c100e';
+  const E = []; for (const i of F){ const u = i%NW, v = (i/NW)|0; for (const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]) if (!ist(u+dx,v+dy)) E.push([u,v,dx,dy]); }
+  // Umriss: Kanten der Blöcke zu Ringen verbunden, Ecken abgeschlagen, dazwischen unregelmäßig gebrochen
+  const N = new Map(), key = (a,b) => a+'_'+b; for (const [u,v,dx,dy] of E){ const [a,b] = dy < 0 ? [[u,v],[u+1,v]] : dx > 0 ? [[u+1,v],[u+1,v+1]] : dy > 0 ? [[u+1,v+1],[u,v+1]] : [[u,v+1],[u,v]], k = key(...a); (N.get(k) || N.set(k,[]).get(k)).push([a,b]); }
+  const P = new Path2D(), rand = []; for (const l of N.values()) while (l.length){ let [a,b] = l.pop(); const R = [[a,b]]; for (let n=0;n<4000;n++){ const w = N.get(key(...b)); if (!w || !w.length) break; const d = [b[0]-a[0],b[1]-a[1]], g = w.findIndex(q => (q[1][0]-q[0][0])*d[1]-(q[1][1]-q[0][1])*d[0] < 0), q = w.splice(g < 0 ? 0 : g,1)[0]; R.push(q); [a,b] = q; }
+    const Q = []; R.forEach(([p,q],n) => { const dx = q[0]-p[0], dy = q[1]-p[1], vor = R[(n+R.length-1)%R.length], nach = R[(n+1)%R.length], eA = (vor[1][0]-vor[0][0]) !== dx || (vor[1][1]-vor[0][1]) !== dy, eB = (nach[1][0]-nach[0][0]) !== dx || (nach[1][1]-nach[0][1]) !== dy, o = (m,k) => (h(p[0]*3+m,p[1]*3+dx+dy*2,k)-.5);
+      const S = eA && eB ? [.36,.64] : eA ? [.46,.8] : eB ? [.2,.54] : [.2,.62]; for (const m of S){ const r = m+o(m*10|0,41)*.12, z = o(m*10|0,57)*.2-(eA && eB ? -.02 : .05); Q.push([(p[0]+dx*r+dy*-z)*B,(p[1]+dy*r+dx*z)*B]); } });
+    Q.forEach(q => { const a = q[0]/B, b = q[1]/B, k = R.length > 9 ? 1.5 : R.length > 5 ? 1 : .4; q[0] += (Math.sin(b*1.7+sd%7)+Math.sin(b*.8+a*.6+sd%5))*.11*B*k; q[1] += (Math.sin(a*1.5+sd%11)+Math.sin(a*.7-b*.5+sd%3))*.11*B*k; });   // der ganze Felsen ist in sich verzogen, nicht im Raster
+    Q.forEach((q,n) => P[n ? 'lineTo' : 'moveTo'](...q)); P.closePath(); rand.push(...Q.map((q,n) => [q,Q[(n+1)%Q.length]])); }
+  // Mulde: die Erde wird zum Felsen hin dunkler und dichter
+  const M = maskeB(weich(feld(F),NW*NQ,NH*NQ,Math.round(NQ*.5)),{x:0,y:0,w:NW,h:NH},v => v*1.5), m = M.getContext('2d'); m.globalCompositeOperation = 'source-in'; m.fillStyle = '#2a0f06'; m.fillRect(0,0,M.width,M.height); x.globalAlpha = .62; x.drawImage(M,0,B*.1,W,H); x.globalAlpha = 1;
+  x.save(); x.lineJoin = x.lineCap = 'round'; x.translate(0,B*.07); x.fillStyle = 'rgba(20,6,3,.6)'; x.fill(P); x.translate(0,-B*.07);
+  const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#978676'); g.addColorStop(1,'#5a4a46'); x.fillStyle = g; x.fill(P); x.save(); x.clip(P);
+  // große Bruchflächen laufen über die Blöcke hinweg
+  const G = 1.7, pk = (a,b) => [(a+(h(a,b,71)-.5)*.8)*G*B,(b+(h(a,b,73)-.5)*.8)*G*B]; for (let b=-1;b<=NH/G+1;b++) for (let a=-1;a<=NW/G+1;a++){ const A = pk(a,b), C = pk(a+1,b), D = pk(a+1,b+1), K = pk(a,b+1), q = h(a,b,79) < .5; for (const [T,f] of q ? [[[A,C,D],h(a,b,83)],[[A,D,K],h(a,b,89)]] : [[[A,C,K],h(a,b,83)],[[C,D,K],h(a,b,89)]]){ x.fillStyle = f < .34 ? 'rgba(255,232,204,.075)' : f < .6 ? 'rgba(255,232,204,.02)' : 'rgba(40,18,14,.085)'; x.beginPath(); T.forEach((p,n) => x[n ? 'lineTo' : 'moveTo'](...p)); x.closePath(); x.fill(); } }
+  // Licht von oben links, harter Schatten unten rechts, Erdton steigt von unten hinein
+  x.save(); x.translate(-B*.07,-B*.1); x.strokeStyle = 'rgba(38,16,18,.34)'; x.lineWidth = B*.3; x.stroke(P); x.restore(); x.save(); x.translate(B*.03,B*.08); x.strokeStyle = 'rgba(255,240,218,.3)'; x.lineWidth = B*.12; x.stroke(P); x.restore();
+  // wenige Risse, sie gehen über mehrere Blöcke
+  for (const i of F){ const u = i%NW, v = (i/NW)|0; if (h(u,v,97) > .16) continue; let a = (u+.2+h(u,v,98)*.6)*B, b = (v+.1)*B, w = .5+h(u,v,99)*2.1; const p = [[a,b]]; for (let n=0;n<3+h(u,v,101)*3;n++){ w += (h(u+n,v,103)-.5)*1.1; a += Math.cos(w)*B*.42; b += Math.sin(w)*B*.42; p.push([a,b]); } for (const [c,l,d] of [['rgba(255,240,220,.22)',B*.035,B*.035],['rgba(30,12,14,.62)',B*.045,0]]){ x.strokeStyle = c; x.lineWidth = l; x.beginPath(); p.forEach((q,n) => x[n ? 'lineTo' : 'moveTo'](q[0]+d*.4,q[1]+d)); x.stroke(); } }
+  for (const i of F){ const u = i%NW, v = (i/NW)|0; for (let n=0;n<4;n++){ const a = (u+h(u*5+n,v,107))*B, b = (v+h(u*5+n,v,109))*B; x.fillStyle = n%2 ? 'rgba(40,20,22,.22)' : 'rgba(255,240,222,.2)'; x.beginPath(); x.ellipse(a,b,B*(.018+h(u,v*5+n,113)*.03),B*.018,h(u,v,n)*3,0,6.283); x.fill(); } }
+  x.restore(); for (const [a,b] of rand){ const n = b[1]-a[1], d = b[0]-a[0], l = Math.hypot(n,d) || 1; x.strokeStyle = OL; x.lineWidth = B*(.055+.05*Math.max(0,(-d+n*.4)/l)); x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); }   // Tusche: unten und rechts dicker
+  // Die Erde greift über den Rand: dieselbe Erde wie ringsum, unregelmäßig, unten am meisten. Darauf liegen ihre eigenen Steine
+  const k = NQ, w = NW*k, hq = NH*k, A = weich(feld(F),w,hq,Math.round(k*.3)), W1 = wolke(k*.8,131), W2 = wolke(k*.26,57), [e,y] = mkCv(W,H); const U = maskeB(A,{x:0,y:0,w:NW,h:NH},(v,n) => { const u = n+w*Math.round(k*.35) < A.length ? A[n+w*Math.round(k*.35)] : v; return v <= 0 || v >= 1 && u >= 1 ? 0 : Math.max(0,Math.min(1,(1.02-v+(v-u)*.75-(W1[n]*1.05+W2[n]*.4)*.66)*5)); });
+  y.fillStyle = kwMus(y,'erdwand',.47); y.fillRect(0,0,W,H); y.fillStyle = 'rgba(52,22,8,.3)'; y.fillRect(0,0,W,H); y.globalCompositeOperation = 'destination-in'; y.drawImage(U,0,0,W,H); y.globalCompositeOperation = 'source-over'; x.save(); x.clip(P); x.globalAlpha = .55; x.filter = 'none'; { const [d,z] = mkCv(W,H); z.drawImage(U,0,0,W,H); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#2a0f06'; z.fillRect(0,0,W,H); x.drawImage(d,B*.03,B*.07); } x.globalAlpha = 1; x.drawImage(e,0,0); x.restore();
+  const TON = ['#8a5a38','#7a4c2e','#94643e','#80563a']; for (const [u,v,dx,dy] of E){ const q = c => h(u*11+dx*3,v*11+dy*3,c), n = q(127) < (dy > 0 ? .9 : dy < 0 ? .5 : .7) ? 1+(q(129) < .5 ? 1 : 0) : 0; for (let m=0;m<n;m++){ const s = q(131+m*9), o = (q(133+m*9)-.45)*.3, a = (dx ? u+(dx > 0 ? 1 : 0)+o*dx : u+s)*B, b = (dy ? v+(dy > 0 ? 1 : 0)+o*dy : v+s)*B; kwLeg(x,'scholle',KW.zeug.mix(TON[(q(137+m)*4)|0],'#241210',.12+v/NH*.42),(q(139+m)*5)|0,a,b,B*(m ? .06+q(141)*.05 : .13+q(143)*.13)); } }
+  x.restore(); }
 function erdeBild(){ const k = [G.opts.seed,G.opts.mode,G.opts.level,G.biome].join(); if (k === erdeK) return erdeC; erdeK = k; const W = NW*NB, H = NH*NB, [c,x] = mkCv(W,H), t = G.colonies[0].nest.t, E = EARTH[G.biome], sd = G.opts.seed|0;
   x.fillStyle = kwMus(x,'erdwand',.47); x.fillRect(0,0,W,H); const ton = (f,al,op) => { x.globalCompositeOperation = op; x.globalAlpha = al; x.fillStyle = f; x.fillRect(0,0,W,H); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; };
   if (E && G.biome !== 'forest') ton(`rgb(${E[0].join(',')})`,.62,'color');
   // Lehm: rötliche, dichtere Erde
   const LE = []; for (let i=0;i<t.length;i++) if (t[i] === 2) LE.push(i); if (LE.length){ const m = maskeB(weich(feld(LE),NW*NQ,NH*NQ,Math.round(NQ*.3)),{x:0,y:0,w:NW,h:NH},v => v*1.2-.1), z = m.getContext('2d'); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#b0401c'; z.fillRect(0,0,m.width,m.height); x.globalAlpha = .4; x.drawImage(m,0,0,W,H); x.globalAlpha = 1; }
   const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(40,20,8,.5)'); g.addColorStop(.05,'rgba(255,206,140,.08)'); g.addColorStop(.4,'rgba(60,24,10,.14)'); g.addColorStop(1,'rgba(24,8,16,.56)'); x.fillStyle = g; x.fillRect(0,0,W,H);
-  // Fels: jeder Block ein großer Brocken, dazwischen kleine
-  for (let i=0;i<t.length;i++) if (t[i] === 3){ const u = i%NW, v = (i/NW)|0, a = (u+.5+(hash2(u,v,sd)-.5)*.14)*NB, b = (v+.5+(hash2(u,v,sd+1)-.5)*.14)*NB, z = KW.zeug.mix(['#8f8a86','#7d7a7a','#9a928a'][(u*5+v*3)%3],'#241a1c',v/NH*.42); x.fillStyle = 'rgba(24,8,4,.5)'; x.beginPath(); x.ellipse(a+2,b+NB*.14,NB*.62,NB*.52,0,0,6.283); x.fill(); kwLeg(x,'fels',z,(u*3+v*7)%5,a,b,NB*.55); if (hash2(u,v,sd+2) < .6) kwLeg(x,'fels',z,(u+v)%5,a+NB*(hash2(u,v,sd+3) < .5 ? -.42 : .42),b+NB*.42,NB*.15); }
+  felsBild(x,t,W,H,sd);
   return erdeC = c; }
 function nestFunde(c,L){
   const N = c.nest, {ts,ox,oy} = L, s = ts/22; ctx.lineCap = 'round';

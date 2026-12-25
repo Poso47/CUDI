@@ -1,7 +1,7 @@
 // ---------- Bedienfeld im Nest ----------
 // Ein Feld für alles: links die Königin und das Deck als lebende Bilder, rechts nur die Handlungen des Gewählten als Symbole.
 // Ring = wie voll, Zahl = wie viele, als Wort steht nur der Name da. Langes Drücken (Maus: Rechtsklick) zeigt Info und Auflösen, auf einem Symbol seine Bedeutung.
-const abLager = () => G.opts.mode !== 'story' || G.opts.level >= 1, abChit = () => G.opts.mode !== 'story' || G.opts.level >= 3, abZug = () => G.opts.mode !== 'story' || G.opts.level >= 1, abDuft = () => G.opts.mode !== 'story' || G.opts.level >= 4;
+const abLager = () => true, abChit = () => G.opts.mode !== 'story' || G.opts.level >= 1, abZug = () => true, abDuft = () => G.opts.mode !== 'story' || G.opts.level >= 4;
 const TSYM = {sammeln:'food', graben:'dig', pflegen:'pflegen', kampf:'duell', wache:'wache', spaehen:'spaehen', speichern:'speichern', patrouille:'wache', beide:'task'};
 function legen(c,sp){   // darf gerade ein Ei gelegt werden? Text = Grund, warum nicht
   const R = c.rev, q = R.q.filter(x => x === sp).length+rvBrood(c,sp), n = rvPop(c,sp), max = isW(sp) ? wMax(sp) : rvCap(c,sp);
@@ -77,7 +77,7 @@ function feldBilder(t,sofort){   // lebende Bilder: 15-mal je Sekunde und nur im
 
 function revBar(c){   // unten rechts: nur die Werkzeuge, die gerade gebraucht werden
   const el = $('buildG'), k0 = rtool.k, b = (k,s,n,cl = '') => `<button class="rk ${cl}" data-rt="${k}" aria-pressed="${k0 === k}" aria-label="${n}" title="${n}">${sym(s)}</button>`;
-  setze(el,k0 === 'dig' || k0 === 'fill' ? (abLager() ? b('fill','fill','Zuschütten','klein') : '')+b('none','ok','Fertig','gn klein')+b('dig','dig','Graben') : k0 === 'bau' ? b('none','ok','Fertig','gn') : k0 === 'queen' ? b('none','weg','Abbrechen','rot2') : b('bau','bau','Bauen')+b('dig','dig','Graben'));
+  setze(el,k0 === 'dig' || k0 === 'fill' ? (G.opts.mode !== 'story' || G.opts.level >= 1 ? b('fill','fill','Zuschütten','klein') : '')+b('none','ok','Fertig','gn klein')+b('dig','dig','Graben') : k0 === 'bau' ? b('none','ok','Fertig','gn') : k0 === 'queen' ? b('none','weg','Abbrechen','rot2') : b('bau','bau','Bauen')+b('dig','dig','Graben'));
   const w = $('bauwahl'); w.hidden = !((k0 === 'bau' || k0 === 'queen') && view === 'under' && !modal); if (w.hidden) return;
   if (k0 === 'queen'){ setze(w,`<span class="umzug" role="img" data-n aria-label="Tippe eine freie Fläche von 2 × 2 Blöcken an.">${sym('krone')}<span class="bpip" style="--sp:2"><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i></span></span>`); return; }
   if (!rtool.z || !bauWahl(c).some(z => z[0] === rtool.z)) rtool.z = bauWahl(c)[0][0];

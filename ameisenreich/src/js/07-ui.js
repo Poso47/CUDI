@@ -349,7 +349,7 @@ function endGame(won){
   $('endSub').textContent = won ? (old ? 'Alle Ziele erreicht. Weiter geht es in der Geschichte.' : 'Alle geforderten Nester sind zerstört'+(record ? '. Neuer Bestwert!' : '.')) : 'Dein Volk ist untergegangen.';
   $('endStars').innerHTML = '';
   endZahlen(c.st.gathered,c.st.born,c.st.kills,c.chambers.filter(Boolean).length,'bau','Kammern'); $('endExp').innerHTML = ''; $('endWende').hidden = true;
-  if (old){ $('btnAgain').textContent = 'Zur Geschichte'; endAction = () => { $('end').hidden = true; showMenu('map'); }; }
+  $('btnMenu').hidden = false; if (old){ $('btnAgain').textContent = 'Zur Geschichte'; endAction = () => { $('end').hidden = true; showMenu('map'); }; }
   else { $('btnAgain').textContent = 'Neue Kolonie, gleiche Regeln'; endAction = () => begin({...o, seed:undefined}); }
   setTimeout(() => { $('end').hidden = false; }, 900);
 }

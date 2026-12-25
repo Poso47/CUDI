@@ -1,5 +1,5 @@
 // Offline cache for Ameisenreich. Bump VERSION when shipping a new build.
-const VERSION = 'ameisenreich-v32';
+const VERSION = 'ameisenreich-v33';
 const FILES = ['./', './index.html', './manifest.webmanifest', './assets/icon-180.png', './assets/icon-192.png', './assets/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

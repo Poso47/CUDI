@@ -1,9 +1,9 @@
 // ---------- Das Bernsteinherz, Sicht der Ameisen: ein Text je Level, eine Wendung je Kapitel (GESCHICHTE.md). Regelhinweise stehen im zweiten Satz ----------
 const GESCH = [
   'Ganz allein, tief in der Erde. Ein Ei, ein Rest Futter, mehr ist nicht geblieben. Hier unten sucht euch noch niemand.',
-  'Oben suchen Späher nach Karminas Kind. Die Gelbe Wiesenameise gräbt mehr als doppelt so schnell: Bring die Königin tiefer in Sicherheit.',
-  'Ohrwürmer haben deine Brut gerochen. Sie laufen durch deine Gänge zu Königin und Brut. Lange Wege und Kriegerinnen halten sie auf.',
-  'Zwei Nester im Laub. Feuerwanzen sind friedlich, Ohrwürmer nicht: Schicke die Fahne erst los, wenn du mindestens 12 Kriegerinnen hast. Dein Deck wählst du ab jetzt selbst.',
+  'Oben suchen Späher nach Karminas Kind, und dein Volk hat Hunger. Hol viel Futter, aber lass die Kammer nie ohne Kriegerinnen.',
+  'Ohrwürmer haben deine Brut gerochen und kommen in Scharen. Zwei Arten kämpfen besser als eine: Baue zwei Reviere und halte viermal stand.',
+  'Zwei Nester im Laub. Feuerwanzen sind friedlich, Ohrwürmer nicht: Schicke die Fahne erst los, wenn du mindestens 12 Kriegerinnen hast.',
   'Regen wäscht jede Spur weg. Schaben stehlen dein Lager leer, danach kommen Bombardierkäfer mit kochend heißem Spray.',
   'Nyxaras beste Jägerin ist im Wald. Sie baut kein Netz, sie sucht zu Fuß. Baue so, dass sie die Königin nie erreicht.',
   'Die Bernsteinlarve ist unruhig und zieht euch hinaus auf die Wiese. Heuschrecken sind neu hier: schnell, viele und hungrig.',

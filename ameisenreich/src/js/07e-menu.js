@@ -2,7 +2,7 @@
 let pgStack = [], cardSel = null, kapSel = null;
 const page = () => $('menu').dataset.pg;
 function goPage(p, fresh){ if (p !== page()) seiteAuf(p); if (!fresh && p !== page()) pgStack.push(page()); $('menu').dataset.pg = p; if (p !== 'map') kapSel = null; if (p === 'queen') queenSel = null; if (p === 'cards' && !fresh) cardSel = null;
-  document.querySelectorAll('#menu .pg').forEach(s => { s.hidden = s.dataset.p !== p; }); if (!fresh) syncMenu(); renderDuel(); renderDDeck(); if (p === 'zucht') renderZucht(); }
+  document.querySelectorAll('#menu .pg').forEach(s => { s.hidden = s.dataset.p !== p; }); if (!fresh) syncMenu(); renderDuel(); renderDDeck(); if (p === 'zucht') renderZucht(); fuehrZeig(); }
 $('menu').addEventListener('click', e => { const g = e.target.closest('[data-go]'), b = e.target.closest('[data-back]'), k = e.target.closest('[data-kap]');
   if (g){ if (g.id === 'btnPlay'){ settings.story = Math.min(cards.won,STORY.length-1); saveSettings(); } goPage(g.dataset.go); } else if (b){ const p = pgStack.pop() || 'home'; goPage(p,true); syncMenu(); } else if (k && !k.disabled){ kapSel = kapNow()+(+k.dataset.kap); const K = KAP[kapSel]; settings.story = Math.min(K.bis, Math.max(K.von, Math.min(cards.won,STORY.length-1))); saveSettings(); renderStory(); } });
 const kapNow = () => kapSel ?? kapOf(settings.story);
@@ -26,7 +26,7 @@ function renderStory(){
   let d = ''; for (let j=0;j<n;j++){ const [x,y] = pt(j); if (!j) d = `M${x} ${y}`; else { const [a,b] = pt(j-1), m = (a+x)/2; d += ` C${m} ${b} ${m} ${y} ${x} ${y}`; } }
   setze($('storyList'),`<div class="mbg" style="background-image:url(${src})"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}"/></svg>`+STORY.slice(K.von,K.bis+1).map((q,j) => { const k = K.von+j, [x,y] = pt(j), st = k > cards.won ? 'lock' : k < cards.won ? 'done' : 'now';
     return `<button class="node ${st} ${j === n-1 ? 'boss' : ''}" data-st="${k}" aria-pressed="${i === k}" aria-label="Level ${j+1}: ${q.n}${st === 'lock' ? ', gesperrt' : ''}" style="left:${x}%;top:${y}%" ${st === 'lock' ? 'disabled' : ''}>${j === n-1 ? bossL(k) : `<b>${j+1}</b>`}${k < cards.won ? sternBild(sternN(k)) : ''}</button>`; }).join(''));
-  $('storyBrief').innerHTML = `<h3>${L.n}</h3><p>${L.story}</p><p class="sziel">${STERNE.map((s,j) => `<span class="${((cards.st || {})[i]||0)>>j&1 ? 'an' : ''}">${sym('star')} ${j === 2 ? 'Unter '+fmtT(parT(i)) : s[0]}</span>`).join('')}</p>${L.gibt || L.wabe ? `<p class="rew">${i < cards.won ? 'Belohnung schon erhalten' : 'Belohnung: '+[L.gibt ? 'Karte '+SPECIES[L.gibt].n : '', L.wabe ? '3 Zufallskarten' : ''].filter(Boolean).join(' und ')}</p>` : ''}`;
+  $('storyBrief').innerHTML = `<h3>${L.n}</h3><p>${L.story}</p><p class="sziel">${STERNE.map((s,j) => `<span class="${((cards.st || {})[i]||0)>>j&1 ? 'an' : ''}">${sym('star')} ${j === 2 ? 'Unter '+fmtT(parT(i)) : s[0]}</span>`).join('')}</p>${L.gibt || L.wabe ? `<p class="rew">${i < cards.won ? 'Belohnung schon erhalten' : 'Belohnung: '+[L.gibt ? [].concat(L.gibt).map(k => 'Karte '+SPECIES[k].n).join(', ') : '', L.wabe ? '3 Zufallskarten' : ''].filter(Boolean).join(' und ')}</p>` : ''}`;
   $('btnNext').textContent = fix ? 'Level starten' : 'Weiter';
   // Vorbereitung
   $('prepT').textContent = L.n; const f = foes(L); $('prepFoe').innerHTML = f.length ? 'Dich erwarten: <b>'+f.join(', ')+'</b>' : '';

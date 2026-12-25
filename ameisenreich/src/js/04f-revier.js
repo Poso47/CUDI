@@ -86,12 +86,13 @@ const isQ = (c,k) => c.qKey === k;
 const qFree = (k,won) => RQ[k].ab <= (won ?? cards.vl) || cards.kq.includes(k);   // kq: Königinnen, die der Spieler schon vor der neuen Verteilung hatte
 // Kapitel 1. waves: t = Sekunde, k = Art, n = Anzahl, T = Stärke. gibt = sichere Karte, wabe = 3 Zufallskarten
 const STORY = [
-  {n:'Die junge Königin', deck:['lasius','flavus'], ants:{}, allein:1, goals:[{k:'brut',v:4},{k:'pop',v:16},{k:'gather',v:60}], gibt:'flavus',
-   story:'Eine junge Königin, ganz allein in der Erde. Sie hat nur einen kleinen Rest Futter. Hier lernst du Graben, Bauen und Brut. Kein Feind in Sicht.'},
-  {n:'Tiefer hinab', deck:['lasius','flavus'], ants:{lasius:3,flavus:3}, goals:[{k:'lager',v:4},{k:'deep',v:9},{k:'pop',v:26}], gibt:'rufa',
-   story:'Die Schwarzen Wegameisen graben, die Gelben Wiesenameisen holen Futter. Bring die Königin tiefer in Sicherheit, bevor Räuber kommen.'},
-  {n:'Der erste Angriff', deck:['lasius','flavus','rufa'], ants:{lasius:4,flavus:4}, goals:[{k:'rv',v:1},{k:'waves',v:3}], gibt:'campo', waves:[{t:220,k:'earwig',n:1,T:0},{t:330,k:'earwig',n:3,T:0},{t:440,k:'earwig',n:5,T:0}],
-   story:'Ohrwürmer haben deinen Duft gefunden. Sie laufen durch deine Gänge zur Königin und zu deiner Brut. Lange Wege und Kriegerinnen halten sie auf.'},
+  // Level 1 ist die ganze Anleitung. probe: ein kleiner Angriff, der erst kommt, wenn genug Kriegerinnen da sind
+  {n:'Die junge Königin', deck:['lasius','flavus','rufa'], ants:{}, allein:1, probe:{sp:'rufa', ab:3, k:'earwig', n:2, T:0}, goals:[{k:'brut',v:4},{k:'lager',v:4},{k:'deep',v:9},{k:'waves',v:1}], gibt:['rufa','campo'],
+   story:'Ein Ei, ein Rest Futter und alles, was du wissen musst.'},
+  {n:'Hunger über dir', ants:{lasius:3,flavus:3}, goals:[{k:'gather',v:260},{k:'deep',v:9},{k:'waves',v:3}], wabe:1, waves:[{t:230,k:'earwig',n:2,T:0},{t:350,k:'earwig',n:4,T:0},{t:470,k:'earwig',n:5,T:0}],
+   story:'Viel Futter sammeln, während Ohrwürmer kommen.'},
+  {n:'Die Ohrwurmplage', ants:{lasius:4,flavus:4}, goals:[{k:'rv',v:2},{k:'waves',v:4}], wabe:1, waves:[{t:210,k:'earwig',n:3,T:0},{t:320,k:'earwig',n:5,T:0},{t:430,k:'earwig',n:7,T:0},{t:550,k:'earwig',n:9,T:0}],
+   story:'Zwei Reviere, vier Angriffe, jeder größer als der letzte.'},
   {n:'Nachbarn im Laub', size:'small', ants:{lasius:4,flavus:4}, nests:['firebug','earwig'], goals:[{k:'conquer'}], wabe:1, waves:[{t:330,k:'earwig',n:2,T:0},{t:480,k:'earwig',n:4,T:0},{t:640,k:'earwig',n:6,T:0}],
    story:'Zwei Nester im Laub. Feuerwanzen sind friedlich, Ohrwürmer nicht: Schicke die Fahne erst los, wenn du mindestens 12 Kriegerinnen hast. Dein Deck wählst du ab jetzt selbst.'},
   {n:'Regenzeit', ants:{lasius:4,flavus:4}, rainEvery:50, goals:[{k:'waves',v:5},{k:'gather',v:500}], wabe:1, waves:[{t:180,k:'roach',n:5,T:0},{t:290,k:'earwig',n:7,T:1},{t:400,k:'roach',n:12,T:1},{t:510,k:'earwig',n:10,T:1},{t:640,k:'bombard',n:6,T:1}],
@@ -203,7 +204,8 @@ function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden
   if (!s || typeof s !== 'object' || Array.isArray(s) || ('c' in s && (!s.c || typeof s.c !== 'object'))) return null;
   const o = Object.assign(CARDS0(), s), z = (v,a,b,d) => Number.isFinite(v) ? Math.max(a,Math.min(b,Math.floor(v))) : d, all = {...(o.x && typeof o.x === 'object' ? o.x : {}), ...o.c}; o.c = {}; o.x = {}; zuSauber(o);
   for (const k in all){ const n = z(all[k],0,99999,0); if (n > 0) (NATUR[k] ? o.c : o.x)[k] = n; } for (const k of GRUND) o.c[k] = o.c[k] || 1;
-  o.won = z(o.won,0,STORY.length,0); o.rang = z(o.rang,1,12,1); o.vl = z(s.vl,1,50,Math.min(50,o.won+1)); o.exp = z(o.exp,0,1200,0); { const S = o.st && typeof o.st === 'object' ? o.st : {}; o.st = {}; for (const i in S) if (+i >= 0 && +i < 50) o.st[i] = z(S[i],0,7,0); }   // alte Stände: Volkslevel = geschaffte Level + 1
+  o.won = z(o.won,0,STORY.length,0); if (o.won > 0) for (const k of STORY[0].gibt) o.c[k] = o.c[k] || 1;   // Level 1 gibt seit Fassung 33 beide Karten auf einmal
+  o.rang = z(o.rang,1,12,1); o.vl = z(s.vl,1,50,Math.min(50,o.won+1)); o.exp = z(o.exp,0,1200,0); { const S = o.st && typeof o.st === 'object' ? o.st : {}; o.st = {}; for (const i in S) if (+i >= 0 && +i < 50) o.st[i] = z(S[i],0,7,0); }   // alte Stände: Volkslevel = geschaffte Level + 1
   o.pe = z(o.pe,0,1e6,0); o.pl = z(o.pl,0,1e6,0); o.kq = Array.isArray(s.kq) ? [...new Set(['fertile',...s.kq])].filter(k => RQ[k]) : Object.keys(KQ_ALT).filter(k => KQ_ALT[k] <= o.won); if (!RQ[o.queen] || !(RQ[o.queen].ab <= o.vl || o.kq.includes(o.queen))) o.queen = 'fertile';
   { const E = o.qe && typeof o.qe === 'object' && !Array.isArray(o.qe) ? o.qe : {}; o.qe = {}; for (const k in E) if (Object.hasOwn(RQ,k)){ const v = qeSauber(E[k]); if (v) o.qe[k] = v; } }
   o.auf = Object.keys(AUFAB).filter(k => (AUFV[k] ? o.vl : o.won+1) >= AUFAB[k] && !BALD.includes(k) && (!Array.isArray(s.auf) || s.auf.includes(k)));   // auf: schon aufgebrochen. Alte Stände haben alles offen, was sie schon kannten
@@ -292,7 +294,7 @@ const revCap = c => wCap(c)+c.rev.deck.reduce((s,sp) => s+(isR(sp) || isW(sp) ? 
 const revStore = c => Math.round(revStoreRaw(c));
 const revStoreRaw = c => (120 + BAU.lager*zTiles(c,LAGER).length + c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.store || 0)*stF(a.sp), 0))*(1+qKr(c,'fungus')+qE(c,'r','k'));
 const depthF = c => kk(c).klima ? 1 : 1+REV.cold*Math.max(0, Math.min(1, (9-qDeep(c))/6));   // Spielregel: oben schwankt die Wärme, die Brut braucht mehr Futter; ab Tiefe 9 normal
-const broodCost = (sp,c) => Math.round(NATUR[sp].cost*(G.opts.level >= 3 ? .9 : 1)*(G.opts.level < 2 ? 1 : depthF(c || G.colonies[0])));
+const broodCost = (sp,c) => Math.round(NATUR[sp].cost*(G.opts.level >= 3 ? .9 : 1)*(G.opts.level < 1 ? 1 : depthF(c || G.colonies[0])));
 function flow(c,key,seeds,stamp){   // Wegekarte zu Zielfeldern, zwischengespeichert bis sich das Nest ändert
   const N = c.nest, k = N.ver+'|'+(stamp ?? ''); c.fl = c.fl || {};
   if (c.fl[key] && c.fl[key].k === k) return c.fl[key].d;
@@ -612,6 +614,7 @@ function revColony(c,dt){
   R.inv = R.inv.filter(u => u.hp > 0 && !u.gone);
   const L = g.cfg.story;
   for (let w; (w = waveAt(L,R.wave,R.wz)) && g.t >= w.t;){ R.wave++; spawnWave(c,w); }
+  if (L.probe && !R.wave){ const P = L.probe; if (!R.probeT && rvPop(c,P.sp) >= P.ab && !R.solo){ R.probeT = g.t+30; toast('Zwei Ohrwürmer sind unterwegs. Noch 30 Sekunden.','danger'); alarm('soon'); } else if (R.probeT && g.t >= R.probeT){ R.wave++; spawnWave(c,{...P}); } }
   const nx = waveAt(L,R.wave,R.wz);
   if (nx && !R.warned && nx.t-g.t < 30){ R.warned = true; toast('Angriff in '+sek(30)+' Sekunden: '+nx.n+' × '+(nx.n > 1 ? INSECTS[nx.k].pl : INSECTS[nx.k].n)+'.','danger'); alarm('soon'); }
   if (R.inv.length && view === 'surface' && !g.demo) alarm('nest', 6);   // solange Feinde im Nest sind, auch oben hörbar
@@ -654,7 +657,7 @@ function revGoal(g,c,goal){
   return null;
 }
 // ---------- Speichern ----------
-const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wz:R.wz, pr:Object.fromEntries(Object.entries(c.nest.pr).filter(([k,v]) => c.nest.rv[k] && v > 0).map(([k,v]) => [k,Math.round(v*100)/100])), wave:R.wave, waveOk:R.waveOk, waveOn:!!R.waveOn, warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, mix:R.mix, garten:r1(R.garten || 0), saat:r1(R.saat || 0), honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, kn:R.kn || 0, bT:R.bT, gb:gbPack(R.gb), escT:R.escT, beetT:R.beetT, hot:!!R.hot,
+const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wz:R.wz, pr:Object.fromEntries(Object.entries(c.nest.pr).filter(([k,v]) => c.nest.rv[k] && v > 0).map(([k,v]) => [k,Math.round(v*100)/100])), wave:R.wave, probeT:R.probeT ? r1(R.probeT) : undefined, waveOk:R.waveOk, waveOn:!!R.waveOn, warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, mix:R.mix, garten:r1(R.garten || 0), saat:r1(R.saat || 0), honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, kn:R.kn || 0, bT:R.bT, gb:gbPack(R.gb), escT:R.escT, beetT:R.beetT, hot:!!R.hot,
   qf:r1(R.qf), solo:R.solo || undefined, frei:R.frei === undefined ? undefined : r1(R.frei), duft:duSauber(R.duft), lv:R.lv, ups:Object.fromEntries(Object.entries(R.ups).map(([k,u]) => [k,{n:u.n, weg:u.da, da:u.da}])), hug:c.nest.hug || 0, qst:R.qst || 1, drop:[...R.drop.map(d => [d.i,r1(d.f),r1(d.ch)]), ...S.filter(a => a.job && a.inn && (a.load === 'food' || (a.job.k === 'beute' && a.job.p))).map(a => [a.inn.i, r1(a.job.amt || 0), r1(a.job.ch || 0)])],
   fit:String.fromCharCode(...c.nest.fit.map(v => 48+v)), rv:String.fromCharCode(...c.nest.rv.map(v => 48+v)), brood:R.brood.map(b => [R.deck.indexOf(b.sp), Math.round(b.t*1000)/1000, b.home?1:0, b.i, b.hp === undefined ? null : r1(b.hp), b.flu?1:0]),
   inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0,u.brut?1:0]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2, a.gast?1:0, r1(a.bauch || 0)])}; };

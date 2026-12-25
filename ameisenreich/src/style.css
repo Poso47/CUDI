@@ -813,3 +813,12 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 #rtut.geist{border-color:#14242c;background:#eefaf9;color:#17303c;box-shadow:0 5px 0 #14242c;padding-left:74px;min-height:52px;} #rtut.geist small{display:none;} #rtut.geist::before{content:"";position:absolute;left:-14px;top:50%;width:84px;height:84px;margin-top:-46px;background:var(--geist) center/contain no-repeat;}
 #app.lc.rev #rtut.geist{padding-left:72px;top:14px;}
 @media (prefers-reduced-motion:reduce){#geist>img{animation:none;}}
+/* Der Geist zeigt nach dem ersten Sieg Karten und Schatzkammer */
+#fuehr{position:absolute;z-index:30;left:max(10px,env(safe-area-inset-left));bottom:10px;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:min(430px,calc(100% - 20px));padding:9px 40px 9px 84px;min-height:64px;color:#17303c;background:#eefaf9;border:solid #14242c;border-width:4px 5px 6px 3px;border-radius:22px 27px 17px 29px/25px 18px 29px 20px;box-shadow:0 5px 0 #14242c;}
+#fuehr[hidden]{display:none;} #fuehr img{position:absolute;left:-10px;bottom:-4px;width:96px;height:96px;object-fit:contain;pointer-events:none;}
+#fuehr p{flex:1;margin:0;font:700 16px/1.25 Grandstander,Fredoka,sans-serif;} #fuehr b{color:#a8321a;font-weight:900;}
+#fuehr button{flex:none;min-height:46px;padding:4px 14px 0;margin:0;font:900 16px/1 Grandstander,Fredoka,sans-serif;color:#2c1608;background:#ffc93a;border:solid #2c1608;border-width:3px 4px 6px 3px;border-radius:16px 12px 17px 11px;cursor:pointer;} #fuehr button:active{transform:translateY(2px);}
+#fuehr .fx{position:absolute;right:0;top:0;min-width:44px;min-height:44px;padding:0;background:none;border:0;color:#17303c;font-size:24px;}
+.fzeig{animation:fzeig 1.1s ease-in-out infinite;} @keyframes fzeig{50%{transform:scale(1.05);}}
+@media (prefers-reduced-motion:reduce){.fzeig{animation:none;outline:4px solid #ffc93a;outline-offset:2px;}}
+#fuehr.f_shop{left:auto;right:max(10px,env(safe-area-inset-right));width:min(400px,calc(100% - 200px));}

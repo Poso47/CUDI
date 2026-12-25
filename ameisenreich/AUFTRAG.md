@@ -274,7 +274,7 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [x] 7 Duftspur schön und als ungefähre Richtung
 - [x] 8 Lobby lebendig: Himmel, Sonne, Wolken, Wetter der Spielwelt, Bäume, laufende Tiere
 - [x] 9 Sichtbare Verletzungen: Beine, Fühler, Kiefer und Teile des Hinterleibs fehlen, in drei Stufen, langsamer je schwerer, Blutspur, wächst beim Erholen nach. Keine Risse
-- [ ] 10 Baustelle in Stufen: Skizze `vorlagen/baustelle/baustelle.jpg` (Quelle `tools/entwurf-bau/`), Ja steht aus
+- [ ] 10 Baustelle in Stufen: erste Skizze zu einfach, Nutzer will es „noch detaillierter“. Neu zeichnen, zeigen, dann bauen
 
 **B Abläufe**
 - [x] 11 Start nur mit Königin, ein Arbeiterinnen-Ei, Rest Futter für die erste Sammlerin
@@ -290,7 +290,7 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 **C Bedienung und Einstieg**
 - [x] 20 Keine aufploppenden Kommentare, keine Namen im Nest
 - [x] 21 Anleitung klappt zu einem Knopf zusammen
-- [ ] 22 Eine kompakte Anleitung statt drei Level, danach echte Level. Führerin ist die Mutter als Geist (letzter Wille), sie fragt nach dem Schlüpfen den Spielernamen ab, die Königin heißt danach so. Zuerst Skizze
+- [ ] 22 Eine kompakte Anleitung in Level 1 (Ja 26.12.): Graben, Bauen, Lager, Umzug, erster kleiner Angriff, dann kurz Karten und Laden. Level 2 und 3 werden echte Level, 50 bleiben
 - [ ] 23 Ruckeln und Ladezeit: Ursache finden und beheben
 
 **D Karten, Laden, Geschichte**
@@ -341,3 +341,5 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Fassung 31 (26.12.): gemeinsam bauen, Reviere ab einem Block, zufällige Überfälle, natürliche Wege. Live-Fassung `1798241814-a845`
 - [x] Verletzungen eingeschaltet, Blutspur und Nachwachsen im Spiel (Fassung 32)
 - [x] Geist, Namensfrage, Name in Geschichte und Duell statt Karmina (Fassung 32)
+- [ ] Stein im Nest als ein ganzer Fels, mit der Erde vermischt (Nutzer 26.12.)
+- [ ] Baustelle: zweite Skizze `vorlagen/baustelle/baustelle2.jpg` gezeigt, Ja steht aus

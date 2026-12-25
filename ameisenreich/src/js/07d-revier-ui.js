@@ -112,25 +112,19 @@ const RTUT = {
     {t:'Sie wächst. Du wartest nicht, du schaust dich um. Tippe auf {up}.', knopf:'view', done:c => view === 'surface' || c.st.gathered >= 5},
     {t:'Wähle {trail} und ziehe eine Spur vom Hügel zum Futter. Sie laufen der Nase nach.', knopf:'trail', done:c => c.st.gathered >= 5},
     {t:'Futter! Tippe dich an, wähle die gelbe Ameise und dann {auto}. So kommen Sammlerinnen von selbst nach.', at:qTile, feld:['flavus','auto'], done:c => c.rev.auto.flavus || rvPop(c,'flavus') >= 4},
-    {t:'Mehr Volk braucht Platz. Tippe auf {dig} und ziehe neben dir über mindestens 4 Blöcke.', knopf:'dig', at:besides, done:c => freiN(c) >= 4 || c.nest.mk.filter(v => v === 1).length >= 4},
-    {t:'Gebaut wird nur auf freier Fläche. Tippe auf {bau} und wähle {brut}, die Brutstätte.', knopf:'bau', done:c => (rtool.k === 'bau' && rtool.z === 'brut') || zPlan(c,'brut') >= 4},
-    {t:'Ziehe über 4 freie Blöcke. Die Arbeiterinnen holen Futter und bauen damit.', stark:1, at:freiAt, done:c => zPlan(c,'brut') >= 4},
-    {t:'Aus einem Ei wird ein Volk. Leg auch Arbeiterinnen nach, sie graben, bauen und tragen die Brut.', done:c => c.st.born >= 6},
-  ],
-  1:[
-    {t:'Wer nichts lagert, verhungert. Grabe Platz, tippe auf {bau} und baue 4 Blöcke {lager}.', knopf:'bau', done:c => zPlan(c,'lager') >= 4},
+    {t:'Mehr Volk braucht Platz. Tippe auf {dig} und ziehe neben dir über mindestens 8 Blöcke.', knopf:'dig', at:besides, done:c => freiN(c) >= 8 || freiN(c)+c.nest.mk.filter(v => v === 1).length >= 8},
+    {t:'Gebaut wird nur auf freier Fläche. Tippe auf {bau}, wähle {brut}, die Brutstätte, und ziehe über 4 freie Blöcke.', knopf:'bau', done:c => zPlan(c,'brut') >= 4},
+    {t:'Wer nichts lagert, verhungert. Baue daneben 4 Blöcke {lager}, das Futterlager.', knopf:'bau', done:c => zPlan(c,'lager') >= 4},
     {t:'Tippe dich an, wähle die schwarze Ameise und dann {auto}. Sie graben, bauen und tragen die Brut.', at:qTile, feld:['lasius','auto'], done:c => c.rev.auto.lasius || rvPop(c,'lasius') > 3},
     {t:'Du sitzt zu weit oben. Grabe einen Gang nach unten und an seinem Ende eine freie Fläche von 2 × 2 Blöcken, mindestens in Tiefe 9.', knopf:'dig', done:c => { const m = flow(c,'ent',[ENT0()]); for (let y=9;y<NH-1;y++) for (let x=0;x<NW-1;x++) if (tileFree(c,x,y) && m[nIdx(x,y)] >= 0 && spotOk(c,'queen',x,y,0)) return true; return qDeep(c) >= 9; }},
     {t:'Tippe dich an, dann {zieh} und die neue Kammer. Je länger der Weg, desto länger lebst du.', at:qTile, feld:['koen','move'], done:c => qDeep(c) >= 9},
-  ],
-  2:[
-    {t:'Gleich kommen Räuber, {name}. Kämpferinnen brauchen ein Revier. Grabe 3 Blöcke frei, am besten am Weg zu dir.', knopf:'dig', done:c => zPlan(c,'rufa') > 0 || freiN(c) >= 9},
-    {t:'Tippe auf {bau}, wähle die Rote Waldameise und ziehe über 3 freie Blöcke.', knopf:'bau', done:c => zPlan(c,'rufa') >= 3},
-    {t:'Tippe das fertige Revier an und dann {auto}. Kriegerinnen sammeln nichts. Sie beißen.', at:c => rvTiles(c,'rufa')[0] ?? -1, feld:['rufa','auto'], done:c => c.rev.auto.rufa || rvPop(c,'rufa')},
-    {t:'Tippe das Revier an: {duell} schickt sie bei Gefahr los, {wache} stellt sie an den Weg zu dir. Ziel: 9 bis 18 Blöcke Weg.', at:c => rvTiles(c,'rufa')[0] ?? -1, feld:['rufa','task'], done:c => pathLen(c) >= 9 && rvPop(c,'rufa') >= 3},
+    {t:'Jetzt brauchst du Zähne. Tippe auf {bau}, wähle die Rote Waldameise und ziehe über 3 freie Blöcke am Weg zu dir.', knopf:'bau', done:c => zPlan(c,'rufa') >= 3},
+    {t:'Tippe das fertige Revier an und dann {auto}. Kriegerinnen sammeln nichts. Sie beißen.', at:c => rvTiles(c,'rufa')[0] ?? -1, feld:['rufa','auto'], done:c => c.rev.auto.rufa || rvPop(c,'rufa') > 0},
+    {t:'Drei Kriegerinnen, dann kommen die ersten Räuber. {duell} schickt sie bei Gefahr los, {wache} stellt sie an den Weg zu dir.', at:c => rvTiles(c,'rufa')[0] ?? -1, feld:['rufa','task'], done:c => c.rev.wave > 0},
+    {t:'Zwei Ohrwürmer. Schau zu, {name}. So klingt Zuhause.', stark:1, done:c => c.rev.waveOk > 0},
   ],
 };
-RTUT[3] = [
+RTUT[1] = [
   {t:'Neu: Aufwerten. Besiegte Feinde lassen {chit} fallen. Tippe ein Revier an und dann {star}: Raum und Tiere verändern sich.', at:c => { const sp = c.rev.deck.find(k => isR(k) && rvReady(c,k)); return sp ? rvTiles(c,sp)[0] : -1; }, feld:['','auf'], done:c => Object.keys(c.rev.lv).length > 0 || Object.keys(c.rev.ups).length > 0 || !c.rev.deck.some(sp => aufGeht(c,sp))},
 ];
 RTUT[4] = [
@@ -168,7 +162,7 @@ function revHud(){
   $('sPop').textContent = c.ants.length+(revCap(c) ? ' / '+revCap(c) : ''); $('sFood').textContent = Math.floor(c.food)+' / '+revStore(c); $('sFood').classList.toggle('full',c.food >= revStore(c)-1);
   const bv = $('btnView'), vn = view === 'under' ? 'Nach oben' : 'Ins Nest'; if (bv.title !== vn || !bv.querySelector('.sy')){ bv.querySelector('.sy')?.remove(); bv.insertAdjacentHTML('afterbegin',sym(view === 'under' ? 'up' : 'down')); bv.title = vn; bv.setAttribute('aria-label',vn); bv.querySelector('b').textContent = vn; }
   const T = revTut(c), kn = T && T.knopf; document.querySelectorAll('#app .ruf').forEach(b => b.classList.remove('ruf')); bv.classList.toggle('ruf',kn === 'view'); if (T && !modal && settings.tippZu){ $('rtutK').hidden = false; $('rtutK').classList.toggle('neu',R.tutZu !== R.tut); } else if (T && !modal && (!rpan || T.at)){ $('rtut').hidden = false; if ($('rtutT')._t !== T.t){ $('rtutT')._t = T.t; $('rtutT').innerHTML = mitSym(T.t.replace(/\{name\}/g,esc(koenName()))); } $('rtut').classList.toggle('geist',geistDa()); }
-  const nx = waveAt(L,R.wave,R.wz), boss = L.boss && !R.boss ? bossT(L,R)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
+  const nx = waveAt(L,R.wave,R.wz) || (R.probeT && !R.wave ? {t:R.probeT} : null), boss = L.boss && !R.boss ? bossT(L,R)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
   const alarm = R.inv.length ? R.inv.length+' im Nest' : boss !== null && boss < nw ? 'Boss '+fmtT(Math.max(0,boss)) : nx ? fmtT(Math.max(0,nw)) : '';
   const at = $('sAtt'); at.hidden = !alarm; at.querySelector('b').textContent = alarm; at.classList.toggle('a',R.inv.length > 0); at.title = R.inv.length ? 'Feinde im Nest' : boss !== null && boss < nw ? bossN(L)+' kommt' : 'Nächster Angriff';
   $('app').querySelector('.stat-mat').hidden = !abChit(); revZeit(); zahmHud(); raubHud();
@@ -231,8 +225,8 @@ function openRev(s,i = -1){ { const R = G.colonies[0].rev; if (R.solo){ if (s.k 
   rpan = s; rdown = false; rtool = {k:'none', z:rtool.z}; if (s.k === 'queen') G.colonies[0].rev.sawQ = true; $('rpanB').scrollLeft = 0; revHud(); panFrei(i); }
 function revSheet(){   // Info-Seite: nur zum Lesen, die Knöpfe sind im Feld
   const c = G.colonies[0], R = c.rev, s = rsheet, T = (h,p) => `<div class="up"><h3>${h}</h3><p>${mitSym(p)}</p></div>`; let t, sub, h;
-  if (s.k === 'queen'){ const n = pathLen(c); t = G.opts.level < 3 ? 'Deine Königin' : QUEENS[c.qKey].n; sub = `Leben ${Math.ceil(c.hp)} von ${c.maxHp} · Futter bei ihr ${Math.floor(R.qf)} · Weg zu ihr: ${n} Blöcke (${pathWord(n)})`;
-    h = (G.opts.level < 3 ? '' : T(RQ[c.qKey].f,RQ[c.qKey].kann+` Jetzt ${qZahl(c.qKey,qSt(c))} ${RQ[c.qKey].e}.`))+qeListe(c.qKey,qSt(c),c.qe)+`<div class="up qw"><h3>${QST[qSt(c)-1]}, Stufe ${qSt(c)} von 5</h3>${QTEIL.map(T => { const q = qTeil(c,T), z = T.ab[q.st]; return `<p><b>${T.n}</b><span class="qb">${[1,2,3,4,5].map(i => `<i class="${i <= q.st ? 'on' : ''}"></i>`).join('')}</span><small>${z ? q.v+' von '+z : 'voll'}</small></p>`; }).join('')}<p>Sie wächst mit dem Durchschnitt aus allen vieren und schrumpft in dieser Runde nicht mehr.</p></div>`+T('Eier','Sie legt nur Eier, wenn genug Futter bei ihr liegt. Wähle unten eine Art: {egg} bestellt ein Tier, {auto} legt von selbst nach, daneben steht ihre Aufgabe.')+T('Brutstätte',`Bei der Königin ist Platz für ${BAU.brut0} Eier, jeder gebaute Block bringt ${BAU.brut} dazu.`)
+  if (s.k === 'queen'){ const n = pathLen(c); t = G.opts.level < 1 ? 'Deine Königin' : QUEENS[c.qKey].n; sub = `Leben ${Math.ceil(c.hp)} von ${c.maxHp} · Futter bei ihr ${Math.floor(R.qf)} · Weg zu ihr: ${n} Blöcke (${pathWord(n)})`;
+    h = (G.opts.level < 1 ? '' : T(RQ[c.qKey].f,RQ[c.qKey].kann+` Jetzt ${qZahl(c.qKey,qSt(c))} ${RQ[c.qKey].e}.`))+qeListe(c.qKey,qSt(c),c.qe)+`<div class="up qw"><h3>${QST[qSt(c)-1]}, Stufe ${qSt(c)} von 5</h3>${QTEIL.map(T => { const q = qTeil(c,T), z = T.ab[q.st]; return `<p><b>${T.n}</b><span class="qb">${[1,2,3,4,5].map(i => `<i class="${i <= q.st ? 'on' : ''}"></i>`).join('')}</span><small>${z ? q.v+' von '+z : 'voll'}</small></p>`; }).join('')}<p>Sie wächst mit dem Durchschnitt aus allen vieren und schrumpft in dieser Runde nicht mehr.</p></div>`+T('Eier','Sie legt nur Eier, wenn genug Futter bei ihr liegt. Wähle unten eine Art: {egg} bestellt ein Tier, {auto} legt von selbst nach, daneben steht ihre Aufgabe.')+T('Brutstätte',`Bei der Königin ist Platz für ${BAU.brut0} Eier, jeder gebaute Block bringt ${BAU.brut} dazu.`)
       +(abZug() ? T('Umziehen',`Die Königin zieht in eine freie Fläche von 2 × 2 Blöcken. Ein Weg von 9 bis 18 Blöcken schützt sie, ohne das Volk hungern zu lassen. Ab Tiefe 9 ist es gleichmäßig warm: Dort kostet die Brut am wenigsten (jetzt Tiefe ${qDeep(c)}${broodCost('lasius') > NATUR.lasius.cost ? ', +'+Math.round((depthF(c)-1)*100)+' % Brutkosten' : ''}).`) : '');
   } else if (s.k === 'lager'){ t = 'Futterlager'; sub = `${Math.floor(Math.max(0,c.food-R.qf))} Futter liegt hier, ${Math.floor(R.qf)} bei der Königin.`;
     h = T('Platz',`${zTiles(c,LAGER).length} Blöcke. Das Volk kann ${revStore(c)} Futter aufbewahren. Arbeiterinnen tragen von hier Futter zur Königin und zu den Baustellen.`)+T('Futter','Alles Futter zählt gleich viel. Im Lager wird es zu einer Masse, die mit jedem Klumpen steigt. Reicht sie bis oben, ist das Lager voll.')+(abChit() ? T('Chitin',`${Math.floor(c.mat.chit)} Stück. Damit wertest du Reviere und Tiere auf.`) : '')+T('Auflösen','Die Fläche wird wieder frei, das Futter geht zur Königin.');
@@ -250,7 +244,7 @@ function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {
 function revEnd(won){
   const i = G.opts.level, L = STORY[i], first = won && i >= cards.won, got = [], K = KAP[kapOf(i)], vl0 = cards.vl, lv0 = {}; for (const k in cards.c) lv0[k] = cardLv(k);
   let nk = 0; { dayRoll(); misLevel(G.colonies[0]); if (won){ misAdd('win',1); if (sterneVon().every(Boolean)) misAdd('stern',1); } saveNek(); }
-  if (first){ nk = L.rang > cards.rang ? RANG_N : 0; if (nk) nektar(nk, 'Rang '+L.rang+' erreicht'); cards.won = i+1; try { navigator.storage.persist().catch(() => {}); } catch(e){} if (L.rang) cards.rang = Math.max(cards.rang,L.rang); if (L.gibt) got.push(giveCard(L.gibt)); if (L.wabe) for (let k=0;k<3;k++) got.push(giveCard(rollCard())); if (cards.deck.length < rvn()) for (const g of got) if (cards.deck.length < rvn() && !cards.deck.includes(g.k)) cards.deck.push(g.k); saveCards(); }
+  if (first){ nk = L.rang > cards.rang ? RANG_N : 0; if (nk) nektar(nk, 'Rang '+L.rang+' erreicht'); cards.won = i+1; try { navigator.storage.persist().catch(() => {}); } catch(e){} if (L.rang) cards.rang = Math.max(cards.rang,L.rang); if (L.gibt) for (const k of [].concat(L.gibt)) got.push(giveCard(k)); if (L.wabe) for (let k=0;k<3;k++) got.push(giveCard(rollCard())); if (cards.deck.length < rvn()) for (const g of got) if (cards.deck.length < rvn() && !cards.deck.includes(g.k)) cards.deck.push(g.k); saveCards(); }
   const E = expEnde(won,first), nq = Object.keys(RQ).filter(k => RQ[k].ab > vl0 && RQ[k].ab <= cards.vl && !cards.kq.includes(k));
   if (G.zz) for (const k of G.zz.neu) got.push(k); if (won) got.push(...zLarvenLevel());
   const last = i >= STORY.length-1, c = G.colonies[0]; achPruef();
@@ -260,7 +254,9 @@ function revEnd(won){
   { const er = zuErbEnde(c); $('endExp').innerHTML = E.html+(er ? `<p class="erbz">Erbgut gefunden: ${er}</p>` : ''); }
   $('endStars').innerHTML = got.map((g,k) => `<span class="won r${NATUR[g.k].r}" style="--rc:${RAR[NATUR[g.k].r].c};animation-delay:${.25+k*.45}s">${tierL(g.k)}<b>${spName(g.k)}</b><small>${RAR[NATUR[g.k].r].s} ${g.neu ? 'Neu!' : cardLv(g.k) > (lv0[g.k] || 1) ? 'Stufe '+cardLv(g.k)+' erreicht!' : lvInfo(g.k).max ? 'höchste Stufe' : 'noch '+lvInfo(g.k).noch+' bis Stufe '+(cardLv(g.k)+1)}</small></span>`).join('')+nq.map(k => `<span class="won qwn" style="--rc:${RAR[QUEENS[k].r].c};animation-delay:${.25+got.length*.45}s">${koenL(k)}<b>${qName(k)}</b><small>Neue Königin</small></span>`).join('');
   endZahlen(c.st.gathered,c.st.born,c.st.kills,c.nest.dug);
-  if (won && !last){ $('btnAgain').textContent = STORY[i+1].deck ? 'Nächstes Level' : 'Deck wählen'; endAction = () => { settings.story = i+1; saveSettings(); if (STORY[i+1].deck) beginStory(i+1); else { $('end').hidden = true; showMenu('prep'); } }; }
+  $('btnMenu').hidden = first && !i;
+  if (first && !i){ settings.fuehr = 1; saveSettings(); $('btnAgain').textContent = 'Weiter'; endAction = () => { settings.story = 1; saveSettings(); $('end').hidden = true; showMenu(); }; }   // der Geist zeigt Karten und Schatzkammer
+  else if (won && !last){ $('btnAgain').textContent = STORY[i+1].deck ? 'Nächstes Level' : 'Deck wählen'; endAction = () => { settings.story = i+1; saveSettings(); if (STORY[i+1].deck) beginStory(i+1); else { $('end').hidden = true; showMenu('prep'); } }; }
   else { $('btnAgain').textContent = 'Nochmal'; endAction = () => beginStory(i); }
   const hw = hofSagt(won ? 'sieg' : 'niederlage',2500); setTimeout(() => { hofStill(); $('end').hidden = false; }, hw ? 2400 : 900);
 }

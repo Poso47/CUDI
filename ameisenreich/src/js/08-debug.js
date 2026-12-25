@@ -53,7 +53,7 @@ function dbgCopy(txt, label){
 }
 // ---- Selbsttest: jeder Bereich einmal durch, Ergebnis als Liste
 const PRUEF = [...PRUEF_FRUEH,
-  ['Daten','Level haben gültige Karten', () => STORY.forEach((L,i) => { for (const k of [...(L.deck || []), L.gibt].filter(Boolean)) if (!NATUR[k]) throw Error('Level '+(i+1)+': Karte '+k+' fehlt'); if (!BIOMES[KAP[kapOf(i)].biome]) throw Error('Level '+(i+1)+': Gebiet fehlt'); })],
+  ['Daten','Level haben gültige Karten', () => STORY.forEach((L,i) => { for (const k of [...(L.deck || []), ...[].concat(L.gibt || [])]) if (!NATUR[k]) throw Error('Level '+(i+1)+': Karte '+k+' fehlt'); if (!BIOMES[KAP[kapOf(i)].biome]) throw Error('Level '+(i+1)+': Gebiet fehlt'); })],
   ['Daten','Jede Karte hat Bild, Seltenheit, Namen', () => { for (const k in NATUR){ if (!RAR[NATUR[k].r]) throw Error(k+' ohne Seltenheit'); if (!spName(k)) throw Error(k+' ohne Namen'); if (!antPic(k)) throw Error(k+' ohne Bild'); } }],
   ['Daten','Königinnen vollständig', () => { for (const k in RQ) if (!QUEENS[k] || !queenPic(k)) throw Error(k); }],
   ['Daten','Bilder geladen', () => { for (const k in ASSETS) if (!/^(sfx|f|mus)_/.test(k) && !IMG[k]) throw Error(k); }],
@@ -72,7 +72,7 @@ async function dbgTest(zeig, levelBis=STORY.length){
 // ---- Sprünge und Spielstand
 function dbgStand(){ const o = {}; for (let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if (k.startsWith('ameisenreich')) o[k] = localStorage.getItem(k); } return JSON.stringify(o); }
 function dbgEinlesen(t){ const o = JSON.parse(t); if (!Object.keys(o).every(k => k.startsWith('ameisenreich'))) throw Error('kein Spielstand'); for (const k in o) localStorage.setItem(k,o[k]); location.reload(); }
-function dbgBis(n){ cards.won = Math.max(0,Math.min(STORY.length,n)); for (let i=0;i<cards.won;i++){ const L = STORY[i]; if (L.gibt && !cards.c[L.gibt]) giveCard(L.gibt); if (L.rang) cards.rang = Math.max(cards.rang,L.rang); } for (const k in RQ) if (RQ[k].ab <= cards.won && !cards.kq.includes(k)) cards.kq.push(k); if (typeof volkBis === 'function') volkBis(cards.won+1); saveCards(); showMenu(); }
+function dbgBis(n){ cards.won = Math.max(0,Math.min(STORY.length,n)); for (let i=0;i<cards.won;i++){ const L = STORY[i]; for (const k of [].concat(L.gibt || [])) if (!cards.c[k]) giveCard(k); if (L.rang) cards.rang = Math.max(cards.rang,L.rang); } for (const k in RQ) if (RQ[k].ab <= cards.won && !cards.kq.includes(k)) cards.kq.push(k); if (typeof volkBis === 'function') volkBis(cards.won+1); saveCards(); showMenu(); }
 const SPRUNG = [
   ['Alle Karten', () => { for (const k in NATUR) if (!cards.c[k]) giveCard(k); saveCards(); showMenu(); }], ['+500 Nektar', () => nektar(500,'Debug')],
   ['Film von vorn', () => { dbgToggle(false); FILM.start({fertig:() => showMenu()}); }], ['Teamwahl', () => { dbgToggle(false); FILM.start({ab:'wahl', fertig:() => showMenu()}); }], ['Flucht', () => { dbgToggle(false); FILM.start({ab:'teil2', fertig:() => showMenu()}); }],

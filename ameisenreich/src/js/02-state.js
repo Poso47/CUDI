@@ -117,7 +117,7 @@ function newGame(opts, saved){
   for (let x=0;x<g.GW;x++){ g.obst[x]=1; g.obst[(g.GH-1)*g.GW+x]=1; }
   for (let y=0;y<g.GH;y++){ g.obst[y*g.GW]=1; g.obst[y*g.GW+g.GW-1]=1; }
 
-  const st = cfg.story, d0 = st ? opts.level < 2 ? 210 : 250 : 210, far = st ? 420 : 300;   // Futter liegt nicht vor der Tür
+  const st = cfg.story, d0 = st ? opts.level < 1 ? 210 : 250 : 210, far = st ? 420 : 300;   // Futter liegt nicht vor der Tür
   for (const c of g.colonies){
     for (let k=0;k<(st ? 3 : 2);k++){ const e = k > 1 ? 120 : 0;   // Geschichte: zwei nahe Stellen, eine mittlere, der Rest liegt fern
       const p = findFree(R, 120, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); return d>d0+e && d<d0+110+e && (!st || clearWay(c.x,c.y,x,y)); });
