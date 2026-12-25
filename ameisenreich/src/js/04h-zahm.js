@@ -82,15 +82,16 @@ function zTier(b,dt){
     const d = zWeg('nest',c.x,c.y), D = zDist(d,b.x,b.y); z.seg = z.seg.filter(s => s.end > g.t && s.bis < D-2);
     if (z.jag > 0 && g.t >= z.jt){ z.jag--; z.jt = g.t+10; zJaeger(b); }
     if (Math.hypot(c.x-b.x,c.y-b.y) < NEST_R+10) return zFertig(b);
-    if (z.seg.length){ z.wart = 0; v = Math.max(24,Math.min(50,ZT.stueck/(ZT.dauer[z.r]*.7))); b.ph += v*dt*.3; if (!zSchritt(b,d,v*dt)) frei2(b,v*dt); return; }
+    if (z.seg.length){ z.wart = 0; v = Math.max(24,Math.min(50,zStueck()/(ZT.dauer[z.r]*.7))); b.ph += v*dt*.3; if (!zSchritt(b,d,v*dt)) frei2(b,v*dt); return; }
     z.wart += dt; if (z.wart > 60){ z.ph = 2; z.rt = 60; z.f = Math.floor(zBedarf(z.sp)/2); toast('Ohne Duftspur verliert '+SPECIES[z.sp].n+' das Vertrauen. Füttere noch einmal nach.','danger'); }
   }
   b.idle = !v; if (v){ b.ph += v*dt*.3; bugMove(b,v*dt); }
 }
-const zBlueten = b => { const c = G.colonies[0], D = zDist(zWeg('nest',c.x,c.y),b.x,b.y), l = b.z.seg.reduce((m,s) => Math.min(m,s.bis),D); return Math.max(0,Math.ceil((l-NEST_R)/ZT.stueck)); };   // noch nötig bis zum Nest
+const zStueck = () => ZT.stueck*(1+qE(G.colonies[0],'r','t'));
+const zBlueten = b => { const c = G.colonies[0], D = zDist(zWeg('nest',c.x,c.y),b.x,b.y), l = b.z.seg.reduce((m,s) => Math.min(m,s.bis),D); return Math.max(0,Math.ceil((l-NEST_R)/zStueck())); };   // noch nötig bis zum Nest
 function zBluete(b){   // eine Blüte legen: verlängert die Spur um ein Stück, verfliegt nach wenigen Sekunden
   const Z = zz(), c = G.colonies[0], z = b.z; if (z.ph !== 3 || Z.duft < 1 || !zBlueten(b)) return false; Z.duft--;
-  const von = z.seg.reduce((m,s) => Math.min(m,s.bis), zDist(zWeg('nest',c.x,c.y),b.x,b.y)); z.seg.push({von, bis:Math.max(0,von-ZT.stueck), end:G.t+ZT.dauer[z.r]}); sfx('click',.2); return true;
+  const von = z.seg.reduce((m,s) => Math.min(m,s.bis), zDist(zWeg('nest',c.x,c.y),b.x,b.y)); z.seg.push({von, bis:Math.max(0,von-zStueck()), end:G.t+ZT.dauer[z.r]}); sfx('click',.2); return true;
 }
 function zJaeger(b){ for (let k=0;k<30;k++){ const w = rnd()*6.283, x = b.x+Math.cos(w)*170, y = b.y+Math.sin(w)*170; if (blockedR(x,y,12)) continue; const j = addBug({k:'earwig',T:0,x,y}); Object.assign(j,{n:null, od:9999, jagd:true}); toast('Ein Räuber hat es auf dein Tier abgesehen. Schütze es mit der Fahne.','danger'); return; } }
 function zJagd(b,dt){

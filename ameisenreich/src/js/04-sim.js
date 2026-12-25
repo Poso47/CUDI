@@ -164,7 +164,7 @@ function step(dt){
   for (const f of g.foods) if (!f.regen) f.r = 4+Math.sqrt(Math.max(f.amount,1))*.8;
 
   if (!g.demo && g.steps % 8 === 0){
-    for (const a of g.colonies[0].ants) reveal(a.x,a.y, a.type === 'scout' ? 4+CA(a.c,'scout','sight') : 2);
+    const weit = qE(g.colonies[0],'k','h'); for (const a of g.colonies[0].ants) reveal(a.x,a.y, Math.round((a.type === 'scout' ? 4+CA(a.c,'scout','sight') : 2)*(1+weit)));
   }
   for (const c of g.colonies) if (c.alive && c.hp <= 0) killColony(c);
   if (!g.over){

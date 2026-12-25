@@ -9,7 +9,7 @@ function sterneVon(){ const c = G.colonies[0], i = G.opts.level; return [(G.minH
 const sternN = i => { const v = (cards.st || {})[i] || 0; return (v&1)+(v>>1&1)+(v>>2&1); };
 // Was mit einem neuen Volkslevel aufgeht, für die Meldung
 function volkNeu(von,bis){
-  const o = []; for (let n=von+1;n<=bis;n++){ for (const k in RQ) if (RQ[k].ab === n && !cards.kq.includes(k)) o.push(QUEENS[k].n+' (Königin)'); if (PLATZ.includes(n)) o.push('Kartenplatz '+(4+PLATZ.filter(p => p <= n).length)); for (const k in AUFAB) if (AUFV[k] && AUFAB[k] === n && AUFN[k]) o.push(AUFN[k]); }
+  const o = []; for (let n=von+1;n<=bis;n++){ for (const k in RQ) if (RQ[k].ab === n && !cards.kq.includes(k)) o.push(QUEENS[k].n+' (Königin)'); if (ERB_AB.indexOf(n) > 0) o.push((ERB_AB.indexOf(n)+1)+'. Erbstück der Königin'); if (PLATZ.includes(n)) o.push('Kartenplatz '+(4+PLATZ.filter(p => p <= n).length)); for (const k in AUFAB) if (AUFV[k] && AUFAB[k] === n && AUFN[k]) o.push(AUFN[k]); }
   return o;
 }
 // f = Anteil, von welchem Level aus gerechnet wird (bez), sonst das eigene. Liefert {exp, von, bis, neu}

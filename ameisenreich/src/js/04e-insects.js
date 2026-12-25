@@ -63,7 +63,7 @@ function hitBug(att,b,dmg){
   if (rnd() < .3) fxHit(b.x,b.y, arm > .4 ? '#cfe0ea' : '#fff1c9');
   if (I.beh === 'dead' && b.play <= 0 && rnd() < .12) b.play = 3;
   if (b.hp <= 0){ if (b.z) zVerloren(b); else zuSieg(c,att,b,!!(b.king || b.boss)); kSieg(att);
-    c.st.kills++; gainXp(c, 5+b.maxHp*.12*(1+arm)); if (c.mat) c.mat.chit += I.chit*(1+.15*b.T);
+    c.st.kills++; gainXp(c, 5+b.maxHp*.12*(1+arm)); if (c.mat) c.mat.chit += I.chit*(1+.15*b.T)*(1+qE(c,'r','g'));
     dropCrumb(b.x,b.y,I.food+b.carry); fxDust(b.x,b.y,4,b.r); if (I.chit >= 2.5 && c.isPlayer) fxText(b.x,b.y-14,'+'+Math.round(I.chit*(1+.15*b.T))+' Chitin','#9fe0d6');
     vetUp(att);
   }
@@ -115,6 +115,7 @@ function bugStep(b,dt,i){
   if ((g.steps+i)%6 === 0 || (b.tg && b.tg.dead)){
     const ag = winter ? 22 : b.wave ? 13 : b.raid > 0 ? 80 : alarm && beh !== 'thief' ? Math.max(I.ag,190) : hurt ? Math.max(I.ag,50) : I.ag*qSicht();
     b.tg = ag ? nearestEnemy({x:b.x,y:b.y,c:null}, ag, true) : null;
+    if (b.tg && b.tg.task === 'sammeln'){ const v = qE(b.tg.c,'r','s'); if (v && !b.wave && !hurt && Math.hypot(b.tg.x-b.x,b.tg.y-b.y) > ag*(1-v)) b.tg = null; }
     const leash = beh === 'swarm' ? 320 : beh === 'raid' ? 300 : beh === 'tank' ? 260 : 200;
     if (b.tg && n && b.raid <= 0 && !hurt && Math.hypot(b.tg.x-hx,b.tg.y-hy) > leash) b.tg = null;
   }

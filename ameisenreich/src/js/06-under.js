@@ -337,7 +337,7 @@ function drawChamber(L,p,ch,c,i,tt){
       const eggs = Math.min(14, 4+c.queue.length*2);
       for (let k=0;k<eggs;k++){ ctx.fillStyle = '#f4efe4'; ctx.beginPath(); ctx.ellipse(p.x+rx*.4+(R()-.5)*rx*.4, p.y+ry*.45+(R()-.5)*ry*.3, 2.6*s, 1.8*s, R()*3, 0, 6.283); ctx.fill(); }
       // Königin: große Ameise (Sprite), leicht atmend
-      const qb = koenBild(c.qKey,4,620), qw = 92*s*(1+.01*Math.sin(tt*2)); ctx.drawImage(qb,p.x-rx*.12-qw*.44,p.y+ry*.55-qw*.63,qw,qw*qb.height/qb.width);
+      const qb = koenBild(c.qKey,4,620,c.qe), qw = 92*s*(1+.01*Math.sin(tt*2)); ctx.drawImage(qb,p.x-rx*.12-qw*.44,p.y+ry*.55-qw*.63,qw,qw*qb.height/qb.width);
     } else if (ch.type === 'brood'){
       const n = Math.min(14, 6+c.queue.length*2);
       for (let k=0;k<n;k++){

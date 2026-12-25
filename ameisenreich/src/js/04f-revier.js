@@ -182,9 +182,9 @@ const REV = {pace:.68, wt:1.35, wn:.72, crawl:.34, qbite:3, home:1.6, cold:.6, a
 const rcol = ['#ffd84a','#66d0ff','#ff8f6b','#b6f07a','#e59bff','#2fd6b0','#ffffff','#ff5a86','#4f86ff','#9a74ff'];
 const spCol = a => isW(a.sp) ? SPECIES[a.sp].col : rcol[a.c.rev.deck.indexOf(a.sp)] || a.c.color;   // Hinterleib in der Farbe des Reviers
 // Bereiche außerhalb der Level und ab welchem Level sie aufgehen. Bis dahin sind sie Erde (06e-erde.js). BALD: noch nicht gebaut, bleibt auch danach zu
-const AUFAB = {ka:2, sc:2, au:2, du:7, zucht:28, mut:32, kreuz:36}, BALD = [], AUFV = {zucht:1, mut:1}, AUFN = {zucht:'Zucht', mut:'Mutation'},   // AUFV: öffnet das Volkslevel, alles andere öffnet die Geschichte
+const AUFAB = {ka:2, sc:2, au:2, du:7, zucht:28, mut:32, kreuz:36, erbe:40}, BALD = [], AUFV = {zucht:1, mut:1, erbe:1}, AUFN = {zucht:'Zucht', mut:'Mutation', erbe:'Erstes Erbstück der Königin'},   // AUFV: öffnet das Volkslevel, alles andere öffnet die Geschichte
   aufAb = (k,won) => (AUFV[k] ? cards.vl : won+1) >= AUFAB[k] && !BALD.includes(k), PRUEF_FRUEH = [];
-const CARDS0 = () => ({auf:[], c:{lasius:1}, won:0, vl:1, exp:0, st:{}, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile', kq:['fertile'], duel:{}, lar:[], fam:[], zu:[], zl:null, erb:[0,0,0,0], zf:{}, ze:{}, mb:[], mz:0});
+const CARDS0 = () => ({auf:[], c:{lasius:1}, won:0, vl:1, exp:0, st:{}, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile', kq:['fertile'], duel:{}, lar:[], fam:[], zu:[], zl:null, erb:[0,0,0,0], zf:{}, ze:{}, mb:[], mz:0, qe:{}});
 const KQ_ALT = {fertile:0, armor:3, gather:5, warrior:6, scent:8, shadow:10, frost:12};   // Freischaltung bis Fassung 15
 function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden geparkt statt gelöscht
   if (!s || typeof s !== 'object' || Array.isArray(s) || ('c' in s && (!s.c || typeof s.c !== 'object'))) return null;
@@ -192,6 +192,7 @@ function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden
   for (const k in all){ const n = z(all[k],0,99999,0); if (n > 0) (NATUR[k] ? o.c : o.x)[k] = n; } o.c.lasius = o.c.lasius || 1;
   o.won = z(o.won,0,STORY.length,0); o.rang = z(o.rang,1,12,1); o.vl = z(s.vl,1,50,Math.min(50,o.won+1)); o.exp = z(o.exp,0,1200,0); { const S = o.st && typeof o.st === 'object' ? o.st : {}; o.st = {}; for (const i in S) if (+i >= 0 && +i < 50) o.st[i] = z(S[i],0,7,0); }   // alte Stände: Volkslevel = geschaffte Level + 1
   o.pe = z(o.pe,0,1e6,0); o.pl = z(o.pl,0,1e6,0); o.kq = Array.isArray(s.kq) ? [...new Set(['fertile',...s.kq])].filter(k => RQ[k]) : Object.keys(KQ_ALT).filter(k => KQ_ALT[k] <= o.won); if (!RQ[o.queen] || !(RQ[o.queen].ab <= o.vl || o.kq.includes(o.queen))) o.queen = 'fertile';
+  { const E = o.qe && typeof o.qe === 'object' && !Array.isArray(o.qe) ? o.qe : {}; o.qe = {}; for (const k in E) if (Object.hasOwn(RQ,k)){ const v = qeSauber(E[k]); if (v) o.qe[k] = v; } }
   o.auf = Object.keys(AUFAB).filter(k => (AUFV[k] ? o.vl : o.won+1) >= AUFAB[k] && !BALD.includes(k) && (!Array.isArray(s.auf) || s.auf.includes(k)));   // auf: schon aufgebrochen. Alte Stände haben alles offen, was sie schon kannten
   o.fam = [...new Set(Array.isArray(o.fam) ? o.fam : [])].filter(f => ZFAM[f]);
   o.deck = [...new Set(Array.isArray(o.deck) ? o.deck : [])].filter(k => o.c[k]); if (!o.deck.length) o.deck = ['lasius'];
@@ -229,7 +230,7 @@ function revStart(c, L, deck){
   c.rev = {deck, task:{}, auto:{}, q:[], brood:[], inv:[], eggT:0, wave:0, waveOk:0, boss:false, mv:1, maxDeep:0, lv:{}, ups:{}, drop:[]};
   for (const sp of deck) c.rev.task[sp] = NATUR[sp].auf.length > 1 && sp === 'lasius' ? 'beide' : NATUR[sp].auf[0];
   c.nest.rv = new Uint8Array(NW*NH); c.nest.fit = new Uint8Array(NW*NH); c.nest.pr = {}; const duel0 = G.opts.mode === 'duel'; c.food = duel0 ? 60 : 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((duel0 ? REV.queenHp*2*(1+.06*(cards.rang-1)) : REV.queenHp)); c.mat = {soil:0, chit:duel0 ? 12 : Math.round(Math.max(0,G.opts.level-6)*1.2)};   // Startpaket zum Aufwerten, wächst mit dem Level
-  c.rev.qf = c.food;
+  c.rev.qf = c.food; c.qe = c.isPlayer && !G.demo ? qeVon(c.qKey) : '';
   for (const sp in L.ants) if (sp === 'lasius' || deck.includes(sp)) for (let i=0;i<L.ants[sp]+(duel0 ? 0 : kapOf(G.opts.level));i++) revAnt(c, deck.includes(sp) ? sp : deck.find(s => NATUR[s].auf.includes('sammeln')) || deck[0], ENT0());
   const g = G, k0 = kapOf(g.opts.level), near = (a,b,w=0) => findFree(rnd, 300, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); if (w && g.foods.some(f => Math.hypot(f.x-c.x,f.y-c.y) < 450 && Math.min(Math.hypot(f.x-x,f.y-y), Math.hypot((f.x+c.x)/2-x,(f.y+c.y)/2-y)) < w)) return false; return d > a && d < b && g.spiders.every(s => Math.hypot(s.x-x,s.y-y) > 130); });
   for (let i=0;i<(L.aphids || 0);i++){ const p = near(240,400); if (p){ makeFood(p.x,p.y,'aphid',90); reveal(p.x,p.y,3); } }
@@ -253,7 +254,7 @@ function zTiles(c,id){   // fertig gebaute, erreichbare Blöcke einer Zone
   const m = flow(c,'ent',[ENT0()]), l = []; for (let i=0;i<N.t.length;i++) if (N.rv[i] === id && N.fit[i] && N.t[i] === 0 && m[i] >= 0) l.push(i);
   c.rvc[key] = {k, l}; return l; }
 const rvTiles = (c,sp) => zTiles(c,rvId(c,sp)), rvReady = (c,sp) => !isR(sp) || rvTiles(c,sp).length >= NATUR[sp].min;
-const platzW = sp => NATUR[sp].fx.platz || 1, wCap = c => BAU.volk0+BAU.volk*zTiles(c,BRUT).length;   // Arbeiterinnen teilen sich den Platz im Volk, mehr Brutstätte = größeres Volk
+const platzW = sp => NATUR[sp].fx.platz || 1, wCap = c => BAU.volk0+BAU.volk*zTiles(c,BRUT).length+Math.floor(qE(c,'b','g'));   // Arbeiterinnen teilen sich den Platz im Volk, mehr Brutstätte = größeres Volk
 const wVoll = c => { let n = 0; for (const a of c.ants) if (!a.dead && !a.gast && !isR(a.sp) && !isW(a.sp)) n += platzW(a.sp); for (const b of c.rev.brood) if (!isR(b.sp) && !isW(b.sp)) n += platzW(b.sp); return n; };
 const rvCap = (c,sp) => isW(sp) ? wMax(sp) : isR(sp) ? rvReady(c,sp) ? Math.floor(rvTiles(c,sp).length*NATUR[sp].je) : 0 : rvPop(c,sp)+rvBrood(c,sp)+Math.max(0,Math.floor((wCap(c)-wVoll(c))/platzW(sp)+1e-6));
 const brutCap = c => BAU.brut0+BAU.brut*zTiles(c,BRUT).length;
@@ -261,7 +262,7 @@ const rvPop = (c,sp) => { let n = 0; for (const a of c.ants) if (a.sp === sp && 
 const rvBrood = (c,sp) => c.rev.brood.filter(b => b.sp === sp).length;
 const revCap = c => wCap(c)+c.rev.deck.reduce((s,sp) => s+(isR(sp) || isW(sp) ? rvCap(c,sp) : 0), 0);
 const revStore = c => Math.round(revStoreRaw(c));
-const revStoreRaw = c => (120 + BAU.lager*zTiles(c,LAGER).length + c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.store || 0)*stF(a.sp), 0))*(1+qKr(c,'fungus'));
+const revStoreRaw = c => (120 + BAU.lager*zTiles(c,LAGER).length + c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.store || 0)*stF(a.sp), 0))*(1+qKr(c,'fungus')+qE(c,'r','k'));
 const depthF = c => kk(c).klima ? 1 : 1+REV.cold*Math.max(0, Math.min(1, (9-qDeep(c))/6));   // Spielregel: oben schwankt die Wärme, die Brut braucht mehr Futter; ab Tiefe 9 normal
 const broodCost = (sp,c) => Math.round(NATUR[sp].cost*(G.opts.level >= 3 ? .9 : 1)*(G.opts.level < 2 ? 1 : depthF(c || G.colonies[0])));
 function flow(c,key,seeds,stamp){   // Wegekarte zu Zielfeldern, zwischengespeichert bis sich das Nest ändert
@@ -324,7 +325,7 @@ const leave = a => { a.inn = null; a.a = a.task === 'sammeln' ? trailDir(a.c) : 
 // Mittagshitze (Wüste, Vulkan): nur Arten mit fx.heat sammeln weiter
 const hitzeOn = () => { const H = G.cfg.story && G.cfg.story.heat; return !!H && G.t%H.every > H.every-H.dur; }, heatOn = () => hitzeOn() || frostOn(), wetterFest = F => !!F.fx.heat && !frostOn();   // frostOn: 04m-gebiete.js
 const revSpd = a => NATUR[a.sp].spd*qTempo(a)*(G.rain.on && ur(a.sp) !== 'solen' && !a.inn ? .75 : 1)*(a.inn ? 1 : (G.S.winter ? .6 : 1)*(heatOn() && !wetterFest(NATUR[a.sp]) ? .6 : 1))*REV.pace*TUNE.antSpeed*kTempo(a)*gTempo(a);
-const revDmg = a => { const f = NATUR[a.sp].fx; let m = (a.gast ? VO.lino.dmg : NATUR[a.sp].dmg)*stF(a.sp)*(1+(a.inn && qNah(a.c,a.inn.i) ? qKr(a.c,'warrior') : 0))*(f.rain && G.rain.on ? f.rain : 1);
+const revDmg = a => { const f = NATUR[a.sp].fx; let m = (a.gast ? VO.lino.dmg : NATUR[a.sp].dmg)*stF(a.sp)*(1+(a.inn && qNah(a.c,a.inn.i) ? qKr(a.c,'warrior') : 0))*(f.rain && G.rain.on ? f.rain : 1)*qeBiss(a);
   if (f.swarm){ let n = -1; for (const o of a.c.ants) if (o.sp === a.sp && !!o.inn === !!a.inn && (a.inn ? Math.abs(o.inn.i%NW-a.inn.i%NW)+Math.abs(((o.inn.i/NW)|0)-((a.inn.i/NW)|0)) < 3 : Math.hypot(o.x-a.x,o.y-a.y) < 50)) n++; m *= 1+Math.min(.6, n*f.swarm); }
   if (f.mutter && a.inn && nahBrut(a.c,a.inn.i)) m *= f.mutter; if (f.lauer && G.t-(a.lt ?? -9) > 4) m *= f.lauer; if (f.hinten && a.inn) m *= f.hinten; if (a.wut > G.t) m = Math.max(m,3);
   return m; };
@@ -419,7 +420,7 @@ function tragen(a,k,dt){
   }
   if (N.fit[J.i] || !N.rv[J.i] || !frei(c,J.i)) return weg();   // Plan geändert: das Futter bleibt liegen und wird zurückgetragen
   const r = go(a,zuFeld(c,J.i),k); if (r === null) return weg();
-  if (r){ a.workT = G.t; a.workI = J.i; N.pr[J.i] = (N.pr[J.i] || 0)+dt*stF(a.sp)*(1+qKr(c,'weaver')+qKr(c,'sun',qVoll(c))); if (N.pr[J.i] >= BAU.zeit){ delete N.pr[J.i]; N.fit[J.i] = 1; R.mv++; J.amt = 0; a.load = null; a.job = null; fertig(c,J.i); } }
+  if (r){ a.workT = G.t; a.workI = J.i; N.pr[J.i] = (N.pr[J.i] || 0)+dt*stF(a.sp)*(1+qKr(c,'weaver')+qE(c,'b','t')+qKr(c,'sun',qVoll(c))); if (N.pr[J.i] >= BAU.zeit){ delete N.pr[J.i]; N.fit[J.i] = 1; R.mv++; J.amt = 0; a.load = null; a.job = null; fertig(c,J.i); } }
 }
 const zName = (c,id) => id === LAGER ? 'Futterlager' : id === BRUT ? 'Brutstätte' : SPECIES[c.rev.deck[id-1]].n;
 function fertig(c,i){ const id = c.nest.rv[i], n = zTiles(c,id).length, sp = id <= 10 && c.rev.deck[id-1]; sfx('click',.14); if (sp ? n === NATUR[sp].min : n === 1) toast((sp ? 'Revier fertig: ' : 'Fertig: ')+zName(c,id)+(sp ? '. Tippe es an, um Eier zu bestellen.' : '.'),'good'); }
@@ -455,7 +456,7 @@ function revInside(a,k,dt){
   if (a.load === 'soil'){ if (go(a, flow(c,'ent',[ENT0()]), k)){ a.load = null; N.hug = (N.hug || 0)+1; } return; }
   if (a.task === 'sammeln' || a.task === 'spaehen'){
     if (a.carry){ if (a.zq === undefined) a.zq = R.qf < BAU.qf || !zTiles(c,LAGER).length; const r = go(a, a.zq ? qMap(c) : zuVorrat(c), k); if (r){   // Futter zuerst an die Königin, was übrig ist ins Lager
-        const amt = a.carry*(a.ck === 'leaf' && F.fx.leaf ? F.fx.leaf : 1); if (a.ck === 'aphid') R.honig = (R.honig || 0)+amt; rein(c,amt,a.zq,a.ck); vErnte(a,amt); if (a.zq) R.fed = G.t; a.zq = undefined; c.st.gathered += amt; a.carry = 0; a.ck = null; } return; }
+        const amt = a.carry*(a.ck === 'leaf' && F.fx.leaf ? F.fx.leaf : 1)*(a.ck === 'leaf' || a.ck === 'berry' || a.ck === 'fruit' ? 1+qE(c,'r','m') : 1); if (a.ck === 'aphid') R.honig = (R.honig || 0)+amt; rein(c,amt,a.zq,a.ck); vErnte(a,amt); if (a.zq) R.fed = G.t; a.zq = undefined; c.st.gathered += amt; a.carry = 0; a.ck = null; } return; }
     if (heatOn() && !wetterFest(F) && (a.inn.i !== ENT0() || a.inn.t < 1)) return amble(a,[],k,c);
     if (go(a, flow(c,'ent',[ENT0()]), k) && (!heatOn() || wetterFest(F))) leave(a); return;
   }
@@ -467,7 +468,7 @@ function revInside(a,k,dt){
       const r = go(a, flow(c,'dig',J.s,J.k), k);
       if (r){
         let t = nb4(a.inn.i).find(i => (N.mk[i] === 1 && diggable(N.t[i])) || (N.mk[i] === 2 && N.t[i] === 0)); if (t === undefined){ R.mv++; return; }
-        N.pr[t] = (N.pr[t] || 0)+dt*(F.dig || .9)*stF(a.sp)*(1+qKr(c,'digger')+qKr(c,'sun',qVoll(c))); a.workT = G.t; a.workI = t;
+        N.pr[t] = (N.pr[t] || 0)+dt*(F.dig || .9)*stF(a.sp)*(1+qKr(c,'digger')+qE(c,'k','s')+qKr(c,'sun',qVoll(c))); a.workT = G.t; a.workI = t;
         if (N.pr[t] >= RWORK[N.mk[t] === 2 ? 1 : N.t[t]]){
           if (N.mk[t] === 1){ a.amt = dug(c,t); a.load = 'soil'; }
           else { delete N.pr[t]; N.mk[t] = 0; R.mv++; const busy = c.ants.some(o => o.inn && (o.inn.i === t || o.inn.j === t)) || R.inv.some(o => o.inn.i === t || o.inn.j === t);
@@ -506,12 +507,12 @@ function invNear(c,i,r){ let b = null, bd = r+.5; const m = r > 1 ? flow(c,'see'
 function invHit(c,a,u,dmg,neben){
   if (!neben) zTreffer(c,a,u,dmg); if (u.done || u.gone) return;
   const I = INSECTS[u.k], f = NATUR[a.sp].fx; let arm = I ? bugArm(u.k,u.T) : INV_X[u.k].arm; if (f.crush) arm *= f.crush; if (u.umg > G.t) arm = 0;
-  u.hp -= dmg*REV.ambush*(1-arm)*zuPlus(u);   // im eigenen dunklen Gang sind Ameisen im Vorteil
+  { const v = a.task === 'kampf' ? qE(c,'k','z') : 0; if (v && a.hp < a.maxHp) a.hp = Math.min(a.maxHp,a.hp+dmg*v); } u.hp -= dmg*REV.ambush*(1-arm)*zuPlus(u);   // im eigenen dunklen Gang sind Ameisen im Vorteil
   u.hitT = G.t; if (f.venom){ u.stun = Math.max(u.stun,.8); u.ven = 4; }
   if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); }
 }
 function invDead(c,u,a){
-  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; kSieg(a); zuSieg(c,a,u,!!(u.king || u.boss)); const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = I ? I.chit : 10;
+  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; kSieg(a); zuSieg(c,a,u,!!(u.king || u.boss)); const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = (I ? I.chit : 10)*(1+qE(c,'r','g'));
   if (u.inn && c.nest.t[u.inn.i] === 0) beute(c,u.inn.i,food,ch); else { rein(c,food,0,'carcass'); c.mat.chit += ch; }
   if (u.k === 'spider'){ G.spiderKills++; toast('Die Wolfsspinne ist besiegt!','good'); sfx('thud',.7); }
 }
@@ -524,14 +525,14 @@ function invStep(c,u,dt){
   const thief = I.beh === 'thief' && !u.king, dmg = (u.k === 'spider' ? REV.bossDmg : I.dmg*(1+.14*u.T)*(u.king ? kingOf(G.cfg.story,R).dmg : 1))*TUNE.insDmg, at = c.ants.filter(a => a.inn && !a.dead && tdist(a.inn.i,u.inn.i) <= 1).filter((a,i,l) => kBeissbar(u,a,l));
   const wa = at.filter(a => a.task === 'wache' || a.task === 'kampf'), wall = wa.find(a => !NATUR[a.sp].fx.warn) || wa[0];
   const bite1 = a => { const f = NATUR[a.sp].fx; if (u.done) return; kVon = u; a.hp -= zSchutz(a, dmg*(I.sp ? TUNE_D.dmg*(u.f || 1) : 1)*(f.shield && a.task === 'wache' ? f.shield : 1)); kVon = null; a.hitT = G.t; if (f.thorn){ u.hp -= f.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; if (u.at) u.at.k++; dropBrood(c,a); } };
-  const k = I.spd*REV.crawl/REV.tile*dt*(u.leim > 0 ? .4 : 1);
+  const k = I.spd*REV.crawl/REV.tile*dt*(u.leim > 0 ? .4 : 1)*qeFeind(c,u,dt); if (u.stun > 0) return;
   if (u.cd <= 0 && at.length && !thief){ const t = wall || at[(rnd()*at.length)|0]; if (I.beh === 'spray') at.slice(0,6).forEach(bite1); else bite1(t); u.cd = I.beh === 'spray' ? 2.6 : u.k === 'spider' ? 1 : 1.1; u.hitA = G.t; }
   if (thief){   // Schabe: Futter greifen und wieder hinaus, Wachen versperren ihr den Weg
     if (wall && rnd() < .85) return; const d = u.loot ? flow(c,'ent',[ENT0()]) : qMap(c);
     if (go(u,d,k)){ if (u.loot){ u.gone = true; toast('Eine Schabe entkommt mit '+Math.round(u.loot)+' Futter.','danger'); } else { u.loot = Math.min(c.food,12); nimm(c,u.loot); if (!u.loot) u.loot = .1; } } return;
   }
   if (beisstBrut(c,u,dmg*(u.f || 1))) return;
-  if (u.inn.t >= 1 && !(u.brut && brutWeg(c)) && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ const qd = dmg*(u.f || 1)*REV.qbite; c.hp -= qd; if (u.at) u.at.d += qd; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
+  if (u.inn.t >= 1 && !(u.brut && brutWeg(c)) && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ const qd = dmg*(u.f || 1)*REV.qbite*(1-qE(c,'k','k')); c.hp -= qd; if (u.at) u.at.d += qd; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
   if (wall && u.inn.t >= 1) return;
   if (u.king && gBoss(c,u,dt)) return;
   const Z = kWegZu(c,u), nx = u.inn.t >= 1 ? R.inv.filter(o => o !== u && o.inn.j !== u.inn.i && Z[o.inn.j] === Z[u.inn.i]-1).length : 0;
@@ -558,7 +559,7 @@ function revColony(c,dt){
   for (const b of R.brood){ const N = NATUR[b.sp], T = (6+N.cost*.35)*(N.fx.hatch || 1)*TUNE.hatch;
     const larva = b.t >= .3 && b.t < .7, v = (R.gb && R.gb.fz > (b.home ? qDeep(c)+1 : (b.i/NW)|0) ? 0 : 1)*dt/T*care*(b.home ? .75 : 1)*(g.S.winter && !kk(c).klima ? qDeep(c) >= 9 ? .8 : .4 : 1);
     if (larva){ const eat = broodCost(b.sp)*.5*v/.4; if (c.food < eat){ if (!vTopf(c,b,eat)){ b.hungry = true; continue; } } else nimm(c,eat); } b.hungry = false;   // nur Larven fressen
-    b.t += v*(1+(b.home || qNah(c,b.i) ? qKr(c,'fertile') : 0)); if (b.t >= 1 && !b.car){ b.out = true; revAnt(c,b.sp,b.i).neu = g.t; c.st.born++; } }
+    b.t += v*(1+(b.home || qNah(c,b.i) ? qKr(c,'fertile') : 0)+qE(c,'r','b')*(g.S.winter ? 2 : 1)); if (b.t >= 1 && !b.car){ b.out = true; revAnt(c,b.sp,b.i).neu = g.t; c.st.born++; } }
   R.brood = R.brood.filter(b => !b.out);
   // Angriffe
   for (const u of R.inv) if (u.hp > 0) invStep(c,u,dt);
@@ -613,6 +614,7 @@ const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.
   inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0,u.brut?1:0]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2, a.gast?1:0, r1(a.bauch || 0)])}; };
 function unpackRev(c,s){
   c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],brut:!!u[8],cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],hp:b[4] ?? undefined,flu:!!b[5],car:null})), mv:1, maxDeep:0};
+  c.qe = c.isPlayer ? qeVon(c.qKey) : '';
   const N = c.nest, R = c.rev, u8 = t => Uint8Array.from(t, ch => ch.charCodeAt(0)-48); for (const k of ['rv','a','fit','hug']) delete R[k];
   N.rv = u8(s.rv); N.pr = {}; N.hug = s.hug ?? N.dug; c.fl = c.rvc = c.dj = c.hof = null;
   R.mix = s.mix; R.lv = s.lv || {}; R.ups = s.ups || {}; R.drop = (s.drop || []).map(d => ({i:d[0], f:d[1], ch:d[2], t:G ? G.t : 0, a:null})); R.qf = s.qf ?? c.food;

@@ -7,7 +7,7 @@ function brutWeg(c){ const l = brutOrte(c); return l.length ? flow(c,'brutw',l,l
 function beisstBrut(c,u,dmg){   // true = sie bleibt an der Brut
   if (!u.brut || u.inn.t < 1) return false;
   const l = c.rev.brood.filter(b => brutFrei(b) && (b.i === u.inn.i || (nb4(u.inn.i).includes(b.i) && c.nest.t[b.i] === 0))); if (!l.length) return false;
-  if (u.cd <= 0){ const b = l.reduce((x,y) => (y.hp ?? VO.brutHp) < (x.hp ?? VO.brutHp) ? y : x); u.cd = 1.2; u.hitA = G.t; b.hp = (b.hp ?? VO.brutHp)-dmg; b.hitT = G.t; c.lastHit = G.t;
+  if (u.cd <= 0){ const b = l.reduce((x,y) => (y.hp ?? VO.brutHp) < (x.hp ?? VO.brutHp) ? y : x); u.cd = 1.2; u.hitA = G.t; b.hp = (b.hp ?? VO.brutHp)-dmg*(1-qE(c,'r','o')); b.hitT = G.t; c.lastHit = G.t;
     if (b.hp <= 0){ c.rev.brood.splice(c.rev.brood.indexOf(b),1); c.st.brut = (c.st.brut || 0)+1; kFx(c,u,'text',1.2,'Brut verloren!'); }
     if (G.t-(c.rev.brutW ?? -99) > 10){ c.rev.brutW = G.t; toast('Feinde fressen deine Brut!','danger'); alarm('nest'); } }
   return true;

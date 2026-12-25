@@ -5,7 +5,7 @@
 // Vor dem Start für viele Spieler: eigenen Dienst eintragen. Die Adressen hier sind öffentliche Testdienste ohne Garantie.
 const NETZ = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], NETZ_T = 'k7q2vx/4/';
 const TUNE_D = {gap:.3, dmg:1.3, hp:1.2};   // gleich starker Angriff: abgewehrt, kostet aber rund ein Drittel der Verteidigung
-const DUEL_V = 7, DUEL_MARSCH = 20, DUEL_ENG = 900;
+const DUEL_V = 8, DUEL_MARSCH = 20, DUEL_ENG = 900;
 const DUEL_L = {n:'Duell', ants:{lasius:3}, aphids:1, biome:'meadow', goals:[{k:'duel',v:1}], waves:[{t:260,k:'earwig',n:3,T:0},{t:480,k:'locust',n:8,T:0}], story:''};
 for (const sp in NATUR) INV_X['a_'+sp] = {n:SPECIES[sp].n, pl:SPECIES[sp].n, sp, spd:NATUR[sp].spd, dmg:Math.max(1,NATUR[sp].dmg), arm:0, beh:'ant', food:4, chit:.5};
 const DU = {n:5, net:null, phase:'start', me:null, peer:null, seen:0, t0:0, play:false, room:undefined, code:'', err:'', inc:[], att:{}, last:0, spy:null, pick:{}, lost:false, welt:false, auto:0};
@@ -19,7 +19,7 @@ const duelName = () => (settings.duelName || '').trim().slice(0,14) || 'Königin
 const rid = () => Math.random().toString(36).slice(2,10).padEnd(8,'0');
 const zuMit = d => d.filter(isG).map(k => SPECIES[k].zu), zuBes = k => isK(k) || zuMut(k) >= 0, zuVollD = (d,n) => d.filter(zuBes).length >= ZU.deck[n > 5 ? 10 : 5];   // Baupläne reisen mit, höchstens 2 von 5 oder 4 von 10 gekreuzt oder mutiert
 let zuFremd = 0;
-const freshMe = host => ({v:DUEL_V, n:DU.n, k:rid(), name:duelName(), host:host?1:0, kq:cards.queen, qs:1, seed:host ? (Math.random()*1e9)|0 : 0, r:1, ready:0, rang:cards.rang, deck:duelDeck(), zu:zuMit(duelDeck()), lv:duelDeck().map(cardLv), hp:100, pop:0, t:0, out:[], res:[], over:null});
+const freshMe = host => ({v:DUEL_V, n:DU.n, k:rid(), name:duelName(), host:host?1:0, kq:cards.queen, qe:qeVon(cards.queen), qs:1, seed:host ? (Math.random()*1e9)|0 : 0, r:1, ready:0, rang:cards.rang, deck:duelDeck(), zu:zuMit(duelDeck()), lv:duelDeck().map(cardLv), hp:100, pop:0, t:0, out:[], res:[], over:null});
 const warF = sp => stF(sp);   // Stärke der eigenen Kriegerinnen, reist mit dem Angriff mit
 
 // ---------- Leitung ----------
@@ -29,7 +29,7 @@ function cleanPeer(s){   // Fremde Daten: nur erwartete Felder und Grenzen durch
   if (!s || typeof s !== 'object') return null; const arr = x => Array.isArray(x) ? x.slice(-6) : [];
   if (Array.isArray(s.zu)) for (const g0 of s.zu.slice(0,10)){ const g = zuPruef(g0); if (g && !Object.hasOwn(NATUR,zuId(g)) && zuFremd < 300){ zuFremd++; zuMeld(g); } }
   const n = s.n === 10 ? 10 : 5, L = Array.isArray(s.lv) ? s.lv : [], D = (Array.isArray(s.deck) ? s.deck.slice(0,n) : []).map((k,i) => [k, num(L[i],1,5)|0]).filter(([k],i,l) => typeof k === 'string' && Object.hasOwn(NATUR,k) && l.findIndex(q => q[0] === k) === i).filter(([k],i,l) => !zuBes(k) || l.slice(0,i).filter(q => zuBes(q[0])).length < ZU.deck[n]);
-  return {v:num(s.v,0,99), n, name:cleanName(s.name), kq:Object.hasOwn(RQ,String(s.kq)) ? s.kq : 'fertile', qs:num(s.qs,1,5)|0, host:s.host ? 1 : 0, seed:num(s.seed,0,1e9)|0, r:num(s.r,1,999)|0, ready:s.ready ? 1 : 0, rang:num(s.rang,1,12)|0,
+  return {v:num(s.v,0,99), n, name:cleanName(s.name), kq:Object.hasOwn(RQ,String(s.kq)) ? s.kq : 'fertile', qe:qeSauber(s.qe), qs:num(s.qs,1,5)|0, host:s.host ? 1 : 0, seed:num(s.seed,0,1e9)|0, r:num(s.r,1,999)|0, ready:s.ready ? 1 : 0, rang:num(s.rang,1,12)|0,
     deck:D.map(q => q[0]), lv:D.map(q => q[1]), hp:num(s.hp,0,100), pop:num(s.pop,0,999)|0, t:num(s.t,0,1e5),
     out:arr(s.out).map(o => ({id:num(o && o.id,0,1e5)|0, r:num(o && o.r,0,999)|0, l:(o && Array.isArray(o.l) ? o.l.slice(0,n) : []).map(e => Array.isArray(e) ? [String(e[0]), num(e[1],0,80)|0, num(e[2],.1,1), num(e[3],1,2.4)] : ['',0,1,1]).filter((e,i,l) => Object.hasOwn(NATUR,e[0]) && e[1] > 0 && duelCan(e[0]) && l.findIndex(q => q[0] === e[0]) === i)})),
     res:arr(s.res).map(o => ({id:num(o && o.id,0,1e5)|0, r:num(o && o.r,0,999)|0, k:num(o && o.k,0,999)|0, d:num(o && o.d,0,100)|0, n:String(o && o.n || '').slice(0,200), q:arr(o && o.q).map(v => num(v,0,40)|0)})),
@@ -204,16 +204,16 @@ function duelEnd(how){   // how: win, lose, weg
 // ---------- Anzeige ----------
 const duelInfo = () => { const p = DU.peer, w = DU.inc.find(w => !w.in); return `<span>${esc(p ? p.name : '')}: Königin <b>${p ? p.hp : 0} %</b> · ${p ? p.pop : 0} Ameisen</span>${DU.lost ? '<span class="a">Verbindung unterbrochen</span>' : ''}${w ? `<span class="a">Angriff in ${Math.max(0,Math.ceil(w.at-G.t))} s</span>` : ''}`; };
 const kcs = (l,lv) => `<div class="slots ${l.length > 5 ? 'zehn' : ''}">${l.map((k,i) => `<span class="kc r${NATUR[k].r}" style="--rc:${RAR[NATUR[k].r].c}"><img src="${antPic(k)}" alt="${l.length > 5 ? SPECIES[k].n : ''}"><b>${spName(k)}</b><small>Stufe ${lv[i]}</small></span>`).join('')}</div>`;
-function hugBild(cv,q,st){   // Hügel und Königin des Gegners
+function hugBild(cv,q,st,e){   // Hügel und Königin des Gegners
   const x = cv.getContext('2d'), H = H7(), W = cv.width, h = cv.height, k = h/(NB*2.7), b = hugArt(q); if (!H) return; const g = x.createLinearGradient(0,0,0,h); H.HIMMEL[b].forEach((c,i) => g.addColorStop(i,c)); x.fillStyle = g; x.fillRect(0,0,W,h); x.fillStyle = '#5e3a22'; x.fillRect(0,h*.88,W,h);
-  x.save(); x.translate(W*.36-((NW>>1)+.5)*NB*k,h*.9); x.scale(k,k); x.lineCap = x.lineJoin = 'round'; try { H.seite[b](x,{i:0},40); } catch(e){} x.restore(); const B = koenBild(q,st,360), w = 170; x.drawImage(B,W-w-2,h-w*B.height/B.width+4,w,w*B.height/B.width);
+  x.save(); x.translate(W*.36-((NW>>1)+.5)*NB*k,h*.9); x.scale(k,k); x.lineCap = x.lineJoin = 'round'; try { H.seite[b](x,{i:0},40); } catch(e){} x.restore(); const B = koenBild(q,st,360,e), w = 170; x.drawImage(B,W-w-2,h-w*B.height/B.width+4,w,w*B.height/B.width);
 }
 function renderSend(){
   const c = G.colonies[0], sum = Object.values(DU.pick).reduce((s,v) => s+v,0), f = c.rev.deck.filter(duelCan);
   $('dsBody').innerHTML = `<div class="spyb"><canvas id="spyH" width="416" height="150"></canvas><p class="spyq"><b>${QUEENS[DU.peer.kq].n}</b> ${QST[DU.peer.qs-1]}</p><canvas id="spy" width="${NW*8}" height="${NH*8}"></canvas><p>${DU.spy ? 'Nest von '+esc(DU.peer.name)+' beim letzten Angriff' : 'Nach deinem ersten Angriff siehst du hier das gegnerische Nest.'}</p></div>
     <div class="sendl">${f.length ? f.map(sp => { const n = rvPop(c,sp), k = DU.pick[sp] = Math.min(DU.pick[sp] || 0, n); return `<div class="srow"><img src="${antPic(sp)}" alt=""><p><b>${SPECIES[sp].n}</b><small>${n} im Volk</small></p><button data-ds="-5" data-sp="${sp}" ${k ? '' : 'disabled'}>−5</button><b class="cnt">${k}</b><button data-ds="5" data-sp="${sp}" ${k < n ? '' : 'disabled'}>+5</button></div>`; }).join('') : '<p>In deinem Deck ist keine Art, die kämpft.</p>'}
     <p class="hinw">Wer losläuft, kommt nicht zurück und fehlt in deiner Verteidigung.</p><button class="go" data-ds="go" ${sum ? '' : 'disabled'}>${sum ? sum+' losschicken' : 'Losschicken'}</button><button class="go ghost" data-ds="quit">${DU.quit ? 'Wirklich aufgeben?' : 'Duell aufgeben'}</button></div>`;
-  hugBild($('spyH'),DU.peer.kq,DU.peer.qs); const x = $('spy').getContext('2d'); x.fillStyle = '#4a3322'; x.fillRect(0,0,NW*8,NH*8);
+  hugBild($('spyH'),DU.peer.kq,DU.peer.qs,DU.peer.qe); const x = $('spy').getContext('2d'); x.fillStyle = '#4a3322'; x.fillRect(0,0,NW*8,NH*8);
   if (DU.spy) try { const b = atob(DU.spy.n); x.fillStyle = '#d8b98a'; x.fill(fieldPath((X,Y) => Y < 0 ? X === NW>>1 : inNest(X,Y) && !!(b.charCodeAt(nIdx(X,Y)>>3)>>(nIdx(X,Y)&7)&1), 8)); x.fillStyle = '#ffcf4a'; x.beginPath(); x.arc((DU.spy.q[0]+1)*8,(DU.spy.q[1]+1)*8,9,0,6.283); x.fill(); } catch(e){}
 }
 function openSend(){ DU.quit = false; openModal('dsheet'); renderSend(); }
