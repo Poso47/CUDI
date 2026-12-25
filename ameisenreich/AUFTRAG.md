@@ -335,3 +335,4 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Spielstart mit Königin allein einbauen (`alleinStart`, `alleinSchritt` in `04f-revier.js`, Test `tools/start-test.mjs`)
 - [x] (Fassung 30) Film umbauen (Ja 26.12.): 8 Bilder aus `film_ende.jpg`, die Schlacht episch und detailliert, Gliedmaßen fallen ab; Bernsteinlarve in der Geschichte erst später finden lassen
 - [ ] Film als echtes Blender-Video: Figuren mit Gelenken, flüssige Bewegung, echte Kamera. Zuerst der Zweikampf als Probe, nach dem Ja der ganze Film.
+  - Werkzeug: `tools/natur3d/gelenk.py` (Figuren an den Gelenken zerlegt, Füße setzen selbst nach, Knie, Kopf, Kiefer, Fühler, Hinterleib und Umhang schwingen nach), `tools/natur3d/filmduell.py` (Szene, Regie, Kamera, Teilchen, Hieb). Aufruf: `filmduell.py <Ordner> von=0 schritt=3 breite=960 proben=10 kerne=1`, dreimal nebeneinander mit von=0,1,2. Gemessen: rund 8 s je Bild, ganzer Film (79 s) rund 4 Stunden.

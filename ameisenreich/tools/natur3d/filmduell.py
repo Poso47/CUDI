@@ -64,9 +64,9 @@ gt=set()
 for i in range(NSIM):
     t=i*DT; XK,XN=LK.schritt(t,DT),LN.schritt(t,DT)
     if t>=SCHNITT and 'S0r' not in gt:
-        gt.add('S0r'); b=KA['bein']['0r']; h=XK['T0r']@b['h'].lerp(b['g'],.42); trennen(t,XK,None,['T0r','S0r','F0r'],b['g'],(-1.4,-1.35,4.3),(.35,1,.25),9.5); STUMPF=b; funken(t,h,46,(-.6,-.8,1.6),'glut',3.4,(.35,.9),(.007,.02)); funken(t,h,34,(-.4,-.6,1.4),'saft',2.6,(.7,1.3),(.010,.030))
+        gt.add('S0r'); b=KA['bein']['0r']; h=XK['T0r']@b['h'].lerp(b['g'],.42); trennen(t,XK,None,['T0r','S0r','F0r'],b['g'],(.35,-3.1,2.5),(.25,1,.35),7.5); STUMPF=b; funken(t,h,46,(-.6,-.8,1.6),'glut',3.4,(.35,.9),(.007,.02)); funken(t,h,34,(-.4,-.6,1.4),'saft',2.6,(.7,1.3),(.010,.030))
     if t>=FUEHL and 'A2r' not in gt:
-        gt.add('A2r'); f=KA['fu']['r']; trennen(t,XK,None,['A2r','A3r'],f[1],(-1.9,-.9,2.9),(.2,.6,1),-8); funken(t,XK['A1r']@f[1],26,(-.8,-.3,1.4),'glut',1.9)
+        gt.add('A2r'); f=KA['fu']['r']; trennen(t,XK,None,['A2r','A3r'],f[1],(.5,-1.7,2.5),(.2,1,.5),-7); funken(t,XK['A1r']@f[1],26,(-.8,-.3,1.4),'glut',1.9)
     if 'S0r' in gt and i%5==0 and t<7.2: b=STUMPF; funken(t,LK_M@b['h'].lerp(b['g'],.36) if (LK_M:=XK['B']) else 0,2 if t<5.4 else 1,(0,-.2,.2),'saft',.5,(.5,.9),(.014,.032))
     for a,b_ in((3.10,60),(3.45,18),(3.72,22),(4.05,20)):
         if t>=a and a not in gt: gt.add(a); p=(XK['Kr']@V((1.76,-.3,.7))+XN['S0l']@NY['bein']['0l']['f'])*.5; funken(t,p,b_,(0,-.8,1.2),'funke',3.4 if b_>50 else 2.4,(.25,.6),(.008,.02))
@@ -81,6 +81,14 @@ def lage(t):
     q=max(0,min(NSIM-2,t/DT)); i=int(q); return i,q-i
 def misch(A,B,f):
     a,b=A.decompose(),B.decompose(); return a[0].lerp(b[0],f),a[1].slerp(b[1],f)
+# Klingenhieb: helle Sichel auf dem echten Weg der Klinge
+HIEB=[]
+for k_,a,b_ in(('0l',4.50,4.66),('0r',4.71,4.88)):
+    m=glueh(stoff('hieb',.5,0,bump=0,fleck=0),'#a8d8ff',5); n=Netz(m); bb=NY['bein'][k_]; q=[]; M_=60
+    for i in range(M_+1):
+        L_=LAGER[int((a+(b_-a)*i/M_)/DT)][1]['S'+k_]; u=i/M_; sp=L_@bb['f']; q.append((_pt(n,sp,(1,1,1)),_pt(n,sp.lerp(L_@bb['g'],.004+.105*S(min(1,u*1.02)*math.pi)**1.3),(1,1,1))))
+    for i in range(M_): n.f.append((q[i][0],q[i+1][0],q[i+1][1],q[i][1]))
+    o_=_fe(n,'hieb'); o_.visible_shadow=False; HIEB.append((o_,m,b_))
 # Stumpf am Körper, erst nach dem Schnitt sichtbar
 FIGT=[]
 def sonder(name,m,bau):
@@ -151,6 +159,7 @@ def leuchte(art,p,ziel,st,c,g,w=None):
     return q
 leuchte('SUN',(-6,-7,8),(0,0,0),4.5,(1,.84,.64),.07); leuchte('SUN',(5,9,5),(0,0,1),3.0,(1,.42,.16),.12); leuchte('SUN',(7,-5,3),(0,0,1),.55,(.5,.6,1),.5)
 FL=[leuchte('POINT',(-6,3.6,1.4),None,420,'#ff7a2a',.5),leuchte('POINT',(5,3.9,1.5),None,480,'#ff7a2a',.5)]
+BL=leuchte('POINT',(.4,-1.5,2.0),None,0,'#ffe2b0',.3)
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t_=w.node_tree; bg=t_.nodes['Background']; tc=t_.nodes.new('ShaderNodeTexCoord'); se=t_.nodes.new('ShaderNodeSeparateXYZ'); ra=t_.nodes.new('ShaderNodeValToRGB'); t_.links.new(tc.outputs['Generated'],se.inputs[0]); t_.links.new(se.outputs[2],ra.inputs[0]); t_.links.new(ra.outputs[0],bg.inputs[0]); E=ra.color_ramp.elements; E[0].position=0; E[0].color=(*hx('#e8682a'),1); E[1].position=.75; E[1].color=(*hx('#140c22'),1); q=E.new(.16); q.color=(*hx('#a8341c'),1); q=E.new(.38); q.color=(*hx('#3c1626'),1); bg.inputs[1].default_value=.62
 # ---------- Teilchen: Vorrat an Körpern
 FARB=dict(funke=('#ffd890',26),glut=('#ff8a2a',14),saft=('#ff5a12',3.2),erde=('#2a1a14',0),asche=('#ff9a4a',9)); VOR={}
@@ -176,7 +185,7 @@ def handlung(e,s): return bahn(e['t'],s)
 FR=[]; z0=0
 for ei,e in enumerate(EIN):
     n=int(round(e['d']*FPS)); [FR.append((ei,i/FPS,z0+i+5)) for i in range(n)]; z0+=n+10
-VON,BIS,SCH=int(OPT.get('von',0)),min(len(FR),int(OPT.get('bis',9999))),int(OPT.get('schritt',1)); LISTE=list(range(VON,BIS,SCH))
+VON,BIS,SCH=int(OPT.get('von',0)),min(len(FR),int(OPT.get('bis',9999))),int(OPT.get('schritt',1)); LISTE=[int(v) for v in OPT['bilder'].split(',')] if 'bilder' in OPT else list(range(VON,BIS,SCH))
 KN=[('K',k,b) for k,b in KA['kn'].items()]+[('N',k,b) for k,b in NY['kn'].items()]+[(i+2,k,b) for i,(F,_) in enumerate(HEER) for k,b in F['kn'].items()]; spur={}
 def merk(b,f,p,q,g=None):
     s=spur.setdefault(b,[[],[],[],[]]); 
@@ -204,7 +213,7 @@ r=sc.render; r.engine='CYCLES'; BR=int(OPT.get('breite',960)); r.resolution_x=BR
 cy=sc.cycles; cy.samples=int(OPT.get('proben',12)); cy.use_adaptive_sampling=True; cy.adaptive_threshold=.06; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.max_bounces=3; cy.diffuse_bounces=1; cy.glossy_bounces=2; cy.transparent_max_bounces=14; cy.transmission_bounces=1; cy.sample_clamp_indirect=3; cy.sample_clamp_direct=12; cy.caustics_reflective=cy.caustics_refractive=False
 sc.view_settings.view_transform='Standard'; sc.view_settings.look='Medium High Contrast'
 for i in LISTE:
-    ei,s,f=FR[i]; e=EIN[ei]; t=handlung(e,s); ziel=os.path.join(AUS,'%04d.png'%i)
+    ei,s,f=FR[i]; e=EIN[ei]; t=handlung(e,s); t=max(0,t); ziel=os.path.join(AUS,'%04d.png'%i)
     if os.path.exists(ziel): continue
     t1=time.time(); j,u=lage(t); sc.frame_set(f)
     for q,F in((0,KA),(1,NY)): tuch_setzen(F,LAGER[j][q]['tuch']*(1-u)+LAGER[j+1][q]['tuch']*u,t,LAGER[j][q]['B'].inverted()@LAGER[j][q]['H'])
@@ -212,4 +221,6 @@ for i in LISTE:
     for q in(stu,stg): q.hide_render=t<SCHNITT
     for q,mp,no,vx,vy,vw,sd in KARTEN: mp.inputs['Location'].default_value=(sd+vx*t*3,vy*t,sd); no.inputs['W'].default_value=sd+vw*t
     for n_,l in enumerate(FL): l.data.energy=(430+90*S(t*13+n_*2)+70*S(t*23+n_))
+    BL.data.energy=sum(e_*math.exp(-(t-z)*17) for z,e_ in((3.10,900),(3.45,260),(3.72,300),(4.05,260),(SCHNITT-.02,900),(FUEHL,350)) if t>=z)
+    for o_,m,z in HIEB: x_=max(0,1-(t-z+.04)/.16) if t>=z-.04 else 0; o_.hide_render=x_<=0; m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=5*x_; m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=min(1,x_*1.2)
     r.filepath=ziel; bpy.ops.render.render(write_still=True); print('BILD',i,round(t,2),round(time.time()-t1,1),flush=True)
