@@ -228,3 +228,4 @@ Tempo von Laufen, Graben und Bauen deutlich senken, ohne die Schwierigkeit zu ä
 ## 25.12. Schatzkammer, Lehmwiegen, acht Fähigkeiten, Feinde an der Brut (gebaut)
 **Auftrag:** Bestätigte Skizzen einbauen, Feinde greifen auch die Brut an. Danach Skizzen: Hügel je Biom, sieben deutlich verschiedene Königinnen mit Fähigkeiten nach Seltenheit, drei hochwertige Lobbybilder nach demselben Grundsatz.
 **Stand:** Gebaut und getestet, Spiel aktualisiert (v15). Skizzen liegen in `vorlagen/huegel`, `vorlagen/koenigin_neu`, `vorlagen/lobby_drei`, Ja steht aus.
+**Stand:** Lobby 1 bestätigt. Königinnen als echte Ameisen, nur unterstützende Fähigkeiten, Hügel je Königin gezeichnet. Nach dem Ja alle drei zusammen einbauen.

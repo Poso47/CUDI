@@ -95,7 +95,7 @@ Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einf
 
 ### Nestansicht ✔ (Vorlage: `vorlagen/nest_1.jpg` und `nest_2.jpg`, Skizze 1 und 3 kombiniert)
 - Querschnitt mit Tiefe: heller Himmel, dichtes Gras, Erdhügel als Eingang, darunter das ganze Nest in Erde.
-- **Ein- und Ausgang neu ✔ (25.12.):** Der Gang mündet offen in den Hügel, nie ein Deckel darauf. Innen und von oben dasselbe Bild. **Er ist immer ein Hügel und passt sich draußen immer dem Biom an ✔**, kreativ, je Biom ein eigener. Skizzen in `vorlagen/huegel/`, Ja steht aus ○.
+- **Ein- und Ausgang neu ✔ (25.12.):** Der Gang mündet offen in den Hügel, nie ein Deckel darauf. Innen und von oben dasselbe Bild. **Er ist immer ein Hügel und richtet sich nach der gewählten Königin ✔**, nicht nach dem Biom des Levels: Jede Königin bringt Hügel, Himmel über dem Nest und ein Stück ihres Bioms rund um den Hügel mit. Zuordnung ○: Mutter Blütenhügel (Wiese), Sammler Mosaikkrater (Wüste), Krieger Glutkegel (Vulkan), Panzer Nadelburg (Wald), Duft Blätterturm (Dschungel), Frost Eisburg (Schnee), Schatten Kristallkuppel (Pilzhöhle). Skizzen in `vorlagen/huegel/`, Ja steht aus ○.
 - Ein zusammenhängender Umriss mit runden Ecken, dunkle Rückwand oben, heller Boden mit Kante. Im Raster gebaut, aber nie blockig gezeichnet.
 - Das Raster erscheint nur, solange die Schaufel oder der Hammer an ist. Markierte Blöcke sind gelb.
 - Bedienung nach **Aufteilung A** ✔: Knöpfe links und rechts bei den Daumen, Mitte frei, nur die gerade nötigen Werkzeuge, aktiv ist gelb.
@@ -150,7 +150,7 @@ Welche Wand und welche Pflanzen zu welcher Art gehören, steht in Abschnitt 4.
 Vollwertige Karten wie alle anderen. Immer draußen auf Patrouille, bei einem Angriff verteidigen sie das Nest. Kein Revier. Seltenheit 2 gewöhnlich, 1 selten, 1 episch, 1 legendär. Arten, Fähigkeiten und Obergrenzen sind bestätigt und eingebaut ✔ (24.12.): Rasenameise sperrt mit Schwestern den Weg (6), Herzgasterameise treibt zurück (6), Matabele-Ameise pflegt Verletzte (4), Explodierende Ameise klebt fest (3), Riesenameise hält den Stärksten (1).
 
 ### 7 Königinnen ✔
-**Neu ab 25.12.:** deutlich verschiedene Gestalten ✔, wachsen jede Runde neu mit dem Nest ✔, je eine eigene wichtige Fähigkeit, je seltener desto stärker ✔. Skizzen `vorlagen/koenigin_neu` (Quelle `tools/entwurf-lobby/koenigin7.js`), Ja steht aus ○. **Königinnen haben passive Fähigkeiten ✔ (25.12.):** Sie wirken immer von allein, nie durch Antippen. Vorschlag ○: Mutter *Zwillinge* (jedes vierte Ei doppelt) und Sammler *Süße Spur* (reichster Futterplatz sichtbar, Fuhren von dort ×1,5) gewöhnlich, Krieger *Leibgarde* (Kämpferinnen stärker, je näher bei ihr) und Panzer *Schildmutter* (Brut in ihrer Kammer sicher, Stacheln) selten, Duft *Betörung* (jeder fünfte Eindringling läuft über, keine Bosse) und Frost *Ewiger Winter* (Feinde werden zur Tiefe hin langsamer) episch, Schatten *Zweites Leben* (Gefallene kämpfen 10 s weiter, Königin kehrt einmal zurück) legendär. Schatten zuletzt mit Level 12, Frost dafür mit Level 10 ○. Diese Fähigkeiten ersetzen die bisherigen Werte ○.
+**Neu ab 25.12.:** deutlich verschiedene Gestalten ✔, wachsen jede Runde neu mit dem Nest ✔, je eine eigene wichtige Fähigkeit, je seltener desto stärker ✔. Skizzen `vorlagen/koenigin_neu` (Quelle `tools/entwurf-lobby/koenigin8.js`), **müssen klar Ameisen sein ✔** (die erste Fassung war es nicht): sechs Beine an der Brust, geknickte Fühler, Kiefer, Schuppe, Hinterleib aus Platten, keine Arme, kein Menschengesicht. Neue Bilder, Ja steht aus ○. **Königinnen haben passive Fähigkeiten ✔ (25.12.):** Sie wirken immer von allein, nie durch Antippen. **Nur unterstützend für die Ameisen, nicht zu stark ✔ (25.12.):** Die Königin kämpft nicht selbst und schenkt nichts, sie hilft ihrem Volk ein wenig. Abgelehnt, weil zu stark: Zwillinge, Überlaufen, Einfrieren, zweites Leben. Neuer Vorschlag ○, Werte von Königinnenstufe 1 bis 5: Mutter *Fürsorge* (Brut in ihrer Nähe 10 bis 20 % schneller), Sammler *Süße Spur* (reichster Futterplatz wird schneller gefunden, Duftspur hält 20 bis 40 % länger), Krieger *Mut* (Kämpferinnen nahe bei ihr 5 bis 15 % mehr Schaden), Panzer *Harte Schale* (erster Treffer frisch Geschlüpfter 20 bis 50 % schwächer), Duft *Alarmduft* (Kämpferinnen 10 bis 25 % schneller am Einsatzort), Frost *Winterruhe* (Verletzte im Nest erholen sich, 1 bis 3 % je Sekunde), Schatten *Nachtmantel* (Feinde sehen Ameisen draußen 15 bis 35 % weniger weit). Ersetzt die bisherigen Werte ○. Freischaltung nach Seltenheit ○: Mutter 0, Sammler 3, Panzer 5, Krieger 6, Duft 8, Frost 10, Schatten 12.
 Bisherige Werte: Mehr Brut (von Anfang an) · hält mehr aus (Level 3) · sammelt besser (5) · kämpft stärker (6) · stärkerer Duft (8) · schwer zu treffen (10) · gut im Winter (12).
 
 ### Gegner und zähmbare Insekten ✔
@@ -408,7 +408,7 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 Nichts davon ist festgelegt. Vor der Verwendung fragen.
 - Welche Tiere die Harzstellen bewachen. Sechs Möglichkeiten stehen in `abWaechter` (`L6_Waechter`), Vorschlag: gemischt, am Anfang leicht, später stärker.
 - Fünf Spielmodi: zu zweit oder zu dritt, welcher zuerst, ab welchem Level.
-- Neue Lobby und Menüs: von den elf Skizzen in `vorlagen/lobby/` ist **nur Bild 3 bestätigt ✔** (das Nest ist das Menü). Die zweite Runde in `vorlagen/lobby_neu/` stimmt im Grundsatz, sieht aber **hingeklatscht** aus: besser ausarbeiten, drei neue Skizzen auf demselben Grundsatz (25.12.), `vorlagen/lobby_drei/`, Ja steht aus ○.
+- Neue Lobby und Menüs: von den elf Skizzen in `vorlagen/lobby/` ist **nur Bild 3 bestätigt ✔** (das Nest ist das Menü). Die zweite Runde in `vorlagen/lobby_neu/` stimmt im Grundsatz, sieht aber **hingeklatscht** aus: besser ausarbeiten, drei neue Skizzen auf demselben Grundsatz (25.12.), `vorlagen/lobby_drei/`, Ja steht aus ○. **Entschieden ✔ (25.12.): Lobby 1 „Goldener Abend“** (`vorlagen/lobby_drei/1_Goldener_Abend.jpg`). In der Mitte steht die gewählte Königin, Hügel und Himmel wechseln mit ihr ○ (`vorlagen/lobby_koenigin/`).
 - Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
 - Im fremden Nest müssen auch Bienen laufen statt fliegen.
 - Zweites Volk im selben Konto, Nektar gemeinsam.
@@ -441,7 +441,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Schatzkammer, im Spiel seit 25.12. ✔:** Schaufenster, Edelwaben, Wunschkarten, Nektar und Öffnen in drei Schritten nach `vorlagen/laden`. Alles für Euro steht als „Noch nicht kaufbar“ da, es gibt kein Bezahlsystem.
 
-**Noch nicht im Spiel:** Level 32 bis 50, Zucht, Kreuzung, Mutationen, Erbgut, neue Lobby, neue Königin, Hügel je Biom, fünf weitere Modi, Bienen, Spinnen.
+**Noch nicht im Spiel:** Level 32 bis 50, Zucht, Kreuzung, Mutationen, Erbgut, neue Lobby, neue Königin, Hügel je Königin, fünf weitere Modi, Bienen, Spinnen.
 | Wann | Entscheidung | Gilt seitdem |
 |---|---|---|
 | 23.12. | Skizze 1 und 3 fürs Nest | `vorlagen/nest_1.jpg`, `nest_2.jpg` |
@@ -465,6 +465,8 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. | 50 Fähigkeiten bestätigt. Von der Lobby nur Bild 3. Königin neu und wächst mit dem Nest. Laden komplett neu, edel, darf stärker machen. Insektenbuch mit wenig Nektar | Karten, Laden, Königin |
 | 25.12. | Lehmwiegen, Hügel je Biom, Königin wächst je Runde neu und mit eigenen Fähigkeiten, Schatzkammer bestätigt, Lobby hochwertiger, acht Ameisen-Fähigkeiten. **Regel: immer gleich die beste Lösung geben** | Nest, Königin, Laden, Lobby, Arbeitsweise |
 | 25.12. | Feinde greifen auch die Brut an | Ablauf, Brut |
+| 25.12. | **Lobby 1 „Goldener Abend“ ✔.** Königinnen sehen noch nicht nach Ameise aus, neu zeichnen. Fähigkeiten verbessern. **Der Hügel richtet sich nach der Königin, nicht mehr nach dem Biom des Levels ✔**, jede bringt ihr passendes Biom mit | Lobby, Königin, Nest |
+| 25.12. | **Königinnen-Fähigkeiten nur unterstützend, die ersten waren zu stark ✔** | Königin |
 | 25.12. | Königinnen: nur passive Fähigkeiten, `vorlagen/koenigin_neu/2_Faehigkeiten.jpg` neu | Königin |
 | 25.12. | Skizzen gezeigt, Ja steht aus ○: sieben Hügel `vorlagen/huegel`, sieben Königinnen `vorlagen/koenigin_neu`, drei Lobbys `vorlagen/lobby_drei` | Nest, Königin, Lobby |
 | 25.12. | Alles langsamer, Kamera folgt dem Nest, Funde versteckt, Texte gehen weg, Brutstätte und Eingang neu | Tempo, Bedienung, Nest |
