@@ -243,3 +243,6 @@ Geschichte spannender machen, einen Vorfilm wie im Cartoon entwerfen, danach die
 
 ## Auftrag 25.12.: Längerer Film, Wahl vor der Larve, Königinnen als Mittelding
 Film flüssiger (60 Bilder je Sekunde, echte Lauf- und Flugbewegung) und länger, Teamwahl vor den Larvenfund ziehen, danach die Flucht der gewählten Königin zeigen, die ins Tutorial führt. Königinnen neu als Mittelding aus Bösewicht und Heldin. Nur Vorschau. Quelle `tools/geschichte/` (`mitte.js`, `film.js`, `video.mjs`, `bogen.mjs`).
+
+## Auftrag 25.12. abends: Einbauen und offene Punkte abarbeiten
+1. Grafik der Dinge auf 3D-Niveau heben (Form, Material, Schatten), Königinnen und Film im selben Stil. 2. Film 1, Teamwahl, Film 2 ins Spiel, führt ins Tutorial. 3. Debug-Werkzeug, mit dem Fehler schnell zu finden sind. 4. Offenes der Reihe nach: EXP und Sterne, Geschichte Level 1–31, Level 32–50, Zucht/Mutation/Kreuzung/Erbstücke, fünf Modi. Nach jeder Etappe testen, Leitfaden nachführen, sichern, Spiel aktualisieren.
