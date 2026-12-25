@@ -237,7 +237,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && rpan && !m
 function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'none'}; rpan = null; begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; camStart(); hoverT = null; revHud(); }
 function revEnd(won){
   const i = G.opts.level, L = STORY[i], first = won && i >= cards.won, got = [], K = KAP[kapOf(i)], vl0 = cards.vl, lv0 = {}; for (const k in cards.c) lv0[k] = cardLv(k);
-  let nk = 0; if (won){ dayRoll(); misAdd('win',1); saveNek(); }
+  let nk = 0; { dayRoll(); misLevel(G.colonies[0]); if (won){ misAdd('win',1); if (sterneVon().every(Boolean)) misAdd('stern',1); } saveNek(); }
   if (first){ nk = L.rang > cards.rang ? RANG_N : 0; if (nk) nektar(nk, 'Rang '+L.rang+' erreicht'); cards.won = i+1; try { navigator.storage.persist().catch(() => {}); } catch(e){} if (L.rang) cards.rang = Math.max(cards.rang,L.rang); if (L.gibt) got.push(giveCard(L.gibt)); if (L.wabe) for (let k=0;k<3;k++) got.push(giveCard(rollCard())); if (cards.deck.length < rvn()) for (const g of got) if (cards.deck.length < rvn() && !cards.deck.includes(g.k)) cards.deck.push(g.k); saveCards(); }
   const E = expEnde(won,first), nq = Object.keys(RQ).filter(k => RQ[k].ab > vl0 && RQ[k].ab <= cards.vl && !cards.kq.includes(k));
   if (G.zz) for (const k of G.zz.neu) got.push(k); if (won) got.push(...zLarvenLevel());

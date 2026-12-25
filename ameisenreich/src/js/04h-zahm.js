@@ -102,7 +102,7 @@ function zJagd(b,dt){
   b.ph += 9*dt; bugMove(b,36*dt);
 }
 function zFertig(b){
-  const Z = zz(), sp = b.z.sp, g = giveCard(sp); saveCards(); Z.neu.push(g); Z.n++; b.hp = -1; b.z.ph = 4; zFahne(b,false); fxDust(b.x,b.y,10,20); fxRing(b.x,b.y,'#8fe07a'); sfx('thud',.7);
+  const Z = zz(), sp = b.z.sp, g = giveCard(sp); saveCards(); Z.neu.push(g); Z.n++; dayRoll(); misAdd('zahm',1); saveNek(); b.hp = -1; b.z.ph = 4; zFahne(b,false); fxDust(b.x,b.y,10,20); fxRing(b.x,b.y,'#8fe07a'); sfx('thud',.7);
   toast(SPECIES[sp].n+(g.neu ? ' ist gezähmt! Neue Karte in deiner Sammlung.' : ' ist gezähmt! Noch eine Karte dazu.'),'good');
 }
 

@@ -45,4 +45,5 @@ Regen-Rauschen wird im Spiel erzeugt.
 
 ## Entwicklungshilfen (nicht im Spiel enthalten)
 - Skills in `.claude/skills/`: [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), Stand `2edd54a`, Abhishek Barali und Mitwirkende, Apache-2.0, unverändert (`LICENSE` und `NOTICE` liegen bei).
-- Schrift „Grandstander“ (nur Skizzen, `tools/entwurf-welt/`): The Grandstander Project Authors, SIL Open Font License 1.1, über Fontsource.
+- Schrift „Grandstander“ (im Spiel: Schatzkammer, Aufgaben, Duell, Karten): The Grandstander Project Authors, SIL Open Font License 1.1 (`assets/fonts/OFL-Grandstander.txt`), über Fontsource.
+- Getuschte Bilder `assets/tu/`: eigene Zeichnungen, erzeugt mit `tools/tusche-bauen.mjs`.

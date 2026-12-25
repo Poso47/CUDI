@@ -54,9 +54,9 @@
         <header class="ph"><button class="back" data-back>Zurück</button><h2 id="prepT"></h2><button class="go" id="btnStory">Level starten</button></header>
         <div class="scroll"><p class="foe" id="prepFoe"></p><div class="slots" id="deckNow"></div><p class="warn" id="prepWarn"></p><p class="lbl" id="stripL">Antippen, um eine Art ins Deck zu nehmen</p><div class="strip" id="deckStrip"></div></div>
       </section>
-      <section class="pg" data-p="cards" hidden>
+      <section class="pg tp tk" data-p="cards" hidden><i class="twand t-erde"></i>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Karten</h2><span id="cardsH" class="cnt"></span><button class="back" data-go="queen" id="cardsQ">Königin</button></header>
-        <div class="two"><div class="scroll"><div class="seg" id="cardArt" role="group" aria-label="Sammlung"><button data-ca="ameise" aria-pressed="true">Ameisen</button><button data-ca="tier" aria-pressed="false">Insekten</button><button data-ca="eigen" aria-pressed="false" hidden>Eigene</button></div><div id="larven" hidden></div><div class="kgrid" id="cardGrid"></div></div><div class="side" id="cardInfo"></div></div>
+        <div class="two"><div class="kam"><i class="twand t-wand_karten"></i><i class="trah t-kammer"></i><div class="scroll"><div class="dkr"><i class="tu t-schnur"></i><div class="dkl"><b>Dein Deck</b><div class="seg" id="cardArt" role="group" aria-label="Sammlung"><button data-ca="ameise" aria-pressed="true">Ameisen</button><button data-ca="tier" aria-pressed="false">Insekten</button><button data-ca="eigen" aria-pressed="false" hidden>Eigene</button></div></div><div id="cardDeck"></div></div><div id="larven" hidden></div><div class="kgrid" id="cardGrid"></div></div></div><div class="side" id="cardInfo"></div></div>
       </section>
       <section class="pg" data-p="zucht" hidden>
         <header class="ph"><button class="back" data-back>Zurück</button><div class="seg" id="zuTabs" role="group" aria-label="Kammer"><button data-zt="zucht">Zucht</button><button data-zt="mut">Mutation</button><button data-zt="kreuz">Kreuzung</button><button data-zt="erbe">Erbstücke</button></div><div id="zuErb" aria-label="Dein Erbgut"></div></header>
@@ -66,16 +66,16 @@
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Deine Königin</h2></header>
         <div class="two"><div class="scroll"><div class="kgrid kq" id="queenGrid"></div></div><div class="side" id="queenInfo"></div></div>
       </section>
-      <section class="pg shopw" data-p="shop" hidden>
-        <header class="ph"><button class="back" data-back>Zurück</button><h2>Schatzkammer</h2><nav id="shopTabs"><button data-st="fenster">Schaufenster</button><button data-st="waben">Edelwaben</button><button data-st="wunsch">Wunschkarten</button><button data-st="nektar">Nektar</button></nav><span class="cnt nkb" id="shopN"></span></header>
+      <section class="pg tp shopw" data-p="shop" hidden><i class="twand t-wand_pink" id="shopW"></i><i class="trah t-rahmen"></i>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Schatzkammer</h2><nav id="shopTabs"><button data-st="fenster">Schätze</button><button data-st="waben">Juwelen</button><button data-st="wunsch">Traumkarten</button><button data-st="nektar">Nektar</button></nav><button class="nkb" id="shopN" data-st="nektar" aria-label="Nektar"></button></header>
         <div class="scroll" id="shopL"></div>
-        <div id="packD" hidden><div id="packB"></div></div>
+        <div id="packD" hidden><div id="packB" class="t-tafel"></div></div>
       </section>
-      <section class="pg" data-p="quests" hidden>
+      <section class="pg tp" data-p="quests" hidden><i class="twand t-wand_aufg"></i><i class="trah t-rahmen"></i>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Tagesaufgaben</h2></header>
-        <div class="scroll"><div class="duo" id="questB"></div></div>
+        <div class="scroll" id="questB"></div>
       </section>
-      <section class="pg" data-p="duel" hidden>
+      <section class="pg tp" data-p="duel" hidden><i class="twand t-wand_duell"></i><i class="trah t-rahmen"></i>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Duell</h2></header>
         <div class="scroll" id="duelBody"></div>
       </section>
@@ -220,7 +220,7 @@
       </div>
     </div>
 
-    <div class="overlay" id="wabe" hidden><i class="str"></i>
+    <div class="overlay" id="wabe" hidden><i class="twand t-wand_pink" id="wbW"></i><i class="trah t-rahmen"></i>
       <div class="wb"><h2 id="wbT"></h2><div id="wbGrid"></div><button class="go" id="wbOk"></button></div>
     </div>
     <div class="overlay" id="dsheet" hidden>

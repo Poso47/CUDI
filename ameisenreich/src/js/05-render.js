@@ -7,7 +7,7 @@ setInterval(autoQual, 1000);
 // Querformat: Steht das Handy hochkant, wird das ganze Spiel gedreht (auch bei gesperrter Bildschirmdrehung)
 const ROT_Q = matchMedia('(orientation:portrait) and (pointer:coarse) and (max-width:700px)');
 let ROT = false;
-function orient(){ ROT = ROT_Q.matches; document.documentElement.classList.toggle('rot',ROT); document.getElementById('app').classList.toggle('lc', (ROT ? innerWidth : innerHeight) < 520); }
+function orient(){ ROT = ROT_Q.matches; document.documentElement.classList.toggle('rot',ROT); document.getElementById('app').classList.toggle('lc', (ROT ? innerWidth : innerHeight) < 520); const b = ROT ? innerHeight : innerWidth, h = ROT ? innerWidth : innerHeight, ho = b < h, A = document.getElementById('app'), z = getComputedStyle(A), rand = (parseFloat(z.paddingLeft) || 0)+(parseFloat(z.paddingRight) || 0); A.classList.toggle('hoch',ho); A.style.setProperty('--u',(ho ? b/(b > 700 ? 600 : 440) : Math.min((b-rand)/844,h/390)).toFixed(4)+'px'); A.style.setProperty('--uq',((b-rand)/856).toFixed(4)+'px'); A.style.setProperty('--ub',((b-rand)/590).toFixed(4)+'px'); }   // --u: Maß der getuschten Seiten, Bühne 844 × 390
 const boxOf = el => { const r = el.getBoundingClientRect(); return ROT ? {width:r.height, height:r.width} : r; };
 addEventListener('resize', () => { orient(); resize(); }); orient();
 function resize(){

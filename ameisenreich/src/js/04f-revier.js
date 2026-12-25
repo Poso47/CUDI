@@ -209,13 +209,15 @@ const cardLv = sp => { if (isG(sp)){ const g = SPECIES[sp].zu; return g.b ? Math
 const lvInfo = sp => { const T = LVN[NATUR[sp].r], n = cards.c[sp] || 0, lv = cardLv(sp), max = lv >= T.length || cards.rang < LVR[lv]; return {n, lv, max, noch:max ? 0 : T[lv]-n, p:max ? 1 : Math.max(0,(n-T[lv-1])/(T[lv]-T[lv-1]))}; };
 const lvF = sp => 1+.24*(cardLv(sp)-1);
 const stOf = (c,sp) => (c.rev && c.rev.lv && c.rev.lv[sp]) || 1, stF = sp => 1+.24*(stOf(G.colonies[0],sp)-1);   // Stufe in dieser Runde: beginnt bei 1, Chitin wertet auf, die Karte begrenzt
-function rollR(){   // Seltenheit würfeln, mit Garantie nach langer Pechsträhne
-  const x = Math.random(); let r = x < .0015 ? 3 : x < .0105 ? 2 : x < .1805 ? 1 : 0;
+// Chancen je Karte [selten, episch, legendär]. In der Schatzkammer wachsen sie mit dem Volkslevel, ab Level 50 sind episch und legendär doppelt so häufig
+const kartQ = (vl = 1) => { const t = (vl-1)/49; return [.17+.08*t, .009+.009*t, .0015+.0015*t]; };
+function rollR(vl = 1){   // Seltenheit würfeln, mit Garantie nach langer Pechsträhne
+  const x = Math.random(), [s,e,l] = kartQ(vl); let r = x < l ? 3 : x < l+e ? 2 : x < l+e+s ? 1 : 0;
   cards.pe++; cards.pl++; if (cards.pl >= 750) r = 3; else if (cards.pe >= 225 && r < 2) r = 2;
   if (r === 3) cards.pl = 0; if (r === 2) cards.pe = 0; return r;
 }
-function rollSp(r, not=[], alles=false){   // alles: auch zähmbare Insekten, für unbekannte Larven
-  const pool = Object.keys(NATUR).filter(k => !isG(k) && NATUR[k].r === r && (alles || !isZ(k)) && !not.includes(k) && (!HAUPT.includes(k) || cards.c[k]));   // Hauptkarte nur aus der Prüfung
+function rollSp(r, not=[], alles=false){   // alles: auch zähmbare Insekten, für unbekannte Larven. 'nur': nur Insekten
+  const pool = Object.keys(NATUR).filter(k => !isG(k) && NATUR[k].r === r && (alles === 'nur' ? isZ(k) : alles || !isZ(k)) && !not.includes(k) && (!HAUPT.includes(k) || cards.c[k]));   // Hauptkarte nur aus der Prüfung
   const own = pool.filter(k => cards.c[k]), neu = pool.filter(k => !cards.c[k]);
   const p = own.length && neu.length ? (Math.random() < .6 ? own : neu) : pool;   // bekannte Karten kommen öfter
   return p[(Math.random()*p.length)|0];

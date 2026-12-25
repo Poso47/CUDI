@@ -1,10 +1,10 @@
 // ---------- Nektar (Spielwährung), Tagesaufgaben und Shop ----------
 // Jede Buchung läuft über nektar(betrag, grund). Eine spätere Aufladung dockt nur dort an.
 // Rechnung dazu: PLAN.md, Abschnitt „Nektar und Waben“.
-const NEK0 = () => ({n:0, log:[], day:'', mis:[], cnt:{}, sold:[], done:0, got:false});
+const NEK0 = () => ({n:0, log:[], day:'', mis:[], cnt:{}, sold:[], done:0, got:false, lei:{}, ser:0, ges:'', gn:0});
 function cleanNek(s){
   if (!s || typeof s !== 'object' || Array.isArray(s) || ('n' in s && !Number.isFinite(s.n))) return null; const o = Object.assign(NEK0(), s);
-  o.n = Math.max(0,Math.floor(o.n)); o.done = Number.isFinite(o.done) ? Math.max(0,o.done) : 0; for (const k of ['log','mis','sold']) if (!Array.isArray(o[k])) o[k] = []; if (!o.cnt || typeof o.cnt !== 'object') o.cnt = {}; o.mis = o.mis.filter(m => m && MIS[m.k]); if (!o.mis.length) o.day = ''; return o;
+  o.n = Math.max(0,Math.floor(o.n)); o.done = Number.isFinite(o.done) ? Math.max(0,o.done) : 0; for (const k of ['log','mis','sold']) if (!Array.isArray(o[k])) o[k] = []; for (const k of ['cnt','lei']) if (!o[k] || typeof o[k] !== 'object' || Array.isArray(o[k])) o[k] = {}; for (const k in o.lei) if (!(MIS[k] && o.lei[k] > 0 && o.lei[k] < 1e6)) delete o.lei[k]; o.ser = Number.isFinite(o.ser) ? Math.max(0,Math.min(10,Math.floor(o.ser))) : 0; o.gn = Number.isFinite(o.gn) ? Math.max(0,Math.floor(o.gn)) : 0; if (typeof o.ges !== 'string') o.ges = ''; o.mis = o.mis.filter(m => m && MIS[m.k]); if (!o.mis.length) o.day = ''; return o;
 }
 const NEK = NEK0();
 const saveNek = () => nekT.save();
@@ -13,13 +13,22 @@ const NKI = '<svg class="nk" viewBox="0 0 20 24" aria-label="Nektar"><path d="M1
 function nektar(d, why){ nekT.pull(); if (NEK.n+d < 0) return false; NEK.n += d; NEK.log.unshift([Date.now(), d, why]); NEK.log.length = Math.min(NEK.log.length,40); saveNek(); return true; }
 const DAY_N = 20, WEEK_N = 60, RANG_N = 100;   // alle drei Tagesaufgaben, jeder siebte volle Tag, jeder neue Rang
 
+// Tagesaufgaben. v = Grundmenge, s = Symbol, schwer = zählt als schwere Aufgabe, ab = erst wenn der Spieler das schon kann
 const MIS = {
-  food:{v:1200, t:n => n+' Futter sammeln'}, born:{v:100, t:n => n+' Ameisen aufziehen'}, kill:{v:60, t:n => n+' Gegner besiegen'},
-  dig:{v:80, t:n => n+' Blöcke graben'}, win:{v:2, t:n => n === 1 ? 'Ein Level gewinnen' : n+' Level gewinnen'}, duel:{v:1, t:() => 'Ein Duell zu Ende spielen'},
+  food:{v:1200, s:'food', t:n => tsd(n)+' Futter sammeln'}, born:{v:100, s:'egg', t:n => n+' Ameisen aufziehen'}, kill:{v:60, s:'feind', t:n => n+' Gegner besiegen', ab:() => cards.won >= 3}, dig:{v:80, s:'dig', t:n => n+' Blöcke graben'},
+  win:{s:'flag', schwer:1, t:n => n === 1 ? 'Ein Level gewinnen' : n+' Level gewinnen'}, duel:{s:'duell', schwer:1, t:n => n === 1 ? 'Ein Duell zu Ende spielen' : n+' Duelle zu Ende spielen', ab:() => duelFree()},
+  stern:{s:'star', schwer:1, t:n => n === 1 ? 'Ein Level mit drei Sternen' : n+' Level mit drei Sternen', ab:() => cards.won >= 6}, zahm:{s:'herz', schwer:1, t:n => n === 1 ? 'Ein Insekt zähmen' : n+' Insekten zähmen', ab:() => cards.won >= ZAB && cards.vl >= ZAB},
 };
+// Ziel einer Aufgabe: wächst mit dem Volkslevel und mit jedem geschafften Tag (NEK.ser). Gemessen wird am eigenen Schnitt je Level (NEK.lei), darum nie unmöglich
+const misT = () => (cards.vl-1)/49;
+function misZiel(k){
+  const t = misT(), s = NEK.ser/10; if (k === 'win') return cards.vl < 10 ? 1 : cards.vl < 30 ? 2 : 3; if (k === 'duel') return cards.vl < 15 ? 1 : cards.vl < 35 ? 2 : 3; if (k === 'stern' || k === 'zahm') return cards.vl < 35 ? 1 : 2;
+  const g = MIS[k].v*(.12+1.1*t), l = NEK.lei[k]; let z = g*(1+.3*s); if (l){ z = l*(1.1+1.1*t+.5*s); z = Math.min(Math.max(z,Math.min(g*.6,l*3)),g*4); } const m = z < 40 ? 1 : z < 200 ? 5 : z < 1000 ? 10 : 50; return Math.max(k === 'food' ? 60 : 3,Math.round(z/m)*m);
+}
+function misLevel(c){ if (G.t < 60) return; const w = {food:c.st.gathered, born:c.st.born, kill:c.st.kills, dig:c.nest ? c.nest.dug : 0}; for (const k in w) if (w[k] > 0) NEK.lei[k] = Math.round((NEK.lei[k] ? NEK.lei[k]*.6+w[k]*.4 : w[k])*10)/10; }
 Object.assign(NEK, store.safe('ameisenreich.nektar.v1', cleanNek));
 // Hat nur eines der Fenster schon den neuen Tag, gilt dessen Tagesblock ganz
-const nekT = store.teil('ameisenreich.nektar.v1', NEK, cleanNek, (n,b,a,m) => { if (a.day !== m.day){ const s = m.day !== b.day ? m : a; for (const k of ['day','mis','cnt','got','sold']) n[k] = s[k]; } return n; });
+const nekT = store.teil('ameisenreich.nektar.v1', NEK, cleanNek, (n,b,a,m) => { if (a.day !== m.day){ const s = m.day !== b.day ? m : a; for (const k of ['day','mis','cnt','got','sold','ser']) n[k] = s[k]; } return n; });
 // Zweites Fenster oder zweiter Tab: Änderungen sofort übernehmen, sonst überschreibt das ältere Fenster Karten und Nektar
 addEventListener('storage', e => { const T = {'ameisenreich.karten.v1':cardT, 'ameisenreich.nektar.v1':nekT}[e.key]; if (T && T.pull() && !$('menu').hidden) try { syncMenu(); } catch(x){ dbgError(x,'fenster'); } });
 const today = () => { const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
@@ -27,8 +36,9 @@ const duelFree = () => aufAb('du',cards.won);
 function dayRoll(){   // neuer Tag: drei Aufgaben und drei Angebote, für den ganzen Tag gleich
   const t = today(); if (NEK.day === t && NEK.mis.every(m => m.v)) return; let h = 7; for (const ch of t) h = (h*31+ch.charCodeAt(0))|0; const r = mulberry32(h);
   const pick = (l,n) => { l = l.slice(); const o = []; while (o.length < n && l.length) o.push(l.splice((r()*l.length)|0,1)[0]); return o; };
-  const f = cards.won < 3 ? .15 : cards.won < 7 ? .4 : 1; NEK.day = t; NEK.cnt = {}; NEK.got = false;
-  NEK.mis = pick(Object.keys(MIS).filter(k => (k !== 'duel' || duelFree()) && (k !== 'kill' || cards.won >= 3)), 3).map(k => ({k, v:Math.max(1,Math.round(MIS[k].v*f))}));
+  if (NEK.day && NEK.mis.length) NEK.ser = misAll() ? Math.min(10,NEK.ser+1) : NEK.mis.some(m => NEK.cnt[m.k] > 0) ? Math.max(0,NEK.ser-2) : NEK.ser;   // geschafft: morgen schwerer. Gespielt, aber nicht geschafft: leichter. Nicht da: bleibt
+  NEK.day = t; NEK.cnt = {}; NEK.got = false; const da = Object.keys(MIS).filter(k => !MIS[k].ab || MIS[k].ab()), S = da.filter(k => MIS[k].schwer), ns = cards.vl < 12 ? 0 : cards.vl < 30 ? 1 : 2, pf = pick(S,ns);
+  NEK.mis = [...pf, ...pick(da.filter(k => !pf.includes(k) && (!ns || !MIS[k].schwer)),3-pf.length)].map(k => ({k, v:misZiel(k)}));
   const own = q => Object.keys(cards.c).filter(k => NATUR[k] && !isG(k) && !isZ(k) && NATUR[k].r === q), offer = [...pick(own(1),1), ...pick(own(0),3)].slice(0,3);
   NEK.sold = offer.map(k => NATUR[k].r ? {k, n:2, p:110, out:false} : {k, n:5, p:90, out:false}); saveNek();
 }
@@ -42,92 +52,122 @@ function misTick(){   // Zuwachs im laufenden Spiel zählen
 setInterval(() => { try { misTick(); } catch(e){ dbgError(e,'aufgaben'); } }, 1000);
 const misDone = m => (NEK.cnt[m.k] || 0) >= m.v, misN = () => NEK.mis.filter(misDone).length, misAll = () => NEK.mis.length > 0 && misN() === NEK.mis.length;
 
-// ---------- Waben ----------
-// n Karten in höchstens s Stapeln gleicher Karten, r/e = garantierte seltene/epische
+// ---------- Juwelen ----------
+// n Karten in höchstens s Stapeln gleicher Karten, r/e = garantierte seltene/epische, eg = Erbgut je Seltenheit (ab Zucht), mu = Chance auf eine mutierte Art (ab Mutation)
 const PACK = [
-  {t:'Bernsteinwabe', n:3, s:2, m:3, p:60, z:1, f:'bern'}, {t:'Goldwabe', n:10, s:3, m:4, p:180, r:1, z:3, f:'gold'}, {t:'Rubinwabe', n:30, s:5, p:480, r:5, z:4, f:'rubin'},
-  {t:'Kronenwabe', n:80, s:7, p:1120, r:14, e:1, z:5, f:'krone'}, {t:'Ewige Wabe', n:200, s:9, p:2400, r:36, e:2, z:7, f:'ewig'},
+  {t:'Funkenglut', n:3, s:2, m:3, p:60, f:'bern', eg:[1,0,0,0], mu:.01}, {t:'Goldrausch', n:10, s:3, m:4, p:180, r:1, f:'gold', eg:[3,1,0,0], mu:.04}, {t:'Rubinsturm', n:30, s:5, p:480, r:5, f:'rubin', eg:[6,3,0,0], mu:.12},
+  {t:'Kronjuwel', n:80, s:7, p:1120, r:14, e:1, f:'krone', eg:[10,6,2,0], mu:.35}, {t:'Ewiger Thron', n:200, s:9, p:2400, r:36, e:2, f:'ewig', eg:[20,12,5,1], mu:1},
 ];
-const POTS = [[100,'0,99','Tropfen'],[550,'4,99','Kelch'],[1200,'9,99','Krug'],[2600,'19,99','Quelle'],[7000,'49,99','Nektarmeer']], WUNSCH = [0,55,1500,6000];   // geplante Aufladung, noch ohne Bezahlung
+const POTS = [[100,'0,99','Honigkuss'],[550,'4,99','Sonnenkelch'],[1200,'9,99','Königskrug'],[2600,'19,99','Goldquelle'],[7000,'49,99','Nektarozean']], WUNSCH = [0,55,1500,6000];   // geplante Aufladung, noch ohne Bezahlung
+// Was im Juwel steckt, wächst mit dem Volkslevel. Alles Frühere bleibt drin. Selbst gekreuzte Arten gibt es nie zu kaufen
+const INHALT = [[1,'Ameisen'],[ZAB,'Insekten'],[AUFAB.zucht,'Erbgut'],[AUFAB.mut,'Mutationen']], inOffen = i => cards.vl >= INHALT[i][0], ZTEIL = .4;
+const packSp = (r,not) => inOffen(1) && Math.random() < ZTEIL && rollSp(r,not,'nur') || rollSp(r,not);
+function packMut(l){   // eine der gezogenen Arten kommt mutiert, als fertige eigene Linie
+  if (cards.zu.length >= ZU.max) return null; const L = l.map(x => x[0]).filter(zuRein), a = L[Math.random()*L.length|0]; if (!a) return null; const W = ZWERTE.map((k,i) => i).filter(i => ZWERTE[i] !== 'last' || NATUR[a].auf.includes('sammeln')), v = [0,1,2].map(() => W[Math.random()*W.length|0]);
+  const g = zuPruef({a, b:null, w:0, v, f:-1, m:zuMutWurf(true), r:NATUR[a].r, n:''}); if (!g) return null; const id = zuMeld(g); if (cards.zu.some(o => zuId(o) === id)) return null; cards.zu.push(g); if (!cards.mb.includes(g.m)) cards.mb.push(g.m); cards.c[id] = 1; return id;
+}
+function packExtra(P,l){ const x = {}; if (inOffen(2)){ x.erb = P.eg.slice(); x.erb.forEach((n,i) => { cards.erb[i] += n; }); } if (inOffen(3) && Math.random() < P.mu){ const id = packMut(l); if (id) x.mut = id; else if (x.erb){ x.erb[1] += 5; cards.erb[1] += 5; } } return x; }
 function rollPack(P){
-  const q = [0,0,0,0]; for (let i=0;i<P.n;i++) q[rollR()]++;
+  const q = [0,0,0,0]; for (let i=0;i<P.n;i++) q[rollR(cards.vl)]++;
   while (q[2] < (P.e || 0) && q[0]){ q[0]--; q[2]++; cards.pe = 0; } while (q[1] < (P.r || 0) && q[0]){ q[0]--; q[1]++; }
   const out = new Map(), left = () => P.s-out.size;
   for (const r of [3,2,1,0]){ let m = q[r]; if (!m) continue; const later = [2,1,0].filter(x => x < r && q[x]).length, max = r > 1 ? 1 : r === 1 ? Math.max(1,Math.round(P.s*.35)) : P.s;
-    const k = Math.max(1, Math.min(max, m, left()-later)), sp = []; for (let i=0;i<k;i++){ const x = rollSp(r,sp); if (x) sp.push(x); }
+    const k = Math.max(1, Math.min(max, m, left()-later)), sp = []; for (let i=0;i<k;i++){ const x = packSp(r,sp); if (x) sp.push(x); }
     sp.forEach(x => { out.set(x,(out.get(x) || 0)+1); m--; }); const w = sp.map(() => .3+Math.random()), W = w.reduce((a,b) => a+b,0);
     while (m-- > 0){ let y = Math.random()*W, i = 0; while (i < w.length-1 && (y -= w[i]) > 0) i++; out.set(sp[i],out.get(sp[i])+1); } }
   return [...out].sort((a,b) => NATUR[a[0]].r-NATUR[b[0]].r);
 }
-function giveStacks(l, title, P){ const lv0 = {}; for (const [k] of l) lv0[k] = cards.c[k] ? cardLv(k) : 0; for (const [k,n] of l) cards.c[k] = (cards.c[k] || 0)+n; saveCards(); openWabe(l, lv0, title, P); }
-function buyPack(i){ const P = PACK[i]; if (!P || !nektar(-P.p, P.t)) return; giveStacks(rollPack(P), P.t, P); }
+function giveStacks(l, title, P, voll){ cardT.pull(); const lv0 = {}; for (const [k] of l) lv0[k] = cards.c[k] ? cardLv(k) : 0; for (const [k,n] of l) cards.c[k] = (cards.c[k] || 0)+n; const x = voll ? packExtra(P,l) : {}; saveCards(); openWabe(l, lv0, title, P, x); }
+function buyPack(i){ const P = PACK[i]; if (!P || !nektar(-P.p, P.t)) return; giveStacks(rollPack(P), P.t, P, true); }
+// Geschenk der Königin: jeden Tag eine gewöhnliche Karte, jedes siebte Geschenk ist eine Funkenglut. Ein verpasster Tag kostet nichts
+const gesDa = () => NEK.ges !== today();
+function gesHol(){ nekT.pull(); if (!gesDa()) return; NEK.ges = today(); NEK.gn++; saveNek(); if (NEK.gn%7 === 0) giveStacks(rollPack(PACK[0]),'Geschenk der Königin',PACK[0],true); else { const k = rollSp(0); giveStacks([[k,1]],'Geschenk der Königin','geschenk'); } }
 // Öffnen in drei Schritten: Wabe antippen, die beste Karte groß, danach alle Karten in der Übersicht
 let wb = null;
-function openWabe(l, lv0, t, wabe){ wb = {l, lv0, t, z:0, P:wabe || PACK[l.length > 2 ? 1 : 0]}; $('wabe').hidden = false; wbZeig(); }
+function openWabe(l, lv0, t, wabe, x = {}){ wb = {l, lv0, t, x, z:0, P:wabe && wabe.f ? wabe : PACK[l.length > 2 ? 1 : 0], ges:wabe === 'geschenk'}; $('wabe').hidden = false; wbZeig(); }
 const wbNeu = (k,lv0) => !lv0[k] ? 'neu in deiner Sammlung' : cardLv(k) > lv0[k] ? 'jetzt Stufe '+cardLv(k) : lvInfo(k).max ? 'höchste Stufe für deinen Rang' : 'noch '+lvInfo(k).noch+' bis Stufe '+(cardLv(k)+1);
+const juwel = (P,st = '') => `<i class="tu t-j${PACK.indexOf(P)+1} jw" style="${st}" aria-hidden="true"></i>`;
 function wbZeig(){
-  const {l,lv0,t,z,P} = wb, best = l[l.length-1], r = NATUR[best[0]].r, R = RAR[r]; $('wabe').className = 'overlay wz'+z+' r'+(z ? r : 0); $('wabe').style.setProperty('--rc',z ? R.c : EDEL[P.f][0]);
-  const w = {bern:-24,krone:20,rubin:16,ewig:-18,gold:34}; $('wbT').textContent = z === 1 ? R.s+' '+R.n+'!' : z ? 'Deine Karten' : t; $('wbOk').textContent = z ? z === 1 ? 'Weiter' : 'Fertig' : 'Öffnen';
-  if (!z) $('wbGrid').innerHTML = `<button class="wbZu" data-auf aria-label="Wabe öffnen">${edelWabe(P,1)}</button><p>${l.reduce((n,x) => n+x[1],0)} Karten</p>`;
-  else if (z === 1){ const o = l.slice(0,-1).reverse(), H = o.filter((_,i) => i%2 === 0).slice(0,3), V = o.filter((_,i) => i%2).slice(0,3), fae = (A,q) => `<div class="fae ${q}">${A.map(([k,n],i) => edelKarte(k,{x:'×'+n, css:`--i:${i-(A.length-1)/2}`})).join('')}</div>`;
-    $('wbGrid').innerHTML = Object.keys(w).map((f,i) => `<i class="splitt s${i}" style="transform:rotate(${w[f]}deg)">${edelWabe({z:1,f})}</i>`).join('')+fae(H,'li')+`<div class="gr">${edelKarte(best[0],{x:best[1] > 1 ? '×'+best[1] : ''})}</div>`+fae(V,'re')+`<p><b>${SPECIES[best[0]].n}</b>${wbNeu(best[0],lv0)}</p>`; }
-  else $('wbGrid').innerHTML = `<div class="alle">${l.slice().reverse().map(([k,n]) => `<div>${edelKarte(k,{x:'×'+n})}<small>${wbNeu(k,lv0)}</small></div>`).join('')}</div>`;
+  const {l,lv0,t,z,P,x,ges} = wb, best = l[l.length-1], r = NATUR[best[0]].r, R = RAR[r]; $('wabe').className = 'overlay wz'+z+' r'+(z ? r : 0); $('wbW').className = 'twand t-wand_'+(z ? ['karten','blau','lila','gold'][r] : 'pink');
+  $('wbT').textContent = z === 1 ? R.n+'!' : z ? 'Deine Karten' : t; $('wbOk').textContent = z ? z === 1 ? 'Weiter' : 'Fertig' : 'Öffnen'; const ant = '<i class="tu t-ant_rot wbA"></i><i class="tu t-ant_braun wbA um"></i>';
+  if (!z) $('wbGrid').innerHTML = `<button class="wbZu" data-auf aria-label="Öffnen">${ges ? '<i class="tu t-geschenk jw"></i>' : juwel(P)}</button>${ant}<p>${l.reduce((n,y) => n+y[1],0)} ${l.reduce((n,y) => n+y[1],0) > 1 ? 'Karten' : 'Karte'}</p>`;
+  else if (z === 1) $('wbGrid').innerHTML = ['pink','blau','lila','gold','pink','blau','gold','lila'].map((f,i) => `<i class="tu t-spitze_${f} splitt" style="--d:${i*45+12}deg"></i>`).join('')+`<div class="gr">${pappe(best[0],138,{x:best[1] > 1 ? '×'+best[1] : ''})}</div><p><b>${SPECIES[best[0]].n}</b>${wbNeu(best[0],lv0)}</p>`;
+  else $('wbGrid').innerHTML = `<div class="alle">${x.mut ? `<div>${pappe(x.mut,64)}<small><b>Mutation!</b> ${MUT[zuMut(x.mut)][0]}</small></div>` : ''}${l.slice().reverse().map(([k,n]) => `<div>${pappe(k,64,{x:'×'+n})}<small>${wbNeu(k,lv0)}</small></div>`).join('')}${x.erb ? `<div class="eg"><i class="tu t-erbgut"></i><small><b>Erbgut</b>${x.erb.map((n,i) => n ? n+' '+['gewöhnlich','selten','episch','legendär'][i] : '').filter(Boolean).join('<br>')}</small></div>` : ''}</div>`;
 }
 function wbWeiter(){ if (!wb) return; if (wb.z === 2){ $('wabe').hidden = true; wb = null; return renderStory(); } wb.z++; if (wb.z === 1) sfx('thud',.4+.15*NATUR[wb.l[wb.l.length-1][0]].r); else sfx('click',.5); wbZeig(); }
 $('wbGrid').addEventListener('click', e => { if (e.target.closest('[data-auf]')) wbWeiter(); });
 $('wbOk').addEventListener('click', wbWeiter);
 
-// ---------- Shop: eigenes Fenster ----------
+// ---------- Schatzkammer: eigenes Fenster. Bühne 844 × 330, jedes Ding liegt an seinem Platz (Vorlage: vorlagen/welt/schatz_1 bis 5) ----------
 let shopTab = 'fenster', packSel = -1, wunsch = null;
-const EDEL = {bern:['#ffd98a','#f59a1e','#a8500a','#7a3e10'], gold:['#fff3a0','#ffc21e','#c27a04','#8a5a04'], rubin:['#ff9aa8','#e0183c','#7a0420','#6a0a24'], krone:['#e8a8ff','#a030e8','#4a0a90','#3e0f78'], ewig:['#c8fff4','#18c8d8','#0a4aa8','#063c74']};
-const HEXP = [[0,0],[1,0],[.5,.87],[-.5,.87],[-1,0],[-.5,-.87],[.5,-.87]]; let ewNr = 0;
-function edelWabe(P,kr){   // Edelstein-Waben mit Schliff
-  const z = P.z, [a,b,d] = EDEL[P.f], id = 'ew'+(++ewNr), s = z === 1 ? 36 : z < 5 ? 22 : 17.5, K = kr && z > 4, X6 = (X,Y,f) => [0,1,2,3,4,5].map(k => [(X+Math.sin(k*1.0472)*s*f).toFixed(1),(Y+Math.cos(k*1.0472)*s*f).toFixed(1)]);
-  return `<svg class="ew" viewBox="-54 -${K ? 66 : 54} 108 ${K ? 118 : 108}" aria-hidden="true"><defs><linearGradient id="${id}r" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#ffb52a"/><stop offset="1" stop-color="#a85a08"/></linearGradient><linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`+HEXP.slice(0,z).map(([x,y]) => { const X = (x-(z === 3 ? .5 : z === 4 ? .25 : 0))*s*1.78, Y = (y-(z === 3 ? .3 : z > 3 && z < 7 ? .43 : 0))*s*1.78, p = X6(X,Y,1), q = X6(X,Y,.8), r = X6(X,Y,.42);
-    return `<polygon points="${p.join(' ')}" fill="url(#${id}r)" stroke="#2a1006" stroke-width="2.4" stroke-linejoin="round"/>`+[0,1,2,3,4,5].map(k => { const n = (k+1)%6; return `<polygon points="${q[k]} ${q[n]} ${r[n]} ${r[k]}" fill="${k > 1 && k < 5 ? a : k ? b : d}"/>`; }).join('')+`<polygon points="${r.join(' ')}" fill="url(#${id}m)"/><path d="M${r[2]}L${r[3]}L${q[3]}L${q[2]}Z" fill="#fff" opacity=".45"/>`; }).join('')+(K ? `<g transform="translate(0 ${z === 5 ? -31 : -44})"><path d="M-17 0L-21-15-9-8 0-21 9-8 21-15 17 0Q0 5-17 0Z" fill="url(#${id}r)" stroke="#2a1006" stroke-width="2.6" stroke-linejoin="round"/></g>` : '')+'</svg>'; }
+const tuP = (x,y,w,h) => `--x:${x};--y:${y};--w:${w};--h:${h}`, tuB = (n,x,y,w,h,z = '') => `<i class="tu t-${n}" style="${tuP(x,y,w,h)};${z}"></i>`;   // Bild an seinem Platz
+const tuW = (t,x,y,g,z = '',w = 0) => `<span class="tt ${z}" style="--x:${x};--y:${y};--g:${g}${w ? ';--w:'+w : ''}">${t}</span>`;   // Wort, Mitte bei x/y
+const TROPF = '<i class="tu t-tropfen tro" role="img" aria-label="Nektar"></i>', tsd = n => String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const preis = (t,x,y,w,h,g,f = 'gelb',d = 0) => `<span class="ps" style="${tuP(x,y,w,h)};--g:${g};transform:rotate(${d}deg)"><i class="tu t-preis_${f}"></i><b>${t}</b></span>`, nekP = n => TROPF+tsd(n);
+const bal = (x,y,w,h,q,f) => `<span class="bk2" style="${tuP(x,y,w,h)}"><i class="tu t-balken_leer"></i><i class="tu t-balken_${f}" style="clip-path:inset(0 ${Math.round(100-Math.max(0,Math.min(1,q))*100)}% 0 0)"></i></span>`;
+const kName = k => esc(SPECIES[k].n).replace(/([a-zäöüß]{4,})(ameise|wespe|schrecke|käfer|schabe|termite|wanze|kneifer|mantis)$/i,'$1&shy;$2');
+// Pappkarte. w in Bühnenmaß. Punkte = Stufe
+const pkt = st => `<u class="pkt" aria-label="Stufe ${st}">${[1,2,3,4,5].map(i => `<i class="${i <= st ? 'an' : ''}"></i>`).join('')}</u>`, kBild = k => 't-karte'+NATUR[k].r+(k.charCodeAt(k.length-1)%2 ? 'b' : '');
+function pappe(k,w,o = {}){ const st = o.st || cardLv(k); return `<span class="pk tu ${kBild(k)}" style="--kw:${w};${o.css || ''}">${tierL(k,st)}<b>${kName(k)}</b>${pkt(st)}${o.x ? `<em>${o.x}</em>` : ''}</span>`; }
 const WANDB = {};
 function wandBild(k){   // Kartenhintergrund: die Wand des eigenen Reviers
   if (WANDB[k] !== undefined) return WANDB[k]; let u = ''; try { const L = biom(), B = L && (L.BIO['s5_'+k+'_3'] || L.BIO['s5_'+k+'_2'] || L.BIO['r_'+k]); if (B && B.w){ const [c,x] = mkCv(240,208); B.w(x,0,0,240,208,mulberry32(7),44); u = c.toDataURL('image/jpeg',.86); } } catch(e){ DBG.errors.push({t:0, msg:'Karte '+k+': '+e.message}); } return WANDB[k] = u; }
-function edelKarte(k,o = {}){ const r = NATUR[k].r, R = RAR[r], st = o.st || cardLv(k), w = wandBild(k); return `<span class="kt r${r}" style="--rc:${R.c};${o.css || ''}"><span class="kb" ${w ? `style="background-image:url(${w})"` : ''}>${tierL(k,st)}</span><i class="ks">${R.s}</i><b>${SPECIES[k].n.replace(/([a-zäöüß]{5,})(ameise)/,'$1\u00ad$2')}</b><small>${'★'.repeat(st)}<u>${'★'.repeat(5-st)}</u></small>${o.x ? `<em>${o.x}</em>` : ''}</span>`; }
-const tsd = n => String(n).replace(/\B(?=(\d{3})+$)/g,'.'), nekPreis = n => `<span class="gp">${NKI}${tsd(n)}</span>`, euro = e => `<span class="gp eu">${e} €</span><small class="nn">Noch nicht kaufbar</small>`;
-const tagNr = () => Math.floor(Date.now()/864e5), sicher = P => P.r ? `${P.r} seltene${P.e ? ', '+P.e+' epische' : ''} sicher` : '';
-const wunschL = () => Object.keys(cards.c).filter(k => NATUR[k] && !isG(k) && !isZ(k) && NATUR[k].r > 0).sort((a,b) => NATUR[a].r-NATUR[b].r || (a < b ? -1 : 1));
+const tagNr = () => Math.floor(Date.now()/864e5), stdRest = () => { const d = new Date(), m = new Date(d.getFullYear(),d.getMonth(),d.getDate()+1), h = Math.ceil((m-d)/36e5); return h > 1 ? h+' Std.' : Math.max(1,Math.ceil((m-d)/6e4))+' Min.'; };
+const sicher = P => P.e ? P.e+' epische sicher' : P.r ? P.r+' seltene sicher' : '';
+const wunschL = () => Object.keys(cards.c).filter(k => NATUR[k] && !isG(k) && (!isZ(k) || inOffen(1)) && NATUR[k].r > 0).sort((a,b) => NATUR[a].r-NATUR[b].r || isZ(a)-isZ(b) || (a < b ? -1 : 1));
+const ding = (art,wo,kl,h) => `<button class="w ${kl}" ${art} style="${wo}">${h}</button>`;
 function seiteFenster(){
-  const P = PACK[3], ep = Object.keys(NATUR).filter(k => !isG(k) && !isZ(k) && NATUR[k].r === 2), k = ep[tagNr()%ep.length], i = NEK.sold.findIndex(o => !o.out), o = NEK.sold[Math.max(0,i)];
-  return `<div class="sf"><button class="ed kron" data-pk="3"><i class="str"></i><em class="bd">Im Rampenlicht</em><i class="inf">i</i><span class="dz">${edelWabe(P,1)}${edelKarte(k,{st:3})}</span><b>${P.t}</b><small>${P.n} Karten · eine epische ist immer dabei</small>${nekPreis(P.p)}</button>
-   <button class="ed pass" data-eu="pass"><i class="str"></i>${tierL('atta',5,{cl:'gold'})}<b>Reichspass</b><small>30 Tage je 40 Nektar und dein Volk in Gold. Endet von selbst.</small>${euro('9,99')}</button>
-   <div class="sp2">${o ? `<button class="ed heute" data-off="${Math.max(0,i)}" ${o.out ? 'disabled' : ''}>${edelKarte(o.k)}<span class="tx"><b>Heute für dich</b><strong>×${o.n}</strong><small>${lvInfo(o.k).max ? 'Höchste Stufe für deinen Rang' : 'Noch '+lvInfo(o.k).noch+' bis Stufe '+(cardLv(o.k)+1)}</small>${o.out ? '<span class="gp">Gekauft</span>' : nekPreis(o.p)}</span></button>` : `<div class="ed heute"><span class="tx"><b>Heute für dich</b><small>Dein Tagesangebot kommt, sobald du mehr Karten hast.</small></span></div>`}
-   <button class="ed gruen" data-eu="gruender">${edelWabe(PACK[1])}<span class="tx"><b>Gründerschatz</b><small>550 Nektar + Goldwabe, einmalig</small>${euro('4,99')}</span></button></div></div>`; }
-const seiteWaben = () => `<div class="fuenf">${PACK.map((P,i) => `<button class="ed wab" data-pk="${i}" style="--a:${EDEL[P.f][0]};--b:${EDEL[P.f][1]};--c:${EDEL[P.f][3]};--h:${i}"><i class="str"></i>${i === 2 ? '<em class="bd">Empfohlen</em>' : i === 4 ? '<em class="bd bl">Bester Preis</em>' : ''}<i class="inf">i</i>${edelWabe(P,1)}<b>${P.t}</b><strong>${P.n} Karten</strong><small>${sicher(P)}</small>${nekPreis(P.p)}</button>`).join('')}</div>`;
+  const P = PACK[3], ep = Object.keys(NATUR).filter(k => !isG(k) && !isZ(k) && NATUR[k].r === 2), a = ep[tagNr()%ep.length], b = ep[(tagNr()+1)%ep.length], i = Math.max(0,NEK.sold.findIndex(o => !o.out)), o = NEK.sold[i], da = gesDa(), gt = NEK.gn%7+(da ? 1 : 0) || 7, pe = 225-cards.pe;
+  return '<div class="bu">'+ding('data-ges'+(da ? '' : ' disabled'),tuP(18,8,186,226),'ges'+(da ? ' da' : ''),tuW('Geschenk',84,22,21,'')+tuW('der Königin',94,42,16)+tuB('stufe_hoch',2,146,184,44)+tuB('geschenk',24,54,100,96,'--ani:1')+tuB('ant_rot',122,102,70,54,'transform:scaleX(-1)')+preis(da ? 'Gratis' : 'Morgen wieder',26,170,132,42,da ? 25 : 15,da ? 'gruen' : 'grau',1.5))
+   +tuW(gt === 7 ? 'Heute steckt eine Funkenglut drin' : 'Tag '+gt+' von 7, dann eine Funkenglut',110,231,10.6,'kl mini')+tuW(`Noch ${pe} ${pe > 1 ? 'Karten' : 'Karte'}`,110,253,17,'go2')+tuW('dann sicher eine epische',110,271,12.5,'kl')+bal(34,282,154,20,1-pe/225,'lila')
+   +ding('data-pk="3"',tuP(222,0,328,326),'kron',`<span class="sk" style="--x:-14;--y:50;--d:-10deg">${pappe(a,80,{st:3})}</span><span class="sk" style="--x:250;--y:46;--d:9deg">${pappe(b,82,{st:3})}</span>`+tuB('stufe_breit',8,202,318,124)+tuB('j4',54,6,220,200)+tuB('ant_rot',62,168,60,46)+tuW(P.t,164,232,40,'go2')+tuW(P.n+' Karten, eine epische sicher',164,260,15.5)+preis(nekP(P.p),88,270,152,48,25,'gelb',-1.1))
+   +ding('data-eu="pass"',tuP(562,4,274,166),'pass',tuB('schnur',0,6,274,16)+tuB('fahne',8,10,256,146)+`<span class="sk" style="--x:28;--y:44">${tierL('atta',5,{cl:'gold tga'})}</span>`+tuW('Thronpass',176,46,22,'go2')+tuW('1.200 Nektar',176,68,16)+tuW('40 an jedem Tag,<br>30 Tage lang',176,94,12.5,'kl')+preis('9,99 €',134,118,118,42,19,'gelb',2))
+   +(o ? ding(`data-off="${i}" ${o.out ? 'disabled' : ''}`,tuP(562,168,134,158),'heute',tuB('schnur',0,4,134,12)+`<span class="sk" style="--x:4;--y:12;--d:-4deg">${pappe(o.k,72)}</span>`+tuB('klammer',28,2,16,25)+tuW('×'+o.n,106,40,25,'go2')+tuW('noch<br><span id="tagRest">'+stdRest()+'</span>',106,76,12.5,'kl')+preis(o.out ? 'Gekauft' : nekP(o.p),8,116,112,38,o.out ? 15 : 19,o.out ? 'grau' : 'gelb',-2)) : `<div class="w" style="${tuP(562,168,134,158)}">${tuW('Dein Angebot des Tages kommt mit mehr Karten.',67,76,13,'kl',120)}</div>`)
+   +ding('data-eu="gruender"',tuP(698,168,138,158),'erbe',tuW('Goldenes Erbe',68,10,15.5)+tuB('topf',22,18,94,92)+`<span class="rb" style="--x:78;--y:70">${tuB('rabatt',0,0,58,40)}${tuW('+33 %',29,19,13)}</span>`+preis('4,99 €',12,116,112,38,19,'gelb',2))+'</div>'; }
+const WX = [24,144,280,436,612], WB = [112,128,148,168,206], WO = [192,180,178,170,158];
+function seiteWaben(){
+  const nx = INHALT.find(([l]) => cards.vl < l), rab = [0,10,20,30,40], z = PACK.find(P => P.p > NEK.n) || null, L = INHALT.filter((_,i) => inOffen(i)).map(x => x[1]);
+  return '<div class="bu">'+tuW('Darin: '+(L.length > 1 ? L.slice(0,-1).join(', ')+' und '+L[L.length-1] : L[0]),30,18,16,'li go2')+tuW(nx ? 'Ab Volkslevel '+nx[0]+' auch '+nx[1]+'. Je höher, desto besser die Karten.' : 'Je höher dein Volkslevel, desto besser die Karten.',30,38,12.5,'li kl')
+   +PACK.map((P,i) => { const w = WB[i], o = WO[i], g = [17,18,20,22,27][i], hb = [70,76,100,118,150][i]; return ding(`data-pk="${i}"`,tuP(WX[i]-4,0,w+8,292),'wab',tuB(i > 2 ? 'stufe_hoch2' : 'stufe_hoch',0,o-6,w+12,296-o)+tuB('j'+(i+1),i < 2 ? 14 : -4,o-hb+8,w+(i < 2 ? -20 : 16),hb)+tuW(P.t,w/2+4,o+22,g,'go2')+tuW(P.n+' Karten',w/2+4,o+[42,41,42,45,50][i],[14,14.5,15,16.5,18][i])+tuW(sicher(P),w/2+4,o+[0,57,58,63,70][i],12,'kl gr2')+preis(nekP(P.p),[10,12,16,18,32][i],[250,250,249,249,247][i],w-[4,8,16,20,48][i],[36,37,38,39,41][i],[17,18,19,20,22][i],'gelb',[-1,.8,-.8,.6,-1][i])
+     +(rab[i] ? `<span class="rb" style="--x:${w-[0,48,52,46,48][i]};--y:${o-hb-[0,8,6,2,-4][i]}">${tuB('rabatt',0,0,60,42)}${tuW('−'+rab[i]+' %',30,16,13)}${tuW('je Karte',30,27,7.5,'mini')}</span>` : '')+(inOffen(2) ? `<span class="egg" style="--x:${i < 2 ? 0 : 2};--y:${o-30}"><i class="tu t-erbgut"></i>${tuW('+'+P.eg.reduce((a,b) => a+b,0),30,20,14)}</span>` : '')); }).join('')
+   +(z ? tuW(`Noch ${tsd(z.p-NEK.n)} Nektar, dann gehört dir ${z.t === 'Kronjuwel' ? 'das' : z.t === 'Funkenglut' ? 'die' : 'der'} ${z.t}`,30,311,14,'li')+bal(424,301,214,20,NEK.n/z.p,'gelb') : tuW('Du kannst dir jedes Juwel leisten.',30,311,14,'li'))+ding('data-inf',tuP(654,294,176,34),'infk',tuW('Chancen ansehen',70,17,13.5)+`<i class="sy">${sym('info')}</i>`)+'</div>'; }
 function seiteWunsch(){
-  const L = wunschL(); if (!L.length) return '<div class="leer"><b>Such dir aus, wer stärker wird</b><p>Hier kaufst du gezielt einzelne Karten. Entdecke zuerst eine seltene, epische oder legendäre Art, dann erscheint sie hier.</p></div>';
-  if (!L.includes(wunsch)) wunsch = L[0]; const k = wunsch, q = lvInfo(k), p = WUNSCH[NATUR[k].r], st = cardLv(k), nx = Math.min(5,st+1);
-  return `<div class="wu"><div class="wl"><p><b>Such dir aus, wer stärker wird</b><small>Kein Glück nötig. Nur Karten, die du schon entdeckt hast.</small></p><div class="wg">${L.map(x => `<button data-wu="${x}" class="${x === k ? 'an' : ''}" aria-label="${SPECIES[x].n}">${edelKarte(x)}${nekPreis(WUNSCH[NATUR[x].r])}</button>`).join('')}</div></div>
-   <div class="ed ziel"><i class="str"></i><span class="vn">${tierL(k,st)}<svg viewBox="0 0 48 48"><path d="M4 17h22V6l18 18-18 18V31H4z" fill="#ffd24a" stroke="#1c0830" stroke-width="4" stroke-linejoin="round"/></svg>${tierL(k,nx,{cl:'n'})}</span><b>${SPECIES[k].n}</b><small>Stufe ${st} von 5${q.max ? '' : ' · noch '+q.noch+' bis Stufe '+nx}</small><span class="bal"><i style="width:${Math.round(q.p*100)}%"></i></span><small>${q.max ? st >= 5 ? 'Diese Art ist voll ausgebaut.' : 'Für die nächste Stufe brauchst du einen höheren Rang.' : 'Die nächste Stufe macht sie stärker und verändert Gestalt und Revier.'}</small><button class="gp" data-wk="${k}" ${q.max || NEK.n < p ? 'disabled' : ''}>${q.max ? 'Zurzeit nicht nötig' : NEK.n < p ? 'Es fehlen '+tsd(p-NEK.n) : NKI+tsd(p)}</button></div></div>`; }
-const tropfen = i => { let h = ''; const n = [1,2,3,4,6][i]; for (let r=0;r<n;r++) h += `<span>${NKI.repeat(r+1)}</span>`; return `<div class="tr t${i}">${h}</div>`; };
-const seiteNektar = () => `<div class="fuenf">${POTS.map(([n,e,t],i) => { const b = Math.round(n/parseFloat(e.replace(',','.'))/(100/.99)*100-100); return `<button class="ed nk5 n${i}" data-eu="nektar" style="--h:${i*.6}">${tropfen(i)}<strong>${tsd(n)}</strong><b>${t}</b><small class="mehr">${b ? '+'+b+' % je Euro' : ''}</small>${euro(e)}</button>`; }).join('')}</div>
-  <p class="sn">Nektar bekommst du zurzeit nur durch Spielen: ${DAY_N} für alle drei Tagesaufgaben, ${WEEK_N} extra an jedem siebten vollen Tag, ${RANG_N} für jeden neuen Rang und ${FAM_N} für jede volle Familie im Insektenbuch.</p>
-  <details><summary>Nektarbuch</summary>${NEK.log.length ? NEK.log.slice(0,15).map(l => `<p class="bk"><span>${esc(l[2])}</span><b>${l[1] > 0 ? '+' : ''}${l[1]}</b></p>`).join('') : '<p>Noch keine Buchung.</p>'}</details>`;
-const EUROT = {pass:['Reichspass','30 Tage lang jeden Tag 40 Nektar, dazu trägt dein Volk Gold. Er endet von selbst und verlängert sich nicht. Geplanter Preis: 9,99 €.'], gruender:['Gründerschatz','550 Nektar und eine Goldwabe, einmal je Spieler. Geplanter Preis: 4,99 €.'], nektar:['Nektar aufladen','Geplante Pakete: '+POTS.map(p => tsd(p[0])+' für '+p[1]+' €').join(', ')+'.']};
-let euroSel = null;
+  const L = wunschL(); if (!L.length) return `<div class="bu">${tuB('ant_rot',330,120,120,88)}${tuB('ant_braun',430,130,100,74)}${tuW('Such dir aus, wer stärker wird',422,60,28,'go2')}${tuW('Entdecke zuerst eine seltene, epische oder legendäre Art.<br>Dann hängt sie hier an der Leine.',422,250,16)}</div>`;
+  if (!L.includes(wunsch)) wunsch = L[0]; const k = wunsch, q = lvInfo(k), p = WUNSCH[NATUR[k].r], st = cardLv(k), R = []; for (let i=0;i<L.length;i+=4) R.push(L.slice(i,i+4));
+  return `<div class="bu wu"><div class="wg">${R.map(z => `<div class="wz"><i class="tu t-schnur"></i>${z.map((x,i) => `<button data-wu="${x}" class="${x === k ? 'an' : ''}" aria-label="${SPECIES[x].n}, ${WUNSCH[NATUR[x].r]} Nektar" style="--d:${[-2.6,2,-1.4,3][i]}deg"><i class="tu t-klammer"></i>${pappe(x,78)}<span class="ps" style="--w:82;--h:28;--g:14"><i class="tu t-preis_gelb"></i><b>${nekP(WUNSCH[NATUR[x].r])}</b></span></button>`).join('')}</div>`).join('')}</div>
+   <div class="ziel">${tuB('stufe_breit',0,252,284,68)}${tuB('ant_rot',22,186,84,62)}${tuB('ant_braun',100,188,84,62)}<span class="sk" style="--x:22;--y:26;--d:-4deg">${pappe(k,132)}</span>${tuW(kName(k),216,36,19,'go2',118)}${tuW(RAR[NATUR[k].r].n+'e Karte',216,64,13.5,'kl',118)}${tuW('Du suchst aus.<br>Kein Glück nötig.',216,100,14,'',124)}${tuW(q.max ? st >= 5 ? 'Voll ausgebaut' : 'Mehr geht erst mit höherem Rang' : `Noch ${q.noch} ${q.noch > 1 ? 'Karten' : 'Karte'}<br>bis Stufe ${st+1}`,216,152,14.5,'',116)}${bal(163,174,106,20,q.p,'pink')}
+   <button class="w kauf" data-wk="${k}" ${q.max || NEK.n < p ? 'disabled' : ''} style="${tuP(128,262,150,50)}">${preis(q.max ? 'Nicht nötig' : NEK.n < p ? 'Es fehlen '+tsd(p-NEK.n) : nekP(p),0,0,150,48,q.max || NEK.n < p ? 15 : 23,q.max || NEK.n < p ? 'grau' : 'gelb',-1)}</button></div></div>`; }
+const seiteNektar = () => '<div class="bu">'+POTS.map(([n,e,t],i) => { const b = Math.round(n/parseFloat(e.replace(',','.'))/(100/.99)*100-100), w = WB[i], o = [194,190,186,180,172][i], hb = [62,86,104,146,140][i]; return ding('data-eu="nektar"',tuP(WX[i]-4,0,w+8,292),'nek',tuB(i > 2 ? 'stufe_hoch2' : 'stufe_hoch',0,o-6,w+12,298-o)+tuB('n'+(i+1),2,o-hb+4,w+4,hb)+(i === 4 ? tuB('ant_rot',84,o-hb+22,66,50) : '')+tuW(t,w/2+4,o+22,[16.5,17.5,20,21,26][i],'go2')+tuW(tsd(n)+' Nektar',w/2+4,o+[42,43,44,46,50][i],[13.5,14,15,16.5,18][i])+preis(e+' €',[10,12,16,18,32][i],[250,250,249,249,247][i],w-[4,8,16,20,48][i],[36,37,38,39,41][i],[16,18,19,20,22][i],'gelb',[-1,.8,-.8,.6,-1][i])
+   +(b ? `<span class="rb" style="--x:${w-48};--y:${o-hb-[0,22,20,14,34][i]}">${tuB('rabatt',0,0,60,42)}${tuW('+'+b+' %',30,16,13)}${tuW('je Euro',30,27,7.5,'mini')}</span>` : '')); }).join('')+ding('data-buch',tuP(100,292,644,36),'nbu',tuW('Kaufen geht noch nicht. Nektar verdienst du mit Aufgaben, Rängen und im Insektenbuch.',322,18,14))+'</div>';
+const EUROT = {pass:['Thronpass','30 Tage lang jeden Tag 40 Nektar, dazu trägt dein Volk Gold. Er endet von selbst und verlängert sich nicht. Geplanter Preis: 9,99 €.','fahne'], gruender:['Goldenes Erbe','550 Nektar und ein Goldrausch, einmal je Spieler. Geplanter Preis: 4,99 €.','topf'], nektar:['Nektar aufladen','Geplante Pakete: '+POTS.map(p => p[2]+' '+tsd(p[0])+' für '+p[1]+' €').join(', ')+'.','n5']};
+let euroSel = null; const proz = n => (n*100).toLocaleString('de-DE',{maximumFractionDigits:2})+' %';
+function chanceT(){ const [s,e,l] = kartQ(cards.vl); return `Chance je Karte auf deinem Volkslevel ${cards.vl}: gewöhnlich ${proz(1-s-e-l)}, selten ${proz(s)}, episch ${proz(e)}, legendär ${proz(l)}.${cards.vl < 50 ? ' Mit jedem Volkslevel wird das besser.' : ''} Spätestens nach ${225-cards.pe} weiteren Karten kommt eine epische, nach ${750-cards.pl} eine legendäre.${inOffen(1) ? ' Jede Art ist mit '+proz(ZTEIL)+' ein Insekt.' : ''} Hauptkarten bekommst du zuerst nur in Prüfungen. Gekreuzte Arten gibt es nie zu kaufen.`; }
+const packT = P => `<p><b>${P.n} Karten</b> von höchstens ${P.m || P.s} Arten. Gleiche Karten heben die Stufe.${P.r ? ` Sicher dabei: ${P.r} seltene${P.e ? ' und '+P.e+' epische' : ''}.` : ''}</p>${inOffen(2) ? `<p><b>Erbgut:</b> ${P.eg.map((n,i) => n ? n+' '+['gewöhnlich','selten','episch','legendär'][i] : '').filter(Boolean).join(', ')}.</p>` : ''}${inOffen(3) ? `<p><b>Mutierte Art:</b> ${P.mu === 1 ? 'eine ist sicher dabei' : 'Chance '+proz(P.mu)}.</p>` : ''}`;
 function renderShop(){
-  dayRoll(); $('shopN').innerHTML = NKI+tsd(NEK.n); zahlPop($('shopN'),NEK.n); document.querySelectorAll('#shopTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.st === shopTab));
-  document.querySelector('.shopw').dataset.tab = shopTab;
-  $('shopL').innerHTML = {fenster:seiteFenster, waben:seiteWaben, wunsch:seiteWunsch, nektar:seiteNektar}[shopTab]();
+  dayRoll(); $('shopN').innerHTML = TROPF+tsd(NEK.n); zahlPop($('shopN'),NEK.n); document.querySelectorAll('#shopTabs button').forEach(b => { const an = b.dataset.st === shopTab; b.setAttribute('aria-pressed',an); let i = b.querySelector('i'); if (!i) b.appendChild(i = document.createElement('i')); i.className = 'tu t-tab_'+(an ? 'an' : 'aus'); });
+  document.querySelector('.shopw').dataset.tab = shopTab; $('shopW').className = 'twand t-wand_'+{fenster:'pink', waben:'lila', wunsch:'blau', nektar:'gold'}[shopTab]; const alt = $('shopL').querySelector('.wg'), y = alt ? alt.scrollTop : 0;
+  $('shopL').innerHTML = {fenster:seiteFenster, waben:seiteWaben, wunsch:seiteWunsch, nektar:seiteNektar}[shopTab](); if (y && $('shopL').querySelector('.wg')) $('shopL').querySelector('.wg').scrollTop = y;
   const P = PACK[packSel], E = EUROT[euroSel]; $('packD').hidden = !P && !E;
-  if (E) $('packB').innerHTML = `<div class="pkA">${euroSel === 'gruender' ? edelWabe(PACK[1]) : NKI}</div><div><h2>${E[0]}</h2><p>${E[1]}</p><p class="sn">Kaufen mit echtem Geld ist noch nicht eingebaut. Es wird nichts abgebucht.</p><button class="go" data-pk="-1">Verstanden</button></div>`;
-  else if (P) $('packB').innerHTML = `<div class="pkA">${edelWabe(P,1)}</div><div><h2>${P.t}</h2><p><b>${P.n} Karten</b> von höchstens ${P.m || P.s} Arten. Gleiche Karten stapeln sich und heben die Stufe.</p>${P.r ? `<p>Garantiert: mindestens ${P.r} seltene${P.e ? ' und '+P.e+' epische' : ''} ${P.r+(P.e || 0) === 1 ? 'Karte' : 'Karten'}.</p>` : ''}
-    <p class="sn">Chance je Karte: gewöhnlich 81,95 %, selten 17 %, episch 0,9 %, legendär 0,15 %. Spätestens nach ${225-cards.pe} weiteren Karten kommt eine epische, nach ${750-cards.pl} eine legendäre. Hauptkarten bekommst du zuerst nur in Prüfungen.</p>
-    <button class="go" data-buy="${packSel}" ${NEK.n < P.p ? 'disabled' : ''}>${NEK.n < P.p ? 'Es fehlen '+tsd(P.p-NEK.n)+' Nektar' : 'Kaufen für '+tsd(P.p)+' Nektar'}</button><button class="go ghost" data-pk="-1">Zurück</button></div>`;
-  // Tagesaufgaben: eigene Seite, Nektar erst wenn alle drei fertig sind
-  lobAufgaben();
-  $('questB').innerHTML = `<div class="side">${NEK.mis.map(m => { const n = Math.min(m.v, Math.floor(NEK.cnt[m.k] || 0)); return `<div class="mis ${misDone(m) ? 'ok' : ''}"><p>${MIS[m.k].t(m.v)}</p><em>${misDone(m) ? 'Fertig' : n+' / '+m.v}</em><span class="xp"><i style="width:${Math.round(n/m.v*100)}%"></i></span></div>`; }).join('')}</div>
-    <div class="side"><h3>${NKI}${DAY_N} Nektar</h3><p>Die Belohnung gibt es erst, wenn alle drei Aufgaben fertig sind. Morgen kommen neue.</p><button class="go" id="misGet" ${misAll() && !NEK.got ? '' : 'disabled'}>${NEK.got ? 'Abgeholt' : misAll() ? 'Abholen' : misN()+' von '+NEK.mis.length+' fertig'}</button><p class="lbl" style="margin-top:14px">Jeder siebte volle Tag: ${WEEK_N} extra</p><div class="week">${[...Array(7).keys()].map(i => `<i class="${i < NEK.done%7 ? 'on' : ''}"></i>`).join('')}</div><p class="sn">Ein verpasster Tag kostet dich nichts.</p></div>`;
+  if (euroSel === 'chance') { $('packD').hidden = false; $('packB').innerHTML = `<div class="pkA">${juwel(PACK[4])}</div><div><h2>Chancen</h2><p>${chanceT()}</p>${inOffen(3) ? `<p>Mutierte Art je Juwel: ${PACK.map(p => p.t+' '+proz(p.mu)).join(', ')}.</p>` : ''}<button class="go" data-pk="-1">Verstanden</button></div>`; }
+  else if (euroSel === 'buch') { $('packD').hidden = false; $('packB').innerHTML = `<div class="pkA"><i class="tu t-n3 jw"></i></div><div><h2>Nektarbuch</h2><p>${DAY_N} für alle drei Tagesaufgaben, ${WEEK_N} extra an jedem siebten vollen Tag, ${RANG_N} für jeden neuen Rang, ${FAM_N} für jede volle Familie im Insektenbuch.</p>${NEK.log.length ? NEK.log.slice(0,15).map(l => `<p class="bk"><span>${esc(l[2])}</span><b>${l[1] > 0 ? '+' : ''}${l[1]}</b></p>`).join('') : '<p>Noch keine Buchung.</p>'}<button class="go" data-pk="-1">Zurück</button></div>`; }
+  else if (E) $('packB').innerHTML = `<div class="pkA"><i class="tu t-${E[2]} jw"></i></div><div><h2>${E[0]}</h2><p>${E[1]}</p><p>Kaufen mit echtem Geld ist noch nicht eingebaut. Es wird nichts abgebucht.</p><button class="go" data-pk="-1">Verstanden</button></div>`;
+  else if (P) $('packB').innerHTML = `<div class="pkA">${juwel(P)}</div><div><h2>${P.t}</h2>${packT(P)}<details><summary>Chancen ansehen</summary><p>${chanceT()}</p></details>
+    <div class="pkK"><button class="go" data-buy="${packSel}" ${NEK.n < P.p ? 'disabled' : ''}>${NEK.n < P.p ? 'Es fehlen '+tsd(P.p-NEK.n)+' Nektar' : 'Kaufen für '+tsd(P.p)+' Nektar'}</button><button class="go ghost" data-pk="-1">Zurück</button></div></div>`;
+  renderAufg();
 }
-$('shopTabs').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b){ shopTab = b.dataset.st; $('shopL').scrollTop = 0; renderShop(); } });
-$('shopL').addEventListener('click', e => { const b = e.target.closest('[data-pk],[data-off],[data-eu],[data-wu],[data-wk]'); if (!b || b.disabled) return; const D = b.dataset;
-  if (D.pk){ packSel = +D.pk; return renderShop(); } if (D.eu){ euroSel = D.eu; return renderShop(); } if (D.wu){ const y = document.querySelector('.wg').scrollTop; wunsch = D.wu; sfx('click',.3); renderShop(); document.querySelector('.wg').scrollTop = y; return; }
-  if (D.wk){ const k = D.wk, p = WUNSCH[NATUR[k].r]; cardT.pull(); if (!cards.c[k] || lvInfo(k).max || !nektar(-p,'Wunschkarte '+SPECIES[k].n)) return renderShop(); giveStacks([[k,1]],'Wunschkarte'); return renderShop(); }
+// Tagesaufgaben: drei Blätter am Ast, Nektar erst wenn alle drei fertig sind (Vorlage: vorlagen/welt/bereich_aufgaben.jpg)
+function renderAufg(){
+  lobAufgaben(); const voll = misAll() && !NEK.got, rest = 7-NEK.done%7;
+  $('questB').innerHTML = `<div class="bu"><div class="w bla" style="${tuP(10,0,550,326)}">${tuB('ast',0,8,540,30)}${NEK.mis.map((m,i) => { const n = Math.min(m.v,Math.floor(NEK.cnt[m.k] || 0)), f = misDone(m), q = n/m.v, x = [22,8,28][i], y = [30,124,222][i]; return `<div class="w blt ${f ? 'ok' : ''}" style="${tuP(x,y,506,90)};--d:${[-.7,.8,-.6][i]}deg">${tuB('schnur',i ? 120 : 110,-16,3.4,30,'background-size:4000% 100%')}${tuB('schnur',390,-16,3.4,30,'background-size:4000% 100%')}${tuB('blatt_'+(f ? 'a' : ['b','c','b'][i]),0,0,506,88)}<i class="sy">${sym(MIS[m.k].s)}</i>${tuW(MIS[m.k].t(m.v),116,22,19,'li du')}${bal(114,55,240,15,q,'hell')}${f ? tuB('haken',398,16,52,44) : tuB('ant_rot',104+q*212,32,38,28)+tuB('tropfen',358,45,20,27)+tuW(tsd(n)+' von '+tsd(m.v),428,56,15,'du',96)}</div>`; }).join('')}</div>
+   <div class="w loh" style="${tuP(574,0,262,326)}">${tuB('wurzel',24,-4,212,46)}${tuB('tropfen',74,34,112,150,voll ? '--ani:1' : '')}${tuW(DAY_N,130,122,36)}${tuB('ant_rot',22,150,80,59)}${tuB('ant_braun',156,150,80,59,'transform:scaleX(-1)')}<button class="w hol" id="misGet" ${voll ? '' : 'disabled'} style="${tuP(16,200,232,54)}">${tuB(voll ? 'brett_gelb' : 'stufe_flach',0,0,232,54)}${tuW(NEK.got ? 'Morgen kommen neue' : voll ? 'Abholen' : misN()+' von '+NEK.mis.length+' fertig',114,voll ? 24 : 27,voll ? 24 : 17,voll ? 'du' : '')}</button>
+   ${tuB('schnur',10,254,244,20)}${[...Array(7).keys()].map(i => { const a = 30+i*33, b = 262+Math.sin(i*.55)*8; return i === 6 ? tuB('tropfen',a-10,b-4,36,48)+tuW(WEEK_N,a+7,b+27,13) : tuB(i < NEK.done%7 ? 'tropfen' : 'tropfenleer',a-9,b,22,30); }).join('')}${tuW(`Noch ${rest} ${rest > 1 ? 'volle Tage' : 'voller Tag'}: ${WEEK_N} extra`,130,318,13.5)}</div></div>`;
+}
+setInterval(() => { const e = $('tagRest'); if (e) e.textContent = stdRest(); },30000);
+for (const id of ['shopTabs','shopN']) $(id).addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b){ shopTab = b.dataset.st; $('shopL').scrollTop = 0; renderShop(); } });
+$('shopL').addEventListener('click', e => { const b = e.target.closest('[data-pk],[data-off],[data-eu],[data-wu],[data-wk],[data-ges],[data-inf],[data-buch]'); if (!b || b.disabled) return; const D = b.dataset;
+  if ('ges' in D){ gesHol(); return renderShop(); } if ('inf' in D || 'buch' in D){ euroSel = 'inf' in D ? 'chance' : 'buch'; return renderShop(); }
+  if (D.pk){ packSel = +D.pk; return renderShop(); } if (D.eu){ euroSel = D.eu; return renderShop(); } if (D.wu){ wunsch = D.wu; sfx('click',.3); return renderShop(); }
+  if (D.wk){ const k = D.wk, p = WUNSCH[NATUR[k].r]; cardT.pull(); if (!cards.c[k] || lvInfo(k).max || !nektar(-p,'Traumkarte '+SPECIES[k].n)) return renderShop(); giveStacks([[k,1]],'Traumkarte'); return renderShop(); }
   nekT.pull(); const i = +D.off, o = NEK.sold[i]; if (!o || o.out) return renderShop(); if (NEK.n < o.p) return toastShop('Es fehlen '+tsd(o.p-NEK.n)+' Nektar.'); if (!nektar(-o.p, o.n+' × '+SPECIES[o.k].n)) return; NEK.sold[i].out = true; saveNek(); giveStacks([[o.k,o.n]], 'Angebot des Tages'); renderShop(); });
 function toastShop(t){ let x = $('shopL').querySelector('.hinT'); if (!x){ x = document.createElement('p'); x.className = 'hinT'; $('shopL').appendChild(x); } x.textContent = t; clearTimeout(toastShop.t); toastShop.t = setTimeout(() => x.remove(),2200); }
 $('packB').addEventListener('click', e => { const b = e.target.closest('[data-buy],[data-pk]'); if (!b || b.disabled) return; packSel = -1; euroSel = null; if (b.dataset.buy) buyPack(+b.dataset.buy); renderShop(); });

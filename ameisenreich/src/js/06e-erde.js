@@ -10,7 +10,7 @@ function erdFleck(x,o,nah){ const [cx,cy,rx,ry] = o.b, R = mulberry32(9); x.save
   if (nah) erdLicht(x,cx,cy,rx*.9,o.f,.34,.55); erdRisse(x,o.b,nah ? .5 : .1,nah ? mixC(o.f,'#fff6e4',.35) : 'rgba(214,150,96,.5)'); }
 const SCHLOSS = '<svg viewBox="0 0 26 30" aria-hidden="true"><path d="M6 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#2a1006" stroke-width="7"/><path d="M6 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#e8edf2" stroke-width="3.4"/><rect x="2.5" y="12.5" width="21" height="15" rx="4" fill="#ffc83a" stroke="#2a1006" stroke-width="2.6"/><circle cx="13" cy="19" r="2.4" fill="#2a1006"/><path d="M13 19v5" stroke="#2a1006" stroke-width="2.4"/></svg>';
 const erdText = k => (AUFV[k] ? cards.vl : cards.won+1) >= AUFAB[k] && BALD.includes(k) ? 'Kommt bald' : 'Ab '+(AUFV[k] ? 'Volkslevel ' : 'Level ')+AUFAB[k];
-const erdSchild = (k,n,nah,kl='') => `<button class="erds ${kl}${nah ? ' nah' : ''}" data-erde="${k}" aria-label="${n}, noch gesperrt, ${erdText(k)}"><span>${SCHLOSS}<b>${n}</b><small>${erdText(k)}</small></span></button>`;
+const erdSchild = (k,n,nah,kl='') => `<button class="erds ${kl}${nah ? ' nah' : ''}" data-erde="${k}" aria-label="${n}, noch gesperrt, ${erdText(k)}"><span class="t-brett_holz">${SCHLOSS}<b>${n}</b><small>${erdText(k)}</small></span></button>`;
 // Zucht, Mutation und Kreuzung liegen im Bereich Karten
 const ZUCHT = [['zucht','Zucht','#9adf6a'],['mut','Mutation','#c88aff'],['kreuz','Kreuzung','#ff9ad0']];
 function erdZucht(){ zuBereit(); const I = $('cardInfo'); if (!I.querySelector('.erdz')) I.innerHTML = '<div class="erdz">'+ZUCHT.map(() => '<div><canvas width="720" height="240"></canvas><i></i></div>').join('')+'</div>'; const zu = ZUCHT.filter(z => !cards.auf.includes(z[0])), nah = zu.length ? zu[0][0] : '';
