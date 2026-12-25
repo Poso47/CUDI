@@ -260,7 +260,7 @@ function revUp(){
   const {x,y} = d.t, i = nIdx(x,y);
   if (rpan && !(roomAt(c,x,y) === 0 || c.nest.rv[i])){ rpan = null; return revHud(); }
   if (rtool.k === 'queen'){ const e = moveQueen(c,x,y); toast(e || 'Die Königin ist umgezogen.', e ? 'rain' : 'good'); if (!e) rtool = {k:'none'}; revHud(); return; }
-  const r = roomAt(c,x,y); if (r === 0) return openRev({k:'queen'},i);
+  const r = roomAt(c,x,y); if (r === 0){ openRev({k:'queen'},i); return hofTipp(); }
   const z = c.nest.rv[i]; if (z) return openRev(z <= 10 ? {k:'rv', sp:c.rev.deck[z-1]} : {k:z === LAGER ? 'lager' : 'brut'},i);
   toast(c.nest.t[i] === 3 ? 'Stein hält jeden auf, auch deine Gräberinnen.' : c.nest.t[i] === 0 ? 'Freie Fläche. Mit dem Hammer kannst du hier bauen.' : rtool.k === 'bau' ? 'Hier ist noch Erde. Grabe zuerst mit der Schaufel frei.' : 'Erde. Mit der Schaufel gräbst du sie weg.');
 }
@@ -306,7 +306,7 @@ function revEnd(won){
   endZahlen(c.st.gathered,c.st.born,c.st.kills,c.nest.dug);
   if (won && !last){ $('btnAgain').textContent = STORY[i+1].deck ? 'Nächstes Level' : 'Deck wählen'; endAction = () => { settings.story = i+1; saveSettings(); if (STORY[i+1].deck) beginStory(i+1); else { $('end').hidden = true; showMenu('prep'); } }; }
   else { $('btnAgain').textContent = 'Nochmal'; endAction = () => beginStory(i); }
-  setTimeout(() => { $('end').hidden = false; }, 900);
+  const hw = hofSagt(won ? 'sieg' : 'niederlage',2500); setTimeout(() => { hofStill(); $('end').hidden = false; }, hw ? 2400 : 900);
 }
 
 $('ralarm').addEventListener('click', () => { setView('under'); revHud(); });

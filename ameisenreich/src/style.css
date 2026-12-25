@@ -688,3 +688,12 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 #dsBody{padding-right:22px;} #spy[hidden]{display:none;} #app.lc .sendl .go{padding-top:8px;padding-bottom:10px;margin-top:6px;} #duelBody:has(.warn) .mob{height:60px;} #duelBody .warn{font-size:13px;margin:3px 0 0;} #duelBody:has(.warn) .drow.klein{margin-top:5px;}
 @container (max-width:700px){#duelBody:has(.warn) .mob{height:42px;} #app.lc #deckNow .kc b,#app.lc #ddNow .kc b,.slots .kc b{font-size:10.5px;line-height:1.1;} #app.lc #ddNow .kc small,#app.lc #deckNow .kc small{font-size:10px;} #app.lc #ddNow .kc,#app.lc #deckNow .kc{min-height:0;} .srow{gap:6px;margin-bottom:4px;}}
 @container (max-width:700px){#raubH{left:65.4%;}}
+/* Die Königin spricht */
+#hofS{position:absolute;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;padding:5px 14px 6px 5px;border-radius:16px;border:3px solid #3a1a0c;background:#f6e3bc;color:#2c140a;box-shadow:0 4px 12px rgba(0,0,0,.45);pointer-events:none;font:600 15px/1.22 Fredoka,sans-serif;}
+#hofS[hidden]{display:none;}
+#hofS.eng{font-size:13px;padding:3px 11px 3px 4px;gap:6px;border-width:2px;} #hofS.eng img{width:32px;height:32px;border-radius:9px;}
+#hofS.an{animation:hofAn .32s cubic-bezier(.2,1.5,.5,1);}
+#hofS img{flex:0 0 auto;width:50px;height:50px;border-radius:12px;border:2px solid #3a1a0c;object-fit:cover;background:radial-gradient(#f0b070,#b04a20);}
+#hofS img.k_biene{background:radial-gradient(#ffe08a,#b8720c);} #hofS img.k_spinne{background:radial-gradient(#b0b4ff,#4040a0);}
+@keyframes hofAn{from{transform:translateX(-50%) scale(.7);opacity:0;}to{transform:translateX(-50%) scale(1);opacity:1;}}
+@media (prefers-reduced-motion:reduce){#hofS.an{animation:none;}}

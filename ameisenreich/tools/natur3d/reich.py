@@ -22,7 +22,7 @@ def fetzen(anf,ziel,br,c1,c2,glut,rund=1.7):   # schwerer Umhang, unten zerrisse
     for i in range(NU+1):
         w=[]
         for k in range(NV+1):
-            t=i/NU*max(.45,zack[k]); e=k/NV*2-1; q=e*(rund-.1*t); weit=br*(.36+.8*t**.65); fa=S(e*17+t*2.0)*(.014+.06*t)+S(e*7-t*3)*.035*t; p=A.lerp(Z,t)+V((0,0,.36*S(min(1,t*1.1)*2.7)-.05*t))+V((fa*.4,S(q)*(weit+fa),C(q)*(weit*.92+fa)-weit*.92)); p.x+=.3*t*abs(e)**2-.05*t**4*C(e*9); p.z+=.10*t**3*S(e*11+1); br_=max(0,(i/NU-.86)/.14); w.append(n.pt(p,mi(mi(hx(c1),hx(c2),t*.8+fa*3),(.004,.002,.002),br_**.6)))
+            t=i/NU*max(.45,zack[k]); e=k/NV*2-1; q=e*(rund-.1*t); weit=br*(.36+.8*t**.65); fa=S(e*17+t*2.0+(PH if PH>=0 else 0)*TAU)*(.014+.06*t)+S(e*7-t*3)*.035*t; p=A.lerp(Z,t)+V((0,0,.36*S(min(1,t*1.1)*2.7)-.05*t))+V((fa*.4,S(q)*(weit+fa),C(q)*(weit*.92+fa)-weit*.92)); p.x+=.3*t*abs(e)**2-.05*t**4*C(e*9); p.z+=.10*t**3*S(e*11+1); br_=max(0,(i/NU-.86)/.14); w.append(n.pt(p,mi(mi(hx(c1),hx(c2),t*.8+fa*3),(.004,.002,.002),br_**.6)))
         L.append(w)
     for i in range(NU):
         for k in range(NV): n.f.append((L[i][k],L[i][k+1],L[i+1][k+1],L[i+1][k]))
@@ -37,6 +37,14 @@ def zelle(n,p,nn,a,r,c,ci,hoch=.05):   # sechseckige Goldplatte mit abgeschrägt
     for u,v in zip(R,R[1:]):
         for i in range(6): n[0].f.append((u[i],u[(i+1)%6],v[(i+1)%6],v[i]))
     n[1].kugel(p+nn*hoch*.30,(r*.5,)*3,ci,n=14) if False else n[1].f.append(tuple(n[1].pt(p+(a*C(i/6*TAU)+b*S(i/6*TAU))*r*.56+nn*hoch*.62,ci) for i in range(6)))
+KRONE_H=(((1.04,.13,1.8),(-.12,.06,.62),.08),((.94,.27,1.76),(-.2,.34,1.02),.12),((.8,.37,1.68),(-.4,.56,.74),.095),((.68,.33,1.56),(-.5,.56,.34),.07))
+def hornkrone(kn,dk,sp,kurz=1):   # kurz<1: abgebrochene Stümpfe
+    for (x,y,z),(dx,dy,dz),w in KRONE_H:
+        for e in(-1,1):
+            P=[(x,e*y,z-.06),(x+dx*.25*kurz,e*(y+dy*.75*kurz),z+dz*.4*kurz),(x+dx*.62*kurz,e*(y+dy*1.05*kurz),z+dz*.78*kurz),(x+dx*.8*kurz,e*(y+dy*.8*kurz),z+dz*1.05*kurz)]; horn(kn,P,w,dk,sp if kurz==1 else hx('#7a2a14'),1)
+    horn(kn,[(1.18,0,1.76),(1.2,0,1.76+.34*kurz),(1.12,0,1.76+.69*kurz),(1.08,0,1.76+1.09*kurz)],.115,dk,sp if kurz==1 else hx('#7a2a14'),1)
+def k_hornkrone():
+    dk,sp=hx('#1c0a08'),hx('#e8661a'); kn=Netz(stoff('horn',.32,.1,.5,bump=.35,bs=24,fleck=.2)); hornkrone(kn,dk,sp); kn.fertig('hoerner'); pz=risse(chitin('panzer',rau=.5,coat=.12),'#ff8a1e',2.6,.034,7,1); faerben(form('reif',[((.93+C(i/14*TAU)*.24,S(i/14*TAU)*.36,1.66-.1*(C(i/14*TAU)<0)),(.13,.13,.12),hx('#5a1410')) for i in range(14)],pz,.024,4),lambda p,n:hx('#5a1410')); stein3((1.24,0,1.7),.09,'#ff9a1e',(1,0,.2))
 def k_karmina():
     global LID; LID=hx('#1c0a08'); stein,tief,glut=hx('#5a1410'),hx('#120506'),'#ff8a1e'; pz=risse(chitin('panzer',rau=.5,bump=.6,coat=.12),glut,2.6,.034,7,1); fein=risse(chitin('panzer2',rau=.5,coat=.12),glut,3.6,.026,6,1)
     farbe=lambda p,n:mi(mi(stein,hx('#7a2414'),max(0,n.z)*.45),tief,max(0,-n.z)*.6)
@@ -49,9 +57,8 @@ def k_karmina():
         P=[(1.24,e*.3,1.2),(1.38,e*.6,1.0),(1.58,e*.66,.78),(1.74,e*.44,.6),(1.78,e*.14,.52)]; horn(kn,P,.115,dk,sp,.5)
         for j,(x,y,z,l) in enumerate(((1.48,.58,.88,.14),(1.64,.56,.73,.15))): horn(kn,[(x,e*y,z),(x+.0,e*(y-l*.6),z-.01),(x+.05,e*(y-l),z-.02)],.055,dk,sp)
         # Hornkrone wächst aus dem Kopf
-        for (x,y,z),(dx,dy,dz),w in(((1.04,.13,1.8),(-.12,.06,.62),.08),((.94,.27,1.76),(-.2,.34,1.02),.12),((.8,.37,1.68),(-.4,.56,.74),.095),((.68,.33,1.56),(-.5,.56,.34),.07)): horn(kn,[(x,e*y,z-.06),(x+dx*.25,e*(y+dy*.75),z+dz*.4),(x+dx*.62,e*(y+dy*1.05),z+dz*.78),(x+dx*.8,e*(y+dy*.8),z+dz*1.05)],w,dk,sp,1)
         for j in range(4): horn(kn,[(.42-.2*j,e*(.3-.02*j),1.5-.05*j),(.32-.2*j,e*(.46-.02*j),1.7-.05*j),(.2-.2*j,e*(.5-.03*j),1.88-.09*j)],.075-.008*j,dk,sp,1)
-    horn(kn,[(1.18,0,1.76),(1.2,0,2.1),(1.12,0,2.45),(1.08,0,2.85)],.115,dk,sp,1); kn.fertig('hoerner'); stein3((1.36,0,1.68),.075,'#ff9a1e',(1,0,.55))
+    hornkrone(kn,dk,sp,1 if KR else .2); kn.fertig('hoerner'); KR and stein3((1.36,0,1.68),.075,'#ff9a1e',(1,0,.55))
     f=Netz(fein)
     for e in(-1,1): fuehler(f,(1.28,e*.16,1.62),(1.62,e*.4,2.0),(2.2,e*.55,1.72),.042,tief,'#ffa040')
     f.fertig('fuehler'); be=Netz(risse(chitin('beinpanzer',rau=.45),glut,2.6,.024,5,.8)); hr=[]; do=Netz(kn.m)
@@ -60,6 +67,7 @@ def k_karmina():
             bein(be,(h[0],e*h[1],h[2]),(g[0],e*g[1]*.8,g[2]),(ft[0],e*ft[1]*.7,ft[2]),.115,stein,e,i,hr)
     for a in hr[::3]: p=a[0]; horn(do,[p,p+V(a[1]).normalized()*.06,p+V(a[1]).normalized()*.13],.02,dk,sp)
     be.fertig('beine'); do.fertig('dornen')
+    if o.get('larve','0')=='1': larve3((1.98,-.05,.78),.85,.3)
     if UM: fetzen((.3,0,1.6),(-2.3,0,1.2),.92,'#8a0c10','#2a0408','#ff7a1e')
 def fenster(h,L,B,richt,neig,m,am):   # Flügel wie ein Kirchenfenster: Wabenzellen in Honig, Rubin und Gold
     n=Netz(m); h,d=V(h),V(richt).normalized(); a=(V(neig)-d*V(neig).dot(d)).normalized(); up=d.cross(a); f=lambda t,e:h+d*L*t+a*B*(e*(S(min(1,t*.93+.04)*3.0)**.62)+.18*t)+up*(.07*S(t*3)+.03*S(e*4+t*9)); NI,NK=190,64; G=[]; far=[hx(c) for c in('#ffc22e','#ff8a14','#ffe07a','#e0401a','#ffb01e','#ffd860')]
@@ -149,6 +157,7 @@ def k_nyxara():
             if AUF:
                 if i==0 and o.get('ruhig','0')=='0': g2=H+V((.62,e*.55,.72 if e<0 else .5)); f2=g2+V((.95,-e*.05,.30 if e<0 else -.05))
                 else: f2=DREHI@f2
+            if LAUF: q=(PH+i*.5+(0 if e<0 else .5))*TAU; f2=f2+V((S(q)*.34,0,max(0,C(q))*.28)); g2=g2+V((S(q)*.15,0,max(0,C(q))*.12))
             klinge(be,H,g2,f2,.125,nacht,sil,e)
     be.fertig('beine'); se=glueh(stoff('seide',.4,.3,.3,bump=0,fleck=.05),'#cfe0ff',.06); k=Netz(se); tau_=Netz(glueh(stoff('tau',.03,0,1,bump=0,fleck=0,glanz=1),'#8ad4ff',.9)); M0=V((.46,0,1.56)); W_=[]; NZ=11
     for j in range(NZ):   # Seidenkrone: Nadeln, dazwischen gespannte Fäden mit Tau

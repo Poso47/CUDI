@@ -252,3 +252,6 @@ Design D (Rinde, Lehm, Holz, Chitin, Bernstein) auf alle Knöpfe, Felder und Fen
 
 ## Auftrag 25.12.: Film auf Kinoniveau
 1. Teamwahl: Königinnen bildfüllend und mächtig, neues Aussehen (die bisherigen 3D-Königinnen findet der Nutzer langweilig, Richtung erfragt). 2. Schlacht: klare Linien statt Haufen, jede Biene eigene Haltung. 3. Blitz mit Verästelung und Licht, Riss im Herz als echter Bruch. 4. Filmmusik mit freier Lizenz (`CREDITS.md`). Erst Skizzen, dann einbauen. Danach nach Erde und Wiese fragen.
+
+## Fassung 23 (25.12.): Königinnen und Sprüche
+Auftrag: die drei neuen Königinnen bauen, je Anlass 10 Sprüche für jede. Erledigt: Film und Teamwahl mit neuen Modellen, 11 Anlässe × 10 Sprüche × 3 (`src/js/04o-sprueche.js`), 10 Streitgespräche in der Teamwahl, Sprechblase (`src/js/07l-hof.js`), Test `tools/hof-test.mjs`. Danach offen: Skizzen Schlacht, Blitz und Riss im Herz, Musikwahl, dann nach Erde und Wiese fragen.
