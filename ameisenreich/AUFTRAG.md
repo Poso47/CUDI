@@ -240,3 +240,6 @@ Eine Geschichte für Ameise, Biene und Spinne ausarbeiten, je Team aus eigener S
 
 ## Auftrag 25.12.: Vorfilm, Teamwahl, mächtige Königinnen
 Geschichte spannender machen, einen Vorfilm wie im Cartoon entwerfen, danach die Teamwahl mit drei epischen Königinnen, Grenze je Kapitel streichen (nur Volkslevel 50). Nur Vorschau und Skizzen. Ergebnis: `vorlagen/geschichte/Vorfilm.mp4`, Bilder 4 bis 11, Quelle `tools/geschichte/` (`maechtig.js`, `film.js`, `video.mjs`).
+
+## Auftrag 25.12.: Längerer Film, Wahl vor der Larve, Königinnen als Mittelding
+Film flüssiger (60 Bilder je Sekunde, echte Lauf- und Flugbewegung) und länger, Teamwahl vor den Larvenfund ziehen, danach die Flucht der gewählten Königin zeigen, die ins Tutorial führt. Königinnen neu als Mittelding aus Bösewicht und Heldin. Nur Vorschau. Quelle `tools/geschichte/` (`mitte.js`, `film.js`, `video.mjs`, `bogen.mjs`).

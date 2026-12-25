@@ -220,7 +220,7 @@ Echtes Vorbild mit Quelle in `NATUR.md` · klarer Auslöser · ohne Text sichtba
 Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farbe **und** Symbol: ● gewöhnlich, ◆ selten, ▲ episch, ★ legendär.
 
 ### Drei Völker ✔
-1. Ameise, 2. Biene, 3. Spinne, alle gleich groß und voll spielbar. Beim ersten Start wählt man sein Volk, erst nach dem Vorfilm (✔ 25.12., Ablauf in `GESCHICHTE.md`). Völker können gegeneinander kämpfen und befreundet sein.
+1. Ameise, 2. Biene, 3. Spinne, alle gleich groß und voll spielbar. Beim ersten Start wählt man sein Volk, nach Film 1 und **vor** dem Fund der Larve; danach zeigt Film 2 die Flucht der gewählten Königin mit Larvenfund, dann Tutorial (✔ 25.12., Ablauf in `GESCHICHTE.md`). Völker können gegeneinander kämpfen und befreundet sein.
 
 ### Für alle Spieler ✔
 Das Spiel wird veröffentlicht. Was auf einem Gerät geht, muss auf jedem gehen, auch auf vielen Geräten gleichzeitig.
@@ -473,6 +473,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. | **Go: 15 Königinnen, Fähigkeiten, Hügel und Lobby einbauen ✔**, Freischaltung bis Level 50 verteilt ✔. Gewünscht: 5 Ideen für Mutationen und Kreuzungen bei der Königin, erst als Skizze | Königin, Nest, Lobby |
 | 25.12. | **Eine Hauptgeschichte für alle drei Völker, je Team eine andere Sicht ✔.** Beginn mit Krieg, Kampf, Hunger, dann Neuaufbau ✔. Kreuzung im Lauf der Geschichte, möglichst passend zum Duell ✔. Netzherrin ist eine Kreuzung ✔. Volkslevel durch EXP, daneben Story-Level ✔. Sichere Karten der letzten vier Prüfungen ✔. Ausarbeitung und Skizzen gezeigt ○ (`GESCHICHTE.md`, `vorlagen/geschichte/`) | Geschichte, Level, EXP |
 | 25.12. | **Vorfilm wie im Cartoon, dann Teamwahl mit den drei Königinnen ✔.** Das gewählte Volk bestimmt Geschichte, Tiere und Möglichkeiten ✔. Königinnen dort viel mächtiger ✔. Grundsatz der Geschichte gut, spannender machen ✔. Grenze je Kapitel abgelehnt, nur Volkslevel 50 ✔. Vorfilm, Teamwahl und elf Wendungen gezeigt ○ | Geschichte, Start, EXP |
+| 25.12. | **Neue Reihenfolge ✔:** Film 1 → Teamwahl → Film 2 (Flucht, Larve entdeckt) → Tutorial. Film länger und flüssiger ✔. Urköniginnen: weder Bösewichte noch Heldinnen, sondern ein **Mittelding ✔** (Ausführung `mitte.js` ○). Drei Larven ○ | Geschichte, Start |
 | 25.12. | **30 Körperteile ✔.** Gezeigt, Ja steht aus ○: Level 32 bis 50 in vier Gebieten mit je einer Regel: Herbstwald 32–36 (Laubfall, Hirschkönig), Flussufer 37–41 (Hochwasser, Sandohrwurm), Frostland 42–45 (Bodenfrost, Rote Mordwanze), Weltenbaum 46–50 (Spinnennetze, Netzherrin). Skizzen `vorlagen/level_32_50/`, Quelle `tools/entwurf-level/`. Hauptkarten der vier Prüfungen ✔: Wanderameise, Explodierende Ameise, Patronenameise, Riesenameise | Geschichte, Königin |
 | 25.12. | **Kreuzung bei den Karten ✔, Erbstücke bei der Kreuzung ✔, Level nach sinnvoller Reihenfolge ✔.** Eingebaut (Fassung 17): gesperrte Bereiche als Erde mit Aufbruch, Kartenbereich als Kammer | Lobby, Zucht, Königin |
 | 25.12. | **Drei Erbstücke ✔, mit Veränderung je Stufe ✔. Zucht und Mutation in der Lobby im Bereich Karten ✔. Gesperrte Bereiche der Lobby sind noch Erde, als freischaltbar gekennzeichnet, und brechen beim Erreichen des Levels mit Animation auf ✔** | Königin, Zucht, Lobby |
