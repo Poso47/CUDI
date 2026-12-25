@@ -306,3 +306,13 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [ ] Aufgaben
 - [ ] Duell
 - [ ] Karten
+
+## 26.12.: Vier Bereiche einbauen (Fassung 27)
+Schatzkammer (4 Seiten, wachsender Inhalt, Geschenk der Königin), Aufgaben (werden schwerer, passen sich an), Duell und Karten nach `vorlagen/welt/` im getuschten Stil einbauen. Bedienung, Preise und Freischaltungen bleiben.
+- [ ] Tuschewerkzeug ins Spiel, Schrift
+- [ ] Schatzkammer samt Öffnen und Geschenk
+- [ ] Juwelen mit Insekten, Erbgut, Mutation nach Volkslevel
+- [ ] Aufgaben: Schwierigkeit
+- [ ] Duell, Karten
+- [ ] Alle Tests, Fassung 27
+
