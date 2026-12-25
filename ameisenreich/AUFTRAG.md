@@ -237,3 +237,6 @@ Tempo von Laufen, Graben und Bauen deutlich senken, ohne die Schwierigkeit zu ä
 
 ## Auftrag 25.12.: Hauptgeschichte und zwei Arten von Leveln
 Eine Geschichte für Ameise, Biene und Spinne ausarbeiten, je Team aus eigener Sicht, Beginn mit Krieg, Kampf, Hunger, dann Neuaufbau. Kreuzung und Duell in der Handlung verankern, die Netzherrin als Kreuzung. Volkslevel (EXP) und Story-Level trennen und durchrechnen. Nur Konzept und Skizzen, Bau erst nach dem Ja. Ergebnis: `GESCHICHTE.md`, `vorlagen/geschichte/`.
+
+## Auftrag 25.12.: Vorfilm, Teamwahl, mächtige Königinnen
+Geschichte spannender machen, einen Vorfilm wie im Cartoon entwerfen, danach die Teamwahl mit drei epischen Königinnen, Grenze je Kapitel streichen (nur Volkslevel 50). Nur Vorschau und Skizzen. Ergebnis: `vorlagen/geschichte/Vorfilm.mp4`, Bilder 4 bis 11, Quelle `tools/geschichte/` (`maechtig.js`, `film.js`, `video.mjs`).

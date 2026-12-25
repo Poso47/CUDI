@@ -10,6 +10,15 @@
 - Die Gegnerin am Ende (Netzherrin) ist eine Kreuzung.
 - Volkslevel kommen durch EXP, daneben gibt es Level für die Geschichte.
 
+- Grundsatz der Geschichte ist gut ✔, sie soll spannender werden ✔.
+- **Ablauf beim ersten Start ✔:** Vorfilm wie im Cartoon (nur ansehen) → die drei Königinnen stehen da → Volk wählen → ab dann Geschichte, Tiere und alle Möglichkeiten dieses Volks. Team Ameise spielt Ameise, Team Biene Biene, Team Spinne Spinne.
+- Die drei Königinnen sehen viel mächtiger und epischer aus ✔.
+
+## Vorfilm und Teamwahl ○ (`vorlagen/geschichte/Vorfilm.mp4`, Bilder 6 bis 11)
+Acht Szenen: Der Bund, Das Herz bricht, Drei Anklagen, Der Krieg, Königin gegen Königin, Der Baum fällt, Das Kind erwacht, Deine Wahl. Im Spiel selbst gezeichnet, kein großes Video zum Laden, überspringbar.
+Die drei Urköniginnen (Namen ○): **Karmina** (Ameisen, Obsidian und Glut), **Aurelia** (Bienen, Gold und Sonne), **Nyxara** (Spinnen, Silber und Nacht). Von vorn gezeichnet, Quelle `tools/geschichte/maechtig.js`. Sie sind die Mütter der spielbaren Königinnen: Der Spieler führt eine kurz in voller Macht, verliert alles und baut mit ihrer Tochter neu auf.
+Solange Bienen und Spinnen noch nicht gebaut sind, darf die Teamwahl nur anbieten, was wirklich spielbar ist.
+
 ## Kern ○
 Unter dem Weltenbaum lag das Bernsteinherz. Es hielt das Land warm und gehörte allen drei Völkern. In einer Nacht zerbrach es. Jedes Volk sah nur einen Teil und beschuldigte ein anderes:
 
@@ -31,12 +40,27 @@ Unter dem Weltenbaum lag das Bernsteinherz. Es hielt das Land warm und gehörte 
 
 Sie ist nicht böse. Sie friert, weil das Herz in ihr zerbrochen ist, und sammelt die Splitter. Am Ende schlägt das Herz weiter und gehört wieder allen.
 Aussehen: Ameisenkörper, Flügel aus Spinnenseide, Hinterleib aus leuchtenden Waben. Ausnahme zur Regel „zwei Eltern“, nur sie hat drei. Der Spieler kreuzt weiter aus zwei Arten.
+**Empfehlung zu Duell und Kreuzung (der Nutzer hat nach meiner Meinung gefragt):** Das Kind bei Level 7 ist die erste Kreuzung der Geschichte und löst zugleich das Duell aus. Selbst kreuzen ab 36. So stimmen beide Wünsche: Kreuzung passt zum Duell, und das eigene Kreuzen kommt viel später als die Zucht.
 
 ## Anfang ○: drei kurze spielbare Szenen, überspringbar
 1. **Krieg** (etwa 1 Minute): ein riesiges Volk führen und sehen, was einmal möglich ist.
 2. **Kampf und Flucht:** Der Baum bricht. Die Königin mit der Duftspur in Sicherheit bringen.
 3. **Hunger:** Winter, leere Vorräte, mit dem letzten Krümel sechs Töchter großziehen.
 Dann beginnt Level 1 (bisheriges Level 1 mit sechs Töchtern bleibt).
+
+## Spannung: jedes Kapitel endet mit einer Wendung ○
+1. Mischwald: Die Wolfsspinne lässt die Königin leben. Sie sucht etwas.
+2. Blumenwiese: Die Larve nennt dich Mutter. Alle greifen an. **Duell.**
+3. Wüste: Jemand verrät das Lager, eine aus dem eigenen Volk.
+4. Dschungel: Das Kind spinnt sich ein. Nachts laufen die Ameisen im Schlaf zu ihm.
+5. Sumpf: Die geretteten Bienen warnen: „Töte die Puppe, solange du kannst.“
+6. Vulkanland: Das Herz war ein Ei, und in der Glut liegt noch eins.
+7. Pilzhöhle: Alte Bilder zeigen das Ende. Auf dem letzten ist der Spieler zu sehen.
+8. Herbstwald: Die Puppe ist leer. Die Verräterin hat ihr geöffnet, der Duft des Kindes hat sie gelenkt. **Kreuzung.**
+9. Flussufer: Die erste der drei Königinnen verschwindet.
+10. Frostland: Frieden, und in derselben Nacht greift die Netzherrin an.
+11. Weltenbaum: Die drei Urköniginnen hängen lebend in Kokons. Entscheidung: Herz zerschlagen oder Kind heilen. Danach knackt das zweite Ei.
+Bienen und Spinnen erleben dieselben Wendungen, die Verräterin kommt dort aus ihrem Volk.
 
 ## Elf Kapitel, drei Sichten ○
 | Story-Level | Ort | Ameisen | Bienen erleben dort | Spinnen erleben dort | öffnet |
@@ -59,9 +83,9 @@ Dann beginnt Level 1 (bisheriges Level 1 mit sechs Töchtern bleibt).
 Zwei getrennte Zähler ✔. Zahlen ○, gerechnet mit `tools/geschichte/exp.py` (angenommene Spielweisen, keine echten Spieler).
 - Von Volkslevel n nach n+1: `100 + 20 × (n − 1)` EXP.
 - Story-Sieg 70 % eines Levels, jeder von drei Sternen 10 %, Duellsieg 10 %, neue Art 6 %, Tagesaufgabe 5 %, Niederlage 4 %.
-- Deckel: höchstens ein Level über dem Ende des Kapitels, bis die Prüfung geschafft ist. Überschuss bleibt gespeichert. So bleibt der alte Wunsch erhalten, dass man die Geschichte spielen muss.
+- **Einzige Grenze ist Volkslevel 50 ✔ (25.12.). Kein Deckel je Kapitel, vom Nutzer abgelehnt.** Zur Geschichte lockt die EXP: Sie bringt dort am meisten.
 - Duell, Zähmen, Kreuzung und die fünf Modi öffnen in ihrem Story-Moment. Larven, Zucht, Mutation, Erbstücke, Königinnen und Kartenplätze öffnet das Volkslevel.
-- Rechnung: normale Spielweise ist bei Story 28 auf Volkslevel 28 und bei Story 36 auf 37. Wer ohne Sterne durchrennt, endet bei etwa 43.
+- Rechnung: normale Spielweise ist bei Story 28 auf Volkslevel 28 und bei Story 36 auf 37, wer viel nebenbei spielt, auf 40. Wer ohne Sterne durchrennt, endet bei etwa 43.
 
 ## Verbessern und umsetzen ○
 1. Geschichte in Bildern und im Spielgeschehen, höchstens zwei Sätze je Bild, jede Szene überspringbar und später ansehbar.

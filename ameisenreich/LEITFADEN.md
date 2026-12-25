@@ -192,7 +192,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 - Bekannte Karten kommen öfter als neue, episch und legendär sind sehr selten ✔. Je Karte: 81,95 % gewöhnlich, 17 % selten, 0,9 % episch, 0,15 % legendär ○.
 
 **Level**
-- Höchstens Level 50 ✔, heute 31 gebaut, 7 Welten. **Zwei getrennte Zähler ✔ (25.12.): Volkslevel durch EXP, Story-Level durch die Geschichte.** Geschichte, Kampagne und Story sind dasselbe ✔. Hauptgeschichte „Das Bernsteinherz“, EXP-Zahlen und Ablauf: `GESCHICHTE.md` (bindend, soweit dort ✔). Früher galt „Aufstieg nur über die Geschichte“; der Deckel je Kapitel soll das erhalten ○.
+- Höchstens Level 50 ✔, heute 31 gebaut, 7 Welten. **Zwei getrennte Zähler ✔ (25.12.): Volkslevel durch EXP, Story-Level durch die Geschichte.** Geschichte, Kampagne und Story sind dasselbe ✔. Hauptgeschichte „Das Bernsteinherz“, EXP-Zahlen und Ablauf: `GESCHICHTE.md` (bindend, soweit dort ✔). **Einzige Grenze ist Volkslevel 50 ✔, kein Deckel je Kapitel.** Früher galt „Aufstieg nur über die Geschichte“, das ist ersetzt.
 - Hauptkarten, die man zum Weiterkommen braucht, kommen nie aus Glück ✔.
 
 **Königin** ✔ (25.12.)
@@ -220,7 +220,7 @@ Echtes Vorbild mit Quelle in `NATUR.md` · klarer Auslöser · ohne Text sichtba
 Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farbe **und** Symbol: ● gewöhnlich, ◆ selten, ▲ episch, ★ legendär.
 
 ### Drei Völker ✔
-1. Ameise, 2. Biene, 3. Spinne, alle gleich groß und voll spielbar. Beim ersten Start wählt man sein Volk, das Intro kommt später. Völker können gegeneinander kämpfen und befreundet sein.
+1. Ameise, 2. Biene, 3. Spinne, alle gleich groß und voll spielbar. Beim ersten Start wählt man sein Volk, erst nach dem Vorfilm (✔ 25.12., Ablauf in `GESCHICHTE.md`). Völker können gegeneinander kämpfen und befreundet sein.
 
 ### Für alle Spieler ✔
 Das Spiel wird veröffentlicht. Was auf einem Gerät geht, muss auf jedem gehen, auch auf vielen Geräten gleichzeitig.
@@ -472,6 +472,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. | **Lobby 1 „Goldener Abend“ ✔.** Königinnen sehen noch nicht nach Ameise aus, neu zeichnen. Fähigkeiten verbessern. **Der Hügel richtet sich nach der Königin, nicht mehr nach dem Biom des Levels ✔**, jede bringt ihr passendes Biom mit | Lobby, Königin, Nest |
 | 25.12. | **Go: 15 Königinnen, Fähigkeiten, Hügel und Lobby einbauen ✔**, Freischaltung bis Level 50 verteilt ✔. Gewünscht: 5 Ideen für Mutationen und Kreuzungen bei der Königin, erst als Skizze | Königin, Nest, Lobby |
 | 25.12. | **Eine Hauptgeschichte für alle drei Völker, je Team eine andere Sicht ✔.** Beginn mit Krieg, Kampf, Hunger, dann Neuaufbau ✔. Kreuzung im Lauf der Geschichte, möglichst passend zum Duell ✔. Netzherrin ist eine Kreuzung ✔. Volkslevel durch EXP, daneben Story-Level ✔. Sichere Karten der letzten vier Prüfungen ✔. Ausarbeitung und Skizzen gezeigt ○ (`GESCHICHTE.md`, `vorlagen/geschichte/`) | Geschichte, Level, EXP |
+| 25.12. | **Vorfilm wie im Cartoon, dann Teamwahl mit den drei Königinnen ✔.** Das gewählte Volk bestimmt Geschichte, Tiere und Möglichkeiten ✔. Königinnen dort viel mächtiger ✔. Grundsatz der Geschichte gut, spannender machen ✔. Grenze je Kapitel abgelehnt, nur Volkslevel 50 ✔. Vorfilm, Teamwahl und elf Wendungen gezeigt ○ | Geschichte, Start, EXP |
 | 25.12. | **30 Körperteile ✔.** Gezeigt, Ja steht aus ○: Level 32 bis 50 in vier Gebieten mit je einer Regel: Herbstwald 32–36 (Laubfall, Hirschkönig), Flussufer 37–41 (Hochwasser, Sandohrwurm), Frostland 42–45 (Bodenfrost, Rote Mordwanze), Weltenbaum 46–50 (Spinnennetze, Netzherrin). Skizzen `vorlagen/level_32_50/`, Quelle `tools/entwurf-level/`. Hauptkarten der vier Prüfungen ✔: Wanderameise, Explodierende Ameise, Patronenameise, Riesenameise | Geschichte, Königin |
 | 25.12. | **Kreuzung bei den Karten ✔, Erbstücke bei der Kreuzung ✔, Level nach sinnvoller Reihenfolge ✔.** Eingebaut (Fassung 17): gesperrte Bereiche als Erde mit Aufbruch, Kartenbereich als Kammer | Lobby, Zucht, Königin |
 | 25.12. | **Drei Erbstücke ✔, mit Veränderung je Stufe ✔. Zucht und Mutation in der Lobby im Bereich Karten ✔. Gesperrte Bereiche der Lobby sind noch Erde, als freischaltbar gekennzeichnet, und brechen beim Erreichen des Levels mit Animation auf ✔** | Königin, Zucht, Lobby |
