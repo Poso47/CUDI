@@ -75,7 +75,7 @@ function insSprite(k,T,f){
   return INS_SPR[id] = cv2;
 }
 function drawBug(b,tt){
-  const I = INSECTS[b.k], sz = bugSz(b.k,b.T)*(b.king ? 1.9 : 1), w = sz*1.68, up = I.fly ? 9+Math.sin(tt*5+b.ph)*2 : I.beh === 'plague' && !b.idle ? Math.max(0,Math.sin(((b.ph*.35)%1)/.45*3.14))*7 : 0;
+  blutSpur(b,b.x,b.y,false,bugSz(b.k,b.T)); const I = INSECTS[b.k], sz = bugSz(b.k,b.T)*(b.king ? 1.9 : 1), w = sz*1.68, up = I.fly ? 9+Math.sin(tt*5+b.ph)*2 : I.beh === 'plague' && !b.idle ? Math.max(0,Math.sin(((b.ph*.35)%1)/.45*3.14))*7 : 0;
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(b.x+2+up*.4,b.y+3+up*.6,sz*.46,sz*.22,b.a,0,6.283); ctx.fill();
   if (I.beh === 'ambush' && b.idle && G.t-(b.hit ?? -9) > 2) ctx.globalAlpha = .45;

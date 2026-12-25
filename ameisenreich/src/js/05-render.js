@@ -411,12 +411,13 @@ function render(){
       vis.push(a);
     }
   }
+  blutMal(false,0,0,1);
   if (sprites){
     ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath();
     for (const a of vis){ const s = TYPE_SZ[a.type]*ANT_VIS; ctx.moveTo(a.x+1.4+5*s, a.y+1.8); ctx.ellipse(a.x+1.4, a.y+1.8, 5*s, 2.1*s, a.a, 0, 6.283); }
     ctx.fill();
     for (const a of vis){
-      if (a.sp && a.c.rev && twAn(a.sp)){ const w = 26*ANT_VIS*(istBild(a.sp) && !(isG(a.sp) && !isZ(a.sp) && !isK(a.sp)) ? zuGr(a.sp) : SPECIES[a.sp].sz*TYPE_SZ[a.type])*ART_K, [k,p] = twAkt(a,twGeht(a,a.x,a.y,w,isZ(a.sp) || isK(a.sp) ? 'tier' : 'ameise'),a.pfl > 0,a.carry || a.trag || a.bote); ctx.setTransform(DPR*z,0,0,DPR*z,(-cam.x*z+shx)*DPR,(-cam.y*z+shy)*DPR); if (twZeig(a.sp,stOf(a.c,a.sp),k,p,a.x,a.y,a.a,w)) continue; }
+      if (a.sp && a.c.rev && twAn(a.sp)){ blutSpur(a,a.x,a.y,false,16*ANT_VIS); const w = 26*ANT_VIS*(istBild(a.sp) && !(isG(a.sp) && !isZ(a.sp) && !isK(a.sp)) ? zuGr(a.sp) : SPECIES[a.sp].sz*TYPE_SZ[a.type])*ART_K, [k,p] = twAkt(a,twGeht(a,a.x,a.y,w,isZ(a.sp) || isK(a.sp) ? 'tier' : 'ameise'),a.pfl > 0,a.carry || a.trag || a.bote); ctx.setTransform(DPR*z,0,0,DPR*z,(-cam.x*z+shx)*DPR,(-cam.y*z+shy)*DPR); if (twZeig(a.sp,stOf(a.c,a.sp),k,p,a.x,a.y,a.a,w)) continue; }
       const set = antSprites(a.sp ? spCol(a) : a.c.color, a.sp || a.c.spKey), frs = set[a.type], fr = frs[(a.ph*(set.photo ? 2 : 1.3)|0) % frs.length];
       const ws = set.photo ? 26*ANT_VIS*(a.sp ? SPECIES[a.sp].sz : a.c.sp.sz || 1)*TYPE_SZ[a.type] : SPR_SZ*ANT_VIS;
       const k = ws/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a);

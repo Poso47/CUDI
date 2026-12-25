@@ -30,14 +30,20 @@ function twBein(x,h,k,f,r,w,t,dorn){   // Schenkel, Schiene und Fuß zwischen de
   x.save(); x.translate(f[0],f[1]); x.rotate(r); const T = TEIL.fuss, s = 66*Math.max(.8,w)/T[4]; x.scale(s,s); x.drawImage(tpTeil('fuss',t.leg),-T[5],-T[6]); x.restore();
   seg(dorn ? 'dornbein' : 'schiene',k,f,74*w,1); seg('schenkel',h,k,68*w,1); }
 // Sichtbare Verletzungen, je schwerer, desto mehr fehlt. '#1' = ein Fühler und ein Bein ab, '#2' = beide Fühler, drei Beine und ein Stück Hinterleib, '#3' = nur noch zwei Beine, ein Kiefer, der halbe Hinterleib weg. 'm' am Ende = andere Körperseite. Mit den Wunden werden sie langsamer (wundTempo)
-let WUNDEN = false;   // wartet auf das Ja zum Bild vorlagen/verletzung.jpg
+let WUNDEN = true;   // Ja des Nutzers 26.12., Bild vorlagen/verletzung/verletzung.jpg. Heilt das Tier, wachsen Beine und Fühler nach
+// Blutspur: flache Tropfen hinter Verletzten, draußen in Weltmaßen, im Nest in Blöcken. Höchstens 160, nach 14 Sekunden weg
+let BLUT = {g:null, l:[]};
+function blutSpur(a,x,y,innen,len){ const v = wundStufe(a); if (!v) return; const d = Math.hypot(x-(a.blX ?? -1e9),y-(a.blY ?? -1e9)), ab = len*[0,1.5,.7,.36][v]; if (a.blN === innen && d < ab) return; const neu = a.blN !== innen || d > len*6; a.blX = x; a.blY = y; a.blN = innen; if (neu) return;
+  if (BLUT.g !== G) BLUT = {g:G, l:[]}; const s = Math.random(); BLUT.l.push({x:x+(s-.5)*len*.3, y:y+(Math.random()-.5)*len*.26, r:len*(.022+.02*v*Math.random()+.012*v), t:G.t, w:s*3, n:innen}); if (BLUT.l.length > 160) BLUT.l.shift(); }
+function blutMal(innen,ox,oy,k){ if (BLUT.g !== G || !BLUT.l.length) return; const t = G.t; if (t-BLUT.l[0].t > 14) BLUT.l = BLUT.l.filter(b => t-b.t < 14); ctx.fillStyle = '#6d0f12'; ctx.beginPath(); for (const b of BLUT.l) if (b.n === innen){ const q = Math.min(1,(14-(t-b.t))/4)*k*b.r, X = ox+b.x*k, Y = oy+b.y*k; ctx.moveTo(X+q*1.3,Y); ctx.ellipse(X,Y,q*1.3,q,b.w,0,6.283); if (b.w > 1.9){ ctx.moveTo(X+q*2.8,Y+q); ctx.arc(X+q*2.4,Y+q,q*.42,0,6.283); } } ctx.fill(); }
 const wundStufe = a => !WUNDEN || !(a.maxHp > 0) || a.dead || a.hp <= 0 ? 0 : a.hp < a.maxHp*.3 ? 3 : a.hp < a.maxHp*.52 ? 2 : a.hp < a.maxHp*.76 ? 1 : 0, wundTempo = a => [1,.88,.7,.48][wundStufe(a)];
 const BEINAB = [1,4,3,0], WCOL = ['#2a0606','#a3161a','#f0a070'];   // Reihenfolge der verlorenen Beine, übrig bleiben zwei über Kreuz
 function twHeck(t){ if (t.heck) return t.heck; const c = t.koerper, s = c.width/t.U, d = c.getContext('2d').getImageData(0,0,c.width,c.height).data, e = Math.min(c.width,Math.round((t.ox+t.cut[0]*t.sk)*s)); let a = -1, o = c.height, u = 0; for (let i=0;i<e;i+=2) for (let k=0;k<c.height;k+=2) if (d[(k*c.width+i)*4+3] > 90){ if (a < 0) a = i; if (k < o) o = k; if (k > u) u = k; }
   const v = Math.round(a+(e-a)*.5); let w = c.height>>1; for (let k=w;k<c.height;k++) if (d[(k*c.width+v)*4+3] > 90) w = k;
   return t.heck = [(a/s-t.ox)/t.sk, (o/s-t.U/2)/t.sk, (u/s-t.U/2)/t.sk, (w/s-t.U/2)/t.sk]; }   // Ende, linke und rechte Kante des Hinterleibs
-function twBiss(x,K){   // herausgebissenes Stück: Loch, dahinter rohes Fleisch und dunkler Rand
-  const weg = q => { x.beginPath(); for (const [a,b,r] of K){ x.moveTo(a+r*q,b); x.arc(a,b,r*q,0,6.283); } }; x.save(); x.globalCompositeOperation = 'source-atop'; for (const [q,c] of [[1.42,WCOL[0]],[1.3,WCOL[1]],[1.12,WCOL[2]]]){ x.fillStyle = c; weg(q); x.fill(); } x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; weg(1); x.fill(); x.restore(); }
+function twBiss(x,K){   // herausgebissenes Stück: gezackte Bissspuren, dahinter Fleisch, unten dunkler Schatten. Die Zacken sind unregelmäßig, aber immer gleich
+  const weg = (q,dx,dy) => { x.beginPath(); K.forEach(([a,b,r],n) => { const z = 15+n*2; for (let i=0;i<=z;i++){ const t = i/z*6.283, u = Math.sin(i*12.9+n*78.2)*43758.5, f = u-Math.floor(u), R = r*q*(i%2 ? .8+f*.1 : 1+f*.16), X = a+dx+Math.cos(t)*R, Y = b+dy+Math.sin(t)*R; if (i) x.lineTo(X,Y); else x.moveTo(X,Y); } }); };
+  const s = K[0][2]; x.save(); x.lineJoin = 'round'; x.globalCompositeOperation = 'source-atop'; for (const [q,dx,dy,c] of [[1.36,0,0,WCOL[0]],[1.22,s*.03,0,WCOL[1]],[1.06,s*.05,-s*.09,WCOL[2]]]){ x.fillStyle = c; weg(q,dx,dy); x.fill(); } x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; weg(1,0,0); x.fill(); x.restore(); }
 const twOhne = akt => akt.split('#')[0];
 function twStumpf(x,a,b,w,col){ x.fillStyle = '#1a0a08'; x.beginPath(); x.arc(a,b,w,0,6.283); x.fill(); x.fillStyle = WCOL[1]; x.beginPath(); x.arc(a,b,w*.72,0,6.283); x.fill(); x.fillStyle = WCOL[2]; x.beginPath(); x.arc(a,b,w*.36,0,6.283); x.fill(); }
 function twMal(x,t,akt0,i){   // ein Bild einer Bewegung, Mitte = Bildmitte, Einheit = Zeichnung

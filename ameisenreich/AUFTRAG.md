@@ -273,7 +273,7 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [x] 6 Futterlager mit eigenem Biom
 - [x] 7 Duftspur schön und als ungefähre Richtung
 - [x] 8 Lobby lebendig: Himmel, Sonne, Wolken, Wetter der Spielwelt, Bäume, laufende Tiere
-- [ ] 9 Sichtbare Verletzungen: Fühler und Beine fehlen, in drei Stufen, langsamer je schwerer. **Keine Risse** (Nutzer 26.12.). Eingebaut, aber aus (`WUNDEN` in `05i-tierwerk.js`), Bild `vorlagen/verletzung/verletzung.jpg` wartet auf das Ja
+- [x] 9 Sichtbare Verletzungen: Beine, Fühler, Kiefer und Teile des Hinterleibs fehlen, in drei Stufen, langsamer je schwerer, Blutspur, wächst beim Erholen nach. Keine Risse
 - [ ] 10 Baustelle in Stufen
 
 **B Abläufe**
@@ -339,5 +339,5 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [ ] Alles im Film 3D: Feuer, Rauch und Hieb im Zweikampf als Körper statt Flächen, danach alle Szenen von Film 1 und 2 ohne 2D-Teile.
 
 - [x] Fassung 31 (26.12.): gemeinsam bauen, Reviere ab einem Block, zufällige Überfälle, natürliche Wege. Live-Fassung `1798241814-a845`
-- [ ] Verletzungen einschalten (`WUNDEN`), Blutspur und Nachwachsen im Spiel, Ja steht aus
-- [ ] Geist, Namensfrage, Name in Film und Geschichte statt Karmina, Ja steht aus
+- [x] Verletzungen eingeschaltet, Blutspur und Nachwachsen im Spiel (Fassung 32)
+- [x] Geist, Namensfrage, Name in Geschichte und Duell statt Karmina (Fassung 32)

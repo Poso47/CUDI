@@ -797,3 +797,19 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 #cardDeck.klein{gap:calc(var(--u)*3.4);}
 @container (max-width:700px){.tk .kgrid .pk>.tl,.tk .kgrid .kc.pa>.tl{left:17%;top:9.5%;width:62%;} .tk .kgrid .pk>b,.tk .kgrid .kc.pa>b{left:3%;right:9%;top:66%;height:23%;font-size:6px;line-height:.92;}}
 .erbe .zbuehne>.go{position:sticky;bottom:0;z-index:2;}
+
+/* Karminas Geist: Namensfrage und Anleitung */
+#geist{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:clamp(6px,2cqw,22px);padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));box-sizing:border-box;background:rgba(18,16,30,.74);}
+#geist>img{flex:0 1 auto;width:min(40%,340px);max-height:94%;object-fit:contain;animation:gsAuf .7s cubic-bezier(.2,1.2,.4,1) both,gsWeh 3.4s ease-in-out .7s infinite;}
+#geist .gr{flex:0 1 430px;min-width:0;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;}
+#geist .gt{position:relative;margin:0;box-sizing:border-box;width:100%;padding:13px 18px 14px;font:700 18px/1.32 Grandstander,Fredoka,sans-serif;color:#17303c;background:#eefaf9;border:4px solid #14242c;border-width:4px 5px 6px 3px;border-radius:22px 27px 17px 29px/25px 18px 29px 20px;}
+#geist .gt b{color:#a8321a;font-weight:900;} #geist .gt::before{content:"";position:absolute;left:-19px;bottom:20px;width:25px;height:20px;background:#eefaf9;border:solid #14242c;border-width:5px 0 0 4px;border-radius:22px 0 0 5px;transform:skewY(24deg);}
+#geist .gn{width:100%;transform:rotate(-1deg);} #geist .gn[hidden]{display:none;}
+#geist input{width:100%;box-sizing:border-box;height:52px;padding:4px 16px 0;font:900 23px/1 Grandstander,Fredoka,sans-serif;color:#2c1608;background:#f3dcaa;border:solid #2c1608;border-width:4px 5px 6px 4px;border-radius:14px 19px 12px 20px;outline:none;caret-color:#a8321a;} #geist input::placeholder{color:#a07c4e;opacity:1;} #geist input:focus{background:#fbe9bf;} #geist input.leer{animation:gsNein .4s;border-color:#a8321a;}
+#geist .gw{align-self:flex-end;min-height:50px;padding:5px 24px 0;margin:0;font:900 20px/1 Grandstander,Fredoka,sans-serif;color:#2c1608;background:#ffc93a;border:solid #2c1608;border-width:4px 5px 7px 4px;border-radius:19px 14px 18px 12px;transform:rotate(1.4deg);cursor:pointer;} #geist .gw:active{transform:rotate(1.4deg) translateY(3px);border-bottom-width:4px;margin-bottom:3px;}
+#app.lc #geist .gt{font-size:17px;padding:9px 15px 10px;} @container (max-width:640px){#app.lc #geist .gt{font-size:15px;} #geist .gr{gap:8px;} #geist input{height:46px;} #geist .gw{min-height:46px;font-size:18px;}}
+#app:not(.lc) #geist{flex-direction:column;} #app:not(.lc) #geist>img{width:min(66%,300px);max-height:42%;} #app:not(.lc) #geist .gr{flex:0 0 auto;width:100%;max-width:430px;} #app:not(.lc) #geist .gt::before{left:46%;bottom:auto;top:-20px;transform:rotate(52deg);}
+@keyframes gsAuf{from{opacity:0;transform:translateY(34px) scale(.9);}} @keyframes gsWeh{50%{transform:translateY(-7px) rotate(-1deg);}} @keyframes gsNein{25%{transform:translateX(-8px);}60%{transform:translateX(7px);}}
+#rtut.geist{border-color:#14242c;background:#eefaf9;color:#17303c;box-shadow:0 5px 0 #14242c;padding-left:74px;min-height:52px;} #rtut.geist small{display:none;} #rtut.geist::before{content:"";position:absolute;left:-14px;top:50%;width:84px;height:84px;margin-top:-46px;background:var(--geist) center/contain no-repeat;}
+#app.lc.rev #rtut.geist{padding-left:72px;top:14px;}
+@media (prefers-reduced-motion:reduce){#geist>img{animation:none;}}

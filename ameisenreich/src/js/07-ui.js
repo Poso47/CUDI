@@ -355,7 +355,7 @@ function endGame(won){
 }
 
 document.addEventListener('keydown', e => {
-  if (!G || G.demo) return;
+  if (!G || G.demo || geistEl) return;
   const k = e.key.toLowerCase();
   if (revOn() && 'asdf'.includes(k)) return;
   if (k === 'escape' && (buildSel || moveSel >= 0)){ buildSel = null; moveSel = -1; renderBuildBar(); return; }

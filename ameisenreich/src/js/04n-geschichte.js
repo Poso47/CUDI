@@ -1,7 +1,7 @@
 // ---------- Das Bernsteinherz, Sicht der Ameisen: ein Text je Level, eine Wendung je Kapitel (GESCHICHTE.md). Regelhinweise stehen im zweiten Satz ----------
 const GESCH = [
   'Ganz allein, tief in der Erde. Ein Ei, ein Rest Futter, mehr ist nicht geblieben. Hier unten sucht euch noch niemand.',
-  'Oben suchen Späher nach Karmina. Die Gelbe Wiesenameise gräbt mehr als doppelt so schnell: Bring die Königin tiefer in Sicherheit.',
+  'Oben suchen Späher nach Karminas Kind. Die Gelbe Wiesenameise gräbt mehr als doppelt so schnell: Bring die Königin tiefer in Sicherheit.',
   'Ohrwürmer haben deine Brut gerochen. Sie laufen durch deine Gänge zu Königin und Brut. Lange Wege und Kriegerinnen halten sie auf.',
   'Zwei Nester im Laub. Feuerwanzen sind friedlich, Ohrwürmer nicht: Schicke die Fahne erst los, wenn du mindestens 12 Kriegerinnen hast. Dein Deck wählst du ab jetzt selbst.',
   'Regen wäscht jede Spur weg. Schaben stehlen dein Lager leer, danach kommen Bombardierkäfer mit kochend heißem Spray.',
@@ -51,10 +51,10 @@ const GESCH = [
   'Morgen steigt ihr zum Herzen hinauf. Heute Nacht schickt sie alles, was sie hat: acht Angriffe, der längste Kampf.',
   'Das Kind, das du gerettet hast, trägt das zerbrochene Herz in sich und friert. Sie spinnt deine Gänge zu. Halte durch, bis ihr Zorn verraucht.',
 ];
-STORY.forEach((L,i) => { L.story = GESCH[i]; });
+STORY.forEach((L,i) => { Object.defineProperty(L,'story',{get:() => mitName(GESCH[i]), enumerable:false, configurable:true}); });   // {name} = Name des Spielers
 // Wendung am Ende des Kapitels, erscheint nach der Prüfung
 const WENDE = [
-  'Die Wolfsspinne wollte nie zu Karmina. Sie bewachte etwas: eine Larve, die wie Bernstein glüht. Ihr nehmt sie mit.',
+  'Die Wolfsspinne wollte nie zu dir. Sie bewachte etwas: eine Larve, die wie Bernstein glüht. Ihr nehmt sie mit.',
   'Die Larve ruft, und zwei Stimmen antworten. Jedes Volk glaubt, die anderen hätten sein Kind gestohlen.',
   'Der Verrat kam von innen: Eine Ameise aus deinem eigenen Volk hat nachts die Tür geöffnet.',
   'Das Kind hat sich eingesponnen. Nachts laufen deine Ameisen im Schlaf zu ihm.',
@@ -64,6 +64,6 @@ const WENDE = [
   'Die Hülle ist leer. Alle drei Kinder haben sich gefunden und sind zu einem Wesen geworden: der ersten Kreuzung der Welt.',
   'Lavinias Botin kommt allein zurück. Die Bienenkönigin ist verschwunden, und nur ein Faden hängt an ihrem Thron.',
   'Zum ersten Mal herrscht Frieden zwischen drei Völkern. In derselben Nacht schlägt die Netzherrin zu.',
-  'Karmina zerschlägt das Herz nicht, sie hält es warm. Es schlägt wieder. Lavinia und Nyxara leben. Und tief in der Glut knackt das zweite Ei.',
+  '{name} zerschlägt das Herz nicht, sondern hält es warm. Es schlägt wieder. Lavinia und Nyxara leben. Und tief in der Glut knackt das zweite Ei.',
 ];
 PRUEF_FRUEH.push(['Daten','Geschichte vollständig', () => { if (GESCH.length !== STORY.length || WENDE.length !== KAP.length) throw Error('Texte passen nicht zu den Leveln'); if (KAP[KAP.length-1].bis !== STORY.length-1) throw Error('Kapitel passen nicht'); }]);

@@ -1,0 +1,17 @@
+// Karminas Geist, Name der Königin und sichtbare Verletzungen: node tools/geist-test.mjs
+import {createRequire} from 'module'; import {fileURLToPath} from 'url'; const {chromium} = createRequire(import.meta.url)('playwright');
+const page = 'file://'+fileURLToPath(new URL('../index.html',import.meta.url))+'#ohnefilm#geist', b = await chromium.launch(); let bad = 0; const ok = (v,t) => { if (!v) bad++; console.log((v ? 'OK   ' : 'FEHL ')+t); };
+const neu = async (w,h) => { const p = await (await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true})).newPage(); p.on('pageerror',e => ok(false,'JS-Fehler: '+e.message)); await p.goto(page); await p.waitForTimeout(900); return p; };
+const passt = p => p.evaluate(() => { const A = $('app').getBoundingClientRect(); return [...document.querySelectorAll('#geist .gt,#geist input,#geist .gw')].every(e => { const r = e.getBoundingClientRect(); return !r.width || r.left >= A.left-1 && r.top >= A.top-1 && r.right <= A.right+1 && r.bottom <= A.bottom+1; }); });
+await Promise.all([
+  ...[[844,390],[568,320],[390,844],[1280,800]].map(async ([w,h]) => { const p = await neu(w,h), g = w+'x'+h+': '; await p.evaluate(() => { $('menu').hidden = true; beginStory(0); }); await p.waitForTimeout(900);
+    ok(await passt(p),g+'letzter Wille passt ins Bild'); const t = await p.evaluate(() => G.t); await p.waitForTimeout(500); ok(await p.evaluate(t => G.t === t,t),g+'das Spiel wartet');
+    await p.tap('#geistW'); await p.waitForTimeout(200); ok(await passt(p),g+'Namensfrage passt ins Bild'); await p.tap('#geistW'); ok(await p.evaluate(() => !!geistEl && !settings.duelName),g+'ohne Namen geht es nicht weiter');
+    await p.fill('#geistN','<b>Zara</b>'); await p.tap('#geistW'); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => !geistEl && settings.duelName === 'bZara/b' && duelName() === 'bZara/b' && $('rtutT').textContent.includes('bZara/b') && $('rtut').classList.contains('geist')),g+'Name gilt in Anleitung und Duell, gefährliche Zeichen sind weg');
+    ok(await p.evaluate(() => WENDE.map(mitName).concat(STORY.map(L => L.story)).every(t => !t.includes('{') && !/Karmina (hält|zer)/.test(t))),g+'Name steht in der Geschichte');
+    await p.reload(); await p.waitForTimeout(900); ok(await p.evaluate(() => { $('menu').hidden = true; beginStory(0); return !geistEl && koenName() === 'bZara/b'; }),g+'nach dem Neuladen wird nicht noch einmal gefragt'); }),
+  (async () => { const p = await neu(844,390); ok(await p.evaluate(() => { cards.won = 9; $('menu').hidden = true; beginStory(8); return geistEl && !geistEl.querySelector('.gn').hidden; }),'Wer schon weiter ist, wird nur nach dem Namen gefragt');
+    ok(await p.evaluate(() => { $('geistN').value = 'Zara'; $('geistW').click(); const c = G.colonies[0], a = revAnt(c,'rufa',queenTiles(c)[0]), v = f => { a.hp = a.maxHp*f; return wundStufe(a); }; return [1,.7,.4,.2].map(v).join() === '0,1,2,3' && wundTempo(a) < .6 && v(1) === 0 && wundTempo(a) === 1; }),'Verletzung: vier Stufen, langsamer, heilt wieder');
+    ok(await p.evaluate(() => { const c = G.colonies[0], a = revAnt(c,'rufa',queenTiles(c)[0]); a.hp = a.maxHp*.2; for (let i=0;i<400;i++) blutSpur(a,i*3,0,false,14); return BLUT.l.length > 20 && BLUT.l.length <= 160; }),'Blutspur entsteht und bleibt begrenzt'); })(),
+]); await b.close(); console.log(bad ? bad+' Fehler' : 'Alles in Ordnung'); process.exit(bad ? 1 : 0);
