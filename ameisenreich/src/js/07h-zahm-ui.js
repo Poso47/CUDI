@@ -4,23 +4,24 @@ SYM.herz = '<path d="M48 84C4 54 12 16 34 16c8 0 12 6 14 11 2-5 6-11 14-11 22 0 
 document.querySelector('.stat-mat').insertAdjacentHTML('afterend','<div class="stat" id="sDuftW" title="Blütenduft" hidden>'+sym('duft')+'<b id="sDuft">0</b></div>');
 $('stage').insertAdjacentHTML('beforeend','<div id="zpan" hidden></div>');
 let zZu = null;   // weggetipptes Tier
-const zpKn = (k,s,n,cl = '',zusatz = '') => `<button class="rb ${cl}" data-z="${k}"><span>${sym(s)}${zusatz}</span>${n}</button>`;
-function zahmHud(){
+const zSchritte = ph => `<span class="zs" role="img" data-n aria-label="${['Schwächen','Füttern','Zum Nest führen'][ph-1]}, Schritt ${ph} von 3">${['duell','herz','duft'].map((k,i) => `<i class="${i+1 < ph ? 'zsf' : i+1 === ph ? 'zsa' : ''}">${sym(k)}</i>`).join('<u></u>')}</span>`;
+const zUhr = (t,wort) => `<span class="${t < 11 ? 'eil' : ''}" role="img" data-n aria-label="${wort} ${t} Sekunden">${sym('uhr')}${t}</span>`, ZLIEB = {}, zLieb = k => ZLIEB[k] || (ZLIEB[k] = futterBild(k,0,0).toDataURL());
+function zahmHud(){   // dieselben Bausteine wie das Feld im Nest: links das Tier, in der Mitte der Stand als Symbole, rechts der eine Knopf, der jetzt dran ist
   const an = zAn(), el = $('zpan'); $('sDuftW').hidden = !an; if (an) $('sDuft').textContent = zz().duft;
   const w = an ? zWild() : null, da = w && w.z.seen && w.z.ph < 4 && view === 'surface' && !modal && !G.over && zZu !== w; el.hidden = !da; if (!da) return;
-  const z = w.z, sp = z.sp, c = G.colonies[0], m = zMag(sp); let t = '', b = '';
-  if (z.ph === 1){ const h = w.hp/w.maxHp, hi = zHi(z), r = Math.max(0,Math.ceil((ZT.kampf[z.r]-z.kt)/TEMPO));
-    t = !z.fahne ? h <= hi ? 'Gleich erschöpft …' : 'Schwäche es bis in den grünen Bereich' : h <= hi ? 'Jetzt zurückziehen!' : 'Zurückziehen, sobald Grün erreicht ist'; if (z.kt > 0) t += ' · flieht in '+r+' s';
-    b = z.fahne ? zpKn('halt','flag','Zurück',h <= hi ? 'gn ruf' : 'rot2') : c.rev.deck.some(s => NATUR[s].auf.includes('kampf')) ? zpKn('los','duell','Schwächen','rot2') : ''; if (!b) t = 'Du brauchst Kriegerinnen, um es zu schwächen'; }
-  else if (z.ph === 2){ t = `Lieblingsfutter: ${FOOD[m].n} · ${z.f} von ${zBedarf(sp)} · noch ${Math.ceil(z.rt/TEMPO)} s`; b = z.ruf ? zpKn('ruf','food','Botinnen unterwegs','on') : zpKn('ruf','herz','Füttern','ros'); }
-  else { const n = zBlueten(w), D = zz().duft; t = n ? `Noch ${n} ${n > 1 ? 'Blüten' : 'Blüte'} bis zum Nest`+(D < 1 ? '. Sammlerinnen holen Blüten, die du entdeckt hast' : z.seg.length ? '' : '. Lege jetzt eine Spur') : 'Die Spur reicht bis zum Nest'; b = n ? zpKn('duft','duft','Spur legen',D < 1 ? 'aus' : 'ros',`<i class="pr">${D}</i>`) : ''; }
-  const h = `<button class="zb" data-z="hin" aria-label="Tier zeigen"><img src="${antPic(sp,1)}" alt=""></button><p><b>${SPECIES[sp].n}</b> <small style="color:${RAR[z.r].c}">${RAR[z.r].s}</small><br>${t}</p>${b}<button class="zx" data-z="zu" aria-label="Schließen">×</button>`;
-  if (el.dataset.h !== h){ el.innerHTML = h; el.dataset.h = h; }
+  const z = w.z, sp = z.sp, c = G.colonies[0], m = zMag(sp), h = Math.max(0,w.hp/w.maxHp), hi = zHi(z); let t = '', b = '';
+  if (z.ph === 1){ const gn = h <= hi, r = Math.max(0,Math.ceil((ZT.kampf[z.r]-z.kt)/TEMPO));
+    t = `<span class="zg" role="img" data-n aria-label="${gn ? (z.fahne ? 'Schwach genug: Jetzt zurückziehen' : 'Gleich erschöpft') : 'Schwäche es nur bis in den grünen Bereich'}" style="--h:${h.toFixed(3)};--g0:${hi}"></span>`+(z.kt > 0 ? zUhr(r,'Es flieht in') : '');
+    b = z.fahne ? fk('data-z="halt"','rueck','Zurückziehen','gro'+(gn ? ' on ruf' : '')) : fk(`data-z="los" aria-disabled="${!c.rev.deck.some(s => NATUR[s].auf.includes('kampf'))}"`,'duell','Schwächen','gro'); }
+  else if (z.ph === 2){ const n = zBedarf(sp); t = `<span role="img" data-n aria-label="Lieblingsfutter ${FOOD[m].n}: ${z.f} von ${n}"><img src="${zLieb(m)}" alt="">${z.f}/${n}</span>`+zUhr(Math.ceil(z.rt/TEMPO),'Es wartet noch'); b = fk('data-z="ruf"','herz',z.ruf ? 'Botinnen sind unterwegs' : 'Füttern','gro'+(z.ruf ? ' on' : ' ruf')); }
+  else { const n = zBlueten(w), D = zz().duft; t = `<span role="img" data-n aria-label="${n ? `Noch ${anzW(n,'Blüte','Blüten')} bis zum Nest` : 'Die Spur reicht bis zum Nest'}">${sym('duft')}${n || ''}${sym(n ? 'down' : 'ok')}</span>`; b = n ? fk(`data-z="duft" aria-disabled="${D < 1}"`,'duft','Blüte legen','gro'+(D > 0 && !z.seg.length ? ' ruf' : ''),pz('duft',D,D < 1)) : ''; }
+  setze(el,`<b class="ztag" data-id="tag" style="--rc:${RAR[z.r].c}">${SPECIES[sp].n}</b>`+med('tier','','Tier zeigen, '+RAR[z.r].s+', Leben '+Math.ceil(h*100)+' %',false,{rc:RAR[z.r].c, p:h, rf:h <= hi ? '#8fd05a' : '#ff7a4a', bild:tierB(sp), n:Math.ceil(h*100)}).replace('data-ra=""','data-z="hin"')+`<div class="zi" data-id="zi">${zSchritte(z.ph)}<div class="zz">${t}</div></div>${b}<button class="zx" data-id="zu" data-z="zu" aria-label="Schließen">×</button>`);
 }
-$('zpan').addEventListener('pointerdown', e => {   // pointerdown: der Text wechselt jede Sekunde, ein click ginge dabei verloren
-  const b = e.target.closest('[data-z]'), w = b && zWild(); if (!w) return; e.preventDefault(); const k = b.dataset.z;
+$('zpan').addEventListener('click', e => {
+  const b = e.target.closest('[data-z]'), w = b && zWild(); if (!w) return; const k = b.dataset.z;
+  if (b.getAttribute('aria-disabled') === 'true'){ wackel(b); toast(k === 'los' ? 'Du brauchst Kriegerinnen, um es zu schwächen.' : 'Dir fehlt Blütenduft. Entdecke rosa Blüten auf der Karte, Sammlerinnen holen sie.','rain'); return; }
   if (k === 'hin'){ cam.x = w.x-VW/cam.z/2; cam.y = w.y-VH/cam.z/2; clampCam(); } else if (k === 'zu') zZu = w; else if (k === 'los') zFahne(w,true); else if (k === 'halt') zFahne(w,false); else if (k === 'ruf'){ w.z.ruf = true; zBoten(); }
-  else if (k === 'duft' && !zBluete(w)) toast('Dir fehlt Blütenduft. Entdecke rosa Blüten auf der Karte.','rain'); zahmHud();
+  else if (k === 'duft') zBluete(w); zahmHud();
 });
 function zTipp(p){ const w = zAn() && zWild(); if (w && w.z.seen && Math.hypot(w.x-p.x,w.y-p.y) < w.r+22){ zZu = null; zahmHud(); return true; } return false; }
 RTUT[ZAB-1] = [

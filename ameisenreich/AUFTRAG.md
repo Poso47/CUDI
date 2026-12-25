@@ -259,4 +259,4 @@ Auftrag: die drei neuen Königinnen bauen, je Anlass 10 Sprüche für jede. Erle
 ## 25.12. Bewegung und Bedienfeld
 Wunsch: „die Insekten brauchen richtige Animationen … benutze Blender vernünftig … das selbe gilt für Bedienfelder … Es soll mit den Symbolen etc. bedienbar sein“.
 Auftrag: Alle Tiere bekommen Gelenkmodelle aus Blender mit eigenen Bewegungen je Aufgabe. Das Feld im Spiel wird nur über bewegte Symbole bedient, ohne Sätze.
-Stand: Ja für alles (25.12.): Insekten so einbauen, Bedienfeld so einbauen (Info und Auflösen auf langem Drücken), Schlacht, Blitz und Riss im Herz samt Musik „Titan“ in den Film. **Insekten gebaut** (`05i-tierwerk.js`). Danach: Bedienfeld, Film, alle Tests, Fassung 24, dann nach Erde und Wiese fragen.
+Stand: Ja für alles (25.12.): Insekten so einbauen, Bedienfeld so einbauen (Info und Auflösen auf langem Drücken), Schlacht, Blitz und Riss im Herz samt Musik „Titan“ in den Film. **Insekten gebaut** (`05i-tierwerk.js`). **Bedienfeld gebaut** (`07da-feld.js`, dazu Zähmen, Ziele und Anleitung mit Symbolen). Danach: Bewegung in Menüs und Fenstern, Film, alle Tests, Fassung 24, dann nach Erde und Wiese fragen.

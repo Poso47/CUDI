@@ -6,7 +6,7 @@ function hofPlatz(el){   // zwischen den Knopfgruppen und über jedem offenen Fe
   const A = $('app').getBoundingClientRect(), H = $('app').clientHeight, W = $('app').clientWidth, off = id => { const e = $(id); return e && !e.hidden && e.offsetHeight ? e : null; };
   let unten = 14, l = 10, r = W-10; const p = off('rpan') || off('bauwahl'), rel = e => { let x = 0, y = 0, n = e; while (n && n !== $('app')){ x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return {x,y,w:e.offsetWidth,h:e.offsetHeight}; };
   let ob = H; el.classList.toggle('eng', W < 700 && H < 500);
-  if (p && !G.over){ const x = p.id === 'rpan' ? off('rpanX') : null; unten = H-Math.min(rel(p).y,x ? rel(x).y : H)+6; }
+  if (p && !G.over){ const x = p.id === 'rpan' ? off('rname') : null; unten = H-Math.min(rel(p).y,x ? rel(x).y : H)+6; }
   else for (const b of document.querySelectorAll('#bar button')){ if (!b.offsetWidth) continue; const q = rel(b); if (q.y+q.h < H-130) continue; ob = Math.min(ob,q.y); if (q.x+q.w/2 < W/2) l = Math.max(l,q.x+q.w+10); else r = Math.min(r,q.x-10); }
   if (r-l < 210){ l = 10; r = W-10; unten = H-ob+8; }   // schmal: über den Knöpfen
   const w = Math.min(360,r-l); el.style.maxWidth = w+'px'; el.style.left = (l+r)/2+'px'; el.style.bottom = unten+'px';

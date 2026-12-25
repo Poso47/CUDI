@@ -230,7 +230,7 @@
     <button id="ralarm" hidden><b></b><small>Ansehen</small></button>
 <div id="rinfo" hidden></div>
     <div id="bauwahl" hidden></div>
-    <div id="rpan" hidden><p id="rpanS"></p><div id="rpanB"></div><button id="rpanX" aria-label="Schließen">×</button></div>
+    <div id="rpan" hidden><b id="rname"></b><div id="rpanB"></div><div id="rlang" hidden></div><button id="rpanX" aria-label="Schließen">×</button></div>
     <div class="overlay" id="msheet" hidden>
       <div class="card sheet" style="max-width:420px"><h2>Menü</h2>
         <button class="go" data-close>Weiterspielen</button>
@@ -264,9 +264,9 @@
     <div class="group" id="tools" role="group" aria-label="Werkzeug">
       <span class="glabel">Werkzeug</span>
       <button class="tool" data-t="pan" aria-pressed="true"><b>Bewegen</b><small>Karte ziehen</small></button>
-      <button class="tool" data-t="trail" aria-pressed="false" data-sym="trail"><b>Duftspur</b><small>Duft legen</small></button>
-      <button class="tool" data-t="erase" aria-pressed="false" data-sym="erase"><b>Wegwischen</b><small>Spuren löschen</small></button>
-      <button class="tool" data-t="flag" aria-pressed="false" data-sym="flag"><b>Angriff hier</b><small>Soldatinnen</small></button>
+      <button class="tool" data-t="trail" aria-label="Duftspur" aria-pressed="false" data-sym="trail"><b>Duftspur</b><small>Duft legen</small></button>
+      <button class="tool" data-t="erase" aria-label="Wegwischen" aria-pressed="false" data-sym="erase"><b>Wegwischen</b><small>Spuren löschen</small></button>
+      <button class="tool" data-t="flag" aria-label="Angriff hier" aria-pressed="false" data-sym="flag"><b>Angriff hier</b><small>Soldatinnen</small></button>
     </div>
     <div class="group" id="buildG"></div>
     <div class="group" id="broodG">
@@ -280,7 +280,7 @@
     </div>
     <div class="group">
       <button class="act" id="btnView" aria-pressed="false"><b>Bau</b><small>Kammern graben</small></button>
-      <button class="act" id="btnDuel" data-sym="duell"><b>Angreifen</b><small>Kriegerinnen losschicken</small></button>
+      <button class="act" id="btnDuel" aria-label="Angreifen" data-sym="duell"><b>Angreifen</b><small>Kriegerinnen losschicken</small></button>
       <button class="act" id="btnResearch"><b>Forschung</b><small id="resHint">6 Zweige</small></button>
       <button class="act" id="btnTal"><b>Talente</b><small id="talHint">Stufe 1</small></button>
       <button class="act" id="btnAuto" aria-pressed="false"><b>Auto-Brut</b><small>Arbeiterinnen</small></button>

@@ -11,7 +11,7 @@ function frame(t){
       if (n) DBG.simMs = DBG.simMs*.9 + (performance.now()-t0)/n*.1;
     }
     const t1 = performance.now();
-    frameN++; twTick();
+    frameN++; twTick(); feldBilder(t);
     if (G && view === 'under') renderUnder(); else render();
     DBG.renMs = DBG.renMs*.9 + (performance.now()-t1)*.1;
     if (G && view === 'surface' && frameN % 8 === 0) renderMini();

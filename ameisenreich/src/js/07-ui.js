@@ -33,7 +33,7 @@ function updateHud(force){
   $('resHint').textContent = affordable ? affordable+' bezahlbar' : 'Anpassungen';
   if (!g.demo){
     $('goalsTitle').textContent = g.cfg.title || 'Ziele';
-    const html = goalInfo().map(s => `<li class="${s.done?'done':''}"><span>${s.done?'✓ ':''}${s.label}</span><span>${s.time ? fmtT(s.cur)+' / '+fmtT(s.tgt) : Math.floor(s.cur)+' / '+s.tgt}</span></li>`).join('');
+    const html = goalInfo().map((s,i) => `<li class="${s.done?'done':''}" title="${s.label}"><span class="gz">${sym(s.done ? 'ok' : ZSYM[g.goals[i].k] || 'ziel')}</span><span class="gl">${s.label}</span><span class="gn">${s.time ? fmtT(s.cur)+' / '+fmtT(s.tgt) : Math.floor(s.cur)+' / '+s.tgt}</span></li>`).join('');
     if ($('goalsList').innerHTML !== html) $('goalsList').innerHTML = html;
   }
   rpgHud();
