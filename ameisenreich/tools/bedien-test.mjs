@@ -13,7 +13,7 @@ await p.evaluate(() => { for (const k in NATUR) cards.c[k] = 900; cards.rang = 9
   A(q.gx+2,q.gx+6,q.gy,q.gy+2,'lager'); A(q.gx-6,q.gx-3,q.gy,q.gy+2,'brut'); A(q.gx-3,q.gx,q.gy,q.gy+2,'rufa'); A(q.gx,q.gx+3,q.gy+2,q.gy+4);
   N.ver++; c.rev.mv++; for (const [i,z] of Z) if (revBau(c,i,z,true)) N.fit[i] = 1; N.ver++; c.rev.mv++; c.food = 300; c.rev.qf = 0; c.mat.chit = 40; AR.step(30); ncam.ts = 40; ncam.x = q.gx+1; ncam.y = q.gy+2; });
 await p.waitForTimeout(400);
-const ev = f => p.evaluate(f), tap = async s => { await p.locator(s).first().scrollIntoViewIfNeeded(); await p.waitForTimeout(80); await p.tap(s); await p.waitForTimeout(260); };
+const ev = f => p.evaluate(f), tap = async s => { await p.locator(s).first().scrollIntoViewIfNeeded().catch(() => p.locator(s).first().scrollIntoViewIfNeeded()); await p.waitForTimeout(80); await p.tap(s); await p.waitForTimeout(260); };
 const feld = async (dx,dy) => { const [x,y] = await p.evaluate(([dx,dy]) => { const c = G.colonies[0], q = c.chambers[0], L = nestLayout(), a = tileC(L,nIdx(q.gx+dx,q.gy+dy)), r = $('world').getBoundingClientRect(); return document.querySelector('.rot') ? [r.right-a.y,r.top+a.x] : [r.left+a.x,r.top+a.y]; },[dx,dy]); await p.touchscreen.tap(x,y); await p.waitForTimeout(320); };
 await feld(0,0); ist('Königin öffnet ihr Feld', await ev(() => rpan && rpan.k === 'queen' && !modal && !$('rpan').hidden)); ist('Spiel läuft weiter', await ev(async () => { const t = G.t; await new Promise(r => setTimeout(r,300)); return G.t > t; }));
 let n = await ev(() => legen(G.colonies[0],'rufa').q); await tap('[data-ra="one"][data-sp="rufa"]'); ist('Ei bestellen', await ev(() => legen(G.colonies[0],'rufa').q) === n+1);

@@ -11,7 +11,8 @@ function antPic(sp, st = cardLv(sp) || 1){   // kleines Bild der Art für Karten
   const fr = set[TASKS[NATUR[sp].auf[0]].type][0], q = 112/fr.width; x.translate(60,60); x.rotate(-Math.PI/2); x.scale(q,q); x.drawImage(fr,-fr.width/2,-fr.height/2); return ANTPIC[k] = c.toDataURL();
 }
 const rarTag = sp => { const r = RAR[NATUR[sp].r]; return `<span class="rar" style="color:${r.c}">${r.s} ${r.n}</span>`; };
-const spName = sp => SPECIES[sp].n.replace(/([a-zäöüß]{4,})(ameise|termite|käfer|schröter|schrecke|mantis|wespe|schabe|ohrwurm|wanze)/, '$1\u00ad$2').replace('Blattschneider','Blatt\u00adschneider').replace('Argentinische','Argenti\u00adnische').replace('Schildkröten','Schild\u00adkröten').replace('Explodierende','Explo\u00addierende');
+const qName = q => QUEENS[q].n.replace(/([a-zäöüß]{3,})(königin|herrin|kaiserin)/, '$1\u00ad$2');
+const spName = sp => SPECIES[sp].n.replace(/([a-zäöüß]{4,})(ameise|termite|käfer|schröter|schrecke|mantis|wespe|schabe|ohrwurm|wanze)/, '$1\u00ad$2').replace('Blattschneider','Blatt\u00adschneider').replace('Argentinische','Argenti\u00adnische').replace('Schildkröten','Schild\u00adkröten').replace('Explodierende','Explo\u00addierende').replace('Schnappkiefer','Schnapp\u00adkiefer').replace('Wegameise','Weg\u00adameise');
 const taskTxt = sp => NATUR[sp].auf.map(t => TASKS[t].n).join(' · ');
 function pathWord(n){ return n < 0 ? 'zu' : n <= 5 ? 'zu kurz' : n <= 8 ? 'knapp' : n <= 18 ? 'gut' : 'sehr lang'; }
 
@@ -39,7 +40,7 @@ function revRender(c,L,tt){
     if (steht){ if (a.nt !== a.inn.i){ const S = Pl[a.inn.i] = Pl[a.inn.i] || new Set(); let n = 0; while (S.has(n) && n < sl.length-1) n++; S.add(n); a.nt = a.inn.i; a.ns = n; } t = sl[a.ns%sl.length]; if (qi >= 0 && !a.job) t = qi < 2 ? [(qi%2 ? 1 : -1)*(a.ns%2 ? .02 : .32),-.36] : [(qi%2 ? 1 : -1)*(a.ns%2 ? .34 : -.16),-1.02]; } else a.nt = -1;
     if (a.nx === undefined){ a.nx = t[0]; a.ny = t[1]; } else { a.nx += (t[0]-a.nx)*.1; a.ny += (t[1]-a.ny)*.1; }
     if (p.x < -ts*2 || p.x > VW+ts*2 || p.y < -ts*2 || p.y > VH+ts*2) continue; D.push({a,p,len,x:p.x+a.nx*ts,y:p.y+a.ny*ts}); }
-  D.sort((a,b) => a.y-b.y); for (const d of D) oval(ctx,d.x,d.y+ts*.13,d.len*.36,d.len*.13,0,'rgba(60,25,8,.22)');
+  raubKammer(c,L); D.sort((a,b) => a.y-b.y); for (const d of D) oval(ctx,d.x,d.y+ts*.13,d.len*.36,d.len*.13,0,'rgba(60,25,8,.22)');
   const kY = oy+(q0.gy+1.3)*ts; let kD = false; const kZ = () => { kD = true; koenigin(c,L,tt); brutUnten(); if (chQ) fluegelH(qx-ts*.12,qb,chN,ts*.075); for (const [b,k] of eier) brutZeichnen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2,ts*.11,tt,k); for (const [b] of eier) brutZeichen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2-ts*.06,ts); vPilz(c,L); };
   for (const d of D){ if (!kD && d.y > kY) kZ(); const {a,p,len} = d; if (p.a !== null) a.na = p.a; let an = a.na ?? 0, x = d.x, y = d.y; const w = a.workT !== undefined && g.t-a.workT < .2;
     if (w && a.workI !== a.inn.i){ const q = tileC(L,a.workI); an = Math.atan2(q.y-y,q.x-x); x += Math.cos(tt*14+a.no)*1.3; if (run && Math.random() < .5){ const s = ts*(.05+Math.random()*.05); oval(ctx,x+Math.cos(an)*ts*.5+(Math.random()-.5)*ts*.3,y+Math.sin(an)*ts*.5+(Math.random()-.5)*ts*.3,s,s,0,'#b58a58'); } }
@@ -63,13 +64,13 @@ function revRender(c,L,tt){
     else { const fr = insSprite(u.k,u.T,((u.ph|0)%6+6)%6), w = u.king ? ts*2.7 : Math.min(ts*1.9, bugSz(u.k,u.T)*1.68*ts/16), q = w/fr.width; ctx.save(); ctx.translate(x,y); ctx.rotate(u.na ?? 1.57); ctx.scale(q,q); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); }
     if (u.hitT && g.t-u.hitT < .12) oval(ctx,x,y,ts*.4,ts*.4,0,'rgba(255,255,255,.45)');
     bar(x,y-ts*(big ? 1.1 : u.king ? 1.45 : .7),ts*(big ? 2 : .9),u.hp/u.maxHp,'#ff6a4a'); });
-  gNest(c,L,tt); zNest(c,L); kNestBild(c,L,tt);
+  gNest(c,L,tt); zNest(c,L); kNestBild(c,L,tt); raubOben(c,L,pos);
   if (R.fund && g.t-R.fund.t < 2){ const F = R.fund, k = (g.t-F.t)/2, a = tileC(L,F.i), y = a.y-ts*k*.9; ctx.globalAlpha = Math.min(1,(1-k)*2.5); for (let j=0;j<7;j++){ const w = j*.9+k; ctx.strokeStyle = 'rgba(255,232,150,.8)'; ctx.lineWidth = ts*.05; ctx.beginPath(); ctx.moveTo(a.x+Math.cos(w)*ts*(.35+k*.3),y+Math.sin(w)*ts*(.35+k*.3)); ctx.lineTo(a.x+Math.cos(w)*ts*(.5+k*.4),y+Math.sin(w)*ts*(.5+k*.4)); ctx.stroke(); } if (F.k === 'chit') sorte('chit',a.x,y,ts*.24); else klumpen([0,1,2].map(j => ['leaf',a.x+(j-1)*ts*.2,y+(j%2)*ts*.13,j]),ts*.13); nText('+'+F.n,a.x+ts*.5,y-ts*.32,Math.max(12,ts*.3),'#fff3b0'); ctx.globalAlpha = 1; }
   // Aufwertung fertig: Schein über dem Revier
   if (R.neu && g.t-R.neu.t < 2.5){ const l = isR(R.neu.sp) ? rvTiles(c,R.neu.sp) : queenTiles(c), k = (g.t-R.neu.t)/2.5; ctx.fillStyle = `rgba(255,240,170,${.5*(1-k)})`; for (const i of l){ const a = tileC(L,i); ctx.beginPath(); ctx.arc(a.x,a.y,ts*(.4+k*.7),0,6.283); ctx.fill(); } }
   // Namen über den Bereichen: passen sich der Breite an, weichen einander aus und bleiben unter keiner Anzeige liegen
   const fs = Math.max(11,Math.min(17,ts*.36)), NA = []; const name = (X,Y,z1,col,z2,br) => { ctx.font = `700 ${fs}px "Fredoka", system-ui, sans-serif`; const w = ctx.measureText(z1).width, f = Math.max(10.5,Math.min(fs,fs*br/w)), W2 = Math.max(w*f/fs, z2 ? ctx.measureText(z2).width*.82*f/fs : 0)/2+4, h = z2 ? f*1.95 : f*1.05; NA.push({X:VW > W2*2 && X > -W2 && X < VW+W2 ? Math.max(W2,Math.min(VW-W2,X)) : X,Y,z1,z2,f,col,W2,h}); };
-  name(qx,oy+q0.gy*ts-ts*.14,'Königin','#ffc4e6','',ts*2.2);
+  name(qx,oy+q0.gy*ts-ts*.14,'Königin','#ffc4e6','',ts*2.2); if (raubAn() && G.splK){ const a = tileC(L,sockel(1)); name(a.x,a.y-ts*1.64,'Splitterkammer','#ffd45e','',ts*3); }
   const Zl = {}; for (let i=0;i<N.rv.length;i++) if (N.rv[i]){ const z = Zl[N.rv[i]] = Zl[N.rv[i]] || {x:0,y:1e9,n:0,f:0,a:1e9,b:0}, X = i%NW; z.x += X+.5; z.a = Math.min(z.a,X); z.b = Math.max(z.b,X+1); z.y = Math.min(z.y,(i/NW)|0); z.n++; if (N.fit[i]) z.f++; }
   for (const k in Zl){ const id = +k, z = Zl[k], sp = id <= 10 && R.deck[id-1], X = ox+z.x/z.n*ts, Y = oy+z.y*ts-ts*.14, fertig2 = sp ? z.f >= NATUR[sp].min : z.f > 0; if (id <= 10 && !sp) continue;
     const t2 = z.f < z.n || !fertig2 ? z.f+' / '+(sp ? Math.max(z.n,NATUR[sp].min) : z.n)+' gebaut' : sp ? rvPop(c,sp)+' / '+rvCap(c,sp)+(stOf(c,sp) > 1 ? ' · Stufe '+stOf(c,sp) : '') : id === LAGER ? Math.floor(rest)+' Futter' : R.brood.filter(b => !b.home).length+' / '+z.f*BAU.brut+' Brut';
@@ -152,7 +153,7 @@ function revHud(){
   const nx = waveAt(L,R.wave), boss = L.boss && !R.boss ? bossT(L,R)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
   const alarm = R.inv.length ? R.inv.length+' im Nest' : boss !== null && boss < nw ? 'Boss '+fmtT(Math.max(0,boss)) : nx ? fmtT(Math.max(0,nw)) : '';
   const at = $('sAtt'); at.hidden = !alarm; at.querySelector('b').textContent = alarm; at.classList.toggle('a',R.inv.length > 0); at.title = R.inv.length ? 'Feinde im Nest' : boss !== null && boss < nw ? bossN(L)+' kommt' : 'Nächster Angriff';
-  $('app').querySelector('.stat-mat').hidden = !abChit(); revZeit(); zahmHud();
+  $('app').querySelector('.stat-mat').hidden = !abChit(); revZeit(); zahmHud(); raubHud();
   const h = (duelOn() ? duelInfo() : '')+(heatOn() ? '<span class="a">'+(frostOn() ? 'Schneesturm' : 'Hitze')+'</span>' : '')+(R0gb() >= 1 ? '<span class="a">Hochwasser</span>' : ''); $('rinfo').hidden = !h; if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
   if (h) $('rinfo').style.top = ($('goals').hidden ? 8 : $('goals').offsetTop+$('goals').offsetHeight+6)+'px';
   chips = ['goals','rinfo','rtut'].map($).filter(e => e && !e.hidden && e.offsetWidth).map(e => { const l = e.id === 'rtut' && getComputedStyle(e).transform !== 'none' ? e.offsetLeft-e.offsetWidth/2 : e.offsetLeft; return [l-2,e.offsetTop-2,l+e.offsetWidth+2,e.offsetTop+e.offsetHeight+2]; });
@@ -298,11 +299,11 @@ function revEnd(won){
   if (G.zz) for (const k of G.zz.neu) got.push(k); if (won) got.push(...zLarvenLevel());
   const last = i >= STORY.length-1, c = G.colonies[0]; if (won && last) achGive('herrscher');
   $('endTitle').textContent = won ? (i === K.bis ? 'Kapitel '+(kapOf(i)+1)+' geschafft: '+K.n : 'Level geschafft') : 'Deine Königin ist gefallen';
-  $('endSub').textContent = won ? (first ? (L.rang ? 'Rang '+L.rang+(LVR.includes(L.rang) ? ': Kartenstufe '+(LVR.indexOf(L.rang)+1)+' ist jetzt möglich' : '')+'. ' : '')+(nk ? '+'+nk+' Nektar. ' : '')+'Neue Karten für deine Sammlung:' : got.length ? 'Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
+  $('endSub').textContent = won ? (first ? (i+1 === RAUB.ab ? 'Im Duell wartet jetzt der Splitterraub. ' : '')+(L.rang ? 'Rang '+L.rang+(LVR.includes(L.rang) ? ': Kartenstufe '+(LVR.indexOf(L.rang)+1)+' ist jetzt möglich' : '')+'. ' : '')+(nk ? '+'+nk+' Nektar. ' : '')+'Neue Karten für deine Sammlung:' : got.length ? 'Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
   { const w = won && i === K.bis; $('endWende').hidden = !w; $('endWende').textContent = w ? WENDE[kapOf(i)] : ''; }
   { const er = zuErbEnde(c); $('endExp').innerHTML = E.html+(er ? `<p class="erbz">Erbgut gefunden: ${er}</p>` : ''); }
-  $('endStars').innerHTML = got.map((g,k) => `<span class="won r${NATUR[g.k].r}" style="--rc:${RAR[NATUR[g.k].r].c};animation-delay:${.25+k*.45}s"><img src="${antPic(g.k)}" alt=""><b>${spName(g.k)}</b><small>${RAR[NATUR[g.k].r].s} ${g.neu ? 'Neu!' : cardLv(g.k) > (lv0[g.k] || 1) ? 'Stufe '+cardLv(g.k)+' erreicht!' : lvInfo(g.k).max ? 'höchste Stufe' : 'noch '+lvInfo(g.k).noch+' bis Stufe '+(cardLv(g.k)+1)}</small></span>`).join('')+nq.map(k => `<span class="won qwn" style="--rc:${RAR[QUEENS[k].r].c};animation-delay:${.25+got.length*.45}s"><img src="${queenPic(k)}" alt=""><b>${QUEENS[k].n}</b><small>Neue Königin</small></span>`).join('');
-  $('endStats').innerHTML = [['Spielzeit',fmtT(G.t)],['Futter gesammelt',Math.floor(c.st.gathered)],['Ameisen geschlüpft',c.st.born],['Gegner besiegt',c.st.kills],['Eigene Verluste',c.st.lost],['Blöcke gegraben',c.nest.dug]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  $('endStars').innerHTML = got.map((g,k) => `<span class="won r${NATUR[g.k].r}" style="--rc:${RAR[NATUR[g.k].r].c};animation-delay:${.25+k*.45}s"><img src="${antPic(g.k)}" alt=""><b>${spName(g.k)}</b><small>${RAR[NATUR[g.k].r].s} ${g.neu ? 'Neu!' : cardLv(g.k) > (lv0[g.k] || 1) ? 'Stufe '+cardLv(g.k)+' erreicht!' : lvInfo(g.k).max ? 'höchste Stufe' : 'noch '+lvInfo(g.k).noch+' bis Stufe '+(cardLv(g.k)+1)}</small></span>`).join('')+nq.map(k => `<span class="won qwn" style="--rc:${RAR[QUEENS[k].r].c};animation-delay:${.25+got.length*.45}s"><img src="${queenPic(k)}" alt=""><b>${qName(k)}</b><small>Neue Königin</small></span>`).join('');
+  endZahlen(c.st.gathered,c.st.born,c.st.kills,c.nest.dug);
   if (won && !last){ $('btnAgain').textContent = STORY[i+1].deck ? 'Nächstes Level' : 'Deck wählen'; endAction = () => { settings.story = i+1; saveSettings(); if (STORY[i+1].deck) beginStory(i+1); else { $('end').hidden = true; showMenu('prep'); } }; }
   else { $('btnAgain').textContent = 'Nochmal'; endAction = () => beginStory(i); }
   setTimeout(() => { $('end').hidden = false; }, 900);

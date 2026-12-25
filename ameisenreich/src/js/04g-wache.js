@@ -115,7 +115,7 @@ function trStep(c,dt){
   const R = c.rev; if (!R.tr || !R.tr.length) return;
   for (const u of R.tr){ if (u.hp <= 0) continue; if (u.cd > 0) u.cd -= dt; if (u.stun > 0){ u.stun -= dt; continue; } if (wHalt(u,dt)) continue;
     let t = null, td = 15; for (const a of c.ants) if (!a.inn && !a.dead && isW(a.sp)){ const d = wAb(a,u); if (d < td){ td = d; t = a; } }
-    if (t){ steerTo(u,t.x,t.y,.4); if (u.cd <= 0){ u.cd = 1.1; trBiss(u,t); } continue; }
+    if (t){ steerTo(u,t.x,t.y,.4); if (u.cd <= 0){ u.cd = 1.1; trBiss(u,t); } continue; } if (u.zur){ raubZurueck(c,u,dt); continue; }
     steerTo(u,c.x,c.y,.3); wander(u,.15); const sp = INV_X[u.k].spd*REV.pace*1.2*dt; u.ph += sp*.6; move(u,sp);
     if (Math.hypot(c.x-u.x,c.y-u.y) < NEST_R+4){ u.gone = true; if (u.fest) u.fest.griff = null; R.inv.push({k:u.k, T:0, hp:u.hp, maxHp:u.maxHp, f:u.f, at:u.at, inn:{i:ENT0(), j:ENT0(), t:1}, cd:0, ph:u.ph, loot:0, stun:0, ven:0}); if (!u.at.drin){ u.at.drin = true; toast(DU.peer.name+'s Kriegerinnen sind im Nest!','danger'); alarm('nest'); } } }
   R.tr = R.tr.filter(u => u.hp > 0 && !u.gone);
@@ -143,6 +143,7 @@ function wBoden(){   // unter den Ameisen: gelber Kleber der Explodierenden
 const wBalken = (x,y,w,p,col) => { ctx.fillStyle = 'rgba(10,6,3,.75)'; ctx.fillRect(x-w/2-1,y-1,w+2,5); ctx.fillStyle = col; ctx.fillRect(x-w/2,y,w*Math.max(0,Math.min(1,p)),3); };
 function wOben(){   // über den Tieren: jede Fähigkeit hat ihr eigenes Bild
   const c = G.colonies[0], R = c.rev; if (!R) return; const tt = performance.now()/1000;
+  raubWiese();
   for (const u of R.tr || []){ if (u.hp <= 0) continue; const zs = istBild(INV_X[u.k].sp) && artSet(INV_X[u.k].sp,1), fr = zs ? zs.fr.filter(Boolean) : antSprites('#ff3b2e',INV_X[u.k].sp).soldier, f = fr[(u.ph*2|0)%fr.length], k = 26*ANT_VIS*(zs ? zuGr(INV_X[u.k].sp) : SPECIES[INV_X[u.k].sp].sz*1.3)/f.width; ctx.save(); ctx.translate(u.x,u.y); ctx.strokeStyle = 'rgba(255,60,40,.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0,0,11,0,6.283); ctx.stroke(); ctx.rotate(u.a); ctx.scale(k,k); ctx.drawImage(f,-f.width/2,-f.height/2); ctx.restore(); wBalken(u.x,u.y-15,16,u.hp/u.maxHp,'#ff6a4a'); }
   for (const o of wFeinde(c)) if (o.kleb > 0){ ctx.fillStyle = '#ffd21c'; ctx.strokeStyle = '#7a5200'; ctx.lineWidth = 1; for (let i=0;i<6;i++){ const w = i*1.05, r = (o.r || 12)*.8; ctx.beginPath(); ctx.arc(o.x+Math.cos(w)*r,o.y+Math.sin(w)*r,2.6+(i%2)*1.4,0,6.283); ctx.fill(); ctx.stroke(); } }
   for (const a of c.ants){ if (a.inn || a.dead) continue; if (a.trg){ wBalken(a.x,a.y-15,16,a.hp/a.maxHp,'#9dffb0'); continue; } if (!isW(a.sp)) continue;

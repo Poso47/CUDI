@@ -11,6 +11,7 @@
     <div class="stat"><small id="sYear">Jahr 1</small><b id="sSeason">Frühling</b><div class="sbar" id="sSeasonBar"><i></i></div></div>
     <div class="stat opt-m"><small>Zeit</small><b id="sTime">0:00</b></div>
     <span class="spacer"></span>
+    <div id="raubH" hidden></div>
     <div id="revTop">
       <span class="stat" id="sAtt" title="Nächster Angriff" data-sym="feind" hidden><b></b></span>
       <button class="stat" id="rPause" aria-label="Pause"></button>
@@ -145,6 +146,7 @@
             <li><b>Nektar</b> ist die Währung im Spiel. Du bekommst ihn erst, wenn alle drei Tagesaufgaben fertig sind, dazu für jeden neuen Rang.</li>
             <li><b>Waben</b> enthalten Zufallskarten, oft mehrere von derselben Art. Gleiche Karten heben die Stufe, höchstens bis Stufe 5.</li>
             <li><b>Duell</b> (nach Kapitel 1): Beide beginnen mit einer Königin und wenigen Ameisen, brüten und bauen wie in einer normalen Runde. Vorher wählst du 5 oder 10 Karten, dein Gegner spielt mit derselben Zahl. 10 Karten gehen erst mit 10 Plätzen. Fürs Duell hast du ein eigenes Deck, für jede Größe eins. Mit den gekreuzten Klingen schickst du Kriegerinnen in das andere Nest. Verteidigerinnen kannst du nicht losschicken. Sie halten fremde Kriegerinnen schon vor dem Eingang auf. Deine Kartenstufen und dein Rang zählen voll. Nach 15 Minuten verlieren beide Königinnen langsam Leben, damit es ein Ende gibt.</li>
+            <li><b>Splitterraub</b> (nach Level 14): die zweite Art des Duells. Jeder beginnt mit drei Splittern des Bernsteinherzens in einer eigenen Splitterkammer: Riesenkraft (deine Kriegerinnen beißen stärker), Flügel (deine Räuberinnen sind schneller da) und Seide (Fäden bremsen Feinde in deinem Nest). Schicke Kriegerinnen los. Eine nimmt einen Splitter und trägt ihn heim, die anderen geben Geleit: ein Splitter je Raubzug. Eine Kraft gehört dem, bei dem der Splitter auf dem Sockel liegt. Fällt die Trägerin, bleibt der Splitter liegen, und wer ihn zuerst aufhebt, trägt ihn heim. Wer alle sechs hat, gewinnt sofort. Sonst zählen nach 10 Minuten die meisten.</li>
           </ul>
           <h3>Ziel im freien Spiel</h3>
           <p>Führe dein Volk vom ersten Krümel zur Herrschaft: Futter sammeln, Brut aufziehen, Bau ausgraben, forschen – und die Nester wilder Insekten zerstören. Fällt deine Königin, ist das Spiel verloren.</p>
@@ -220,7 +222,7 @@
       <div class="wb"><h2 id="wbT"></h2><div id="wbGrid"></div><button class="go" id="wbOk"></button></div>
     </div>
     <div class="overlay" id="dsheet" hidden>
-      <div class="card sheet" style="max-width:820px"><h2>Angriff</h2><div id="dsBody"></div><button class="go ghost" data-close>Zurück</button></div>
+      <div class="card sheet" style="max-width:820px"><h2 id="dsT">Angriff</h2><div id="dsBody"></div><button class="go ghost" data-close>Zurück</button></div>
     </div>
 
     <div id="rtut" hidden><small>Anleitung</small><span id="rtutT"></span><button id="rtutX" aria-label="Hinweis schließen">×</button></div>
@@ -246,11 +248,11 @@
     <div class="overlay" id="end" hidden>
       <div class="card end">
         <h2 id="endTitle">Sieg</h2>
-        <p class="sub" id="endSub" style="color:var(--muted);margin:0"></p>
+        <p class="sub" id="endSub"></p>
         <p id="endWende" hidden></p>
         <div id="endExp"></div>
         <div class="stars" id="endStars"></div>
-        <table id="endStats"></table>
+        <div id="endStats"></div>
         <button class="go" id="btnAgain">Nochmal</button>
         <button class="go ghost" id="btnMenu">Hauptmenü</button>
       </div>

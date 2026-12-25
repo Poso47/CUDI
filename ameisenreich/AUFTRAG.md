@@ -246,3 +246,6 @@ Film flüssiger (60 Bilder je Sekunde, echte Lauf- und Flugbewegung) und länger
 
 ## Auftrag 25.12. abends: Einbauen und offene Punkte abarbeiten
 1. Grafik der Dinge auf 3D-Niveau heben (Form, Material, Schatten), Königinnen und Film im selben Stil. 2. Film 1, Teamwahl, Film 2 ins Spiel, führt ins Tutorial. 3. Debug-Werkzeug, mit dem Fehler schnell zu finden sind. 4. Offenes der Reihe nach: EXP und Sterne, Geschichte Level 1–31, Level 32–50, Zucht/Mutation/Kreuzung/Erbstücke, fünf Modi. Nach jeder Etappe testen, Leitfaden nachführen, sichern, Spiel aktualisieren.
+
+## Auftrag 25.12. nachts: Design überall, dann Splitterraub
+Design D (Rinde, Lehm, Holz, Chitin, Bernstein) auf alle Knöpfe, Felder und Fenster, danach Splitterraub als zweite Duellart, normales Duell unverändert. Test: `tools/raub-test.mjs` (zwei echte Spiele gegeneinander), Bilder aller Seiten: `tools/seiten-bilder.mjs`. Danach offen: Film verbessern, vier weitere Modi.

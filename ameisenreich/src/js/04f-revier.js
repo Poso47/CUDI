@@ -287,11 +287,11 @@ function openWithout(c,i){   // bleibt der Weg zur Königin offen, wenn Feld i z
 function revMark(c,i,m){   // m: 1 graben, 2 zuschütten, 0 löschen
   const N = c.nest;
   if (m === 1 && !diggable(N.t[i])) return false;
-  if (m === 2 && (N.t[i] !== 0 || i === ENT0() || queenTiles(c).includes(i) || roomAt(c,i%NW,(i/NW)|0) >= 0)) return false;
+  if (m === 2 && (N.t[i] !== 0 || i === ENT0() || splBau(i) || queenTiles(c).includes(i) || roomAt(c,i%NW,(i/NW)|0) >= 0)) return false;
   if (N.mk[i] === m) return false;
   N.mk[i] = m; if (!m)delete N.pr[i]; if (m === 2 && N.rv[i]) N.rv[i] = N.fit[i] = 0; c.rev.mv++; return true;
 }
-const frei = (c,i) => c.nest.t[i] === 0 && i !== ENT0() && !queenTiles(c).includes(i) && flow(c,'ent',[ENT0()])[i] >= 0;   // Bauplatz: frei gegraben und erreichbar
+const frei = (c,i) => c.nest.t[i] === 0 && i !== ENT0() && !splBau(i) && !queenTiles(c).includes(i) && flow(c,'ent',[ENT0()])[i] >= 0;   // Bauplatz: frei gegraben und erreichbar
 function revBau(c,i,z,on){   // Block für ein Revier, Lager oder eine Brutstätte vorsehen; gebaut wird er erst, wenn eine Arbeiterin Futter hinträgt
   const N = c.nest, id = zoneId(c,z);
   if (on ? N.rv[i] || !frei(c,i) : N.rv[i] !== id) return false;
@@ -300,7 +300,7 @@ function revBau(c,i,z,on){   // Block für ein Revier, Lager oder eine Brutstät
 function moveQueen(c,x,y){   // Umzug der Königin auf freie 2 × 2 Felder
   if (c.rev.inv.length) return 'Während eines Angriffs bleibt die Königin, wo sie ist.';
   const p = placeAt(c,'queen',x,y), m = flow(c,'ent',[ENT0()]);
-  if (!spotOk(c,'queen',p.gx,p.gy,0) || m[nIdx(p.gx,p.gy)] < 0) return 'Die Königin braucht 2 × 2 freie, erreichbare Felder.';
+  if (!spotOk(c,'queen',p.gx,p.gy,0) || splBau(nIdx(p.gx,p.gy)) || splBau(nIdx(p.gx+1,p.gy+1)) || splBau(nIdx(p.gx+1,p.gy)) || splBau(nIdx(p.gx,p.gy+1)) || m[nIdx(p.gx,p.gy)] < 0) return 'Die Königin braucht 2 × 2 freie, erreichbare Felder.';
   c.chambers[0].gx = p.gx; c.chambers[0].gy = p.gy; for (const i of queenTiles(c)){ c.nest.rv[i] = c.nest.fit[i] = 0; c.nest.mk[i] = 0; }
   for (const b of c.rev.brood) if (!b.car && b.home) b.i = queenTiles(c)[2]; c.rev.mv++; c.rev.moved = true; return null;
 }
@@ -325,7 +325,7 @@ const leave = a => { a.inn = null; a.a = a.task === 'sammeln' ? trailDir(a.c) : 
 // Mittagshitze (Wüste, Vulkan): nur Arten mit fx.heat sammeln weiter
 const hitzeOn = () => { const H = G.cfg.story && G.cfg.story.heat; return !!H && G.t%H.every > H.every-H.dur; }, heatOn = () => hitzeOn() || frostOn(), wetterFest = F => !!F.fx.heat && !frostOn();   // frostOn: 04m-gebiete.js
 const revSpd = a => NATUR[a.sp].spd*qTempo(a)*(G.rain.on && ur(a.sp) !== 'solen' && !a.inn ? .75 : 1)*(a.inn ? 1 : (G.S.winter ? .6 : 1)*(heatOn() && !wetterFest(NATUR[a.sp]) ? .6 : 1))*REV.pace*TUNE.antSpeed*kTempo(a)*gTempo(a);
-const revDmg = a => { const f = NATUR[a.sp].fx; let m = (a.gast ? VO.lino.dmg : NATUR[a.sp].dmg)*stF(a.sp)*(1+(a.inn && qNah(a.c,a.inn.i) ? qKr(a.c,'warrior') : 0))*(f.rain && G.rain.on ? f.rain : 1)*qeBiss(a);
+const revDmg = a => { const f = NATUR[a.sp].fx; let m = (a.gast ? VO.lino.dmg : NATUR[a.sp].dmg)*stF(a.sp)*(1+(a.inn && qNah(a.c,a.inn.i) ? qKr(a.c,'warrior') : 0))*(f.rain && G.rain.on ? f.rain : 1)*qeBiss(a)*(splKraft(0) ? RAUB.dmg : 1);
   if (f.swarm){ let n = -1; for (const o of a.c.ants) if (o.sp === a.sp && !!o.inn === !!a.inn && (a.inn ? Math.abs(o.inn.i%NW-a.inn.i%NW)+Math.abs(((o.inn.i/NW)|0)-((a.inn.i/NW)|0)) < 3 : Math.hypot(o.x-a.x,o.y-a.y) < 50)) n++; m *= 1+Math.min(.6, n*f.swarm); }
   if (f.mutter && a.inn && nahBrut(a.c,a.inn.i)) m *= f.mutter; if (f.lauer && G.t-(a.lt ?? -9) > 4) m *= f.lauer; if (f.hinten && a.inn) m *= f.hinten; if (a.wut > G.t) m = Math.max(m,3);
   return m; };
@@ -336,6 +336,7 @@ function revAntStep(a,dt){
   a.ph += spd*dt*.6;
   if (a.inn){ if (!R.inv.length && a.hp < a.maxHp) a.hp = Math.min(a.maxHp, a.hp+.3*dt); if (a.hp < a.maxHp){ const h = qKr(c,'frost'); if (h) a.hp = Math.min(a.maxHp, a.hp+a.maxHp*h*dt); } }
   else if (heatOn() && !wetterFest(NATUR[a.sp]) && !isW(a.sp)){ a.hp -= .25*dt; if (a.hp <= 0){ a.dead = true; c.st.lost++; return; } }
+  if ((a.spl || a.splZ) && splSchritt(a,spd,spd*REV.home/REV.tile*dt,dt)) return;
   if (a.inn) return revInside(a, spd*REV.home/REV.tile*dt, dt);
   if (a.trg || isW(a.sp)) return wStep(a,spd,dt);
   if (a.bote) return zBote(a,spd,dt);
@@ -531,13 +532,13 @@ function invStep(c,u,dt){
     if (wall && rnd() < .85) return; const d = u.loot ? flow(c,'ent',[ENT0()]) : qMap(c);
     if (go(u,d,k)){ if (u.loot){ u.gone = true; toast('Eine Schabe entkommt mit '+Math.round(u.loot)+' Futter.','danger'); } else { u.loot = Math.min(c.food,12); nimm(c,u.loot); if (!u.loot) u.loot = .1; } } return;
   }
-  if (beisstBrut(c,u,dmg*(u.f || 1))) return;
-  if (u.inn.t >= 1 && !(u.brut && brutWeg(c)) && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ const qd = dmg*(u.f || 1)*REV.qbite*(1-qE(c,'k','k')); c.hp -= qd; if (u.at) u.at.d += qd; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
+  const rb = !!u.at && raubAn(); if (!rb && beisstBrut(c,u,dmg*(u.f || 1))) return;
+  if (!rb && u.inn.t >= 1 && !(u.brut && brutWeg(c)) && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ const qd = dmg*(u.f || 1)*REV.qbite*(1-qE(c,'k','k')); c.hp -= qd; if (u.at) u.at.d += qd; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
   if (wall && u.inn.t >= 1) return;
   if (u.king && gBoss(c,u,dt)) return;
-  const Z = kWegZu(c,u), nx = u.inn.t >= 1 ? R.inv.filter(o => o !== u && o.inn.j !== u.inn.i && Z[o.inn.j] === Z[u.inn.i]-1).length : 0;
+  const Z = rb ? raubZiel(c,u) : kWegZu(c,u), nx = u.inn.t >= 1 ? R.inv.filter(o => o !== u && o.inn.j !== u.inn.i && Z[o.inn.j] === Z[u.inn.i]-1).length : 0;
   if (nx >= 2*Math.max(1, nb4(u.inn.i).filter(j => Z[j] === Z[u.inn.i]-1).length)) return;   // Engstelle: höchstens zwei Feinde je Feld
-  if (kSperre(c,u,dt)) return; go(u,Z,k);
+  if (kSperre(c,u,dt)) return; if (rb){ if (go(u,Z,k*(splKraft(2) ? RAUB.seide : 1))) raubDa(c,u); } else go(u,Z,k);
 }
 // ---------- Volk ----------
 function revColony(c,dt){
@@ -602,7 +603,7 @@ function revGoal(g,c,goal){
     case 'lion': return [R.lionK ? 1 : 0, 'Riesen-Ameisenlöwen besiegen'];
     case 'boss': return G.cfg.story.kings ? [Math.min(R.kn || 0,goal.v), 'Zurückgekehrte Anführer besiegen'] : [R.bossK ? 1 : 0, 'Besiege: '+bossN(G.cfg.story,R)];
     case 'laub': case 'flut': case 'frost': case 'netze': return gZiel(c,goal);
-    case 'duel': return [0, 'Gegnerische Königin besiegen'];
+    case 'duel': return raubAn() ? [0, 'Splitter rauben'] : [0, 'Gegnerische Königin besiegen'];
     case 'waves': return [R.waveOk, 'Angriffe überstehen'];
   }
   return null;

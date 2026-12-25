@@ -344,11 +344,7 @@ function endGame(won){
   $('endTitle').textContent = won ? 'Das Revier gehört dir' : 'Deine Königin ist gefallen';
   $('endSub').textContent = won ? (old ? 'Alle Ziele erreicht. Weiter geht es in der Geschichte.' : 'Alle geforderten Nester sind zerstört'+(record ? '. Neuer Bestwert!' : '.')) : 'Dein Volk ist untergegangen.';
   $('endStars').innerHTML = '';
-  const ups = Object.values(c.up).reduce((s,v) => s+v, 0);
-  $('endStats').innerHTML = [
-    ['Spielzeit', fmtT(g.t)], ['Futter gesammelt', Math.floor(c.st.gathered)], ['Ameisen geschlüpft', c.st.born],
-    ['Gegner besiegt', c.st.kills], ['Eigene Verluste', c.st.lost], ['Kammern', c.chambers.filter(Boolean).length], ['Forschungsstufen', ups+' / 18'],
-  ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  endZahlen(c.st.gathered,c.st.born,c.st.kills,c.chambers.filter(Boolean).length,'bau','Kammern'); $('endExp').innerHTML = ''; $('endWende').hidden = true;
   if (old){ $('btnAgain').textContent = 'Zur Geschichte'; endAction = () => { $('end').hidden = true; showMenu('map'); }; }
   else { $('btnAgain').textContent = 'Neue Kolonie, gleiche Regeln'; endAction = () => begin({...o, seed:undefined}); }
   setTimeout(() => { $('end').hidden = false; }, 900);
