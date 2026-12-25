@@ -225,6 +225,8 @@ Echtes Vorbild mit Quelle in `NATUR.md` · klarer Auslöser · ohne Text sichtba
 ### Zeichenstil ✔
 Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farbe **und** Symbol: ● gewöhnlich, ◆ selten, ▲ episch, ★ legendär.
 
+**Bedienfelder, Knöpfe und Fenster ✔ (25.12.):** Das jetzige Aussehen „sieht zu sehr nach KI aus“ und wird überall ersetzt, also bei allen Knöpfen, Feldern und aufgehenden Fenstern. Neues Aussehen ○: erst Skizzen, Ja steht aus. Aufteilung und Symbole bleiben wie bestätigt.
+
 **Oberfläche draußen (im Spiel seit Fassung 20):** Der Boden ist weich, ruhig und hell genug, damit Ameisen und Futter lesbar bleiben (Grundhelligkeit je Gebiet, kein hartes Abstufen der Farben). Pflanzen und Steine behalten ihre echte Oberfläche und Zeichnung, dazu dunkler Umriss und Schatten. Leuchtpilze und Kristalle sind eigene 3D-Modelle (`tools/natur3d/modelle.py`, `leuchtpilz` und `kristall`), keine leuchtenden Kugeln. Der Sandtrichter hat echtes Relief.
 
 ### Drei Völker ✔
@@ -243,7 +245,7 @@ Alle fünf werden eigene Spielmodi. Das Duell bleibt unverändert daneben besteh
 | Eroberung | der letzte gesunde Baum | die meisten der fünf Wurzeln halten |
 | Überleben | die lange Nacht, Glutsteine geben Wärme | letztes Volk auf der schrumpfenden Karte |
 
-Zahlen (drei Minuten, fünf Wurzeln) ○. Freischaltung über die Geschichte vorgeschlagen ○ (`GESCHICHTE.md`). Noch zu fragen: zu zweit oder zu dritt, welcher Modus zuerst, ab welchem Level.
+Zahlen (drei Minuten, fünf Wurzeln) ○. Freischaltung über die Geschichte vorgeschlagen ○ (`GESCHICHTE.md`). **Entschieden ✔ (25.12.):** zuerst Ameise gegen Ameise mit echten Spielern, Bienen und Spinnen später; zu zweit; angeboten werden zuerst das **normale Duell** (unverändert) und **Splitterraub**, die übrigen vier danach. Splitterraub ab Wüste, Level 14 bis 17 ○. Erst Skizzen, dann bauen.
 
 ## 4. Abgleich Ameise und Biene
 
