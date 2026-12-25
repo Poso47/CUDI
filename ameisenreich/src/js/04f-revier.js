@@ -182,15 +182,15 @@ const REV = {pace:.68, wt:1.35, wn:.72, crawl:.34, qbite:3, home:1.6, cold:.6, a
 const rcol = ['#ffd84a','#66d0ff','#ff8f6b','#b6f07a','#e59bff','#2fd6b0','#ffffff','#ff5a86','#4f86ff','#9a74ff'];
 const spCol = a => isW(a.sp) ? SPECIES[a.sp].col : rcol[a.c.rev.deck.indexOf(a.sp)] || a.c.color;   // Hinterleib in der Farbe des Reviers
 // Bereiche außerhalb der Level und ab welchem Level sie aufgehen. Bis dahin sind sie Erde (06e-erde.js). BALD: noch nicht gebaut, bleibt auch danach zu
-const AUFAB = {ka:2, sc:2, au:2, du:7, zucht:28, mut:32, kreuz:36}, BALD = ['zucht','mut','kreuz'], AUFV = {zucht:1, mut:1}, AUFN = {zucht:'Zucht', mut:'Mutation'},   // AUFV: öffnet das Volkslevel, alles andere öffnet die Geschichte
+const AUFAB = {ka:2, sc:2, au:2, du:7, zucht:28, mut:32, kreuz:36}, BALD = [], AUFV = {zucht:1, mut:1}, AUFN = {zucht:'Zucht', mut:'Mutation'},   // AUFV: öffnet das Volkslevel, alles andere öffnet die Geschichte
   aufAb = (k,won) => (AUFV[k] ? cards.vl : won+1) >= AUFAB[k] && !BALD.includes(k), PRUEF_FRUEH = [];
-const CARDS0 = () => ({auf:[], c:{lasius:1}, won:0, vl:1, exp:0, st:{}, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile', kq:['fertile'], duel:{}, lar:[], fam:[]});
+const CARDS0 = () => ({auf:[], c:{lasius:1}, won:0, vl:1, exp:0, st:{}, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile', kq:['fertile'], duel:{}, lar:[], fam:[], zu:[], zl:null, erb:[0,0,0,0], zf:{}, ze:{}, mb:[], mz:0});
 const KQ_ALT = {fertile:0, armor:3, gather:5, warrior:6, scent:8, shadow:10, frost:12};   // Freischaltung bis Fassung 15
 function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden geparkt statt gelöscht
   if (!s || typeof s !== 'object' || Array.isArray(s) || ('c' in s && (!s.c || typeof s.c !== 'object'))) return null;
-  const o = Object.assign(CARDS0(), s), z = (v,a,b,d) => Number.isFinite(v) ? Math.max(a,Math.min(b,Math.floor(v))) : d, all = {...(o.x && typeof o.x === 'object' ? o.x : {}), ...o.c}; o.c = {}; o.x = {};
+  const o = Object.assign(CARDS0(), s), z = (v,a,b,d) => Number.isFinite(v) ? Math.max(a,Math.min(b,Math.floor(v))) : d, all = {...(o.x && typeof o.x === 'object' ? o.x : {}), ...o.c}; o.c = {}; o.x = {}; zuSauber(o);
   for (const k in all){ const n = z(all[k],0,99999,0); if (n > 0) (NATUR[k] ? o.c : o.x)[k] = n; } o.c.lasius = o.c.lasius || 1;
-  o.won = z(o.won,0,STORY.length,0); o.rang = z(o.rang,1,8,1); o.vl = z(s.vl,1,50,Math.min(50,o.won+1)); o.exp = z(o.exp,0,1200,0); { const S = o.st && typeof o.st === 'object' ? o.st : {}; o.st = {}; for (const i in S) if (+i >= 0 && +i < 50) o.st[i] = z(S[i],0,7,0); }   // alte Stände: Volkslevel = geschaffte Level + 1
+  o.won = z(o.won,0,STORY.length,0); o.rang = z(o.rang,1,12,1); o.vl = z(s.vl,1,50,Math.min(50,o.won+1)); o.exp = z(o.exp,0,1200,0); { const S = o.st && typeof o.st === 'object' ? o.st : {}; o.st = {}; for (const i in S) if (+i >= 0 && +i < 50) o.st[i] = z(S[i],0,7,0); }   // alte Stände: Volkslevel = geschaffte Level + 1
   o.pe = z(o.pe,0,1e6,0); o.pl = z(o.pl,0,1e6,0); o.kq = Array.isArray(s.kq) ? [...new Set(['fertile',...s.kq])].filter(k => RQ[k]) : Object.keys(KQ_ALT).filter(k => KQ_ALT[k] <= o.won); if (!RQ[o.queen] || !(RQ[o.queen].ab <= o.vl || o.kq.includes(o.queen))) o.queen = 'fertile';
   o.auf = Object.keys(AUFAB).filter(k => (AUFV[k] ? o.vl : o.won+1) >= AUFAB[k] && !BALD.includes(k) && (!Array.isArray(s.auf) || s.auf.includes(k)));   // auf: schon aufgebrochen. Alte Stände haben alles offen, was sie schon kannten
   o.fam = [...new Set(Array.isArray(o.fam) ? o.fam : [])].filter(f => ZFAM[f]);
@@ -203,7 +203,7 @@ const cardT = store.teil('ameisenreich.karten.v1', cards, cleanCards), saveCards
 const LVN = [[1,4,12,34,90],[1,4,10,22,45],[1,3,5,9,16],[1,2,4,6,10]];
 const LVR = [1,2,3,5,7];   // ab diesem Rang ist Stufe 1 bis 5 erreichbar
 if (!cards.v2){ for (const k in cards.c) if (NATUR[k]) cards.c[k] = Math.max(cards.c[k], LVN[NATUR[k].r][Math.min(4,cards.rang,Math.floor((cards.c[k]-1)/2))]); cards.v2 = 1; saveCards(); }   // alte Sammlungen behalten ihre Stufe
-const cardLv = sp => { const T = LVN[NATUR[sp].r], n = cards.c[sp] || 1; let l = 1; while (l < T.length && cards.rang >= LVR[l] && n >= T[l]) l++; return l; };
+const cardLv = sp => { if (isG(sp)){ const g = SPECIES[sp].zu; return g.b ? Math.max(1,Math.floor((cardLv(g.a)+cardLv(g.b))/2)) : cardLv(g.a); } const T = LVN[NATUR[sp].r], n = cards.c[sp] || 1; let l = 1; while (l < T.length && cards.rang >= LVR[l] && n >= T[l]) l++; return l; };
 const lvInfo = sp => { const T = LVN[NATUR[sp].r], n = cards.c[sp] || 0, lv = cardLv(sp), max = lv >= T.length || cards.rang < LVR[lv]; return {n, lv, max, noch:max ? 0 : T[lv]-n, p:max ? 1 : Math.max(0,(n-T[lv-1])/(T[lv]-T[lv-1]))}; };
 const lvF = sp => 1+.24*(cardLv(sp)-1);
 const stOf = (c,sp) => (c.rev && c.rev.lv && c.rev.lv[sp]) || 1, stF = sp => 1+.24*(stOf(G.colonies[0],sp)-1);   // Stufe in dieser Runde: beginnt bei 1, Chitin wertet auf, die Karte begrenzt
@@ -213,7 +213,7 @@ function rollR(){   // Seltenheit würfeln, mit Garantie nach langer Pechsträhn
   if (r === 3) cards.pl = 0; if (r === 2) cards.pe = 0; return r;
 }
 function rollSp(r, not=[], alles=false){   // alles: auch zähmbare Insekten, für unbekannte Larven
-  const pool = Object.keys(NATUR).filter(k => NATUR[k].r === r && (alles || !isZ(k)) && !not.includes(k) && (!HAUPT.includes(k) || cards.c[k]));   // Hauptkarte nur aus der Prüfung
+  const pool = Object.keys(NATUR).filter(k => !isG(k) && NATUR[k].r === r && (alles || !isZ(k)) && !not.includes(k) && (!HAUPT.includes(k) || cards.c[k]));   // Hauptkarte nur aus der Prüfung
   const own = pool.filter(k => cards.c[k]), neu = pool.filter(k => !cards.c[k]);
   const p = own.length && neu.length ? (Math.random() < .6 ? own : neu) : pool;   // bekannte Karten kommen öfter
   return p[(Math.random()*p.length)|0];
@@ -323,7 +323,7 @@ function trailDir(c){   // Richtung der stärksten Futterspur am Ausgang, sonst 
 const leave = a => { a.inn = null; a.a = a.task === 'sammeln' ? trailDir(a.c) : rnd()*6.283; a.x = a.c.x+Math.cos(a.a)*8; a.y = a.c.y+Math.sin(a.a)*8; a.state = 0; a.str = 1; };
 // Mittagshitze (Wüste, Vulkan): nur Arten mit fx.heat sammeln weiter
 const hitzeOn = () => { const H = G.cfg.story && G.cfg.story.heat; return !!H && G.t%H.every > H.every-H.dur; }, heatOn = () => hitzeOn() || frostOn(), wetterFest = F => !!F.fx.heat && !frostOn();   // frostOn: 04m-gebiete.js
-const revSpd = a => NATUR[a.sp].spd*qTempo(a)*(G.rain.on && a.sp !== 'solen' && !a.inn ? .75 : 1)*(a.inn ? 1 : (G.S.winter ? .6 : 1)*(heatOn() && !wetterFest(NATUR[a.sp]) ? .6 : 1))*REV.pace*TUNE.antSpeed*kTempo(a)*gTempo(a);
+const revSpd = a => NATUR[a.sp].spd*qTempo(a)*(G.rain.on && ur(a.sp) !== 'solen' && !a.inn ? .75 : 1)*(a.inn ? 1 : (G.S.winter ? .6 : 1)*(heatOn() && !wetterFest(NATUR[a.sp]) ? .6 : 1))*REV.pace*TUNE.antSpeed*kTempo(a)*gTempo(a);
 const revDmg = a => { const f = NATUR[a.sp].fx; let m = (a.gast ? VO.lino.dmg : NATUR[a.sp].dmg)*stF(a.sp)*(1+(a.inn && qNah(a.c,a.inn.i) ? qKr(a.c,'warrior') : 0))*(f.rain && G.rain.on ? f.rain : 1);
   if (f.swarm){ let n = -1; for (const o of a.c.ants) if (o.sp === a.sp && !!o.inn === !!a.inn && (a.inn ? Math.abs(o.inn.i%NW-a.inn.i%NW)+Math.abs(((o.inn.i/NW)|0)-((a.inn.i/NW)|0)) < 3 : Math.hypot(o.x-a.x,o.y-a.y) < 50)) n++; m *= 1+Math.min(.6, n*f.swarm); }
   if (f.mutter && a.inn && nahBrut(a.c,a.inn.i)) m *= f.mutter; if (f.lauer && G.t-(a.lt ?? -9) > 4) m *= f.lauer; if (f.hinten && a.inn) m *= f.hinten; if (a.wut > G.t) m = Math.max(m,3);
@@ -445,7 +445,7 @@ function revInside(a,k,dt){
   if (vDrinnen(a,k,dt)) return;
   if (!(a.tot > G.t) && kDrinnen(a,k,dt)) return;
   if (fighter && R.inv.length){
-    if (a.tot > G.t) return; let e = invNear(c, a.inn.i, F.fx.acid ? 3 : 1); { const z = kZiel(c,a); if (z && tdist(z.inn.i,a.inn.i) <= (a.sp === 'g4' ? 2 : 1)) e = z; }
+    if (a.tot > G.t) return; let e = invNear(c, a.inn.i, F.fx.acid ? 3 : 1); { const z = kZiel(c,a); if (z && tdist(z.inn.i,a.inn.i) <= (ur(a.sp) === 'g4' ? 2 : 1)) e = z; }
     if (e){ if (a.cd <= 0){ a.cd = F.fx.wolke || F.fx.lad || (F.fx.acid ? 1 : .7); invHit(c,a,e, revDmg(a)*(F.fx.first && a.last !== e ? F.fx.first : 1)); a.last = e; a.hitT = G.t; } if (a.inn.t < 1) go(a, flow(c,'ent',[ENT0()]), k); return; }
     const em = flow(c,'inv', R.inv.map(u => u.inn.i), G.steps/10|0), far = em[a.inn.i];
     if (far >= 0 && (a.task === 'kampf' || far < 9)){ go(a,em,k); return; }
@@ -506,12 +506,12 @@ function invNear(c,i,r){ let b = null, bd = r+.5; const m = r > 1 ? flow(c,'see'
 function invHit(c,a,u,dmg,neben){
   if (!neben) zTreffer(c,a,u,dmg); if (u.done || u.gone) return;
   const I = INSECTS[u.k], f = NATUR[a.sp].fx; let arm = I ? bugArm(u.k,u.T) : INV_X[u.k].arm; if (f.crush) arm *= f.crush; if (u.umg > G.t) arm = 0;
-  u.hp -= dmg*REV.ambush*(1-arm);   // im eigenen dunklen Gang sind Ameisen im Vorteil
+  u.hp -= dmg*REV.ambush*(1-arm)*zuPlus(u);   // im eigenen dunklen Gang sind Ameisen im Vorteil
   u.hitT = G.t; if (f.venom){ u.stun = Math.max(u.stun,.8); u.ven = 4; }
   if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); }
 }
 function invDead(c,u,a){
-  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; kSieg(a); const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = I ? I.chit : 10;
+  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; kSieg(a); zuSieg(c,a,u,!!(u.king || u.boss)); const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = I ? I.chit : 10;
   if (u.inn && c.nest.t[u.inn.i] === 0) beute(c,u.inn.i,food,ch); else { rein(c,food,0,'carcass'); c.mat.chit += ch; }
   if (u.k === 'spider'){ G.spiderKills++; toast('Die Wolfsspinne ist besiegt!','good'); sfx('thud',.7); }
 }

@@ -62,7 +62,7 @@ function hitBug(att,b,dmg){
   b.lh = G.t; if (b.n) b.n.alarm = G.t;
   if (rnd() < .3) fxHit(b.x,b.y, arm > .4 ? '#cfe0ea' : '#fff1c9');
   if (I.beh === 'dead' && b.play <= 0 && rnd() < .12) b.play = 3;
-  if (b.hp <= 0){ if (b.z) zVerloren(b); kSieg(att);
+  if (b.hp <= 0){ if (b.z) zVerloren(b); else zuSieg(c,att,b,!!(b.king || b.boss)); kSieg(att);
     c.st.kills++; gainXp(c, 5+b.maxHp*.12*(1+arm)); if (c.mat) c.mat.chit += I.chit*(1+.15*b.T);
     dropCrumb(b.x,b.y,I.food+b.carry); fxDust(b.x,b.y,4,b.r); if (I.chit >= 2.5 && c.isPlayer) fxText(b.x,b.y-14,'+'+Math.round(I.chit*(1+.15*b.T))+' Chitin','#9fe0d6');
     vetUp(att);

@@ -24,7 +24,7 @@ function deposit(grid,a,decay){
 }
 function move(e,dist){
   const nx = e.x+Math.cos(e.a)*dist, ny = e.y+Math.sin(e.a)*dist;
-  if (blocked(nx,ny)){ e.a += (rnd()<.5?1:-1)*(.9+rnd()*1.3); return; }
+  if (blocked(nx,ny) && !(zuFlug(e) && nx > 1 && ny > 1 && nx < G.W-1 && ny < G.H-1)){ e.a += (rnd()<.5?1:-1)*(.9+rnd()*1.3); return; }
   e.x = nx; e.y = ny;
 }
 function nearFood(x,y,range){

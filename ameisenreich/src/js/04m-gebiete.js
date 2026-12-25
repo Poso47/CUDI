@@ -11,7 +11,7 @@ function gNass(c){
   c.gnass = {k, s:new Set(l.slice(0,v)), t:Math.min(...l.slice(0,v).map(i => (i/NW)|0))}; return c.gnass.s; }
 function gTempo(a){   // Wasser und Netze bremsen
   const L = gbL(), c = a.c; if (!L.flut && !L.netze) return 1; const B = gbZ(c);
-  if (a.inn){ const S = L.flut && gNass(c); if (S && S.has(a.inn.i) && a.sp !== 'solen') return GB.nass; return B.nz[a.inn.i] > 0 ? GB.netz : 1; }
+  if (a.inn){ const S = L.flut && gNass(c); if (S && S.has(a.inn.i) && ur(a.sp) !== 'solen') return GB.nass; return B.nz[a.inn.i] > 0 ? GB.netz : 1; }
   if (B.nd) for (const n of B.nd) if (Math.hypot(n.x-a.x,n.y-a.y) < GB.radius) return a.type === 'soldier' ? .55 : GB.netz; return 1; }
 function gRaeumen(a,f){   // Sammlerinnen tragen erst das Laub weg
   f.laub -= STEP*stF(a.sp); if (f.laub > 0) return; f.laub = 0; const c = a.c, B = gbZ(c); B.lz++; fxDust(f.x,f.y,12,16); sfx('click',.3);
@@ -28,7 +28,7 @@ function gStep(c,dt){
       if (x >= GB.auf+F.dur+GB.ab){ B.v = 0; B.fl++; B.ft = g.t+F.every; B.fw = B.fa = 0; toast('Das Wasser ist versickert.','good'); } }
     const S = n10 && gNass(c); if (S){ const h = dt*10;
       for (const b of c.rev.brood.slice()) if (S.has(b.home ? queenTiles(c)[2] : b.i) && !(b.car && b.car.inn)){ b.hp = (b.hp ?? VO.brutHp)-1.1*h; if (b.hp <= 0){ c.rev.brood.splice(c.rev.brood.indexOf(b),1); if (g.t-(B.bw ?? -99) > 12){ B.bw = g.t; toast('Brut ist im Hochwasser ertrunken. Grabe eine Grube unter deinen Räumen.','danger'); } } }
-      for (const a of c.ants) if (a.inn && !a.dead && a.sp !== 'solen' && S.has(a.inn.i)){ a.hp -= GB.ertrinkt*h; if (a.hp <= 0){ a.dead = true; c.st.lost++; dropBrood(c,a); } }
+      for (const a of c.ants) if (a.inn && !a.dead && ur(a.sp) !== 'solen' && S.has(a.inn.i)){ a.hp -= GB.ertrinkt*h; if (a.hp <= 0){ a.dead = true; c.st.lost++; dropBrood(c,a); } }
       for (const u of c.rev.inv) if (S.has(u.inn.i) && !u.king){ u.hp -= 2.2*h; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u); } }
       const q = queenTiles(c).filter(i => S.has(i)).length; if (q){ c.hp -= .9*q*h; c.lastHit = g.t; if (g.t-g.lastWarn > 8){ g.lastWarn = g.t; toast('Die Königin steht im Wasser!','danger'); alarm('queen'); } }
       const l = zTiles(c,LAGER).filter(i => S.has(i)).length; if (l) c.food = Math.max(c.rev.qf,c.food-.12*l*h); } }

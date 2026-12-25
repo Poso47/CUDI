@@ -29,7 +29,7 @@ function dayRoll(){   // neuer Tag: drei Aufgaben und drei Angebote, für den ga
   const pick = (l,n) => { l = l.slice(); const o = []; while (o.length < n && l.length) o.push(l.splice((r()*l.length)|0,1)[0]); return o; };
   const f = cards.won < 3 ? .15 : cards.won < 7 ? .4 : 1; NEK.day = t; NEK.cnt = {}; NEK.got = false;
   NEK.mis = pick(Object.keys(MIS).filter(k => (k !== 'duel' || duelFree()) && (k !== 'kill' || cards.won >= 3)), 3).map(k => ({k, v:Math.max(1,Math.round(MIS[k].v*f))}));
-  const own = q => Object.keys(cards.c).filter(k => NATUR[k] && !isZ(k) && NATUR[k].r === q), offer = [...pick(own(1),1), ...pick(own(0),3)].slice(0,3);
+  const own = q => Object.keys(cards.c).filter(k => NATUR[k] && !isG(k) && !isZ(k) && NATUR[k].r === q), offer = [...pick(own(1),1), ...pick(own(0),3)].slice(0,3);
   NEK.sold = offer.map(k => NATUR[k].r ? {k, n:2, p:110, out:false} : {k, n:5, p:90, out:false}); saveNek();
 }
 const misAdd = (k,n) => { if (n > 0) NEK.cnt[k] = (NEK.cnt[k] || 0)+n; };
@@ -91,9 +91,9 @@ function wandBild(k){   // Kartenhintergrund: die Wand des eigenen Reviers
 function edelKarte(k,o = {}){ const r = NATUR[k].r, R = RAR[r], st = o.st || cardLv(k), w = wandBild(k); return `<span class="kt r${r}" style="--rc:${R.c};${o.css || ''}"><span class="kb" ${w ? `style="background-image:url(${w})"` : ''}><img src="${antPic(k,st)}" alt=""></span><i class="ks">${R.s}</i><b>${SPECIES[k].n.replace(/([a-zäöüß]{5,})(ameise)/,'$1\u00ad$2')}</b><small>${'★'.repeat(st)}<u>${'★'.repeat(5-st)}</u></small>${o.x ? `<em>${o.x}</em>` : ''}</span>`; }
 const tsd = n => String(n).replace(/\B(?=(\d{3})+$)/g,'.'), nekPreis = n => `<span class="gp">${NKI}${tsd(n)}</span>`, euro = e => `<span class="gp eu">${e} €</span><small class="nn">Noch nicht kaufbar</small>`;
 const tagNr = () => Math.floor(Date.now()/864e5), sicher = P => P.r ? `${P.r} seltene${P.e ? ', '+P.e+' epische' : ''} sicher` : '';
-const wunschL = () => Object.keys(cards.c).filter(k => NATUR[k] && !isZ(k) && NATUR[k].r > 0).sort((a,b) => NATUR[a].r-NATUR[b].r || (a < b ? -1 : 1));
+const wunschL = () => Object.keys(cards.c).filter(k => NATUR[k] && !isG(k) && !isZ(k) && NATUR[k].r > 0).sort((a,b) => NATUR[a].r-NATUR[b].r || (a < b ? -1 : 1));
 function seiteFenster(){
-  const P = PACK[3], ep = Object.keys(NATUR).filter(k => !isZ(k) && NATUR[k].r === 2), k = ep[tagNr()%ep.length], i = NEK.sold.findIndex(o => !o.out), o = NEK.sold[Math.max(0,i)];
+  const P = PACK[3], ep = Object.keys(NATUR).filter(k => !isG(k) && !isZ(k) && NATUR[k].r === 2), k = ep[tagNr()%ep.length], i = NEK.sold.findIndex(o => !o.out), o = NEK.sold[Math.max(0,i)];
   return `<div class="sf"><button class="ed kron" data-pk="3"><i class="str"></i><em class="bd">Im Rampenlicht</em><i class="inf">i</i><span class="dz">${edelWabe(P,1)}${edelKarte(k,{st:3})}</span><b>${P.t}</b><small>${P.n} Karten · eine epische ist immer dabei</small>${nekPreis(P.p)}</button>
    <button class="ed pass" data-eu="pass"><i class="str"></i><img src="${antPic('atta',5)}" alt="" class="gold"><b>Reichspass</b><small>30 Tage je 40 Nektar und dein Volk in Gold. Endet von selbst.</small>${euro('9,99')}</button>
    <div class="sp2">${o ? `<button class="ed heute" data-off="${Math.max(0,i)}" ${o.out ? 'disabled' : ''}>${edelKarte(o.k)}<span class="tx"><b>Heute für dich</b><strong>×${o.n}</strong><small>${lvInfo(o.k).max ? 'Höchste Stufe für deinen Rang' : 'Noch '+lvInfo(o.k).noch+' bis Stufe '+(cardLv(o.k)+1)}</small>${o.out ? '<span class="gp">Gekauft</span>' : nekPreis(o.p)}</span></button>` : `<div class="ed heute"><span class="tx"><b>Heute für dich</b><small>Dein Tagesangebot kommt, sobald du mehr Karten hast.</small></span></div>`}

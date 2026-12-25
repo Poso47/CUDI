@@ -97,7 +97,7 @@ function wStep(a,spd,dt){
   if (a.trg){ if (a.trg.dead || a.trg.trag !== a) a.trg = null; return; }   // wird gerade getragen oder gepflegt
   const c = a.c, F = wFeinde(c); if (a.hitT === undefined) a.hitT = -9;
   if (a.hp <= 0) return wTot(a); if (!F.length && a.hp < a.maxHp) a.hp = Math.min(a.maxHp, a.hp+WA.heil*dt);
-  if (WKRAFT[a.sp](a,F,spd,dt)) return;
+  { const W = WKRAFT[ur(a.sp)]; if (W && W(a,F,spd,dt)) return; }
   if (F.length){ const o = wNah(a,F); steerTo(a,o.x,o.y,.4); if (wAb(a,o) < wReich(o)) wBeiss(a,o); else move(a,spd*1.25*dt); return; }
   // Patrouille: Runde um den Eingang, ab und zu bleibt eine stehen und schaut sich um
   if (a.rast > 0){ a.rast -= dt; a.a += Math.sin(G.t*4+a.no)*.03; return; } if (rnd() < .08*dt) a.rast = .5+rnd()*.9;
@@ -143,7 +143,7 @@ function wBoden(){   // unter den Ameisen: gelber Kleber der Explodierenden
 const wBalken = (x,y,w,p,col) => { ctx.fillStyle = 'rgba(10,6,3,.75)'; ctx.fillRect(x-w/2-1,y-1,w+2,5); ctx.fillStyle = col; ctx.fillRect(x-w/2,y,w*Math.max(0,Math.min(1,p)),3); };
 function wOben(){   // über den Tieren: jede Fähigkeit hat ihr eigenes Bild
   const c = G.colonies[0], R = c.rev; if (!R) return; const tt = performance.now()/1000;
-  for (const u of R.tr || []){ if (u.hp <= 0) continue; const zs = isZ(INV_X[u.k].sp) && artSet(INV_X[u.k].sp,1), fr = zs ? zs.fr.filter(Boolean) : antSprites('#ff3b2e',INV_X[u.k].sp).soldier, f = fr[(u.ph*2|0)%fr.length], k = 26*ANT_VIS*(zs ? zGr(INV_X[u.k].sp) : SPECIES[INV_X[u.k].sp].sz*1.3)/f.width; ctx.save(); ctx.translate(u.x,u.y); ctx.strokeStyle = 'rgba(255,60,40,.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0,0,11,0,6.283); ctx.stroke(); ctx.rotate(u.a); ctx.scale(k,k); ctx.drawImage(f,-f.width/2,-f.height/2); ctx.restore(); wBalken(u.x,u.y-15,16,u.hp/u.maxHp,'#ff6a4a'); }
+  for (const u of R.tr || []){ if (u.hp <= 0) continue; const zs = istBild(INV_X[u.k].sp) && artSet(INV_X[u.k].sp,1), fr = zs ? zs.fr.filter(Boolean) : antSprites('#ff3b2e',INV_X[u.k].sp).soldier, f = fr[(u.ph*2|0)%fr.length], k = 26*ANT_VIS*(zs ? zuGr(INV_X[u.k].sp) : SPECIES[INV_X[u.k].sp].sz*1.3)/f.width; ctx.save(); ctx.translate(u.x,u.y); ctx.strokeStyle = 'rgba(255,60,40,.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0,0,11,0,6.283); ctx.stroke(); ctx.rotate(u.a); ctx.scale(k,k); ctx.drawImage(f,-f.width/2,-f.height/2); ctx.restore(); wBalken(u.x,u.y-15,16,u.hp/u.maxHp,'#ff6a4a'); }
   for (const o of wFeinde(c)) if (o.kleb > 0){ ctx.fillStyle = '#ffd21c'; ctx.strokeStyle = '#7a5200'; ctx.lineWidth = 1; for (let i=0;i<6;i++){ const w = i*1.05, r = (o.r || 12)*.8; ctx.beginPath(); ctx.arc(o.x+Math.cos(w)*r,o.y+Math.sin(w)*r,2.6+(i%2)*1.4,0,6.283); ctx.fill(); ctx.stroke(); } }
   for (const a of c.ants){ if (a.inn || a.dead) continue; if (a.trg){ wBalken(a.x,a.y-15,16,a.hp/a.maxHp,'#9dffb0'); continue; } if (!isW(a.sp)) continue;
     if (a.kette){ const i = a.kette.indexOf(a), n = a.kette[i+1]; if (n && !n.dead && n.kette && wAb(a,n) < 30){ const v = G.t-Math.max(a.hitT || -9,n.hitT || -9) < .22; ctx.lineCap = 'round'; for (const [b,f] of [[v ? 7 : 5,'#2a1a0c'],[v ? 4 : 2.4,v ? '#fff' : '#ffcf5a']]){ ctx.strokeStyle = f; ctx.lineWidth = b; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(n.x,n.y); ctx.stroke(); } } }

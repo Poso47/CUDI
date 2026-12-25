@@ -2,10 +2,10 @@
 // Namen und Texte: ZKRAFT in 01b-zahm.js. Hier nur die Wirkung. e = Feind, im Nest (e.inn) oder draußen (e.x, e.y).
 // Zustand je Volk: c.kk (nicht gespeichert, baut sich in Sekunden neu auf). a.kt = letzte Nutzung.
 const KR = {ruhe:{w0:3,w4:25,t0:45,s1:6,s2:6,h1:40,h2:12,h4:3,z4:10,b3:30,m4:20,k1:14,k3:20,g0:1.5,g3:5,g4:12}, ruf:25};
-const kk = c => c.kk || (c.kk = {fx:[], g:G}), zFam = a => SPECIES[a.sp].zahm, kBereit = a => G.t-(a.kt ?? -99) >= KR.ruhe[a.sp];
+const kk = c => c.kk || (c.kk = {fx:[], g:G}), zFam = a => SPECIES[a.sp].zahm, kBereit = a => G.t-(a.kt ?? -99) >= KR.ruhe[ur(a.sp)];
 const kSp = e => INV_X[e.k] && INV_X[e.k].sp, kBoss = e => !!(e.king || e.boss || e.k === 'spider');
 const kKlein = e => !kBoss(e) && (INSECTS[e.k] ? INSECTS[e.k].sz <= 20 : !kSp(e) || !['groß','riesig'].includes(NATUR[kSp(e)].gr));
-const kUns = a => a.uns > G.t || a.tun > 0 || a.sp === 'b4' && !(a.zeig > G.t) || a.sp === 'm2' && !!a.inn && !(a.zeig > G.t);
+const kUns = a => a.uns > G.t || zuWeg(a) || a.tun > 0 || ur(a.sp) === 'b4' && !(a.zeig > G.t) || ur(a.sp) === 'm2' && !!a.inn && !(a.zeig > G.t);
 let kVon = null;   // wer gerade zubeißt
 function kFx(c,o,art,dauer,f){ const l = kk(c).fx; if (l.length > 40) l.shift(); if (o.inn) l.push({art,i:o.inn.i,t:G.t,d:dauer,f}); else if (o.x !== undefined) art === 'text' ? fxText(o.x,o.y-12,f,'#fff1c9') : fxRing(o.x,o.y,f); }
 function kNahe(c,a,r){ return a.inn ? c.rev.inv.filter(u => u.hp > 0 && !u.gone && !u.done && tdist(u.inn.i,a.inn.i) <= r) : G.bugs.filter(b => b.hp > 0 && !b.z && Math.hypot(b.x-a.x,b.y-a.y) <= 14+r*22); }
@@ -19,8 +19,8 @@ const kStark = l => l.reduce((b,e) => !b || e.hp > b.hp ? e : b, null);
 // Wen greift sie an? Der Letzte (Deckenläuferin), der Stärkste (Tarantulafalke, Giraffe) oder das gemeinsame Ziel
 function kZiel(c,a){
   if (!isZ(a.sp) && !(kk(c).ziel && !kk(c).ziel.fam)) return null;
-  if (a.inn && c.rev.inv.length){ if (a.sp === 'o1'){ const m = qMap(c); let b = null; for (const u of c.rev.inv) if (u.hp > 0 && !u.done && (!b || m[u.inn.i] > m[b.inn.i])) b = u; return b; }
-    if ((a.sp === 'w4' || a.sp === 'g4') && kBereit(a)) return kStark(kNahe(c,a,9)); }
+  if (a.inn && c.rev.inv.length){ if (ur(a.sp) === 'o1'){ const m = qMap(c); let b = null; for (const u of c.rev.inv) if (u.hp > 0 && !u.done && (!b || m[u.inn.i] > m[b.inn.i])) b = u; return b; }
+    if ((ur(a.sp) === 'w4' || ur(a.sp) === 'g4') && kBereit(a)) return kStark(kNahe(c,a,9)); }
   const z = kk(c).ziel; return z && z.bis > G.t && z.e.hp > 0 && !z.e.gone && !z.e.done && (!z.fam || isZ(a.sp) && zFam(a) === z.fam) && !z.e.inn === !a.inn ? z.e : null;
 }
 function kBrutplatz(c){ const m = qMap(c); if (c.kb && c.kb.k === c.nest.ver+'|'+c.rev.mv) return c.kb.l; const l = []; for (let i=0;i<m.length;i++) if (m[i] === 1 || m[i] === 2) l.push(i); c.kb = {k:c.nest.ver+'|'+c.rev.mv, l}; return l; }
@@ -30,17 +30,17 @@ function kDrinnen(a,k,dt){
   if (a.schl){ if (!a.job) a.schl = null; else { tragen(a,k,dt); return true; } }
   if (a.kb){ a.job = {k:'beute', p:1, amt:a.kb.amt, ch:a.kb.ch}; a.schl = a.kb; a.load = 'food'; a.kb = null; return true; }
   if (R.inv.length){
-    if (a.task !== 'kampf' && a.task !== 'wache') return false; const e = kZiel(c,a), r = a.sp === 'g4' ? 2 : 1;
+    if (a.task !== 'kampf' && a.task !== 'wache') return false; const e = kZiel(c,a), r = ur(a.sp) === 'g4' ? 2 : 1;
     if (e && tdist(a.inn.i,e.inn.i) > r){ const v = go(a,flow(c,'kz'+e.inn.i,[e.inn.i],G.steps/30|0),k); return v !== null; }
-    if (a.sp === 'o0' && !kNahe(c,a,1).length && !nahBrut(c,a.inn.i)){ go(a,qMap(c),k); return true; }
+    if (ur(a.sp) === 'o0' && !kNahe(c,a,1).length && !nahBrut(c,a.inn.i)){ go(a,qMap(c),k); return true; }
     return false; }
-  if (a.sp === 'o0'){ const l = kBrutplatz(c); if (l.length && !l.includes(a.inn.i)){ go(a,flow(c,'okb',l,R.mv),k); return true; } }
+  if (ur(a.sp) === 'o0'){ const l = kBrutplatz(c); if (l.length && !l.includes(a.inn.i)){ go(a,flow(c,'okb',l,R.mv),k); return true; } }
   if (K.klopf > G.t && a.task === 'wache'){ const m = flow(c,'ent',[ENT0()]); if (m[a.inn.i] > 2) go(a,m,k); return true; }
   if (a.task === 'kampf' && kRaus(c,a)){ if (go(a,flow(c,'ent',[ENT0()]),k)) leave(a); return true; }
   return false;
 }
-function kFang(c,a){ if (a.sp !== 'w2') return null; let b = null, bd = 420; for (const o of G.bugs) if (o.hp > 0 && !o.z && (o.wave || o.raid > 0) && (INSECTS[o.k].fly || INSECTS[o.k].beh === 'plague')){ const d = Math.hypot(o.x-c.x,o.y-c.y); if (d < bd){ bd = d; b = o; } } return b; }
-function kNest(c,a){ if (a.sp !== 'b4' || a.task !== 'kampf' || c.rally || c.rev.waveOn || c.rev.inv.length) return null; let b = null, bd = 1e9; for (const n of G.nests) if (n.known && !n.gone){ const d = Math.hypot(n.x-c.x,n.y-c.y); if (d < bd){ bd = d; b = n; } } return b; }
+function kFang(c,a){ if (ur(a.sp) !== 'w2') return null; let b = null, bd = 420; for (const o of G.bugs) if (o.hp > 0 && !o.z && (o.wave || o.raid > 0) && (INSECTS[o.k].fly || INSECTS[o.k].beh === 'plague')){ const d = Math.hypot(o.x-c.x,o.y-c.y); if (d < bd){ bd = d; b = o; } } return b; }
+function kNest(c,a){ if (ur(a.sp) !== 'b4' || a.task !== 'kampf' || c.rally || c.rev.waveOn || c.rev.inv.length) return null; let b = null, bd = 1e9; for (const n of G.nests) if (n.known && !n.gone){ const d = Math.hypot(n.x-c.x,n.y-c.y); if (d < bd){ bd = d; b = n; } } return b; }
 const kRaus = (c,a) => !!(kFang(c,a) || kNest(c,a));
 // ---------- Auf der Wiese ----------
 function kDraussen(a,spd,dt){
@@ -50,33 +50,33 @@ function kDraussen(a,spd,dt){
     else if (a.kf){ a.x = a.kf.x; a.y = a.kf.y; fxDust(a.x,a.y,6,8); } return true; }
   if (a.kb){ steerTo(a,c.x,c.y,.4); if (Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) enter(a); else geh(); return true; }
   if (sam && a.carry && !a.kc){ a.kc = 1; const f = nearFood(a.x,a.y,26);
-    if (a.sp === 's0' && f && f.amount > 6 && !(K.ruf && K.ruf.bis > g.t)){ K.ruf = {f, bis:g.t+KR.ruf}; fxRing(f.x,f.y,'#ffd84a'); fxText(f.x,f.y-16,'Futterruf!','#ffe58a'); }
-    if (a.sp === 'h1' && f && !['carcass','crumb'].includes(f.kind) && g.t-(f.kst ?? -99) > KR.ruhe.h1){ f.kst = g.t; f.amount += 14; a.wart = 1.6; fxDust(f.x,f.y,10,f.r+6); fxText(f.x,f.y-16,'+14','#b8ff8a'); }
-    if (a.sp === 's4' && Math.hypot(c.x-a.x,c.y-a.y) > 130){ a.kf = f; a.tun = Math.hypot(c.x-a.x,c.y-a.y)/(spd*1.7); fxDust(a.x,a.y,10,10); return true; } }
+    if (ur(a.sp) === 's0' && f && f.amount > 6 && !(K.ruf && K.ruf.bis > g.t)){ K.ruf = {f, bis:g.t+KR.ruf}; fxRing(f.x,f.y,'#ffd84a'); fxText(f.x,f.y-16,'Futterruf!','#ffe58a'); }
+    if (ur(a.sp) === 'h1' && f && !['carcass','crumb'].includes(f.kind) && g.t-(f.kst ?? -99) > KR.ruhe.h1){ f.kst = g.t; f.amount += 14; a.wart = 1.6; fxDust(f.x,f.y,10,f.r+6); fxText(f.x,f.y-16,'+14','#b8ff8a'); }
+    if (ur(a.sp) === 's4' && Math.hypot(c.x-a.x,c.y-a.y) > 130){ a.kf = f; a.tun = Math.hypot(c.x-a.x,c.y-a.y)/(spd*1.7); fxDust(a.x,a.y,10,10); return true; } }
   if (!a.carry) a.kc = 0; if (a.wart > 0){ a.wart -= dt; return true; }
   if (!sam){
     const b = kFang(c,a); if (b){ steerTo(a,b.x,b.y,.45); if (Math.hypot(b.x-a.x,b.y-a.y) < b.r+10){ if (a.cd <= 0){ a.cd = .6; hitBug(a,b,revDmg(a)); } } else frei2(a,spd*1.2*dt); return true; }
     const n = kNest(c,a); if (n){ if (Math.hypot(n.x-a.x,n.y-a.y) < 16){ if (a.cd <= 0){ a.cd = .8; hitNest(a,n,revDmg(a)*1.6); } a.drin = g.t; } else { zSchritt(a,zWeg('b4',n.x,n.y),spd*dt); } return true; }
     return false; }
-  if (a.sp === 's1' && kBereit(a)){ const b = nearBug(a,60) || nearSpider(a,75); if (b && !b.z){ if (!a.vst) a.vst = g.t; if (g.t-a.vst < 8){ a.uns = g.t+.5; return true; } a.vst = 0; a.kt = g.t; } else a.vst = 0; }
-  if (a.sp === 'h4' && kBereit(a)){ const b = nearBug(a,16); if (b && !b.z){ a.kt = g.t; b.weg = 1.2; b.tg = null; fxDust(b.x,b.y,5,8); } }
-  if (a.sp === 's4' && !a.carry && a.kf && Math.hypot(c.x-a.x,c.y-a.y) < 40){ if (a.kf.amount > 2 && g.foods.includes(a.kf)){ a.tun = Math.hypot(a.kf.x-a.x,a.kf.y-a.y)/(spd*1.7); fxDust(a.x,a.y,8,8); return true; } a.kf = null; }
+  if (ur(a.sp) === 's1' && kBereit(a)){ const b = nearBug(a,60) || nearSpider(a,75); if (b && !b.z){ if (!a.vst) a.vst = g.t; if (g.t-a.vst < 8){ a.uns = g.t+.5; return true; } a.vst = 0; a.kt = g.t; } else a.vst = 0; }
+  if (ur(a.sp) === 'h4' && kBereit(a)){ const b = nearBug(a,16); if (b && !b.z){ a.kt = g.t; b.weg = 1.2; b.tg = null; fxDust(b.x,b.y,5,8); } }
+  if (ur(a.sp) === 's4' && !a.carry && a.kf && Math.hypot(c.x-a.x,c.y-a.y) < 40){ if (a.kf.amount > 2 && g.foods.includes(a.kf)){ a.tun = Math.hypot(a.kf.x-a.x,a.kf.y-a.y)/(spd*1.7); fxDust(a.x,a.y,8,8); return true; } a.kf = null; }
   if (!a.carry && a.state === 0 && K.ruf && K.ruf.bis > g.t){ if (K.ruf.f.amount < 2) K.ruf = null; else if (!nearFood(a.x,a.y,34)){ zSchritt(a,zWeg('ruf',K.ruf.f.x,K.ruf.f.y),spd*dt); return true; } }
   return false;
 }
-const kTempo = a => a.inn ? 1 : (a.sp === 'cata' && kk(a.c).sonne && kk(a.c).sonne.bis > G.t ? 1.3 : 1)*(a.sing > G.t ? 1.25 : 1)*(a.sp === 'h3' && kk(a.c).schwarm ? 1.3 : 1);
-const kLast = a => a.sp === 'h4' ? 7 : a.sp === 'h3' && kk(a.c).schwarm ? 2 : 1;
+const kTempo = a => a.inn ? 1 : (ur(a.sp) === 'cata' && kk(a.c).sonne && kk(a.c).sonne.bis > G.t ? 1.3 : 1)*(a.sing > G.t ? 1.25 : 1)*(ur(a.sp) === 'h3' && kk(a.c).schwarm ? 1.3 : 1);
+const kLast = a => (NATUR[a.sp].last || 1)*kLast0(a), kLast0 = a => ur(a.sp) === 'h4' ? 7 : ur(a.sp) === 'h3' && kk(a.c).schwarm ? 2 : 1;
 // ---------- Sie trifft einen Feind ----------
 function kTreffer(c,a,e,dmg){
   const g = G, nahe = r => kNahe(c,a,r);
-  switch (a.sp){
+  switch (ur(a.sp)){
     case 'w2': if (!e.inn) kStarr(e,2); break;
     case 'w4': if (!kBereit(a) || e.maxHp < 40) break; a.kt = g.t; if (kBoss(e)){ kStarr(e,5); break; }
       { const I = INSECTS[e.k], amt = ((I ? I.food : 6)+(e.loot || 0))*1.6+8, ch = I ? I.chit : 1, S = {k:e.k, T:e.T || 0, amt:a.inn ? amt : amt*.6, ch:a.inn ? ch : 0}; e.hp = 0; if (a.inn){ e.done = true; c.st.kills++; } kFx(c,e,'text',1.6,'Gelähmt!');
         if (a.inn){ dropBrood(c,a); a.schl = S; a.job = {k:'beute', p:1, amt, ch}; a.load = 'food'; } else a.kb = S; } break;
     case 't1': for (const o of nahe(2)) o.leim = 3; kFx(c,e,'leim',3,'#e9d9a0'); break;
     case 'z3': a.hp = Math.min(a.maxHp,a.hp+dmg*.6); kFx(c,a,'plus',.9,'#ff6a7a'); break;
-    case 'b1': if (g.t-(a.ks ?? -9) > .4) for (const o of kArt(c,a,2,o => o.sp === 'b1')) if (g.t-(o.ks ?? -9) > .9){ o.ks = g.t; o.cd = 0; } a.ks = g.t; kFx(c,e,'puff',.6,'#ffb347'); break;
+    case 'b1': if (g.t-(a.ks ?? -9) > .4) for (const o of kArt(c,a,2,o => ur(o.sp) === 'b1')) if (g.t-(o.ks ?? -9) > .9){ o.ks = g.t; o.cd = 0; } a.ks = g.t; kFx(c,e,'puff',.6,'#ffb347'); break;
     case 'b2': for (const o of nahe(2)) if (o !== e) kSchaden(c,a,o,dmg); kFx(c,a,'ring',.6,'#ffb347'); break;
     case 'm2': a.zeig = g.t+1; break;
     case 'b4': a.zeig = g.t+3; break;
@@ -87,11 +87,11 @@ function kTreffer(c,a,e,dmg){
       if (e.inn && INSECTS[e.k] && !kBoss(e)){ const p = edgeSpot(c), b = addBug({k:e.k, T:e.T, x:p.x, y:p.y}); Object.assign(b,{n:null, x:p.x, y:p.y, hp:e.hp, maxHp:e.maxHp, wave:e.wave, raid:9999, od:9999}); e.gone = true; e.hp = Math.max(1,e.hp); } else kZurueck(c,e,9); break;
   }
 }
-function kSieg(a){ if (a && a.sp === 'm1') a.lt = -99; }
+function kSieg(a){ if (a && ur(a.sp) === 'm1') a.lt = -99; }
 // ---------- Sie wird gebissen: Rückgabe = Schaden, der ankommt ----------
 function kGebissen(a,d){
   const c = a.c, g = G, e = kVon; if (!isZ(a.sp)) return d;
-  switch (a.sp){
+  switch (ur(a.sp)){
     case 'w0': if (e && kBereit(a)){ a.kt = g.t; kk(c).ziel = {e, bis:g.t+5, fam:'w'}; for (const o of kArt(c,a,4,o => zFam(o) === 'w')) o.cd = 0; kFx(c,a,'ring',1,'#ff8ac0'); } break;
     case 'h2': if (!a.inn && kBereit(a)){ a.kt = g.t; a.uns = g.t+4; for (const o of kArt(c,a,3,o => o.task === 'sammeln')) o.uns = g.t+4; if (e) e.tg = null; fxRing(a.x,a.y,'#4aa8ff'); fxRing(a.x,a.y,'#a8dcff'); } break;
     case 'z2': if (e){ e.ven = 4; (e.ekel = e.ekel || {}).z = 1; e.venA = a; kFx(c,e,'gift',1.4,'#9be05a'); } break;
@@ -108,27 +108,28 @@ function kGebissen(a,d){
 function kTote(c){
   vTote(c);
   for (const a of c.ants){ if (!a.dead || a.hp > 0 || !isZ(a.sp)) continue;
-    if (a.sp === 't4'){ for (const e of kNahe(c,a,2)){ e.ven = Math.min(14,4+a.age/30)*(kBoss(e) ? .5 : 1); e.venA = a; } kFx(c,a,'puff',1.6,'#4a8aff'); }
-    if (a.sp === 'o2' && a.inn){ let n = 0; for (const b of c.rev.brood.slice()) if (n < 3 && !b.car && tdist(b.i,a.inn.i) <= 4){ n++; c.rev.brood.splice(c.rev.brood.indexOf(b),1); const o = revAnt(c,b.sp,b.i); o.wut = G.t+20; c.st.born++; kFx(c,o,'ring',1.2,'#ffc4e6'); } }
-    if (a.sp === 'o4' && !c.st.wied){ c.st.wied = 1; a.dead = false; a.hp = a.maxHp; c.st.lost--; kFx(c,a,'ring',1.6,'#ffe58a'); toast('Der Riesenohrwurm steht wieder auf!','good'); } }
+    if (ur(a.sp) === 't4'){ for (const e of kNahe(c,a,2)){ e.ven = Math.min(14,4+a.age/30)*(kBoss(e) ? .5 : 1); e.venA = a; } kFx(c,a,'puff',1.6,'#4a8aff'); }
+    if (ur(a.sp) === 'o2' && a.inn){ let n = 0; for (const b of c.rev.brood.slice()) if (n < 3 && !b.car && tdist(b.i,a.inn.i) <= 4){ n++; c.rev.brood.splice(c.rev.brood.indexOf(b),1); const o = revAnt(c,b.sp,b.i); o.wut = G.t+20; c.st.born++; kFx(c,o,'ring',1.2,'#ffc4e6'); } }
+    if (ur(a.sp) === 'o4' && !c.st.wied){ c.st.wied = 1; a.dead = false; a.hp = a.maxHp; c.st.lost--; kFx(c,a,'ring',1.6,'#ffe58a'); toast('Der Riesenohrwurm steht wieder auf!','good'); } }
 }
 // ---------- Auren und Pläne, alle 6 Schritte ----------
 function kVolk(c){
+  if (G.steps%6 === 0) zuVolk(c);
   const g = G, R = c.rev; if (c.kk && c.kk.g !== g) c.kk = null; const K = kk(c); if (K.fx.length) K.fx = K.fx.filter(f => g.t-f.t < f.d); if (g.steps%6) return;
-  const L = c.ants.filter(a => !a.dead && isZ(a.sp)), hat = sp => L.some(a => a.sp === sp && a.inn); K.klima = false; K.riegel = null; K.bluete = null; K.schwarm = false; if (!L.length){ K.pf = null; return; }
-  if (hat('t2') && rvReady(c,'t2')) K.klima = true;
-  if (hat('w1')) K.riegel = rvTiles(c,'w1');
-  K.schwarm = L.filter(a => a.sp === 'h3').length >= 5;
-  if (hat('t3')){ const b = g.bugs.find(b => b.hp > 0 && !b.z && (b.wave || b.raid > 0) && Math.hypot(b.x-c.x,b.y-c.y) < 320); if (b || (R.tr && R.tr.length)){ if (!(K.klopf > g.t-3)) toast('Klopfalarm! Alle Wachen laufen zum Eingang.','danger'); K.klopf = g.t+3; if (g.t-(K.klT || -9) > 1.2){ K.klT = g.t; for (const a of L) if (a.sp === 't3' && a.inn) kFx(c,a,'ring',1,'#ffe0a0'); } } }
-  if (hat('t0')){ if (!K.pf && R.inv.length+(R.waveOn ? 1 : 0) && g.t-(K.pfT ?? -99) > KR.ruhe.t0){ const p = guardPost(c,'t0'), q = qMap(c); if (p >= 0 && p !== ENT0() && q[p] > 0){ const l = []; for (let i=0;i<q.length;i++) if (q[i] === q[p] && tdist(i,p) < 5) l.push(i); if (!R.inv.some(u => q[u.inn.i] <= q[p])){ K.pfT = g.t; const h = 45*stF('t0')*Math.min(4,L.filter(a => a.sp === 't0').length); K.pf = {l:new Set(l), hp:h, max:h}; } } } }
+  const L = c.ants.filter(a => !a.dead && isZ(a.sp)), hat = sp => L.some(a => ur(a.sp) === sp && a.inn), rvU = u => c.rev.deck.find(d => ur(d) === u && rvReady(c,d)) || u; K.klima = false; K.riegel = null; K.bluete = null; K.schwarm = false; if (!L.length){ K.pf = null; return; }
+  if (hat('t2') && rvReady(c,rvU('t2'))) K.klima = true;
+  if (hat('w1')) K.riegel = rvTiles(c,rvU('w1'));
+  K.schwarm = L.filter(a => ur(a.sp) === 'h3').length >= 5;
+  if (hat('t3')){ const b = g.bugs.find(b => b.hp > 0 && !b.z && (b.wave || b.raid > 0) && Math.hypot(b.x-c.x,b.y-c.y) < 320); if (b || (R.tr && R.tr.length)){ if (!(K.klopf > g.t-3)) toast('Klopfalarm! Alle Wachen laufen zum Eingang.','danger'); K.klopf = g.t+3; if (g.t-(K.klT || -9) > 1.2){ K.klT = g.t; for (const a of L) if (ur(a.sp) === 't3' && a.inn) kFx(c,a,'ring',1,'#ffe0a0'); } } }
+  if (hat('t0')){ if (!K.pf && R.inv.length+(R.waveOn ? 1 : 0) && g.t-(K.pfT ?? -99) > KR.ruhe.t0){ const p = guardPost(c,rvU('t0')), q = qMap(c); if (p >= 0 && p !== ENT0() && q[p] > 0){ const l = []; for (let i=0;i<q.length;i++) if (q[i] === q[p] && tdist(i,p) < 5) l.push(i); if (!R.inv.some(u => q[u.inn.i] <= q[p])){ K.pfT = g.t; const h = 45*stF('t0')*Math.min(4,L.filter(a => ur(a.sp) === 't0').length); K.pf = {l:new Set(l), hp:h, max:h}; } } } }
   if (K.pf && !R.inv.length && !R.waveOn) K.pf = null;
-  const w3 = L.filter(a => a.sp === 'w3'); if (w3.length){ const l = R.inv.length ? R.inv.filter(u => u.hp > 0 && !u.done) : g.bugs.filter(b => b.hp > 0 && !b.z && w3.some(a => !a.inn && Math.hypot(a.x-b.x,a.y-b.y) < 130)), e = kStark(l); if (e && !(K.ziel && K.ziel.fam && K.ziel.bis > g.t)) K.ziel = {e, bis:g.t+1, mark:1}; }
+  const w3 = L.filter(a => ur(a.sp) === 'w3'); if (w3.length){ const l = R.inv.length ? R.inv.filter(u => u.hp > 0 && !u.done) : g.bugs.filter(b => b.hp > 0 && !b.z && w3.some(a => !a.inn && Math.hypot(a.x-b.x,a.y-b.y) < 130)), e = kStark(l); if (e && !(K.ziel && K.ziel.fam && K.ziel.bis > g.t)) K.ziel = {e, bis:g.t+1, mark:1}; }
   for (const a of L){ const drau = !a.inn && !(a.tun > 0);
-    switch (a.sp){
+    switch (ur(a.sp)){
       case 's2': if (drau && kBereit(a)){ const l = kNahe(c,a,1.6).filter(kKlein); if (l.length){ a.kt = g.t; for (const b of l){ b.weg = 2.4; b.tg = null; } fxRing(a.x,a.y,'#fff1c9'); fxText(a.x,a.y-12,'Fffff!','#fff1c9'); } } break;
       case 's3': if (drau){ a.uns = g.t+.5; for (const o of kArt(c,a,1.8,o => o.task === 'sammeln')) o.uns = g.t+.5; } break;
       case 'h0': if (drau) for (const o of kArt(c,a,3.8,o => o.task === 'sammeln')) o.sing = g.t+.5; break;
-      case 'z0': if (a.inn && R.inv.length){ const n = kArt(c,a,2,o => o.sp === 'z0').length+1; for (const u of kNahe(c,a,2)) if (g.t-(u.tz ?? -99) > 15){ u.tz = g.t; kStarr(u,Math.min(5,.8*n)); kFx(c,u,'text',1,'?'); } } break;
+      case 'z0': if (a.inn && R.inv.length){ const n = kArt(c,a,2,o => ur(o.sp) === 'z0').length+1; for (const u of kNahe(c,a,2)) if (g.t-(u.tz ?? -99) > 15){ u.tz = g.t; kStarr(u,Math.min(5,.8*n)); kFx(c,u,'text',1,'?'); } } break;
       case 'z4': if (a.inn && kBereit(a)){ const l = kNahe(c,a,2); if (l.length > 1){ a.kt = g.t; for (const u of l.slice(0,2)) if (!kBoss(u)) u.wirr = g.t+4; kFx(c,a,'ring',1,'#ff7ad8'); } } break;
       case 'm3': if (a.inn && !K.bluete) K.bluete = a; break;
       case 'm4': if (a.inn && kBereit(a)){ const l = kNahe(c,a,3); if (l.length > 1 || l.some(e => kBoss(e) || e.maxHp > 120)){ a.kt = g.t; for (const u of l){ kStarr(u,3); if (!kBoss(u) && u.hp < 45) u.flieh = 1; } kFx(c,a,'ring',1.4,'#ff4a6a'); kFx(c,a,'text',1.4,'Schreck!'); } } break;
@@ -151,16 +152,16 @@ function kSperre(c,u,dt){   // Lehmpfropf: erst durchgraben
   P.hp -= (kBoss(u) ? 14 : kKlein(u) ? 2 : 5)*dt; u.hitA = G.t; if (P.hp <= 0){ kk(c).pf = null; toast('Der Lehmpfropf ist durchbrochen.','danger'); } return true; }
 function kWegZu(c,u){ const m = kWegZu0(c,u); if (m !== qMap(c) || !u.brut) return m; const b = brutWeg(c); return b && b[u.inn.i] >= 0 ? b : m; }
 function kWegZu0(c,u){ const a = kk(c).bluete; if (!a || a.dead || !a.inn || kBoss(u) || (INSECTS[u.k] && INSECTS[u.k].beh === 'thief')) return qMap(c); const m = flow(c,'bl'+a.inn.i,[a.inn.i],0); return m[u.inn.i] >= 0 && m[u.inn.i] < 9 ? m : qMap(c); }
-const kBeissbar = (u,a,l) => !kUns(a) && !(u.ekel && isZ(a.sp) && u.ekel[zFam(a)]) && !(a.sp === 'o1' && l.length > 1);
+const kBeissbar = (u,a,l) => !kUns(a) && !(u.ekel && isZ(a.sp) && u.ekel[zFam(a)]) && !(ur(a.sp) === 'o1' && l.length > 1);
 function kBug(b,dt){   // Gift draußen
   if (b.ven > 0){ const n = Math.ceil(b.ven); b.ven -= dt; if (Math.ceil(b.ven) !== n && b.venA) kSchaden(b.venA.c,b.venA,b,5); } return b.hp <= 0; }
 // ---------- Zeichnen ----------
 function kTier(a,x,y,an,len,oben){   // Zeichen am Tier selbst
   if (!isZ(a.sp)) return; const g = G;
-  if (a.sp === 'k0' && (a.kru ?? 3) > 0){ ctx.strokeStyle = '#7a4c2b'; ctx.lineWidth = len*.09; for (let i=0;i<(a.kru ?? 3);i++){ ctx.beginPath(); ctx.arc(x,y,len*.44,i*2.09,i*2.09+1.5); ctx.stroke(); } }
-  if (a.sp === 't4'){ const s = len*(.07+Math.min(.13,a.age/1500)); oval(ctx,x-Math.cos(an)*len*.2,y-Math.sin(an)*len*.2,s*1.5,s*1.5,0,'rgba(80,150,255,.35)'); oval(ctx,x-Math.cos(an)*len*.2,y-Math.sin(an)*len*.2,s,s*.8,an,'#4a90ff','#0e2a6a'); }
-  if (a.vst || a.sp === 'm2' && a.inn && kUns(a)){ ctx.save(); ctx.translate(x,y); ctx.rotate(an+.4); ctx.beginPath(); ctx.moveTo(-len*.6,0); ctx.quadraticCurveTo(0,-len*.5,len*.6,0); ctx.quadraticCurveTo(0,len*.5,-len*.6,0); ctx.fillStyle = a.sp === 'm2' ? 'rgba(150,100,55,.85)' : '#7aa83a'; ctx.strokeStyle = '#3d1a0e'; ctx.lineWidth = Math.max(1,len*.05); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-len*.5,0); ctx.lineTo(len*.5,0); ctx.stroke(); ctx.restore(); }
-  if (a.sp === 'h3' && !a.inn && kk(a.c).schwarm) oval(ctx,x,y,len*.6,len*.45,0,'rgba(255,214,60,.35)');
+  if (ur(a.sp) === 'k0' && (a.kru ?? 3) > 0){ ctx.strokeStyle = '#7a4c2b'; ctx.lineWidth = len*.09; for (let i=0;i<(a.kru ?? 3);i++){ ctx.beginPath(); ctx.arc(x,y,len*.44,i*2.09,i*2.09+1.5); ctx.stroke(); } }
+  if (ur(a.sp) === 't4'){ const s = len*(.07+Math.min(.13,a.age/1500)); oval(ctx,x-Math.cos(an)*len*.2,y-Math.sin(an)*len*.2,s*1.5,s*1.5,0,'rgba(80,150,255,.35)'); oval(ctx,x-Math.cos(an)*len*.2,y-Math.sin(an)*len*.2,s,s*.8,an,'#4a90ff','#0e2a6a'); }
+  if (a.vst || ur(a.sp) === 'm2' && a.inn && kUns(a)){ ctx.save(); ctx.translate(x,y); ctx.rotate(an+.4); ctx.beginPath(); ctx.moveTo(-len*.6,0); ctx.quadraticCurveTo(0,-len*.5,len*.6,0); ctx.quadraticCurveTo(0,len*.5,-len*.6,0); ctx.fillStyle = ur(a.sp) === 'm2' ? 'rgba(150,100,55,.85)' : '#7aa83a'; ctx.strokeStyle = '#3d1a0e'; ctx.lineWidth = Math.max(1,len*.05); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-len*.5,0); ctx.lineTo(len*.5,0); ctx.stroke(); ctx.restore(); }
+  if (ur(a.sp) === 'h3' && !a.inn && kk(a.c).schwarm) oval(ctx,x,y,len*.6,len*.45,0,'rgba(255,214,60,.35)');
   if (a.wut > g.t) oval(ctx,x,y,len*.6,len*.5,0,'rgba(255,90,120,.3)');
   if (a.schl || a.kb){ const s = a.schl || a.kb; if (INSECTS[s.k]){ const im = insSprite(s.k,s.T,0), w = len*1.1; ctx.save(); ctx.translate(x-Math.cos(an)*len*.7,y-Math.sin(an)*len*.7); ctx.rotate(an+Math.PI/2); ctx.scale(1,-1); ctx.drawImage(im,-w/2,-w*im.height/im.width/2,w,w*im.height/im.width); ctx.restore(); } }
 }

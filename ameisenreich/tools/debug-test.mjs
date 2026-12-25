@@ -6,7 +6,9 @@ import fs from 'fs';
 const pw = createRequire(import.meta.url)('playwright'), hier = path.dirname(url.fileURLToPath(import.meta.url));
 const b = await pw.chromium.launch(); let fehl = 0;
 const ok = (c,m) => { console.log((c ? 'OK   ' : 'FEHL ')+m); if (!c) fehl++; };
-const basis = 'file://'+path.resolve(hier,'../index.html'), anteil = +(process.argv[2] || 50);
+const DATEI_ = path.resolve(hier,'../index.html'), FS_ = await import('fs');
+const HTTP_ = (await import('http')).createServer((q,r) => { r.setHeader('content-type','text/html; charset=utf-8'); r.end((HTTP_.h = HTTP_.h || FS_.readFileSync(DATEI_))); }); await new Promise(r => HTTP_.listen(0,r));   // über http: Chromium kann den Speicher von file-Seiten beim Neuladen verlieren
+const basis = `http://127.0.0.1:${HTTP_.address().port}/`, anteil = +(process.argv[2] || 50);
 const c = await b.newContext({viewport:{width:844,height:390}, hasTouch:true, isMobile:true}), p = await c.newPage();
 await p.goto(basis); await p.waitForTimeout(700);
 // echte Funktion mit kaputten Daten aufrufen: spName(undefined-Objekt) wirft in src/js

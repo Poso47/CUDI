@@ -10,10 +10,10 @@ const oval = (x,a,b,r,q,t,f,s) => { x.beginPath(); x.ellipse(a,b,Math.max(.1,r),
 const ART = {}, artJobs = [];
 function artSet(sp,st){
   const k = sp+st; let a = ART[k];
-  if (!a){ a = ART[k] = {fr:[], sp, st}; const L = biom(); if (L && L.F5.TIER[sp]) artJobs.push({a,f:0}); else if (L && L.F5.ANT[sp]) for (let f=0;f<4;f++) artJobs.push({a,f}); else a.aus = true; }
+  if (!a){ a = ART[k] = {fr:[], sp, st}; const L = biom(); if (L && isG(sp)) for (let f=0;f<zuFrames(SPECIES[sp].zu);f++) artJobs.push({a,f}); else if (L && L.F5.TIER[sp]) artJobs.push({a,f:0}); else if (L && L.F5.ANT[sp]) for (let f=0;f<4;f++) artJobs.push({a,f}); else a.aus = true; }
   return a.fr[0] ? a : null;
 }
-function artFrame(j){ const {a,f} = j; if (a.fr[f]) return; try { const src = isZ(a.sp) ? zBild(a.sp,a.st) : LIB.F5.tier(a.sp,a.st-1,f), [c,x] = mkCv(220,220); x.imageSmoothingQuality = 'high'; x.drawImage(src,0,0,220,220); a.fr[f] = c; } catch(e){ a.aus = true; } }
+function artFrame(j){ const {a,f} = j; if (a.fr[f]) return; try { const src = istBild(a.sp) ? zBild(a.sp,a.st,f) : LIB.F5.tier(a.sp,a.st-1,f), [c,x] = mkCv(220,220); x.imageSmoothingQuality = 'high'; x.drawImage(src,0,0,220,220); a.fr[f] = c; } catch(e){ a.aus = true; } }
 function artTick(){ if (!artJobs.length) return; const t = performance.now(); do { let k = 0; for (let i=1;i<artJobs.length;i++) if (artJobs[i].f < artJobs[k].f) k = i; artFrame(artJobs.splice(k,1)[0]); } while (artJobs.length && performance.now()-t < 5); }
 const ART_K = 520/440;   // Bildbreite im Verhältnis zur Körperlänge
 const artPic = (a,f) => a.fr[f] || a.fr[0];
@@ -104,7 +104,7 @@ function raumBild(c,id){
   const da = (x,y) => inNest(x,y) && (N.t[nIdx(x,y)] === 0), zu = (x,y) => inNest(x,y) && N.rv[nIdx(x,y)] === id, XY = Z.map(i => [i%NW,(i/NW)|0]);
   const art = raumArt(c,id), key = art+'|'+XY.map(([x,y]) => x+'.'+y+(da(x,y+1) ? 1 : 0)+(da(x,y-1) ? 1 : 0)+(da(x-1,y) ? 1 : 0)+(da(x+1,y) ? 1 : 0)).join(); let r = RBILD[id]; if (r && r.key === key) return r;
   const xs = XY.map(p => p[0]), ys = XY.map(p => p[1]), bx = Math.min(...xs)-RMAR, by = Math.min(...ys)-RMAR, b = {x:bx, y:by, w:Math.max(...xs)+1+RMAR-bx, h:Math.max(...ys)+1+RMAR-by}, W = b.w*NB, H = b.h*NB, Q = NB/1.78;
-  const [t,y] = mkCv(W,H), [d,z] = mkCv(W,H); r = RBILD[id] = {key, b, t, d, c0:'#d8a566', Z}; const LL = biom(), L = id === BRUT ? BRUTBIO : LL && (LL.BIO[art] || LL.BIO[art.replace(/^s5_(\w+)_\d$/,'r_$1')]);
+  const [t,y] = mkCv(W,H), [d,z] = mkCv(W,H); r = RBILD[id] = {key, b, t, d, c0:'#d8a566', Z}; const LL = biom(), L = id === BRUT ? BRUTBIO : LL && id <= 10 && isG(c.rev.deck[id-1]) ? zuRaum(c.rev.deck[id-1],stOf(c,c.rev.deck[id-1])) : LL && (LL.BIO[art] || LL.BIO[art.replace(/^s5_(\w+)_\d$/,'r_$1')]);
   if (!L || !L.b){ y.fillStyle = id === LAGER ? '#a9cbd6' : id === BRUT ? '#ea8fc0' : rcol[id-1]; r.c0 = id === LAGER ? '#c3d3cf' : id === BRUT ? '#f0b0c8' : '#d8a566'; y.globalAlpha = .55; y.fillRect(0,0,W,H); return r; }   // Lager und Brutstätte: Sandboden mit eigenem Schimmer
   r.c0 = L.b[0]; const sd = 6*7+id;
   for (const x of [y,z]){ x.lineJoin = x.lineCap = 'round'; }

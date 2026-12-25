@@ -5,7 +5,7 @@
 // Vor dem Start für viele Spieler: eigenen Dienst eintragen. Die Adressen hier sind öffentliche Testdienste ohne Garantie.
 const NETZ = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], NETZ_T = 'k7q2vx/4/';
 const TUNE_D = {gap:.3, dmg:1.3, hp:1.2};   // gleich starker Angriff: abgewehrt, kostet aber rund ein Drittel der Verteidigung
-const DUEL_V = 6, DUEL_MARSCH = 20, DUEL_ENG = 900;
+const DUEL_V = 7, DUEL_MARSCH = 20, DUEL_ENG = 900;
 const DUEL_L = {n:'Duell', ants:{lasius:3}, aphids:1, biome:'meadow', goals:[{k:'duel',v:1}], waves:[{t:260,k:'earwig',n:3,T:0},{t:480,k:'locust',n:8,T:0}], story:''};
 for (const sp in NATUR) INV_X['a_'+sp] = {n:SPECIES[sp].n, pl:SPECIES[sp].n, sp, spd:NATUR[sp].spd, dmg:Math.max(1,NATUR[sp].dmg), arm:0, beh:'ant', food:4, chit:.5};
 const DU = {n:5, net:null, phase:'start', me:null, peer:null, seen:0, t0:0, play:false, room:undefined, code:'', err:'', inc:[], att:{}, last:0, spy:null, pick:{}, lost:false, welt:false, auto:0};
@@ -17,7 +17,9 @@ function duelDeck(){   // eigenes Deck je Größe. Solange keins gewählt ist: V
   const d = cards.deck.slice(0,rvn()), kann = t => d.find(k => NATUR[k].auf.includes(t)), P = new Set([kann('sammeln'),kann('graben')].filter(Boolean)); for (const k of d) if (P.size < DU.n) P.add(k); return d.filter(k => P.has(k)); }
 const duelName = () => (settings.duelName || '').trim().slice(0,14) || 'Königin';
 const rid = () => Math.random().toString(36).slice(2,10).padEnd(8,'0');
-const freshMe = host => ({v:DUEL_V, n:DU.n, k:rid(), name:duelName(), host:host?1:0, kq:cards.queen, qs:1, seed:host ? (Math.random()*1e9)|0 : 0, r:1, ready:0, rang:cards.rang, deck:duelDeck(), lv:duelDeck().map(cardLv), hp:100, pop:0, t:0, out:[], res:[], over:null});
+const zuMit = d => d.filter(isG).map(k => SPECIES[k].zu), zuBes = k => isK(k) || zuMut(k) >= 0, zuVollD = (d,n) => d.filter(zuBes).length >= ZU.deck[n > 5 ? 10 : 5];   // Baupläne reisen mit, höchstens 2 von 5 oder 4 von 10 gekreuzt oder mutiert
+let zuFremd = 0;
+const freshMe = host => ({v:DUEL_V, n:DU.n, k:rid(), name:duelName(), host:host?1:0, kq:cards.queen, qs:1, seed:host ? (Math.random()*1e9)|0 : 0, r:1, ready:0, rang:cards.rang, deck:duelDeck(), zu:zuMit(duelDeck()), lv:duelDeck().map(cardLv), hp:100, pop:0, t:0, out:[], res:[], over:null});
 const warF = sp => stF(sp);   // Stärke der eigenen Kriegerinnen, reist mit dem Angriff mit
 
 // ---------- Leitung ----------
@@ -25,15 +27,16 @@ const num = (v,a,b) => Math.max(a, Math.min(b, Number.isFinite(+v) ? +v : a));
 const cleanName = v => String(v || '').replace(/[^\p{L}\p{N} _.\-]/gu,'').slice(0,14).trim() || 'Königin';
 function cleanPeer(s){   // Fremde Daten: nur erwartete Felder und Grenzen durchlassen
   if (!s || typeof s !== 'object') return null; const arr = x => Array.isArray(x) ? x.slice(-6) : [];
-  const n = s.n === 10 ? 10 : 5, L = Array.isArray(s.lv) ? s.lv : [], D = (Array.isArray(s.deck) ? s.deck.slice(0,n) : []).map((k,i) => [k, num(L[i],1,5)|0]).filter(([k],i,l) => typeof k === 'string' && Object.hasOwn(NATUR,k) && l.findIndex(q => q[0] === k) === i);
-  return {v:num(s.v,0,99), n, name:cleanName(s.name), kq:Object.hasOwn(RQ,String(s.kq)) ? s.kq : 'fertile', qs:num(s.qs,1,5)|0, host:s.host ? 1 : 0, seed:num(s.seed,0,1e9)|0, r:num(s.r,1,999)|0, ready:s.ready ? 1 : 0, rang:num(s.rang,1,8)|0,
+  if (Array.isArray(s.zu)) for (const g0 of s.zu.slice(0,10)){ const g = zuPruef(g0); if (g && !Object.hasOwn(NATUR,zuId(g)) && zuFremd < 300){ zuFremd++; zuMeld(g); } }
+  const n = s.n === 10 ? 10 : 5, L = Array.isArray(s.lv) ? s.lv : [], D = (Array.isArray(s.deck) ? s.deck.slice(0,n) : []).map((k,i) => [k, num(L[i],1,5)|0]).filter(([k],i,l) => typeof k === 'string' && Object.hasOwn(NATUR,k) && l.findIndex(q => q[0] === k) === i).filter(([k],i,l) => !zuBes(k) || l.slice(0,i).filter(q => zuBes(q[0])).length < ZU.deck[n]);
+  return {v:num(s.v,0,99), n, name:cleanName(s.name), kq:Object.hasOwn(RQ,String(s.kq)) ? s.kq : 'fertile', qs:num(s.qs,1,5)|0, host:s.host ? 1 : 0, seed:num(s.seed,0,1e9)|0, r:num(s.r,1,999)|0, ready:s.ready ? 1 : 0, rang:num(s.rang,1,12)|0,
     deck:D.map(q => q[0]), lv:D.map(q => q[1]), hp:num(s.hp,0,100), pop:num(s.pop,0,999)|0, t:num(s.t,0,1e5),
     out:arr(s.out).map(o => ({id:num(o && o.id,0,1e5)|0, r:num(o && o.r,0,999)|0, l:(o && Array.isArray(o.l) ? o.l.slice(0,n) : []).map(e => Array.isArray(e) ? [String(e[0]), num(e[1],0,80)|0, num(e[2],.1,1), num(e[3],1,2.4)] : ['',0,1,1]).filter((e,i,l) => Object.hasOwn(NATUR,e[0]) && e[1] > 0 && duelCan(e[0]) && l.findIndex(q => q[0] === e[0]) === i)})),
     res:arr(s.res).map(o => ({id:num(o && o.id,0,1e5)|0, r:num(o && o.r,0,999)|0, k:num(o && o.k,0,999)|0, d:num(o && o.d,0,100)|0, n:String(o && o.n || '').slice(0,200), q:arr(o && o.q).map(v => num(v,0,40)|0)})),
     over:s.over && typeof s.over === 'object' ? {r:num(s.over.r,0,999)|0} : null};
 }
 function duelGot(raw){ const s = cleanPeer(raw); if (!s) return; if (!DU.play && s.host && DU.me && !DU.me.host && !DU.welt && s.v === DUEL_V && s.n !== DU.n){ DU.n = s.n; DU.me.ready = 0; } const neu = !DU.peer; DU.peer = s; DU.seen = Date.now(); DU.lost = false; if (neu){ DU.phase = 'lobby'; if (DU.welt) DU.auto = Date.now()+6000; sfx('thud',.5); } duelSync(); if (neu || !DU.play) renderDuel(); }
-function duelPush(){ if (DU.net && DU.me){ DU.me.name = duelName(); if (!DU.play) Object.assign(DU.me, {n:DU.n, deck:duelDeck(), lv:duelDeck().map(cardLv), rang:cards.rang}); try { DU.net.send(DU.me); } catch(e){} } }
+function duelPush(){ if (DU.net && DU.me){ DU.me.name = duelName(); if (!DU.play) Object.assign(DU.me, {n:DU.n, deck:duelDeck(), zu:zuMit(duelDeck()), lv:duelDeck().map(cardLv), rang:cards.rang}); try { DU.net.send(DU.me); } catch(e){} } }
 function duelClose(msg){ weltStop(); if (DU.net) try { DU.net.close(); } catch(e){} Object.assign(DU, {net:null, me:null, peer:null, phase:'start', code:'', err:msg || '', play:false, welt:false, auto:0, n:duelWahl()}); renderDuel(); }
 if (window.claude && claude.use) claude.use('room').then(r => { DU.room = r || null; renderDuel(); }, () => { DU.room = null; renderDuel(); }); else DU.room = null;
 
@@ -71,7 +74,7 @@ async function codeNet(code){   // zwei Spieler im selben Kanal; wer zuerst da i
 // Alle Suchenden melden sich im Kanal ihrer Größe, „welt-5“ oder „welt-10“. Ein Paar steht, sobald zwei sich gegenseitig ausgesucht haben. Der nächste Rang geht vor, sonst zählt, wer da ist.
 const W = {net:null, id:'', seen:new Map(), w:null, wAt:0, m:0, tick:0, seit:0};
 function weltStop(){ clearInterval(W.tick); if (W.net) try { W.net.close(); } catch(e){} Object.assign(W, {net:null, w:null, m:0, tick:0}); W.seen.clear(); }
-function weltMsg(s){ if (!s || typeof s.id !== 'string' || !/^[a-z0-9]{8}$/.test(s.id) || s.id === W.id || s.v !== DUEL_V || s.n !== DU.n || W.seen.size > 400) return; W.seen.set(s.id, {id:s.id, rang:num(s.rang,1,8)|0, w:typeof s.w === 'string' ? s.w : null, m:s.m ? 1 : 0, at:Date.now()}); if (!W.m) weltPick(); }
+function weltMsg(s){ if (!s || typeof s.id !== 'string' || !/^[a-z0-9]{8}$/.test(s.id) || s.id === W.id || s.v !== DUEL_V || s.n !== DU.n || W.seen.size > 400) return; W.seen.set(s.id, {id:s.id, rang:num(s.rang,1,12)|0, w:typeof s.w === 'string' ? s.w : null, m:s.m ? 1 : 0, at:Date.now()}); if (!W.m) weltPick(); }
 function weltPick(){
   const now = Date.now(); for (const [k,p] of W.seen) if (now-p.at > 6000) W.seen.delete(k);
   for (const p of W.seen.values()) if (p.m && p.w === W.id) return weltPair(p.id);   // die andere Seite hat schon zugesagt
@@ -95,7 +98,7 @@ async function weltSuche(){
 
 // ---------- Üben gegen den Computer ----------
 function computerNet(){   // Deck so groß wie das Duell, ohne Verteidigerinnen (der Computer hat keine Wiese). Rechnet ein einfaches Gegnervolk, etwa so stark wie der eigene Rang
-  const alle = Object.keys(NATUR).filter(k => !isW(k) && !isZ(k) && NATUR[k].r <= (cards.rang > 4 ? 2 : 1)), mix = (f,n) => alle.filter(f).sort(() => Math.random()-.5).slice(0,n), F = mix(duelCan,DU.n > 5 ? 4 : 2), deck = [...new Set(['lasius','flavus',...F,...mix(k => !duelCan(k),DU.n)])].slice(0,DU.n);
+  const alle = Object.keys(NATUR).filter(k => !isW(k) && !isZ(k) && !isG(k) && NATUR[k].r <= (cards.rang > 4 ? 2 : 1)), mix = (f,n) => alle.filter(f).sort(() => Math.random()-.5).slice(0,n), F = mix(duelCan,DU.n > 5 ? 4 : 2), deck = [...new Set(['lasius','flavus',...F,...mix(k => !duelCan(k),DU.n)])].slice(0,DU.n);
   const lv = LVR.filter(q => q <= cards.rang).length, f = 1+.18*(lv-1), me = {v:DUEL_V, n:DU.n, k:'computer', name:'Computer', host:0, kq:Q_KEYS[Math.random()*Math.min(Q_KEYS.length,4+cards.rang)|0], qs:3, r:1, ready:1, rang:cards.rang, deck, lv:deck.map(() => lv), hp:100, pop:4, out:[], res:[], over:null}; let army = 0, next = 330, nr = 0, last = 0, lt = 0, hp = 100; const eta = [];
   const kraft = (sp,n,g) => n*Math.sqrt(NATUR[sp].hp*Math.max(1,NATUR[sp].dmg))*g, own = () => army*kraft(F[0] || 'rufa',1,f), nest = {t:Array.from({length:NW*NH}, (_,i) => { const x = i%NW, y = (i/NW)|0; return x === NW>>1 && y < 11 || y === 6 && x > 7 && x < 20 || y > 9 && y < 12 && x > 11 && x < 15 ? 0 : 1; })};
   return {send(s){ if (s.r !== me.r && !DU.play){ Object.assign(me, {r:s.r, over:null, out:[], res:[], hp:100}); army = 0; next = 330; lt = last = nr = 0; hp = 100; eta.length = 0; }
@@ -223,10 +226,10 @@ function renderDDeck(){   // Seite „Duell-Deck“: gleiche Bedienung wie das D
   if (page() !== 'ddeck') return; const n = DU.n, d = duelDeck(), full = d.length >= n, Q = cards.queen, rest = Object.keys(NATUR).filter(k => cards.c[k] && !d.includes(k));
   $('ddN').textContent = d.length+' von '+n+' Karten'; $('ddWarn').textContent = ddWarn(d); $('ddNow').className = 'slots'+(n > 5 ? ' eng' : ''); $('ddNow').style.setProperty('--n', Math.ceil(n/2));
   $('ddNow').innerHTML = `<button class="kc qslot" data-go="queen" style="--rc:${QUEENS[Q].c}"><img src="${queenPic(Q)}" alt=""><b>${QUEENS[Q].n}</b><small>Ändern</small></button>`+Array.from({length:n},(_,j) => d[j] ? kcard(d[j],`data-dd="${d[j]}"`) : '<div class="kc empty"><b>Frei</b></div>').join('');
-  $('ddL').textContent = !rest.length ? 'Alle deine Karten sind im Duell-Deck' : full ? 'Zum Tauschen zuerst oben eine Karte antippen' : 'Antippen, um eine Art ins Duell-Deck zu nehmen';
-  $('ddStrip').innerHTML = rest.map(k => kcard(k,`data-dd="${k}" ${full ? 'disabled' : ''}`)).join('');
+  $('ddL').textContent = !full && zuVollD(d,n) && rest.some(zuBes) ? 'Höchstens '+ZU.deck[n > 5 ? 10 : 5]+' gekreuzte oder mutierte Arten im Duell' : !rest.length ? 'Alle deine Karten sind im Duell-Deck' : full ? 'Zum Tauschen zuerst oben eine Karte antippen' : 'Antippen, um eine Art ins Duell-Deck zu nehmen';
+  $('ddStrip').innerHTML = rest.map(k => kcard(k,`data-dd="${k}" ${full || zuBes(k) && zuVollD(d,n) ? 'disabled' : ''}`)).join('');
 }
-for (const id of ['ddNow','ddStrip']) $(id).addEventListener('click', e => { const b = e.target.closest('[data-dd]'); if (!b || b.disabled) return; const k = b.dataset.dd, d = duelDeck().slice(), i = d.indexOf(k); if (i >= 0) d.splice(i,1); else if (d.length < DU.n) d.push(k); cards.duel[DU.n] = d; saveCards(); duelPush(); renderDDeck(); });
+for (const id of ['ddNow','ddStrip']) $(id).addEventListener('click', e => { const b = e.target.closest('[data-dd]'); if (!b || b.disabled) return; const k = b.dataset.dd, d = duelDeck().slice(), i = d.indexOf(k); if (i >= 0) d.splice(i,1); else if (d.length < DU.n && !(zuBes(k) && zuVollD(d,DU.n))) d.push(k); cards.duel[DU.n] = d; saveCards(); duelPush(); renderDDeck(); });
 let duelH = '';
 function renderDuel(){
   const el = $('duelBody'); if (!el || $('menu').hidden || page() !== 'duel') return; const er = DU.err ? `<p class="warn">${esc(DU.err)}</p>` : '', p = DU.peer, m = DU.me;
