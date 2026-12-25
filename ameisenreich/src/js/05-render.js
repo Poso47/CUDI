@@ -377,6 +377,7 @@ function render(){
   const inView = (x,y) => x>x0 && x<x1 && y>y0 && y<y1;
   const fogOn = !g.demo;
 
+  for (const c of g.colonies) if (c.isPlayer && c.alive && H7()) ctx.drawImage(hugUmfeld(c.qKey), c.x-200, c.y-200, 400, 400);   // Biom der Königin rund um den Hügel
   fxDraw(0);
   if (showPher) drawTrails(x0,y0,x1,y1);
   for (const c of g.colonies){
@@ -632,7 +633,7 @@ function nestSprite(c){
 }
 function drawNest(c, tt){
   const r = 34;
-  ctx.drawImage(nestSprite(c), c.x-100, c.y-100, 200, 200);
+  ctx.drawImage(c.alive && H7() ? hugOben(c.qKey) : nestSprite(c), c.x-100, c.y-100, 200, 200);
   if (!c.alive) return;
   const pulse = .5+.5*Math.sin(tt*2+c.x);
   const rg = ctx.createRadialGradient(c.x,c.y,r+4,c.x,c.y,r+26); rg.addColorStop(0,'rgba(0,0,0,0)'); rg.addColorStop(.5,c.color); rg.addColorStop(1,'rgba(0,0,0,0)');

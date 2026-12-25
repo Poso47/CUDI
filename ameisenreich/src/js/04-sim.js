@@ -106,7 +106,7 @@ function step(dt){
   }
   if (g.steps % 3 === 0){
     for (const c of g.colonies){
-      const hl = g.rain.on ? (c.rev ? 5 : 2.5) : (c.rev ? 48 : 28)*(1+.5*c.up.scent)*M(c,'scent');
+      const hl = g.rain.on ? (c.rev ? 5 : 2.5) : (c.rev ? 48 : 28)*(1+.5*c.up.scent)*M(c,'scent')*(1+qKr(c,'gather'));
       const k = Math.pow(.5, dt*3/hl);
       for (const grid of [c.homeP, c.foodP]){
         for (let i=0;i<grid.length;i++){ const v = grid[i]; if (v){ const nv = v*k; grid[i] = nv < .004 ? 0 : nv; } }
@@ -354,7 +354,7 @@ function workerAI(a){
   }
   if (a.state === 0){
     deposit(c.homeP,a,c.rev ? .9977 : .9965);
-    const f = nearFood(a.x,a.y,34);
+    const f = nearFood(a.x,a.y,34*(1+qKr(c,'gather')));
     if (f){
       steerTo(a,f.x,f.y,.35);
       if (Math.hypot(f.x-a.x,f.y-a.y) < f.r+3){
@@ -444,7 +444,7 @@ function spiderStep(s,dt){
     if (!nearestEnemy({x:s.x,y:s.y,c:null},15,true)){ steerTo(s,p.x,p.y,.2); s.ph += 34*dt*.25; move(s,34*dt); return; } }
   if (s.cd > 0) s.cd -= dt;
   if (s.eat > 0){ s.eat -= dt; return; }
-  const t = nearestEnemy({x:s.x,y:s.y,c:null},150,true);
+  const t = nearestEnemy({x:s.x,y:s.y,c:null},150*qSicht(),true);
   let spd = 20;
   if (t){
     steerTo(s,t.x,t.y,.2); spd = 34;

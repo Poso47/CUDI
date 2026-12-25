@@ -47,7 +47,7 @@ function zTrifft(a,b,dmg){   // Treffer draußen
   if (f.wurf && !b.king && !b.z && G.t-(a.wt ?? -99) > f.wurf){ a.wt = G.t; const w = Math.atan2(b.y-a.y,b.x-a.x), x = b.x+Math.cos(w)*34, y = b.y+Math.sin(w)*34; if (!blocked(x,y)){ b.x = x; b.y = y; } }
 }
 function zSchutz(a,d){
-  const f = NATUR[a.sp] && NATUR[a.sp].fx; if (!f) return d; if (a.tot > G.t) return 0; d = kGebissen(a,d); if (!d) return 0;
+  const f = NATUR[a.sp] && NATUR[a.sp].fx; if (!f) return d; if (a.tot > G.t) return 0; d = kGebissen(a,d); if (!d) return 0; d = qSchutz(a,d);
   if (!a.inn && f.flug) d *= .5;
   if (f.tot && a.hp-d < a.maxHp*.3 && G.t-(a.tot || -99) > 20){ a.tot = G.t+f.tot; return 0; }
   return d;

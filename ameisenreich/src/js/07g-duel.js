@@ -17,8 +17,8 @@ function duelDeck(){   // eigenes Deck je Größe. Solange keins gewählt ist: V
   const d = cards.deck.slice(0,rvn()), kann = t => d.find(k => NATUR[k].auf.includes(t)), P = new Set([kann('sammeln'),kann('graben')].filter(Boolean)); for (const k of d) if (P.size < DU.n) P.add(k); return d.filter(k => P.has(k)); }
 const duelName = () => (settings.duelName || '').trim().slice(0,14) || 'Königin';
 const rid = () => Math.random().toString(36).slice(2,10).padEnd(8,'0');
-const freshMe = host => ({v:DUEL_V, n:DU.n, k:rid(), name:duelName(), host:host?1:0, seed:host ? (Math.random()*1e9)|0 : 0, r:1, ready:0, rang:cards.rang, deck:duelDeck(), lv:duelDeck().map(cardLv), hp:100, pop:0, t:0, out:[], res:[], over:null});
-const warF = sp => stF(sp)*(cards.queen === 'warrior' ? 1.2 : 1);   // Stärke der eigenen Kriegerinnen, reist mit dem Angriff mit
+const freshMe = host => ({v:DUEL_V, n:DU.n, k:rid(), name:duelName(), host:host?1:0, kq:cards.queen, qs:1, seed:host ? (Math.random()*1e9)|0 : 0, r:1, ready:0, rang:cards.rang, deck:duelDeck(), lv:duelDeck().map(cardLv), hp:100, pop:0, t:0, out:[], res:[], over:null});
+const warF = sp => stF(sp);   // Stärke der eigenen Kriegerinnen, reist mit dem Angriff mit
 
 // ---------- Leitung ----------
 const num = (v,a,b) => Math.max(a, Math.min(b, Number.isFinite(+v) ? +v : a));
@@ -26,7 +26,7 @@ const cleanName = v => String(v || '').replace(/[^\p{L}\p{N} _.\-]/gu,'').slice(
 function cleanPeer(s){   // Fremde Daten: nur erwartete Felder und Grenzen durchlassen
   if (!s || typeof s !== 'object') return null; const arr = x => Array.isArray(x) ? x.slice(-6) : [];
   const n = s.n === 10 ? 10 : 5, L = Array.isArray(s.lv) ? s.lv : [], D = (Array.isArray(s.deck) ? s.deck.slice(0,n) : []).map((k,i) => [k, num(L[i],1,5)|0]).filter(([k],i,l) => typeof k === 'string' && Object.hasOwn(NATUR,k) && l.findIndex(q => q[0] === k) === i);
-  return {v:num(s.v,0,99), n, name:cleanName(s.name), host:s.host ? 1 : 0, seed:num(s.seed,0,1e9)|0, r:num(s.r,1,999)|0, ready:s.ready ? 1 : 0, rang:num(s.rang,1,8)|0,
+  return {v:num(s.v,0,99), n, name:cleanName(s.name), kq:Object.hasOwn(RQ,String(s.kq)) ? s.kq : 'fertile', qs:num(s.qs,1,5)|0, host:s.host ? 1 : 0, seed:num(s.seed,0,1e9)|0, r:num(s.r,1,999)|0, ready:s.ready ? 1 : 0, rang:num(s.rang,1,8)|0,
     deck:D.map(q => q[0]), lv:D.map(q => q[1]), hp:num(s.hp,0,100), pop:num(s.pop,0,999)|0, t:num(s.t,0,1e5),
     out:arr(s.out).map(o => ({id:num(o && o.id,0,1e5)|0, r:num(o && o.r,0,999)|0, l:(o && Array.isArray(o.l) ? o.l.slice(0,n) : []).map(e => Array.isArray(e) ? [String(e[0]), num(e[1],0,80)|0, num(e[2],.1,1), num(e[3],1,2.4)] : ['',0,1,1]).filter((e,i,l) => Object.hasOwn(NATUR,e[0]) && e[1] > 0 && duelCan(e[0]) && l.findIndex(q => q[0] === e[0]) === i)})),
     res:arr(s.res).map(o => ({id:num(o && o.id,0,1e5)|0, r:num(o && o.r,0,999)|0, k:num(o && o.k,0,999)|0, d:num(o && o.d,0,100)|0, n:String(o && o.n || '').slice(0,200), q:arr(o && o.q).map(v => num(v,0,40)|0)})),
@@ -96,7 +96,7 @@ async function weltSuche(){
 // ---------- Üben gegen den Computer ----------
 function computerNet(){   // Deck so groß wie das Duell, ohne Verteidigerinnen (der Computer hat keine Wiese). Rechnet ein einfaches Gegnervolk, etwa so stark wie der eigene Rang
   const alle = Object.keys(NATUR).filter(k => !isW(k) && !isZ(k) && NATUR[k].r <= (cards.rang > 4 ? 2 : 1)), mix = (f,n) => alle.filter(f).sort(() => Math.random()-.5).slice(0,n), F = mix(duelCan,DU.n > 5 ? 4 : 2), deck = [...new Set(['lasius','flavus',...F,...mix(k => !duelCan(k),DU.n)])].slice(0,DU.n);
-  const lv = LVR.filter(q => q <= cards.rang).length, f = 1+.18*(lv-1), me = {v:DUEL_V, n:DU.n, k:'computer', name:'Computer', host:0, r:1, ready:1, rang:cards.rang, deck, lv:deck.map(() => lv), hp:100, pop:4, out:[], res:[], over:null}; let army = 0, next = 330, nr = 0, last = 0, lt = 0, hp = 100; const eta = [];
+  const lv = LVR.filter(q => q <= cards.rang).length, f = 1+.18*(lv-1), me = {v:DUEL_V, n:DU.n, k:'computer', name:'Computer', host:0, kq:Q_KEYS[Math.random()*Math.min(Q_KEYS.length,4+cards.rang)|0], qs:3, r:1, ready:1, rang:cards.rang, deck, lv:deck.map(() => lv), hp:100, pop:4, out:[], res:[], over:null}; let army = 0, next = 330, nr = 0, last = 0, lt = 0, hp = 100; const eta = [];
   const kraft = (sp,n,g) => n*Math.sqrt(NATUR[sp].hp*Math.max(1,NATUR[sp].dmg))*g, own = () => army*kraft(F[0] || 'rufa',1,f), nest = {t:Array.from({length:NW*NH}, (_,i) => { const x = i%NW, y = (i/NW)|0; return x === NW>>1 && y < 11 || y === 6 && x > 7 && x < 20 || y > 9 && y < 12 && x > 11 && x < 15 ? 0 : 1; })};
   return {send(s){ if (s.r !== me.r && !DU.play){ Object.assign(me, {r:s.r, over:null, out:[], res:[], hp:100}); army = 0; next = 330; lt = last = nr = 0; hp = 100; eta.length = 0; }
     if (DU.play && G){ const t = G.t, d = Math.max(0,t-lt); lt = t; if (t > 200) army = Math.min(12+cards.rang*5, army+d*(.045+.008*cards.rang)); me.pop = Math.round(Math.min(70,4+t*.055)+army);
@@ -177,7 +177,7 @@ function duelTick(){   // Uhr statt Bildrate: beide Spiele laufen gleich schnell
 }
 setInterval(() => { try {
   if (document.hidden && duelOn()) duelTick(); if (!DU.me) return;
-  if (duelOn()){ const c = G.colonies[0]; Object.assign(DU.me, {hp:Math.max(0,Math.round(c.hp/c.maxHp*100)), pop:c.ants.length, t:Math.round(G.t)}); }
+  if (duelOn()){ const c = G.colonies[0]; Object.assign(DU.me, {hp:Math.max(0,Math.round(c.hp/c.maxHp*100)), pop:c.ants.length, qs:qSt(c), t:Math.round(G.t)}); }
   else if (!DU.play && ($('menu').hidden || page() !== 'duel')){ DU.me.ready = 0; if ($('menu').hidden) DU.auto = 0; }
   duelPush(); duelSync();
   if (DU.auto && DU.phase === 'lobby' && !DU.play){ if (Date.now() > DU.auto){ DU.auto = 0; if (deckOk(duelDeck()) && (DU.n < 10 || duel10())){ DU.me.ready = 1; duelPush(); } } renderDuel(); }
@@ -200,12 +200,16 @@ function duelEnd(how){   // how: win, lose, weg
 // ---------- Anzeige ----------
 const duelInfo = () => { const p = DU.peer, w = DU.inc.find(w => !w.in); return `<span>${esc(p ? p.name : '')}: Königin <b>${p ? p.hp : 0} %</b> · ${p ? p.pop : 0} Ameisen</span>${DU.lost ? '<span class="a">Verbindung unterbrochen</span>' : ''}${w ? `<span class="a">Angriff in ${Math.max(0,Math.ceil(w.at-G.t))} s</span>` : ''}`; };
 const kcs = (l,lv) => `<div class="slots ${l.length > 5 ? 'zehn' : ''}">${l.map((k,i) => `<span class="kc r${NATUR[k].r}" style="--rc:${RAR[NATUR[k].r].c}"><img src="${antPic(k)}" alt="${l.length > 5 ? SPECIES[k].n : ''}"><b>${spName(k)}</b><small>Stufe ${lv[i]}</small></span>`).join('')}</div>`;
+function hugBild(cv,q,st){   // Hügel und Königin des Gegners
+  const x = cv.getContext('2d'), H = H7(), W = cv.width, h = cv.height, k = h/(NB*2.7), b = hugArt(q); if (!H) return; const g = x.createLinearGradient(0,0,0,h); H.HIMMEL[b].forEach((c,i) => g.addColorStop(i,c)); x.fillStyle = g; x.fillRect(0,0,W,h); x.fillStyle = '#5e3a22'; x.fillRect(0,h*.88,W,h);
+  x.save(); x.translate(W*.36-((NW>>1)+.5)*NB*k,h*.9); x.scale(k,k); x.lineCap = x.lineJoin = 'round'; try { H.seite[b](x,{i:0},40); } catch(e){} x.restore(); const B = koenBild(q,st,360), w = 170; x.drawImage(B,W-w-2,h-w*B.height/B.width+4,w,w*B.height/B.width);
+}
 function renderSend(){
   const c = G.colonies[0], sum = Object.values(DU.pick).reduce((s,v) => s+v,0), f = c.rev.deck.filter(duelCan);
-  $('dsBody').innerHTML = `<div class="spyb"><canvas id="spy" width="${NW*8}" height="${NH*8}"></canvas><p>${DU.spy ? 'Nest von '+esc(DU.peer.name)+' beim letzten Angriff' : 'Nach deinem ersten Angriff siehst du hier das gegnerische Nest.'}</p></div>
+  $('dsBody').innerHTML = `<div class="spyb"><canvas id="spyH" width="416" height="150"></canvas><p class="spyq"><b>${QUEENS[DU.peer.kq].n}</b> ${QST[DU.peer.qs-1]}</p><canvas id="spy" width="${NW*8}" height="${NH*8}"></canvas><p>${DU.spy ? 'Nest von '+esc(DU.peer.name)+' beim letzten Angriff' : 'Nach deinem ersten Angriff siehst du hier das gegnerische Nest.'}</p></div>
     <div class="sendl">${f.length ? f.map(sp => { const n = rvPop(c,sp), k = DU.pick[sp] = Math.min(DU.pick[sp] || 0, n); return `<div class="srow"><img src="${antPic(sp)}" alt=""><p><b>${SPECIES[sp].n}</b><small>${n} im Volk</small></p><button data-ds="-5" data-sp="${sp}" ${k ? '' : 'disabled'}>−5</button><b class="cnt">${k}</b><button data-ds="5" data-sp="${sp}" ${k < n ? '' : 'disabled'}>+5</button></div>`; }).join('') : '<p>In deinem Deck ist keine Art, die kämpft.</p>'}
     <p class="hinw">Wer losläuft, kommt nicht zurück und fehlt in deiner Verteidigung.</p><button class="go" data-ds="go" ${sum ? '' : 'disabled'}>${sum ? sum+' losschicken' : 'Losschicken'}</button><button class="go ghost" data-ds="quit">${DU.quit ? 'Wirklich aufgeben?' : 'Duell aufgeben'}</button></div>`;
-  const x = $('spy').getContext('2d'); x.fillStyle = '#4a3322'; x.fillRect(0,0,NW*8,NH*8);
+  hugBild($('spyH'),DU.peer.kq,DU.peer.qs); const x = $('spy').getContext('2d'); x.fillStyle = '#4a3322'; x.fillRect(0,0,NW*8,NH*8);
   if (DU.spy) try { const b = atob(DU.spy.n); x.fillStyle = '#d8b98a'; x.fill(fieldPath((X,Y) => Y < 0 ? X === NW>>1 : inNest(X,Y) && !!(b.charCodeAt(nIdx(X,Y)>>3)>>(nIdx(X,Y)&7)&1), 8)); x.fillStyle = '#ffcf4a'; x.beginPath(); x.arc((DU.spy.q[0]+1)*8,(DU.spy.q[1]+1)*8,9,0,6.283); x.fill(); } catch(e){}
 }
 function openSend(){ DU.quit = false; openModal('dsheet'); renderSend(); }

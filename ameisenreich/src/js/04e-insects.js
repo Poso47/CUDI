@@ -113,7 +113,7 @@ function bugStep(b,dt,i){
   const hurt = g.t-(b.lh ?? -99) < 3;
   // Ziel suchen, reihum statt in jedem Schritt
   if ((g.steps+i)%6 === 0 || (b.tg && b.tg.dead)){
-    const ag = winter ? 22 : b.wave ? 13 : b.raid > 0 ? 80 : alarm && beh !== 'thief' ? Math.max(I.ag,190) : hurt ? Math.max(I.ag,50) : I.ag;
+    const ag = winter ? 22 : b.wave ? 13 : b.raid > 0 ? 80 : alarm && beh !== 'thief' ? Math.max(I.ag,190) : hurt ? Math.max(I.ag,50) : I.ag*qSicht();
     b.tg = ag ? nearestEnemy({x:b.x,y:b.y,c:null}, ag, true) : null;
     const leash = beh === 'swarm' ? 320 : beh === 'raid' ? 300 : beh === 'tank' ? 260 : 200;
     if (b.tg && n && b.raid <= 0 && !hurt && Math.hypot(b.tg.x-hx,b.tg.y-hy) > leash) b.tg = null;

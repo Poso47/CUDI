@@ -1,8 +1,8 @@
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const rnd = Math.random;
-const M = (c,k) => (c.sp.mod[k] ?? 1)*((c.qn && c.qn.mod[k]) ?? 1)*((c.tm && c.tm[k]) ?? 1)*(k === 'spd' && G && c.sp.home === G.biome ? 1.1 : 1)
+const M = (c,k) => (c.sp.mod[k] ?? 1)*((c.qn && !c.rev && c.qn.mod[k]) || 1)*((c.tm && c.tm[k]) ?? 1)*(k === 'spd' && G && c.sp.home === G.biome ? 1.1 : 1)
   *(c.buff ? (k === 'dmg' && c.buff.war > 0 ? actPow(c,'war') : k === 'spd' && c.buff.rush > 0 ? actPow(c,'rush') : 1) : 1);
-const carryAdd = c => (c.sp.mod.carry || 0) + ((c.qn && c.qn.mod.carry) || 0) + ((c.ta && c.ta.carry) || 0);
+const carryAdd = c => (c.sp.mod.carry || 0) + ((c.qn && !c.rev && c.qn.mod.carry) || 0) + ((c.ta && c.ta.carry) || 0);
 const costOf = (c,t) => Math.max(1, Math.round((t === 'worker' ? (c.sp.mod.wcost ?? 10) : TYPES[t].cost)*CM(c,t,'cost')));
 const chCount = (c,type) => { let n = 0; for (const ch of c.chambers) if (ch && ch.done && ch.type === type) n += ch.lvl || 1; return n; };   // Ausbaustufen zählen mit
 const capOf = c => Math.round((40 + 30*chCount(c,'brood') + 20*c.up.brood)*M(c,'cap'));

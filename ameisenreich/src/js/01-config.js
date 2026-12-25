@@ -57,15 +57,23 @@ const SPECIES = {
   explo:   {n:'Explodierende Ameise', latin:'Colobopsis explodens',     col:'#a24a25', shape:'std',  sz:.95,  home:'jungle',  wa:1, d:'', mod:{}},
   dino:    {n:'Riesenameise',         latin:'Dinoponera gigantea',      col:'#2b2636', shape:'big',  sz:1.5,  home:'jungle',  wa:1, d:'', mod:{}},
 };
-// 7 Königinnen: wirken zusätzlich zur Art
+// 15 Königinnen: d und mod gelten im freien Spiel, in der Geschichte und im Duell zählt RQ (04f). r = Seltenheit
 const QUEENS = {
-  fertile: {n:'Mutterkönigin',  c:'#ff8fb8', d:'Legt schneller (+20 % Brut) und hält ein größeres Volk (+15 %).', mod:{hatch:.8, cap:1.15}},
-  warrior: {n:'Kriegerkönigin', c:'#ff4a3a', d:'Ihre Töchter kämpfen härter: +20 % Schaden, Soldatinnen +25 % Leben.', mod:{dmg:1.2, shp:1.25}},
-  gather:  {n:'Sammlerkönigin', c:'#ffd23a', d:'Jede Arbeiterin trägt 1 Futter mehr, +6 % Tempo.', mod:{carry:1, spd:1.06}},
-  armor:   {n:'Panzerkönigin',  c:'#9aa6b4', d:'Der Bau hält 60 % mehr aus, alle Ameisen +10 % Leben.', mod:{qhp:1.6, hp:1.1}},
-  scent:   {n:'Duftkönigin',    c:'#b36bff', d:'Duftspuren halten 70 % länger, Blattläuse geben +50 %.', mod:{scent:1.7, aphid:1.5}},
-  frost:   {n:'Frostkönigin',   c:'#6fd8ff', d:'Kaum Winterhunger (−55 %), Lager +40 %.', mod:{winter:.45, store:1.4}},
-  shadow:  {n:'Schattenkönigin',c:'#3ad7a0', d:'Spinnen beißen nur halb so stark, Ameisen +4 % Tempo.', mod:{spdr:.5, spd:1.04}},
+  fertile: {n:'Mutterkönigin',   r:0, c:'#ff8fb8', d:'Legt schneller (+20 % Brut) und hält ein größeres Volk (+15 %).', mod:{hatch:.8, cap:1.15}},
+  digger:  {n:'Gräberkönigin',   r:0, c:'#c98a52', d:'Ihr Volk gräbt 25 % schneller.', mod:{dig:1.25}},
+  gather:  {n:'Sammlerkönigin',  r:0, c:'#ffd23a', d:'Jede Arbeiterin trägt 1 Futter mehr, +6 % Tempo.', mod:{carry:1, spd:1.06}},
+  runner:  {n:'Läuferkönigin',   r:0, c:'#c8d4e4', d:'Alle Ameisen laufen 10 % schneller.', mod:{spd:1.1}},
+  fungus:  {n:'Pilzkönigin',     r:0, c:'#e8705a', d:'Pilzgärten bringen 40 % mehr, Lager +15 %.', mod:{fungus:1.4, store:1.15}},
+  armor:   {n:'Panzerkönigin',   r:1, c:'#9aa6b4', d:'Der Bau hält 60 % mehr aus, alle Ameisen +10 % Leben.', mod:{qhp:1.6, hp:1.1}},
+  warrior: {n:'Kriegerkönigin',  r:1, c:'#ff4a3a', d:'Ihre Töchter kämpfen härter: +20 % Schaden, Soldatinnen +25 % Leben.', mod:{dmg:1.2, shp:1.25}},
+  weaver:  {n:'Weberkönigin',    r:1, c:'#8ed04a', d:'Schneiden 30 % mehr aus Blättern, Brut +10 %.', mod:{leaf:1.3, hatch:.9}},
+  water:   {n:'Wasserkönigin',   r:1, c:'#3ab8c8', d:'Alle Ameisen +12 % Leben, der Winter kostet 20 % weniger.', mod:{hp:1.12, winter:.8}},
+  scent:   {n:'Duftkönigin',     r:2, c:'#b36bff', d:'Duftspuren halten 70 % länger, Blattläuse geben +50 %.', mod:{scent:1.7, aphid:1.5}},
+  venom:   {n:'Giftkönigin',     r:2, c:'#b8e02a', d:'Arbeiterinnen beißen 60 % stärker, alle +8 % Schaden.', mod:{wdmg:1.6, dmg:1.08}},
+  frost:   {n:'Frostkönigin',    r:2, c:'#6fd8ff', d:'Kaum Winterhunger (−55 %), Lager +40 %.', mod:{winter:.45, store:1.4}},
+  shadow:  {n:'Schattenkönigin', r:3, c:'#3ad7a0', d:'Spinnen beißen nur halb so stark, Ameisen +4 % Tempo.', mod:{spdr:.5, spd:1.04}},
+  sun:     {n:'Sonnenkönigin',   r:3, c:'#ffb52e', d:'+8 % Tempo, +10 % Brut, Lager +20 %.', mod:{spd:1.08, hatch:.9, store:1.2}},
+  stars:   {n:'Sternenkönigin',  r:3, c:'#8a8cff', d:'+12 % Leben, +8 % Schaden, größeres Volk (+10 %).', mod:{hp:1.12, dmg:1.08, cap:1.1}},
 };
 const Q_KEYS = Object.keys(QUEENS);
 // 7 Biome (Welten): Boden, Bewuchs, Steine, Farbstimmung, Dunkelheit, Besonderheiten

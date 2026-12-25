@@ -37,12 +37,12 @@
     <div id="lvup" hidden><b id="lvupT">Stufe 2</b><small id="lvupS">+1 Talentpunkt</small></div>
 
     <div class="overlay" id="menu" data-pg="home">
-      <section class="pg" data-p="home">
-        <div class="hero"><h1>Ameisenreich</h1><p id="homeSub"></p>
-          <button class="go" id="btnContinue" hidden>Weiterspielen<small id="contInfo"></small></button>
-          <button class="go" id="btnPlay" data-go="map">Spielen<small id="playInfo"></small></button>
-          <nav class="tiles" id="homeNav"></nav></div>
-        <button id="homeQ" data-go="quests" hidden></button>
+      <section class="pg lob" data-p="home">
+        <div id="lobB"><canvas id="lobC" width="1600" height="800"></canvas><div id="lobR"><nav id="homeNav"></nav><button id="homeQ" data-go="quests" hidden></button></div></div>
+        <div class="lobv"></div>
+        <button id="lobQ" data-go="queen" aria-label="Deine Königin"><i></i><b></b><span id="homeSub"></span></button>
+        <div class="lobt"><span id="lobN"></span><button id="lobM" data-go="more" aria-label="Mehr"></button></div>
+        <div class="lobp"><button class="gold2" id="btnContinue" hidden>Weiterspielen<small id="contInfo"></small></button><button class="gold2" id="btnPlay" data-go="map">Spielen<small id="playInfo"></small></button></div>
       </section>
       <section class="pg" data-p="map" hidden>
         <header class="ph"><button class="back" data-back>Zurück</button><h2 id="mapT"></h2><span class="chapnav"><button data-kap="-1" id="kapP" aria-label="Voriges Kapitel">‹</button><span id="kapN"></span><button data-kap="1" id="kapX" aria-label="Nächstes Kapitel">›</button></span></header>
@@ -58,7 +58,7 @@
       </section>
       <section class="pg" data-p="queen" hidden>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Deine Königin</h2></header>
-        <div class="two"><div class="scroll"><div class="kgrid" id="queenGrid"></div></div><div class="side scroll" id="queenInfo"></div></div>
+        <div class="two"><div class="scroll"><div class="kgrid kq" id="queenGrid"></div></div><div class="side" id="queenInfo"></div></div>
       </section>
       <section class="pg shopw" data-p="shop" hidden>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Schatzkammer</h2><nav id="shopTabs"><button data-st="fenster">Schaufenster</button><button data-st="waben">Edelwaben</button><button data-st="wunsch">Wunschkarten</button><button data-st="nektar">Nektar</button></nav><span class="cnt nkb" id="shopN"></span></header>

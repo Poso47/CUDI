@@ -337,15 +337,7 @@ function drawChamber(L,p,ch,c,i,tt){
       const eggs = Math.min(14, 4+c.queue.length*2);
       for (let k=0;k<eggs;k++){ ctx.fillStyle = '#f4efe4'; ctx.beginPath(); ctx.ellipse(p.x+rx*.4+(R()-.5)*rx*.4, p.y+ry*.45+(R()-.5)*ry*.3, 2.6*s, 1.8*s, R()*3, 0, 6.283); ctx.fill(); }
       // Königin: große Ameise (Sprite), leicht atmend
-      const set = antSprites(c.color, c.spKey);
-      if (set.photo){
-        const fr = set.soldier[0], ws = 66*s*(1+.02*Math.sin(tt*2)), k = ws/fr.width, qc = (c.qn || QUEENS.fertile).c;
-        const qg = ctx.createRadialGradient(p.x-rx*.12, p.y+ry*.12, 0, p.x-rx*.12, p.y+ry*.12, 40*s); qg.addColorStop(0, qc+'88'); qg.addColorStop(1, qc+'00');
-        ctx.fillStyle = qg; ctx.fillRect(p.x-rx*.12-40*s, p.y+ry*.12-40*s, 80*s, 80*s);
-        ctx.save(); ctx.translate(p.x-rx*.12, p.y+ry*.12); ctx.scale(k*1.25, k); ctx.drawImage(fr, -fr.width/2, -fr.height/2); ctx.restore();
-      } else {
-        ctx.fillStyle = c.color; ctx.beginPath(); ctx.ellipse(p.x-rx*.22, p.y+ry*.15, 15*s, 8*s, 0, 0, 6.283); ctx.fill();
-      }
+      const qb = koenBild(c.qKey,4,620), qw = 92*s*(1+.01*Math.sin(tt*2)); ctx.drawImage(qb,p.x-rx*.12-qw*.44,p.y+ry*.55-qw*.63,qw,qw*qb.height/qb.width);
     } else if (ch.type === 'brood'){
       const n = Math.min(14, 6+c.queue.length*2);
       for (let k=0;k<n;k++){
