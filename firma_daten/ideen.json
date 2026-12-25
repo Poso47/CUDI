@@ -1,10 +1,308 @@
 {
- "erzeugt": "2026-12-24T12:35:15Z",
+ "erzeugt": "2026-12-25T12:20:50Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 47,
- "neu": 5,
+ "anzahl": 50,
+ "neu": 10,
  "ideen": [
+  {
+   "id": "idee-6b467bd2",
+   "bereich": "ranking",
+   "titel": "Die gigantischen Auslegerbrücken",
+   "thema": "Eine Übersicht der größten Auslegerbrücken der Welt",
+   "begruendung": "Die Quelle 'Liste der größten Auslegerbrücken' belegt laut den Daten Platz 2 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-24 mit 33.300 Aufrufen.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "vorlage",
+   "hinweis": "passende Vorlage „groesste-inseln“",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "vorlage": "groesste-inseln"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-25T12:20:03Z",
+   "recherche": [
+    {
+     "text": "Gigantische Hängeseilbrücke mitten über deutscher Großstadt geplant",
+     "status": "einzeln",
+     "datum": "2026-12-25",
+     "quellen": [
+      {
+       "quelle": "saarbruecker-zeitung.de",
+       "url": "https://www.saarbruecker-zeitung.de/nachrichten/panorama/gigantische-haengeseilbruecke-in-nrw-geplant-meilenstein-erreicht_aid-159904749",
+       "datum": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "text": "Gigantische Hängeseilbrücke mitten über Wuppertal geplant – „Meilenstein erreicht“",
+     "status": "einzeln",
+     "datum": "2026-12-25",
+     "quellen": [
+      {
+       "quelle": "saarbruecker-zeitung.de",
+       "url": "https://www.saarbruecker-zeitung.de/nachrichten/panorama/gigantische-haengeseilbruecke-in-nrw-geplant-meilenstein-erreicht_aid-159904749",
+       "datum": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-725ec7bc",
+   "bereich": "fakten",
+   "titel": "Fakten über den Kultfilm",
+   "thema": "Hintergründe rund um den Film Drei Haselnüsse für Aschenbrödel",
+   "begruendung": "Der Trend 'Drei Haselnüsse für Aschenbrödel' verzeichnete laut den Daten Platz 3 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-24 mit 32.602 Aufrufen.",
+   "quelle": {
+    "name": "Drei Haselnüsse für Aschenbrödel",
+    "typ": "trend",
+    "score": 85.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Hintergründe rund um den Film Drei Haselnüsse für Aschenbrödel",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-25T12:20:03Z",
+   "recherche": [
+    {
+     "text": "Auch 2026 läuft der Kultfilm wieder an Heiligabend im TV.",
+     "status": "einzeln",
+     "datum": "2026-12-24",
+     "quellen": [
+      {
+       "quelle": "tvmovie.de",
+       "url": "https://www.tvmovie.de/news/kevin-allein-zu-haus-was-machen-die-darsteller-heute-macaulay-culkin-joe-pesci-116189",
+       "datum": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-947832b2",
+   "bereich": "fakten",
+   "titel": "Das Phänomen Kevin allein zu Haus",
+   "thema": "Wissenswertes über den Feiertagsklassiker",
+   "begruendung": "Der Trend 'Kevin – Allein zu Haus' erreichte laut den Daten Platz 6 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-24 mit 26.217 Aufrufen.",
+   "quelle": {
+    "name": "Kevin – Allein zu Haus",
+    "typ": "trend",
+    "score": 78.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes über den Feiertagsklassiker",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-25T12:20:03Z"
+  },
+  {
+   "id": "idee-c8671d7b",
+   "bereich": "reportage",
+   "titel": "Weihnachten im Ausnahmezustand",
+   "thema": "Die Sorge und der Kampf mit den Fluten und Stromausfällen an Heiligabend",
+   "begruendung": "Die Quelle 'versant power outages' beschreibt laut den Daten, dass Northern NH hart von einem Christmas Eve storm und Überschwemmungen getroffen wurde und offizielle Notunterkünfte geöffnet wurden.",
+   "quelle": {
+    "name": "versant power outages",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die Sorge und der Kampf mit den Fluten und Stromausfällen an Heiligabend",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-25T12:20:03Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-91b7d14d",
+   "bereich": "reportage",
+   "titel": "Warten an der Front",
+   "thema": "Das Gefühl von ständiger Anspannung und Alarmbereitschaft kurz vor Beginn einer Waffenruhe",
+   "begruendung": "Die Nachricht ''We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins' berichtet über die angespannte Situation an der Frontlinie.",
+   "quelle": {
+    "name": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Das Gefühl von ständiger Anspannung und Alarmbereitschaft kurz vor Beginn einer Waffenruhe",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-25T12:20:03Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-174850f5",
+   "bereich": "erklaer",
+   "titel": "Wie funktioniert das Schweinepreis-System?",
+   "thema": "Die Mechanismen hinter dem VEZG-Schweinepreis und drohenden Überhängen nach Feiertagen",
+   "begruendung": "Der Trend 'agrarheute' nennt als Meldung, dass der VEZG-Schweinepreis bei 1,32 Euro/kg SG bleibt, Ferkel teurer werden und nach den Feiertagen Überhänge drohen.",
+   "quelle": {
+    "name": "agrarheute",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Mechanismen hinter dem VEZG-Schweinepreis und drohenden Überhängen nach Feiertagen"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-25T12:20:03Z"
+  },
+  {
+   "id": "idee-590bae09",
+   "bereich": "erklaer",
+   "titel": "Wie arbeiten Tarotkarten?",
+   "thema": "Die Hintergründe des Tarot-Horoskops",
+   "begruendung": "Die Quelle 'tarot horoskop' wird in den Daten als Platz 2 der Google-Trends (DE) mit über 200 Suchen aufgeführt.",
+   "quelle": {
+    "name": "tarot horoskop",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Hintergründe des Tarot-Horoskops"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-25T12:20:03Z"
+  },
+  {
+   "id": "idee-b517f110",
+   "bereich": "reportage",
+   "titel": "Handelstruhe zwischen USA und China verlängert",
+   "thema": "Die Verlängerung des Handelsfriedens zwischen den USA und China",
+   "begruendung": "Die News-Meldung 'US and China agree to extend trade truce by six months' ist von 3 Quellen bestätigt.",
+   "quelle": {
+    "name": "US and China agree to extend trade truce by six months",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "Wikipedia · AFP"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die Verlängerung des Handelsfriedens zwischen den USA und China",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-25T12:20:03Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-011a49d4",
+   "bereich": "reportage",
+   "titel": "Erste Frau an der UN-Spitze",
+   "thema": "Die Vereidigung von Catherine Pollard als erste weibliche Interimsschefin der UN",
+   "begruendung": "Die News-Meldung 'Catherine Pollard sworn in as UN's first female interim leader' ist von 2 Quellen bestätigt.",
+   "quelle": {
+    "name": "Catherine Pollard sworn in as UN's first female interim leader",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Deutsche Welle (en)",
+     "Wikipedia · Euronews"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die Vereidigung von Catherine Pollard als erste weibliche Interimsschefin der UN",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-25T12:20:03Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-fbb95241",
+   "bereich": "reportage",
+   "titel": "Verkaufsverbot für Meta-Brillen in den Niederlanden",
+   "thema": "Die Entscheidung zum Verkaufsverbot von Meta Smart Glasses",
+   "begruendung": "Die News-Meldung 'Sale of Meta smart glasses banned in Netherlands' ist von 3 Quellen bestätigt.",
+   "quelle": {
+    "name": "Sale of Meta smart glasses banned in Netherlands",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "Wikipedia · CNN"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die Entscheidung zum Verkaufsverbot von Meta Smart Glasses",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-25T12:20:03Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-63b441e6",
    "bereich": "ranking",
@@ -1051,31 +1349,6 @@
    ]
   },
   {
-   "id": "idee-82eadeac",
-   "bereich": "reportage",
-   "titel": "Die überraschende Geschichte von 'O du fröhliche'",
-   "thema": "Wissenswertes über die Entstehung des Weihnachtsliedes",
-   "begruendung": "Basiert auf dem Trend 'mitteldeutscher rundfunk' und der dazugehörigen Meldung, warum das Weihnachtslied ursprünglich keines war.",
-   "quelle": {
-    "name": "mitteldeutscher rundfunk",
-    "typ": "trend",
-    "score": 73.3,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Wissenswertes über die Entstehung des Weihnachtsliedes",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-20T10:54:09Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-2a016501",
    "bereich": "story",
    "titel": "Der endlose Weihnachtsstress kurz vor dem Fest",
@@ -1123,58 +1396,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-20T10:54:09Z"
-  },
-  {
-   "id": "idee-6e50485f",
-   "bereich": "reportage",
-   "titel": "Spannungen in der Seeschifffahrt nach Angriffen",
-   "thema": "Die aktuelle Situation im Nahen Osten nach Tanker-Angriffen",
-   "begruendung": "Stützt sich auf die bestätigte Nachricht, dass der Iran mehrere Tanker in der Straße von Hormus attackiert hat.",
-   "quelle": {
-    "name": "Iran attacks at least eight tankers transiting the Strait of Hormuz in the past 24 hours, the most in a single day since the start of the…",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · Al Jazeera and AFP",
-     "Wikipedia · Al Jazeera"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die aktuelle Situation im Nahen Osten nach Tanker-Angriffen",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-20T10:54:09Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-43fcd1bc",
-   "bereich": "reportage",
-   "titel": "Umweltschutz-Stopp an Kupfermine in Chile",
-   "thema": "Betriebsstopp nach Havarie an chilenischer Kupfermine",
-   "begruendung": "Basiert auf der bestätigten Meldung, dass eine Anglo-American-Kupfermine in Chile nach einem Spill den Betrieb einstellen musste.",
-   "quelle": {
-    "name": "Anglo American copper mine in Chile ordered to suspend operations after spill",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Betriebsstopp nach Havarie an chilenischer Kupfermine",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-20T10:54:09Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-cbad91d7",
@@ -1284,136 +1505,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-19T10:50:29Z"
-  },
-  {
-   "id": "idee-e0b50b4b",
-   "bereich": "reportage",
-   "titel": "Hintergründe zum Brandenburger Tor und dem Jahrestag",
-   "thema": "Eine sachliche Reportage zum zehnten Jahrestag des Anschlags am Breitscheidplatz zwischen Trauer und Wut.",
-   "begruendung": "Stützt sich auf die bestätigte Nachricht 'Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut' der Tagesschau.",
-   "quelle": {
-    "name": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Eine sachliche Reportage zum zehnten Jahrestag des Anschlags am Breitscheidplatz zwischen Trauer und Wut.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-19T10:50:29Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-770d4702",
-   "bereich": "reportage",
-   "titel": "Bundesrat debattiert über AfD-Prüfverfahren",
-   "thema": "Ein Bericht über die lebhafte Debatte und das klare Ergebnis im Bundesrat bezüglich des Prüfverfahrens.",
-   "begruendung": "Basiert auf der bestätigten Nachricht 'Bundesrat zu AfD-Prüfverfahren: Lebhafte Debatte - klares Ergebnis' von Tagesschau.",
-   "quelle": {
-    "name": "Bundesrat zu AfD-Prüfverfahren: Lebhafte Debatte - klares Ergebnis",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Ein Bericht über die lebhafte Debatte und das klare Ergebnis im Bundesrat bezüglich des Prüfverfahrens.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-19T10:50:29Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-c80733d2",
-   "bereich": "fakten",
-   "titel": "Wie Darmbakterien unser Denken beeinflussen",
-   "thema": "Darm-Hirn-Achse und mikrobiom",
-   "begruendung": "Das Thema mikrobiom zeigt laut Google-Trends und Spektrum der Wissenschaft großes Interesse an der Darm-Hirn-Achse.",
-   "quelle": {
-    "name": "mikrobiom",
-    "typ": "trend",
-    "score": 80.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Darm-Hirn-Achse und mikrobiom",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-18T11:25:46Z",
-   "recherche": [
-    {
-     "text": "Bauchgefühl und Psyche: Wie unser Denken den Körper beeinflusst",
-     "status": "einzeln",
-     "datum": "2026-12-18",
-     "quellen": [
-      {
-       "quelle": "NZZ",
-       "url": "https://www.nzz.ch/video/format/gesunder-darm-gesunde-psyche-wie-das-mikrobiom-unser-gehirn-beeinflusst-ld.10092841",
-       "datum": "2026-12-18"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-e311fc4b",
-   "bereich": "erklaer",
-   "titel": "Die unsichtbare Macht in deinem Bauch",
-   "thema": "Funktionsweise der Darm-Hirn-Achse",
-   "begruendung": "Das Thema mikrobiom und die Wirkung von Darmbakterien auf das Gehirn stehen im Fokus der aktuellen Google-Trends.",
-   "quelle": {
-    "name": "mikrobiom",
-    "typ": "trend",
-    "score": 80.0,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Funktionsweise der Darm-Hirn-Achse"
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-18T11:25:46Z",
-   "recherche": [
-    {
-     "text": "Die Berliner Newcomerin Amélia will Schmetterlinge im Bauch statt Gedankenkarussell im Kopf und macht daraus ihre erste EP.",
-     "status": "einzeln",
-     "datum": "2026-12-16",
-     "quellen": [
-      {
-       "quelle": "kulturnews.de",
-       "url": "https://kulturnews.de/hits-hidden-gems-das-kulturnews-musikjahr-2026/",
-       "datum": "2026-12-16"
-      }
-     ]
-    }
-   ]
   }
  ]
 }
