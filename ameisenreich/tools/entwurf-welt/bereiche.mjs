@@ -1,0 +1,4 @@
+// Skizzen der vier Bereiche: node tools/entwurf-welt/bereiche.mjs <Ordner>
+import {createRequire} from 'module'; import {writeFileSync} from 'fs'; import {fileURLToPath} from 'url'; const {chromium} = createRequire(import.meta.url)('playwright'), D = fileURLToPath(new URL('../..',import.meta.url)), b = await chromium.launch(), p = await b.newPage(); p.on('pageerror',e => console.log('FEHLER',e.message));
+await p.goto('file://'+D+'index.html#ohnefilm'); await p.waitForTimeout(1500); await p.addScriptTag({path:D+'tools/entwurf-welt/bereiche.js'}); await p.evaluate(() => { for (const s of ['lasius','flavus','rufa','pogono','atta','oeco','campo','cata','eciton']) tierBild(s,1,200); }); await p.waitForTimeout(900);
+const o = await p.evaluate(() => BE()); for (const n in o) writeFileSync(process.argv[2]+'/bereich_'+n+'.jpg',Buffer.from(o[n].split(',')[1],'base64')); console.log(Object.keys(o).join(' ')); await b.close();
