@@ -21,10 +21,10 @@ function renderStory(){
   // Start: Neues taucht erst auf, wenn es gebraucht wird
   if (page() === 'home') renderLobby();
   // Levelkarte
-  const B = BIOMES[K.biome], src = ASSETS[B.tex || 'ground_summer'], pt = j => [9+j*81/(n-1), 50+(j%2 ? -20 : 16)];
+  const B = BIOMES[K.biome], src = biomBild(K.biome), pt = j => [9+j*81/(n-1), 50+(j%2 ? -20 : 16)];
   $('mapT').textContent = K.n; $('kapN').textContent = 'Kapitel '+(kn+1); $('kapP').disabled = kn === 0; $('kapX').disabled = kn >= KAP.length-1 || KAP[kn+1].von > cards.won;
   let d = ''; for (let j=0;j<n;j++){ const [x,y] = pt(j); if (!j) d = `M${x} ${y}`; else { const [a,b] = pt(j-1), m = (a+x)/2; d += ` C${m} ${b} ${m} ${y} ${x} ${y}`; } }
-  setze($('storyList'),`<div class="mbg" style="background-image:url(${src});filter:${B.grade || 'none'}"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}"/></svg>`+STORY.slice(K.von,K.bis+1).map((q,j) => { const k = K.von+j, [x,y] = pt(j), st = k > cards.won ? 'lock' : k < cards.won ? 'done' : 'now';
+  setze($('storyList'),`<div class="mbg" style="background-image:url(${src})"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}"/></svg>`+STORY.slice(K.von,K.bis+1).map((q,j) => { const k = K.von+j, [x,y] = pt(j), st = k > cards.won ? 'lock' : k < cards.won ? 'done' : 'now';
     return `<button class="node ${st} ${j === n-1 ? 'boss' : ''}" data-st="${k}" aria-pressed="${i === k}" aria-label="Level ${j+1}: ${q.n}${st === 'lock' ? ', gesperrt' : ''}" style="left:${x}%;top:${y}%" ${st === 'lock' ? 'disabled' : ''}>${j === n-1 ? bossL(k) : `<b>${j+1}</b>`}${k < cards.won ? sternBild(sternN(k)) : ''}</button>`; }).join(''));
   $('storyBrief').innerHTML = `<h3>${L.n}</h3><p>${L.story}</p><p class="sziel">${STERNE.map((s,j) => `<span class="${((cards.st || {})[i]||0)>>j&1 ? 'an' : ''}">${sym('star')} ${j === 2 ? 'Unter '+fmtT(parT(i)) : s[0]}</span>`).join('')}</p>${L.gibt || L.wabe ? `<p class="rew">${i < cards.won ? 'Belohnung schon erhalten' : 'Belohnung: '+[L.gibt ? 'Karte '+SPECIES[L.gibt].n : '', L.wabe ? '3 Zufallskarten' : ''].filter(Boolean).join(' und ')}</p>` : ''}`;
   $('btnNext').textContent = fix ? 'Level starten' : 'Weiter';

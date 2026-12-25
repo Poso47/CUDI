@@ -299,8 +299,8 @@ function syncMenu(){
   $('queenList').innerHTML = Q_KEYS.map(k => { const q = QUEENS[k];
     return `<button class="sp" data-q="${k}" aria-pressed="${settings.queen === k}"><b><span class="sw" style="background:${q.c};color:${q.c}"></span>${q.n}</b></button>`; }).join('');
   $('qDesc').textContent = QUEENS[settings.queen].n+': '+QUEENS[settings.queen].d;
-  $('biomeList').innerHTML = BIOME_KEYS.map(k => { const b = BIOMES[k], src = ASSETS[b.tex || 'ground_summer'];
-    return `<button class="bio" data-bio="${k}" aria-pressed="${settings.biome === k}" title="${b.d}" style="background-image:url(${src});filter:${b.grade}"><span>${b.n}</span></button>`; }).join('');
+  $('biomeList').innerHTML = BIOME_KEYS.map(k => { const b = BIOMES[k], src = biomBild(k);
+    return `<button class="bio" data-bio="${k}" aria-pressed="${settings.biome === k}" title="${b.d}" style="background-image:url(${src})"><span>${b.n}</span></button>`; }).join('');
   const best = store.get('ameisenreich.best2.'+settings.diff+'.'+settings.size);
   $('best').textContent = best ? 'Schnellster Sieg mit diesen Regeln: '+fmtT(best) : '';
   const sv = store.get(SAVE_KEY);

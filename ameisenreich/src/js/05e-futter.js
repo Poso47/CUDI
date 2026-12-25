@@ -1,29 +1,13 @@
-// ---------- Futter draußen: Pilze, Ähren, Nüsse, Kräuter und Äpfel, eigene Zeichnung im Stil des Nests ----------
-const FU = {}, FUS = 120;
-function futterBild(k,st,v){   // st 0 voll, 1 angefressen, 2 Rest; einmal gezeichnet, danach nur kopiert
-  const id = k+st+v; if (FU[id]) return FU[id];
-  const cv2 = document.createElement('canvas'); cv2.width = cv2.height = FUS; const x = cv2.getContext('2d'), n = [5,3,1][st], L = '#2e1c10';
-  x.translate(FUS/2,FUS/2); x.lineJoin = x.lineCap = 'round'; x.lineWidth = 3; x.strokeStyle = L;
-  const el = (a,b,rx,ry,r,c) => { x.beginPath(); x.ellipse(a,b,rx,ry,r,0,6.283); x.fillStyle = c; x.fill(); x.stroke(); };
-  const licht = (a,b,rx,ry,r) => { x.beginPath(); x.ellipse(a,b,rx,ry,r,0,6.283); x.fillStyle = 'rgba(255,255,255,.38)'; x.fill(); };
-  const P = [[0,8,1],[-25,14,.72],[25,16,.76],[-13,-20,.66],[17,-18,.62]];
-  x.save(); x.fillStyle = 'rgba(0,0,0,.26)'; x.beginPath(); x.ellipse(3,24,st === 2 ? 22 : 42,13,0,0,6.283); x.fill(); x.restore();
-  const l = P.slice(0,n).sort((a,b) => a[1]-b[1]);
-  if (k === 'sugar') for (const [a,b,s] of l){   // Pilze
-    x.save(); x.translate(a,b); x.scale(s,s); x.lineWidth = 3/s;
-    x.beginPath(); x.moveTo(-7,-4); x.quadraticCurveTo(-6,10,-10,18); x.quadraticCurveTo(0,24,10,18); x.quadraticCurveTo(6,10,7,-4); x.closePath(); x.fillStyle = '#f3e3c3'; x.fill(); x.stroke();
-    x.beginPath(); x.moveTo(-23,-3); x.bezierCurveTo(-21,-31,21,-31,23,-3); x.quadraticCurveTo(0,6,-23,-3); x.fillStyle = ['#b5652f','#c98a3c','#9c4f33'][v%3]; x.fill(); x.stroke(); licht(-8,-17,7,3.5,-.5); x.restore();
-  } else if (k === 'crumb'){   // Haselnüsse
-    for (const [a,b,s] of l){ x.save(); x.translate(a,b); x.scale(s,s); x.lineWidth = 3/s; x.rotate((a+v)*.03); el(0,0,17,20,0,'#b9743a');
-      x.beginPath(); x.moveTo(-16,-5); x.quadraticCurveTo(-13,-21,0,-20); x.quadraticCurveTo(13,-21,16,-5); x.quadraticCurveTo(0,-11,-16,-5); x.fillStyle = '#e2c08a'; x.fill(); x.stroke(); licht(-6,4,3.5,7,.2); x.restore(); }
-  } else if (k === 'leaf'){   // Ähren mit Körnern
-    for (let i=0;i<n;i++){ x.save(); x.rotate((i-(n-1)/2)*.42+(v%3-1)*.1); x.beginPath(); x.moveTo(0,38); x.lineTo(0,-24); x.strokeStyle = '#7b8b34'; x.lineWidth = 4; x.stroke(); x.strokeStyle = L; x.lineWidth = 2.4;
-      for (let j=0;j<4;j++) for (const q of [-1,1]) el(q*6,4-j*11,5,8,q*.45,'#e8bd4c'); el(0,-38,5,8,0,'#f0cb62'); x.restore(); }
-  } else if (k === 'cake'){   // Apfel
-    const s = [1,.86,.66][st]; x.scale(s,s); x.beginPath(); x.moveTo(0,-20); x.bezierCurveTo(16,-36,44,-24,38,6); x.bezierCurveTo(34,34,14,40,0,33); x.bezierCurveTo(-14,40,-34,34,-38,6); x.bezierCurveTo(-44,-24,-16,-36,0,-20); x.fillStyle = v%2 ? '#d5402f' : '#a9c23f'; x.fill(); x.stroke(); licht(-19,-6,6,12,.4);
-    x.beginPath(); x.moveTo(0,-20); x.quadraticCurveTo(1,-32,7,-39); x.lineWidth = 5; x.stroke(); x.lineWidth = 3; el(17,-36,11,5.5,-.35,'#6fa03a');
-    if (st) for (const [a,b] of [[30,-6],[33,10],[22,20]]) { x.beginPath(); x.arc(a,b,11,0,6.283); x.fillStyle = '#f6e6b4'; x.fill(); }
-  }
-  return FU[id] = cv2;
-}
-function futter(f){ const k = Math.max(0,f.amount)/f.max, b = futterBild(f.kind, k > .6 ? 0 : k > .25 ? 1 : 2, f.seed%3), s = f.r*3.1; ctx.drawImage(b, f.x-s/2, f.y-s/2, s, s); }
+// ---------- Futter draußen: liegt im Gras, wird sichtbar weniger ----------
+const FU = {}, FUS = 200, FLAGE = [[0,14,1],[-50,2,.8],[50,6,.84],[-26,-26,.72],[30,-28,.68]], FFRUCHT = [['#d23a2c','255,196,70'],['#9ab83a','240,240,130'],['#e8913a','255,220,110'],['#7a3f8a','230,140,190']];
+const FART = {sugar:v => ['pilz',90,[['#b5652f','#f6dcae'],['#c98a3c','#fff0cc'],['#9c4f33','#f0cfa8']][v%3]], crumb:() => ['nuss',74,[]], berry:() => ['beere',76,[]], leaf:() => ['samen',88,[]]};
+function futterBild(k,st,v,W){   // st 0 voll, 1 angefressen, 2 Rest; einmal gezeichnet, danach nur kopiert
+  const id = k+st+v+W.g[0]; if (FU[id]) return FU[id]; const [c,x] = mkCv(FUS*2,FUS*2), R = mulberry32(v*7+k.length), L = []; x.scale(2,2); x.translate(FUS/2,FUS/2);
+  const leg = (i,a,b,w,um) => { x.fillStyle = 'rgba(14,14,6,.3)'; x.beginPath(); x.ellipse(a+w*.1,b+w*.2,w*.46,w*.18,0,0,6.283); x.fill(); x.save(); x.translate(a,b); if (um) x.scale(-1,1); x.drawImage(i,-w/2,-w/2,w,w*i.height/i.width); x.restore(); };
+  if (FART[k]){ const [n,w,a] = FART[k](v), i = kw(n,...a); for (const [p,q,s] of FLAGE.slice(0,[5,3,1][st])) L.push([q,p,w*s]); L.sort((a,b) => a[0]-b[0]).forEach(([q,p,s],j) => leg(i,p,q,s,(j+v)&1)); }
+  else if (k === 'cake' || k === 'fruit') leg(kw('apfel',...FFRUCHT[k === 'cake' ? v%2 : 2+v%2],st),0,0,128-st*14,v&1);
+  else if (k === 'aphid') leg(kw('laus',[10,6,2][st]),0,0,168,v&1);
+  else leg(kw('rest',['#5a4a8a','#3f7a5a','#8a4a2e'][v%3]),0,0,[150,126,100][st],v&1);
+  if (W.b[3] > .15) for (let i=0;i<9;i++){ const u = i/4-1; buschMal(x,W,i%6,u*56+(R()-.5)*8,46-u*u*20+R()*5,1.5+R()*.7); }
+  return FU[id] = c; }
+function futter(f){ const k = Math.max(0,f.amount)/f.max, W = weltVon(BIOMES[G.biome] ? G.biome : 'forest',G.bgKey < 0 ? 1 : G.bgKey), b = futterBild(f.kind,k > .6 ? 0 : k > .25 ? 1 : 2,f.seed%3,W), s = f.r*4; ctx.drawImage(b,f.x-s/2,f.y-s/2,s,s); }

@@ -65,15 +65,22 @@ function drawTrails(x0,y0,x1,y1){ // weiche, dezente Duftbahn (Gitter → Bild, 
   for (let y=0;y<h;y++){ let i = (gy0+y)*W+gx0, o = y*w*4;
     for (let x=0;x<w;x++,i++,o+=4){
       const f = F[i], hh = Hm[i];
-      if (f > .03 && f > hh*.4){ const a = Math.min(1, Math.sqrt(f)*1.1); d[o]=196; d[o+1]=128; d[o+2]=58; d[o+3]=a*120; any = true; }
-      else if (hh > .12){ d[o]=120; d[o+1]=150; d[o+2]=190; d[o+3]=Math.min(1,hh)*38; any = true; }
+      if (f > .03 && f > hh*.4){ const a = Math.min(1, Math.sqrt(f)*1.1); d[o]=170; d[o+1]=255; d[o+2]=196; d[o+3]=a*150; any = true; }
+      else if (hh > .12){ d[o]=255; d[o+1]=236; d[o+2]=176; d[o+3]=Math.min(1,hh)*46; any = true; }
       else d[o+3] = 0;
     } }
   if (!any) return;
+  for (const [st,n,m] of [[4,w,h],[w*4,h,w]]) for (let k=0;k<m;k++){ let o = st === 4 ? k*w*4+3 : k*4+3, v = 0, a = d[o]; for (let i=0;i<n;i++,o+=st){ const c = d[o], e = i < n-1 ? d[o+st] : c; if (!c && (v || e)){ const q = v ? o-st : o+st; d[o-3] = d[q-3]; d[o-2] = d[q-2]; d[o-1] = d[q-1]; } d[o] = (v+c*2+e)/4; v = c; } }   // Ränder weich
   TRC.getContext('2d').putImageData(TRD,0,0);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(TRC, gx0*CELL, gy0*CELL, w*CELL, h*CELL);
+  // Lichtpunkte treiben über der Futterspur
+  const S = duftLicht(), t = performance.now()/1000; let n = 0; ctx.globalCompositeOperation = 'lighter';
+  for (let y=0;y<h && n<70;y++) for (let x=0;x<w;x++){ const u = gx0+x, v = gy0+y, z = hash2(u,v,71); if (z > .11) continue; const f = F[v*W+u]; if (f < .08 || f < Hm[v*W+u]*.4) continue; const p = .5+.5*Math.sin(t*1.7+z*900), r = (4+z*46)*(.7+.5*p); ctx.globalAlpha = Math.min(1,Math.sqrt(f)*1.2)*(.25+.65*p); ctx.drawImage(S[z*999%3|0],(u+.5)*CELL+Math.sin(t*.8+z*300)*4-r,(v+.5)*CELL-3-p*5-r,r*2,r*2); if (++n > 70) break; }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
 }
+let DLI = null;
+const duftLicht = () => DLI || (DLI = ['150,255,214','226,255,160','255,232,150'].map(c => { const [k,x] = mkCv(48,48), g = x.createRadialGradient(24,24,0,24,24,24); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.2,`rgba(${c},.85)`); g.addColorStop(.5,`rgba(${c},.25)`); g.addColorStop(1,`rgba(${c},0)`); x.fillStyle = g; x.fillRect(0,0,48,48); return k; }));
 
 // ---------- ant sprites (einmal je Farbe, Kaste und Beinstellung gerendert) ----------
 const SPR = {}, SPR_K = 5, SPR_SZ = 22, ANT_VIS = 1.3;   // ANT_VIS: Ameisen größer zeichnen als ihr Sim-Radius   // 22 Welt-Einheiten, 5 px je Einheit
@@ -381,7 +388,6 @@ function render(){
   const inView = (x,y) => x>x0 && x<x1 && y>y0 && y<y1;
   const fogOn = !g.demo;
 
-  for (const c of g.colonies) if (c.isPlayer && c.alive && H7()) ctx.drawImage(hugUmfeld(c.qKey), c.x-200, c.y-200, 400, 400);   // Biom der Königin rund um den Hügel
   fxDraw(0);
   if (showPher) drawTrails(x0,y0,x1,y1);
   for (const c of g.colonies){
@@ -519,85 +525,7 @@ function drawWeather(S, tt){
 }
 
 const CARRY_SPR = {sugar:'f_sugar2', crumb:'croissant', berry:'f_berry2', leaf:'f_leaf1', aphid:'f_leaf0', cake:'cake', carcass:'f_carc0', fruit:'f_lychee'};
-const FRUITS = ['f_apple','f_kiwi','f_lime','f_lychee','f_pome','f_lemon','f_banana'];
-function foodSprite(f){
-  const k = Math.max(0, f.amount)/f.max, v = f.seed;
-  switch (f.kind){
-    case 'sugar': return [k > .6 ? 'f_sugar0' : k > .3 ? 'f_sugar1' : 'f_sugar2', 2.7, 1];
-    case 'crumb': return ['croissant', 2.6, .5];
-    case 'berry': return ['f_berry'+(v%3), 2.4, .6];
-    case 'leaf':  return ['f_leaf'+(v%3), 2.6, .55];
-    case 'aphid': return ['f_aphid'+(v%2), 4.4, 1];
-    case 'cake':  return [v%2 ? 'cake' : 'f_ccake', 2.3, .55];
-    case 'carcass': return ['f_carc'+(v%2), 2.5, .6];
-    case 'fruit': return [FRUITS[v%FRUITS.length], 2.2, .55];
-  }
-  return null;
-}
-function drawFood(f, tt){
-  if (f.kind === 'sugar' || f.kind === 'crumb' || f.kind === 'leaf' || f.kind === 'cake') return futter(f);
-  const F = FOOD[f.kind], sp = IMG.atlas && foodSprite(f);
-  if (sp && ATLAS[sp[0]]){
-    const k = Math.max(0, f.amount)/f.max, sc = sp[2] === 1 ? 1 : 1-sp[2]+sp[2]*Math.sqrt(k);
-    atl(ctx, sp[0], f.x, f.y, f.r*sp[1]*sc, (f.seed%628)/100, f.kind === 'aphid' ? .55+.45*k : null);
-    return;
-  }
-  if (f.kind === 'aphid'){
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(f.x-18,f.y+13); ctx.quadraticCurveTo(f.x+2,f.y-3,f.x+20,f.y+9); ctx.stroke();
-    ctx.strokeStyle = '#5a4630'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(f.x-20,f.y+10); ctx.quadraticCurveTo(f.x,f.y-6,f.x+18,f.y+6); ctx.stroke();
-    drawLeafShape(ctx, f.x-10, f.y-6, 8, -.9, '#5f8a2e', 1); drawLeafShape(ctx, f.x+12, f.y-2, 7, -2.4, '#6c9a33', 1);
-    const n = Math.ceil(f.amount/8);
-    for (let i=0;i<n;i++){
-      const t = (i+.5)/12, px = f.x-18+36*t, py = f.y+10-16*t + (i%2?3:-3) + Math.sin(f.seed+i)*2;
-      const gr = ctx.createRadialGradient(px-.8,py-.8,.2,px,py,2.8); gr.addColorStop(0,'#d8f59a'); gr.addColorStop(1,'#5f9a2a');
-      ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(px,py,2.6,1.8,.4,0,6.283); ctx.fill();
-    }
-    return;
-  }
-  if ((f.kind === 'crumb' || f.kind === 'cake') && IMG.atlas){
-    const k = .45+.55*Math.sqrt(Math.max(0,f.amount)/f.max);
-    atl(ctx, f.kind === 'cake' ? 'cake' : 'croissant', f.x, f.y, f.r*(f.kind === 'cake' ? 2.2 : 2.6)*k, f.seed);
-    return;
-  }
-  ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.beginPath(); ctx.ellipse(f.x+2.5,f.y+3.5,f.r*1.02,f.r*.8,0,0,6.283); ctx.fill();
-  if (f.kind === 'sugar'){
-    const n = Math.max(1, Math.ceil(f.amount/14));
-    for (let i=n-1;i>=0;i--){
-      const a = f.seed+i*2.4, d = (i ? Math.sqrt(i)*3.4 : 0);
-      const px = f.x+Math.cos(a)*d, py = f.y+Math.sin(a)*d, s = 2.7;
-      ctx.fillStyle = '#b9b0a0'; ctx.fillRect(px-s+.8,py-s+.8,s*2,s*2);
-      ctx.fillStyle = '#fbf8f1'; ctx.fillRect(px-s,py-s,s*2,s*2);
-      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(px-s,py-s,s*2,.8);
-      ctx.fillStyle = 'rgba(180,170,150,.5)'; ctx.fillRect(px+s-.8,py-s,.8,s*2);
-    }
-    const sp = .5+.5*Math.sin(tt*3+f.seed);
-    ctx.fillStyle = `rgba(255,255,255,${sp*.8})`; ctx.beginPath(); ctx.arc(f.x-2,f.y-3,.9,0,6.283); ctx.fill();
-    return;
-  }
-  if (f.kind === 'berry'){
-    const n = Math.max(1, Math.min(5, Math.ceil(f.amount/(F.amt/5))));
-    const br = f.r*.55;
-    for (let i=0;i<n;i++){
-      const a = f.seed+i*2.1, d = i ? br*.95 : 0, px = f.x+Math.cos(a)*d, py = f.y+Math.sin(a)*d;
-      const gr = ctx.createRadialGradient(px-br*.35,py-br*.4,br*.1,px,py,br);
-      gr.addColorStop(0,'#ff7a8c'); gr.addColorStop(.5,F.c); gr.addColorStop(1,'#5a0f22');
-      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(px,py,br,0,6.283); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.ellipse(px-br*.35,py-br*.4,br*.22,br*.13,-.6,0,6.283); ctx.fill();
-    }
-    ctx.strokeStyle = '#4c6b26'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(f.x,f.y-br*.6); ctx.lineTo(f.x+2,f.y-br*1.4); ctx.stroke();
-    return;
-  }
-  if (f.kind === 'leaf'){ drawLeafShape(ctx, f.x, f.y, f.r*1.25, f.seed, F.c, 1); return; }
-  // Brotkrümel und Sonstiges: porös mit Licht
-  const gr = ctx.createRadialGradient(f.x-f.r*.35,f.y-f.r*.4,f.r*.1,f.x,f.y,f.r*1.1);
-  gr.addColorStop(0,shade(F.c,.3)); gr.addColorStop(.6,F.c); gr.addColorStop(1,F.c2);
-  ctx.fillStyle = gr; ctx.beginPath();
-  for (let k=0;k<9;k++){ const a = k/9*6.283, rr = f.r*(.82+.2*Math.sin(f.seed*7+k*2.3)); k ? ctx.lineTo(f.x+Math.cos(a)*rr,f.y+Math.sin(a)*rr*.85) : ctx.moveTo(f.x+Math.cos(a)*rr,f.y+Math.sin(a)*rr*.85); }
-  ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(60,35,15,.35)';
-  for (let k=0;k<5;k++){ const a = f.seed*3+k*1.7, d = f.r*.45*((k*.37)%1+.2); ctx.beginPath(); ctx.arc(f.x+Math.cos(a)*d,f.y+Math.sin(a)*d*.8,f.r*.09,0,6.283); ctx.fill(); }
-}
+function drawFood(f){ futter(f); }
 
 function nestSprite(c){
   if (c.spr && c.sprAlive === c.alive) return c.spr;
@@ -638,8 +566,8 @@ function nestSprite(c){
 }
 function drawNest(c, tt){
   const r = 34;
-  ctx.drawImage(c.alive && H7() ? hugOben(c.qKey) : nestSprite(c), c.x-100, c.y-100, 200, 200);
-  if (!c.alive) return;
+  const hs = c.alive && H7() ? 114 : 100; ctx.drawImage(c.alive && H7() ? hugOben(c.qKey) : nestSprite(c), c.x-hs, c.y-hs, hs*2, hs*2);
+  if (!c.alive || (c.rev && c.hp >= c.maxHp)) return;   // im Revierspiel steht nichts dauernd am Hügel
   const pulse = .5+.5*Math.sin(tt*2+c.x);
   const rg = ctx.createRadialGradient(c.x,c.y,r+4,c.x,c.y,r+26); rg.addColorStop(0,'rgba(0,0,0,0)'); rg.addColorStop(.5,c.color); rg.addColorStop(1,'rgba(0,0,0,0)');
   ctx.globalAlpha = .18+.14*pulse; ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(c.x,c.y,r+26,0,6.283); ctx.fill(); ctx.globalAlpha = 1;
@@ -651,7 +579,7 @@ function drawNest(c, tt){
   const w = 56, frac = Math.max(0,c.hp/c.maxHp), by = c.y-r-22;
   ctx.fillStyle = 'rgba(10,6,3,.7)'; roundRect(c.x-w/2-2,by-1,w+4,7,3.5); ctx.fill();
   ctx.fillStyle = frac > .35 ? '#93c45d' : '#e0573f'; roundRect(c.x-w/2,by,Math.max(2,w*frac),5,2.5); ctx.fill();
-  if (cam.z > .7){
+  if (cam.z > .7 && !c.rev){
     ctx.font = PIX_ON() ? '700 13px "Fredoka", system-ui, sans-serif' : '800 12px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillText(c.name, c.x+1, c.y+r+27);
     ctx.fillStyle = c.color; ctx.fillText(c.name, c.x, c.y+r+26);
@@ -733,16 +661,14 @@ function drawBeetle(s){
   if (s.hp < s.maxHp){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-26,34,5,2.5); ctx.fill(); ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-25,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill(); }
 }
 // Sandtrichter als Höhenbild gerechnet: loser Rand, rutschende Stufen, Körner, Licht von oben links
-const PITB = []; function pitBild(k){
-  if (PITB[k]) return PITB[k]; const N = 240, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), I = x.createImageData(N,N), d = I.data, h = new Float32Array(N*N), E = N/3.2;
-  for (let j=0;j<N;j++) for (let i=0;i<N;i++){ const u = (i-N/2)/E, v = (j-N/2)/E, a = Math.atan2(v,u), q = fbm(Math.cos(a)*2+9+k*7,Math.sin(a)*2+9,k+3), r = Math.hypot(u,v)*(1.12-.24*q); let z;
-    if (r < 1){ z = -1.04+r*1.25+.028*Math.sin(r*24+q*9)+.05*fbm(Math.cos(a)*7+20,Math.sin(a)*7+r*1.5+20,k+5); } else z = .1+.16*Math.exp(-((r-1.08)**2)*55)-.1*Math.min(1,(r-1)*2.6); h[j*N+i] = z+(fbm(i/5,j/5,k+8)-.5)*.045+(hash2(i>>1,j>>1,k)-.5)*.02; }
-  for (let j=0;j<N;j++) for (let i=0;i<N;i++){ const o = (j*N+i)*4, u = (i-N/2)/E, v = (j-N/2)/E, r = Math.hypot(u,v), gx = h[j*N+Math.min(N-1,i+1)]-h[j*N+Math.max(0,i-1)], gy = h[Math.min(N-1,j+1)*N+i]-h[Math.max(0,j-1)*N+i], l = Math.max(.12,.72-(gx*.8+gy*1.05)*-13*.5)*(r < 1 ? .5+.5*Math.min(1,r*1.15) : 1), g = (hash2(i,j,k+2)-.5)*22;
-    d[o] = Math.min(255,222*l+g); d[o+1] = Math.min(255,182*l+g); d[o+2] = Math.min(255,122*l+g*.8); d[o+3] = 255*Math.max(0,Math.min(1,(1.52-r-(fbm(i/9,j/9,k+4)-.5)*.35)*3.2)); }
-  x.putImageData(I,0,0); return PITB[k] = c; }
+const PITB = {}; function pitBild(k){   // Trichter in der Erde des Gebiets: Wall aus Krümeln, Rillen bis zum Grund
+  const W = weltVon(BIOMES[G.biome] ? G.biome : 'forest',G.bgKey < 0 ? 1 : G.bgKey), id = k+W.e[0]; if (PITB[id]) return PITB[id]; const [c,x] = mkCv(320,320), Z = KW.zeug, R = mulberry32(k*17+5), [e0,e1] = W.e, hell = Z.mix(e1,'#ffe8bc',.32); x.translate(160,160); x.lineJoin = x.lineCap = 'round';
+  x.fillStyle = 'rgba(16,10,4,.28)'; x.beginPath(); x.ellipse(8,14,136,112,0,0,6.283); x.fill(); Z.kor(x,Z.rund(0,0,132,R,{n:13,q:.84,un:.05}),hell,[-132,-112,264,224],{lw:6,z:.5,ol:'#2e160a'});
+  for (let i=0;i<7;i++){ const q = 1-i*.135, P = Z.rund(0,i*2.2,100*q,R,{n:12,q:.8,un:.035}); x.fillStyle = Z.mix(e1,'#1c0c06',.1+i*.12); x.fill(P); x.strokeStyle = i ? 'rgba(20,8,2,.3)' : '#2e160a'; x.lineWidth = i ? 3 : 5; x.stroke(P); x.strokeStyle = 'rgba(255,228,180,.16)'; x.lineWidth = 3; x.beginPath(); x.ellipse(0,i*2.2,95*q,76*q,0,.4,2.7); x.stroke(); }
+  const L = []; for (let i=0;i<54;i++){ const t = R()*6.283, q = 104+R()*26; L.push([Math.cos(t)*q,Math.sin(t)*q*.83,5+R()*8]); } for (let i=0;i<16;i++){ const t = R()*6.283, q = 40+R()*50; L.push([Math.cos(t)*q,Math.sin(t)*q*.8,3+R()*4]); } L.sort((a,b) => a[1]-b[1]); for (const [a,b,r] of L) Z.klump(x,a,b,r,Z.mix(hell,e0,R()*.7),R,{lw:2.6,ol:'#2e160a',z:.8}); return PITB[id] = c; }
 function drawPit(s, tt){
   if (s.big){ ctx.save(); ctx.translate(s.x,s.y); ctx.scale(s.big,s.big); ctx.translate(-s.x,-s.y); drawPit({...s,big:0},tt); ctx.restore(); return; }
-  const R = PIT_R*1.15, x = s.x, y = s.y, b = pitBild((s.x*7+s.y*3|0)&3), w = R*3.2; ctx.drawImage(b,x-w/2,y-w/2,w,w);
+  const R = PIT_R*1.15, x = s.x, y = s.y, b = pitBild((s.x*7+s.y*3|0)&3), w = R*2.9; ctx.drawImage(b,x-w/2,y-w/2,w,w);
   const m = Math.sin(tt*3+s.x)*.25; ctx.lineCap = 'round';   // Kopf und schnappende Kiefer, halb im Sand
   ctx.fillStyle = '#2a1a0e'; ctx.beginPath(); ctx.ellipse(x,y+3,4.6,3.6,0,0,6.283); ctx.fill(); ctx.fillStyle = '#6a4526'; ctx.beginPath(); ctx.ellipse(x,y+2.4,3.6,2.5,0,0,6.283); ctx.fill();
   for (const [c,l] of [['#1c0f07',3],['#a86a34',1.5]]){ ctx.strokeStyle = c; ctx.lineWidth = l; for (const k of [-1,1]){ ctx.beginPath(); ctx.moveTo(x+k*2, y+1); ctx.quadraticCurveTo(x+k*(7+m*4), y-4, x+k*(2-m*3), y-10); ctx.stroke(); } }
