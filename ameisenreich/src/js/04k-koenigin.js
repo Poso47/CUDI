@@ -22,7 +22,7 @@ const qZahl = (k,st) => { const w = RQ[k].w, v = (w[0]+(w[1]-w[0])*(st-1)/4)*100
 const qNah = (c,i) => queenTiles(c).some(q => tdist(q,i) < 5);
 const qVoll = c => { if (c.qKey !== 'sun') return false; if (!(c.qvT > G.t)){ c.qvT = G.t+1; c.qv = c.food >= revStore(c)*.5; } return c.qv; };
 const qSicht = () => { const c = G.colonies[0]; return c ? 1-qKr(c,'shadow') : 1; };
-function qTempo(a){ const c = a.c; let m = 1; if (!a.inn && a.task === 'sammeln') m += qKr(c,'runner'); if (c.rev.inv.length && WEHR(a)) m += qKr(c,'scent'); if (c.qKey === 'sun') m += qKr(c,'sun',qVoll(c)); return m+qeTempo(a); }
+function qTempo(a){ const c = a.c; let m = 1; if (!a.inn && a.task === 'sammeln') m += qKr(c,'runner'); if (!a.inn && a.task === 'sammeln') m += duMehr(c,'f'); if (WEHR(a)) m += duMehr(c,'s'); if (c.rev.inv.length && WEHR(a)) m += qKr(c,'scent'); if (c.qKey === 'sun') m += qKr(c,'sun',qVoll(c)); return m+qeTempo(a); }
 function qSchutz(a,d){   // eine eigene Ameise wird gebissen
   const c = a.c; if (!c || !c.rev || d <= 0) return d; d = qeSchutz(a,d); if (!d) return 0;
   if (a.neu !== undefined){ if (G.t-a.neu < 60) d *= 1-qKr(c,'armor'); a.neu = undefined; }

@@ -187,7 +187,10 @@ function renderNest(c,L,S,tt){   // Hintergrund: Himmel, Erde bis zum Bildrand, 
   const E = erdeBild(); ctx.fillStyle = '#4a2a18'; ctx.fillRect(0,Math.max(0,oy),VW,VH);
   for (const s of [-1,1]) if (s < 0 ? ox > 0 : ox+W < VW){ ctx.save(); ctx.translate(s < 0 ? ox : ox+W*2,oy); ctx.scale(-1,1); if (s < 0) ctx.drawImage(E,0,0,W,H); else ctx.drawImage(E,0,0,W,H); ctx.restore(); }   // außerhalb des Grabbereichs: dieselbe Erde gespiegelt, abgedunkelt
   if (oy+H < VH){ ctx.save(); ctx.translate(0,oy+H*2); ctx.scale(1,-1); ctx.drawImage(E,ox,0,W,H); ctx.restore(); }
-  ctx.fillStyle = 'rgba(24,10,4,.42)'; if (ox > 0) ctx.fillRect(0,oy,ox,VH); if (ox+W < VW) ctx.fillRect(ox+W,oy,VW,VH); if (oy+H < VH) ctx.fillRect(ox,oy+H,W,VH);
+  const sch = (x0,y0,x1,y1,x,y,w,h) => { const q = ctx.createLinearGradient(x0,y0,x1,y1); q.addColorStop(0,'rgba(24,10,4,0)'); q.addColorStop(1,'rgba(24,10,4,.46)'); ctx.fillStyle = q; ctx.fillRect(x,y,w,h); }, wr = ox+W, br = Math.round(W*.3), bq = Math.round(bild.width*.3), oh = NO*NB+5;   // weicher Übergang, die Wiese läuft weiter
+  if (ox > 0) sch(ox,0,ox-ts*1.1,0,0,oy,ox,VH); if (wr < VW) sch(wr,0,wr+ts*1.1,0,wr,oy,VW-wr,VH); if (oy+H < VH) sch(0,oy+H,0,oy+H+ts*1.1,0,oy+H,VW,VH);
+  for (let k=0;ox-k*br > 0;k++){ ctx.save(); if (k%2){ ctx.drawImage(bild,0,0,bq,oh,ox-(k+1)*br,oy-NO*ts,br+1,oh*ts/NB); } else { ctx.translate(ox-k*br+1,0); ctx.scale(-1,1); ctx.drawImage(bild,0,0,bq,oh,0,oy-NO*ts,br+1,oh*ts/NB); } ctx.restore(); }
+  for (let k=0;wr+k*br < VW;k++){ ctx.save(); const X = bild.width-bq; if (k%2){ ctx.drawImage(bild,X,0,bq,oh,wr+k*br-1,oy-NO*ts,br+1,oh*ts/NB); } else { ctx.translate(wr+(k+1)*br,0); ctx.scale(-1,1); ctx.drawImage(bild,X,0,bq,oh,0,oy-NO*ts,br+1,oh*ts/NB); } ctx.restore(); }
   ctx.drawImage(bild,ox,oy-NO*ts,W,H+NO*ts); nestFunde(c,L);
 }
 function rasterZeigen(c,L,tt){   // Schaufel: Raster in der Erde, markierte Blöcke gelb. Hammer: Raster auf der freien Fläche

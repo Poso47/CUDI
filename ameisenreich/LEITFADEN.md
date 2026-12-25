@@ -91,7 +91,7 @@ Brutstätte: bei der Königin erweitern oder getrennt bauen. Aussehen: **Lehmwie
 - **Texte verschwinden von selbst ✔ (25.12.):** höchstens zwei Meldungen, keine doppelt, beim Ansichtswechsel weg. Jeder Schritt der Anleitung lässt sich schließen und springt weiter, wenn man schon weiter ist. Kein Feld verdeckt die Stelle, an der man baut.
 
 ### Steuerung
-Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einfach ✔. Form dafür ○: **Königinnenduft**, drei Dufttropfen auf Futter, Graben, Brut und Schutz verteilen. Finger halten ruft Hilfe an diese Stelle ○. Jede Art folgt nur Düften, die zu ihren Aufgaben passen.
+Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einfach ✔. Form dafür ○: **Königinnenduft**, drei Dufttropfen auf Futter, Graben, Brut und Schutz verteilen. Finger halten ruft Hilfe an diese Stelle ○. Jede Art folgt nur Düften, die zu ihren Aufgaben passen. **Im Spiel seit Fassung 21** (ab Level 5 der Geschichte ○, im Duell immer): Königin antippen, „Schwerpunkt“, einen der vier Düfte antippen. Ein Tropfen ist normal, jeder weitere +8 %, keiner −8 % (Schutz beginnt ohne Tropfen bei normal) ○. Arten mit „Beides“ teilen sich nach dem stärkeren Duft auf. Das Hilferufen mit dem Finger ist nicht gebaut ○. Regeln: `04eg-duft.js`, Test: `tools/duft-test.mjs`.
 
 ### Nestansicht ✔ (Vorlage: `vorlagen/nest_1.jpg` und `nest_2.jpg`, Skizze 1 und 3 kombiniert)
 - Querschnitt mit Tiefe: heller Himmel, dichtes Gras, Erdhügel als Eingang, darunter das ganze Nest in Erde.
@@ -434,7 +434,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 ## 8. Was zuletzt geändert wurde
 
 **Etappe 1 im Spiel (24.12.):** Nestansicht nach Vorlage, Graben mit Schaufel und Raster, Bauen auf freier Fläche, Reviere nur für 11 kämpfende Arten mit Platz nach Größe, 5 Stufen in der Runde (Chitin ab Level 4) und bei Karten, Brutstätte und Futterlager, sichtbares Tragen und Stapeln. Futter draußen: Pilze, Nüsse, Ähren, Obst, Beeren, besiegte Gegner, Honigtau von Blattläusen.
-**Nest im Spiel ✔** ("Das Nest passt so"). **Schwierigkeit ✔:** Das Spiel wird immer schwerer, bleibt aber immer schaffbar. Level 27 und 30 bleiben schwer.
+**Nest im Spiel ✔** ("Das Nest passt so"). **Schwierigkeit ✔:** Das Spiel wird immer schwerer, bleibt aber immer schaffbar. Level 27 und 30 bleiben schwer. Bot-Messung 25.12. mit vollem Deck, ohne gezähmte Tiere, Mutationen und Kreuzungen: Level 48, 49 und 50 je 1 Sieg aus 3 Versuchen, also schwer, aber schaffbar.
 **Bedienung (Auftrag):** Alles über klare Symbole wie bei der Schaufel, übersichtlich verteilt und einfach zu verstehen. Erst Skizzen, dann bauen. Skizzen vom 24.12. in `vorlagen/bedienung/`, **Aufteilung A ✔** (Knöpfe links und rechts bei den Daumen, Mitte frei). Eingebaut. Aussehen von Futter und Chitin: siehe unten, die goldene Masse hat den bunten Haufen ersetzt. Futter bleibt eine einzige Ressource. **Symbole ✔:** aus den 5 Motiven je Symbol wählt Claude das jeweils klarste und baut es ein. Nicht als Tropfen zeichnen, der gehört zu Nektar.
 
 **Bedienung, eingebaut am 24.12.:** Kopfleiste mit Symbolen (Futter, Chitin, Volk, Königin, nächster Angriff, Pause, Tempo, Menü). Unten links Ansicht wechseln, unten rechts nur die gerade nötigen Werkzeuge. Antippen von Königin, Revier, Lager oder Brutstätte öffnet unten ein Feld mit Symbolen, das Nest bleibt sichtbar und das Spiel läuft weiter ✔ (bestätigt). Texte stehen nur hinter „Info“. Symbole kommen aus `tools/symbole-bauen.mjs`, Test: `tools/bedien-test.mjs`. Futterfarben: `KLUMP` in `06b-nestbild.js`.
@@ -453,7 +453,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 
 **Schatzkammer, im Spiel seit 25.12. ✔:** Schaufenster, Edelwaben, Wunschkarten, Nektar und Öffnen in drei Schritten nach `vorlagen/laden`. Alles für Euro steht als „Noch nicht kaufbar“ da, es gibt kein Bezahlsystem.
 
-**Noch nicht im Spiel:** fünf weitere Modi, Schwerpunkt des Volks, Bienen, Spinnen.
+**Noch nicht im Spiel:** fünf weitere Modi, Bienen, Spinnen.
 | Wann | Entscheidung | Gilt seitdem |
 |---|---|---|
 | 23.12. | Skizze 1 und 3 fürs Nest | `vorlagen/nest_1.jpg`, `nest_2.jpg` |
