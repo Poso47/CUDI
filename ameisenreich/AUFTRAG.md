@@ -329,4 +329,8 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 ## 26.12.: Skizzen Spielstart und Erfolge
 - [x] Spielstart als Bildfolge in echter Spielgrafik (`tools/entwurf-start/start.mjs`)
 - [x] Zwölf neue Erfolge als Trophäen (`tools/entwurf-start/erfolge.js`)
-- [ ] Ja des Nutzers, dann zweiter Durchgang „Nicht nach KI“, dann bauen
+- [x] Ja des Nutzers zu Start und Erfolgen (26.12.)
+- [x] Bildfolge Film: Schlacht, Flucht, letzte Larve, sie frisst die Mutter, Kokon, junge Königin (`tools/entwurf-start/ende.mjs`)
+- [ ] Erfolge einbauen (Nektar nur für die vier schwersten)
+- [ ] Spielstart mit Königin allein einbauen
+- [ ] Film nach dem Ja umbauen

@@ -342,6 +342,10 @@ def splitter():   # Bruchstück des Bernsteinherzens mit Einschluss. farbe=0 Rie
         n.fertig('seide')
 exec(open(__file__.replace('modelle.py','welt.py')).read())
 exec(open(__file__.replace('modelle.py','koenigin.py')).read()) if N.startswith('k_') or N=='larve' else globals()[N]()
+if LIEGT:   # Körper sinkt auf den Boden, Kopf neigt sich
+    e=bpy.data.objects.new('sinkt',None); sc.collection.objects.link(e)
+    for b in [b for b in sc.objects if b.parent is None and b is not e and b.type=='MESH' and b.name.split('.')[0] not in('boden','schatten')]: b.parent=e
+    e.matrix_world=Matrix.Translation((0,0,-LIEGT))
 if SN and N in('tanne','stumpf','stein'): schneedecke()
 if 'rand' in o:
     for b_ in list(sc.objects):

@@ -45,13 +45,32 @@ def hornkrone(kn,dk,sp,kurz=1):   # kurz<1: abgebrochene Stümpfe
     horn(kn,[(1.18,0,1.76),(1.2,0,1.76+.34*kurz),(1.12,0,1.76+.69*kurz),(1.08,0,1.76+1.09*kurz)],.115,dk,sp if kurz==1 else hx('#7a2a14'),1)
 def k_hornkrone():
     dk,sp=hx('#1c0a08'),hx('#e8661a'); kn=Netz(stoff('horn',.32,.1,.5,bump=.35,bs=24,fleck=.2)); hornkrone(kn,dk,sp); kn.fertig('hoerner'); pz=risse(chitin('panzer',rau=.5,coat=.12),'#ff8a1e',2.6,.034,7,1); faerben(form('reif',[((.93+C(i/14*TAU)*.24,S(i/14*TAU)*.36,1.66-.1*(C(i/14*TAU)<0)),(.13,.13,.12),hx('#5a1410')) for i in range(14)],pz,.024,4),lambda p,n:hx('#5a1410')); stein3((1.24,0,1.7),.09,'#ff9a1e',(1,0,.2))
+# Zustand der sterbenden Königin (Film): wund=1 (Fühler und zwei Beine verloren), liegt=1, glut=0..1 (Leben in den Rissen), frass=0..1 (Hinterleib angefressen, innen hohl)
+WUND=o.get('wund','0')=='1'; LIEGT=.46 if o.get('liegt','0')=='1' else 0; GL=float(o.get('glut',1)); FRASS=float(o.get('frass',0))
+def anfressen(namen,A,L,k):   # Löcher mit ausgerissenem Rand
+    import bmesh
+    LO=[((-.55,-.62,.5),.5),((-1.0,-.35,.42),.46),((-.2,-.55,.62),.36),((-1.35,-.1,.2),.42),((-.75,.1,.75),.4)]
+    for n in namen:
+        for b in [b for b in sc.objects if b.name.startswith(n)]:
+            bm=bmesh.new(); bm.from_mesh(b.data); weg=[]
+            for v in bm.verts:
+                p=v.co-V(A)
+                for j,(c,rad) in enumerate(LO):
+                    d=(p-V(c)).length; w=math.atan2(p.z-c[2],p.x-c[0]); g=rad*k*(1+.16*S(w*5+j)+.1*S(w*11+j*2))
+                    if d<g: weg.append(v); break
+            bmesh.ops.delete(bm,geom=weg,context='VERTS')
+            for _ in range(6): bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if v.is_boundary],factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+            bm.to_mesh(b.data); bm.free()
+def k_beinteil():   # abgerissenes Bein und Fühler
+    be=Netz(risse(chitin('beinpanzer',rau=.45),'#ff8a1e',2.6,.024,5,.8)); bein(be,(-.7,0,.5),(.1,0,1.0),(1.0,0,.4),.13,hx('#5a1410'),1,0,[]); be.kugel((-.74,0,.5),.12,hx('#c8421a')); be.fertig('beine')
 def k_karmina():
-    global LID; LID=hx('#1c0a08'); stein,tief,glut=hx('#5a1410'),hx('#120506'),'#ff8a1e'; pz=risse(chitin('panzer',rau=.5,bump=.6,coat=.12),glut,2.6,.034,7,1); fein=risse(chitin('panzer2',rau=.5,coat=.12),glut,3.6,.026,6,1)
+    global LID; LID=hx('#1c0a08'); stein,tief,glut=mi(hx('#3a2420'),hx('#5a1410'),GL),hx('#120506'),'#ff8a1e' if GL>.1 else '#1c0c08'; pz=risse(chitin('panzer',rau=.5,bump=.6,coat=.12),glut,2.6,.034,7*GL,1); fein=risse(chitin('panzer2',rau=.5,coat=.12),glut,3.6,.026,6*GL,1)
     farbe=lambda p,n:mi(mi(stein,hx('#7a2414'),max(0,n.z)*.45),tief,max(0,-n.z)*.6)
-    hinterleib(pz,(-.6,0,1.12),1.95,.76,.72,-.08,lambda t,k,q,j:mi(mi(stein,tief,.2+.5*max(0,-C(q))),hx('#ffa03a'),max(0,(k-.9)/.1)*.5),hx('#ff9a2a'),5)
+    hinterleib(pz,(-.6,0,1.12),1.95,.76,.72,-.08,lambda t,k,q,j:mi(mi(stein,tief,.2+.5*max(0,-C(q))),hx('#ffa03a'),max(0,(k-.9)/.1)*.5*GL),hx('#ff9a2a') if not FRASS else hx('#7a3a24'),5)
+    if FRASS: anfressen(('hinten','haut'),(-.6,0,1.12),1.95,FRASS)
     faerben(form('brust',[((.3,0,1.24),(.5,.42,.42),stein),((-.05,0,1.14),(.36,.32,.3),stein),((-.3,0,1.08),(.22,.2,.2),stein),((.6,0,1.26),(.22,.24,.24),stein),((.16,0,1.48),(.3,.3,.2),stein)],pz,.024,5),farbe); faerben(form('stiel',[((-.48,0,1.06),(.12,.14,.13),stein),((-.56,0,1.26),(.08,.16,.2),stein)],fein,.02,4),farbe)
     faerben(form('kopf',[((1.02,0,1.46),(.42,.44,.38),stein),((.88,.18,1.58),(.28,.26,.27),stein),((.88,-.18,1.58),(.28,.26,.27),stein),((1.3,0,1.34),(.24,.34,.23),stein),((1.1,.2,1.72),(.2,.14,.08),stein),((1.1,-.2,1.72),(.2,.14,.08),stein)],fein,.022,6),farbe)
-    for e in(-1,1): auge3((1.13,e*.36,1.52),.175,'#ffb01e',(.5,e,.05))
+    for e in(-1,1): auge3((1.13,e*.36,1.52),.175,'#ffb01e' if GL>.1 else '#5a4a40',(.5,e,.05))
     kn=Netz(stoff('horn',.32,.1,.5,bump=.35,bs=24,fleck=.2)); dk,sp=hx('#1c0a08'),hx('#e8661a')
     for e in(-1,1):   # Kiefer: groß, gezackt, offen
         P=[(1.24,e*.3,1.2),(1.38,e*.6,1.0),(1.58,e*.66,.78),(1.74,e*.44,.6),(1.78,e*.14,.52)]; horn(kn,P,.115,dk,sp,.5)
@@ -60,10 +79,14 @@ def k_karmina():
         for j in range(4): horn(kn,[(.42-.2*j,e*(.3-.02*j),1.5-.05*j),(.32-.2*j,e*(.46-.02*j),1.7-.05*j),(.2-.2*j,e*(.5-.03*j),1.88-.09*j)],.075-.008*j,dk,sp,1)
     hornkrone(kn,dk,sp,1 if KR else .2); kn.fertig('hoerner'); KR and stein3((1.36,0,1.68),.075,'#ff9a1e',(1,0,.55))
     f=Netz(fein)
-    for e in(-1,1): fuehler(f,(1.28,e*.16,1.62),(1.62,e*.4,2.0),(2.2,e*.55,1.72),.042,tief,'#ffa040')
+    for e in(-1,1):
+        if WUND and e<0: f.rohr([V((1.28,e*.16,1.62)),V((1.38,e*.24,1.76)),V((1.45,e*.3,1.83))],[.042,.045,.02],tief,12); continue
+        fuehler(f,(1.28,e*.16,1.62),*(((1.66,e*.4,1.6),(2.1,e*.5,1.02)) if LIEGT else ((1.62,e*.4,2.0),(2.2,e*.55,1.72))),.042,tief,'#ffa040' if GL>.1 else None)
     f.fertig('fuehler'); be=Netz(risse(chitin('beinpanzer',rau=.45),glut,2.6,.024,5,.8)); hr=[]; do=Netz(kn.m)
     for i,(h,g,ft) in enumerate([((.5,.22,1.05),(.9,.7,1.5),(1.3,1.0,.03)),((.16,.26,1.0),(.16,.95,1.5),(.22,1.3,.03)),((-.16,.22,1.0),(-.72,.72,1.25),(-1.15,1.2,.03))]):
         for e in(-1,1):
+            if WUND and (i,e) in((1,-1),(0,1)): be.kugel((h[0],e*h[1],h[2]),.13,hx('#a83a1a')); be.rohr([V((h[0],e*h[1],h[2])),V((h[0]+.05,e*(h[1]+.16),h[2]+.1)),V((h[0]+.08,e*(h[1]+.27),h[2]+.12))],[.13,.12,.05],stein,14); continue
+            if LIEGT: g=(g[0]+(.25,0,-.3)[i],g[1]*1.2,1.02); ft=(ft[0]+(.55,.2,-.5)[i],ft[1]*1.5,LIEGT+.05)
             bein(be,(h[0],e*h[1],h[2]),(g[0],e*g[1]*.8,g[2]),(ft[0],e*ft[1]*.7,ft[2]),.115,stein,e,i,hr)
     for a in hr[::3]: p=a[0]; horn(do,[p,p+V(a[1]).normalized()*.06,p+V(a[1]).normalized()*.13],.02,dk,sp)
     be.fertig('beine'); do.fertig('dornen')
