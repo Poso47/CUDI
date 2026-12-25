@@ -219,10 +219,11 @@ function drawAntBody(x, type, f, col){
 const FX_MAX = 700;
 function fxPush(p){ const g = G; if (!g || g.demo && g.fx.length > 250) return; if (g.fx.length >= FX_MAX) g.fx.shift(); g.fx.push(p); }
 function fxHit(x,y,col){ for (let i=0;i<3;i++){ const a = Math.random()*6.283, v = 30+Math.random()*40; fxPush({k:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,l:.22,c:col}); } }
-function fxDeath(x,y,col,sp,type){
+function fxDeath(x,y,col,sp,type,an){
   for (let i=0;i<5;i++){ const a = Math.random()*6.283, v = 10+Math.random()*25; fxPush({k:'bit',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,l:.6,c:col}); }
-  fxPush({k:'corpse',x,y,a:Math.random()*6.283,t:0,l:14,c:col,sp:sp||'rufa',ty:type||'worker'});
+  fxPush({k:'corpse',x,y,a:an ?? Math.random()*6.283,t:0,l:14,c:col,sp:sp||'rufa',ty:type||'worker'});
 }
+function fxKadaver(b,len){ fxPush({k:'corpse',x:b.x,y:b.y,a:b.a || 0,t:0,l:9,bug:b.z ? '' : b.k || (b.kind === 'beetle' ? '' : 'spider'),z:b.z ? b.z.sp : b.kind === 'beetle' ? 'k1' : '',T:b.T,len}); }   // besiegte Gegner kippen um
 function fxRing(x,y,col){ fxPush({k:'ring',x,y,t:0,l:.8,c:col}); }
 function fxDust(x,y,n,r){ for (let i=0;i<n;i++){ const a = Math.random()*6.283, d = Math.random()*r; fxPush({k:'dust',x:x+Math.cos(a)*d,y:y+Math.sin(a)*d,vx:Math.cos(a)*(20+Math.random()*60),vy:Math.sin(a)*(20+Math.random()*60),t:0,l:1+Math.random()*.8,s:6+Math.random()*12}); } }
 function fxText(x,y,txt,col){ fxPush({k:'text',x,y,t:0,l:1.6,txt,c:col}); }
@@ -243,6 +244,8 @@ function fxDraw(layer){
     if (layer === 0){
       if (p.k !== 'corpse') continue;
       ctx.globalAlpha = Math.min(1,(1-u)*3)*.9;
+      if (p.bug || p.z){ if (p.bug) twFeind(p.bug,p.T,'tot',p.t/.9,p.x,p.y,p.a,p.len); else if (twAn(p.z)) twZeig(p.z,1,'tot',p.t/.9,p.x,p.y,p.a,p.len); continue; }
+      const C0 = g.colonies.find(c => c.rev); if (C0 && twAn(p.sp) && twZeig(p.sp,stOf(C0,p.sp),'tot',p.t/.9,p.x,p.y,p.a,26*ANT_VIS*(istBild(p.sp) && !(isG(p.sp) && !isZ(p.sp) && !isK(p.sp)) ? zuGr(p.sp) : SPECIES[p.sp].sz*(TYPE_SZ[p.ty] || 1))*ART_K)) continue;
       const set = antSprites(p.c, p.sp);
       if (set.photo){ // derselbe 3D-Körper, abgedunkelt und auf dem Rücken
         const fr = set[p.ty] ? set[p.ty][0] : set.worker[0]; if (!fr.dead){ const d = document.createElement('canvas'); d.width = fr.width; d.height = fr.height; const x = d.getContext('2d');
@@ -406,7 +409,7 @@ function render(){
     for (const a of vis){ const s = TYPE_SZ[a.type]*ANT_VIS; ctx.moveTo(a.x+1.4+5*s, a.y+1.8); ctx.ellipse(a.x+1.4, a.y+1.8, 5*s, 2.1*s, a.a, 0, 6.283); }
     ctx.fill();
     for (const a of vis){
-      const art = a.sp && a.c.rev ? artSet(a.sp,stOf(a.c,a.sp)) : null; if (art){ const fr = artPic(art,(a.ph*1.3|0)%4), k = 26*ANT_VIS*(istBild(a.sp) && !(isG(a.sp) && !isZ(a.sp) && !isK(a.sp)) ? zuGr(a.sp) : SPECIES[a.sp].sz*TYPE_SZ[a.type])*ART_K/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a); ctx.setTransform(DPR*z*ca*k,DPR*z*sa*k,-DPR*z*sa*k,DPR*z*ca*k,((a.x-cam.x)*z+shx)*DPR,((a.y-cam.y)*z+shy)*DPR); ctx.drawImage(fr,-fr.width/2,-fr.height/2); continue; }
+      if (a.sp && a.c.rev && twAn(a.sp)){ const w = 26*ANT_VIS*(istBild(a.sp) && !(isG(a.sp) && !isZ(a.sp) && !isK(a.sp)) ? zuGr(a.sp) : SPECIES[a.sp].sz*TYPE_SZ[a.type])*ART_K, [k,p] = twAkt(a,twGeht(a,a.x,a.y,w,isZ(a.sp) || isK(a.sp) ? 'tier' : 'ameise'),a.pfl > 0,a.carry || a.trag || a.bote); ctx.setTransform(DPR*z,0,0,DPR*z,(-cam.x*z+shx)*DPR,(-cam.y*z+shy)*DPR); if (twZeig(a.sp,stOf(a.c,a.sp),k,p,a.x,a.y,a.a,w)) continue; }
       const set = antSprites(a.sp ? spCol(a) : a.c.color, a.sp || a.c.spKey), frs = set[a.type], fr = frs[(a.ph*(set.photo ? 2 : 1.3)|0) % frs.length];
       const ws = set.photo ? 26*ANT_VIS*(a.sp ? SPECIES[a.sp].sz : a.c.sp.sz || 1)*TYPE_SZ[a.type] : SPR_SZ*ANT_VIS;
       const k = ws/fr.width, ca = Math.cos(a.a), sa = Math.sin(a.a);
@@ -708,10 +711,11 @@ function spiderSprites(){
   return SPIDER;
 }
 function drawSpider(s){
-  const sp = spiderSprites();
-  if (!sp.photo){ ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(s.x+5,s.y+7,26,19,s.a,0,6.283); ctx.fill(); }
-  const fr = sp[((s.ph*1.6)|0)&7], k = 80/fr.width*(sp.photo ? 1.3 : 1.15);
-  ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.a); ctx.scale(k,k); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore();
+  const [ak,ap] = s.akt || twAkt(s,twGeht(s,s.x,s.y,122,'wolf')), sp = IMG.wolf_lauf ? null : spiderSprites();
+  if (!sp){ oval(ctx,s.x+3,s.y+5,30,20,s.a,'rgba(0,0,0,.24)'); twStreif('wolf',ak,ap,s.x,s.y,s.a,122); }
+  else if (!sp.photo){ ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(s.x+5,s.y+7,26,19,s.a,0,6.283); ctx.fill(); }
+  if (sp){ const fr = sp[((s.ph*1.6)|0)&7], k = 80/fr.width*(sp.photo ? 1.3 : 1.15);
+  ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.a); ctx.scale(k,k); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); }
   if (s.hp < s.maxHp){
     ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-30,34,5,2.5); ctx.fill();
     ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-29,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill();
@@ -722,7 +726,8 @@ let BEETLE = null;
 function drawBeetle(s){
   if (!BEETLE && IMG.beetle_walk){ const im = IMG.beetle_walk, fs = im.height; BEETLE = [];
     for (let f=0; f<8; f++){ const c = document.createElement('canvas'); c.width = c.height = fs; const x = c.getContext('2d'); x.translate(fs/2,fs/2); x.rotate(Math.PI/2); x.drawImage(im, f*fs, 0, fs, fs, -fs/2, -fs/2, fs, fs); BEETLE.push(toonFrame(c, 64)); } }
-  if (BEETLE){ const fr = BEETLE[((s.ph*1.6)|0)&7], k = 64/fr.width; ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.a); ctx.scale(k,k); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); }
+  const [ak,ap] = twAkt(s,twGeht(s,s.x,s.y,68,'tier')); if (twAn('k1') && twZeig('k1',2,ak,ap,s.x,s.y,s.a,68)){}
+  else if (BEETLE){ const fr = BEETLE[((s.ph*1.6)|0)&7], k = 64/fr.width; ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.a); ctx.scale(k,k); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); }
   else { ctx.fillStyle = '#241c33'; ctx.beginPath(); ctx.ellipse(s.x,s.y,16,10,s.a,0,6.283); ctx.fill(); }
   if (s.hp < s.maxHp){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-26,34,5,2.5); ctx.fill(); ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-25,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill(); }
 }

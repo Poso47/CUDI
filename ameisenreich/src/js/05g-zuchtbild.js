@@ -45,7 +45,7 @@ function zuMutBild(src,m,st){   // 16 Mutationen auf jedem Körper, mit der Stuf
 const ZUB = {};
 function zuBild(g,st,f = 0){   // fertiges Bild einer eigenen Art in Stufe 1 bis 5. f = Laufbild (nur Ameisen)
   const k = zuId(g)+'.'+st+'.'+f; if (ZUB[k]) return ZUB[k]; const n = Object.keys(ZUB); if (n.length > 60) for (const q of n.slice(0,20)) delete ZUB[q];
-  const L = biom(); let c = g.b ? L.CH.chim(zuOpt(L,g,st),ZB_N) : SPECIES[g.a].zahm ? L.F5.TIER[g.a][st-1]() : L.F5.tier(g.a,st-1,f);
+  const L = biom(), neu = tierBild('',st,ZB_N,g); if (neu) return ZUB[k] = neu; let c = g.b ? L.CH.chim(zuOpt(L,g,st),ZB_N) : SPECIES[g.a].zahm ? L.F5.TIER[g.a][st-1]() : L.F5.tier(g.a,st-1,f);
   if (g.f >= 0) c = zbHaut(c,zbVoll(ZTON[g.f]),g.b ? .2 : .34); if (g.m >= 0) c = zuMutBild(c,g.m,st); return ZUB[k] = c; }
 const zuFrames = g => g.b || SPECIES[g.a].zahm ? 1 : 4, istBild = sp => isZ(sp) || isG(sp);
 const zuGr = sp => NATUR[sp].gr ? zGr(sp) : 1.05;

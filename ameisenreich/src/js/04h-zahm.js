@@ -155,7 +155,7 @@ function zUnpack(d){ if (!d || !d.Z) return; G.zz = {...zFrisch(), ...d.Z}; if (
 
 // ---------- Zeichnen draußen ----------
 const ZB = {};
-function zBild(sp,st,f){ if (isG(sp)) return zuBild(SPECIES[sp].zu,st,f); const k = sp+st; if (!ZB[k]){ const L = biom(); let b = null; try { b = L.F5.TIER[sp][st-1](); } catch(e){ const i = insSprite(ZFAM[SPECIES[sp].zahm].ins,0,0); b = i; } ZB[k] = b; } return ZB[k]; }
+function zBild(sp,st,f){ if (isG(sp)) return zuBild(SPECIES[sp].zu,st,f); const k = sp+st; if (!ZB[k]){ const L = biom(); let b = tierBild(sp,st); if (!b) try { b = L.F5.TIER[sp][st-1](); } catch(e){ const i = insSprite(ZFAM[SPECIES[sp].zahm].ins,0,0); b = i; } ZB[k] = b; } return ZB[k]; }
 function zHerz(x,y,s,v){ ctx.beginPath(); ctx.moveTo(x,y+s*.9); ctx.bezierCurveTo(x-s*1.5,y-s*.1,x-s*.8,y-s*1.1,x,y-s*.35); ctx.bezierCurveTo(x+s*.8,y-s*1.1,x+s*1.5,y-s*.1,x,y+s*.9); ctx.fillStyle = v ? '#ff5a8a' : 'rgba(30,16,10,.75)'; ctx.fill(); ctx.lineWidth = s*.24; ctx.strokeStyle = v ? '#5a1030' : '#ffd0de'; ctx.stroke(); }
 function duftBlume(x,a,b,r){ x.lineWidth = Math.max(.6,r*.18); for (let i=0;i<5;i++){ const t = i*1.2566-1.57; oval(x,a+Math.cos(t)*r*.6,b+Math.sin(t)*r*.6,r*.5,r*.36,t,'#ff86c8','#6a1748'); } oval(x,a,b,r*.36,r*.36,0,'#ffe36a','#6a1748'); }
 function zLarve(ctx,x,y,s,k,w = 0){   // Seltenheit sichtbar: glatt, haarig, Stacheln, goldene Flammen
@@ -169,7 +169,7 @@ function zLarve(ctx,x,y,s,k,w = 0){   // Seltenheit sichtbar: glatt, haarig, Sta
   const [a,b,r] = P[N-1]; ctx.fillStyle = '#a8602c'; ctx.strokeStyle = ra; ctx.lineWidth = s*.06; ctx.beginPath(); ctx.arc(a+r*.72,b+r*.05,r*.62,0,7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(a+r*.88,b-r*.08,r*.24,0,7); ctx.fill(); ctx.fillStyle = '#1c0f08'; ctx.beginPath(); ctx.arc(a+r*.94,b-r*.06,r*.13,0,7); ctx.fill(); ctx.restore();
 }
 const ZS = {};
-function zSchatten(sp){ if (ZS[sp]) return ZS[sp]; let q = null; const s = istBild(sp) ? zBild(sp,1) : (() => { const L = biom(); try { return L.F5.tier(sp,0,0); } catch(e){ return null; } })(); const [c,x] = mkCv(120,120); if (s){ x.drawImage(s,0,0,120,120); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#5a2c12'; x.fillRect(0,0,120,120); } return ZS[sp] = c; }
+function zSchatten(sp){ if (ZS[sp]) return ZS[sp]; let q = null; const s = tierBild(sp,1,240) || (() => { const L = biom(); try { return L.F5.tier(sp,0,0); } catch(e){ return null; } })(); const [c,x] = mkCv(120,120); if (s){ x.drawImage(s,0,0,120,120); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#5a2c12'; x.fillRect(0,0,120,120); } return ZS[sp] = c; }
 function zPuppe(x,X,Y,s,l){   // im Kokon ist nur der Schatten zu sehen
   oval(x,X,Y,s*1.7,s*1.2,0,'rgba(255,220,130,.3)'); x.lineWidth = Math.max(1,s*.12); oval(x,X,Y,s*1.35,s*.86,-.06,'#e9c98e','#3d1a0e'); x.globalAlpha = .5; x.drawImage(zSchatten(l.sp),X-s*.85,Y-s*.85,s*1.7,s*1.7); x.globalAlpha = 1; }
 function zNest(c,L){   // Larven liegen in der Brutstätte, ohne Brutstätte bei der Königin
@@ -177,7 +177,7 @@ function zNest(c,L){   // Larven liegen in der Brutstätte, ohne Brutstätte bei
   cards.lar.forEach((v,k) => { const a = tileC(L,l[Math.min(k,l.length-1)]), n = LT.futter[v.r], x = a.x+(l.length < 3 ? (k-1)*ts*.35 : 0), y = a.y+ts*.2; if (v.f >= n) zPuppe(ctx,x,y,ts*.27,v); else { zLarve(ctx,x,y,ts*.26,v.r); bar(x,y-ts*.52,ts*.6,v.f/n,'#8fd36a'); } });
 }
 function zZeichnen(b,tt){
-  const z = b.z, im = zBild(z.sp,1), w = 26*ANT_VIS*1.35*zGr(z.sp), wob = b.idle ? 0 : Math.sin(b.ph*2)*.05; ctx.save(); ctx.translate(b.x,b.y); oval(ctx,0,w*.1,w*.34,w*.2,0,'rgba(0,0,0,.25)'); ctx.rotate(b.a+wob); const s = z.ph === 2 ? 1+Math.sin(tt*2)*.015 : 1; ctx.scale(s,1); ctx.drawImage(im,-w/2,-w*im.height/im.width/2,w,w*im.height/im.width); ctx.restore();
+  const z = b.z, w = 26*ANT_VIS*1.35*zGr(z.sp), [ak,ap] = twAkt(b,twGeht(b,b.x,b.y,w,'tier')); ctx.save(); ctx.translate(b.x,b.y); oval(ctx,0,w*.1,w*.34,w*.2,0,'rgba(0,0,0,.25)'); if (!(twAn(z.sp) && twZeig(z.sp,1,ak,ap,0,0,b.a,w))){ const im = zBild(z.sp,1); ctx.rotate(b.a); ctx.drawImage(im,-w/2,-w/2,w,w); } ctx.restore();
 }
 function zOben(tt){
   if (!zAn()) return; const Z = zz(), c = G.colonies[0], w = zWild();

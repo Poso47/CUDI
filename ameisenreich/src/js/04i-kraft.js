@@ -163,7 +163,7 @@ function kTier(a,x,y,an,len,oben){   // Zeichen am Tier selbst
   if (a.vst || ur(a.sp) === 'm2' && a.inn && kUns(a)){ ctx.save(); ctx.translate(x,y); ctx.rotate(an+.4); ctx.beginPath(); ctx.moveTo(-len*.6,0); ctx.quadraticCurveTo(0,-len*.5,len*.6,0); ctx.quadraticCurveTo(0,len*.5,-len*.6,0); ctx.fillStyle = ur(a.sp) === 'm2' ? 'rgba(150,100,55,.85)' : '#7aa83a'; ctx.strokeStyle = '#3d1a0e'; ctx.lineWidth = Math.max(1,len*.05); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-len*.5,0); ctx.lineTo(len*.5,0); ctx.stroke(); ctx.restore(); }
   if (ur(a.sp) === 'h3' && !a.inn && kk(a.c).schwarm) oval(ctx,x,y,len*.6,len*.45,0,'rgba(255,214,60,.35)');
   if (a.wut > g.t) oval(ctx,x,y,len*.6,len*.5,0,'rgba(255,90,120,.3)');
-  if (a.schl || a.kb){ const s = a.schl || a.kb; if (INSECTS[s.k]){ const im = insSprite(s.k,s.T,0), w = len*1.1; ctx.save(); ctx.translate(x-Math.cos(an)*len*.7,y-Math.sin(an)*len*.7); ctx.rotate(an+Math.PI/2); ctx.scale(1,-1); ctx.drawImage(im,-w/2,-w*im.height/im.width/2,w,w*im.height/im.width); ctx.restore(); } }
+  if (a.schl || a.kb){ const s = a.schl || a.kb; if (INSECTS[s.k]){ const X0 = x-Math.cos(an)*len*.7, Y0 = y-Math.sin(an)*len*.7; twFeind(s.k,s.T,'tot',1,X0,Y0,an+Math.PI/2,len*.75); } }
 }
 function kNestBild(c,L,tt){
   const K = c.kk; if (!K || K.g !== G) return; const {ts} = L, at = i => tileC(L,i);

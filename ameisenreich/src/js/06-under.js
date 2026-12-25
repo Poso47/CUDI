@@ -167,7 +167,7 @@ function renderUnder(){
   if (revOn()) camFolgt();
   const L = nestLayout(), {ts, ox, oy, W, H, sky} = L, tt = performance.now()/1000;
   ctx.setTransform(DPR,0,0,DPR,0,0);
-  if (c.rev){ artTick(); renderNest(c,L,S,tt); return revRender(c,L,tt); }
+  if (c.rev){ renderNest(c,L,S,tt); return revRender(c,L,tt); }
   renderUnderBg(c,S); ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.drawImage(underBg,0,0,VW,VH);
   markPaths(L,N,tt); gridHint(L);

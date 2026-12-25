@@ -84,9 +84,9 @@ function gNest(c,L,tt){
     ctx.strokeStyle = 'rgba(232,252,255,.9)'; ctx.lineWidth = Math.max(1.5,ts*.055); ctx.beginPath(); for (const i of S) if (!S.has(i-NW)){ const a = tileC(L,i), y = a.y-ts*.34; ctx.moveTo(a.x-ts*.5,y+Math.sin(tt*2.4+i)*ts*.03); ctx.quadraticCurveTo(a.x-ts*.2,y+Math.sin(tt*3+i)*ts*.09,a.x,y); ctx.quadraticCurveTo(a.x+ts*.25,y-Math.sin(tt*3+i)*ts*.09,a.x+ts*.5,y+Math.sin(tt*2.4+i+1)*ts*.03); } ctx.stroke(); }
   for (const i in B.nz){ const a = tileC(L,+i), s = ts*1.12; ctx.globalAlpha = .5+.5*B.nz[i]/GB.netzHp; ctx.save(); ctx.translate(a.x,a.y); ctx.rotate(+i); ctx.drawImage(netzBild(),-s/2,-s/2,s,s); ctx.restore(); } ctx.globalAlpha = 1; }
 // ---- Anführer mit eigenem Aussehen: gezähmte Art auf Stufe 5 oder 3D-Bild
-function kingBild(K,x,y,a,w,ph){
-  if (!K) return false; if (K.bild && IMG[K.bild]){ const i = IMG[K.bild], h = i.height, f = ((ph*1.2|0)%4+4)%4; ctx.save(); ctx.translate(x,y); ctx.rotate(a); ctx.drawImage(i,f*h,0,h,h,-w/2,-w/2,w,w); ctx.restore(); return true; }
-  if (K.sp){ const A = artSet(K.sp,5); if (A){ const fr = artPic(A,(ph|0)&3); if (!fr) return false; const q = w/fr.width; ctx.save(); ctx.translate(x,y); ctx.rotate(a); ctx.scale(q,q); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); return true; } }
+function kingBild(K,x,y,a,w,ph,akt = 'lauf',p = -1){
+  if (!K) return false; if (K.bild && IMG[K.bild]){ const i = IMG[K.bild], h = i.height, n = i.width/h|0, f = akt === 'ruhe' || akt === 'tot' ? 0 : (((p < 0 ? ph*.3 : p)*n|0)%n+n)%n, tt = performance.now()/1000; ctx.save(); ctx.translate(x,y); ctx.rotate(a); if (akt === 'biss'){ const s = Math.sin(p*Math.PI); ctx.translate(w*(.14*s-.06*Math.sin(p*6.283)),0); ctx.scale(1+.08*s,1-.04*s); } else if (akt === 'tot'){ const s = Math.min(1,p); ctx.scale(1,Math.max(.12,Math.abs(1-1.75*s))*(s > .57 ? -1 : 1)); } else ctx.scale(1+.012*Math.sin(tt*2.4),1+.022*Math.sin(tt*2.4)); ctx.drawImage(streifBild(K.bild,f),-w/2,-w/2,w,w); ctx.restore(); return true; }
+  if (K.sp && twAn(K.sp)) return twZeig(K.sp,5,akt,p < 0 ? ph*.25 : p,x,y,a,w,ctx,2);
   return false; }
 // ---- Boden der Karte
 function gKarte(x,R){

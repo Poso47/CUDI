@@ -6,22 +6,11 @@ function biom(){ if (LIB === null){ try { LIB = biomLib(Object.assign({}, SPECIE
 const mkCv = (w,h) => { const c = document.createElement('canvas'); c.width = Math.max(1,Math.round(w)); c.height = Math.max(1,Math.round(h)); return [c,c.getContext('2d')]; };
 const oval = (x,a,b,r,q,t,f,s) => { x.beginPath(); x.ellipse(a,b,Math.max(.1,r),Math.max(.1,q),t,0,6.283); if (f){ x.fillStyle = f; x.fill(); } if (s){ x.strokeStyle = s; x.stroke(); } };
 
-// ---------- Tiere je Art und Stufe: vier Laufbilder, nach und nach gemalt ----------
-const ART = {}, artJobs = [];
-function artSet(sp,st){
-  const k = sp+st; let a = ART[k];
-  if (!a){ a = ART[k] = {fr:[], sp, st}; const L = biom(); if (L && isG(sp)) for (let f=0;f<zuFrames(SPECIES[sp].zu);f++) artJobs.push({a,f}); else if (L && L.F5.TIER[sp]) artJobs.push({a,f:0}); else if (L && L.F5.ANT[sp]) for (let f=0;f<4;f++) artJobs.push({a,f}); else a.aus = true; }
-  return a.fr[0] ? a : null;
-}
-function artFrame(j){ const {a,f} = j; if (a.fr[f]) return; try { const src = istBild(a.sp) ? zBild(a.sp,a.st,f) : LIB.F5.tier(a.sp,a.st-1,f), [c,x] = mkCv(220,220); x.imageSmoothingQuality = 'high'; x.drawImage(src,0,0,220,220); a.fr[f] = c; } catch(e){ a.aus = true; } }
-function artTick(){ if (!artJobs.length) return; const t = performance.now(); do { let k = 0; for (let i=1;i<artJobs.length;i++) if (artJobs[i].f < artJobs[k].f) k = i; artFrame(artJobs.splice(k,1)[0]); } while (artJobs.length && performance.now()-t < 5); }
+// ---------- Tiere im Nest: Bewegungen aus 05i-tierwerk.js ----------
 const ART_K = 520/440;   // Bildbreite im Verhältnis zur Körperlänge
-const artPic = (a,f) => a.fr[f] || a.fr[0];
 const KLEN = {klein:.52, mittel:.74, 'groß':1.04, riesig:1.62}, antLen = sp => NATUR[sp] && NATUR[sp].gr ? KLEN[NATUR[sp].gr] : .56+.16*(SPECIES[sp].sz || 1);   // Körperlänge in Blöcken
-function nestAnt(sp,st,x,y,an,len,ph){
-  const a = artSet(sp,st); if (!a){ underAnt(x,y,an,len/15*1.15,SPECIES[sp].col,sp,TASKS[NATUR[sp].auf[0]].type); return; }
-  const fr = artPic(a,((ph|0)%4+4)%4), w = len*ART_K, k = w/fr.width, ca = Math.cos(an), sa = Math.sin(an);
-  ctx.setTransform(DPR*ca*k,DPR*sa*k,-DPR*sa*k,DPR*ca*k,x*DPR,y*DPR); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.setTransform(DPR,0,0,DPR,0,0);
+function nestAnt(sp,st,x,y,an,len,akt = 'lauf',ph = 0){
+  if (!(twAn(sp) && twZeig(sp,st,akt,ph,x,y,an,len*ART_K))) underAnt(x,y,an,len/15*1.15,SPECIES[sp].col,sp,TASKS[NATUR[sp].auf[0]].type);
 }
 
 // ---------- Rohstoffe: ein Aussehen je Sorte ----------
@@ -202,17 +191,18 @@ function rasterZeigen(c,L,tt){   // Schaufel: Raster in der Erde, markierte Blö
   for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i]){ const id = N.rv[i], col = id === LAGER ? '#8fd0ff' : id === BRUT ? '#ffb0dc' : rcol[id-1], q = Math.min(1,(N.pr[i] || 0)/BAU.zeit), x = ox+(i%NW)*ts, y = oy+((i/NW)|0)*ts; ctx.save(); ctx.beginPath(); kasten(i,2); ctx.fillStyle = alphaC(col,.2); ctx.fill(); if (q){ ctx.clip(); ctx.fillStyle = alphaC(col,.6); ctx.fillRect(x,y+ts*(1-q),ts,ts*q); ctx.restore(); ctx.save(); } ctx.beginPath(); kasten(i,2); ctx.setLineDash([ts*.2,ts*.14]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore(); }
 }
 function koenigin(c,L,tt){   // Seitenansicht, atmet leicht und wird mit jeder Stufe größer
-  const q = c.chambers[0], {ts,ox,oy} = L, st = qSt(c), b = koenBild(c.qKey,st,620,c.qe), w = ts*(1.95+st*.13), h = w*b.height/b.width, x = ox+(q.gx+1)*ts, y = oy+(q.gy+1.6)*ts, at = 1+.012*Math.sin(tt*2), neu = G.t-(c.rev.qstT ?? -99);
+  const q = c.chambers[0], {ts,ox,oy} = L, st = qSt(c), b = koenBild(c.qKey,st,620,c.qe,koenPhase(c,tt)), w = ts*(1.95+st*.13), h = w*b.height/b.width, x = ox+(q.gx+1)*ts, y = oy+(q.gy+1.6)*ts, at = 1, neu = G.t-(c.rev.qstT ?? -99);
   if (neu < 3){ const k = 1-neu/3, g = ctx.createRadialGradient(x,y-h*.4,0,x,y-h*.4,ts*2.2); g.addColorStop(0,alphaC(QUEENS[c.qKey].c,.8*k)); g.addColorStop(1,alphaC(QUEENS[c.qKey].c,0)); ctx.fillStyle = g; ctx.fillRect(x-ts*2.2,y-h*.4-ts*2.2,ts*4.4,ts*4.4); }
   ctx.save(); ctx.translate(x,y); ctx.scale(1/at,at); ctx.drawImage(b,-w*268/620,-h*388/430,w,h); ctx.restore();
   if (c.hp < c.maxHp) bar(x,y-h*.98,ts*1.4,c.hp/c.maxHp,'#8fd16a');
 }
 function brutZeichnen(b,x,y,r,tt,k){   // Ei liegt am Boden, Larve wird gefüttert, Puppe im Kokon
   ctx.save(); ctx.translate(x,y);
-  if (b.t < .3){ ctx.restore(); sorte('egg',x,y-r*.5,r*.62); return; }
+  if (b.t < .3){ ctx.rotate(Math.max(0,Math.sin(tt*1.7+k*2.1)-.82)*Math.sin(tt*26)*.55); ctx.translate(-x,-y); sorte('egg',x,y-r*.5,r*.62); ctx.restore(); return; }
   ctx.lineWidth = Math.max(1,r*.14);
-  if (b.t < .7){ const w = r*(.75+(b.t-.3)*1.3); ctx.rotate(Math.sin(tt*2+k)*.12); oval(ctx,0,-w*.5,w,w*.56,0,b.hungry ? '#d8bd84' : '#fff0cf','#5a3414'); ctx.strokeStyle = 'rgba(150,110,60,.55)'; ctx.lineWidth = Math.max(.8,r*.08); for (const q of [-.5,-.15,.2]){ ctx.beginPath(); ctx.ellipse(q*w,-w*.5,w*.1,w*.48,0,-1.57,1.57); ctx.stroke(); } oval(ctx,w*.72,-w*.55,w*.13,w*.13,0,'#5a3414'); }
-  else { oval(ctx,0,-r*.62,r*1.15,r*.62,-.08,'#dcb77e','#5a3414'); ctx.strokeStyle = 'rgba(110,70,30,.5)'; ctx.lineWidth = Math.max(.8,r*.07); for (const q of [-.5,0,.5]){ ctx.beginPath(); ctx.moveTo(q*r-r*.2,-r*1.05); ctx.quadraticCurveTo(q*r+r*.15,-r*.6,q*r-r*.05,-r*.16); ctx.stroke(); } }
+  if (b.t < .7){ const w = r*(.75+(b.t-.3)*1.3), N = 6, hu = b.hungry ? 1.9 : 1, hell = b.hungry ? '#d8bd84' : '#fff0cf', P = []; for (let i=0;i<N;i++){ const u = i/(N-1); P.push([(-.86+u*1.72)*w*(1+.035*Math.sin(tt*2.4*hu+k)),-w*.46-w*.13*Math.sin(tt*2.4*hu+k-u*3.4)*(.35+u)-(i > 3 ? w*.06*(i-3)*(1+Math.sin(tt*3.1*hu+k)) : 0),w*(.27+.17*Math.sin(u*2.7+.35))]); }   // Larve: Ringe wellen sich, der Kopf bettelt
+    for (const [a,q,d] of P) oval(ctx,a,q,d+Math.max(1,r*.13),d+Math.max(1,r*.13),0,'#5a3414'); for (const [a,q,d] of P) oval(ctx,a,q,d,d,0,hell); ctx.strokeStyle = 'rgba(150,110,60,.5)'; ctx.lineWidth = Math.max(.8,r*.08); for (const [a,q,d] of P.slice(0,5)){ ctx.beginPath(); ctx.arc(a-d*.1,q,d*.96,-1,1); ctx.stroke(); } const [a,q,d] = P[N-1]; oval(ctx,a+d*.72,q-d*.1,d*.34,d*(.26+.12*Math.max(0,Math.sin(tt*6*hu+k))),0,'#5a3414'); }
+  else { if (b.t > .85) ctx.rotate(Math.sin(tt*(b.t > .95 ? 22 : 9)+k)*(b.t > .95 ? .09 : .04)); oval(ctx,0,-r*.62,r*1.15,r*.62,-.08,'#dcb77e','#5a3414'); ctx.strokeStyle = 'rgba(110,70,30,.5)'; ctx.lineWidth = Math.max(.8,r*.07); for (const q of [-.5,0,.5]){ ctx.beginPath(); ctx.moveTo(q*r-r*.2,-r*1.05); ctx.quadraticCurveTo(q*r+r*.15,-r*.6,q*r-r*.05,-r*.16); ctx.stroke(); } }
   ctx.restore();
 }
 const nText = (t,x,y,s,col) => { ctx.font = `700 ${s}px "Fredoka", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = s*.28; ctx.strokeStyle = 'rgba(28,13,5,.92)'; ctx.strokeText(t,x,y); ctx.fillStyle = col; ctx.fillText(t,x,y); };

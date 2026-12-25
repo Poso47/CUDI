@@ -1,7 +1,7 @@
 // ---------- Insekten zeichnen: eigene Cartoon-Sprites, Panzerdicke sichtbar (arm + Stufe) ----------
 const INS_SPR = {};
 function insSprite(k,T,f){
-  const id = k+T+'_'+f; if (INS_SPR[id]) return INS_SPR[id];
+  const id = k+T+'_'+f; if (INS_SPR[id]) return INS_SPR[id]; { const n = feindBild(k,T); if (n) return INS_SPR[id] = n; }
   const cv2 = document.createElement('canvas'); cv2.width = cv2.height = 168; const x = cv2.getContext('2d');
   x.translate(84,84); x.lineJoin = x.lineCap = 'round';      // Kopf zeigt nach rechts, Körperlänge = 100
   const OUT = '#1c120c', ph = f/6*6.283, arm = bugArm(k,T);
@@ -76,13 +76,12 @@ function insSprite(k,T,f){
 }
 function drawBug(b,tt){
   const I = INSECTS[b.k], sz = bugSz(b.k,b.T)*(b.king ? 1.9 : 1), w = sz*1.68, up = I.fly ? 9+Math.sin(tt*5+b.ph)*2 : I.beh === 'plague' && !b.idle ? Math.max(0,Math.sin(((b.ph*.35)%1)/.45*3.14))*7 : 0;
-  const fr = insSprite(b.k,b.T, I.fly ? (tt*24|0)%6 : b.play > 0 ? 0 : (((b.ph*1.5)|0)%6+6)%6);
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(b.x+2+up*.4,b.y+3+up*.6,sz*.46,sz*.22,b.a,0,6.283); ctx.fill();
   if (I.beh === 'ambush' && b.idle && G.t-(b.hit ?? -9) > 2) ctx.globalAlpha = .45;
-  if (b.king && kingBild(kingOf(gbL(),G.colonies[0].rev),b.x,b.y,b.a,w*1.05,b.ph)){ ctx.restore(); if (b.hp < b.maxHp) bar(b.x,b.y-sz*.6,Math.max(12,sz*.9),b.hp/b.maxHp,'#e0573f'); return; }
-  ctx.translate(b.x,b.y-up); ctx.rotate(b.a); if (b.play > 0) ctx.scale(1,-.8);
-  ctx.drawImage(fr,-w/2,-w/2,w,w); ctx.restore();
+  if (b.king && kingBild(kingOf(gbL(),G.colonies[0].rev),b.x,b.y,b.a,w*1.05,b.ph,...twAkt(b,twGeht(b,b.x,b.y,w,'tier')))){ ctx.restore(); if (b.hp < b.maxHp) bar(b.x,b.y-sz*.6,Math.max(12,sz*.9),b.hp/b.maxHp,'#e0573f'); return; }
+  const [ak,ap] = b.play > 0 ? ['tot',1] : twAkt(b,twGeht(b,b.x,b.y,sz*(b.k === 'ladybug' ? 2 : 1.5),b.k === 'ladybug' ? 'marien' : 'tier')), fl = I.fly && ak !== 'biss';
+  if (!twFeind(b.k,b.T,fl ? 'flug' : ak,fl ? tt*4 : ap,b.x,b.y-up,b.a,sz)){ const fr = insSprite(b.k,b.T,0); ctx.translate(b.x,b.y-up); ctx.rotate(b.a); ctx.drawImage(fr,-w/2,-w/2,w,w); } ctx.restore();
   if (b.carry){ ctx.fillStyle = '#f0d9a0'; ctx.strokeStyle = '#4a3418'; ctx.lineWidth = .8; ctx.beginPath(); ctx.arc(b.x+Math.cos(b.a)*sz*.55,b.y+Math.sin(b.a)*sz*.55,2.4,0,6.283); ctx.fill(); ctx.stroke(); }
   if (b.hp < b.maxHp) bar(b.x,b.y-up-sz*.45-5,Math.max(12,sz*.8),b.hp/b.maxHp,'#e0573f');
 }

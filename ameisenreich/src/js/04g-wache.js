@@ -17,10 +17,10 @@ function wFeinde(c){   // Angreifer nahe am Nest, einmal je Schritt
   c.wf = {s:g.steps, l}; return l;
 }
 function wHieb(a,o,dmg){
-  if (o.tr){ o.hp -= dmg; if (rnd() < .4) fxHit(o.x,o.y,'#fff1c9'); if (o.hp <= 0 && !o.done){ o.done = true; fxDeath(o.x,o.y,'#ff3b2e',INV_X[o.k].sp,'soldier'); invDead(a.c,o,a); } }
+  if (o.tr){ o.hp -= dmg; if (rnd() < .4) fxHit(o.x,o.y,'#fff1c9'); if (o.hp <= 0 && !o.done){ o.done = true; fxDeath(o.x,o.y,'#ff3b2e',INV_X[o.k].sp,'soldier',o.a); invDead(a.c,o,a); } }
   else if (INSECTS[o.k]) hitBug(a,o,dmg); else hitSpider(a,o,dmg);
 }
-function wTot(a){ if (a.dead) return; a.dead = true; a.c.st.lost++; fxDeath(a.x,a.y,SPECIES[a.sp].col,a.sp,a.type); }
+function wTot(a){ if (a.dead) return; a.dead = true; a.c.st.lost++; fxDeath(a.x,a.y,SPECIES[a.sp].col,a.sp,a.type,a.a); }
 // Treffer auf eine Ameise: Rasenameisen im Schulterschluss teilen ihn, eine Getragene wird von ihrer Trägerin geschützt
 function wTeilen(t,dmg){
   if (t.sp && NATUR[t.sp]) dmg = zSchutz(t,dmg); if (!dmg) return 0;
@@ -37,7 +37,7 @@ function wHalt(o,dt){
   let h = o.fest, f = WA.griff; if (h && (h.dead || h.griff !== o)) h = o.fest = null;
   if (!h && !wStark(o) && !(INSECTS[o.k] && INSECTS[o.k].fly)){ let d = wReich(o); for (const a of wReihe(c)) if (a.kette && a.kette.length > 1 && !a.dead && wAb(a,o) < d){ d = wAb(a,o); h = a; } f = 1; if (h) steerTo(o,h.x,h.y,.4); }   // an der Reihe der Rasenameisen kommt keiner vorbei
   if (!h) return false; const kerf = !!INSECTS[o.k]; if (!kerf && !o.tr) o.cd = (o.cd || 0)-dt; o.a += Math.sin(G.t*16)*.05;
-  if (!(o.cd > 0)){ o.cd = 1.2; if (o.tr) trBiss(o,h,f); else if (kerf) bite(o,h,INSECTS[o.k].dmg*(o.king ? G.cfg.story.king.dmg : 1)*f); else { h.hp -= wTeilen(h,TUNE.spiderBite*f); fxHit(h.x,h.y,'#e0573f'); if (h.hp <= 0) wTot(h); } }
+  if (!(o.cd > 0)){ o.cd = 1.2; o.bisT = G.t; if (o.tr) trBiss(o,h,f); else if (kerf) bite(o,h,INSECTS[o.k].dmg*(o.king ? G.cfg.story.king.dmg : 1)*f); else { h.hp -= wTeilen(h,TUNE.spiderBite*f); fxHit(h.x,h.y,'#e0573f'); if (h.hp <= 0) wTot(h); } }
   return true;
 }
 
@@ -110,7 +110,7 @@ function wStep(a,spd,dt){
 function trRein(c,u,i){ const R = c.rev, w = u.at.w0 ?? (u.at.w0 = rnd()*6.283), z = w+(rnd()-.5)*.5, r = WA.trupp-30+(i%5)*9; R.tr = R.tr || [];
   let x = c.x+Math.cos(z)*r, y = c.y+Math.sin(z)*r; for (let k=0;k<20 && blocked(x,y);k++){ const q = w+(rnd()-.5)*(.6+k*.2); x = c.x+Math.cos(q)*r; y = c.y+Math.sin(q)*r; }
   delete u.inn; R.tr.push(Object.assign(u, {tr:1, x, y, a:w+Math.PI, r:6})); }
-function trBiss(u,t,f=1){ t.hp -= wTeilen(t, INV_X[u.k].dmg*TUNE.insDmg*TUNE_D.dmg*(u.f || 1)*f); t.hitT = G.t; if (rnd() < .5) fxHit(t.x,t.y,'#e0573f'); if (t.hp <= 0 && !t.dead){ wTot(t); u.at.k++; } }
+function trBiss(u,t,f=1){ u.bisT = G.t; t.hp -= wTeilen(t, INV_X[u.k].dmg*TUNE.insDmg*TUNE_D.dmg*(u.f || 1)*f); t.hitT = G.t; if (rnd() < .5) fxHit(t.x,t.y,'#e0573f'); if (t.hp <= 0 && !t.dead){ wTot(t); u.at.k++; } }
 function trStep(c,dt){
   const R = c.rev; if (!R.tr || !R.tr.length) return;
   for (const u of R.tr){ if (u.hp <= 0) continue; if (u.cd > 0) u.cd -= dt; if (u.stun > 0){ u.stun -= dt; continue; } if (wHalt(u,dt)) continue;
@@ -144,7 +144,7 @@ const wBalken = (x,y,w,p,col) => { ctx.fillStyle = 'rgba(10,6,3,.75)'; ctx.fillR
 function wOben(){   // über den Tieren: jede Fähigkeit hat ihr eigenes Bild
   const c = G.colonies[0], R = c.rev; if (!R) return; const tt = performance.now()/1000;
   raubWiese();
-  for (const u of R.tr || []){ if (u.hp <= 0) continue; const zs = istBild(INV_X[u.k].sp) && artSet(INV_X[u.k].sp,1), fr = zs ? zs.fr.filter(Boolean) : antSprites('#ff3b2e',INV_X[u.k].sp).soldier, f = fr[(u.ph*2|0)%fr.length], k = 26*ANT_VIS*(zs ? zuGr(INV_X[u.k].sp) : SPECIES[INV_X[u.k].sp].sz*1.3)/f.width; ctx.save(); ctx.translate(u.x,u.y); ctx.strokeStyle = 'rgba(255,60,40,.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0,0,11,0,6.283); ctx.stroke(); ctx.rotate(u.a); ctx.scale(k,k); ctx.drawImage(f,-f.width/2,-f.height/2); ctx.restore(); wBalken(u.x,u.y-15,16,u.hp/u.maxHp,'#ff6a4a'); }
+  for (const u of R.tr || []){ if (u.hp <= 0) continue; const sp = INV_X[u.k].sp, fr = antSprites('#ff3b2e',sp).soldier, f = fr[(u.ph*2|0)%fr.length], w = 26*ANT_VIS*(istBild(sp) ? zuGr(sp) : SPECIES[sp].sz*1.3), k = w/f.width, [ak,ap] = twAkt(u,twGeht(u,u.x,u.y,w*ART_K,isZ(sp) ? 'tier' : 'ameise')); ctx.save(); ctx.translate(u.x,u.y); ctx.strokeStyle = 'rgba(255,60,40,.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0,0,11,0,6.283); ctx.stroke(); if (!(twAn(sp) && twZeig(sp,1,ak,ap,0,0,u.a,w*ART_K))){ ctx.rotate(u.a); ctx.scale(k,k); ctx.drawImage(f,-f.width/2,-f.height/2); } ctx.restore(); wBalken(u.x,u.y-15,16,u.hp/u.maxHp,'#ff6a4a'); }
   for (const o of wFeinde(c)) if (o.kleb > 0){ ctx.fillStyle = '#ffd21c'; ctx.strokeStyle = '#7a5200'; ctx.lineWidth = 1; for (let i=0;i<6;i++){ const w = i*1.05, r = (o.r || 12)*.8; ctx.beginPath(); ctx.arc(o.x+Math.cos(w)*r,o.y+Math.sin(w)*r,2.6+(i%2)*1.4,0,6.283); ctx.fill(); ctx.stroke(); } }
   for (const a of c.ants){ if (a.inn || a.dead) continue; if (a.trg){ wBalken(a.x,a.y-15,16,a.hp/a.maxHp,'#9dffb0'); continue; } if (!isW(a.sp)) continue;
     if (a.kette){ const i = a.kette.indexOf(a), n = a.kette[i+1]; if (n && !n.dead && n.kette && wAb(a,n) < 30){ const v = G.t-Math.max(a.hitT || -9,n.hitT || -9) < .22; ctx.lineCap = 'round'; for (const [b,f] of [[v ? 7 : 5,'#2a1a0c'],[v ? 4 : 2.4,v ? '#fff' : '#ffcf5a']]){ ctx.strokeStyle = f; ctx.lineWidth = b; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(n.x,n.y); ctx.stroke(); } } }

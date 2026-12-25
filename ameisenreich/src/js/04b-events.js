@@ -21,7 +21,7 @@ function eventsStep(dt){
         let dead = 0, mine = 0;
         for (const c of g.colonies) for (const a of c.ants){
           const dx = (a.x-ev.x)/1.35, dy = a.y-ev.y;
-          if (!a.dead && dx*dx+dy*dy < ev.r*ev.r){ a.dead = true; c.st.lost++; dead++; if (c.isPlayer) mine++; fxDeath(a.x,a.y,c.color,c.spKey,a.type); if (a.carry) dropCrumb(a.x,a.y,a.carry); }
+          if (!a.dead && dx*dx+dy*dy < ev.r*ev.r){ a.dead = true; c.st.lost++; dead++; if (c.isPlayer) mine++; fxDeath(a.x,a.y,c.color,a.sp || c.spKey,a.type,a.a); if (a.carry) dropCrumb(a.x,a.y,a.carry); }
         }
         for (const s of [...g.spiders, ...g.bugs]) if (Math.hypot(s.x-ev.x,s.y-ev.y) < ev.r) s.hp -= 200;
         if (mine) toast('Zertreten! '+mine+' deiner Ameisen hat es erwischt.','danger');

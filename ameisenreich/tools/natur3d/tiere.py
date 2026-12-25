@@ -73,6 +73,8 @@ def ameise(c='#8a2f16',gross=1.0,kopf=1.0,hint='#4a1c12',kief=1.0):
         if akt=='biss':
             r=huell([(0,0),(.3,-.5),(.46,.85),(.62,.7),(1,0)],t); dx=r; kie=huell([(0,.12),(.3,1.05),(.44,1.15),(.52,-.06),(.68,-.02),(1,.12)],t); ko=[.24*S(6*w)*(.5<t<.75),-.18*(t<.4)*S(min(1,t/.4)*math.pi)]; ga=[0,-.3*huell([(0,0),(.3,1),(.5,-.4),(1,0)],t),1]; fu=[[.5*huell([(0,0),(.3,1),(.7,.8),(1,0)],t),.3]]*2; kz=.08*huell([(0,0),(.3,1),(.5,0),(1,0)],t)
             for j,e in((0,-1),(1,1)): h=huell([(0,0),(.28,1),(.48,0),(1,0)],t); F[j]=F[j]+V((.55*h,-e*.05*h,.9*h))
+        if akt=='flug':   # Beine angezogen, Hinterleib hängt leicht nach
+            kz=.05*S(w); ga=[.05*S(w),-.06+.05*S(w+1),1]; ko=[.05*S(w),0]; fu=[[.15,-.3+.1*S(w)]]*2; F=[V((b.f.x*.72-.3-.05*S(w+j),b.f.y*.62,-.45)) for j,b in enumerate(B)]
         if akt=='tot':
             u=min(1,t*1.12); roll=math.pi*huell([(0,0),(.12,-.05),(.6,1.04),(.75,1),(1,1)],u); kz=.35*S(min(1,u/.6)*math.pi); zi=.06*S(9*w)*(1-u); ko=[.25*u,.35*u]; ga=[.12*u,.45*u,1]; kie=.4*u; fu=[[-.4*u,-.9*u]]*2
         K=T(dx+kx,ky,kz)@Rz(gier)@Rx(roll)
