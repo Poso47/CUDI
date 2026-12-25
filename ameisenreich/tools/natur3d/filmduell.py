@@ -84,10 +84,8 @@ def misch(A,B,f):
 # Klingenhieb: helle Sichel auf dem echten Weg der Klinge
 HIEB=[]
 for k_,a,b_ in(('0l',4.50,4.66),('0r',4.71,4.88)):
-    m=glueh(stoff('hieb',.5,0,bump=0,fleck=0),'#a8d8ff',5); n=Netz(m); bb=NY['bein'][k_]; q=[]; M_=60
-    for i in range(M_+1):
-        L_=LAGER[int((a+(b_-a)*i/M_)/DT)][1]['S'+k_]; u=i/M_; sp=L_@bb['f']; q.append((_pt(n,sp,(1,1,1)),_pt(n,sp.lerp(L_@bb['g'],.004+.105*S(min(1,u*1.02)*math.pi)**1.3),(1,1,1))))
-    for i in range(M_): n.f.append((q[i][0],q[i+1][0],q[i+1][1],q[i][1]))
+    m=glueh(stoff('hieb',.5,0,bump=0,fleck=0),'#a8d8ff',5); n=Netz(m); bb=NY['bein'][k_]; M_=int((b_-a)/DT)-1
+    q=[LAGER[int((a+(b_-a)*i/M_)/DT)][1]['S'+k_]@bb['f'] for i in range(M_+1)]; _ro(n,q,lambda u:.003+.05*S(min(1,u*1.02)*math.pi)**1.3,(1,1,1),12)
     o_=_fe(n,'hieb'); o_.visible_shadow=False; HIEB.append((o_,m,b_))
 # Stumpf am Körper, erst nach dem Schnitt sichtbar
 FIGT=[]
@@ -131,24 +129,44 @@ def baum2(x,y,h,w,sa):
             a=P_[5]; dd=(d+V((-d.y*e,d.x*e*.5+.2*e,.5*r.random()))).normalized(); _ro(m,[a,a+dd*l*.2,a+dd*l*.42+V((0,0,.05))],[w*.13,w*.08,.006],f,8)
     _fe(m,'baum')
 for a in((-7.4,5.2,7.5,.5,1),(-2.6,8.4,8.5,.55,2),(3.4,6.6,7.8,.5,3),(8.6,5.6,8.2,.6,4),(6.3,10.5,9,.6,5),(-10.5,9.5,9,.6,6),(.6,12.5,9,.6,8)): baum2(*a)
-def rauchstoff(n,farbe,st,sk,seed,flamme=False):   # Feuer- und Rauchkarten: bewegtes Rauschen mit weichem Rand
-    m=bpy.data.materials.new(n); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); L=t.links.new; N_=t.nodes.new; ou=N_('ShaderNodeOutputMaterial'); mx=N_('ShaderNodeMixShader'); tr=N_('ShaderNodeBsdfTransparent'); em=N_('ShaderNodeEmission'); L(tr.outputs[0],mx.inputs[1]); L(em.outputs[0],mx.inputs[2]); L(mx.outputs[0],ou.inputs[0]); uv=N_('ShaderNodeTexCoord'); mp=N_('ShaderNodeMapping'); L(uv.outputs['UV'],mp.inputs[0]); mp.inputs['Scale'].default_value=sk; no=N_('ShaderNodeTexNoise'); no.noise_dimensions='4D'; no.inputs['Detail'].default_value=5; no.inputs['Scale'].default_value=1; no.inputs['Distortion'].default_value=.6; L(mp.outputs[0],no.inputs['Vector']); sx=N_('ShaderNodeSeparateXYZ'); L(uv.outputs['UV'],sx.inputs[0])
-    def ma(op,a,b=None,c=None):
-        q=N_('ShaderNodeMath'); q.operation=op
-        for i,v in enumerate((a,b,c)):
-            if v is None: continue
-            if isinstance(v,(int,float)): q.inputs[i].default_value=v
-            else: L(v,q.inputs[i])
-        return q.outputs[0]
-    xx=ma('ABSOLUTE',ma('SUBTRACT',sx.outputs[0],.5)); y=sx.outputs[1]; f=no.outputs['Fac']
-    if flamme: k=ma('SUBTRACT',ma('ADD',ma('MULTIPLY',f,1.9),ma('MULTIPLY',ma('SUBTRACT',.5,y),1.15)),ma('ADD',.72,ma('MULTIPLY',xx,ma('ADD',.9,ma('MULTIPLY',y,1.6))))); al=N_('ShaderNodeMapRange'); al.inputs[1].default_value=0; al.inputs[2].default_value=.16; L(k,al.inputs[0]); al.interpolation_type='SMOOTHSTEP'; ra=N_('ShaderNodeValToRGB'); L(k,ra.inputs[0]); E=ra.color_ramp.elements; E[0].position=0; E[0].color=(.75,.06,.0,1); E[1].position=.62; E[1].color=(1,.52,.10,1); q=E.new(.25); q.color=(1,.20,.015,1); L(ra.outputs[0],em.inputs[0]); em.inputs[1].default_value=st; rand=ma('MULTIPLY',al.outputs[0],ma('MINIMUM',1,ma('MULTIPLY',y,12))); L(ma('MULTIPLY',rand,ma('MINIMUM',1,ma('MULTIPLY',ma('SUBTRACT',.5,xx),8))),mx.inputs[0])
-    else: em.inputs[0].default_value=(*farbe,1); em.inputs[1].default_value=1; s_=N_('ShaderNodeMapRange'); s_.inputs[1].default_value=.38; s_.inputs[2].default_value=.75; s_.inputs[4].default_value=st; L(f,s_.inputs[0]); r_=ma('MULTIPLY',ma('MINIMUM',1,ma('MULTIPLY',ma('SUBTRACT',.5,xx),4)),ma('MULTIPLY',ma('MINIMUM',1,ma('MULTIPLY',y,5)),ma('MINIMUM',1,ma('MULTIPLY',ma('SUBTRACT',1,y),2.2)))); L(ma('MULTIPLY',s_.outputs[0],r_),mx.inputs[0])
-    m['mp']=1; return m,mp,no
-KARTEN=[]
-def karte(x,y,z,b,h,mat,vx,vy,vw,seed):
-    me=bpy.data.meshes.new('karte'); me.from_pydata([(-b/2,0,0),(b/2,0,0),(b/2,0,h),(-b/2,0,h)],[],[(0,1,2,3)]); u=me.uv_layers.new(); [setattr(u.data[i],'uv',q) for i,q in enumerate(((0,0),(1,0),(1,1),(0,1)))]; m,mp,no=mat; me.materials.append(m); q=bpy.data.objects.new('karte',me); q.location=(x,y,z); sc.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False; KARTEN.append((q,mp,no,vx,vy,vw,seed)); return q
-for i,(x,y,b,h) in enumerate([(-6.2,4.6,2.6,2.7),(-.9,7.6,4.0,3.6),(5.2,5.0,2.8,3.1),(9.8,7.5,4.6,4.4),(-10.5,7.2,4.4,4.2),(2.2,10.5,5,4.6),(-5,11,5,4.8)]): karte(x,y,-.05,b,h,rauchstoff('feuer%d'%i,None,1.15,(3.4,1.7,1),i,True),0,-1.25,.9,i*7.3)
-for i,(x,y,z,b,h,f,st) in enumerate([(0,6.0,-.3,30,6,'#6a2410',.42),(0,9.4,-.3,36,9,'#8a3412',.55),(0,13,-.4,46,12,'#a8481a',.72)]): karte(x,y,z,b,h,rauchstoff('rauch%d'%i,hx(f),st,(5,1.6,1),i),-.05-.02*i,-.07,.12,i*3.1+40)
+# Feuer: jede Flamme besteht aus räumlichen Zungen, die sich drehen, strecken und abreißen
+def weichstoff(n,st,kante,dicht,leuchtend=True):   # Körper mit weichem Rand: von vorn dicht, am Umriss durchsichtig
+    m=bpy.data.materials.new(n); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); L=t.links.new; N_=t.nodes.new; ou=N_('ShaderNodeOutputMaterial'); mx=N_('ShaderNodeMixShader'); tr=N_('ShaderNodeBsdfTransparent'); vc=N_('ShaderNodeVertexColor'); vc.layer_name='c'; em=N_('ShaderNodeEmission' if leuchtend else 'ShaderNodeBsdfDiffuse'); L(vc.outputs[0],em.inputs[0])
+    if leuchtend: em.inputs[1].default_value=st
+    lw=N_('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; ra=N_('ShaderNodeMapRange'); ra.interpolation_type='SMOOTHSTEP'; ra.inputs[1].default_value=kante; ra.inputs[2].default_value=1; ra.inputs[3].default_value=dicht; ra.inputs[4].default_value=0; L(lw.outputs['Facing'],ra.inputs[0]); mu=N_('ShaderNodeMath'); mu.operation='MULTIPLY'; L(ra.outputs[0],mu.inputs[0]); L(vc.outputs['Alpha'],mu.inputs[1]); L(tr.outputs[0],mx.inputs[1]); L(em.outputs[0],mx.inputs[2]); L(mu.outputs[0],mx.inputs[0]); L(mx.outputs[0],ou.inputs[0]); return m
+FEUERM=weichstoff('feuer',1.5,.30,.95); RAUCHM=weichstoff('rauch',0,.25,.5,False); FEUER=[]; RAUCH=[]; NR,NQ=22,14
+def koerper(name,m,n_v,F,col):
+    me=bpy.data.meshes.new(name); me.from_pydata(np.zeros((n_v,3)).tolist(),[],F); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); a=me.color_attributes.new('c','FLOAT_COLOR','POINT'); a.data.foreach_set('color',np.asarray(col,np.float32).ravel()); me.materials.append(m); q=bpy.data.objects.new(name,me); sc.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False; return q
+def feuer(x,y,b,h,sa,n=13):
+    r=random.Random(sa); F=[]; col=[]; Z=[]
+    for k in range(n):
+        o_=len(col); d=r.gauss(0,.30); Z.append((d*b,r.uniform(-.28,.28)*b,h*r.uniform(.55,1.05)*(1-1.1*abs(d)),b*r.uniform(.12,.21),r.uniform(0,9),r.uniform(.8,1.35)))
+        for i in range(NR+1):
+            u=i/NR; c=mi(hx('#ffd050'),hx('#ff7a14'),min(1,u*2.2)) if u<.45 else mi(hx('#ff7a14'),hx('#c81e08'),(u-.45)/.55)
+            for q in range(NQ): col.append((*c,min(1,u*9+.15)*(1-u**3)))
+        for i in range(NR):
+            for q in range(NQ): F.append((o_+i*NQ+q,o_+i*NQ+(q+1)%NQ,o_+(i+1)*NQ+(q+1)%NQ,o_+(i+1)*NQ+q))
+    FEUER.append((koerper('feuer',FEUERM,len(col),F,col),V((x,y,0)),Z))
+def feuer_setzen(t):
+    u=np.linspace(0,1,NR+1)[:,None]; q=np.linspace(0,TAU,NQ,endpoint=False)[None,:]
+    for b,p,Z in FEUER:
+        W=[]
+        for dx,dy,h,r_,ph,tk in Z:
+            z=t*tk*6+ph; hh=h*(.84+.22*S(z*.9)+.12*S(z*2.3+1)); rad=r_*np.sin(np.minimum(1,u*.93+.07)*math.pi)**.75*(1-.45*u)*(1+.22*np.sin(u*11-z*1.7+q*2)+.12*np.sin(u*19-z*2.6-q*3)); sx=(np.sin(u*5.2-z*1.15)*.15+np.sin(u*9.5-z*1.8)*.07)*u*h+.10*h*u*u; sy=np.sin(u*4.6-z*1.05+2)*.12*u*h
+            W.append(np.stack([p.x+dx*(1-.35*u)+sx+rad*np.cos(q+u*2.2),p.y+dy*(1-.35*u)+sy+rad*np.sin(q+u*2.2),np.broadcast_to(hh*u-.06,rad.shape)],-1).reshape(-1,3))
+        b.data.vertices.foreach_set('co',np.concatenate(W).astype(np.float32).ravel()); b.data.update()
+for i,a in enumerate([(-6.2,4.6,1.8,2.1),(-.9,7.6,2.8,2.7),(5.2,5.0,1.9,2.3),(9.8,7.5,3.2,3.2),(-10.5,7.2,3.0,3.0),(2.2,10.5,3.6,3.4),(-5,11,3.6,3.6),(-13,11,3.4,3.4),(13.5,11,3.4,3.6)]): feuer(*a,i)
+# Rauch: aufquellende Ballen, die aus den Feuern steigen und sich drehen
+for i in range(5):
+    r=random.Random(i+70); n=Netz(RAUCHM); _ku(n,(0,0,0),1,(1,1,1),.42,1.7,34,i)
+    me=_fe(n,'rauch%d'%i); me.hide_render=True; me.visible_shadow=False; RAUCH.append(me)
+BALLEN=[]
+for k,(b,p,Z) in enumerate(FEUER):
+    for j in range(9):
+        r=random.Random(k*20+j); q=bpy.data.objects.new('ballen',RAUCH[(k+j)%5].data.copy()); sc.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False; g=mi(hx('#5a2414'),hx('#2a1420'),r.random()); a=q.data.color_attributes['c']; a.data.foreach_set('color',np.tile(np.array((*g,1),np.float32),len(q.data.vertices))); BALLEN.append((q,p,j/9,r.uniform(.85,1.2),r.uniform(0,9),max(z[2] for z in Z)))
+def rauch_setzen(t):
+    for q,p,ph,tk,sa,h in BALLEN:
+        u=(t*.17*tk+ph)%1; g=(.35+1.5*u)*(h/2.6)*min(1,u*7)*min(1,(1-u)*4); q.location=(p.x+.9*u*u*h+.3*S(sa+u*5),p.y+.3*S(sa*2+u*4),h*(.75+2.1*u)); q.scale=(g*1.1,g,g*.9); q.rotation_euler=(sa+t*.35,sa*2+t*.25,t*.3); q.hide_render=g<.03
 # ---------- Licht und Himmel
 def leuchte(art,p,ziel,st,c,g,w=None):
     l=bpy.data.lights.new('l',art); l.energy=st; l.color=hx(c) if isinstance(c,str) else c; q=bpy.data.objects.new('l',l); q.location=p; sc.collection.objects.link(q)
@@ -219,7 +237,7 @@ for i in LISTE:
     for q,F in((0,KA),(1,NY)): tuch_setzen(F,LAGER[j][q]['tuch']*(1-u)+LAGER[j+1][q]['tuch']*u,t,LAGER[j][q]['B'].inverted()@LAGER[j][q]['H'])
     _,_,br,ab_=kamera(e,s,t); c.lens=br; c.dof.focus_distance=ab_
     for q in(stu,stg): q.hide_render=t<SCHNITT
-    for q,mp,no,vx,vy,vw,sd in KARTEN: mp.inputs['Location'].default_value=(sd+vx*t*3,vy*t,sd); no.inputs['W'].default_value=sd+vw*t
+    feuer_setzen(t); rauch_setzen(t)
     for n_,l in enumerate(FL): l.data.energy=(430+90*S(t*13+n_*2)+70*S(t*23+n_))
     BL.data.energy=sum(e_*math.exp(-(t-z)*17) for z,e_ in((3.10,900),(3.45,260),(3.72,300),(4.05,260),(SCHNITT-.02,900),(FUEHL,350)) if t>=z)
     for o_,m,z in HIEB: x_=max(0,1-(t-z+.04)/.16) if t>=z-.04 else 0; o_.hide_render=x_<=0; m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=5*x_; m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=min(1,x_*1.2)
