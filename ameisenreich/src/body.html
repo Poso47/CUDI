@@ -10,7 +10,7 @@
     <button class="stat lvstat" id="sLvBtn" title="Talentbaum (T)"><small id="sLv">Stufe 1</small><div class="xbar" id="sXp"><i></i></div><span class="tpdot" id="sTp" hidden></span></button>
     <div class="stat"><small id="sYear">Jahr 1</small><b id="sSeason">Frühling</b><div class="sbar" id="sSeasonBar"><i></i></div></div>
     <div class="stat opt-m"><small>Zeit</small><b id="sTime">0:00</b></div>
-    <span class="spacer"></span>
+    <span class="spacer" id="meldO"></span>
     <div id="raubH" hidden></div>
     <div id="revTop">
       <span class="stat" id="sAtt" title="Nächster Angriff" data-sym="feind" hidden><b></b></span>
@@ -31,7 +31,7 @@
   <main id="stage">
     <canvas id="world"></canvas>
     <canvas id="mini" width="180" height="120" aria-label="Übersichtskarte"></canvas>
-    <div id="toasts"></div>
+    <div id="toastO"><div id="toasts" role="status"></div></div>
     <div id="hofS" hidden aria-live="polite"><img id="hofB" alt=""><span id="hofT"></span></div>
     <div id="goals" hidden data-sym="ziel"><h4 id="goalsTitle">Ziele</h4><ul id="goalsList"></ul></div>
     <div id="hint"></div>
@@ -227,7 +227,8 @@
       <div class="card sheet" style="max-width:820px"><h2 id="dsT">Angriff</h2><div id="dsBody"></div><button class="go ghost" data-close>Zurück</button></div>
     </div>
 
-    <div id="rtut" hidden><small>Anleitung</small><span id="rtutT"></span><button id="rtutX" aria-label="Hinweis schließen">×</button></div>
+    <div id="rtut" hidden><small>Anleitung</small><span id="rtutT"></span><button id="rtutX" aria-label="Anleitung zusammenklappen">–</button></div>
+    <button id="rtutK" aria-label="Tipp zeigen" hidden>Tipp</button>
     <button id="ralarm" hidden><b></b><small>Ansehen</small></button>
 <div id="rinfo" hidden></div>
     <div id="bauwahl" hidden></div>

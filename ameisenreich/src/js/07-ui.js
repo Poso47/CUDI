@@ -125,9 +125,11 @@ function toast(msg,kind,ms=4200){
   for (const o of [...box.children]) if (o.textContent === msg || (!kind && o.className === 'toast ')) toastWeg(o);   // nie doppelt, Hinweise zum Tippen immer nur einer
   const el = document.createElement('div');
   el.className = 'toast '+(kind||''); el.textContent = msg; box.appendChild(el);
-  while (box.children.length > (rev ? 2 : 4)) toastWeg(box.firstChild);
+  if (rev && box.children.length > 1){ const L = [...box.children].slice(0,-1); if (kind !== 'danger' && L.some(o => o.classList.contains('danger') && performance.now()-o.seit < 1800)){ toastWeg(el); return; } L.forEach(toastWeg); }   // in der Leiste steht immer nur eine Meldung, Gefahr geht vor
+  while (box.children.length > 4) toastWeg(box.firstChild); el.seit = performance.now();
   el.uhr = setTimeout(() => toastWeg(el), ms);
 }
+function meldOrt(rev){ const o = $(rev ? 'meldO' : 'toastO'), b = $('toasts'); if (b.parentNode !== o) o.appendChild(b); if (rev) $('app').classList.toggle('knapp', o.offsetWidth < 150); }   // im Spiel stehen Meldungen in der Holzleiste oben, nie im Bild
 function toastWeg(el){ clearTimeout(el.uhr); el.remove(); }
 const toastsWeg = () => { for (const o of [...$('toasts').children]) toastWeg(o); };
 const HINTS = {

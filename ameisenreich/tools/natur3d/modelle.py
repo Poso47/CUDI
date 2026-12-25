@@ -343,6 +343,15 @@ def splitter():   # Bruchstück des Bernsteinherzens mit Einschluss. farbe=0 Rie
 exec(open(__file__.replace('modelle.py','welt.py')).read())
 exec(open(__file__.replace('modelle.py','koenigin.py')).read()) if N.startswith('k_') or N=='larve' else globals()[N]()
 if SN and N in('tanne','stumpf','stein'): schneedecke()
+if 'rand' in o:
+    for b_ in list(sc.objects):
+        if b_.type=='MESH' and b_.name.split('.')[0] not in('erde','gang','gras','moos'): kontur(b_,float(o['rand']))
+if 'koen' in o:   # Stil der Königin: glatte Flächen, weiches Licht
+    for m_ in bpy.data.materials:
+        if not m_.node_tree: continue
+        for k_ in m_.node_tree.nodes:
+            if k_.type=='BUMP': k_.inputs['Strength'].default_value*=.12
+            if k_.type=='BSDF_PRINCIPLED': k_.inputs['Roughness'].default_value=min(.5,k_.inputs['Roughness'].default_value)
 # ---- Bild
 bpy.context.view_layer.update(); M=[b for b in sc.objects if b.type=='MESH']; dg=bpy.context.evaluated_depsgraph_get(); P=[m.matrix_world@V(c) for m in M for c in m.bound_box]; a=[min(p[i] for p in P) for i in range(3)]; b=[max(p[i] for p in P) for i in range(3)]
 if o.get('schatten','1')=='1': bpy.ops.mesh.primitive_plane_add(size=60); bpy.context.object.is_shadow_catcher=True

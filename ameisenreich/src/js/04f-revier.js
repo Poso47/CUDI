@@ -79,7 +79,7 @@ for (const k of ZAHM_KEYS) NATUR[k] = {...ZART[k], natur:ZART[k].natur || NATUR_
 for (const k in NATUR) if (NATUR[k].gr) Object.assign(NATUR[k], GROESSE[NATUR[k].gr]);
 const isR = sp => !!(NATUR[sp] && NATUR[sp].gr);   // nur Kämpferinnen haben ein Revier
 const LAGER = 20, BRUT = 21;   // Zonen im Raster neben den Revieren 1 bis 10
-const RWORK = [0, 9, 24, 0, 15, 5];   // Arbeit je Block: Erde, Lehm, Stein (unmöglich), Wurzel, lockere Erde
+const RWORK = [0, 7, 19, 0, 12, 4];   // Arbeit je Block: Erde, Lehm, Stein (unmöglich), Wurzel, lockere Erde
 const BAU = {futter:3, zeit:9, lager:40, brut:3, volk:4, volk0:20, brut0:6, qf:45, chit:4};   // Futter je Block, Bauzeit, Lagerplatz, Eier und Volk je Block, Volk und Eier am Anfang, Vorrat bei der Königin, Chitin je Weg
 const AUF = [6,12,20,32];   // Chitin für Stufe 2 bis 5
 const isQ = (c,k) => c.qKey === k;

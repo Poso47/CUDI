@@ -16,16 +16,17 @@ function hofPlatz(el){   // zwischen den Knopfgruppen und über jedem offenen Fe
 function hofSagt(anlass,zeit,text){
   const el = $('hofS'), t = performance.now()/1000, rg = HOFR[anlass] || 1; if (!G || G.demo) return false;
   if (!el.hidden && rg <= (HOF.r || 0)) return false; if (rg < 4 && t-HOF.t < HOF.pause) return false;
+  if (rg < 5 && !text){ HOF.merk = {a:anlass, t}; return true; }   // im laufenden Spiel ploppt nichts auf: Sie sagt es, wenn man sie antippt
   const s = text || spruch(hofWer(),anlass); if (!s) return false;
   $('hofT').textContent = s; $('hofB').className = 'k_'+hofWer(); if (!$('hofB').getAttribute('src')) $('hofB').src = ASSETS['f_h_'+hofWer()] || antPic('lasius'); el.hidden = false;
   if (!hofPlatz(el)){ el.hidden = true; if (anlass === 'tipp' || anlass === 'oft') HOF.spaet = s; return false; }   // kein Platz neben dem Feld: Antwort kommt, sobald es zu ist
   el.classList.remove('an'); void el.offsetWidth; el.classList.add('an'); HOF.t = t; HOF.r = rg; clearTimeout(HOF.uhr); HOF.uhr = setTimeout(hofStill, zeit || 2600+s.length*45); return true;
 }
 function hofStill(){ clearTimeout(HOF.uhr); $('hofS').hidden = true; HOF.r = 0; }
-function hofTipp(){ const t = performance.now()/1000; HOF.tipp = HOF.tipp.filter(x => t-x < 14); HOF.tipp.push(t); hofStill(); if (HOF.tipp.length >= 4){ HOF.tipp = []; hofSagt('oft'); } else hofSagt('tipp'); }
+function hofTipp(){ const t = performance.now()/1000; HOF.tipp = HOF.tipp.filter(x => t-x < 14); HOF.tipp.push(t); hofStill(); const m = HOF.merk; HOF.merk = null; if (HOF.tipp.length >= 4){ HOF.tipp = []; hofSagt('oft'); } else hofSagt('tipp',0,m && t-m.t < 40 ? spruch(hofWer(),m.a) : ''); }
 function hofUhr(){   // jede Sekunde: Was ist gerade passiert?
   const el = $('hofS'); if (!G || G.demo || !revOn()){ if (!el.hidden && !(G && G.over)) hofStill(); HOF.g = null; return; }
-  const c = G.colonies[0], R = c.rev; if (HOF.g !== G){ hofStill(); HOF.g = G; HOF.spaet = ''; HOF.t = performance.now()/1000-HOF.pause+5; HOF.neu = G.t < 20; HOF.a = R.waveOn || R.inv.length > 0; HOF.f = c.food <= 0; HOF.h = c.hp; HOF.k = null; HOF.l = (cards.lar || []).length; }
+  const c = G.colonies[0], R = c.rev; if (HOF.g !== G){ hofStill(); HOF.g = G; HOF.spaet = ''; HOF.merk = null; HOF.t = performance.now()/1000-HOF.pause+5; HOF.neu = G.t < 20; HOF.a = R.waveOn || R.inv.length > 0; HOF.f = c.food <= 0; HOF.h = c.hp; HOF.k = null; HOF.l = (cards.lar || []).length; }
   if (G.over) return; if (modal || $('app').classList.contains('mo')){ hofStill(); return; }
   if (!el.hidden && !hofPlatz(el)) hofStill();
   if (HOF.spaet && !rpan){ const s = HOF.spaet; HOF.spaet = ''; hofSagt('tipp',0,s); }

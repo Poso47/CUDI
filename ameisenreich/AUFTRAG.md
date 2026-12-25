@@ -280,7 +280,7 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [ ] 11 Start nur mit Königin, ein Arbeiterinnen-Ei, Rest Futter für die erste Sammlerin
 - [ ] 12 Bauen: Futter holen, tragen, arbeiten, zurück; gemeinsam; stärkere Arten tragen mehr
 - [ ] 13 Arbeiterinnen sammeln nicht, bei vielen teilen sie sich auf
-- [ ] 14 Graben ein wenig schneller
+- [x] 14 Graben ein wenig schneller
 - [ ] 15 Umzug der Königin als Animation, Animation für jede Tätigkeit
 - [ ] 16 Ein Block reicht für das erste Kampftier (große mehr), nah an der Königin erlaubt, ein Block Abstand, Kreuzungen dürfen fließen
 - [ ] 17 Duftspur: natürliche Bewegung statt gerader Linie
@@ -288,8 +288,8 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [ ] 19 Überfälle zufällig verteilt und häufiger, Anzahl nach Level
 
 **C Bedienung und Einstieg**
-- [ ] 20 Keine aufploppenden Kommentare, keine Namen im Nest
-- [ ] 21 Anleitung klappt zu einem Knopf zusammen
+- [x] 20 Keine aufploppenden Kommentare, keine Namen im Nest
+- [x] 21 Anleitung klappt zu einem Knopf zusammen
 - [ ] 22 Eine kompakte Anleitung statt drei Level, danach echte Level
 - [ ] 23 Ruckeln und Ladezeit: Ursache finden und beheben
 

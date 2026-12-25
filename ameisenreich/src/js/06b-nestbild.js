@@ -94,7 +94,7 @@ function raumBild(c,id){
   const art = raumArt(c,id), key = art+'|'+XY.map(([x,y]) => x+'.'+y+(da(x,y+1) ? 1 : 0)+(da(x,y-1) ? 1 : 0)+(da(x-1,y) ? 1 : 0)+(da(x+1,y) ? 1 : 0)).join(); let r = RBILD[id]; if (r && r.key === key) return r;
   const xs = XY.map(p => p[0]), ys = XY.map(p => p[1]), bx = Math.min(...xs)-RMAR, by = Math.min(...ys)-RMAR, b = {x:bx, y:by, w:Math.max(...xs)+1+RMAR-bx, h:Math.max(...ys)+1+RMAR-by}, W = b.w*NB, H = b.h*NB, Q = NB/1.78;
   const [t,y] = mkCv(W,H), [d,z] = mkCv(W,H); r = RBILD[id] = {key, b, t, d, c0:'#d8a566', Z}; const LL = biom(), L = id === BRUT ? BRUTBIO : LL && id <= 10 && isG(c.rev.deck[id-1]) ? zuRaum(c.rev.deck[id-1],stOf(c,c.rev.deck[id-1])) : LL && (LL.BIO[art] || LL.BIO[art.replace(/^s5_(\w+)_\d$/,'r_$1')]);
-  if (!L || !L.b){ y.fillStyle = id === LAGER ? '#a9cbd6' : id === BRUT ? '#ea8fc0' : rcol[id-1]; r.c0 = id === LAGER ? '#c3d3cf' : id === BRUT ? '#f0b0c8' : '#d8a566'; y.globalAlpha = .55; y.fillRect(0,0,W,H); return r; }   // Lager und Brutstätte: Sandboden mit eigenem Schimmer
+  if (!L || !L.b){ y.fillStyle = id === LAGER ? '#a9cbd6' : id === BRUT ? '#c98a58' : rcol[id-1]; r.c0 = id === LAGER ? '#c3d3cf' : id === BRUT ? '#e0b088' : '#d8a566'; y.globalAlpha = .55; y.fillRect(0,0,W,H); return r; }   // Lager und Brutstätte: Sandboden mit eigenem Schimmer
   r.c0 = L.b[0]; const sd = 6*7+id;
   for (const x of [y,z]){ x.lineJoin = x.lineCap = 'round'; }
   try {
@@ -146,8 +146,8 @@ function nestBild(c,S){
   const y = C1.getContext('2d'); y.setTransform(1,0,0,1,0,0); y.globalCompositeOperation = 'source-over'; y.globalAlpha = 1; y.clearRect(0,0,W,H); y.lineJoin = 'round';
   y.save(); y.clip(p); y.fillStyle = PAL_N.w; y.fillRect(0,0,W,H); y.fillStyle = 'rgba(10,4,2,.22)'; y.fillRect(0,0,W,H);
   y.save(); y.translate(0,ts*.4); y.strokeStyle = 'rgba(15,6,2,.35)'; y.lineWidth = ts*.14; y.stroke(p); y.clip(p); y.fillStyle = PAL_N.f; y.fillRect(0,-ts,W,H); const Rk = mulberry32(5); for (let k=0;k<NW*NH*2;k++) oval(y,Rk()*W,Rk()*H,ts*(.03+Rk()*.05),ts*(.02+Rk()*.03),0,Rk() < .5 ? 'rgba(255,250,225,.3)' : 'rgba(90,40,10,.16)'); y.restore();
-  // Königin: Schimmer in ihrer Farbe im Sand
-  const q = c.chambers[0], qx = (q.gx+1)*ts, qy = (q.gy+1.1)*ts, qg = y.createRadialGradient(qx,qy,0,qx,qy,ts*1.7); qg.addColorStop(0,alphaC(QUEENS[c.qKey].c,.5)); qg.addColorStop(1,alphaC(QUEENS[c.qKey].c,0)); y.fillStyle = qg; y.fillRect(qx-ts*2,qy-ts*2,ts*4,ts*4);
+  // Königin: warmes Licht im Sand, kein farbiges Leuchten
+  const q = c.chambers[0], qx = (q.gx+1)*ts, qy = (q.gy+1.1)*ts, qg = y.createRadialGradient(qx,qy,0,qx,qy,ts*1.7); qg.addColorStop(0,'rgba(255,222,164,.42)'); qg.addColorStop(1,'rgba(255,222,164,0)'); y.fillStyle = qg; y.fillRect(qx-ts*2,qy-ts*2,ts*4,ts*4);
   // 3. Reviere nach Gewicht darüber
   ids.forEach((id,k) => { const r = rb[k], b = r.b, A = GW[k]; for (let i=0;i<vor.length;i++) vor[i] += A[i]; const [e,z] = mkCv(b.w*NB,b.h*NB); z.drawImage(r.t,0,0); z.globalCompositeOperation = 'destination-in'; r.m = maskeB(A,b,(v,i) => vor[i] > .001 ? v/vor[i]*Math.min(1,vor[i]*3) : 0); z.drawImage(r.m,0,0,e.width,e.height); y.drawImage(e,b.x*NB,b.y*NB); });
   ids.forEach((id,k) => { const r = rb[k]; if (id <= 10 ? Z[id].length >= NATUR[R.deck[id-1]].min : true) y.drawImage(r.d,r.b.x*NB,r.b.y*NB); });
@@ -188,7 +188,7 @@ function rasterZeigen(c,L,tt){   // Schaufel: Raster in der Erde, markierte Blö
   for (const [v,f,s] of [[1,'rgba(214,158,40,.72)','#ffe089'],[2,'rgba(90,150,215,.5)','#a9d6ff']]){ ctx.beginPath(); let n = 0; for (let i=0;i<N.mk.length;i++) if (N.mk[i] === v){ kasten(i,2); n++; } if (n){ ctx.fillStyle = f; ctx.fill(); ctx.strokeStyle = s; ctx.lineWidth = 2.2; ctx.stroke(); } }
   for (const k in N.pr){ const i = +k, a = tileC(L,i); if (N.t[i]){ const q = Math.min(1,N.pr[i]/RWORK[N.t[i]]); ctx.fillStyle = '#5e3a22'; ctx.beginPath(); ctx.arc(a.x,a.y,ts*.46*q,0,6.283); ctx.fill(); } }
   // geplante, noch nicht gebaute Blöcke: gestrichelt in der Farbe der Zone, füllt sich beim Bauen von unten
-  for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i]){ const id = N.rv[i], col = id === LAGER ? '#8fd0ff' : id === BRUT ? '#ffb0dc' : rcol[id-1], q = Math.min(1,(N.pr[i] || 0)/BAU.zeit), x = ox+(i%NW)*ts, y = oy+((i/NW)|0)*ts; ctx.save(); ctx.beginPath(); kasten(i,2); ctx.fillStyle = alphaC(col,.2); ctx.fill(); if (q){ ctx.clip(); ctx.fillStyle = alphaC(col,.6); ctx.fillRect(x,y+ts*(1-q),ts,ts*q); ctx.restore(); ctx.save(); } ctx.beginPath(); kasten(i,2); ctx.setLineDash([ts*.2,ts*.14]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore(); }
+  for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i]){ const id = N.rv[i], col = id === LAGER ? '#8fd0ff' : id === BRUT ? '#ffd9a0' : rcol[id-1], q = Math.min(1,(N.pr[i] || 0)/BAU.zeit), x = ox+(i%NW)*ts, y = oy+((i/NW)|0)*ts; ctx.save(); ctx.beginPath(); kasten(i,2); ctx.fillStyle = alphaC(col,.2); ctx.fill(); if (q){ ctx.clip(); ctx.fillStyle = alphaC(col,.6); ctx.fillRect(x,y+ts*(1-q),ts,ts*q); ctx.restore(); ctx.save(); } ctx.beginPath(); kasten(i,2); ctx.setLineDash([ts*.2,ts*.14]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore(); }
 }
 function koenigin(c,L,tt){   // Seitenansicht, atmet leicht und wird mit jeder Stufe größer
   const q = c.chambers[0], {ts,ox,oy} = L, st = qSt(c), b = koenJetzt(c,tt), w = ts*(1.95+st*.13), h = w*b.height/b.width, x = ox+(q.gx+1)*ts, y = oy+(q.gy+1.6)*ts, at = 1, neu = G.t-(c.rev.qstT ?? -99);
