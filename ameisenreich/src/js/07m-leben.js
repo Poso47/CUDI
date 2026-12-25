@@ -108,7 +108,7 @@ function lobLeben(t,still){
 // ---------- Seiten, Fenster und Knöpfe antworten mit Bewegung ----------
 const BEW = typeof Element.prototype.animate === 'function', bewegt = () => BEW && !sanft();
 const kommt = (e,d,y,s = '.94') => e.animate([{opacity:0,translate:`0 ${y}px`,scale:s},{opacity:1,translate:'0 0',scale:'1'}],{duration:320,delay:d,easing:'cubic-bezier(.2,1.35,.4,1)',fill:'backwards'});
-const SEITE = '.ph,.kc,.ed,.mo,.node,.opt,.tiles button,.side,.lbl,.drow,.qk,.ach,.erds,.lr:not(.neu),.gold2,.zel,.sp,#lobQ,.lobt,#larven p,.lq';
+const SEITE = '.ph,.kc,.ed,.mo,.node,.opt,.tiles button,.side,.lbl,.drow,.qk,.erf,.erds,.lr:not(.neu),.gold2,.zel,.sp,#lobQ,.lobt,#larven p,.lq';
 function seiteAuf(p){   // neue Seite: der Kopf kommt von oben, alles andere nacheinander von unten
   if (bewegt()) requestAnimationFrame(() => { const s = document.querySelector(`#menu .pg[data-p="${p}"]`); if (!s || s.hidden || !s.offsetWidth) return; let i = 0;
     for (const e of s.querySelectorAll(SEITE)){ if (i > 26) break; if (!e.offsetParent || e.parentElement.closest(SEITE)) continue; const r = e.getBoundingClientRect(); if (r.top > innerHeight || r.left > innerWidth || !r.width) continue; if (e.classList.contains('ph') || e.id === 'lobQ' || e.classList.contains('lobt')) kommt(e,0,-22,'1'); else kommt(e,Math.min(420,30+i++*22),e.classList.contains('gold2') ? 40 : 20); }

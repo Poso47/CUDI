@@ -195,7 +195,8 @@ function duelEnd(how){   // how: win, lose, weg
   const g = G, c = g.colonies[0], m = DU.me; if (!DU.play) return; DU.play = false; g.over = true; closeModal();
   if (how === 'lose' && DU.peer && DU.peer.over && DU.peer.over.r === m.r) how = 'draw';
   if (how !== 'win' && how !== 'weg') m.over = {r:m.r}; m.r++; m.ready = 0; if (DU.net) duelPush();
-  dayRoll(); if (how !== 'weg' && g.t > 120){ misAdd('duel',1); saveNek(); }
+  dayRoll(); if (how !== 'weg' && g.t > 120){ misAdd('duel',1); saveNek(); if (how === 'win'){ tat('duell'); achHeil(); } }
+  if (DU.mo && how === 'win' && m.fin && m.fin.n === 6) tat('raub');
   const who = DU.peer ? DU.peer.name : 'Gegner';
   $('endTitle').textContent = {win:'Sieg gegen '+who+'!', lose:who+' gewinnt', draw:'Unentschieden', weg:'Verbindung verloren'}[how];
   $('endSub').textContent = {win:'Die gegnerische Königin ist gefallen.', lose:'Deine Königin ist gefallen. '+(stk() > 0 ? 'Die andere Seite hatte stärkere Karten. In der Geschichte steigst du im Rang auf und verbesserst deine Karten.' : 'Ein längerer Weg und mehr Wachen halten Angreifer auf.'), draw:'Beide Königinnen sind gefallen.', weg:who+' war über eine Minute nicht erreichbar. Das Duell zählt nicht.'}[how];

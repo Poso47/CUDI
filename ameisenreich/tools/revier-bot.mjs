@@ -33,6 +33,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
     let nextT = 0;
     while (!G.over && G.t < 1700){
       AR.step(30);
+      if (R.solo){ R.sawQ = true; if (c.ants.length) for (const i of schacht(c)) revMark(c,i,1); continue; }   // Level 1 beginnt eingegraben
       if (G.t < nextT) continue; nextT = G.t+4;
       const lagerN = (l < 1 ? 0 : 4)+(l > 2 ? 4 : 0)+(l > 12 ? 4 : 0)+(STORY[l].goals.some(g => g.k === 'stock') ? 8 : 0), pop = wVoll(c), sam = rvPop(c,'flavus');
       grow('brut', 4); if (l >= 1 && c.st.born >= 2) grow('lager', Math.min(lagerN, revStore(c)*.75 < c.food ? 99 : 4)); if (pop > wCap(c)-3 && c.food > 30) grow('brut', Math.min(l > 5 ? 14 : 10, (PL.brut||[]).length+1));

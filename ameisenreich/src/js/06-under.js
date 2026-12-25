@@ -6,7 +6,8 @@ let camAuto = true, camBox = 0;   // Kamera folgt dem Nest, bis man selbst zoomt
 function camZiel(){   // Ausschnitt um alles Gegrabene. Der erste Gang nach oben zählt nicht, am Anfang ist man nah bei der Königin
   const c = G.colonies[0], N = c.nest, q = c.chambers[0], cx = NW>>1; let a = q.gx, b = q.gx+2, o = q.gy, u = q.gy+2;
   for (let i=0;i<N.t.length;i++) if (N.t[i] === 0){ const x = i%NW, y = (i/NW)|0; if (x === cx && y < q.gy && !N.rv[i] && !(y && (N.t[i-1] === 0 || N.t[i+1] === 0))) continue; a = Math.min(a,x); b = Math.max(b,x+1); o = Math.min(o,y); u = Math.max(u,y+1); }
-  const nah = Math.min(CAMZ,Math.max(50,VH/5.4)), ts = Math.max(nestFit(),Math.min(nah,VW/(b-a+5),VH/(u-o+2.8)));
+  const So = c.rev && c.rev.solo; if ((So && c.ants.length) || (c.rev && G.t-(c.rev.frei ?? -99) < 9)) o = 0;   // sie gräbt nach oben: der Weg ist im Bild
+  const nah = So && !c.ants.length ? CAMZ : Math.min(CAMZ,Math.max(50,VH/5.4)), ts = Math.max(nestFit(),Math.min(nah,VW/(b-a+5),VH/(u-o+2.8)));
   return {ts, x:(a+b)/2, y:(o+u)/2-26/ts, n:(b-a)*(u-o)+(b-a)*.01};
 }
 function camStart(){ const z = camZiel(); ncam.ts = z.ts; ncam.x = z.x; ncam.y = z.y; camAuto = true; camBox = z.n; }

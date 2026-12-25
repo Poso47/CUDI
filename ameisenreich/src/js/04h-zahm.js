@@ -102,7 +102,7 @@ function zJagd(b,dt){
   b.ph += 9*dt; bugMove(b,36*dt);
 }
 function zFertig(b){
-  const Z = zz(), sp = b.z.sp, g = giveCard(sp); saveCards(); Z.neu.push(g); Z.n++; dayRoll(); misAdd('zahm',1); saveNek(); b.hp = -1; b.z.ph = 4; zFahne(b,false); fxDust(b.x,b.y,10,20); fxRing(b.x,b.y,'#8fe07a'); sfx('thud',.7);
+  const Z = zz(), sp = b.z.sp, g = giveCard(sp); saveCards(); Z.neu.push(g); Z.n++; dayRoll(); misAdd('zahm',1); saveNek(); tat('zahm'); b.hp = -1; b.z.ph = 4; zFahne(b,false); fxDust(b.x,b.y,10,20); fxRing(b.x,b.y,'#8fe07a'); sfx('thud',.7);
   toast(SPECIES[sp].n+(g.neu ? ' ist gezähmt! Neue Karte in deiner Sammlung.' : ' ist gezähmt! Noch eine Karte dazu.'),'good');
 }
 
@@ -136,7 +136,7 @@ function zLarvenJob(a){   // Arbeiterin füttert, solange genug im Lager liegt
 }
 function zLarveSatt(l,n){ if (!cards.lar.includes(l)) return; l.f = Math.min(LT.futter[l.r],l.f+n); if (l.f >= LT.futter[l.r]) toast('Die Larve ist satt und verpuppt sich. Sie wächst mit jedem geschafften Level.','good'); saveCards(); }
 function zLarvenLevel(){   // geschafftes Level: satte Larven wachsen, fertige schlüpfen
-  const out = []; if (!lAn()) return out; cards.lar = cards.lar.filter(l => { if (l.f < LT.futter[l.r]) return true; if (++l.lv < LT.level[l.r]) return true; out.push(giveCard(l.sp)); return false; }); saveCards(); return out; }
+  const out = []; if (!lAn()) return out; cards.lar = cards.lar.filter(l => { if (l.f < LT.futter[l.r]) return true; if (++l.lv < LT.level[l.r]) return true; out.push(giveCard(l.sp)); if (l.r === 3) tat('larve'); return false; }); saveCards(); return out; }
 
 // ---------- Takt und Speichern ----------
 function zStep(dt){

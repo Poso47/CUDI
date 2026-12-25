@@ -70,6 +70,7 @@ function revRender(c,L,tt){
     else { const fr = insSprite(u.k,u.T,((u.ph|0)%6+6)%6), w = u.king ? ts*2.7 : Math.min(ts*1.9, bugSz(u.k,u.T)*1.68*ts/16), q = w/fr.width; ctx.save(); ctx.translate(x,y); ctx.rotate(u.na ?? 1.57); ctx.scale(q,q); ctx.drawImage(fr,-fr.width/2,-fr.height/2); ctx.restore(); }
     if (u.hitT && g.t-u.hitT < .25) bissFx(x,y,k,(g.t-u.hitT)/.25,ts*(big || u.king ? 1.1 : .7));
     bar(x,y-ts*(big ? 1.1 : u.king ? 1.45 : .7),ts*(big ? 2 : .9),u.hp/u.maxHp,'#ff6a4a'); });
+  dunkelheit(c,L,tt);
   gNest(c,L,tt); zNest(c,L); kNestBild(c,L,tt); raubOben(c,L,pos);
   if (R.fund && g.t-R.fund.t < 2){ const F = R.fund, k = (g.t-F.t)/2, a = tileC(L,F.i), y = a.y-ts*k*.9; ctx.globalAlpha = Math.min(1,(1-k)*2.5); for (let j=0;j<7;j++){ const w = j*.9+k; ctx.strokeStyle = 'rgba(255,232,150,.8)'; ctx.lineWidth = ts*.05; ctx.beginPath(); ctx.moveTo(a.x+Math.cos(w)*ts*(.35+k*.3),y+Math.sin(w)*ts*(.35+k*.3)); ctx.lineTo(a.x+Math.cos(w)*ts*(.5+k*.4),y+Math.sin(w)*ts*(.5+k*.4)); ctx.stroke(); } if (F.k === 'chit') sorte('chit',a.x,y,ts*.24); else klumpen([0,1,2].map(j => ['leaf',a.x+(j-1)*ts*.2,y+(j%2)*ts*.13,j]),ts*.13); nText('+'+F.n,a.x+ts*.5,y-ts*.32,Math.max(12,ts*.3),'#fff3b0'); ctx.globalAlpha = 1; }
   // Aufwertung fertig: Schein über dem Revier
@@ -86,6 +87,12 @@ function revRender(c,L,tt){
   // Zielhilfe des Tutorials
   const T = !settings.tippZu && revTut(c); if (T && T.at){ const i = T.at(c); if (i >= 0){ const kq = QT.includes(i), a = kq ? {x:qx, y:oy+(q0.gy+1)*ts} : tileC(L,i), r = ts*((kq ? 1.35 : 1)+.12*Math.sin(tt*4)); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(a.x,a.y,r,0,6.283); ctx.stroke(); ctx.strokeStyle = '#efa63c'; ctx.beginPath(); ctx.arc(a.x,a.y,r+3,0,6.283); ctx.stroke(); } }
 }
+// Am Anfang ist es dunkel, nur um die Königin ist Licht. Ist der Weg nach oben frei, wird es langsam hell und Tageslicht fällt durch den Schacht
+function dunkelheit(c,L,tt){
+  const R = c.rev, h = R.solo ? 0 : R.frei === undefined ? 1 : Math.min(1,(G.t-R.frei)/5); if (h >= 1 && G.t-(R.frei ?? -99) > 14) return; const {ts,ox,oy} = L, q = c.chambers[0], x = ox+(q.gx+1)*ts, y = oy+(q.gy+1.1)*ts;
+  if (h < 1){ const r = ts*(3.1+h*9+Math.sin(tt*1.3)*.05), g = ctx.createRadialGradient(x,y,ts*1.1,x,y,r), k = .84*(1-h); g.addColorStop(0,'rgba(18,6,10,0)'); g.addColorStop(.55,`rgba(18,6,10,${k*.62})`); g.addColorStop(1,`rgba(14,4,8,${k})`); ctx.fillStyle = g; ctx.fillRect(0,0,VW,VH); }
+  if (!R.solo && c.nest.t[ENT0()] === 0){ const k = Math.min(1,(G.t-R.frei)/2)*Math.min(1,Math.max(0,(14-(G.t-R.frei))/6)), sx = ox+((NW>>1)+.5)*ts, e = oy+(q.gy+1.9)*ts, g = ctx.createLinearGradient(0,oy,0,e); g.addColorStop(0,`rgba(255,240,180,${.62*k})`); g.addColorStop(1,'rgba(255,240,180,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(sx-ts*.42,oy); ctx.lineTo(sx+ts*.42,oy); ctx.lineTo(sx+ts*.85,e); ctx.lineTo(sx-ts*1.15,e); ctx.closePath(); ctx.fill(); }
+}
 let chips = [];   // Flächen der Anzeigen oben, dort steht kein Name
 const revSpotOk = (c,p) => spotOk(c,'queen',p.gx,p.gy,0);
 
@@ -96,16 +103,19 @@ const freiN = c => { let n = 0; for (let i=0;i<c.nest.rv.length;i++) if (frei(c,
 const freiAt = c => { for (let i=0;i<c.nest.rv.length;i++) if (frei(c,i) && !c.nest.rv[i] && i > NW*3) return i; return -1; };
 const RTUT = {
   0:[
-    {t:'Das ist deine Königin. Tippe sie an.', at:qTile, done:c => c.rev.sawQ},
-    {t:'Tippe auf {dig}. In der Erde erscheint ein Raster.', knopf:'dig', done:c => rtool.k === 'dig' || c.nest.dug > 3 || c.nest.mk.includes(1)},
-    {t:'Ziehe neben der Königin über mindestens 4 Blöcke. Gelbe Blöcke räumen deine Arbeiterinnen weg.', stark:1, at:besides, done:c => c.nest.mk.filter(v => v === 1).length+c.nest.dug >= 4},
-    {t:'Sie tragen die Erde Block für Block nach oben. Warte, bis die Fläche frei ist.', stark:1, done:c => c.nest.dug >= 4},
+    {t:'Das ist deine junge Königin, ganz allein. Tippe sie an, dann legt sie ihr erstes Ei.', at:qTile, done:c => c.rev.sawQ},
+    {t:'Ein einziges Ei. Erst Larve, dann Puppe, dann schlüpft deine erste Arbeiterin.', done:c => c.ants.length > 0 || !c.rev.solo},
+    {t:'Zeig ihr den Weg nach oben. Tippe auf {dig}, in der Erde erscheint ein Raster.', knopf:'dig', done:c => rtool.k === 'dig' || !c.rev.solo || c.nest.mk.includes(1)},
+    {t:'Ziehe von der Königin gerade nach oben bis an die Oberfläche.', stark:1, at:c => schacht(c)[1], done:c => !c.rev.solo || schacht(c).every(i => c.nest.t[i] === 0 || c.nest.mk[i] === 1)},
+    {t:'Sie räumt Block für Block weg. Gleich fällt Licht herein.', stark:1, done:c => !c.rev.solo},
+    {t:'Der Rest Futter reicht genau für eine Sammlerin. Tippe die Königin an, wähle die gelbe Ameise und dann {egg}.', at:qTile, feld:['flavus','one'], done:c => c.rev.q.length > 0 || rvPop(c,'flavus')+rvBrood(c,'flavus') > 0 || c.st.gathered > 0},
+    {t:'Deine erste Sammlerin wächst heran. Tippe schon mal auf {up} und schau dich um.', knopf:'view', done:c => view === 'surface' || c.st.gathered >= 5},
+    {t:'Wähle {trail} und ziehe eine Linie vom Hügel zum Futter. Sammlerinnen folgen dem Duft.', knopf:'trail', done:c => c.st.gathered >= 5},
+    {t:'Futter kommt herein! Tippe die Königin an, wähle die gelbe Ameise und dann {auto}: So legt sie von selbst Sammlerinnen nach.', at:qTile, feld:['flavus','auto'], done:c => c.rev.auto.flavus || rvPop(c,'flavus') >= 4},
+    {t:'Mehr Volk braucht mehr Platz. Tippe auf {dig} und ziehe neben der Königin über mindestens 4 Blöcke.', knopf:'dig', at:besides, done:c => freiN(c) >= 4 || c.nest.mk.filter(v => v === 1).length >= 4},
     {t:'Gebaut wird nur auf freier Fläche. Tippe auf {bau} und wähle {brut}, die Brutstätte.', knopf:'bau', done:c => (rtool.k === 'bau' && rtool.z === 'brut') || zPlan(c,'brut') >= 4},
     {t:'Ziehe über 4 freie Blöcke. Arbeiterinnen holen Futter und bauen damit.', stark:1, at:freiAt, done:c => zPlan(c,'brut') >= 4},
-    {t:'Jetzt fehlt Futter. Tippe auf {up}.', knopf:'view', done:c => view === 'surface' || c.st.gathered >= 20},
-    {t:'Wähle {trail} und ziehe eine Linie vom Hügel zum Futter. Sammlerinnen folgen dem Duft.', knopf:'trail', done:c => c.st.gathered >= 20},
-    {t:'Mit Futter legt sie Eier. Tippe die Königin an, wähle die gelbe Ameise und dann {auto}: So legt sie von selbst Sammlerinnen nach.', at:qTile, feld:['flavus','auto'], done:c => c.rev.auto.flavus || c.st.born > 0 || c.rev.brood.length > 1},
-    {t:'Sieh zu: Ei, Larve, Puppe, Ameise. Arbeiterinnen tragen die Eier in die Brutstätte und füttern sie.', done:c => c.st.born >= 3},
+    {t:'Aus einem Ei wird ein Volk. Lege auch Arbeiterinnen nach, sie graben, bauen und tragen die Brut.', done:c => c.st.born >= 6},
   ],
   1:[
     {t:'Neu: das Futterlager. Grabe Platz, tippe auf {bau} und baue 4 Blöcke {lager}.', knopf:'bau', done:c => zPlan(c,'lager') >= 4},
@@ -213,11 +223,12 @@ function revUp(){
   const {x,y} = d.t, i = nIdx(x,y);
   if (rpan && !(roomAt(c,x,y) === 0 || c.nest.rv[i])){ rpan = null; return revHud(); }
   if (rtool.k === 'queen'){ const e = moveQueen(c,x,y); toast(e || 'Die Königin ist umgezogen.', e ? 'rain' : 'good'); if (!e) rtool = {k:'none'}; revHud(); return; }
-  const r = roomAt(c,x,y); if (r === 0){ openRev({k:'queen'},i); return hofTipp(); }
+  const r = roomAt(c,x,y); if (r === 0){ const so = c.rev.solo; openRev({k:'queen'},i); return so ? undefined : hofTipp(); }
   const z = c.nest.rv[i]; if (z) return openRev(z <= 10 ? {k:'rv', sp:c.rev.deck[z-1]} : {k:z === LAGER ? 'lager' : 'brut'},i);
   toast(c.nest.t[i] === 3 ? 'Stein hält jeden auf, auch deine Gräberinnen.' : c.nest.t[i] === 0 ? 'Freie Fläche. Mit dem Hammer kannst du hier bauen.' : rtool.k === 'bau' ? 'Hier ist noch Erde. Grabe zuerst mit der Schaufel frei.' : 'Erde. Mit der Schaufel gräbst du sie weg.');
 }
-function openRev(s,i = -1){ rpan = s; rdown = false; rtool = {k:'none', z:rtool.z}; if (s.k === 'queen') G.colonies[0].rev.sawQ = true; $('rpanB').scrollLeft = 0; revHud(); panFrei(i); }
+function openRev(s,i = -1){ { const R = G.colonies[0].rev; if (R.solo){ if (s.k === 'queen') R.sawQ = true; return revHud(); } }   // am Anfang gibt es noch nichts zu bestellen: Antippen heißt, sie legt ihr Ei
+  rpan = s; rdown = false; rtool = {k:'none', z:rtool.z}; if (s.k === 'queen') G.colonies[0].rev.sawQ = true; $('rpanB').scrollLeft = 0; revHud(); panFrei(i); }
 function revSheet(){   // Info-Seite: nur zum Lesen, die Knöpfe sind im Feld
   const c = G.colonies[0], R = c.rev, s = rsheet, T = (h,p) => `<div class="up"><h3>${h}</h3><p>${mitSym(p)}</p></div>`; let t, sub, h;
   if (s.k === 'queen'){ const n = pathLen(c); t = G.opts.level < 3 ? 'Deine Königin' : QUEENS[c.qKey].n; sub = `Leben ${Math.ceil(c.hp)} von ${c.maxHp} · Futter bei ihr ${Math.floor(R.qf)} · Weg zu ihr: ${n} Blöcke (${pathWord(n)})`;
@@ -242,7 +253,7 @@ function revEnd(won){
   if (first){ nk = L.rang > cards.rang ? RANG_N : 0; if (nk) nektar(nk, 'Rang '+L.rang+' erreicht'); cards.won = i+1; try { navigator.storage.persist().catch(() => {}); } catch(e){} if (L.rang) cards.rang = Math.max(cards.rang,L.rang); if (L.gibt) got.push(giveCard(L.gibt)); if (L.wabe) for (let k=0;k<3;k++) got.push(giveCard(rollCard())); if (cards.deck.length < rvn()) for (const g of got) if (cards.deck.length < rvn() && !cards.deck.includes(g.k)) cards.deck.push(g.k); saveCards(); }
   const E = expEnde(won,first), nq = Object.keys(RQ).filter(k => RQ[k].ab > vl0 && RQ[k].ab <= cards.vl && !cards.kq.includes(k));
   if (G.zz) for (const k of G.zz.neu) got.push(k); if (won) got.push(...zLarvenLevel());
-  const last = i >= STORY.length-1, c = G.colonies[0]; if (won && last) achGive('herrscher');
+  const last = i >= STORY.length-1, c = G.colonies[0]; achPruef();
   $('endTitle').textContent = won ? (i === K.bis ? 'Kapitel '+(kapOf(i)+1)+' geschafft: '+K.n : 'Level geschafft') : 'Deine Königin ist gefallen';
   $('endSub').textContent = won ? (first ? (i+1 === RAUB.ab ? 'Im Duell wartet jetzt der Splitterraub. ' : '')+(L.rang ? 'Rang '+L.rang+(LVR.includes(L.rang) ? ': Kartenstufe '+(LVR.indexOf(L.rang)+1)+' ist jetzt möglich' : '')+'. ' : '')+(nk ? '+'+nk+' Nektar. ' : '')+'Neue Karten für deine Sammlung:' : got.length ? 'Neue Karten für deine Sammlung:' : 'Dieses Level hattest du schon geschafft.') : pathLen(c) < 9 ? 'Der Weg zu ihr war nur '+pathLen(c)+' Blöcke lang. Grabe sie tiefer ein und stelle Kriegerinnen an den Weg.' : 'Mehr Kriegerinnen oder Wachen am Weg zur Königin halten Feinde länger auf.';
   { const w = won && i === K.bis; $('endWende').hidden = !w; $('endWende').textContent = w ? WENDE[kapOf(i)] : ''; }

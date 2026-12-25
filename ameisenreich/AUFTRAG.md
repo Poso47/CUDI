@@ -331,6 +331,6 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Zwölf neue Erfolge als Trophäen (`tools/entwurf-start/erfolge.js`)
 - [x] Ja des Nutzers zu Start und Erfolgen (26.12.)
 - [x] Bildfolge Film: Schlacht, Flucht, letzte Larve, sie frisst die Mutter, Kokon, junge Königin (`tools/entwurf-start/ende.mjs`)
-- [ ] Erfolge einbauen (Nektar nur für die vier schwersten)
-- [ ] Spielstart mit Königin allein einbauen
+- [x] Erfolge einbauen (Nektar nur für die vier schwersten, `src/js/07b-ach.js`, Bilder `tusche-bauen.mjs nur=^erf`)
+- [x] Spielstart mit Königin allein einbauen (`alleinStart`, `alleinSchritt` in `04f-revier.js`, Test `tools/start-test.mjs`)
 - [ ] Film nach dem Ja umbauen

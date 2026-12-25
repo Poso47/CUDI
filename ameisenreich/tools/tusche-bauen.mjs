@@ -10,6 +10,8 @@ let leer = H0; for (const n of ['wort','schild','blattR','kart','klammer','schnu
 let voll = H0.slice(0,ende)+gib+'}'; voll = voll.replace('for(let i=0;i<5;i++){const u=-w*.2','for(let i=0;i<0;i++){const u=-w*.2');
 await p.addScriptTag({content:leer.replace('function TUSCHE','function TUSCHE_LEER')}); await p.addScriptTag({content:voll});
 const src = readFileSync(D+'tools/entwurf-welt/bereiche.js','utf8'); await p.addScriptTag({content:src.replace("if(typeof TUSCHE==='function')TUSCHE({","window.TB={").replace('}});\nreturn async','}};\nreturn async')});
+await p.evaluate(async () => { window.IMG_DIG = await new Promise((r,e) => { const m = new Image(); m.onload = () => r(m); m.onerror = () => e(new Error('Schaufel fehlt')); m.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sym('dig').replace(/<g class="kn"[\s\S]*?<\/g><g class="ic">/,'<g class="ic">').replace('viewBox="0 0 106 106"','viewBox="-8 -8 122 122"').replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"')); }); });
+await p.evaluate(async () => { window.IMG_SPL = await Promise.all([0,1,2,3,4,5].map(i => new Promise((r,e) => { const m = new Image(); m.onload = () => r(m); m.onerror = () => e(new Error('Splitter '+i+' fehlt')); m.src = ASSETS['splitter'+i%3]; }))); });
 const o = await p.evaluate(nur => { const re = new RegExp(nur), out = {}, W = 844, H = 390, S = Math.sin, C = Math.cos;
   const B = {...TB, tier:() => 0, queen:() => 0, seiten:{}}, L = TUSCHE(B), Z = B.Z, l = {...TB, tier:() => 0, queen:() => 0, scheibe:() => 0, seiten:{}}; TUSCHE_LEER(l);
   const {linie,kurve,strich,weg,fl,tr,schild,stein,spitze,krone,ameise,kart,klammer,schnur,FB,stufe,erde,brett,zettel,schloss,T} = L;
@@ -45,6 +47,23 @@ const o = await p.evaluate(nur => { const re = new RegExp(nur), out = {}, W = 84
   for (const [n,c] of [['gelb','#ffcf3a'],['orange','#e08a4a'],['gruen','#7fb04a'],['blau','#6a9ad0'],['holz','#a87444'],['holz2','#94623a']]) bild('brett_'+n,220,60,x => brett(x,108,27,196,44,c,{gelb:4,orange:5,gruen:6,blau:7,holz:8,holz2:9}[n],0));
   for (const [n,w,h,c,s] of [['breit',306,112,'#7a4428',3],['hoch',150,104,'#84492a',5],['hoch2',206,126,'#74402a',8],['flach',330,30,'#7a4428',2],['grau',330,30,'#4a4058',3]]) bild('stufe_'+n,w+14,h+20,x => stufe(x,4,8,w,h,c,s),1.9);
   bild('sims',560,34,x => stufe(x,4,8,546,18,'#6c3a26',3),1.7);
+  // ---- Erfolge: zwei Trophäen je Erdstufe. Boden der Trophäe bei y = 76, Mitte bei x = 86 ----
+  for (const i of [1,2,3]) bild('erfst'+i,398,60,x => stufe(x,5,9,386,42,'#7a4428',i*4+1),2);
+  { const E = TUSCHE({...TB, seiten:{}}), zahn = (x,a,b,h,d,c = '#e9d2a4') => { x.save(); x.translate(a,b); x.rotate(d); fl(x,kurve([[-9,0],[-11,-h*.4],[-3,-h*.8],[9,-h],[4,-h*.6],[9,-h*.2],[9,0]],true,.8,h|0),c,{sch:5,sx:3,wurf:3,lw:3}); x.restore(); };
+    const krume = (x,l) => { for (const [a,b,r] of l) fl(x,kurve([[a-r,b],[a-r*.3,b-r],[a+r,b-r*.4],[a+r*.7,b+r*.5],[a-r*.5,b+r*.6]],true,1.4,a|0),'#7a4428',{wurf:2,sch:4,lw:2.6}); };
+    const erf = (n,f) => bild('erf_'+n,172,88,f,2.5,.88);
+    erf('ei',x => { fl(x,kurve([[46,74],[42,56],[50,50],[56,57],[64,49],[72,57],[80,51],[84,60],[80,75],[63,79]],true,.7,3),'#fff1cf',{sch:6,sx:3,wurf:3,lw:3}); fl(x,kurve([[86,79],[92,70],[104,71],[112,78],[100,81]],true,.8,5),'#fff1cf',{sch:3,wurf:2,lw:2.6}); ameise(x,96,64,.66,{c:'#8a3420',k:-.24}); });
+    erf('maul',x => { x.save(); x.translate(92,36); x.rotate(-.62); x.translate(-92,-36); x.drawImage(IMG_DIG,54,-2,72,72); x.restore(); krume(x,[[52,74,9],[72,71,13],[96,72,14],[118,75,8]]); });
+    erf('haus',x => { ameise(x,54,75,.62,{c:'#a8432a'}); ameise(x,116,75,.62,{c:'#c08a2a',um:1,p:2}); ameise(x,84,49,.6,{c:'#5a3a46',p:4,k:-.06}); });
+    erf('heil',x => { fl(x,kurve([[36,66],[86,60],[136,66],[140,76],[86,82],[32,76]],true,.8,4),'#a8324a',{sch:7,sx:3,wurf:3,lw:3.2}); krone(x,86,40,.84,-.07); });
+    erf('boss',x => { zahn(x,58,75,44,-.36); zahn(x,116,75,60,.17); zahn(x,86,77,32,-.05); krume(x,[[74,77,5],[100,78,5]]); });
+    erf('duell',x => { zahn(x,54,72,62,.66); x.save(); x.translate(172,0); x.scale(-1,1); zahn(x,54,72,62,.66); x.restore(); fl(x,kurve([[62,24],[86,17],[111,25],[108,54],[86,78],[65,55]],true,1,8),'#c8402f',{sch:8,sx:6,wurf:4,lw:3.4}); x.fillStyle = '#f0a62a'; x.fill(weg(kurve([[86,24],[103,30],[101,51],[86,69]],true,.8,9))); });
+    erf('raub',x => { const I = [0,1,2,3,4,5].map(i => IMG_SPL[i]), O = [[48,75,-.5,34],[122,76,.5,34],[70,76,-.16,40],[102,77,.2,40],[86,56,.04,42],[86,80,.7,26]]; O.forEach(([a,b,d,h],i) => { const m = I[i], w = h*m.width/m.height; x.save(); x.translate(a,b); x.rotate(d); x.drawImage(m,-w/2,-h,w,h); x.restore(); }); });
+    erf('zahm',x => { fl(x,kurve([[54,75],[50,46],[60,25],[86,20],[112,25],[122,46],[118,75],[86,79]],true,1.2,6),'#b98046',{sch:8,sx:5,wurf:4,lw:3.4}); x.fillStyle = '#e2b472'; x.fill(weg(kurve([[60,70],[57,47],[66,30],[86,26],[106,30],[115,47],[112,70],[86,74]],true,1,7))); const z = Object.keys(NATUR).filter(k => isZ(k) && !isG(k))[4]; TB.tier(x,z,3,86,50,50,-1.57); });
+    erf('larve',x => { x.translate(86,77); x.scale(1.14,1.14); for (let i=0;i<5;i++){ const t = i/4, u = -26+t*50, v = -12-S(t*3.1)*17, r = 11+S(t*3.14)*4; fl(x,kurve([[u-r,v],[u,v-r],[u+r,v],[u,v+r]],true,.5,i+2),i === 4 ? '#ffe9a8' : '#ffd766',{wurf:i ? 0 : 2,sch:4,sx:2,lw:2.8}); } x.fillStyle = T; x.beginPath(); x.arc(29,-13,2.6,0,7); x.fill(); });
+    erf('linie',x => { for (const [sp,a,b,d,n,st] of [['atta',62,43,-.16,3,2],['oeco',108,42,.12,5,4]]) E.kart(x,sp,a,b,46,{n,name:0,d,st}); });
+    erf('hof',x => TB.queen(x,'warrior',84,78,122,0));
+    erf('herz',x => { fl(x,kurve([[86,20],[104,5],[124,14],[122,38],[104,60],[86,78],[66,58],[50,38],[50,14],[69,5]],true,1.4,5),'#f2a02a',{sch:9,sx:7,wurf:4,lw:3.8}); strich(x,62,22,70,34,4,'#ffe08a',0); strich(x,88,20,80,42,3); strich(x,80,42,92,56,3); krume(x,[[70,78,6],[104,78,7]]); }); }
   bild('schnur',560,26,x => schnur(x,[[4,4],[270,18],[556,5]],3.4),1.8); bild('ast',560,30,x => { const P = kurve([[2,18],[180,9],[360,17],[556,8]],false,0,4); linie(x,P,17,T,false,2); linie(x,P,11,'#8a5a38',false,2); },1.8);
   bild('wurzel',210,48,x => { const P = kurve([[3,5],[50,32],[100,36],[150,26],[205,6]],false,0,6); linie(x,P,13,T,false,3); linie(x,P,7.6,'#8a5a38',false,3); });
   for (const [n,c,s] of [['a','#a5cc48',3],['b','#e8b84a',4],['c','#ea964a',5]]) bild('blatt_'+n,510,88,x => zettel(x,258,40,456,70,c,s),1.8);

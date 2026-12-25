@@ -46,7 +46,7 @@ const misAdd = (k,n) => { if (n > 0) NEK.cnt[k] = (NEK.cnt[k] || 0)+n; };
 let misB = null;
 function misTick(){   // Zuwachs im laufenden Spiel zählen
   if (!G || G.demo) return; dayRoll(); const c = G.colonies[0], now = {food:c.st.gathered, born:c.st.born, kill:c.st.kills, dig:c.nest ? c.nest.dug : 0};
-  if (misB && misB.g === G){ let ch = false; for (const k in now) if (now[k] > misB.s[k]){ misAdd(k, now[k]-misB.s[k]); ch = true; } if (ch) saveNek(); }
+  if (misB && misB.g === G){ let ch = false; for (const k in now) if (now[k] > misB.s[k]){ misAdd(k, now[k]-misB.s[k]); if (k === 'dig') tat('dig',now[k]-misB.s[k]); ch = true; } if (ch) saveNek(); }
   misB = {g:G, s:now};
 }
 setInterval(() => { try { misTick(); } catch(e){ dbgError(e,'aufgaben'); } }, 1000);

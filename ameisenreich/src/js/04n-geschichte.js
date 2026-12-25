@@ -1,6 +1,6 @@
 // ---------- Das Bernsteinherz, Sicht der Ameisen: ein Text je Level, eine Wendung je Kapitel (GESCHICHTE.md). Regelhinweise stehen im zweiten Satz ----------
 const GESCH = [
-  'Alles verloren, nur die Larve nicht. Grabe, baue und ziehe Brut auf. Hier unten sucht euch noch niemand.',
+  'Ganz allein, tief in der Erde. Ein Ei, ein Rest Futter, mehr ist nicht geblieben. Hier unten sucht euch noch niemand.',
   'Oben suchen Späher nach Karmina. Die Gelbe Wiesenameise gräbt mehr als doppelt so schnell: Bring die Königin tiefer in Sicherheit.',
   'Ohrwürmer haben den Duft der Larve gefunden. Sie laufen durch deine Gänge zu Königin und Brut. Lange Wege und Kriegerinnen halten sie auf.',
   'Zwei Nester im Laub. Feuerwanzen sind friedlich, Ohrwürmer nicht: Schicke die Fahne erst los, wenn du mindestens 12 Kriegerinnen hast. Dein Deck wählst du ab jetzt selbst.',

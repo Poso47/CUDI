@@ -171,7 +171,7 @@ function step(dt){
     if (g.demo){ if (!g.colonies.some(c => c.alive) || g.t > 900) newGame({mode:'demo', biome:G.biome}); }
     else {
       const p = g.colonies[0];
-      g.minHp = Math.min(g.minHp, p.hp/p.maxHp);
+      if (!(p.rev && (p.rev.solo || G.t-(p.rev.frei ?? -99) < 60))) g.minHp = Math.min(g.minHp, p.hp/p.maxHp);   // am Anfang ist sie schwach, das kostet keinen Stern
       if (!p.alive) endGame(false);
       else if (g.steps % 15 === 0){ checkGoals(); if (g.goalDone.length && g.goalDone.every(Boolean)) endGame(true); }
     }

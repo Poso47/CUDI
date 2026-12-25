@@ -336,7 +336,7 @@ function toMenu(){ if (duelOn()) return openSend(); saveGame(); showMenu(); }
 
 function endGame(won){
   if (G.opts.mode === 'duel') return duelEnd(won ? 'win' : 'lose'); const g = G; g.over = true;
-  if (won && !g.demo){ achGive('sieg'); }
+  if (won && !g.demo) achHeil();
   store.del(SAVE_KEY); store.del(SAVE_BAK);
   if (g.colonies[0].rev) return revEnd(won);
   const c = g.colonies[0], o = g.opts, old = o.mode === 'campaign';   // old: Spielstand der früheren Kampagne
