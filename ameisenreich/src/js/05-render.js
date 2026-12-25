@@ -726,22 +726,20 @@ function drawBeetle(s){
   else { ctx.fillStyle = '#241c33'; ctx.beginPath(); ctx.ellipse(s.x,s.y,16,10,s.a,0,6.283); ctx.fill(); }
   if (s.hp < s.maxHp){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-26,34,5,2.5); ctx.fill(); ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-25,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill(); }
 }
+// Sandtrichter als Höhenbild gerechnet: loser Rand, rutschende Stufen, Körner, Licht von oben links
+const PITB = []; function pitBild(k){
+  if (PITB[k]) return PITB[k]; const N = 240, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), I = x.createImageData(N,N), d = I.data, h = new Float32Array(N*N), E = N/3.2;
+  for (let j=0;j<N;j++) for (let i=0;i<N;i++){ const u = (i-N/2)/E, v = (j-N/2)/E, a = Math.atan2(v,u), q = fbm(Math.cos(a)*2+9+k*7,Math.sin(a)*2+9,k+3), r = Math.hypot(u,v)*(1.12-.24*q); let z;
+    if (r < 1){ z = -1.04+r*1.25+.028*Math.sin(r*24+q*9)+.05*fbm(Math.cos(a)*7+20,Math.sin(a)*7+r*1.5+20,k+5); } else z = .1+.16*Math.exp(-((r-1.08)**2)*55)-.1*Math.min(1,(r-1)*2.6); h[j*N+i] = z+(fbm(i/5,j/5,k+8)-.5)*.045+(hash2(i>>1,j>>1,k)-.5)*.02; }
+  for (let j=0;j<N;j++) for (let i=0;i<N;i++){ const o = (j*N+i)*4, u = (i-N/2)/E, v = (j-N/2)/E, r = Math.hypot(u,v), gx = h[j*N+Math.min(N-1,i+1)]-h[j*N+Math.max(0,i-1)], gy = h[Math.min(N-1,j+1)*N+i]-h[Math.max(0,j-1)*N+i], l = Math.max(.12,.72-(gx*.8+gy*1.05)*-13*.5)*(r < 1 ? .5+.5*Math.min(1,r*1.15) : 1), g = (hash2(i,j,k+2)-.5)*22;
+    d[o] = Math.min(255,222*l+g); d[o+1] = Math.min(255,182*l+g); d[o+2] = Math.min(255,122*l+g*.8); d[o+3] = 255*Math.max(0,Math.min(1,(1.52-r-(fbm(i/9,j/9,k+4)-.5)*.35)*3.2)); }
+  x.putImageData(I,0,0); return PITB[k] = c; }
 function drawPit(s, tt){
   if (s.big){ ctx.save(); ctx.translate(s.x,s.y); ctx.scale(s.big,s.big); ctx.translate(-s.x,-s.y); drawPit({...s,big:0},tt); ctx.restore(); return; }
-  const R = PIT_R*1.15, x = s.x, y = s.y;
-  let gr = ctx.createRadialGradient(x,y,R*.9,x,y,R*1.5); gr.addColorStop(0,'rgba(214,186,130,.75)'); gr.addColorStop(1,'rgba(214,186,130,0)');   // aufgeworfener Rand
-  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x,y,R*1.5,0,6.283); ctx.fill();
-  ctx.save(); ctx.beginPath(); ctx.arc(x,y,R,0,6.283); ctx.clip();
-  gr = ctx.createRadialGradient(x+R*.12,y+R*.12,1,x,y,R); gr.addColorStop(0,'#1e140b'); gr.addColorStop(.25,'#5a4128'); gr.addColorStop(.7,'#a8875a'); gr.addColorStop(1,'#c9a66e');
-  ctx.fillStyle = gr; ctx.fillRect(x-R,y-R,R*2,R*2);
-  gr = ctx.createLinearGradient(x-R,y-R,x+R,y+R); gr.addColorStop(0,'rgba(20,12,4,.55)'); gr.addColorStop(.5,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(255,236,190,.35)');   // Innenwand: oben links Schatten, unten rechts Licht
-  ctx.fillStyle = gr; ctx.fillRect(x-R,y-R,R*2,R*2);
-  ctx.lineWidth = .7;   // Rieselspuren, unregelmäßig
-  for (let k=0;k<9;k++){ const a = k/9*6.283+hash2(s.x|0,k,3)*.6, l0 = .55+hash2(k,s.y|0,4)*.4; ctx.strokeStyle = `rgba(70,50,28,${.08+hash2(k,k,5)*.1})`;
-    ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*R*l0, y+Math.sin(a)*R*l0); ctx.lineTo(x+Math.cos(a+.2)*R*.3, y+Math.sin(a+.2)*R*.3); ctx.stroke(); }
-  ctx.restore();
-  const m = Math.sin(tt*3+s.x)*.25; ctx.strokeStyle = '#2a1c10'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';   // schnappende Kiefer
-  for (const k of [-1,1]){ ctx.beginPath(); ctx.moveTo(s.x+k*1.5, s.y+2); ctx.quadraticCurveTo(s.x+k*(5+m*3), s.y-3, s.x+k*(1.5-m*2), s.y-7); ctx.stroke(); }
+  const R = PIT_R*1.15, x = s.x, y = s.y, b = pitBild((s.x*7+s.y*3|0)&3), w = R*3.2; ctx.drawImage(b,x-w/2,y-w/2,w,w);
+  const m = Math.sin(tt*3+s.x)*.25; ctx.lineCap = 'round';   // Kopf und schnappende Kiefer, halb im Sand
+  ctx.fillStyle = '#2a1a0e'; ctx.beginPath(); ctx.ellipse(x,y+3,4.6,3.6,0,0,6.283); ctx.fill(); ctx.fillStyle = '#6a4526'; ctx.beginPath(); ctx.ellipse(x,y+2.4,3.6,2.5,0,0,6.283); ctx.fill();
+  for (const [c,l] of [['#1c0f07',3],['#a86a34',1.5]]){ ctx.strokeStyle = c; ctx.lineWidth = l; for (const k of [-1,1]){ ctx.beginPath(); ctx.moveTo(x+k*2, y+1); ctx.quadraticCurveTo(x+k*(7+m*4), y-4, x+k*(2-m*3), y-10); ctx.stroke(); } }
   if (s.hp < s.maxHp){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-PIT_R-8,34,5,2.5); ctx.fill(); ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-PIT_R-7,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill(); }
 }
 

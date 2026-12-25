@@ -19,8 +19,8 @@ function toonize(img, sx, sy, sw, sh, ol, keep){
     let r = d[o], g = d[o+1], b = d[o+2]; const l = .3*r+.59*g+.11*b;
     if (a < 225 && l < 60){ d[o] = 20; d[o+1] = 12; d[o+2] = 6; d[o+3] = a < 40 ? 0 : 92; continue; }   // weicher Schatten → flacher Cartoon-Schatten
     if (a < 100){ d[o+3] = 0; continue; }
-    const lq = (Math.min(T-1, Math.floor(l/256*T))+.62)/T*256, k = (.35*l+.65*lq)/(l||1);   // Licht in wenige Stufen
-    r *= k; g *= k; b *= k; const av = (r+g+b)/3; r = av+(r-av)*1.4; g = av+(g-av)*1.4; b = av+(b-av)*1.4;   // kräftigere Farben
+    const t0 = l/256*T, tf = Math.floor(t0), st = t0-tf, lq = (tf+(st < .35 ? 0 : st > .65 ? 1 : (st-.35)/.3)+.12)/T*256, k = (.7*l+.3*lq+6+34*Math.pow(1-l/256,3))/(l||1);   // Licht sanft in Stufen, die Zeichnung der Oberfläche bleibt erhalten
+    r *= k; g *= k; b *= k; const av = (r+g+b)/3; r = av+(r-av)*1.22; g = av+(g-av)*1.22; b = av+(b-av)*1.22;   // etwas kräftigere Farben
     d[o] = r < 0 ? 0 : r > 255 ? 255 : r; d[o+1] = g < 0 ? 0 : g > 255 ? 255 : g; d[o+2] = b < 0 ? 0 : b > 255 ? 255 : b; d[o+3] = 255; m[i] = 1;
   }
   if (ol > 0){ const h = new Uint8Array(n);
@@ -30,15 +30,16 @@ function toonize(img, sx, sy, sw, sh, ol, keep){
   }
   x.putImageData(id,0,0); c.pad = pad; return c;
 }
-const pxScale = () => 1/pixSize();   // Bildpunkte je Welt-Einheit bei Zoom 1
+const pxScale = () => G && G.W*G.H*4 > 1.7e7 ? 1.25 : 1.6;   // Bildpunkte je Welt-Einheit bei Zoom 1
 function shrink(img, sx, sy, sw, sh, tw, th){ const t = document.createElement('canvas'); t.width = tw; t.height = th; const x = t.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(img, sx, sy, sw, sh, 0, 0, tw, th); return t; }
 // Tierbilder: auf echte Pixelgröße verkleinern (1,5× Dichte für die Hauptfiguren), 1-Pixel-Umriss
 const toonFrame = (cvs, worldSize) => { if (!PIX_ON()) return cvs; const t = Math.max(8, Math.round(worldSize*pxScale()*1.5)); return toonize(shrink(cvs, 0, 0, cvs.width, cvs.height, t, t), 0, 0, t, t, 1, true); };
-function toonGround(cv){   // Boden in Pixelauflösung: weich, kräftig, in flache Farbflächen gestuft
-  const W = cv.width, H = cv.height, t = document.createElement('canvas'); t.width = W; t.height = H; const x = t.getContext('2d', {willReadFrequently:true});
-  if ('filter' in x) x.filter = 'blur(2.2px) saturate(1.35) contrast(1.1)'; x.drawImage(cv,0,0); x.filter = 'none';
-  const id = x.getImageData(0,0,W,H), d = id.data, L = 10;
-  for (let i=0;i<d.length;i+=4){ d[i] = Math.round(d[i]/255*L)/L*255; d[i+1] = Math.round(d[i+1]/255*L)/L*255; d[i+2] = Math.round(d[i+2]/255*L)/L*255; }
+function toonGround(cv){   // Boden: weich gemalt, ruhiger und heller als die Dinge darauf, damit Ameisen und Futter lesbar bleiben
+  const W = cv.width, H = cv.height, t = document.createElement('canvas'); t.width = W; t.height = H; const x = t.getContext('2d', {willReadFrequently:true}), B = BIOMES[G.biome] || BIOMES.forest;
+  if ('filter' in x) x.filter = `blur(${(1.1*pxScale()).toFixed(1)}px)`; x.drawImage(cv,0,0); x.filter = 'none';
+  const id = x.getImageData(0,0,W,H), d = id.data; let m = 0, n = 0; for (let i=0;i<d.length;i+=4096){ m += .3*d[i]+.59*d[i+1]+.11*d[i+2]; n++; } m /= n || 1;
+  const ziel = B.dark > .4 ? Math.max(m,46) : B.schnee ? Math.max(m,176) : Math.max(m,B.dark > .2 ? 82 : 108), h = ziel/(m||1);   // Grundhelligkeit je Gebiet, Kontrast halbiert
+  for (let i=0;i<d.length;i+=4){ const l = .3*d[i]+.59*d[i+1]+.11*d[i+2], k = h*(m+(l-m)*.62)/(l||1); d[i] = Math.min(255,d[i]*k); d[i+1] = Math.min(255,d[i+1]*k); d[i+2] = Math.min(255,d[i+2]*k); }
   cv.getContext('2d').putImageData(id,0,0);
 }
 function atl(x, name, cx, cy, size, rot, alpha){
@@ -77,7 +78,8 @@ function drawDecor(x, si, R){
     const sz = (d[2]+R()*(d[3]-d[2]))*1.4, v = (R()*d[1])|0, rot = R()*6.283;
     if (g.sites.some(c => Math.hypot(c.x-px,c.y-py) < 72+sz*.5)) continue;
     if (g.rocks.some(rk => Math.hypot(rk.x-px,rk.y-py) < rk.r+sz*.3)) continue;
-    items.push([py, d[0]+v, px, sz, rot]);
+    const steht = d[0] === 'shr' || d[0] === 'cry';   // schräg von oben gerendert: aufrecht lassen, nur leicht neigen
+    items.push([py, d[0]+(v+(d[5] || 0)), px, steht ? sz*1.25 : sz, steht ? (rot-3.14)*.05 : rot]);
   }
   items.sort((a,b) => (a[1] < b[1] ? -1 : 1)); // flache Sachen (Rinde, Zweige) zuerst
   const order = ['bark','twig','qlf','qbr','shell','root','proot','grass','clov','cel','ice','dand','peri','urs','gaz','emp','heli','net','succ','leip','weed','cal','fern','ant','shr','cry'];
@@ -239,7 +241,7 @@ function drawLava(x, R){
     if (g.sites.some(c => Math.hypot(c.x-px,c.y-py) < 140)) continue;
     const pts = [[px,py]]; for (let k=0;k<6+R()*6;k++){ a += (R()-.5)*1.2; px += Math.cos(a)*(18+R()*22); py += Math.sin(a)*(18+R()*22); pts.push([px,py]); }
     for (const [w,col] of [[14,'rgba(255,60,10,.18)'],[7,'rgba(255,90,20,.55)'],[3.2,'#ffb02a'],[1.2,'#fff1b0']]){
-      x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); pts.forEach((p,k) => k ? x.lineTo(p[0],p[1]) : x.moveTo(p[0],p[1])); x.stroke();
+      x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(pts[0][0],pts[0][1]); for (let k=1;k<pts.length-1;k++) x.quadraticCurveTo(pts[k][0],pts[k][1],(pts[k][0]+pts[k+1][0])/2,(pts[k][1]+pts[k+1][1])/2); x.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]); x.stroke();
     }
     for (let k=0;k<pts.length;k+=2) g.glows.push({x:pts[k][0], y:pts[k][1], r:70, c:'#ff5a1a'});
   }

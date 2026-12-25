@@ -272,13 +272,41 @@ def wurzel():   # Wurzelbogen über der Mulde mit der Larve
     for j in range(30):
         for i in range(80): e.f.append((G[j][i],G[j][i+1],G[j+1][i+1],G[j+1][i]))
     e.fertig('mulde'); SN and schneedecke()
+def leuchtpilz():   # schräg von oben: glockige Hüte mit Warzen, Lamellen, Stiel mit Ring, Leuchten von unten. farbe=0..3
+    F=[('#1f7ea8','#6fe0f4','#0c3f5c'),('#a83a8a','#f08ad8','#58144a'),('#5c8e1e','#c0ee5c','#2c480a'),('#c06a18','#ffc25a','#6a320a')][int(o.get('farbe',0))]
+    def leucht(n,st,**k):
+        h=stoff(n,**k); b=h.node_tree.nodes['Principled BSDF']; b.inputs['Emission Strength'].default_value=st; h.node_tree.links.new([q for q in h.node_tree.nodes if q.type=='VERTEX_COLOR'][0].outputs[0],b.inputs['Emission Color']); return h
+    m=Netz(leucht('hut',.12,rau=.5,sss=.25,coat=.12,bump=.3,bs=22,fleck=.25,fs=5)); la=Netz(leucht('lam',.9,rau=.6,bump=0,fleck=.05)); st=Netz(stoff('stiel',rau=.65,sss=.2,bump=.35,bs=18)); w=Netz(stoff('warze',rau=.7,sss=.2,bump=.3,bs=30))
+    for i,(x,y,r,z,nx,ny) in enumerate([(-.3,.25,.6,1.35,-.1,-.12),(.52,.1,.42,.95,.16,-.12),(-.62,-.4,.3,.62,-.2,-.2),(.16,-.55,.26,.45,.05,-.28),(.82,-.42,.19,.32,.2,-.2)]):
+        A=V((nx,ny,1)).normalized(); u=A.cross(V((0,1,0))).normalized(); v=A.cross(u); K=V((x+nx*z*.5,y+ny*z*.3,z)); n=44; P=lambda rr,zz,q: K+(u*C(q)+v*S(q))*rr*r+A*zz*r
+        T=[(.02,.86),(.2,.83),(.42,.72),(.64,.53),(.82,.29),(.94,.06),(1,-.1),(.97,-.15)]; L=[[m.pt(P(a_*(1+.018*S(q*4+i)),b_,q),mi(mi(hx(F[1]),hx(F[0]),a_**.7),hx(F[2]),max(0,a_-.6)*.9)) for q in [k/n*TAU for k in range(n)]] for a_,b_ in T]
+        for e in range(len(L)-1):
+            for k in range(n): m.f.append((L[e][k],L[e+1][k],L[e+1][(k+1)%n],L[e][(k+1)%n]))
+        m.f.append(tuple(L[0])); G=[[la.pt(P(a_,b_+(.05 if k%2 else 0),k/88*TAU),mi(hx(F[1]),(1,1,.9),.35 if k%2 else 0)) for k in range(88)] for a_,b_ in((.97,-.14),(.6,.02),(.2,.1))]
+        for e in range(2):
+            for k in range(88): la.f.append((G[e][k],G[e+1][k],G[e+1][(k+1)%88],G[e][(k+1)%88]))
+        fu=V((x*.95,y*.95,0)); st.rohr([fu,fu.lerp(K,.35)+V((.03,0,0)),fu.lerp(K,.75),K+A*r*.12],lambda t:r*(.25-.12*t),lambda t,q:mi(hx('#a8977a'),hx('#f0e6cc'),min(1,t*1.5)),16); st.rohr([fu.lerp(K,.6),fu.lerp(K,.68)],lambda t:r*(.3-.12*t),hx('#f0e6cc'),18)
+        for k in range(int(6+r*14)):
+            a_=(k+.6)/(6+r*14)*.86; q=k*2.4+i; b_=[T[e][1]+(T[e+1][1]-T[e][1])*(a_-T[e][0])/(T[e+1][0]-T[e][0]) for e in range(len(T)-1) if T[e][0]<=a_<=T[e+1][0]] or [.86]; w.kugel(P(a_,b_[0]+.012,q),r*(.085-.035*a_)*(1+.3*S(k*5)),mi(hx('#fff6e0'),hx(F[1]),.12),.2,2,10,k)
+    m.fertig('hut',1); la.fertig('lam'); st.fertig('stiel',1); w.fertig('warze',1)
+def kristall():   # Kristallgruppe mit geschliffenen Kanten. farbe=0..2
+    F=[('#4a22c0','#b090ff'),('#0a6ea8','#7ae0ff'),('#b01048','#ff8aac')][int(o.get('farbe',0))]; h=stoff('kr',rau=.12,sss=.12,coat=1,bump=.05,bs=9,fleck=.18,fs=3,glanz=.8); b=h.node_tree.nodes['Principled BSDF']; b.inputs['Emission Strength'].default_value=.3; h.node_tree.links.new([q for q in h.node_tree.nodes if q.type=='VERTEX_COLOR'][0].outputs[0],b.inputs['Emission Color'])
+    m=Netz(h,False); g=Netz(stoff('fels',rau=.85,bump=.6,bs=9)); g.kugel((0,0,-.05),(.85,.7,.22),lambda d,p:mi(hx('#3a3440'),hx('#7a7084'),max(0,d.z)),.35,2.4,26,int(o.get('farbe',0)))
+    for i,(a_,l,r,ne) in enumerate([(.4,1.5,.26,.25),(2.0,1.15,.22,.62),(3.3,1.05,.2,.75),(4.5,1.3,.22,.7),(5.6,.95,.18,.85),(1.2,.75,.15,.95),(2.7,.6,.13,1.1)]):
+        D=V((C(a_)*S(ne),S(a_)*S(ne),C(ne))); u=D.cross(V((0,0,1))).normalized(); v=D.cross(u).normalized(); B0=V((C(a_)*.18,S(a_)*.18,0)); W=[]
+        for t,k_ in((0,.85),(.72,1)): W.append([(B0+D*l*t+(u*C(k/6*TAU+i)+v*S(k/6*TAU+i))*r*k_,t) for k in range(6)])
+        sp=B0+D*l+u*r*.18
+        for k in range(6):
+            q=(k+1)%6; hell=.25+.5*((k*37+i*17)%10)/10; c0,c1=mi(hx(F[0]),hx(F[1]),hell*.35),mi(hx(F[0]),hx(F[1]),hell); A=[m.pt(W[0][k][0],c0),m.pt(W[0][q][0],c0),m.pt(W[1][q][0],c1),m.pt(W[1][k][0],c1)]; m.f.append(tuple(A)); m.f.append((m.pt(W[1][k][0],c1),m.pt(W[1][q][0],c1),m.pt(sp,mi(hx(F[1]),(1,1,1),.35))))
+    m.fertig('kr'); g.fertig('fels',1)
 exec(open(__file__.replace('modelle.py','koenigin.py')).read()) if N.startswith('k_') or N=='larve' else globals()[N]()
 if SN and N in('tanne','stumpf','stein'): schneedecke()
 # ---- Bild
 bpy.context.view_layer.update(); M=[b for b in sc.objects if b.type=='MESH']; dg=bpy.context.evaluated_depsgraph_get(); P=[m.matrix_world@V(c) for m in M for c in m.bound_box]; a=[min(p[i] for p in P) for i in range(3)]; b=[max(p[i] for p in P) for i in range(3)]
 if o.get('schatten','1')=='1': bpy.ops.mesh.primitive_plane_add(size=60); bpy.context.object.is_shadow_catcher=True
 def sonne(rx,rz,st,c,w): l=bpy.data.lights.new('s','SUN'); l.energy=st; l.color=c; l.angle=math.radians(w); q=bpy.data.objects.new('s',l); q.rotation_euler=(math.radians(rx),0,math.radians(rz)); sc.collection.objects.link(q)
-sonne(50,-40,4.6,(1,.88,.68),4); sonne(66,140,2.4,(1,.78,.5),10); sonne(70,30,.7,(.6,.75,1),30)
+if o.get('licht')=='oben': sonne(42,-145,4.4,(1,.92,.78),5); sonne(12,0,.8,(.8,.88,1),60)   # Sprites von oben: Schatten unten rechts wie im Atlas
+else: sonne(50,-40,4.6,(1,.88,.68),4); sonne(66,140,2.4,(1,.78,.5),10); sonne(70,30,.7,(.6,.75,1),30)
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.55,.7,1,1); w.node_tree.nodes['Background'].inputs[1].default_value=(.3 if N.startswith('k_') else .5)
 c=bpy.data.cameras.new('k'); c.type='ORTHO'; k=bpy.data.objects.new('k',c); sc.collection.objects.link(k); sc.camera=k; n=math.radians(float(o.get('neig',9))); B=max(b[0]-a[0],b[2]-a[2]+.1)*1.16; c.ortho_scale=B; m=V(((a[0]+b[0])/2,0,(a[2]+b[2])/2)); k.location=m+V((0,-30*C(n),30*S(n))); k.rotation_euler=(math.pi/2-n,0,0); c.clip_end=200
 if 'rahmen' in o: X,Z,B=[float(v) for v in o['rahmen'].split(',')]; c.ortho_scale=B; k.location=V((X,0,Z))+V((0,-30*C(n),30*S(n)))

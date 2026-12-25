@@ -225,6 +225,8 @@ Echtes Vorbild mit Quelle in `NATUR.md` · klarer Auslöser · ohne Text sichtba
 ### Zeichenstil ✔
 Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farbe **und** Symbol: ● gewöhnlich, ◆ selten, ▲ episch, ★ legendär.
 
+**Oberfläche draußen (im Spiel seit Fassung 20):** Der Boden ist weich, ruhig und hell genug, damit Ameisen und Futter lesbar bleiben (Grundhelligkeit je Gebiet, kein hartes Abstufen der Farben). Pflanzen und Steine behalten ihre echte Oberfläche und Zeichnung, dazu dunkler Umriss und Schatten. Leuchtpilze und Kristalle sind eigene 3D-Modelle (`tools/natur3d/modelle.py`, `leuchtpilz` und `kristall`), keine leuchtenden Kugeln. Der Sandtrichter hat echtes Relief.
+
 ### Drei Völker ✔
 1. Ameise, 2. Biene, 3. Spinne, alle gleich groß und voll spielbar. Beim ersten Start wählt man sein Volk, nach Film 1 und **vor** dem Fund der Larve; danach zeigt Film 2 die Flucht der gewählten Königin mit Larvenfund, dann Tutorial (✔ 25.12., Ablauf in `GESCHICHTE.md`). Völker können gegeneinander kämpfen und befreundet sein.
 
