@@ -87,7 +87,7 @@ function gridHint(){}
 function renderUnderBg(c,S){
   const B = BIOMES[G.biome] || BIOMES.forest, L0 = nestLayout(), rv = !!c.rev, L = rv ? {...L0, ox:L0.fr+12, oy:L0.sky+L0.fr+12} : L0, N = c.nest;
   const VW = rv ? L.W+2*L.fr+24 : vwh().w, VH = rv ? L.H+L.sky+2*L.fr+24 : vwh().h;
-  const key = L.ts+'x'+rv+'x'+VW+'x'+VH+'x'+DPR+'x'+S.i+'x'+G.biome+'x'+N.ver+'x'+!!IMG.ground_summer;
+  const key = L.ts+'x'+rv+'x'+VW+'x'+VH+'x'+DPR+'x'+S.i+'x'+G.biome+'x'+N.ver;
   if (key === underKey) return;
   underKey = key;
   const cv2 = document.createElement('canvas'); cv2.width = Math.round(VW*DPR); cv2.height = Math.round(VH*DPR);

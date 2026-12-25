@@ -77,23 +77,25 @@ function lobAmeise(x,p,C,tt,o){   // Seitenansicht im Strich der Königin. p zä
   for (const [e,q] of [[-2,1],[3,0]]){ const k = new Path2D(`M${20+q} -14Q${23+q} ${-25+wo*.4} ${33+q-e} ${-23+e+wo*(q ? 1 : -1)}`); x.strokeStyle = OL; x.lineWidth = 3.8; x.stroke(k); x.strokeStyle = f; x.lineWidth = 1.5; x.stroke(k); }
   x.beginPath(); x.moveTo(25,-5); x.quadraticCurveTo(33,-4,32,1.5); x.quadraticCurveTo(27,1,24,-.5); x.closePath(); x.fillStyle = hexM(f,'#140408',.35); x.fill(); x.strokeStyle = OL; x.lineWidth = 2.2; x.stroke();
   el(18.5,-7.5,9.4,8.2,.1,f); x.fillStyle = '#fff'; x.beginPath(); x.ellipse(21.5,-9.5,3,3.5,0,0,6.283); x.fill(); x.fillStyle = '#120608'; x.beginPath(); x.arc(22.4,-9.2,1.9,0,6.283); x.fill();
-  if (o.c){ const k = 25; for (const [n,rand] of [['',1],[o.c,0]]) x.drawImage(klumpBild(n,1,rand),33-k/2,-7-k/2,k,k); } x.restore();
+  if (o.c) kwLeg(x,'klump',o.c === 'leaf' ? GOLD[0] : KLUMP[o.c] || KLUMP.crumb,1,33,-7,8); x.restore();
   for (const [h,fu,t] of LBEIN) bein(h,fu,t,0); }
 const lobStern = (x,a,b,r,al) => { x.globalAlpha = al; x.fillStyle = '#fffbe8'; x.beginPath(); for (let i=0;i<8;i++){ const w = i*Math.PI/4, q = i&1 ? r*.2 : r; x[i ? 'lineTo' : 'moveTo'](a+Math.cos(w)*q,b+Math.sin(w)*q); } x.closePath(); x.fill(); x.globalAlpha = 1; };
 const LGL = {}, lobGl = (x,a,b,r,c,al) => { let g = LGL[c]; if (!g){ const [cv,z] = mkCv(96,96), q = z.createRadialGradient(48,48,0,48,48,48); q.addColorStop(0,c); q.addColorStop(1,c+'00'); z.fillStyle = q; z.fillRect(0,0,96,96); g = LGL[c] = cv; } x.globalAlpha = Math.max(0,al); x.drawImage(g,a-r,b-r,2*r,2*r); x.globalAlpha = 1; };
-function lobFlamme(x,a,b,s,t){   // tanzt um ihren Docht
-  const w = Math.sin(t*7.3+a)*2.6+Math.sin(t*12.1)*1.3, h = 1+Math.sin(t*9.7+a*2)*.1+Math.sin(t*17)*.05, P = (k,o) => new Path2D(`M${a+w*1.5*k} ${b+o-30*s*h*k}C${a+4*s*k+w*k} ${b+o-20*s*h*k} ${a+12*s*k} ${b+o-14*s*k} ${a+8*s*k} ${b+o-3*s*k}Q${a} ${b+o+5*s*k} ${a-8*s*k} ${b+o-3*s*k}C${a-12*s*k} ${b+o-12*s*k} ${a-3*s*k+w*k} ${b+o-16*s*h*k} ${a+w*1.5*k} ${b+o-30*s*h*k}Z`);
-  x.globalCompositeOperation = 'lighter'; lobGl(x,a,b-9*s,62*s*(1+w*.012),'#ff9a3a',.5+Math.sin(t*11+a)*.07); x.globalCompositeOperation = 'source-over'; const p = P(1,0); x.fillStyle = '#ff8a1e'; x.fill(p); x.strokeStyle = '#1c0c08'; x.lineWidth = 2.6; x.lineJoin = 'round'; x.stroke(p); x.fillStyle = '#fff0a0'; x.fill(P(.55,0)); }
+function lobDraussen(x,tt,q){   // Wolken ziehen, zwei Ameisen laufen durchs Gras, Blütenstaub treibt. Bei Königinnen der Nacht leuchten stattdessen Sterne
+  const b = hugArt(q), nacht = b === 'stern' || b === 'cave' || b === 'volcano', W = kw('wolke'); x.save(); x.beginPath(); x.rect(0,-20,1200,128); x.clip();
+  if (!nacht) for (const [a,y,w,v,al] of [[120,44,170,5,.96],[470,24,120,3.4,.85],[760,50,146,4.4,.92],[1080,28,104,3,.8]]){ const u = ((a+tt*v+200)%1600)-200; x.globalAlpha = al; x.drawImage(W,u-w/2,y-w*.25,w,w*.5); }
+  else for (let i=0;i<34;i++) lobStern(x,hash2(i,1,3)*1200,4+hash2(i,2,3)*76,1.5+hash2(i,3,3)*3,.35+.5*Math.sin(tt*(1+hash2(i,4,3))+i)**2); x.restore(); x.globalAlpha = 1;
+  const C = lobFarben(q); for (const [a0,a1,v,z] of [[60,470,15,0],[1150,735,13,5]]){ const l = Math.abs(a1-a0), u = (tt*v+z*30)%(2*l), hin = u < l, a = a0+(hin ? u : 2*l-u)*Math.sign(a1-a0); x.save(); x.translate(a,113); const s = .56; x.scale((hin ? 1 : -1)*Math.sign(a1-a0)*s,s); lobAmeise(x,u/(18.4*s),C,tt,{z,c:hin ? '' : ['berry','crumb'][z/5|0],steht:false}); x.restore(); }
+  lobGras(x,b); }
+const LGR0 = {}; function lobGras(x,b){ if (!LGR0[b]){ const [c,y] = mkCv(1600,66), W = WELT[b] || WELT.meadow; y.scale(4/3,4/3); if (W.b[3] > .15){ const R = mulberry32(4); for (let i=0;i<230*Math.min(1,W.b[3]+.2);i++){ const a = R()*1200; if (a > 500 && a < 700) continue; buschMal(y,W,R()*6|0,a,24+R()*14,1.5+R()*.8); } } LGR0[b] = c; } x.drawImage(LGR0[b],0,102,1200,49.5); }
 function lobLeben(t,still){
   const cv = $('lobT'); if (!cv) return;
   const q = cards.queen, off = r => cards.auf.includes(r) && !LAUF[r]; if (still){ const k = q+cards.auf.join(); if (LOBA.st === k) return; LOBA.st = k; }
-  const x = cv.getContext('2d'), dt = Math.min(.12,Math.max(0,(t-LOBA.t)/1000)), tt = still ? 3 : t/1000; LOBA.t = t; x.setTransform(4/3,0,0,4/3,0,0); x.clearRect(0,0,1200,600); x.imageSmoothingQuality = 'high'; lobVolk();
-  if (off('du')) for (const a of [138,370]) lobFlamme(x,a,396,.85,tt);
+  const x = cv.getContext('2d'), dt = Math.min(.12,Math.max(0,(t-LOBA.t)/1000)), tt = still ? 3 : t/1000; LOBA.t = t; x.setTransform(4/3,0,0,4/3,0,0); x.clearRect(0,0,1200,600); x.imageSmoothingQuality = 'high'; lobVolk(); lobDraussen(x,tt,q);
   x.globalCompositeOperation = 'lighter';
-  if (off('au')) lobGl(x,846,384,40,'#ffe07a',.2+Math.sin(tt*2.1)*.08);
   if (!LOBA.M) LOBA.M = Array.from({length:18},(_,i) => { const r = mulberry32(i+3); return {a:510+r()*180,b:r(),v:.02+r()*.025,r:1.1+r()*1.9,s:r()*6.28}; });
   for (const m of LOBA.M){ const u = (m.b+tt*m.v)%1, y = 392-u*265, w = Math.min(1,u*5,(1-u)*4), a = m.a+Math.sin(tt*.5+m.s)*13; lobGl(x,a,y,m.r*6,'#ffe08a',.5*w); x.globalAlpha = .85*w; x.fillStyle = '#fffbe0'; x.beginPath(); x.arc(a,y,m.r*.8,0,6.283); x.fill(); } x.globalAlpha = 1;
-  if (off('sc')) [[834,240],[857,216],[880,242],[1086,240],[1032,247],[1052,256],[1012,258],[1040,264]].forEach(([a,b],i) => { const u = (tt/(3.1+i*.37)+i*.61)%1/.2; if (u < 1) lobStern(x,a,b,8.5*Math.sin(u*Math.PI),Math.sin(u*Math.PI)); });
+  if (off('sc')) [[866,206],[895,206],[923,231],[980,206],[1008,231],[1037,206],[1066,206],[952,255]].forEach(([a,b],i) => { const u = (tt/(3.1+i*.37)+i*.61)%1/.2; if (u < 1) lobStern(x,a,b,8.5*Math.sin(u*Math.PI),Math.sin(u*Math.PI)); });
   x.globalCompositeOperation = 'source-over'; const C = lobFarben(q);
   for (const a of LOBA.L.slice().sort((p,q) => (p.z || 0)-(q.z || 0))){
     if (!still){ if (a.w > 0) a.w -= dt; else { a.x += a.d*a.v*dt; a.p += a.v*dt/LSCHRITT; if (a.x <= a.a && a.d < 0 || a.x >= a.b && a.d > 0){ const heim = a.q ? a.d === a.q : a.o ? (a.x > 600 ? a.d < 0 : a.d > 0) : 0; a.x = a.d < 0 ? a.a : a.b; a.w = heim ? 1.5 : .7; a.dreh = 1; a.c = heim ? '' : a.f; } } if (a.dreh && a.w <= .35){ a.dreh = 0; a.d = -a.d; } }   // am Ziel legt sie ab, am anderen Ende nimmt sie neues Futter auf

@@ -1,3 +1,5 @@
+// Vier Zahlen am Levelende
+const endZahlen = (futter,neu,besiegt,vier,vierS = 'dig',vierT = 'gegraben') => { $('endStats').innerHTML = [['food',futter,'gesammelt'],['volk',neu,'geschlüpft'],['duell',besiegt,'besiegt'],[vierS,vier,vierT]].map(([k,v,t]) => `<span>${sym(k)}<b>${Math.floor(v)}</b><small>${t}</small></span>`).join(''); };
 function updateHud(force){
   const g = G; if (!g) return;
   const c = g.colonies[0], S = season();
