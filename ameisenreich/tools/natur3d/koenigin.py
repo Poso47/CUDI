@@ -1,5 +1,6 @@
-# Drei Königinnen in 3D, Blick nach rechts (+X). Wird von modelle.py geladen: k_ameise, k_biene, k_spinne. Schalter: phase=0..1 (Lauf), krone=0/1, umhang=0/1, flug=0/1, larve=0/1, vorn=Grad (Drehung zum Betrachter)
+# Drei Königinnen in 3D, Blick nach rechts (+X). Wird von modelle.py geladen: k_ameise, k_biene, k_spinne. Schalter: phase=0..1 (Lauf), krone=0/1, umhang=0/1, flug=0/1, larve=0/1, vorn=Grad (Drehung zum Betrachter), auf=Grad (bäumt sich auf, Vorderbeine hoch), hub=Höhe dazu, stich=0/1 (Biene krümmt den Stachel nach vorn)
 PH=float(o.get('phase',-1)); LAUF=PH>=0 and o.get('flug','0')=='0'; FLUG=o.get('flug','0')=='1'; SO=o.get('soldat','0')=='1'; KR=o.get('krone','1')=='1' and not SO; UM=o.get('umhang','1')=='1' and not SO
+AUF=math.radians(float(o.get('auf',0))); STICH=o.get('stich','0')=='1'; DREHP=Matrix.Translation((-.35,0,float(o.get('hub',0))))@Matrix.Rotation(-AUF,4,'Y')@Matrix.Translation((.35,0,0)); DREHI=DREHP.inverted(); SW=float(o.get('schwung',0))
 def chitin(n,**k): return stoff(n,**{**dict(rau=.46,sss=.04,coat=.22,bump=.42,bs=34,fleck=.34,fs=6,glanz=.42),**k})
 gold=lambda c='#ffb62e':(stoff('gold',.3,met=1,bump=.05,bs=30,fleck=.08),hx(c))
 def form(name,K,m,vox=.03,glatt=6,teil=1):   # Kugeln zu einem Körper verschmelzen
@@ -41,6 +42,9 @@ def hinterleib(m,A,L,H,B,neig,col,haut,ringe=6,spitz=1.0,name='hinten'):   # Rin
 def bein(n,h,g,f,w,c,seite,i,haar,gm=None,geh=1):   # Hüfte, Knie, Fuß
     h,g,f=V(h),V(g),V(f)
     if LAUF: q=(PH+i*.5+(0 if seite<0 else .5))*TAU*1; f.x+=S(q)*.3*geh; f.z+=max(0,C(q))*.26*geh; g.x+=S(q)*.14*geh; g.z+=max(0,C(q))*.12*geh
+    if AUF and not FLUG:   # hintere Füße bleiben am Boden, das vorderste Paar greift an
+        if i==0: hoch=(.34 if seite<0 else -.02)+SW*seite; h0=V(h); g=h0+V((.6,seite*.5,.34+hoch*.5)); f=g+V((.78,seite*.1,.1+hoch))
+        else: f=DREHI@f; g=g.lerp((h+f)*.5+V((0,0,.55)),.35)
     if FLUG: s=S(PH*TAU+i)*.05; g=h+V((-.22+s,seite*.22,-.3)); f=g+V((-.45+s,seite*.02,-.42))
     d=lambda t,q:mi(c,tuple(v*.22 for v in c),.85*max(0,t-.55)*2.0+.3*(t<.08))
     m0=h.lerp(g,.16)+V((0,0,-.03)); n.kugel(h,w*1.35,c,n=16); n.rohr(bogen(h,g,.07,12),lambda t:w*(.66+.78*S(min(1,t*.86+.1)*3.0)**.8),d,16); n.kugel(g,w*.74,d(1,0),n=16)
@@ -118,7 +122,9 @@ def k_ameise():
     auge3((1.05,-.33,1.44),.125,'#ffa516',(.18,-1,.12)); 
     kn=Netz(stoff('horn',.3,.25,.6,bump=.2,bs=26,fleck=.15))   # Mandibeln mit Zähnen
     for e in(-1,1):
-        P=[V((1.3,e*.2,1.24)),V((1.48,e*.27,1.2)),V((1.64,e*.22,1.13)),V((1.72,e*.1,1.07)),V((1.72,e*.02,1.03))]; kn.rohr(P,[.1,.105,.085,.05,.012],lambda t,q:mi(hx('#c8741c'),hx('#2a0e06'),max(0,t-.55)*1.9),16,.62)
+        P=[V((1.3,e*.2,1.24)),V((1.48,e*.27,1.2)),V((1.64,e*.22,1.13)),V((1.72,e*.1,1.07)),V((1.72,e*.02,1.03))]
+        if AUF: P=[V((1.28,e*.2,1.22)),V((1.44,e*.38,1.17)),V((1.62,e*.44,1.1)),V((1.76,e*.34,1.04)),V((1.8,e*.2,1.0))]   # Kiefer drohend offen
+        kn.rohr(P,[.1,.105,.085,.05,.012],lambda t,q:mi(hx('#c8741c'),hx('#2a0e06'),max(0,t-.55)*1.9),16,.62)
         for j in range(5): t=.42+j*.12; p=P[int(t*4)].lerp(P[min(4,int(t*4)+1)],t*4%1); kn.rohr([p,p+V((-.02,-e*.05,-.03)),p+V((-.03,-e*.085,-.055))],[.032,.02,.002],hx('#3a1408'),8)
     kn.fertig('kiefer',1); f=Netz(ch)
     for e in(-1,1): fuehler(f,(1.2,e*.13,1.56),(1.36,e*.25-.02,2.02),(1.98,e*.32-.04,1.86),.034,rot,'#ffa040')
@@ -158,8 +164,8 @@ def schultern(c,edel,x=.36,y=.27,z=1.4,s=1):
 def k_biene():
     global LID; LID=hx('#5a2c0a'); gelb,braun,dkl=hx('#e8960e'),hx('#4a2408'),hx('#1a0a04'); ch=chitin('chitin',rau=.4)
     st=lambda t,k,q,j:mi(gelb,dkl,1 if k>.52 else 0) if t<.86 else dkl
-    hl=hinterleib(ch,(-.42,0,1.16),1.75,.56,.56,-.2,st,hx('#c87a18'),6); haare(flaeche(hl,2600,lambda p,n:n.z>-.6),.085,lambda p:hx('#ffd068'),.0036)
-    sp=Netz(chitin('stachel',rau=.25)); T=Matrix.Translation((-.42,0,1.16))@Matrix.Rotation(-.2,4,'Y'); sp.rohr([T@V((-1.72,0,0)),T@V((-1.9,0,.0)),T@V((-2.05,0,-.03))],[.035,.02,.001],hx('#2a1006'),10); sp.fertig('stachel')
+    BN=-1.15 if STICH else -.2; hl=hinterleib(ch,(-.42,0,1.16),1.75,.56,.56,BN,st,hx('#c87a18'),6); haare(flaeche(hl,2600,lambda p,n:n.z>-.6),.085,lambda p:hx('#ffd068'),.0036)
+    sp=Netz(chitin('stachel',rau=.25)); T=Matrix.Translation((-.42,0,1.16))@Matrix.Rotation(BN,4,'Y'); sp.rohr([T@V((-1.72,0,0)),T@V((-1.9,0,.0)),T@V((-2.05,0,-.03))],[.035,.02,.001],hx('#2a1006'),10); sp.fertig('stachel')
     b=form('brust',[((.18,0,1.26),(.46,.42,.42),braun),((-.2,0,1.16),(.2,.2,.2),braun),((.6,0,1.24),(.16,.17,.17),braun)],ch,.026,6); faerben(b,lambda p,n:braun); haare(flaeche(b,5200,lambda p,n:p.x>-.28),.2,lambda p:mi(hx('#d8850e'),hx('#ffd87a'),max(0,min(1,(p.z-1.0)*1.3+R.uniform(-.2,.3)))),.0062,(-.35,0,.12))
     kf=form('kopf',[((1.0,0,1.36),(.3,.36,.35),braun),((1.12,0,1.14),(.2,.22,.24),braun)],ch,.022,7); faerben(kf,lambda p,n:mi(mi(braun,hx('#8a4a10'),max(0,n.z)*.5),gelb,.95*(p.x>1.16 and p.z<1.27 and abs(p.y)<.16))); haare(flaeche(kf,1500,lambda p,n:n.z>-.1 and abs(n.y)<.8),.1,hx('#f0b040'),.0036,(-.2,0,.2))
     for e in(-1,1): waben_auge((.99,e*.27,1.38),(.17,.115,.27),(0,e,0),'#2a0c06','#c8560e')
@@ -234,7 +240,7 @@ def k_netz():   # Netzherrin: Ameisenkörper, Flügel aus Seide, Hinterleib aus 
 def k_krone(): krone3(Matrix(),.6,1.05,'#ffb62e','#ff2a1a')
 def larve(): larve3((0,0,.5),1.6,.15)
 globals()[N]()
-if 'vorn' in o:
+if 'vorn' in o or AUF:
     e=bpy.data.objects.new('dreh',None); sc.collection.objects.link(e)
     for b in [b for b in sc.objects if b.parent is None and b is not e]: b.parent=e
-    e.rotation_euler[2]=-math.radians(float(o['vorn']))
+    e.matrix_world=Matrix.Rotation(-math.radians(float(o.get('vorn',0))),4,'Z')@DREHP

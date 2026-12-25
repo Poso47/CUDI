@@ -249,3 +249,6 @@ Film flüssiger (60 Bilder je Sekunde, echte Lauf- und Flugbewegung) und länger
 
 ## Auftrag 25.12. nachts: Design überall, dann Splitterraub
 Design D (Rinde, Lehm, Holz, Chitin, Bernstein) auf alle Knöpfe, Felder und Fenster, danach Splitterraub als zweite Duellart, normales Duell unverändert. Test: `tools/raub-test.mjs` (zwei echte Spiele gegeneinander), Bilder aller Seiten: `tools/seiten-bilder.mjs`. Danach offen: Film verbessern, vier weitere Modi.
+
+## Auftrag 25.12.: Film auf Kinoniveau
+1. Teamwahl: Königinnen bildfüllend und mächtig, neues Aussehen (die bisherigen 3D-Königinnen findet der Nutzer langweilig, Richtung erfragt). 2. Schlacht: klare Linien statt Haufen, jede Biene eigene Haltung. 3. Blitz mit Verästelung und Licht, Riss im Herz als echter Bruch. 4. Filmmusik mit freier Lizenz (`CREDITS.md`). Erst Skizzen, dann einbauen. Danach nach Erde und Wiese fragen.
