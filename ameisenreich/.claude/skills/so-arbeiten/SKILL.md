@@ -15,6 +15,7 @@ description: >
 3. **Zählen, bevor gezeichnet wird.** Ameisen sind das Maß (Liste unten). Fehlt etwas, wird es mitgemacht. „Offen“ gemeldete Teile gelten als nicht fertig.
 4. **Natur nachschlagen.** Jede Art, jede Kraft hat ein echtes Vorbild mit Quelle in `NATUR.md`. Erfundenes als erfunden kennzeichnen. Die Natur ist aber nur Inspiration, keine Pflicht: Geht es um Geschichte und Spielgefühl, zählt zuerst der starke Spielgrund.
 5. **Skizzen zuerst**, in der Spielgrafik. Gebaut wird erst nach einem klaren Ja.
+   **Dann zweiter Durchgang:** Gefällt die Skizze, dieselbe Szene noch einmal neu zeichnen, bis sie nicht mehr nach KI aussieht (Prüfliste „Nicht nach KI“ im Leitfaden). Nur diese Fassung wird eingebaut.
 6. **Jedes Bild selbst ansehen** und ausbessern, bevor der Nutzer es sieht.
 7. **Ehrlich bewerten**, aus Sicht des Spielers. Unter 9,5 von 10 weiterarbeiten. Nicht einfach zustimmen.
 8. **Mitdenken heißt fragen.** Fehlt etwas aus dem Auftrag, gleich miterledigen. Eine eigene Idee nie einbauen, sondern in Abschnitt 7 des Leitfadens eintragen und im Bericht fragen.

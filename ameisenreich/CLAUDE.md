@@ -15,3 +15,4 @@
 - **Immer zuerst Skizzen, dann bauen.** Neue Inhalte und Ansichten erst als Bild zeigen, gebaut wird nach dem Ja des Nutzers.
 - **Drei Völker.** Ameise, Biene, Spinne in gleicher Größe (`LEITFADEN.md`). Jede neue Idee für alle drei durchdenken, Volk ist im Code nur Daten.
 - **Feste Arbeitsweise.** Vor jeder Aufgabe `.claude/skills/so-arbeiten/SKILL.md` lesen und den Ablauf samt Zählliste einhalten.
+- **Zweiter Durchgang gegen den KI-Look (Nutzer 26.12., gilt für das ganze Spiel).** Gefällt eine Skizze, wird sie vor dem Einbau noch einmal neu gezeichnet, sodass sie nicht nach KI aussieht. Prüfliste „Nicht nach KI“ in `LEITFADEN.md`. Erst diese Fassung wird eingebaut.
