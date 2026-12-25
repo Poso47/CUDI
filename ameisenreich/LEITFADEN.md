@@ -39,7 +39,7 @@ Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und 
 | Futter (Klumpen, je Fundart eine Farbe; im Lager eine goldene Masse) | bauen, brüten, Königin und Larven füttern | Pilze, Obst, essbare Pflanzen, besiegte Gegner | 1 |
 | Chitin (braune Käferflügel) | verbessern und aufrüsten | besiegte Insekten | 4 ○ |
 | Blütenduft (rosa Blüte) | anlocken und zähmen | seltene Blüten draußen | 20 ✔ |
-| Erbgut (grüne Kapsel, 4 Seltenheiten) | züchten, später kreuzen | besiegte Gegner | mit der Zucht, Level offen ○ |
+| Erbgut (grüne Kapsel, 4 Seltenheiten) | züchten, später kreuzen | besiegte Gegner | mit der Zucht, Level 28 |
 | Nektar (goldener Tropfen) | Waben im Laden | alle Tagesaufgaben, neuer Rang, Kauf | nach Level 1 |
 
 | Platz | Ameise | Biene | Spinne |
@@ -176,13 +176,13 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 - Der Spieler züchtet und kreuzt frei, nicht nach festen Vorgaben. Es entstehen Karten, die es vorher nicht gab ✔. Werte passen sich geregelt an, damit nichts zu stark wird ✔.
 - Kreuzungen dürfen nicht stumpf und langweilig sein ✔. Umsetzung ○: Körperteile beider Eltern und eine eigene Kraft statt eines umgefärbten Ameisenkörpers.
 - Erbgut gibt es in vier Seltenheiten ✔.
-- Startlevel der Zucht offen ○: Die alte 18 läge vor dem Zähmen (20) und den Larven (25). Kreuzung ab 30 ○. Nur verwandte Gruppen lassen sich kreuzen, je seltener, desto schwerer ✔.
+- **Reihenfolge ✔ (25.12., vom Nutzer übertragen: „so, dass es Sinn macht“):** Zähmen 20, Larven 25, **Zucht 28, Mutation 32, Kreuzung 36, Erbstücke der Königin 40, 44 und 48**. Alle vier Level etwas Neues, nie im selben Level wie eine neue Königin (30, 34, 38, 42, 46, 50) oder ein Kartenplatz (25, 35, 45, ab 28 gerechnet). Nur verwandte Gruppen lassen sich kreuzen, je seltener, desto schwerer ✔.
 - Erfolg Zucht / Kreuzung: gewöhnlich 95 / 60 %, selten 62 / 39 %, episch 32 / 20 %, legendär 11 / 7 %. Jeder Fehlschlag gibt 5 Punkte dazu ○.
 - Drei Larven zur Wahl, nach drei Generationen eine eigene Art mit eigenem Namen und eigener Karte ○.
 - Neue Kraft: Elternteil A gibt das WIE, Elternteil B das WAS ○.
 - **Königinnen: Drei Erbstücke ✔ (25.12.)**, aus Bund der Arten und Dynastie: Die Königin verbindet sich bis zu dreimal mit einem gezähmten Tier, jede Generation bekommt ein Körperteil (Kopf, Rücken oder Beine). **Jedes Körperteil verändert sich mit den 5 Stufen der Königin ✔.** Bilder `vorlagen/koenigin_dynastie/`. Die Fähigkeit der Stammmutter bleibt, jedes Teil gibt eine kleine Hilfe dazu, nie stärker als eine legendäre ○. Die Prinzessin im Nest und die Ahnenhalle sind nicht gewählt.
-- **Zucht und Mutation liegen in der Lobby im Bereich Karten ✔ (25.12.)**, nie im Level und nicht als eigene Räume der Lobby. Kreuzung am selben Ort ○. Die Lobby behält ihre vier Räume.
-- **Gesperrte Bereiche sind noch Erde ✔ (25.12.)**: gekennzeichnet, dass und ab wann man sie freischaltet. Ist das Level erreicht, brechen sie mit Animation auf. Skizzen und Film `vorlagen/lobby_erde/` (Quelle `tools/entwurf-lobby/erdlobby.js`, `film.mjs`), Aussehen ○. Gezeigte Level: Duell 7 (wie im Spiel), Vorschlag Zucht 28, Mutation 32, Kreuzung 35 ○. Die Körperteile je Stufe: `vorlagen/koenigin_dynastie/4_*` und `5_*` (Quelle `stufen.js`), Aussehen ○.
+- **Zucht und Mutation liegen in der Lobby im Bereich Karten ✔ (25.12.)**, nie im Level und nicht als eigene Räume der Lobby. Kreuzung am selben Ort ✔, die Erbstücke der Königin gehören zur Kreuzung ✔. Die Lobby behält ihre vier Räume.
+- **Gesperrte Bereiche sind noch Erde ✔ (25.12.)**: gekennzeichnet, dass und ab wann man sie freischaltet. Ist das Level erreicht, brechen sie mit Animation auf. Skizzen und Film `vorlagen/lobby_erde/` (Quelle `tools/entwurf-lobby/erdlobby.js`, `film.mjs`), **im Spiel seit Fassung 17** ✔: Lobby (Karten, Schatzkammer, Aufgaben ab Level 2, Duell ab 7) und Kartenbereich. Level stehen in `AUFAB` (`04f-revier.js`), Zeichnung in `06e-erde.js`, Prüfung `tools/erde-test.mjs`. Zucht, Mutation, Kreuzung sind noch nicht gebaut (`BALD`) und zeigen nach ihrem Level „Kommt bald“. Die Körperteile je Stufe: `vorlagen/koenigin_dynastie/4_*` und `5_*` (Quelle `stufen.js`), Aussehen ○.
 - 16 Mutationen, 4 je Seltenheit ✔. Sechs gezeichnete Beispielkreuzungen: 1 selten, 3 episch, 2 legendär.
 
 ### Karten, Level, Laden, Duell
@@ -471,6 +471,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 | 25.12. | Feinde greifen auch die Brut an | Ablauf, Brut |
 | 25.12. | **Lobby 1 „Goldener Abend“ ✔.** Königinnen sehen noch nicht nach Ameise aus, neu zeichnen. Fähigkeiten verbessern. **Der Hügel richtet sich nach der Königin, nicht mehr nach dem Biom des Levels ✔**, jede bringt ihr passendes Biom mit | Lobby, Königin, Nest |
 | 25.12. | **Go: 15 Königinnen, Fähigkeiten, Hügel und Lobby einbauen ✔**, Freischaltung bis Level 50 verteilt ✔. Gewünscht: 5 Ideen für Mutationen und Kreuzungen bei der Königin, erst als Skizze | Königin, Nest, Lobby |
+| 25.12. | **Kreuzung bei den Karten ✔, Erbstücke bei der Kreuzung ✔, Level nach sinnvoller Reihenfolge ✔.** Eingebaut (Fassung 17): gesperrte Bereiche als Erde mit Aufbruch, Kartenbereich als Kammer | Lobby, Zucht, Königin |
 | 25.12. | **Drei Erbstücke ✔, mit Veränderung je Stufe ✔. Zucht und Mutation in der Lobby im Bereich Karten ✔. Gesperrte Bereiche der Lobby sind noch Erde, als freischaltbar gekennzeichnet, und brechen beim Erreichen des Levels mit Animation auf ✔** | Königin, Zucht, Lobby |
 | 25.12. | **Königinnen: Bund der Arten und Dynastie zusammen ✔**, drei Möglichkeiten zur Umsetzung gewünscht | Königin, Zucht |
 | 25.12. | **Eingebaut (Fassung 16):** 15 Königinnen mit Wachstum und Fähigkeiten, Hügel je Königin, neue Lobby. Prüfung: `tools/koenigin-test.mjs`. Wer schon eine Königin hatte, behält sie. Level 32 bis 50 fehlen, deshalb sind Gift bis Sterne noch nicht erreichbar | Königin, Nest, Lobby |
