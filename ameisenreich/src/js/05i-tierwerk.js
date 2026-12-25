@@ -49,7 +49,7 @@ function twMal(x,t,akt,i){   // ein Bild einer Bewegung, Mitte = Bildmitte, Einh
     hin(() => { if (t.schw){ stueck(t.koerper,t.schw,c0+3,-B,B); for (const e of [1,-1]) um(t.schw,e*12,-e*(akt === 'biss' ? .4*Math.sin(ph*Math.PI) : .06*Math.sin(ph*6.28)),1,1,() => stueck(t.koerper,-B,t.schw+2,e > 0 ? 0 : -B,e > 0 ? B : 0)); } else stueck(t.koerper,-B,c0+3,-B,B); });
     if (t.wingTop) fl();
     stueck(t.koerper,c0-1,c1+3,-B,B);
-    kopf(() => { if (t.fuehler) for (const [j,e] of [[0,-1],[1,1]]){ const T = TEIL.schaft, G = TEIL.geissel, a = z[11+j*2], b = z[12+j*2]; x.save(); x.translate(112,e*20); x.rotate(W(a)); const s = 62/T[4]; x.save(); x.scale(s,s*1.25); x.drawImage(tpTeil('schaft',t.fuehler),-T[5],-T[6]); x.restore(); x.translate(56,0); x.rotate(W(b)); x.scale(60/G[4],e*76/G[4]); x.drawImage(tpTeil('geissel',t.fuehler),-G[5],-G[6]); x.restore(); }
+    kopf(() => { if (t.fuehler) for (const [j,e] of [[0,-1],[1,1]]){ const T = TEIL.schaft, G = TEIL.geissel, rh = akt === 'ruhe' ? .3 : 1, ma = e*98, mb = -e*80, a = ma+(z[11+j*2]-ma)*rh, b = mb+(z[12+j*2]-mb)*rh; x.save(); x.translate(112,e*20); x.rotate(W(a)); const s = 62/T[4]; x.save(); x.scale(s,s*1.25); x.drawImage(tpTeil('schaft',t.fuehler),-T[5],-T[6]); x.restore(); x.translate(56,0); x.rotate(W(b)); x.scale(60/G[4],e*76/G[4]); x.drawImage(tpTeil('geissel',t.fuehler),-G[5],-G[6]); x.restore(); }
       const hx = c2 || B; stueck(t.koerper,c1,hx,-B,B); if (c2) for (const e of [1,-1]) um(c2-6,e*14,e*(kie*.45+(ameise ? 0 : W(z[14]+70)*.12)),1,1,() => stueck(t.koerper,c2-1,B,e > 0 ? 0 : -B,e > 0 ? B : 0)); });
     if (bauch){ x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(24,10,6,.42)'; x.fillRect(-280,-260,560,520); x.globalCompositeOperation = 'source-over'; } });
   if (bauch) beine(); }
@@ -77,6 +77,12 @@ function twZeig(sp,st,akt,ph,x,y,an,w,X = ctx,gr = 1){   // w = Bildbreite der Z
   const q = w*TW.vor; X.save(); X.translate(x,y); X.rotate(an); X.drawImage(s.b[i],q*(s.r[0]-.5),q*(s.r[1]-.5),q*(s.r[2]-s.r[0]),q*(s.r[3]-s.r[1])); X.restore(); return true; }
 function tierBild(sp,st,px = 460,g){   // stehendes Bild für Karten und Listen, gleiches Tier wie im Spiel
   if (!IMG.teile || !biom() || !g && !twAn(sp)) return null; try { const t = g ? tierZucht(LIB,g,st) : twT(sp,st); if (!t) return null; const [c,x] = mkCv(px,px); const s = px/t.U*(t.gr || 1); x.setTransform(s,0,0,s,px/2,px/2); x.imageSmoothingQuality = 'high'; twMal(x,t,'ruhe',0); return randUm(c,px*.009); } catch(e){ return null; } }
+// Ganzes Tier samt Fühlern, Kopf nach oben, genau in der Mitte: für Karten und Listen. tierMass = [Mitte längs, Mitte quer, Länge, Breite] in Zeichnungsbreiten, in Ruhe gemessen
+const TMASS = {};
+function tierMass(sp,st){ const k = sp+'.'+st; if (TMASS[k]) return TMASS[k]; const t = twAn(sp) && twT(sp,st); if (!t) return null; const r = twRand(t,'ruhe',RIG.ruhe.length), v = TW.vor, p = 6/72; return TMASS[k] = [((r[0]+r[2])/2-.5)*v,((r[1]+r[3])/2-.5)*v,(r[2]-r[0]-p)*v,(r[3]-r[1]-p)*v]; }
+const tierPass = (sp,st,px) => { const m = tierMass(sp,st) || [0,0,1,1], w = px*Math.min(1.25,.95/Math.max(m[2],m[3],.1)); return [w, px/2-m[1]*w, px/2+m[0]*w]; };   // Breite, x und y der Zeichnungsmitte im Feld px × px
+function tierKarte(sp,st,px){   // stehendes, eingepasstes Bild
+  if (!IMG.teile || !twAn(sp)) return null; const t = twT(sp,st); if (!t) return null; const [w,X,Y] = tierPass(sp,st,px), [c,x] = mkCv(px,px), s = w/t.U*(t.gr || 1); x.translate(X,Y); x.rotate(-Math.PI/2); x.scale(s,s); x.imageSmoothingQuality = 'high'; twMal(x,t,'ruhe',0); return randUm(c,px*.009); }
 // Fertig gerenderte Blender-Streifen: Marienkäfer und Wolfsspinne
 const STREIF = {ladybug:'marien', spider:'wolf'};
 const STRB = {};

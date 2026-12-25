@@ -14,7 +14,7 @@ const qRech = c => Math.floor(QTEIL.reduce((s,T) => s+qTeil(c,T).st,0)/4);
 function qWachs(c){   // sie schrumpft in einer Runde nie wieder
   const s = qRech(c), a = qSt(c); if (s <= a) return; c.rev.qst = s; if (!c.isPlayer || G.demo) return;
   const q = c.chambers[0]; c.rev.qstT = G.t; sfx('good',.5);
-  toast('Deine Königin ist gewachsen: '+QST[s-1]+'.'+(G.opts.level >= 3 ? ' '+RQ[c.qKey].f+' wirkt jetzt stärker.' : ''),'good');
+  toast('Deine Königin ist gewachsen: '+QST[s-1]+'.','good');
 }
 // Wirkung der Königin k, wächst gleichmäßig mit ihrer Stufe. 0, wenn eine andere regiert
 const qKr = (c,k,an=true) => an && c.rev && c.qKey === k ? RQ[k].w[0]+(RQ[k].w[1]-RQ[k].w[0])*(qSt(c)-1)/4 : 0;

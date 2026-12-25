@@ -548,3 +548,9 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 6. **Schrift mit Charakter,** Buchstaben sitzen nicht wie mit dem Lineal. Kein dicker Rand um jeden Text.
 7. **Wenige, mutige Farben** je Bild statt Regenbogen. Farbe führt das Auge zu einer Sache.
 8. **Weglassen.** Was keine Aufgabe hat, fliegt raus. Texte so kurz, wie ein Mensch sie sagen würde.
+
+## Rundgang vor jeder Fassung (Nutzer 26.12.: „komplett Check Up“) ✔
+- **Tiere liegen immer ganz und mittig im Kartenbild**, mit Fühlern und Beinen, bei jeder Art, Stufe und Mutation. Messung statt Augenmaß: `tierMass`, `tierPass`, `tierKarte` in `05i-tierwerk.js`.
+- `node tools/rundgang.mjs <Ordner> neu|mitte|ende|tiere [Breite Höhe]` fotografiert jede Seite und jedes Fenster und meldet abgeschnittene Texte, Knöpfe außerhalb des Bildes, kaputte Wörter und schief sitzende Tiere. Die Bilder danach selbst ansehen.
+- Text und Knöpfe bleiben innerhalb des Papiers, Meldungen verdecken nie die Leiste, die Weltkarte hat keine Kachelkanten.
+- Wartende Ameisen stehen nicht im Schacht und nie genau übereinander.

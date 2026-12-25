@@ -5,7 +5,7 @@ const ANTPIC = {};
 function antPic(sp, st = cardLv(sp) || 1){   // kleines Bild der Art für Karten, in ihrer Stufe
   const k = sp+st; if (ANTPIC[k]) return ANTPIC[k];
   const c = document.createElement('canvas'); c.width = c.height = 120; const x = c.getContext('2d'), L = biom(); x.imageSmoothingQuality = 'high';
-  { const b = tierBild(sp,st,256); if (b){ c.width = c.height = 200; x.imageSmoothingQuality = 'high'; x.translate(100,100); x.rotate(-Math.PI/2); x.drawImage(b,-107,-107,214,214); return ANTPIC[k] = c.toDataURL(); } }
+  { const b = tierKarte(sp,st,200); if (b) return ANTPIC[k] = b.toDataURL(); }
   if (L && istBild(sp)) try { x.translate(60,60); x.rotate(-Math.PI/2); x.drawImage(zBild(sp,st),-64,-64,128,128); return ANTPIC[k] = c.toDataURL(); } catch(e){ x.setTransform(1,0,0,1,0,0); }
   if (L && L.F5.ANT[sp]) try { x.translate(60,60); x.rotate(-Math.PI/2); x.drawImage(L.F5.tier(sp,st-1),-64,-64,128,128); return ANTPIC[k] = c.toDataURL(); } catch(e){ x.setTransform(1,0,0,1,0,0); }
   const set = antSprites(SPECIES[sp].col, sp); if (!set.photo) return '';
@@ -38,7 +38,8 @@ function revRender(c,L,tt){
   // Stehende Ameisen bekommen je Block einen freien Platz und gehen weich dorthin
   const SW = [[-.26,-.24],[.26,.24],[.26,-.24],[-.26,.24]], Pl = {}, QT = queenTiles(c); for (const a of c.ants) if (a.inn && !a.dead && a.inn.i === a.inn.j && a.nt === a.inn.i){ const S = Pl[a.nt] = Pl[a.nt] || new Set(); if (S.has(a.ns)) a.nt = -1; else S.add(a.ns); }
   const D = []; for (const a of c.ants){ if (!a.inn || a.dead) continue; const p = pos(a), gr = NATUR[a.sp].gr, len = antLen(a.sp)*ts, steht = a.inn.i === a.inn.j, qi = QT.indexOf(a.inn.i); let sl = gr ? SL[gr] : SW, t = [0,.02];
-    if (steht){ if (a.nt !== a.inn.i){ const S = Pl[a.inn.i] = Pl[a.inn.i] || new Set(); let n = 0; while (S.has(n) && n < sl.length-1) n++; S.add(n); a.nt = a.inn.i; a.ns = n; } t = sl[a.ns%sl.length]; if (qi >= 0 && !a.job) t = qi < 2 ? [(qi%2 ? 1 : -1)*(a.ns%2 ? .02 : .32),-.36] : [(qi%2 ? 1 : -1)*(a.ns%2 ? .34 : -.16),-1.02]; } else a.nt = -1;
+    if (steht){ if (a.nt !== a.inn.i){ const S = Pl[a.inn.i] = Pl[a.inn.i] || new Set(); let n = 0; while (S.has(n) && n < sl.length-1) n++; S.add(n); a.nt = a.inn.i; a.ns = n; } t = sl[a.ns%sl.length]; if (qi >= 0 && !a.job) t = qi < 2 ? [(qi%2 ? 1 : -1)*(a.ns%2 ? .02 : .32),-.36] : [(qi%2 ? 1 : -1)*(a.ns%2 ? .34 : -.16),-1.02]; if (a.ns >= sl.length-1 && sl.length > 1) t = [t[0]*(1-.7*hash2(a.no,3,1)),t[1]*(1-.7*hash2(a.no,5,2))]; }
+    else { a.nt = -1; if (len < ts*.9){ const l = (hash2(a.no,1,7)-.5)*.62, q = (hash2(a.no,2,9)-.5)*.42, dx = Math.cos(p.a), dy = Math.sin(p.a); t = [dx*l-dy*q,dy*l+dx*q+.02]; } }   // jede läuft auf ihrer eigenen Linie, nie zwei genau übereinander
     if (a.nx === undefined){ a.nx = t[0]; a.ny = t[1]; } else { a.nx += (t[0]-a.nx)*.1; a.ny += (t[1]-a.ny)*.1; }
     if (p.x < -ts*2 || p.x > VW+ts*2 || p.y < -ts*2 || p.y > VH+ts*2) continue; D.push({a,p,len,x:p.x+a.nx*ts,y:p.y+a.ny*ts}); }
   raubKammer(c,L); D.sort((a,b) => a.y-b.y); for (const d of D) oval(ctx,d.x,d.y+ts*.13,d.len*.36,d.len*.13,0,'rgba(60,25,8,.22)');

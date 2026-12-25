@@ -12,7 +12,7 @@ function bossL(i){
 const LEB = {L:[], i:0, A:new Set(), S:{}, neu:true, offen:false, vT:0, aT:0, t:0, takt:42, ms:0, kms:0, nq:0, kj:{}, kf:{}, arm:false, fi:16, ft:0};
 const lebKey = e => { const d = e.dataset; return (d.tl || d.ql || d.tb)+'.'+(d.ts || '')+'.'+(d.qe || '')+(d.tz ? '!' : '')+(d.ta || ''); };
 function lebStand(sp,st){   // stehendes Bild, bis die Bewegung fertig gemalt ist
-  const k = sp+'.'+st; let c = LEB.S[k]; if (c) return c.width ? c : null; if (!IMG.teile) return null; c = tierBild(sp,st,150);
+  const k = sp+'.'+st; let c = LEB.S[k]; if (c) return c.width ? c : null; if (!IMG.teile) return null; c = tierKarte(sp,st,190); if (c) c.oben = 1;
   if (!c){ const u = antPic(sp,st); if (!u) return null; c = new Image(); c.oben = 1; c.onload = () => { LEB.neu = true; }; c.src = u; }
   const n = Object.keys(LEB.S); if (n.length > 120) delete LEB.S[n[0]]; LEB.S[k] = c; return c.width ? c : null; }
 function lebSuch(t){   // was ist gerade zu sehen? Nur nach Änderungen und beim Blättern
@@ -41,7 +41,7 @@ function lebTier(e,x,px,tt,lebt,gr){   // Kopf nach oben, wie auf den Karten. Be
   if (lebt && twAn(sp)){
     if (e.lbw){ const b = twSatz(sp,st,'biss',gr); if (b.aus) e.lbw = 0; else if (b.fertig === b.n){ e.lbw = 0; e.lb = tt; } } const u = (tt-(e.lb || -9))/.62;
     if (u >= 0 && u < 1){ akt = 'biss'; ph = u; } else ph = akt === 'ruhe' ? tt/(2.6+e.lz)+e.lz : tt*2.6; s = twSatz(sp,st,akt,gr); if (s.aus || s.fertig < s.n) s = null; }
-  if (s){ const mal = i => twZeig(sp,st,akt,(i+.5)/s.n,px/2,px/2,-Math.PI/2,px*1.07,x,gr); lebLeer(x,e); e.li = akt; if (akt === 'biss') mal(Math.min(s.n-1,ph*s.n|0)); else lebWeich(x,ph,s.n,mal); return true; }
+  if (s){ const [PW,PX,PY] = tierPass(sp,st,px), mal = i => twZeig(sp,st,akt,(i+.5)/s.n,PX,PY,-Math.PI/2,PW,x,gr); lebLeer(x,e); e.li = akt; if (akt === 'biss') mal(Math.min(s.n-1,ph*s.n|0)); else lebWeich(x,ph,s.n,mal); return true; }
   if (e.li === 'still') return true; const b = lebStand(sp,st); if (!b) return false; e.li = 'still'; lebLeer(x,e); x.translate(px/2,px/2); if (b.oben) x.drawImage(b,-px/2,-px/2,px,px); else { x.rotate(-Math.PI/2); x.drawImage(b,-px*.535,-px*.535,px*1.07,px*1.07); } return true; }
 function lebKoen(e,x,w,h,tt,lebt){   // große Bilder ohne feste Schleife, kleine aus 16 gemerkten Bildern. Bis die fertig sind, steht sie still
   const d = e.dataset, st = +d.ts, eb = d.qe || ''; if (lebt && LEB.nq < 4 && !LEB.arm && LEB.kms < 8){ const t0 = performance.now(); lebLeer(x,e); koenBild.frei(x,w,d.ql,st,eb,tt-e.l0); LEB.kms = LEB.kms*.95+(performance.now()-t0)*.05; e.li = 'frei'; return true; }

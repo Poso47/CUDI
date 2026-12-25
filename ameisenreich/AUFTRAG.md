@@ -317,3 +317,12 @@ Schatzkammer (4 Seiten, wachsender Inhalt, Geschenk der Königin), Aufgaben (wer
 - [x] Alle Tests, Fassung 27
 
 Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bilder mit `tools/bereiche-bilder.mjs`. Offen aus dem Großen Umbau: 9 bis 12, 15 bis 19, 22 bis 25, 27 und 28.
+
+## 26.12.: Kompletter Check-up, Fassung 28
+- [x] Tiere auf allen Karten mittig und ganz im Bild (257 vermessen)
+- [x] Schatzkammer-Fenster, Kartenblatt, Königin, Erbstücke, Mutationsbuch: nichts mehr abgeschnitten
+- [x] Eigene Arten behalten ihren vollen Namen
+- [x] Weltkarte ohne Kanten, hochkant richtig geteilt; Freies Spiel mit Bildern der Arten
+- [x] Meldungen verdecken die Leiste nicht; Ameisen stehen nicht im Raster im Schacht
+- [ ] Offen, Nutzer fragen: Erfolge passen noch zum alten Spiel
+

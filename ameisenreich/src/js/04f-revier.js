@@ -319,7 +319,7 @@ function go(u,d,k){   // einen Schritt entlang der Wegekarte; true = am Ziel
 }
 function amble(u,tiles,k,c){   // im Revier umherlaufen
   const p = u.inn; if (p.t < 1){ p.t += k; if (p.t >= 1){ p.i = p.j; p.t = 1; } return; }
-  if (rnd() > .04) return; const o = nb4(p.i).filter(j => c.nest.t[j] === 0 && (!tiles.length || tiles.includes(j)) && c.ants.filter(a => a.inn && a.inn.j === j).length < 2); if (o.length){ p.j = o[(rnd()*o.length)|0]; p.t = 0; }
+  const voll = i => { let n = 0; for (const a of c.ants) if (a.inn && a.inn.j === i) n++; return n; }; if (rnd() > .08) return; const hier = voll(p.i); if (hier < 3 && rnd() > .5) return; const o = nb4(p.i).filter(j => c.nest.t[j] === 0 && (!tiles.length || tiles.includes(j)) && voll(j) < Math.max(2,hier-1)); if (o.length){ p.j = o[(rnd()*o.length)|0]; p.t = 0; }
 }
 const enter = a => { a.inn = {i:ENT0(), j:ENT0(), t:1}; a.x = a.c.x; a.y = a.c.y; a.state = 0; };
 function trailDir(c){   // Richtung der stärksten Futterspur am Ausgang, sonst zufällig
@@ -493,7 +493,8 @@ function posten(c,a){   // drei Tiere je Art stehen Posten, die anderen warten i
 }
 function heim(c,a){   // Wartet eine Ameise: Kämpferinnen im Revier, Honigtöpfe im Lager, alle anderen bei der Königin
   if (isR(a.sp)) return [a.sp, rvTiles(c,a.sp)]; if (a.task === 'speichern' && zTiles(c,LAGER).length) return ['lager', zTiles(c,LAGER)];
-  const k = c.nest.ver+'|'+c.rev.mv+'|'+c.chambers[0].gx+'.'+c.chambers[0].gy; if (!c.hof || c.hof.k !== k){ const m = qMap(c), l = []; for (let i=0;i<m.length;i++) if (m[i] > 0 && m[i] <= 3 && !c.nest.rv[i] && i !== ENT0()) l.push(i); if (l.length < 4) l.push(...queenTiles(c)); c.hof = {k,l}; } return ['hof', c.hof.l];
+  const k = c.nest.ver+'|'+c.rev.mv+'|'+c.chambers[0].gx+'.'+c.chambers[0].gy; if (!c.hof || c.hof.k !== k){ const m = qMap(c), l = []; for (let i=0;i<m.length;i++) if (m[i] > 0 && m[i] <= 3 && !c.nest.rv[i] && i !== ENT0()) l.push(i); if (l.length < 4) l.push(...queenTiles(c)); const N = c.nest.t, weit = l.filter(i => N[i-1] === 0 || N[i+1] === 0); c.hof = {k, l:weit.length > 3 ? weit : l};   // nicht im Schacht stehen und den Weg versperren
+  } return ['hof', c.hof.l];
 }
 function guardPost(c,sp){   // Wachposten: Feld am Weg zur Königin, das dem Revier der Art am nächsten liegt
   const q = qMap(c), l = rvTiles(c,sp), m = flow(c,'rv'+sp, l, c.rev.mv); let i = ENT0(), b = -1, bd = 1e9; if (q[i] < 0) return -1;

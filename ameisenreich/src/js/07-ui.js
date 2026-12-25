@@ -131,7 +131,7 @@ function toast(msg,kind,ms=4200){
   while (box.children.length > 4) toastWeg(box.firstChild); el.seit = performance.now();
   el.uhr = setTimeout(() => toastWeg(el), ms);
 }
-function meldOrt(rev){ const o = $(rev ? 'meldO' : 'toastO'), b = $('toasts'); if (b.parentNode !== o) o.appendChild(b); if (rev) $('app').classList.toggle('knapp', o.offsetWidth < 150); }   // im Spiel stehen Meldungen in der Holzleiste oben, nie im Bild
+function meldOrt(rev){ const o = $(rev ? 'meldO' : 'toastO'), b = $('toasts'); if (b.parentNode !== o) o.appendChild(b); if (rev) $('app').classList.toggle('knapp', o.offsetWidth < 190); }   // im Spiel stehen Meldungen in der Holzleiste oben, nie im Bild
 function toastWeg(el){ clearTimeout(el.uhr); el.remove(); }
 const toastsWeg = () => { for (const o of [...$('toasts').children]) toastWeg(o); };
 const HINTS = {
@@ -296,7 +296,7 @@ function syncMenu(){
   if (!BIOMES[settings.biome]) settings.biome = 'forest';
   const SHAPE = {std:'', big:'Großkopf', slim:'Langbein'};
   $('speciesList').innerHTML = SP_KEYS.map(k => { const s = SPECIES[k];
-    return `<button class="sp" data-sp="${k}" aria-pressed="${settings.species === k}"><b><span class="sw" style="background:${s.col};color:${s.col}"></span>${s.n}</b><i>${s.latin}</i><span class="tag2">Heimat: ${BIOMES[s.home].n}${SHAPE[s.shape] ? ' · '+SHAPE[s.shape] : ''}</span></button>`; }).join('');
+    return `<button class="sp" data-sp="${k}" aria-pressed="${settings.species === k}"><b><img class="spb" src="${antPic(k,1)}" alt="">${s.n}</b><i>${s.latin}</i><span class="tag2">Heimat: ${BIOMES[s.home].n}${SHAPE[s.shape] ? ' · '+SHAPE[s.shape] : ''}</span></button>`; }).join('');
   { const s = SPECIES[settings.species]; $('spDesc').textContent = s.n+': '+s.d+' Heimat '+BIOMES[s.home].n+' (+10 % Tempo dort).'; }
   $('queenList').innerHTML = Q_KEYS.map(k => { const q = QUEENS[k];
     return `<button class="sp" data-q="${k}" aria-pressed="${settings.queen === k}"><b><span class="sw" style="background:${q.c};color:${q.c}"></span>${q.n}</b></button>`; }).join('');
