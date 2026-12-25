@@ -1,0 +1,37 @@
+// Gesperrte Bereiche sind noch Erde und brechen beim Erreichen des Levels auf (Skizzen, nichts davon ist im Spiel)
+(()=>{const {W,H,Z,PP,OL,rng,cv,mix,lt,dk,lin,gl,F,EL,O,sch,S,erde,arb,bild,schildT,wurzel}=L3,{TX,kz}=ERB;
+const DU='M110 422C94 376 130 346 190 339C256 331 332 333 374 352C410 370 418 410 400 442C380 472 322 484 250 484C180 484 126 474 110 422Z';
+// Risse: feste Äste aus der Mitte, t = wie weit sie gewachsen sind
+const risse=(x,cx,cy,rx,ry,t,c,s=5)=>{const R=rng(s);x.save();x.lineCap=x.lineJoin='round';for(let i=0;i<9;i++){let a=i*.698+R()*.4,px=cx+Math.cos(a)*rx*.1,py=cy+Math.sin(a)*ry*.1;const p=[[px,py]],n=6;for(let k=0;k<n;k++){a+=(R()-.5)*.95;px+=Math.cos(a)*rx*.16;py+=Math.sin(a)*ry*.17;p.push([px,py]);}const m=1+(n*t*(.7+.3*R())),q=p.slice(0,Math.ceil(m)+1);if(q.length<2)continue;for(const [w,k] of[[6,'rgba(24,8,6,.85)'],[2.6,c]])for(let j=1;j<q.length;j++){x.lineWidth=w*(1-j/(n+3));x.strokeStyle=k;x.beginPath();x.moveTo(...q[j-1]);x.lineTo(...q[j]);x.stroke();}}x.restore();};
+// lockere Erde: gleicher Umriss wie der Raum, dunkler und krümelig, ohne harte Kante
+const locker=(x,P,b,farbe,t,nah)=>{const [cx,cy,rx,ry]=b,[c,y]=cv(),R=rng(9);y.save();y.filter=`blur(${9*Z}px)`;y.fillStyle='#4a2618';y.fill(P);y.restore();y.globalCompositeOperation='source-atop';for(let i=0;i<230;i++){y.fillStyle=['rgba(160,96,52,.42)','rgba(30,10,8,.4)','rgba(196,130,78,.3)'][i%3];y.beginPath();y.ellipse(cx+(R()-.5)*2.2*rx,cy+(R()-.5)*2.2*ry,2+R()*7,1.6+R()*4.6,R()*3,0,7);y.fill();}x.drawImage(c,0,0,W,H);for(let i=0;i<11;i++){const a=i*.571+.2,k=.62+R()*.32,r=7+R()*8,u=cx+Math.cos(a)*rx*k,v=cy+Math.sin(a)*ry*k;x.save();x.translate(u,v);x.rotate(R()*3);F(x,PP(`M${-r} ${r*.2}Q${-r} ${-r*.7} ${-r*.2} ${-r*.7}Q${r*.9} ${-r*.8} ${r} 0Q${r*.8} ${r*.7} 0 ${r*.65}Q${-r*.8} ${r*.7} ${-r} ${r*.2}Z`),['#8a5636','#6e4430','#9a6640'][i%3],[-r,-r,2*r,2*r],2.6);x.restore();}
+ if(nah)gl(x,cx,cy,rx*.9,farbe,.3,.55);risse(x,cx,cy,rx,ry,t,nah?lt(farbe,.35):'rgba(214,150,96,.55)');};
+const schloss='<svg width="25" height="29" viewBox="0 0 26 30"><path d="M6 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#2a1006" stroke-width="7"/><path d="M6 14V9a7 7 0 0 1 14 0v5" fill="none" stroke="#e8edf2" stroke-width="3.4"/><rect x="2.5" y="12.5" width="21" height="15" rx="4" fill="#ffc83a" stroke="#2a1006" stroke-width="2.6"/><circle cx="13" cy="19" r="2.4" fill="#2a1006"/><path d="M13 19v5" stroke="#2a1006" stroke-width="2.4"/></svg>';
+const sperre=(t,l,x,y,nah)=>`<div class="a sp" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(-2deg);padding:7px 18px 9px 13px;border-radius:12px;background:linear-gradient(#a87446,#7a4a28 60%,#5e361c);border:3px solid #2a1006;box-shadow:inset 0 2px 0 rgba(255,220,160,.45),0 5px 0 #1c0a04,0 10px 14px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center;white-space:nowrap">${schloss}<div style="line-height:1.1;text-align:center"><b style="font-size:21px;color:#fff2d4">${t}</b><div style="font-size:15.5px;font-weight:600;color:${nah?'#ffd24a':'#f0c89a'}">Ab Level ${l}</div></div></div>`;
+window.LAGE={x:0};
+const lobby=(zuDu,ex='')=>{window.LOBZU=zuDu?'du':'';const h=N1Q('krieger','Kriegerkönigin');window.LOBZU='';return h.replace('Level 9: Fallen im Sand',zuDu?'Level 6':'Level 7')+ex;};
+const deck=f=>{const [c,x]=cv();f(x);return `<img class="a" src="${c.toDataURL()}" style="left:0;top:0;width:1200px;height:600px;pointer-events:none">`;};
+const zuB=(t=.55)=>deck(x=>{locker(x,PP(DU),[254,412,148,72],'#ff9a4a',t,1);});
+// Kartenbereich als Ausschnitt der Erde: Sammlung offen, der Rest noch zu
+const kam=(offen)=>{const R3=[['Zucht',28,'#9adf6a',1],['Mutation',32,'#c88aff',0],['Kreuzung',35,'#ff9ad0',0]],Y=[176,330,484];const karten=['oeco','rufa','eciton','campo','solen','lasius','cephal','myrmecia'].filter(k=>NATUR[k]).slice(0,6);
+ return NBILD({raeume:[[24,92,700,484,60],...(offen?[[790,112,386,136,56],[690,160,130,44,20]]:[])],tiefe:22,nach:x=>{R3.forEach(([n,l,c,nah],i)=>{if(offen&&!i)return;const p=new Path2D();p.ellipse(984,Y[i],188,62,0,0,7);locker(x,p,[984,Y[i],176,60],c,nah||offen&&i===1?.55:.12,offen?i===1:nah);});
+  if(offen){gl(x,984,190,150,'#c8ff8a',.35,.5);for(const [u,f] of[[880,'#fff0d0'],[984,'#ffe2b0'],[1088,'#fff0d0']]){sch(x,u,226,44);O(x,u,216,42,15,'#b8804a',3);x.fillStyle='#6a3e20';x.beginPath();x.ellipse(u,211,33,9,0,0,7);x.fill();F(x,PP(`M${u-27} 210C${u-31} 190 ${u-8} 184 ${u+6} 188C${u+26} 188 ${u+32} 206 ${u+23} 212Q${u} 220 ${u-27} 210Z`),f,[u-30,184,60,32],3,y=>{y.strokeStyle='rgba(140,90,40,.4)';y.lineWidth=2;for(let i=-1;i<3;i++){y.beginPath();y.arc(u-3+i*11,202,14,-1,1);y.stroke();}});}}}})
+ +kz2('Karten')+karten.map((k,i)=>`<div class="a" style="left:${78+(i%3)*218}px;top:${136+(i/3|0)*212}px">${KARTE(k,138,{st:[3,2,4,1,2,1][i]})}</div>`).join('')
+ +schildT('Sammlung',374,100)+(offen?schildT('Zucht',984,112,3):'')+R3.map(([n,l,c,nah],i)=>offen&&!i?'':sperre(n,l,984,Y[i]+4,offen?i===1:nah)).join('');};
+const kz2=t=>`<div class="a" style="left:22px;top:14px;width:46px;height:46px;border-radius:50%;background:linear-gradient(#5a3018,#2a1408);border:3px solid #f0c070;font-size:27px;font-weight:700;line-height:44px;text-align:center">‹</div><h1 class="ti1" style="left:84px;top:14px">${t}</h1>`;
+Object.assign(SEITE,{
+E1:()=>lobby(1,zuB()+sperre('Duell',7,254,408,1)),
+E1x:()=>lobby(1,zuB()),E2x:()=>lobby(0),
+E3:()=>kam(0),E4:()=>kam(1)});
+// Aufbruch: A = zu, B = offen. t 0..1. Genau so könnte es im Spiel laufen
+window.AUFBRUCH=(x,A,B,t)=>{const cx=254,cy=412,ez=v=>1-Math.pow(1-v,3),st=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));const r=st(0,.34),o=ez(st(.36,.66)),be=t<.38?Math.sin(t*170)*4.5*r:t<.62?Math.sin(t*150)*6*(1-st(.38,.62)):0;x.save();x.clearRect(0,0,W,H);x.drawImage(A,be,be*.5,W,H);
+ if(t<.4){gl(x,cx,cy,170,'#ffb85a',.75*r,.55);risse(x,cx,cy,170,88,.5+r*.6,mix('#ffb060','#fff6d0',r));}
+ if(o>0){const R=rng(6);x.save();const P=new Path2D();for(let i=0;i<30;i++){const a=i*Math.PI/15,k=(.84+R()*.3),u=cx+20+Math.cos(a)*(o*330)*k,v=cy+Math.sin(a)*o*170*k;i?P.lineTo(u,v):P.moveTo(u,v);}P.closePath();x.clip(P);x.drawImage(B,be,be*.5,W,H);x.restore();
+  if(o<.6){x.globalAlpha=1-o/.6;x.strokeStyle='#ffe9b0';x.lineWidth=10;x.lineJoin='round';x.stroke(P);x.globalAlpha=1;}gl(x,cx,cy,300,'#ffe0a0',.9*(1-st(.36,.6)),.7);
+  for(let i=0;i<44;i++){const a=R()*6.283,v=150+R()*330,T=st(.36,.92)*1.15,u=cx+Math.cos(a)*(50+v*T),w=cy+Math.sin(a)*(26+v*.62*T)-90*T+330*T*T,g=(5+R()*13)*(1-st(.74,.94)),e=R();if(g<.6)continue;x.save();x.translate(u,w);x.rotate(R()*6+T*(e-.5)*16);F(x,PP(`M${-g} ${g*.3}L${-g*.5} ${-g*.8}L${g*.6} ${-g*.7}L${g} ${g*.2}L${g*.2} ${g*.8}Z`),['#8a5636','#6e4430','#a8703f','#5a3220'][i&3],[-g,-g,2*g,2*g],2.6);x.restore();}
+  const s=st(.38,.95);for(let i=0;i<22;i++){const a=R()*6.283,d=60+R()*190*ez(s),k=26+R()*44*ez(s);x.globalAlpha=.34*(1-s);x.fillStyle='#d8a878';x.beginPath();x.ellipse(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.45-20*s,k,k*.7,0,0,7);x.fill();}x.globalAlpha=1;}
+ x.restore();};
+window.FILM=(A,B,S0,S1)=>{const c=document.createElement('canvas');c.width=1200;c.height=600;const x=c.getContext('2d');return t=>{AUFBRUCH(x,A,B,t);const st=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+ if(t<.62){const f=st(.36,.62);x.save();x.globalAlpha=1-Math.max(0,f-.6)*2.5;x.translate(254+f*30,408+f*f*250-f*70);x.rotate(-.03+f*1.2+(t<.36?Math.sin(t*150)*.035*st(0,.3):0));x.drawImage(S0,-S0.width/3,-S0.height/3,S0.width/1.5,S0.height/1.5);x.restore();}
+ return c;};};
+})();
