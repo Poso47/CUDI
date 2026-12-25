@@ -120,14 +120,15 @@
       <section class="pg" data-p="help" hidden>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Anleitung</h2></header><div class="scroll help"><h3>Geschichte: Königin, Reviere, Karten</h3>
           <ul>
-            <li><b>Karten</b> sammelst du in der Geschichte. Aus ihnen stellst du dein Deck zusammen: 4 Plätze am Anfang, einer mehr nach Level 6, 13, 17, 25, 35 und 45. Es braucht eine Art, die sammelt, und eine, die gräbt.</li>
+            <li><b>Karten</b> sammelst du in der Geschichte. Aus ihnen stellst du dein Deck zusammen: 4 Plätze am Anfang, einer mehr ab Volkslevel 6, 13, 17, 25, 35 und 45. Es braucht eine Art, die sammelt, und eine, die gräbt.</li>
             <li><b>Verteidigerinnen</b> brauchen kein Revier und zählen als normale Karte. Sie schlüpfen bei der Königin, gehen hinaus und bleiben draußen. Dort laufen sie um den Eingang und halten Angreifer auf. Jede hat eine eigene Fähigkeit.</li>
             <li><b>Graben und Bauen</b>: Mit der Schaufel markierst du Erdblöcke, Arbeiterinnen räumen sie weg. Mit dem Hammer baust du auf der freien Fläche. Jeder Block kostet 3 Futter, das eine Arbeiterin hinträgt.</li>
             <li><b>Revier</b>: Nur kämpfende Arten brauchen eins. Kleine Tiere wohnen zu viert auf einem Block, große allein, die größten brauchen zwei Blöcke. Jede Art richtet ihr Revier auf ihre Weise ein.</li>
             <li><b>Brutstätte und Futterlager</b>: Die Brutstätte schafft Platz für mehr Eier und ein größeres Volk. Das Lager fasst mehr Futter. Fertige Bereiche tippst du an, um sie zu erweitern oder aufzulösen.</li>
             <li><b>Aufwerten</b> (ab Level 4): Besiegte Feinde lassen Chitin fallen. Damit steigt ein Revier in der Runde auf bis zu 5 Stufen, Raum und Tiere verändern sich zusammen. Weiter als deine Kartenstufe geht es nicht.</li>
             <li><b>Doppelte Karten</b>: Doppelte Karten heben eine Art auf bis zu 5 Stufen. Jede Stufe macht sie 24 % besser. Die hohen Stufen brauchen auch einen höheren Rang.</li>
-            <li><b>Königinnen</b>: Sieben Königinnen warten in der Geschichte. Ab Level 4 wählst du vor dem Start eine aus.</li>
+            <li><b>Volkslevel</b>: Jeder Sieg, jeder Stern, jedes Duell und jede Tagesaufgabe bringt EXP. Mit dem Volkslevel (bis 50) kommen neue Königinnen, Kartenplätze und die Zucht.</li>
+            <li><b>Königinnen</b>: Fünfzehn Königinnen warten auf deinem Weg bis Volkslevel 50. Ab Level 4 wählst du vor dem Start eine aus.</li>
             <li><b>Warnsignale</b>: Trommeln heißt Angriff in 30 Sekunden, ein Hornruf heißt, sie sind unterwegs. Drei kurze Schläge: Feinde im Nest.</li>
             <li><b>Kreislauf</b>: Sammlerinnen bringen Futter zur Königin, erst dann legt sie ein Ei. Es liegt bei ihr oder in der Brutstätte, die Larve frisst, verpuppt sich und schlüpft. Was übrig ist, kommt ins Lager.</li>
             <li><b>Berufe</b>: Jede Art macht nur ihre eigenen Aufgaben. Kriegerinnen sammeln nie Futter, sie warten im Revier und schützen das Volk. Arbeiterinnen ohne Aufgabe bleiben bei der Königin.</li>
@@ -242,6 +243,7 @@
       <div class="card end">
         <h2 id="endTitle">Sieg</h2>
         <p class="sub" id="endSub" style="color:var(--muted);margin:0"></p>
+        <div id="endExp"></div>
         <div class="stars" id="endStars"></div>
         <table id="endStats"></table>
         <button class="go" id="btnAgain">Nochmal</button>
@@ -278,3 +280,9 @@
     </div>
   </footer>
 </div>
+
+<div id="film" hidden role="dialog" aria-label="Vorfilm"><div id="filmBild"><canvas id="filmC"></canvas>
+  <button id="filmTitel"><b>Ameisenreich</b><span>Tippe, um zu beginnen</span></button>
+  <div id="filmWahl" hidden><button aria-label="Karmina, Königin der Ameisen"></button><button aria-label="Aurelia, Königin der Bienen, kommt bald"></button><button aria-label="Nyxara, Königin der Spinnen, kommt bald"></button></div>
+  <button id="filmNimm" class="fbtn" hidden>Rette sie!</button><button id="filmZur" class="fbtn neben" hidden>Zurück</button>
+  <button id="filmSkip" class="fbtn klein" hidden>Überspringen</button></div></div>

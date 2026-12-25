@@ -1,0 +1,6 @@
+// Prüfbogen des Films aus dem gebauten Spiel: node tools/film-bogen.mjs <Ausgabe.jpg> <teil1|teil2|wahl> <Bilder> <Spalten> [ab] [bis]
+import {createRequire} from 'module';import fs from 'fs';import path from 'path';import url from 'url';
+const pw=createRequire(import.meta.url)('playwright'),[,,aus,n,k,sp,ab=0,bis=0]=process.argv;const b=await pw.chromium.launch(),p=await b.newPage({viewport:{width:900,height:420}});
+p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+path.resolve(path.dirname(url.fileURLToPath(import.meta.url)),'../index.html'));
+const r=await p.evaluate(async([n,k,sp,ab,bis])=>{await FILM.laden();await document.fonts.load('700 40px Fredoka');const w=640,h=295,D=n==='wahl'?0:bis||FILM.dauer(n),c=document.createElement('canvas');c.width=w*sp;c.height=h*Math.ceil(k/sp);const x=c.getContext('2d');let ms=0;for(let i=0;i<k;i++){const t0=performance.now();const q=FILM.bild(n,n==='wahl'?[3,91,92,93][i]:ab+(i+.5)*(D-ab)/k,w*1.5);q.getContext('2d').getImageData(0,0,1,1);ms+=performance.now()-t0;x.drawImage(q,(i%sp)*w,(i/sp|0)*h,w,h);}return{u:c.toDataURL('image/jpeg',.85),ms:ms/k,f:DBG.errors.map(e=>e.kurz+' '+e.quelle[0]+' '+e.where)};},[n,+k,+sp,+ab,+bis]);
+fs.writeFileSync(aus,Buffer.from(r.u.split(',')[1],'base64'));console.log(n,r.ms.toFixed(0)+' ms je Bild',r.f.join('\n'));await b.close();

@@ -25,3 +25,5 @@ resize();
 newGame({mode:'demo', biome:settings.biome});
 setTool('pan'); syncMenu();
 requestAnimationFrame(frame);
+// Allererster Start: Film, Teamwahl, Flucht, dann das erste Level. Wer schon gespielt hat, sieht ihn nur auf Wunsch. Automatische Prüfungen starten ohne Film
+if (!settings.film && !cards.won && !store.get(SAVE_KEY) && !/[?&#](debug|ohnefilm)/.test(location.href) && (!navigator.webdriver || /[?&#]film/.test(location.href))) FILM.start({erst:1, fertig:() => { beginStory(0); $('menu').hidden = true; }});

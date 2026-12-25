@@ -83,7 +83,7 @@ const RWORK = [0, 9, 24, 0, 15, 5];   // Arbeit je Block: Erde, Lehm, Stein (unm
 const BAU = {futter:3, zeit:9, lager:40, brut:3, volk:4, volk0:20, brut0:6, qf:45, chit:4};   // Futter je Block, Bauzeit, Lagerplatz, Eier und Volk je Block, Volk und Eier am Anfang, Vorrat bei der Königin, Chitin je Weg
 const AUF = [6,12,20,32];   // Chitin für Stufe 2 bis 5
 const isQ = (c,k) => c.qKey === k;
-const qFree = (k,won) => RQ[k].ab <= (won ?? cards.won) || cards.kq.includes(k);   // kq: Königinnen, die der Spieler schon vor der neuen Verteilung hatte
+const qFree = (k,won) => RQ[k].ab <= (won ?? cards.vl) || cards.kq.includes(k);   // kq: Königinnen, die der Spieler schon vor der neuen Verteilung hatte
 // Kapitel 1. waves: t = Sekunde, k = Art, n = Anzahl, T = Stärke. gibt = sichere Karte, wabe = 3 Zufallskarten
 const STORY = [
   {n:'Die junge Königin', deck:['lasius'], ants:{lasius:6}, goals:[{k:'brut',v:4},{k:'pop',v:16},{k:'gather',v:60}], gibt:'flavus',
@@ -156,21 +156,23 @@ const KAP = [{n:'Mischwald', biome:'forest', von:0, bis:5}, {n:'Blumenwiese', bi
 const kapOf = i => KAP.findIndex(k => i <= k.bis), HAUPT = ['pogono','cata','oeco','solen','odonto','dorylus'];   // Hauptkarten kommen nur aus Prüfungen
 const waveAt = (L,k) => { const W = L.waves || []; const N = n => Math.max(1, Math.round(n*REV.wn)); if (k < W.length) return {...W[k], n:N(W[k].n), t:W[k].t*REV.wt}; if (!L.again || !W.length) return null; const m = k-W.length, w = W[m%W.length]; return {...w, t:(W[W.length-1].t+(m+1)*L.again)*REV.wt, n:N(w.n+2*(m+1))}; };
 const bossT = L => L.boss*REV.wt, bossN = L => L.king ? L.king.n : 'Wolfsspinne';
-const PLATZ = [6,13,17,25,35,45], rvn = () => 4+PLATZ.filter(n => cards.won >= n).length, platzAb = () => PLATZ[rvn()-4];   // Plätze im Deck: 4 am Anfang, je einer mehr nach diesen Leveln, höchstens 10
+const PLATZ = [6,13,17,25,35,45], rvn = () => 4+PLATZ.filter(n => cards.vl >= n).length, platzAb = () => PLATZ[rvn()-4];   // Plätze im Deck: 4 am Anfang, je einer mehr ab diesen Volksleveln, höchstens 10
 // pace = Lauftempo in der Geschichte, wt = Streckung aller Angriffszeiten, wn = Zahl der Angreifer
 const REV = {pace:.68, wt:1.35, wn:.72, crawl:.34, qbite:3, home:1.6, cold:.6, ambush:1.4, upkeep:.006, tile:15, queenHp:170, eggT:1.76, load:4, bossHp:2300, lionHp:2200, bossDmg:13};
 const rcol = ['#ffd84a','#66d0ff','#ff8f6b','#b6f07a','#e59bff','#2fd6b0','#ffffff','#ff5a86','#4f86ff','#9a74ff'];
 const spCol = a => isW(a.sp) ? SPECIES[a.sp].col : rcol[a.c.rev.deck.indexOf(a.sp)] || a.c.color;   // Hinterleib in der Farbe des Reviers
 // Bereiche außerhalb der Level und ab welchem Level sie aufgehen. Bis dahin sind sie Erde (06e-erde.js). BALD: noch nicht gebaut, bleibt auch danach zu
-const AUFAB = {ka:2, sc:2, au:2, du:7, zucht:28, mut:32, kreuz:36}, BALD = ['zucht','mut','kreuz'], aufAb = (k,won) => won+1 >= AUFAB[k] && !BALD.includes(k);
-const CARDS0 = () => ({auf:[], c:{lasius:1}, won:0, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile', kq:['fertile'], duel:{}, lar:[], fam:[]});
+const AUFAB = {ka:2, sc:2, au:2, du:7, zucht:28, mut:32, kreuz:36}, BALD = ['zucht','mut','kreuz'], AUFV = {zucht:1, mut:1}, AUFN = {zucht:'Zucht', mut:'Mutation'},   // AUFV: öffnet das Volkslevel, alles andere öffnet die Geschichte
+  aufAb = (k,won) => (AUFV[k] ? cards.vl : won+1) >= AUFAB[k] && !BALD.includes(k), PRUEF_FRUEH = [];
+const CARDS0 = () => ({auf:[], c:{lasius:1}, won:0, vl:1, exp:0, st:{}, rang:1, pe:0, pl:0, deck:['lasius'], queen:'fertile', kq:['fertile'], duel:{}, lar:[], fam:[]});
 const KQ_ALT = {fertile:0, armor:3, gather:5, warrior:6, scent:8, shadow:10, frost:12};   // Freischaltung bis Fassung 15
 function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden geparkt statt gelöscht
   if (!s || typeof s !== 'object' || Array.isArray(s) || ('c' in s && (!s.c || typeof s.c !== 'object'))) return null;
   const o = Object.assign(CARDS0(), s), z = (v,a,b,d) => Number.isFinite(v) ? Math.max(a,Math.min(b,Math.floor(v))) : d, all = {...(o.x && typeof o.x === 'object' ? o.x : {}), ...o.c}; o.c = {}; o.x = {};
   for (const k in all){ const n = z(all[k],0,99999,0); if (n > 0) (NATUR[k] ? o.c : o.x)[k] = n; } o.c.lasius = o.c.lasius || 1;
-  o.won = z(o.won,0,STORY.length,0); o.rang = z(o.rang,1,8,1); o.pe = z(o.pe,0,1e6,0); o.pl = z(o.pl,0,1e6,0); o.kq = Array.isArray(s.kq) ? [...new Set(['fertile',...s.kq])].filter(k => RQ[k]) : Object.keys(KQ_ALT).filter(k => KQ_ALT[k] <= o.won); if (!RQ[o.queen] || !(RQ[o.queen].ab <= o.won || o.kq.includes(o.queen))) o.queen = 'fertile';
-  o.auf = Object.keys(AUFAB).filter(k => aufAb(k,o.won) && (!Array.isArray(s.auf) || s.auf.includes(k)));   // auf: schon aufgebrochen. Alte Stände haben alles offen, was sie schon kannten
+  o.won = z(o.won,0,STORY.length,0); o.rang = z(o.rang,1,8,1); o.vl = z(s.vl,1,50,Math.min(50,o.won+1)); o.exp = z(o.exp,0,1200,0); { const S = o.st && typeof o.st === 'object' ? o.st : {}; o.st = {}; for (const i in S) if (+i >= 0 && +i < 50) o.st[i] = z(S[i],0,7,0); }   // alte Stände: Volkslevel = geschaffte Level + 1
+  o.pe = z(o.pe,0,1e6,0); o.pl = z(o.pl,0,1e6,0); o.kq = Array.isArray(s.kq) ? [...new Set(['fertile',...s.kq])].filter(k => RQ[k]) : Object.keys(KQ_ALT).filter(k => KQ_ALT[k] <= o.won); if (!RQ[o.queen] || !(RQ[o.queen].ab <= o.vl || o.kq.includes(o.queen))) o.queen = 'fertile';
+  o.auf = Object.keys(AUFAB).filter(k => (AUFV[k] ? o.vl : o.won+1) >= AUFAB[k] && !BALD.includes(k) && (!Array.isArray(s.auf) || s.auf.includes(k)));   // auf: schon aufgebrochen. Alte Stände haben alles offen, was sie schon kannten
   o.fam = [...new Set(Array.isArray(o.fam) ? o.fam : [])].filter(f => ZFAM[f]);
   o.deck = [...new Set(Array.isArray(o.deck) ? o.deck : [])].filter(k => o.c[k]); if (!o.deck.length) o.deck = ['lasius'];
   const D = o.duel && typeof o.duel === 'object' ? o.duel : {}; o.lar = (Array.isArray(o.lar) ? o.lar : []).filter(l => l && NATUR[l.sp]).slice(0,3).map(l => ({sp:l.sp, r:NATUR[l.sp].r, f:z(l.f,0,999,0), lv:z(l.lv,0,9,0)})); o.duel = {}; for (const n of [5,10]) if (Array.isArray(D[n])) o.duel[n] = [...new Set(D[n])].filter(k => o.c[k]).slice(0,n); return o;   // eigenes Deck fürs Duell, je Größe eins
@@ -200,7 +202,7 @@ const rollCard = () => rollSp(rollR());
 // Insektenbuch: volle Familie = einmal wenig Nektar und goldener Rahmen, keine stärkeren Werte
 const FAM_N = 15, famVoll = f => ZFAM[f].a.every((_,i) => cards.c[f+i]), famGold = k => isZ(k) && cards.fam.includes(SPECIES[k].zahm);
 function famCheck(){ cardT.pull(); for (const f in ZFAM) if (!cards.fam.includes(f) && famVoll(f)){ cards.fam.push(f); saveCards(); nektar(FAM_N,'Familie vollständig: '+ZFAM[f].n); toast(ZFAM[f].n+' vollständig! +'+FAM_N+' Nektar und goldener Rahmen','good'); sfx('thud',.5); } }
-const giveCard = k => { const neu = !cards.c[k]; cards.c[k] = (cards.c[k] || 0)+1; return {k, neu}; };
+const giveCard = k => { const neu = !cards.c[k]; cards.c[k] = (cards.c[k] || 0)+1; if (neu) expPlus(EXPT.neu,0,true); return {k, neu}; };
 
 // ---------- Aufbau ----------
 function revStart(c, L, deck){

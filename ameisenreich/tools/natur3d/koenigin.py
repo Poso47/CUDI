@@ -103,10 +103,10 @@ def auge3(p,r,c,no,pup=True,glanz=1):   # lebendiges Auge: Lederrand, Iris, Pupi
         b=l.fertig('lid'); q=b.modifiers.new('d','SOLIDIFY'); q.thickness=.02
 def larve3(p,s,t=0):
     n=Netz(stoff('larve',.4,.6,.3,bump=.1,bs=20,fleck=.06)); M=Matrix.Translation(p)@Matrix.Rotation(t,4,'Y')
-    for i in range(10): u=i/9; q=(u-.5)*2.1; r=.15*(S((u*.86+.12)*3.0)**.6)*s; n.kugel(M@V((S(q)*.42*s,0,C(q)*.42*s-.3*s)),(r,r*1.05,r*1.08),mi(hx('#fff0c4'),hx('#ffc878'),abs(u-.4)*.7),.04,2,24,i)
+    for i in range(10): u=i/9; q=(u-.5)*2.1; r=.15*(S((u*.86+.12)*3.0)**.6)*s; n.kugel(M@V((S(q)*.42*s,0,C(q)*.42*s-.3*s)),(r,r*1.05,r*1.08),mi(hx('#f2d8a0'),hx('#e0a050'),abs(u-.4)*.9),.04,2,24,i)
     k=M@V((S(1.12)*.44*s,0,C(1.12)*.42*s-.3*s)); n.kugel(k,.115*s,hx('#ffdca0'),n=24); n.fertig('larve',1); e=Netz(stoff('le',.08,0,1,bump=0,fleck=0))
     for sy in(-1,1): e.kugel(k+V((.055*s,sy*.075*s-.02*s,.035*s)),.03*s,(.01,.004,.008),n=16)
-    e.fertig('augen'); l=bpy.data.lights.new('l','POINT'); l.energy=14*s; l.color=(1,.62,.22); l.shadow_soft_size=.2; b=bpy.data.objects.new('l',l); b.location=V(p)+V((0,-.35,.1)); sc.collection.objects.link(b)
+    e.fertig('augen'); l=bpy.data.lights.new('l','POINT'); l.energy=4*s; l.color=(1,.62,.22); l.shadow_soft_size=.2; b=bpy.data.objects.new('l',l); b.location=V(p)+V((0,-.35,.1)); sc.collection.objects.link(b)
 def k_ameise():
     rot,tief,hell=hx('#8c1d0c'),hx('#2a0706'),hx('#d2541a'); ch=chitin('chitin')
     hl=hinterleib(ch,(-.62,0,1.1),1.75,.62,.58,-.10,lambda t,k,q,j:mi(mi(rot,tief,.25+.5*max(0,-C(q))),hx('#ff9a3a'),max(0,(k-.84)/.16)*.6),hx('#f0923a'),6)
@@ -201,6 +201,8 @@ def k_spinne():
     schultern('#c8d2f4','#4ab8ff',.2,.36,1.24,.8)
     if KR: krone3(Matrix.Translation((.52,0,1.42))@Matrix.Rotation(.1,4,'Y'),.215,.5,'#ccd6f8','#3aa8ff')
     if o.get('larve','0')=='1': larve3((-1.15,-.1,2.28),.85,.1)
+def k_krone(): krone3(Matrix(),.6,1.05,'#ffb62e','#ff2a1a')
+def larve(): larve3((0,0,.5),1.6,.15)
 globals()[N]()
 if 'vorn' in o:
     e=bpy.data.objects.new('dreh',None); sc.collection.objects.link(e)

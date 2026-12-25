@@ -13,7 +13,7 @@ VER=$(date -u +%Y%m%d.%H%M)
   printf '\n<script>\n'"const BUILD = '%s';\n" "$VER"
   # Freie Grafiken (CC0, siehe CREDITS.md) werden eingebettet, damit eine einzige Datei überall läuft
   printf 'const ASSETS = {\n'
-  for a in assets/gfx/*; do n=$(basename "$a"); n=${n%.*}; case "$a" in *.png) m=image/png;; *.webp) m=image/webp;; *) m=image/jpeg;; esac
+  for a in assets/gfx/* assets/film/*; do n=$(basename "$a"); n=${n%.*}; case "$a" in *.png) m=image/png;; *.webp) m=image/webp;; *) m=image/jpeg;; esac
     printf '  %s:"data:%s;base64,' "$n" "$m"; base64 -w0 "$a"; printf '",\n'; done
   for a in assets/sfx/*; do n=$(basename "$a"); n=${n%.*}
     printf '  sfx_%s:"data:audio/mpeg;base64,' "$n"; base64 -w0 "$a"; printf '",\n'; done

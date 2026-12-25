@@ -36,8 +36,9 @@ function lobSitz(){   // füllt jeden Bildschirm: breite schneiden Himmel und Bo
 const lobKarte = (k,i,n) => { const w = wandBild(k); return `<i class="lk" style="--rc:${RAR[NATUR[k].r].c};--n:${i-(n-1)/2};${w ? `background-image:url(${w})` : ''}"><img src="${antPic(k)}" alt=""></i>`; };
 function renderLobby(){
   lobPruef(); const zuR = lobZu(), off = r => !zuR.includes(r); const Q = cards.queen, n = Math.min(cards.won,STORY.length-1), da = cards.won > 0, D = cards.deck.slice(0,3), F = cards.deck.filter(k => !isZ(k)), neu = cards.lar.length;
-  $('homeSub').textContent = da ? `Rang ${cards.rang}, ${KAP[kapOf(n)].n}` : 'Führe dein Volk vom ersten Krümel zur Herrschaft.';
+  $('homeSub').textContent = da ? `Volkslevel ${cards.vl}, Rang ${cards.rang}` : 'Führe dein Volk vom ersten Krümel zur Herrschaft.';
   $('lobQ').disabled = !da; $('lobQ').classList.toggle('erst',!da); $('lobQ').querySelector('b').textContent = da ? (settings.duelName || '').trim().slice(0,14) || QUEENS[Q].n : 'Ameisenreich'; $('lobQ').querySelector('i').innerHTML = da ? `<img src="${queenPic(Q)}" alt="">` : '';
+  $('lobQ').style.setProperty('--exp',Math.round(expTeil()*100)+'%');
   $('lobN').innerHTML = da ? NKI+tsd(NEK.n) : ''; $('lobN').hidden = !da; if (!$('lobM').innerHTML) $('lobM').innerHTML = sym('menu');
   $('playInfo').textContent = cards.won >= STORY.length ? 'Alle Level geschafft' : `Level ${n+1}: ${STORY[n].n}`;
   const T = (t,z) => `<b class="ls">${t}${z ? `<u>${z}</u>` : ''}</b>`, raum = (r,go,t,z,h) => `<button class="lr ${r}${lobNeu(r)}" data-go="${go}" aria-label="${t}">${h}${T(t,z)}</button>`;

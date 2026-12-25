@@ -1,0 +1,31 @@
+// Erster Start wie beim Spieler: Titel → Teil 1 → Überspringen → Teamwahl (gesperrte Völker, Zurück, Ameise) → Flucht → Level 1.
+// node tools/film-test.mjs [Bilderordner]
+import {createRequire} from 'module';
+import path from 'path';
+import url from 'url';
+const pw = createRequire(import.meta.url)('playwright'), out = process.argv[2];
+const b = await pw.chromium.launch(), F = []; let fehl = 0;
+const ok = (c,m) => { console.log((c ? 'OK   ' : 'FEHL ')+m); if (!c) fehl++; };
+const basis = 'file://'+path.resolve(path.dirname(url.fileURLToPath(import.meta.url)),'../index.html');
+await Promise.all([[844,390],[568,320],[1280,800]].map(async ([w,h]) => {
+  const c = await b.newContext({viewport:{width:w,height:h}, hasTouch:true, isMobile:w < 1000}), p = await c.newPage(), n = w+'×'+h+' ';
+  p.on('pageerror', e => F.push(w+': '+e.message));
+  const bild = async s => { if (out) await p.screenshot({path:path.join(out,`film_${w}_${s}.png`)}); };
+  await p.goto(basis+'?film'); await p.waitForFunction(() => FILM.an() && FILM.an().da, null, {timeout:20000});
+  ok(await p.isVisible('#filmTitel'), n+'Titel erscheint beim ersten Start'); await p.waitForTimeout(300); await bild('titel');
+  await p.tap('#filmTitel'); await p.waitForTimeout(700); ok(await p.evaluate(() => FILM.an().z === 'teil1' && FILM.an().t > .2), n+'Film läuft');
+  await p.evaluate(() => FILM.zeit(38)); await p.waitForTimeout(300); await bild('teil1');
+  await p.tap('#filmSkip'); await p.waitForTimeout(200); await p.evaluate(() => FILM.zeit(3)); await p.waitForTimeout(200); await bild('wahl');
+  const K = await p.$$('#filmWahl button');
+  await K[1].tap(); await p.waitForTimeout(900); ok(await p.isDisabled('#filmNimm'), n+'Bienen sind sichtbar, aber gesperrt'); await bild('biene');
+  await p.tap('#filmZur'); await p.waitForTimeout(150); await K[0].tap(); await p.waitForTimeout(900); await bild('ameise');
+  ok(await p.evaluate(() => [...document.querySelectorAll('#film .fbtn')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect()).every(q => q.left >= 0 && q.top >= 0 && q.right <= innerWidth+1 && q.bottom <= innerHeight+1 && q.height >= 40)), n+'Knöpfe ganz im Bild und groß genug');
+  await p.tap('#filmNimm'); await p.waitForTimeout(500); ok(await p.evaluate(() => FILM.an().z === 'teil2'), n+'Flucht beginnt');
+  await p.evaluate(() => FILM.zeit(FILM.dauer('teil2')-.3)); await p.waitForTimeout(1500);
+  ok(await p.evaluate(() => !FILM.an() && $('film').hidden && G && G.opts.mode === 'story' && G.opts.level === 0 && $('menu').hidden), n+'danach startet Level 1'); await bild('level1');
+  await p.goto('about:blank'); await p.goto(basis+'?film'); await p.waitForTimeout(1200);
+  ok(await p.evaluate(() => !FILM.an()), n+'zweiter Start ohne Film');
+  const f = await p.evaluate(() => DBG.errors.map(e => e.kurz+' '+e.quelle).join(' | ')); ok(!f, n+'keine Fehler '+f);
+  await c.close();
+}));
+ok(!F.length, 'keine JS-Fehler '+F.join(' | ')); await b.close(); process.exit(fehl ? 1 : 0);

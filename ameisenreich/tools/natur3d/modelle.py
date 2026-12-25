@@ -188,7 +188,7 @@ def schneedecke():   # Schnee liegt auf allem, was nach oben zeigt
     for m in bpy.data.materials:
         t=m.node_tree; b=t.nodes.get('Principled BSDF'); L=t.links.new
         if not b: continue
-        g=t.nodes.new('ShaderNodeNewGeometry'); x=t.nodes.new('ShaderNodeSeparateXYZ'); L(g.outputs['Normal'],x.inputs[0]); r=t.nodes.new('ShaderNodeMapRange'); r.inputs[1].default_value=.25; r.inputs[2].default_value=.6; L(x.outputs['Z'],r.inputs[0]); k=t.nodes.new('ShaderNodeMix'); k.data_type='RGBA'; L(r.outputs[0],k.inputs['Factor']); alt=b.inputs['Base Color'].links[0].from_socket; L(alt,k.inputs[6]); k.inputs[7].default_value=(.86,.92,1,1); L(k.outputs[2],b.inputs['Base Color'])
+        g=t.nodes.new('ShaderNodeNewGeometry'); x=t.nodes.new('ShaderNodeSeparateXYZ'); L(g.outputs['Normal'],x.inputs[0]); r=t.nodes.new('ShaderNodeMapRange'); r.inputs[1].default_value=.52; r.inputs[2].default_value=.74; L(x.outputs['Z'],r.inputs[0]); k=t.nodes.new('ShaderNodeMix'); k.data_type='RGBA'; L(r.outputs[0],k.inputs['Factor']); alt=b.inputs['Base Color'].links[0].from_socket; L(alt,k.inputs[6]); k.inputs[7].default_value=(.62,.7,.84,1); L(k.outputs[2],b.inputs['Base Color'])
 def kopieren(f,x,y,s,q=0):   # Modell bauen und an seinen Platz stellen
     alt=set(sc.objects); f(); 
     for b in set(sc.objects)-alt: b.matrix_world=Matrix.Translation((x,y,hoch(x,y)))@Matrix.Rotation(q,4,'Z')@Matrix.Scale(s,4)
@@ -237,6 +237,11 @@ def baum():   # der Weltenbaum mit Herzhöhle; art=brand: halb verbrannt
                 b.v[j]=tuple(p)
     AE=[(-1.75,.1,3.75),(-1.05,-.35,4.4),(-.2,.3,4.75),(.75,-.35,4.55),(1.6,.2,3.9),(2.15,-.1,3.15),(-2.25,-.15,3.05)]
     for x,y,z in AE: a=V((.12*x/2,.05*y,2.75)); P=[a.lerp(V((x,y,z)),t)+V((0,0,-.22*S(t*3.1)+.08*S(t*9))) for t in[i/16 for i in range(17)]]; b.rohr(P,lambda t:.27*(1-t)**.8+.03,lambda t,q:mi(hx(c[0]),hx(c[1]),.5+.5*S(q*7+t*9)),20)
+    if SN:   # kahle Zweige
+        for x,y,z in AE:
+            a=V((.12*x/2,.05*y,2.75)); e=V((x,y,z))
+            for t in(.45,.62,.78,.92):
+                for w in(-1,1): p=a.lerp(e,t)+V((0,0,-.22*S(t*3.1)+.08*S(t*9))); d=((e-a).normalized()+V((w*R.uniform(.5,1),R.uniform(-.4,.4),R.uniform(.2,.9)))).normalized(); l=(1.25-t)*R.uniform(.7,1.2); b.rohr([p+d*l*u+V((0,0,.14*l*u*u)) for u in(0,.25,.5,.75,1)],lambda u:.075*(1.15-t)*(1-u)+.006,hx(c[1]),8); q=p+d*l*.5; b.rohr([q,q+(d+V((-w*.8,0,.5))).normalized()*l*.45],[.022,.004],hx(c[1]),6)
     b.fertig('rinde')
     if ART!='schnee':   # Krone aus echten Blättern in Büscheln
         g=Netz(stoff('laub',.45,.3,.1,bump=0,fleck=.25,fs=2)); A,B,K=(hx('#1f5a18'),hx('#4c9a26'),hx('#b4e052')) if ART=='tag' else (hx('#2a0a06'),hx('#8a2a0c'),hx('#ff9a2a')); KU=[(x,y,z+.12,.92) for x,y,z in AE]+[(-1.4,-.5,3.3,.72),(1.3,-.5,3.35,.75),(0,-.6,3.95,.9),(-.6,-.5,3.5,.6),(.6,-.55,3.45,.6),(-1.6,.4,4.4,.7),(1.4,.4,4.6,.7),(.2,0,5.2,.62)]
@@ -249,10 +254,10 @@ def baum():   # der Weltenbaum mit Herzhöhle; art=brand: halb verbrannt
     else: schneedecke()
     if ART=='tag': moos([(tuple(V(b.v[L[i][k]])),(C(k/260*TAU),S(k/260*TAU),.5)) for i in range(2,26) for k in range(260) if R.random()<.32 and noise.noise(V(b.v[L[i][k]])*1.9)>.1],.075)
 def herz():
-    m=stoff('bernstein',.12,.35,.6,bump=.12,bs=5,fleck=.22,fs=3,glanz=.7); q=m.node_tree.nodes['Principled BSDF'].inputs; q['Emission Color'].default_value=(1,.32,.02,1); q['Emission Strength'].default_value=.42; n=Netz(m,False); RG=[(-1.16,.02),(-.86,.46),(-.3,.7),(.28,.72),(.82,.44),(1.14,.03)]; L=[]
-    for j,(z,r) in enumerate(RG): L.append([n.pt((C((i+j*.5)/9*TAU)*r*(1+.1*S(i*2.3+j)),S((i+j*.5)/9*TAU)*r*.8,z+.06*S(i*1.7+j)),mi(hx('#e87a0c'),hx('#ffd65a'),(z+1.1)/2.3)) for i in range(9)])
-    for j in range(5):
-        for i in range(9): a,b,c,d=L[j][i],L[j][(i+1)%9],L[j+1][(i+1)%9],L[j+1][i]; n.f+=[(a,b,d),(b,c,d)]
+    m=stoff('bernstein',.12,.35,.6,bump=.12,bs=5,fleck=.22,fs=3,glanz=.7); q=m.node_tree.nodes['Principled BSDF'].inputs; q['Emission Color'].default_value=(1,.32,.02,1); q['Emission Strength'].default_value=.16; n=Netz(m,False); RG=[(-1.16,.0),(-.62,.6),(.3,.74),(.86,.36),(1.14,.0)]; L=[]
+    for j,(z,r) in enumerate(RG): L.append([n.pt((C((i+j*.5)/7*TAU)*r*(1+.1*S(i*2.3+j)),S((i+j*.5)/7*TAU)*r*.8,z+.06*S(i*1.7+j)*(r>0)),mi(hx('#b84a04'),hx('#f2a424'),(z+1.1)/2.3+.22*S(i*2.4+j*1.7))) for i in range(7)])
+    for j in range(4):
+        for i in range(7): a,b,c,d=L[j][i],L[j][(i+1)%7],L[j+1][(i+1)%7],L[j+1][i]; n.f+=[(a,b,d),(b,c,d)]
     n.fertig('herz')
 def wurzel():   # Wurzelbogen über der Mulde mit der Larve
     b=Netz(stoff('rinde',.9,bump=.7,bs=12,fleck=.28)); F=lambda t,q:mi(hx('#2e1c14'),hx('#8a5e3e'),max(0,min(1,.5+.5*S(q*6+3*noise.noise(V((t*5,q,1)))))))
@@ -267,7 +272,8 @@ def wurzel():   # Wurzelbogen über der Mulde mit der Larve
     for j in range(30):
         for i in range(80): e.f.append((G[j][i],G[j][i+1],G[j+1][i+1],G[j+1][i]))
     e.fertig('mulde'); SN and schneedecke()
-exec(open(__file__.replace('modelle.py','koenigin.py')).read()) if N.startswith('k_') else globals()[N]()
+exec(open(__file__.replace('modelle.py','koenigin.py')).read()) if N.startswith('k_') or N=='larve' else globals()[N]()
+if SN and N in('tanne','stumpf','stein'): schneedecke()
 # ---- Bild
 bpy.context.view_layer.update(); M=[b for b in sc.objects if b.type=='MESH']; dg=bpy.context.evaluated_depsgraph_get(); P=[m.matrix_world@V(c) for m in M for c in m.bound_box]; a=[min(p[i] for p in P) for i in range(3)]; b=[max(p[i] for p in P) for i in range(3)]
 if o.get('schatten','1')=='1': bpy.ops.mesh.primitive_plane_add(size=60); bpy.context.object.is_shadow_catcher=True
