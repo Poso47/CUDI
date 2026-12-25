@@ -255,3 +255,8 @@ Design D (Rinde, Lehm, Holz, Chitin, Bernstein) auf alle Knöpfe, Felder und Fen
 
 ## Fassung 23 (25.12.): Königinnen und Sprüche
 Auftrag: die drei neuen Königinnen bauen, je Anlass 10 Sprüche für jede. Erledigt: Film und Teamwahl mit neuen Modellen, 11 Anlässe × 10 Sprüche × 3 (`src/js/04o-sprueche.js`), 10 Streitgespräche in der Teamwahl, Sprechblase (`src/js/07l-hof.js`), Test `tools/hof-test.mjs`. Danach offen: Skizzen Schlacht, Blitz und Riss im Herz, Musikwahl, dann nach Erde und Wiese fragen.
+
+## 25.12. Bewegung und Bedienfeld
+Wunsch: „die Insekten brauchen richtige Animationen … benutze Blender vernünftig … das selbe gilt für Bedienfelder … Es soll mit den Symbolen etc. bedienbar sein“.
+Auftrag: Alle Tiere bekommen Gelenkmodelle aus Blender mit eigenen Bewegungen je Aufgabe. Das Feld im Spiel wird nur über bewegte Symbole bedient, ohne Sätze.
+Stand: Muster (4 Tiere, 19 Bewegungen) und Skizze des Felds gezeigt, Ja steht aus. Danach alle Tiergruppen nach der Prüfliste rendern (Körperbau neutral rendern, Farbe je Art im Spiel, damit die Datei klein bleibt), einbauen, testen.
