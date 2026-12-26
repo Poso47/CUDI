@@ -114,3 +114,9 @@ Gelesen wurden Suchauszüge, nicht jede Seite ganz.
 - **Libelle:** fängt im Flug, sehr hohe Trefferquote https://www.nationalgeographic.com/animals/invertebrates/facts/dragonflies
 - **Raubwanze** (Acanthaspis petax): tote Ameisen auf dem Rücken https://en.wikipedia.org/wiki/Acanthaspis_petax · https://www.smithsonianmag.com/science-nature/this-insect-uses-its-victims-carcasses-as-camouflage-83656246/
 - **Erfunden für das Spiel:** Feuerwanzen greifen an. Der Mistkäfer verstopft Nester. Die Zikade übertönt den Alarm (Ameisen warnen vor allem mit Duft). Der Totengräber nimmt Ameisen statt Mäuse. Die Maulwurfsgrille überfällt Nester. Die Libelle holt laufende Trägerinnen. Die Tarnung der Raubwanze ist gegen Springspinnen untersucht, nicht gegen Ameisen, und nur Jungtiere tragen sie.
+
+## Von der Larve zur Ameise (Film 2)
+- Puppe mit freien Beinen und Fühlern (pupa exarata): https://en.wikipedia.org/wiki/Pupa
+- Augen, Kieferzähne und Teile des Hinterleibs werden kurz vor dem Schlüpfen dunkel (bei der Ameise Tapinoma sessile): https://darkwing.uoregon.edu/~rmss/hardpaper.pdf
+- Frisch geschlüpfte Arbeiterinnen sind heller (callow); die Seite zur Erhärtung des Panzers steht ebenfalls dort.
+- **Erfunden für die Geschichte:** Eine Ameisenkönigin legt Eier, keine Larven. Dass Karmina die Larve direkt zur Welt bringt, ist der Wunsch der Geschichte. Auch das Nachdunkeln in Sekunden ist stark gerafft.

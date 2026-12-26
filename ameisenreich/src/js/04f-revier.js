@@ -641,8 +641,8 @@ function revColony(c,dt){
   if ((R.waveOn || R.marsch) && !R.inv.some(u => u.wave) && !g.bugs.some(b => b.wave && b.hp > 0)){ R.waveOn = R.marsch = false; R.waveOk = R.wave; fnVorbei(c); toast('Angriff überstanden!','good'); }
   if (L.boss && !R.boss && g.t >= bossT(L,R)-30 && !R.bossWarn){ R.bossWarn = true; toast('Der Boden zittert. '+bossN(L,R)+' kommt in '+sek(30)+' Sekunden!','danger'); alarm('soon'); }
   if (L.boss && !R.boss && g.t >= bossT(L,R)){ R.boss = true; const p = edgeSpot(c), K = kingOf(L,R);
-    if (!K) g.spiders.push({x:p.x,y:p.y,a:0,hp:REV.bossHp,maxHp:REV.bossHp,cd:0,ph:0,lastBy:null,boss:true});
-    else { const b = addBug({k:K.k, T:K.T, x:p.x, y:p.y}); Object.assign(b, {n:null, od:9999, raid:9999, wave:true, king:true, hp:K.hp, maxHp:K.hp}); b.r *= 1.7; R.waveOn = true; R.escT = g.t; toast(K.n+' ist da!','danger'); alarm('now'); } }
+    const bk = Math.max(.9,fnFaktor(c)); /* wie die Trupps: ein starkes Volk bekommt einen stärkeren Boss */ if (!K) g.spiders.push({x:p.x,y:p.y,a:0,hp:Math.round(REV.bossHp*bk),maxHp:Math.round(REV.bossHp*bk),cd:0,ph:0,lastBy:null,boss:true});
+    else { const b = addBug({k:K.k, T:K.T, x:p.x, y:p.y}); Object.assign(b, {n:null, od:9999, raid:9999, wave:true, king:true, hp:Math.round(K.hp*bk), maxHp:Math.round(K.hp*bk)}); b.r *= 1.7; R.waveOn = true; R.escT = g.t; toast(K.n+' ist da!','danger'); alarm('now'); } }
   if ((L.king || L.kings) && R.boss && !R.bossK){ const K = kingOf(L,R);   // solange der Anführer lebt, ruft er Nachschub
     if (!R.inv.some(u => u.king) && !g.bugs.some(b => b.king && b.hp > 0)){ toast(K.n+' ist besiegt!','good'); sfx('thud',.7); R.kn = (R.kn || 0)+1; if (L.kings && R.kn < L.kings.length){ R.boss = R.bossWarn = false; R.bT = g.t+(L.pause || 90); } else R.bossK = true; }
     else if (g.t >= R.escT){ R.escT = g.t+K.every; spawnWave(c, {k:K.ek, n:K.en, T:K.T}); } }
