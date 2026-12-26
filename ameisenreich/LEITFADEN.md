@@ -244,7 +244,7 @@ Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farb
 ### Für alle Spieler ✔
 Das Spiel wird veröffentlicht. Was auf einem Gerät geht, muss auf jedem gehen, auch auf vielen Geräten gleichzeitig.
 
-### Kriegsgründe und Spielmodi ✔ (Splitterraub im Spiel, die anderen vier als Skizze gezeigt 26.12., `vorlagen/modi/alle.jpg` ○)
+### Kriegsgründe und Spielmodi ✔ (Splitterraub im Spiel. Skizzen `vorlagen/modi/alle.jpg`: Urei und Kronenjagd ✔ Nutzer 26.12., Eroberung und Lange Nacht müssen weiter ausgebaut und verbessert werden, neue Skizze nötig)
 Alle fünf werden eigene Spielmodi. Das Duell bleibt unverändert daneben bestehen.
 | Modus | Grund | Ziel |
 |---|---|---|
@@ -610,3 +610,4 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 - **Feindnester, so gebaut (26.12., Regeln ✔, Zahlen ◇):** Angriffe kommen in der Geschichte aus Nestern auf der Wiese (`04p-feindnest.js`), nicht mehr vom Rand. Kein Countdown und keine Vorwarnung mehr; die Meldung kommt, sobald der Trupp den Hügel gefunden hat. Ein zerstörtes Nest zählt als verhinderter Angriff, bis es woanders neu entsteht. Truppgröße = Level × Stärke des Volks (0,75 bis 1,4) × Glück (0,85 bis 1,15). Bosse und Level 1 behalten ihre Ankündigung.
 - **Königin zieht als Zug um, Handgriffe sind sichtbar ✔ (Nutzer: „für alles wirklich Animationen“):** gebaut 26.12., gilt auch für Biene und Spinne.
 - **Karminas Umhang reißt beim Eingraben ab (26.12., Anschlussfehler behoben ◇):** Er bleibt am Wall hängen und liegt zerfetzt am verschütteten Gang (`filmflucht.py`). In der Höhle trägt sie deshalb keinen mehr, der Hinterleib ist frei für die Geburt.
+- **Filme: „super“ ✔, Feinheiten (Nutzer 26.12.):** 1. nicht KI-haft aussehen. 2. Die Larve frisst sichtbar: Sie beißt einzelne Stücke aus dem Kadaver der Mutter, kaut und schluckt. 3. Der Kokon bildet sich glaubhaft, bisher „nicht so gut“. 4. Musik wandelt sich von friedlich zu düster. 5. Sprechblasen: Die Insekten reden im Film miteinander und werfen sich im Kampf Sprüche an den Kopf. Charakter nach `CHARAKTER.md`.

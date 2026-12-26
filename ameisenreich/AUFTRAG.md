@@ -398,3 +398,13 @@ Auftrag: Jede Tätigkeit ist zu sehen, auch der Umzug der Königin. Angriffe kom
 - [ ] Vier Spielmodi bauen (nach dem Ja)
 - [x] Fassung 38 (26.12.): neue Teamwahl im Standbild, 39 von 39 Tests grün, Spiel aktualisiert, Version `1798261887-d1d7`
 - [x] Fassung 39 (26.12.): Film 1 (71 s) und Film 2 (69 s) in 3D im Spiel, 39 von 39 Tests und Videotest grün, Version `1798271368-c4c9`. Offen: auf einem echten iPhone ansehen
+
+## 26.12.: Film-Feinheiten und Spielmodi
+Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon wird wirklich gesponnen, Musik geht von friedlich zu düster, Figuren reden in Sprechblasen, nichts wirkt nach KI.
+- [ ] Larve: Biss, Stück reißt ab, kauen, schlucken, Loch wächst genau dort
+- [ ] Kokon: Larve spinnt selbst, Faden kommt aus dem Mund, Schicht um Schicht
+- [ ] Musik friedlich zu düster, passend zu den Schnitten
+- [ ] Sprechblasen in Film 1 und 2, folgen den Köpfen
+- [ ] Durchgang „Nicht nach KI“ durch alle Szenen
+- [ ] Urei und Kronenjagd bauen ✔
+- [ ] Eroberung und Lange Nacht ausbauen, neue Skizze
