@@ -23,6 +23,7 @@ duft duft-test.mjs $B
 kraft kraft-test.mjs
 umzug umzug-test.mjs
 gesten gesten-test.mjs
+nest nest-test.mjs
 debug debug-test.mjs 50
 testmenue1 testmenue-test.mjs - level
 testmenue3 testmenue-test.mjs - gross

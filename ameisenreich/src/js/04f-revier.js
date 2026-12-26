@@ -551,7 +551,7 @@ function guardPost(c,sp){   // Wachposten: Feld am Weg zur Königin, das dem Rev
 const INV_X = {spider:{n:'Wolfsspinne', spd:22, arm:.1}};
 function invade(c,k,T,hp,maxHp,wave,king){
   const I = INSECTS[k] || INV_X[k]; if (king) toast(kingOf(G.cfg.story,c.rev).n+' ist im Nest!','danger'); else if (!c.rev.inv.length) toast((INSECTS[k] ? INSECTS[k].pl : 'Die Wolfsspinne')+(INSECTS[k] ? ' sind im Nest!' : ' ist im Nest!'),'danger');
-  c.rev.inv.push({k, T, hp, maxHp:maxHp || hp, wave:!!wave, king:!!king, inn:{i:ENT0(), j:ENT0(), t:1}, cd:0, ph:0, loot:0, stun:0, ven:0, brut:!king && k !== 'spider' && !!((c.rev.brutN = (c.rev.brutN || 0)+1)%2 === 0)}); c.lastHit = G.t; alarm('nest');
+  c.rev.inv.push({k, T, hp, maxHp:maxHp || hp, wave:!!wave, king:!!king, inn:{i:ENT0(), j:ENT0(), t:1}, cd:0, ph:0, loot:0, stun:0, ven:0, brut:!king && k !== 'spider' && !!((c.rev.brutN = (c.rev.brutN || 0)+1)%2 === 0)}); { const u = c.rev.inv[c.rev.inv.length-1], z = king ? '' : fnZiel(c,k); if (z){ u.z = z; u.brut = z === 'b'; } } c.lastHit = G.t; alarm('nest');
 }
 const tdist = (i,j) => Math.abs(i%NW-j%NW)+Math.abs(((i/NW)|0)-((j/NW)|0));
 function invNear(c,i,r){ let b = null, bd = r+.5; const m = r > 1 ? flow(c,'see'+i,[i],0) : null; for (const u of c.rev.inv){ if (u.hp <= 0) continue; const d = m ? m[u.inn.i] : tdist(i,u.inn.i); if (d >= 0 && d < bd){ bd = d; b = u; } } return b; }
@@ -563,7 +563,7 @@ function invHit(c,a,u,dmg,neben){ if (!neben) a.bisT = G.t;
   if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); }
 }
 function invDead(c,u,a){ if (u.inn) leiche(c,{...u, sp:0});
-  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; kSieg(a); zuSieg(c,a,u,!!(u.king || u.boss)); const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = (I ? I.chit : 10)*(1+qE(c,'r','g'));
+  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; kSieg(a); zuSieg(c,a,u,!!(u.king || u.boss)); const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = (I ? I.chit : 10)*(1+qE(c,'r','g'))+(u.chB || 0);
   if (u.inn && c.nest.t[u.inn.i] === 0) beute(c,u.inn.i,food,ch); else { rein(c,food,0,'carcass'); c.mat.chit += ch; }
   if (u.k === 'spider'){ G.spiderKills++; toast('Die Wolfsspinne ist besiegt!','good'); sfx('thud',.7); }
 }
@@ -582,7 +582,8 @@ function invStep(c,u,dt){
     if (wall && rnd() < .85) return; const d = u.loot ? flow(c,'ent',[ENT0()]) : qMap(c);
     if (go(u,d,k)){ if (u.loot){ u.gone = true; toast('Eine Schabe entkommt mit '+Math.round(u.loot)+' Futter.','danger'); } else { u.loot = Math.min(c.food,12); nimm(c,u.loot); if (!u.loot) u.loot = .1; } } return;
   }
-  const rb = !!u.at && raubAn(); if (!rb && beisstBrut(c,u,dmg*(u.f || 1))) return;
+  const rb = !!u.at && raubAn(); if (u.z && !u.at){ fnPlan(c,u); if (fnTun(c,u)) return; }
+  if (!rb && beisstBrut(c,u,dmg*(u.f || 1))) return;
   if (!rb && u.inn.t >= 1 && !(u.brut && brutWeg(c)) && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ const qd = dmg*(u.f || 1)*REV.qbite*(1-qE(c,'k','k')); c.hp -= qd; if (u.at) u.at.d += qd; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
   if (wall && u.inn.t >= 1) return;
   if (u.king && gBoss(c,u,dt)) return;
@@ -618,14 +619,14 @@ function revColony(c,dt){
   for (const u of R.inv) if (u.hp > 0) invStep(c,u,dt);
   R.inv = R.inv.filter(u => u.hp > 0 && !u.gone);
   const L = g.cfg.story;
-  for (let w; (w = waveAt(L,R.wave,R.wz)) && g.t >= w.t;){ R.wave++; spawnWave(c,w); }
+  for (let w; (w = waveAt(L,R.wave,R.wz)) && g.t >= w.t-fnFrueh(c,w);){ R.wave++; spawnWave(c,w); }
   if (L.probe && !R.wave){ const P = L.probe; if (!R.probeT && rvPop(c,P.sp) >= P.ab && !R.solo){ R.probeT = g.t+30; toast('Zwei Ohrwürmer sind unterwegs. Noch 30 Sekunden.','danger'); alarm('soon'); } else if (R.probeT && g.t >= R.probeT){ R.wave++; spawnWave(c,{...P}); } }
-  const nx = waveAt(L,R.wave,R.wz);
+  fnMerk(c); const nx = fnAn() ? null : waveAt(L,R.wave,R.wz);
   if (nx && !R.warned && nx.t-g.t < 30){ R.warned = true; toast('Angriff in '+sek(30)+' Sekunden: '+nx.n+' × '+(nx.n > 1 ? INSECTS[nx.k].pl : INSECTS[nx.k].n)+'.','danger'); alarm('soon'); }
   if (R.inv.length && view === 'surface' && !g.demo) alarm('nest', 6);   // solange Feinde im Nest sind, auch oben hörbar
   if (L.herd && g.t >= (R.herdT ?? L.herd.t*REV.wt)){ R.herdN = (R.herdN || 0)+1; R.herdT = g.t+L.herd.every*REV.wt; const n = L.herd.n+(R.herdN >> 1), p = edgeSpot(c);
     for (let i=0;i<n;i++){ const b = addBug({k:'ladybug',T:R.herdN > 3 ? 1 : 0,x:p.x,y:p.y}); b.n = null; b.od = 9999; b.herd = true; } toast(n+' Marienkäfer fliegen zu deinen Blattläusen.','danger'); alarm('soon'); }
-  if (R.waveOn && !R.inv.some(u => u.wave) && !g.bugs.some(b => b.wave && b.hp > 0)){ R.waveOn = false; R.waveOk = R.wave; toast('Angriff überstanden!','good'); }
+  if ((R.waveOn || R.marsch) && !R.inv.some(u => u.wave) && !g.bugs.some(b => b.wave && b.hp > 0)){ R.waveOn = R.marsch = false; R.waveOk = R.wave; toast('Angriff überstanden!','good'); }
   if (L.boss && !R.boss && g.t >= bossT(L,R)-30 && !R.bossWarn){ R.bossWarn = true; toast('Der Boden zittert. '+bossN(L,R)+' kommt in '+sek(30)+' Sekunden!','danger'); alarm('soon'); }
   if (L.boss && !R.boss && g.t >= bossT(L,R)){ R.boss = true; const p = edgeSpot(c), K = kingOf(L,R);
     if (!K) g.spiders.push({x:p.x,y:p.y,a:0,hp:REV.bossHp,maxHp:REV.bossHp,cd:0,ph:0,lastBy:null,boss:true});
@@ -642,6 +643,7 @@ function revColony(c,dt){
 }
 function edgeSpot(c){ for (let k=0;k<60;k++){ const a = rnd()*6.283, x = c.x+Math.cos(a)*430, y = c.y+Math.sin(a)*430; if (x > 40 && y > 40 && x < G.W-40 && y < G.H-40 && !blockedR(x,y,20)) return {x,y}; } return {x:Math.min(G.W-60,c.x+400), y:c.y}; }
 function spawnWave(c,w){
+  if (fnTrupp(c,w)) return;
   const p = edgeSpot(c), R = c.rev; R.waveOn = true; R.warned = false;
   for (let i=0;i<w.n;i++){ const b = addBug({k:w.k, T:w.T, x:p.x, y:p.y}); b.x += (rnd()-.5)*50; b.y += (rnd()-.5)*50; if (blocked(b.x,b.y)){ b.x = p.x; b.y = p.y; } b.n = null; b.od = 9999; b.raid = 9999; b.wave = true; }
   toast((w.n > 1 ? w.n+' '+INSECTS[w.k].pl+' laufen' : 'Ein Angreifer läuft')+' auf dein Nest zu!','danger'); alarm('now');
@@ -662,12 +664,12 @@ function revGoal(g,c,goal){
   return null;
 }
 // ---------- Speichern ----------
-const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wz:R.wz, pr:Object.fromEntries(Object.entries(c.nest.pr).filter(([k,v]) => c.nest.rv[k] && v > 0).map(([k,v]) => [k,Math.round(v*100)/100])), wave:R.wave, probeT:R.probeT ? r1(R.probeT) : undefined, waveOk:R.waveOk, waveOn:!!R.waveOn, warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, mix:R.mix, garten:r1(R.garten || 0), saat:r1(R.saat || 0), honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, kn:R.kn || 0, bT:R.bT, gb:gbPack(R.gb), escT:R.escT, beetT:R.beetT, hot:!!R.hot,
+const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wz:R.wz, pr:Object.fromEntries(Object.entries(c.nest.pr).filter(([k,v]) => c.nest.rv[k] && v > 0).map(([k,v]) => [k,Math.round(v*100)/100])), wave:R.wave, probeT:R.probeT ? r1(R.probeT) : undefined, waveOk:R.waveOk, waveOn:!!R.waveOn, marsch:!!R.marsch, kraft:r1(R.kraft || 0), warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, mix:R.mix, garten:r1(R.garten || 0), saat:r1(R.saat || 0), honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, kn:R.kn || 0, bT:R.bT, gb:gbPack(R.gb), escT:R.escT, beetT:R.beetT, hot:!!R.hot,
   qf:r1(R.qf), solo:R.solo || undefined, frei:R.frei === undefined ? undefined : r1(R.frei), duft:duSauber(R.duft), lv:R.lv, ups:Object.fromEntries(Object.entries(R.ups).map(([k,u]) => [k,{n:u.n, weg:u.da, da:u.da}])), hug:c.nest.hug || 0, qst:R.qst || 1, drop:[...R.drop.map(d => [d.i,r1(d.f),r1(d.ch)]), ...S.filter(a => a.job && a.inn && (a.load === 'food' || (a.job.k === 'beute' && a.job.p))).map(a => [a.inn.i, r1(a.job.amt || 0), r1(a.job.ch || 0)])],
   fit:String.fromCharCode(...c.nest.fit.map(v => 48+v)), rv:String.fromCharCode(...c.nest.rv.map(v => 48+v)), brood:R.brood.map(b => [R.deck.indexOf(b.sp), Math.round(b.t*1000)/1000, b.home?1:0, b.i, b.hp === undefined ? null : r1(b.hp), b.flu?1:0]),
-  inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0,u.brut?1:0]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2, a.gast?1:0, r1(a.bauch || 0)])}; };
+  inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0,u.brut?1:0,u.z || '',r1(u.chB || 0)]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2, a.gast?1:0, r1(a.bauch || 0)])}; };
 function unpackRev(c,s){
-  c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],brut:!!u[8],cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],hp:b[4] ?? undefined,flu:!!b[5],car:null})), mv:1, maxDeep:0};
+  c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],brut:!!u[8],z:u[9] || '',chB:u[10] || 0,cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],hp:b[4] ?? undefined,flu:!!b[5],car:null})), mv:1, maxDeep:0};
   c.qe = c.isPlayer ? qeVon(c.qKey) : '';
   const N = c.nest, R = c.rev, u8 = t => Uint8Array.from(t, ch => ch.charCodeAt(0)-48); for (const k of ['rv','a','fit','hug','pr']) delete R[k];
   N.rv = u8(s.rv); N.pr = {}; if (s.pr && typeof s.pr === 'object') for (const k in s.pr) if (N.rv[+k] && s.pr[k] > 0) N.pr[+k] = Math.min(BAU.zeit-.1,+s.pr[k] || 0); N.hug = s.hug ?? N.dug; c.fl = c.rvc = c.dj = c.hof = null;

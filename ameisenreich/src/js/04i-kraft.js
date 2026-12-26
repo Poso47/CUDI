@@ -150,7 +150,7 @@ function kFeind(c,u,dt){
 function kSperre(c,u,dt){   // Lehmpfropf: erst durchgraben
   const P = kk(c).pf; if (!P) return false; const q = qMap(c), i = u.inn.i; if (P.l.has(i) || !nb4(i).some(j => P.l.has(j) && q[j] < q[i]) || u.inn.t < 1) return false;
   P.hp -= (kBoss(u) ? 14 : kKlein(u) ? 2 : 5)*dt; u.hitA = G.t; if (P.hp <= 0){ kk(c).pf = null; toast('Der Lehmpfropf ist durchbrochen.','danger'); } return true; }
-function kWegZu(c,u){ const m = kWegZu0(c,u); if (m !== qMap(c) || !u.brut) return m; const b = brutWeg(c); return b && b[u.inn.i] >= 0 ? b : m; }
+function kWegZu(c,u){ const w = fnWegZu(c,u); if (w) return w; const m = kWegZu0(c,u); if (m !== qMap(c) || !u.brut) return m; const b = brutWeg(c); return b && b[u.inn.i] >= 0 ? b : m; }
 function kWegZu0(c,u){ const a = kk(c).bluete; if (!a || a.dead || !a.inn || kBoss(u) || (INSECTS[u.k] && INSECTS[u.k].beh === 'thief')) return qMap(c); const m = flow(c,'bl'+a.inn.i,[a.inn.i],0); return m[u.inn.i] >= 0 && m[u.inn.i] < 9 ? m : qMap(c); }
 const kBeissbar = (u,a,l) => !kUns(a) && !(u.ekel && isZ(a.sp) && u.ekel[zFam(a)]) && !(ur(a.sp) === 'o1' && l.length > 1);
 function kBug(b,dt){   // Gift draußen

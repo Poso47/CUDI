@@ -44,7 +44,7 @@ const NEUES = [   // Regeln der Welt, in der Reihenfolge, in der sie wichtig wer
   ...Object.keys(NBOSS).map(b => ({k:'b_'+b, L:(L,i) => i === +b, da:() => { const L = G.cfg.story, R = G.colonies[0].rev; return L.boss ? G.t > bossT(L,R)-75 : G.t > 26; }, t:NBOSS[b]})),
 ];
 // Ein Gegner wird erklärt, kurz bevor er kommt, oder wenn sein Nest schon draußen steht
-function nKommt(f){ const L = G.cfg.story, R = G.colonies[0].rev, w = waveAt(L,R.wave,R.wz); return !!(w && w.k === f && w.t-G.t < 50) || G.t > 34 && (L.nests || []).includes(f); }
+function nKommt(f){ if (fnAn()) return G.nests.some(n => n.k === f && n.known) || G.colonies[0].rev.waveOn && G.bugs.some(b => b.wave && b.k === f); const L = G.cfg.story, R = G.colonies[0].rev, w = waveAt(L,R.wave,R.wz); return !!(w && w.k === f && w.t-G.t < 50) || G.t > 34 && (L.nests || []).includes(f); }
 const NLOB = [
   {k:'au', z:'.lr.au', p:'quests', da:() => cards.auf.includes('au'), t:'Drei <b>Aufgaben</b>, jeden Tag neu. Schaffst du sie, werden sie schwerer. So wie du.'},
   ...Object.keys(CARDS_NEU()).map(k => ({k:'c_'+k, p:'cards', z:'.lr.ka', da:() => !!cards.c[k], t:() => `Neue Karte: <b>${spName(k).replace(/\u00ad/g,'')}</b>. ${nSatz(NATUR[k].kann)}`})),
