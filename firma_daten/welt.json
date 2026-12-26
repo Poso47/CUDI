@@ -1,27 +1,29 @@
 {
- "erzeugt": "2026-12-26T12:31:26Z",
- "anzahl": 3,
+ "erzeugt": "2026-12-26T18:28:02Z",
+ "anzahl": 4,
  "nur_ausland": 0,
- "hinweise": [],
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Ancient skeleton found with arrowhead in ribs hints at violent death in Germany",
-   "kurz": "",
-   "link": "https://timesofindia.indiatimes.com/science/archaeology/archaeologists-uncover-a-skeleton-buried-face-down-with-an-arrowhead-lodged-in-his-ribs-at-a-german-wind-farm-researchers-suspect-a-violent-death/articleshow/137036702.cms",
-   "sprache": "en",
-   "zeit": "2026-12-26T13:05:35+05:30",
+   "titel": "El lado más desconocido de Jürgen Klopp: las búsquedas en internet por sus dientes y las miles de selfies que se hizo",
+   "kurz": "El entrenador de Alemania dio detalles de su vida en el podcast futbolero de uno de sus mejores amigos",
+   "link": "https://www.lanacion.com.ar/deportes/futbol/el-lado-mas-desconocido-de-jurgen-klopp-las-busquedas-en-internet-por-sus-dientes-y-las-miles-de-nid26122026/",
+   "sprache": "es",
+   "zeit": "2026-12-26T14:40:08Z",
    "ausland_quellen": 1,
    "laender": [
-    "Indien"
+    "Argentinien"
    ],
    "laender_einig": [
-    "Indien"
+    "Argentinien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Times of India (Indien): Ancient skeleton found with arrowhead in ribs hints at violent death in Germany"
+    "La Nación (Argentinien): El lado más desconocido de Jürgen Klopp: las búsquedas en internet por sus dientes y las miles de selfies que se hizo"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -31,13 +33,52 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Times of India",
-     "land": "Indien",
+     "quelle": "La Nación",
+     "land": "Argentinien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Ancient skeleton found with arrowhead in ribs hints at violent death in Germany",
-     "link": "https://timesofindia.indiatimes.com/science/archaeology/archaeologists-uncover-a-skeleton-buried-face-down-with-an-arrowhead-lodged-in-his-ribs-at-a-german-wind-farm-researchers-suspect-a-violent-death/articleshow/137036702.cms",
-     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "titel": "El lado más desconocido de Jürgen Klopp: las búsquedas en internet por sus dientes y las miles de selfies que se hizo",
+     "link": "https://www.lanacion.com.ar/deportes/futbol/el-lado-mas-desconocido-de-jurgen-klopp-las-busquedas-en-internet-por-sus-dientes-y-las-miles-de-nid26122026/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
+   "kurz": "German car industry struggles amid fierce Chinese competition, with workers saying Europe has shot itself in the foot “Shattering for the whole city.”…",
+   "link": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
+   "sprache": "en",
+   "zeit": "2026-12-26T13:00:23Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): ‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
+     "link": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
+     "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -117,11 +158,49 @@
    ]
   }
  ],
- "verbindungen": [],
+ "verbindungen": [
+  {
+   "name": "Jürgen Klopp",
+   "wikidata": "https://www.wikidata.org/wiki/Q83106",
+   "beschreibung": "German association football manager",
+   "verbindungen": [
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "1. FSV Mainz 05",
+     "link": "https://www.wikidata.org/wiki/Q105254",
+     "beendet": "2008"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Borussia Dortmund",
+     "link": "https://www.wikidata.org/wiki/Q41420",
+     "beendet": "2015"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "FC Liverpool",
+     "link": "https://www.wikidata.org/wiki/Q1130849",
+     "beendet": "2024"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Red Bull GmbH",
+     "link": "https://www.wikidata.org/wiki/Q698639",
+     "beendet": "2026"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Deutscher Fußball-Bund",
+     "link": "https://www.wikidata.org/wiki/Q154191",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "El lado más desconocido de Jürgen Klopp: las búsquedas en internet por sus dientes y las miles de selfies que se hizo"
+   ]
+  }
+ ],
  "wikidata_cache": {
-  "From Merkel": {
-   "keine_treffer": true
-  },
   "Jewish Airmen": {
    "keine_treffer": true
   },
@@ -1330,6 +1409,43 @@
   },
   "Zweiten Republik": {
    "keine_treffer": true
+  },
+  "Jürgen Klopp": {
+   "name": "Jürgen Klopp",
+   "wikidata": "https://www.wikidata.org/wiki/Q83106",
+   "beschreibung": "German association football manager",
+   "verbindungen": [
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "1. FSV Mainz 05",
+     "link": "https://www.wikidata.org/wiki/Q105254",
+     "beendet": "2008"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Borussia Dortmund",
+     "link": "https://www.wikidata.org/wiki/Q41420",
+     "beendet": "2015"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "FC Liverpool",
+     "link": "https://www.wikidata.org/wiki/Q1130849",
+     "beendet": "2024"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Red Bull GmbH",
+     "link": "https://www.wikidata.org/wiki/Q698639",
+     "beendet": "2026"
+    },
+    {
+     "eigenschaft": "Arbeitgeber",
+     "wert": "Deutscher Fußball-Bund",
+     "link": "https://www.wikidata.org/wiki/Q154191",
+     "beendet": null
+    }
+   ]
   }
  }
 }
