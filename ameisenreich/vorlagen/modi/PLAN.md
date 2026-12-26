@@ -4,6 +4,8 @@ Vorschlag vom 26.12., wartet auf das Ja des Nutzers. Alle Zahlen sind Vorschläg
 Beide Modi: zwei echte Spieler, Ameise gegen Ameise, keine neue Ressource, das normale Duell bleibt unverändert.
 Beide spielen auf **einer gemeinsamen Wiese**. Das ist technisch neu: Im Duell und im Splitterraub rechnet jedes Gerät nur sein eigenes Gebiet. Hier muss ein Gerät die gemeinsame Karte führen und das andere sie anzeigen.
 
+**Echter Abstand ✔ (Nutzer 26.12.):** Das Feld ist wie bei Urei und Kronenjagd viel länger als der Bildschirm. Nest 300 breit, Ameise 46, zwischen den Nestern über sechs Nestbreiten. Die Kamera zeigt immer nur einen Teil, oben gibt es die Übersicht. Bild 1 der Blätter zeigt das ganze Feld, Bild 2 und 3 die Sicht im Spiel.
+
 ## Eroberung: „Der letzte Baum“
 
 **Kriegsgrund:** Die Fäulnis hat den Wald getötet. Nur ein Baum hat noch Saft, und er reicht für ein Volk.
