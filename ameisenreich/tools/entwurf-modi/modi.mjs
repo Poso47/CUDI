@@ -1,0 +1,4 @@
+// node tools/entwurf-modi/modi.mjs <Ausgabeordner>
+import {createRequire} from 'module'; import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url'; const {chromium}=createRequire(import.meta.url)('playwright'),D=path.dirname(fileURLToPath(import.meta.url));
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:844,height:390}}); p.on('pageerror',e=>console.log('FEHLER',(e.stack||'').slice(0,500))); await p.goto('file://'+path.join(D,'../../index.html')+'#ohnefilm'); await p.waitForTimeout(1500); for(const f of['../entwurf-feindnest/nester.js','modi.js']) await p.addScriptTag({path:path.join(D,f)});
+const u=await p.evaluate(()=>modiBilder()); for(const [n,d] of Object.entries(u)) fs.writeFileSync(path.join(process.argv[2],n+'.jpg'),Buffer.from(d.split(',')[1],'base64')); await b.close();

@@ -244,7 +244,7 @@ Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farb
 ### Für alle Spieler ✔
 Das Spiel wird veröffentlicht. Was auf einem Gerät geht, muss auf jedem gehen, auch auf vielen Geräten gleichzeitig.
 
-### Kriegsgründe und Spielmodi ✔ (noch nicht im Spiel, erst Skizzen)
+### Kriegsgründe und Spielmodi ✔ (Splitterraub im Spiel, die anderen vier als Skizze gezeigt 26.12., `vorlagen/modi/alle.jpg` ○)
 Alle fünf werden eigene Spielmodi. Das Duell bleibt unverändert daneben bestehen.
 | Modus | Grund | Ziel |
 |---|---|---|

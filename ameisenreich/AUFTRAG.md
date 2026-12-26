@@ -393,3 +393,5 @@ Auftrag: Jede Tätigkeit ist zu sehen, auch der Umzug der Königin. Angriffe kom
 - [x] Feindnester (`04p-feindnest.js`, `tools/nest-test.mjs`): je angreifende Art ein Nest, höchstens drei zusätzliche; Trupp läuft sichtbar los, sucht, findet; Warnung erst beim Fund; Ziele Futter, Brut, Chitin, Königin mit Ausnahmen; zerstörtes Nest schickt niemanden und entsteht nach 170 bis 290 Sekunden woanders neu
 - [x] Stärke nach Spieler: übliche Kraft über Level 2 bis 50 gemessen (`fnSoll`), zwölf schwere Level nachgeprüft: 25 von 48 Siegen, keines unmöglich
 - [x] Zusammengeführt mit „Ruckeln“, Fassung 37 (26.12.). 34 von 39 Tests im ersten Lauf grün, die fünf übrigen behoben und einzeln wiederholt. Echter Fehler dabei: Feld `z` am Eindringling war schon das Kennzeichen wilder Tiere, heißt jetzt `fz`
+- [x] Vier übrige Spielmodi skizziert (`tools/entwurf-modi/`), Ja abwarten
+- [ ] Vier Spielmodi bauen (nach dem Ja)
