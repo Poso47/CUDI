@@ -378,7 +378,7 @@ Auftrag: Der Nutzer springt beim Testen gezielt an jede Stelle, ohne alles durch
 - [x] Endbild für die Teamwahl bleibt gleich
 - [x] Kamera hält Abstand zu Körpern und Bäumen, für jedes Bild nachgemessen
 - [x] Vorschau gezeigt (26.12.), Rückmeldung offen
-- [x] Dieselbe Regel für den Kampf in Film 2 (`filmrettung.py`), Vorschau mit 461 Bildern gerechnet und gezeigt (26.12.), Ja offen. Für die Endfassung: Bild 209 bis 215 klappt der Umhang zu schnell um und verdeckt viel
+- [x] Dieselbe Regel für den Kampf in Film 2 (`filmrettung.py`), Vorschau mit 461 Bildern gerechnet und gezeigt (26.12.), Ja offen. Danach behoben (`gelenk.py`): Der Umhang folgt dem Hinterleib und klappt nicht mehr um, gilt ab der Endfassung
 
 ## 26.12.: Ergänzung des Nutzers
 - [ ] Film, Abschnitte vor dem Kampf: genauso detailliert in 3D wie der Kampf

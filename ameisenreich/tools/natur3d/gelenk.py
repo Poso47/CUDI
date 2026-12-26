@@ -161,15 +161,17 @@ class Laeufer:
         X['U']=M; ku=[]; Mi=M.to_3x3().inverted(); pz=M@V((.3,0,1.6)); 
         if s.kp is None: s.kp=pz.copy()
         sv=(pz-s.kp)/dt; s.kp=pz.copy(); zug=V((0,0,0)); wind=V((-.5,.25*S(t*1.3),.12*S(t*2.1)))
-        for i,c in enumerate(s.kette): zi=zug*.93+(-sv*.028+wind*.09+V((0,.05*S(t*3.1-i*.8),.07*S(t*3.9-i*.9)))*(.4+.13*min(6,tempo)))*(1 if i else .25); c.zu(zi,dt); zug=c.x; ku.append(Mi@c.x)
+        for i,c in enumerate(s.kette): zi=zug*.93+(-sv*.028+wind*.09+V((0,.05*S(t*3.1-i*.8),.07*S(t*3.9-i*.9)))*(.4+.13*min(6,tempo)))*(1 if i else .25); zi.z=max(-.5,min(.30,zi.z)); c.zu(zi,dt); zug=c.x; ku.append(Mi@c.x)
         X['tuch']=np.array([(0,0,0)]+[tuple(q) for q in ku],np.float32); return X
 def ellipse(F):   # Hülle des Hinterleibs, der Umhang liegt immer außen auf
     if F['nyx']: return T_((-1.12,0,1.72))@Ry(.42),np.array((1.27,1.05,1.01),np.float32)
     return T_((-.6,0,1.12))@Ry(-.08)@T_((-.93,0,0)),np.array((1.22,.92,.90),np.float32)
 def tuch_setzen(F,k,t,leib):   # leib: Lage des Hinterleibs im Körper
-    G,ra=ellipse(F); Q=np.array(leib@G,np.float32); Qi=np.linalg.inv(Q)
+    G,ra=ellipse(F); Q=np.array(leib@G,np.float32); Qi=np.linalg.inv(Q); LB=np.array(leib,np.float32)
     for b,v,u in F['tuch']:
-        i=u*7; a=np.clip(i.astype(int),0,6); f=(i-a)[:,None]; d=k[a]*(1-f)+k[a+1]*f; w=v+d; w[:,2]+=.05*u*np.sin(u*9-t*7+v[:,1]*3)
+        i=u*7; a=np.clip(i.astype(int),0,6); f=(i-a)[:,None]; d=k[a]*(1-f)+k[a+1]*f; g_=np.minimum(1,u*2.2)[:,None]; w=v*(1-g_)+(v@LB[:3,:3].T+LB[:3,3])*g_+d; w[:,2]+=.05*u*np.sin(u*9-t*7+v[:,1]*3)
+        # Der Umhang bleibt oben: Die Mitte liegt nie tiefer als der Rücken, nur die Ränder dürfen herabhängen
+        p=(w@Qi[:3,:3].T+Qi[:3,3])/ra; h=1.03*np.sqrt(np.maximum(0,1-np.minimum(1,p[:,0]**2+p[:,1]**2))); r_=np.clip((np.abs(v[:,1])/ra[1]-.5)/.5,0,1); r_=r_*r_*(3-2*r_); m=np.abs(p[:,0])<1; p[:,2]=np.where(m,np.maximum(p[:,2],h*(1-r_)-1.6*r_),p[:,2]); w=(p*ra)@Q[:3,:3].T+Q[:3,3]
         for _ in(0,1):
             p=(w@Qi[:3,:3].T+Qi[:3,3])/ra; l=np.linalg.norm(p,axis=1); drin=l<1; q=p[drin]/np.maximum(l[drin],.05)[:,None]; q[:,2]=np.where(w[drin][:,2]>.9,np.maximum(q[:,2],q[:,2]*.8+.12),q[:,2]); w[drin]=(q*ra)@Q[:3,:3].T+Q[:3,3]
         b.data.vertices.foreach_set('co',w.ravel()); b.data.update()
