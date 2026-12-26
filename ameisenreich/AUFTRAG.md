@@ -449,4 +449,8 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 ## 26.12. abends: Königinnenwahl und Kampfprobe
 - [x] Königinnenwahl im Kokon im Spiel: Bild, Musikschleife, Wahl wird erste Königin, Testmenü, Filmtest
 - [ ] Endbilder ab dem Kokon in drei Fassungen (`voll.sh` rechnet: Geburt, Kokon, Flug, dann mutter, graeber, sammler), danach film2 bis Bild 913 und film3_*.mp4 schneiden, Videotest, Fassung 46
-- [ ] Kampfprobe `vorlagen/kampf/kampfprobe.mp4` vom Nutzer bestätigen lassen, dann in alle Kämpfe einbauen
+- [x] Kampfprobe bestätigt
+- [ ] Kampfbewegungen in alle Kämpfe: Ameisen, Verteidigerinnen, Gezähmte, Kreuzungen, Mutierte, 20 Feinde, Bosse, Feindnester; draußen, Nest, Duell, sechs Modi
+- [ ] Epische Tiere: stärkere Effekte. Legendäre: Signature-Move als Gnadenstoß, zufällig, erst Probe zeigen
+- [ ] Stufe, Mutation, Zucht, Kreuzung verändern Bewegung und Effekt sichtbar
+- [ ] Messen: Tempo auf schwachen Geräten, Test je Tiergruppe

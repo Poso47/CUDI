@@ -61,7 +61,7 @@ function vetUp(att){
     if (att.c.isPlayer){ G.stat.vets++; if (rk === 2) toast('Eine Soldatin ist jetzt Veteranin ★★ – stärker und zäher.','good'); } }
 }
 // Ameise trifft Insekt: der Panzer schluckt Schaden, Kiefer-Forschung knackt ihn
-function hitBug(att,b,dmg){ att.bisT = G.t;
+function hitBug(att,b,dmg){ att.bisT = G.t; kHieb(att,b);
   if (b.hp <= 0) return;
   const I = INSECTS[b.k], c = att.c;
   if (I.fly && rnd() < .2) return;
@@ -71,13 +71,13 @@ function hitBug(att,b,dmg){ att.bisT = G.t;
   b.lh = G.t; if (b.n) b.n.alarm = G.t; faNachTreffer(b);
   if (rnd() < .3) fxHit(b.x,b.y, arm > .4 ? '#cfe0ea' : '#fff1c9');
   if (I.beh === 'dead' && !faEcht(b) && b.play <= 0 && rnd() < .12) b.play = 3;
-  if (b.hp <= 0){ if (b.z) zVerloren(b); else zuSieg(c,att,b,!!(b.king || b.boss)); kSieg(att); faTod(b);
+  if (b.hp <= 0){ if (!b.z) kGnade(att,b); if (b.z) zVerloren(b); else zuSieg(c,att,b,!!(b.king || b.boss)); kSieg(att); faTod(b);
     c.st.kills++; gainXp(c, 5+b.maxHp*.12*(1+arm)); if (c.mat) c.mat.chit += I.chit*(1+.15*b.T)*(1+qE(c,'r','g'));
     dropCrumb(b.x,b.y,I.food+b.carry); fxDust(b.x,b.y,4,b.r); fxKadaver(b,b.z ? 26*ANT_VIS*1.35*zGr(b.z.sp) : bugSz(b.k,b.T)*(b.king ? 1.9 : 1)); if (I.chit >= 2.5 && c.isPlayer) fxText(b.x,b.y-14,'+'+Math.round(I.chit*(1+.15*b.T))+' Chitin','#9fe0d6');
     vetUp(att);
   }
 }
-function hitNest(a,n,dmg){ a.bisT = G.t;
+function hitNest(a,n,dmg){ a.bisT = G.t; kHieb(a,n);
   n.hp -= dmg*.5*TUNE.nestDmg; n.lastHit = n.alarm = G.t;
   if (rnd() < .2) fxDust(n.x+(rnd()-.5)*30,n.y+(rnd()-.5)*30,2,4);
   if (n.hp <= 0 && !n.gone){
@@ -103,7 +103,7 @@ function nearBug(a,range){
 }
 const nearNest = (a,range) => { for (const n of G.nests) if (!n.gone && Math.hypot(n.x-a.x,n.y-a.y) < range) return n; return null; };
 
-function bite(b,t,dmg){ b.bisT = G.t;
+function bite(b,t,dmg){ b.bisT = G.t; kHieb(b,t);
   kVon = b; t.hp -= wTeilen(t, dmg*(1+.14*b.T)*TUNE.insDmg*(t.c ? M(t.c,'spdr') : 1)); kVon = null; if (rnd() < .5) fxHit(t.x,t.y,'#e0573f');
   if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; fxDeath(t.x,t.y,t.c.color,t.sp || t.c.spKey,t.type,t.a); if (t.carry) dropCrumb(t.x,t.y,t.carry); faTot(t.x,t.y); }
   else if (b.k === 'earwig') faPacken(b,t);

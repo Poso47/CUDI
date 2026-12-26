@@ -187,7 +187,7 @@ const FAI = {
     const m = qMap(c); if (m[u.inn.i] > 1 || u.inn.t < 1){ if (!l.length || u.inn.t < 1) go(u,m,faSchritt(u,dt)*.8); } else { faEnttarnt(u); } return true; },
 };
 const faSchritt = (u,dt) => INSECTS[u.k].spd*REV.crawl/REV.tile*dt*(u.leim > 0 ? .4 : 1);
-function faBiss(c,u,a,d){ const F = NATUR[a.sp].fx; kVon = u; a.hp -= zSchutz(a,d*(1+.14*u.T)*TUNE.insDmg*(F.shield && a.task === 'wache' ? F.shield : 1)); kVon = null; a.hitT = G.t; if (F.thorn){ u.hp -= F.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; if (u.at) u.at.k++; dropBrood(c,a); } }
+function faBiss(c,u,a,d){ kHieb(u,a); const F = NATUR[a.sp].fx; kVon = u; a.hp -= zSchutz(a,d*(1+.14*u.T)*TUNE.insDmg*(F.shield && a.task === 'wache' ? F.shield : 1)); kVon = null; a.hitT = G.t; if (F.thorn){ u.hp -= F.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; if (u.at) u.at.k++; dropBrood(c,a); } }
 function faInv(c,u,dt){ if (!faAn() || u.king || u.at || !INSECTS[u.k]) return false; const f = FAI[u.k]; return f ? f(c,u,dt) : false; }
 function faTreffInn(c,a,u,neben){   // Faktor im Nest
   if (!faAn() || u.king || u.at || !INSECTS[u.k]) return 1; if (u.halt && a !== u.halt) faLos(u,true); if (u.tarn) faEnttarnt(u); if (u.liegt > G.t) return u.k === 'ironclad' ? 1.7 : 1;

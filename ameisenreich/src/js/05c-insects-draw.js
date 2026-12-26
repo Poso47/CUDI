@@ -76,6 +76,7 @@ function insSprite(k,T,f){
 }
 function drawBug(b,tt){
   blutSpur(b,b.x,b.y,false,bugSz(b.k,b.T)); const I = INSECTS[b.k], sz = bugSz(b.k,b.T)*(b.king ? 1.9 : 1), w = sz*1.68, up = I.fly && !b.singt ? 9+Math.sin(tt*5+b.ph)*2 : I.beh === 'plague' && !b.idle ? Math.max(0,Math.sin(((b.ph*.35)%1)/.45*3.14))*7 : 0;
+  if (!(b.play > 0 || b.liegt > G.t || b.gr) && kKampf(b,G.t)){ const Q = b.king && kKingO(kingOf(gbL(),G.colonies[0].rev),w*1.05) || kFeindO(b,sz); ctx.save(); faVorne(b,tt); const z = kZeig(KAUS,b,Q[0],Q[1],b.x,b.y,b.a,Q[2],{...Q[3],hov:I.fly && !b.singt ? 10 : 0}); ctx.restore(); if (z){ if (b.hp < b.maxHp) bar(z.x,z.y-sz*.45-5,Math.max(12,sz*.8),b.hp/b.maxHp,'#e0573f'); return; } }
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(b.x+2+up*.4,b.y+3+up*.6,sz*.46,sz*.22,b.a,0,6.283); ctx.fill();
   if (I.beh === 'ambush' && b.idle && G.t-(b.hit ?? -9) > 2) ctx.globalAlpha = .45; faVorne(b,tt);

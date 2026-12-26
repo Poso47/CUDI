@@ -62,7 +62,7 @@ function nearSpider(a,range){
   for (const s of G.spiders){ const d = Math.hypot(s.x-a.x,s.y-a.y); if (d < bd){ bd = d; best = s; } }
   return best;
 }
-function hit(att,e,dmg){ att.bisT = G.t;
+function hit(att,e,dmg){ att.bisT = G.t; kHieb(att,e);
   e.hp -= dmg*(1+.25*(att.rk||0));
   if ((G.steps+(e.x|0))%3 === 0) fxHit(e.x,e.y,'#fff1c9');
   if (e.hp <= 0 && !e.dead){
@@ -72,7 +72,7 @@ function hit(att,e,dmg){ att.bisT = G.t;
     vetUp(att);
   }
 }
-function hitSpider(att,s,dmg){ att.bisT = G.t; s.hp -= dmg*(1+.25*(att.rk||0))*(att.c ? CM(att.c, att.type, 'beast') : 1); s.lastBy = att.c; if (Math.random() < .3) fxHit(s.x,s.y,'#fff1c9'); }
+function hitSpider(att,s,dmg){ att.bisT = G.t; kHieb(att,s); s.hp -= dmg*(1+.25*(att.rk||0))*(att.c ? CM(att.c, att.type, 'beast') : 1); s.lastBy = att.c; if (Math.random() < .3) fxHit(s.x,s.y,'#fff1c9'); }
 function dropCrumb(x,y,amt){
   const f = G.foods.find(f => f.kind === 'carcass' && Math.hypot(f.x-x,f.y-y) < 25);
   if (f){ f.amount += amt; f.max = Math.max(f.max,f.amount); }
@@ -150,7 +150,7 @@ function step(dt){
   for (const c of g.colonies) if (c.ants.some(a => a.dead) && (!c.rev || (kTote(c), true))){ if (c.rev) for (const a of c.ants) if (a.dead && a.inn) leiche(c,a); c.ants = c.ants.filter(a => !a.dead); }
   if (g.spiders.some(s => s.gone)) g.spiders = g.spiders.filter(s => !s.gone);
   if (g.spiders.some(s => s.hp <= 0)){
-    for (const s of g.spiders) if (s.hp <= 0){ if (s.kind !== 'pit') fxKadaver(s,s.kind === 'beetle' ? 68 : 81);
+    for (const s of g.spiders) if (s.hp <= 0){ if (s.kind !== 'pit'){ const d = KD.get(s); if (d) kGnade(d.von,s); fxKadaver(s,s.kind === 'beetle' ? 68 : 81); }
       makeFood(s.x,s.y,'carcass',s.kind === 'beetle' ? 380 : s.kind === 'pit' ? 160 : 240);
       if (s.lastBy) gainXp(s.lastBy, XP.beast);
       if (s.big && g.colonies[0].rev) g.colonies[0].rev.lionK = true;
@@ -450,7 +450,7 @@ function spiderStep(s,dt){
   if (t){
     steerTo(s,t.x,t.y,.2); spd = 34;
     if (Math.hypot(t.x-s.x,t.y-s.y) < 16 && s.cd <= 0){
-      t.hp -= wTeilen(t, TUNE.spiderBite*(t.c ? M(t.c,'spdr') : 1)); s.cd = 1.1; s.bisT = G.t; fxHit(t.x,t.y,'#e0573f');
+      t.hp -= wTeilen(t, TUNE.spiderBite*(t.c ? M(t.c,'spdr') : 1)); s.cd = 1.1; s.bisT = G.t; kHieb(s,t); fxHit(t.x,t.y,'#e0573f');
       if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; s.eat = 3; if (t.carry) dropCrumb(t.x,t.y,t.carry); }
     }
   } else wander(s,.3);
@@ -469,7 +469,7 @@ function beetleStep(s,dt){
   if (food){ if (fd > 12){ steerTo(s,food.x,food.y,.15); spd = 18; } else { spd = 0; food.amount -= 5*dt; } }
   else wander(s,.25);
   const t = nearestEnemy({x:s.x,y:s.y,c:null},20,true);
-  if (t && s.cd <= 0){ t.hp -= TUNE.spiderBite*.8*(t.c ? M(t.c,'spdr') : 1); s.cd = 1.4; s.bisT = G.t; fxHit(t.x,t.y,'#e0573f');
+  if (t && s.cd <= 0){ t.hp -= TUNE.spiderBite*.8*(t.c ? M(t.c,'spdr') : 1); s.cd = 1.4; s.bisT = G.t; kHieb(s,t); fxHit(t.x,t.y,'#e0573f');
     if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; fxDeath(t.x,t.y,t.c.color,t.sp || t.c.spKey,t.type,t.a); if (t.carry) dropCrumb(t.x,t.y,t.carry); } }
   for (const c of g.colonies){ if (c.alive && Math.hypot(c.x-s.x,c.y-s.y) < 90) steerTo(s, s.x*2-c.x, s.y*2-c.y, .15); }
   s.ph += spd*dt*.3;

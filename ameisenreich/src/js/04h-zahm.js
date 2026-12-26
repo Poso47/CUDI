@@ -176,7 +176,7 @@ function zNest(c,L){   // Larven liegen in der Brutstätte, ohne Brutstätte bei
   if (!lAn() || !cards.lar.length) return; const {ts} = L, B = zTiles(c,BRUT), leer = i => c.rev.brood.filter(b => !b.home && !b.car && b.i === i).length, l = B.slice().sort((x,y) => leer(x)-leer(y) || y-x).concat(queenTiles(c)[2]);
   cards.lar.forEach((v,k) => { const a = tileC(L,l[Math.min(k,l.length-1)]), n = LT.futter[v.r], x = a.x+(l.length < 3 ? (k-1)*ts*.35 : 0), y = a.y+ts*.2; if (v.f >= n) zPuppe(ctx,x,y,ts*.27,v); else { zLarve(ctx,x,y,ts*.26,v.r); bar(x,y-ts*.52,ts*.6,v.f/n,'#8fd36a'); } });
 }
-function zZeichnen(b,tt){
+function zZeichnen(b,tt){ if (kZeig(KAUS,b,b.z.sp,1,b.x,b.y,b.a,26*ANT_VIS*1.35*zGr(b.z.sp),{fe:1})) return;
   const z = b.z, w = 26*ANT_VIS*1.35*zGr(z.sp), [ak,ap] = twAkt(b,twGeht(b,b.x,b.y,w,'tier')); ctx.save(); ctx.translate(b.x,b.y); oval(ctx,0,w*.1,w*.34,w*.2,0,'rgba(0,0,0,.25)'); if (!(twAn(z.sp) && twZeig(z.sp,1,ak,ap,0,0,b.a,w))){ const im = zBild(z.sp,1); ctx.rotate(b.a); ctx.drawImage(im,-w/2,-w/2,w,w); } ctx.restore();
 }
 function zOben(tt){

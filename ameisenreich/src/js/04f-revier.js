@@ -566,14 +566,14 @@ function invade(c,k,T,hp,maxHp,wave,king){
 }
 const tdist = (i,j) => Math.abs(i%NW-j%NW)+Math.abs(((i/NW)|0)-((j/NW)|0));
 function invNear(c,i,r){ let b = null, bd = r+.5; const m = r > 1 ? flow(c,'see'+i,[i],0) : null; for (const u of faSicht(c)){ if (u.hp <= 0) continue; const d = m ? m[u.inn.i] : tdist(i,u.inn.i); if (d >= 0 && d < bd){ bd = d; b = u; } } return b; }
-function invHit(c,a,u,dmg,neben){ if (!neben) a.bisT = G.t;
+function invHit(c,a,u,dmg,neben){ if (!neben){ a.bisT = G.t; kHieb(a,u); }
   if (!neben) zTreffer(c,a,u,dmg); if (u.done || u.gone) return;
   const I = INSECTS[u.k], f = NATUR[a.sp].fx; let arm = I ? bugArm(u.k,u.T) : INV_X[u.k].arm; if (f.crush) arm *= f.crush; if (u.umg > G.t) arm = 0; dmg *= faTreffInn(c,a,u,neben);
   { const v = a.task === 'kampf' ? qE(c,'k','z') : 0; if (v && a.hp < a.maxHp) a.hp = Math.min(a.maxHp,a.hp+dmg*v); } u.hp -= dmg*REV.ambush*(1-arm)*zuPlus(u);   // im eigenen dunklen Gang sind Ameisen im Vorteil
   u.hitT = G.t; faNachTreffer(u); if (f.venom){ u.stun = Math.max(u.stun,.8); u.ven = 4; }
   if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); }
 }
-function invDead(c,u,a){ faBeuteTot(c,u); if (u.inn) leiche(c,{...u, sp:0});
+function invDead(c,u,a){ if (a) kGnade(a,u); faBeuteTot(c,u); if (u.inn) leiche(c,{...u, sp:0},u);
   const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; kSieg(a); zuSieg(c,a,u,!!(u.king || u.boss)); const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = (I ? I.chit : 10)*(1+qE(c,'r','g'))+(u.chB || 0);
   if (u.inn && c.nest.t[u.inn.i] === 0) beute(c,u.inn.i,food,ch); else { rein(c,food,0,'carcass'); c.mat.chit += ch; }
   if (u.k === 'spider'){ G.spiderKills++; toast('Die Wolfsspinne ist besiegt!','good'); sfx('thud',.7); }
@@ -586,7 +586,7 @@ function invStep(c,u,dt){
   if (c.nest.t[u.inn.i] !== 0 || c.nest.t[u.inn.j] !== 0) u.inn = {i:ENT0(), j:ENT0(), t:1}; if (faInv(c,u,dt)) return;
   const thief = I.beh === 'thief' && !u.king, dmg = (u.k === 'spider' ? REV.bossDmg : I.dmg*(1+.14*u.T)*(u.king ? kingOf(G.cfg.story,R).dmg : 1))*TUNE.insDmg, at = c.ants.filter(a => a.inn && !a.dead && tdist(a.inn.i,u.inn.i) <= 1).filter((a,i,l) => kBeissbar(u,a,l));
   const wa = at.filter(a => a.task === 'wache' || a.task === 'kampf'), wall = wa.find(a => !NATUR[a.sp].fx.warn) || wa[0];
-  const bite1 = a => { const f = NATUR[a.sp].fx; if (u.done) return; kVon = u; a.hp -= zSchutz(a, dmg*(I.sp ? TUNE_D.dmg*(u.f || 1) : 1)*(f.shield && a.task === 'wache' ? f.shield : 1)); kVon = null; a.hitT = G.t; if (f.thorn){ u.hp -= f.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; if (u.at) u.at.k++; dropBrood(c,a); } };
+  const bite1 = a => { const f = NATUR[a.sp].fx; if (u.done) return; kVon = u; kHieb(u,a); a.hp -= zSchutz(a, dmg*(I.sp ? TUNE_D.dmg*(u.f || 1) : 1)*(f.shield && a.task === 'wache' ? f.shield : 1)); kVon = null; a.hitT = G.t; if (f.thorn){ u.hp -= f.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; if (u.at) u.at.k++; dropBrood(c,a); } };
   const k = I.spd*REV.crawl/REV.tile*dt*(u.leim > 0 ? .4 : 1)*qeFeind(c,u,dt); if (u.stun > 0) return;
   if (u.cd <= 0 && at.length && !thief){ const t = wall || at[(rnd()*at.length)|0]; if (I.beh === 'spray') at.slice(0,6).forEach(bite1); else { bite1(t); if (u.k === 'earwig' && !u.done) faPacken(u,t); } u.cd = I.beh === 'spray' ? 2.6 : u.k === 'spider' ? 1 : 1.1; u.hitA = G.t; }
   if (thief){   // Schabe: Futter greifen und wieder hinaus, Wachen versperren ihr den Weg
