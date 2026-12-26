@@ -1,0 +1,4 @@
+// Schlachtfeld der Belagerung als Bild fürs Spiel. node feld.mjs <Ordner>
+import {createRequire} from 'module'; import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url'; const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright'),D=path.dirname(fileURLToPath(import.meta.url));
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:1300,height:800}}); p.on('pageerror',e=>console.log('FEHLER',(e.stack||'').slice(0,500))); await p.goto('file://'+path.join(D,'../../index.html')+'#ohnefilm'); await p.waitForTimeout(1500); await p.addScriptTag({path:path.join(D,'feld.js')});
+const u=await p.evaluate(()=>schlachtfeld(1.25).toDataURL('image/webp',.76)); fs.writeFileSync(path.join(process.argv[2],'m_feld.webp'),Buffer.from(u.split(',')[1],'base64')); await b.close();
