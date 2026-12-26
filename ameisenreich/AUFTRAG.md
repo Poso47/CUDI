@@ -361,7 +361,8 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Film 1 in 3D: Weltenbaum, Bund, Herz zerbricht, Kälte und Hunger, Anklagen, Aufmarsch, Schlacht (gebaut, Video rechnet)
 - [x] Teamwahl-Bilder aus `filmkreis.py teile=1` neu gerechnet (`assets/film/f_tw_*.webp`)
 - [x] 3D-Film im Spiel: `assets/video/film1.mp4` und `film2.mp4` werden abgespielt, sobald sie da sind, mit Texten, Musik und Schlaggeräuschen auf den gemessenen Treffern (`07j-film.js`: `VS`, `VTEXT`, `VHALL`, `VSPR`). Ohne Datei läuft der gezeichnete Film. Test: `tools/video-test.mjs`
-- [ ] Videos fertig rechnen und als Dateien neben das Spiel legen, erst Vorschau, dann Endfassung mit 60 Bildern
+- [x] Beide Filme als Vorschau (960 px, 24 Bilder) fertig und im Spiel
+- [ ] Endfassung mit 60 Bildern, groß, nach dem Ja. Dabei im Kampf nach der Teamwahl Bild 200 bis 230 (24er Zählung) die Kamera weiter weg: Karminas Hinterleib verdeckt viel
 - [x] Fassung 35 (26.12.): Baustellen mit Futterklumpen, 33 von 33 Tests grün (Hof einzeln wiederholt), Spiel aktualisiert, Version `1798249601-c0ac`
 
 ## 26.12.: Testmenü (Fassung 36)
@@ -396,3 +397,4 @@ Auftrag: Jede Tätigkeit ist zu sehen, auch der Umzug der Königin. Angriffe kom
 - [x] Vier übrige Spielmodi skizziert (`tools/entwurf-modi/`), Ja abwarten
 - [ ] Vier Spielmodi bauen (nach dem Ja)
 - [x] Fassung 38 (26.12.): neue Teamwahl im Standbild, 39 von 39 Tests grün, Spiel aktualisiert, Version `1798261887-d1d7`
+- [x] Fassung 39 (26.12.): Film 1 (71 s) und Film 2 (69 s) in 3D im Spiel, 39 von 39 Tests und Videotest grün, Version `1798271368-c4c9`. Offen: auf einem echten iPhone ansehen
