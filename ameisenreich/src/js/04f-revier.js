@@ -466,7 +466,7 @@ function tragen(a,k,dt){
   }
   if (N.fit[J.i] || !N.rv[J.i] || !frei(c,J.i)) return weg();   // Plan geändert: das Futter bleibt liegen und wird zurückgetragen
   const r = go(a,zuFeld(c,J.i),k); if (r === null) return weg();
-  if (r){ a.workT = G.t; a.workI = J.i; const w = Math.min(J.z ?? (J.z = J.n*BAU.zeit/BAU.futter), dt*stF(a.sp)*(1+qKr(c,'weaver')+qE(c,'b','t')+qKr(c,'sun',qVoll(c))+duMehr(c,'g'))); J.z -= w; J.amt = J.z/BAU.zeit*BAU.futter; N.pr[J.i] = (N.pr[J.i] || 0)+w; if (J.z <= 1e-6 && N.pr[J.i] < BAU.zeit-1e-3){ J.amt = 0; a.load = null; a.job = null; return; } if (N.pr[J.i] >= BAU.zeit-1e-3){ delete N.pr[J.i]; N.fit[J.i] = 1; R.mv++; J.amt = 0; a.load = null; a.job = null; fertig(c,J.i); } }
+  if (r){ a.workT = G.t; a.workI = J.i; const w = Math.min(J.z ?? (J.z = J.n*BAU.zeit/BAU.futter), dt*stF(a.sp)*(1+qKr(c,'weaver')+qE(c,'b','t')+qKr(c,'sun',qVoll(c))+duMehr(c,'g'))); bauKnet(c,J.i,a,w/BAU.zeit*BAU.futter); J.z -= w; J.amt = J.z/BAU.zeit*BAU.futter; N.pr[J.i] = (N.pr[J.i] || 0)+w; if (J.z <= 1e-6 && N.pr[J.i] < BAU.zeit-1e-3){ J.amt = 0; a.load = null; a.job = null; return; } if (N.pr[J.i] >= BAU.zeit-1e-3){ delete N.pr[J.i]; N.fit[J.i] = 1; R.mv++; J.amt = 0; a.load = null; a.job = null; fertig(c,J.i); } }
 }
 const zName = (c,id) => id === LAGER ? 'Futterlager' : id === BRUT ? 'Brutstätte' : SPECIES[c.rev.deck[id-1]].n;
 function fertig(c,i){ const id = c.nest.rv[i], n = zTiles(c,id).length, sp = id <= 10 && c.rev.deck[id-1]; sfx('click',.14); if (sp ? n === NATUR[sp].min : n === 1) toast((sp ? 'Revier fertig: ' : 'Fertig: ')+zName(c,id)+(sp ? '. Tippe es an, um Eier zu bestellen.' : '.'),'good'); }

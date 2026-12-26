@@ -138,6 +138,7 @@ const PAL_N = {w:'#5e3a22', f:'#d8a566', l:'#e9b77c'}, NEST = {key:'', cv:null, 
 function nestBild(c,S){
   const N = c.nest, R = c.rev, key = [G.opts.seed,G.opts.mode,G.opts.level,G.biome,S.i,N.ver,R.mv,Math.min(8,(N.hug || 0)/8|0),c.chambers[0].gx,c.chambers[0].gy,NEST.nr,c.qKey].join('|');
   if (key === NEST.key) return NEST.cv;
+  bauFoto(c);
   const W = NW*NB, H = (NH+NO)*NB, w = NW*NQ, h = NH*NQ, ts = NB, cx = NW>>1, t = N.t;
   if (!NEST.cv){ NEST.cv = mkCv(W,H)[0]; NEST.sc = [mkCv(W,H-NO*NB)[0]]; }
   const x = NEST.cv.getContext('2d'); x.setTransform(1,0,0,1,0,0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0,0,W,H); x.setTransform(1,0,0,1,0,NO*NB); x.lineCap = x.lineJoin = 'round'; x.imageSmoothingEnabled = true;
@@ -160,7 +161,8 @@ function nestBild(c,S){
   const q = c.chambers[0], qx = (q.gx+1)*ts, qy = (q.gy+1.1)*ts, qg = y.createRadialGradient(qx,qy,0,qx,qy,ts*3.4); qg.addColorStop(0,'rgba(255,217,160,.5)'); qg.addColorStop(1,'rgba(255,217,160,0)'); y.fillStyle = qg; y.fillRect(qx-ts*4,qy-ts*4,ts*8,ts*8);
   // 3. Reviere nach Gewicht darüber
   ids.forEach((id,k) => { const r = rb[k], b = r.b, A = GW[k]; for (let i=0;i<vor.length;i++) vor[i] += A[i]; const [e,z] = mkCv(b.w*NB,b.h*NB); z.drawImage(r.t,0,0); z.globalCompositeOperation = 'destination-in'; r.m = maskeB(A,b,(v,i) => vor[i] > .001 ? v/vor[i]*Math.min(1,vor[i]*3) : 0); z.drawImage(r.m,0,0,e.width,e.height); y.drawImage(e,b.x*NB,b.y*NB); });
-  ids.forEach((id,k) => { const r = rb[k]; if (id <= 10 ? Z[id].length >= NATUR[R.deck[id-1]].min : true) y.drawImage(r.d,r.b.x*NB,r.b.y*NB); });
+  // Einrichtung kommt erst, wenn alle Blöcke des Raums eingeknetet sind; beim Vergrößern bleibt so lange die bisherige stehen. Wiegen gehören zu ihrem Block
+  const neu = !N.deko, D = N.deko || (N.deko = {}); ids.forEach((id,k) => { const r = rb[k]; if (id === BRUT){ for (const i of Z[id]){ const u = i%NW, v = (i/NW)|0; y.drawImage(r.d,(u-r.b.x)*NB,(v-r.b.y)*NB,NB,NB,u*NB,v*NB,NB,NB); } return; } if (neu || r.Z.every(i => N.fit[i])) D[id] = {d:r.d, b:r.b}; const d = D[id]; if (d && (id <= 10 ? Z[id].length >= NATUR[R.deck[id-1]].min : true)) y.drawImage(d.d,d.b.x*NB,d.b.y*NB); });
   // Schatten unter der Decke
   y.drawImage(dunkel(v => Math.pow(Math.max(0,1-v),1.25)*.95),ts*.05,ts*.12,W,H-NO*NB); y.restore(); x.drawImage(C1,0,0);
   // 4. Rand: dünne dunkle Linie, darauf halb in der Erde steckende Schollen, am Boden Krümel
@@ -228,8 +230,7 @@ function rasterZeigen(c,L,tt){   // Schaufel: Raster in der Erde, markierte Blö
   if (rtool.k === 'dig' || rtool.k === 'fill' || bau){ ctx.beginPath(); for (let i=0;i<N.t.length;i++) if (bau ? !N.rv[i] && frei(c,i) : rtool.k === 'fill' ? N.t[i] === 0 && !N.rv[i] : diggable(N.t[i])) kasten(i); if (bau){ ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fill(); } ctx.strokeStyle = bau ? 'rgba(255,255,255,.85)' : 'rgba(255,226,170,.36)'; ctx.lineWidth = bau ? 2 : 1.3; ctx.stroke(); }
   for (const [v,f,s] of [[1,'rgba(214,158,40,.72)','#ffe089'],[2,'rgba(90,150,215,.5)','#a9d6ff']]){ ctx.beginPath(); let n = 0; for (let i=0;i<N.mk.length;i++) if (N.mk[i] === v){ kasten(i,2); n++; } if (n){ ctx.fillStyle = f; ctx.fill(); ctx.strokeStyle = s; ctx.lineWidth = 2.2; ctx.stroke(); } }
   for (const k in N.pr){ const i = +k, a = tileC(L,i); if (N.t[i]){ const q = Math.min(1,N.pr[i]/RWORK[N.t[i]]); ctx.fillStyle = '#5e3a22'; ctx.beginPath(); ctx.arc(a.x,a.y,ts*.46*q,0,6.283); ctx.fill(); } }
-  // geplante, noch nicht gebaute Blöcke: gestrichelt in der Farbe der Zone, füllt sich beim Bauen von unten
-  for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i]){ const id = N.rv[i], col = id === LAGER ? '#8fd0ff' : id === BRUT ? '#ffd9a0' : rcol[id-1], q = Math.min(1,(N.pr[i] || 0)/BAU.zeit), x = ox+(i%NW)*ts, y = oy+((i/NW)|0)*ts; ctx.save(); ctx.beginPath(); kasten(i,2); ctx.fillStyle = alphaC(col,.2); ctx.fill(); if (q){ ctx.clip(); ctx.fillStyle = alphaC(col,.6); ctx.fillRect(x,y+ts*(1-q),ts,ts*q); ctx.restore(); ctx.save(); } ctx.beginPath(); kasten(i,2); ctx.setLineDash([ts*.2,ts*.14]); ctx.lineDashOffset = -tt*8; ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore(); }
+  baustellen(c,L);   // geplante und wachsende Räume: 06f-baustelle.js
 }
 function koenigin(c,L,tt){   // Seitenansicht, atmet leicht und wird mit jeder Stufe größer
   const q = c.chambers[0], {ts,ox,oy} = L, st = qSt(c), b = koenJetzt(c,tt), w = ts*(1.95+st*.13), h = w*b.height/b.width, x = ox+(q.gx+1)*ts, y = oy+(q.gy+1.9)*ts, at = 1, neu = G.t-(c.rev.qstT ?? -99);

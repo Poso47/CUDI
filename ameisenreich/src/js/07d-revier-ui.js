@@ -20,10 +20,12 @@ function pathWord(n){ return n < 0 ? 'zu' : n <= 5 ? 'zu kurz' : n <= 8 ? 'knapp
 function revRender(c,L,tt){
   const g = G, R = c.rev, N = c.nest, {ts, ox, oy} = L, run = speed > 0 && !modal;
   rasterZeigen(c,L,tt);
+  bauWeich(c,ox,oy,ts,false);
   // Im Lager steigt das Futter als Schicht, links davon liegt Chitin. Bei der Königin: links Futter, dann Chitin, rechts Eier
   const q0 = c.chambers[0], qx = ox+(q0.gx+1)*ts, qb = oy+(q0.gy+2)*ts-ts*.1, lag = zTiles(c,LAGER), rest = Math.max(0,c.food-R.qf), bo = amBoden(c,lag).sort((a,b) => a-b), wand = i => (N.t[i-1] !== 0 ? .07 : 0)-(N.t[i+1] !== 0 ? .07 : 0);
   const chN = Math.min(6,Math.ceil(c.mat.chit/6)), chP = bo.length > 1 && abChit() ? bo[0] : -1, eng = bo.length === 1 && chN > 0;
   if (lag.length){ const B = lagerBild(c,lag,Math.min(1,rest/Math.max(1,revStore(c)-BAU.qf)),chP,eng); if (chN) fluegelH(tileC(L,bo[0]).x+(eng ? -.25 : wand(bo[0])*1.2)*ts,tileC(L,bo[0]).y+ts*.42,chN,ts*(eng ? .085 : .15)); ctx.drawImage(B.cv,ox+B.bx*ts,oy+B.by*ts,B.W*ts,B.H*ts); }
+  bauWeich(c,ox,oy,ts,true);
   const chQ = chN > 0 && !bo.length, brutUnten = () => { if (R.qf < 1) return; const v = Math.min(1,R.qf/BAU.qf); schicht(ctx,qx-ts*.84,qx-ts*(chQ ? .34 : .04),qb+ts*.02,ts*(.1+.26*v),1,1,ts,R); };
   // Beute, die noch im Gang liegt
   for (const d of R.drop){ const a = tileC(L,d.i); if (d.f >= 1) schicht(ctx,a.x-ts*.42,a.x+ts*.06,a.y+ts*.42,ts*(.1+Math.min(.16,d.f*.006)),1,1,ts,R); if (d.ch >= 1) sorte('chit',a.x+ts*.27,a.y+ts*.34,ts*.15); }
@@ -40,19 +42,21 @@ function revRender(c,L,tt){
   const D = []; for (const a of c.ants){ if (!a.inn || a.dead) continue; const p = pos(a), gr = NATUR[a.sp].gr, len = antLen(a.sp)*ts, steht = a.inn.i === a.inn.j, qi = QT.indexOf(a.inn.i); let sl = gr ? SL[gr] : SW, t = [0,.02];
     if (steht){ if (a.nt !== a.inn.i){ const S = Pl[a.inn.i] = Pl[a.inn.i] || new Set(); let n = 0; while (S.has(n) && n < sl.length-1) n++; S.add(n); a.nt = a.inn.i; a.ns = n; } t = sl[a.ns%sl.length]; if (qi >= 0 && !a.job) t = qi < 2 ? [(qi%2 ? 1 : -1)*(a.ns%2 ? .02 : .32),-.36] : [(qi%2 ? 1 : -1)*(a.ns%2 ? .34 : -.16),-1.02]; if (a.ns >= sl.length-1 && sl.length > 1) t = [t[0]*(1-.7*hash2(a.no,3,1)),t[1]*(1-.7*hash2(a.no,5,2))]; }
     else { a.nt = -1; if (len < ts*.9){ const l = (hash2(a.no,1,7)-.5)*.62, q = (hash2(a.no,2,9)-.5)*.42, dx = Math.cos(p.a), dy = Math.sin(p.a); t = [dx*l-dy*q,dy*l+dx*q+.02]; } }   // jede läuft auf ihrer eigenen Linie, nie zwei genau übereinander
+    const bp = steht && a.workT !== undefined && g.t-a.workT < .2 ? bauPlatz(c,a,len/ts) : null; if (bp) t = [bp.x,bp.y]; a.bp = bp;   // an der Baustelle steht jede an ihrem eigenen Klumpen
     if (a.nx === undefined){ a.nx = t[0]; a.ny = t[1]; } else { a.nx += (t[0]-a.nx)*.1; a.ny += (t[1]-a.ny)*.1; }
     if (p.x < -ts*2 || p.x > VW+ts*2 || p.y < -ts*2 || p.y > VH+ts*2) continue; D.push({a,p,len,x:p.x+a.nx*ts,y:p.y+a.ny*ts}); }
   raubKammer(c,L); blutMal(true,ox,oy,ts); D.sort((a,b) => a.y-b.y); for (const d of D) oval(ctx,d.x,d.y+ts*.13,d.len*.36,d.len*.13,0,'rgba(60,25,8,.22)');
   const kY = oy+(q0.gy+1.3)*ts; let kD = false; const kZ = () => { kD = true; koenigin(c,L,tt); brutUnten(); if (chQ) fluegelH(qx-ts*.12,qb,chN,ts*.075); for (const [b,k] of eier) brutZeichnen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2,ts*.11,tt,k); for (const [b] of eier) brutZeichen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2-ts*.06,ts); vPilz(c,L); };
   for (const d of D){ if (!kD && d.y > kY) kZ(); const {a,p,len} = d; if (p.a !== null) a.na = p.a; let an = a.na ?? 0, x = d.x, y = d.y; const w = a.workT !== undefined && g.t-a.workT < .2;
-    if (w && a.workI !== a.inn.i){ const q = tileC(L,a.workI); an = Math.atan2(q.y-y,q.x-x); x += Math.cos(tt*14+a.no)*1.3; if (run && Math.random() < .5){ const s = ts*(.05+Math.random()*.05); oval(ctx,x+Math.cos(an)*ts*.5+(Math.random()-.5)*ts*.3,y+Math.sin(an)*ts*.5+(Math.random()-.5)*ts*.3,s,s,0,'#b58a58'); } }
+    if (w && a.bp){ let q = a.bp.w-an; q = Math.atan2(Math.sin(q),Math.cos(q)); an = a.na = an+q*.2; const s = (knetDruck(a)-.35)*ts*.05; x += Math.cos(an)*s; y += Math.sin(an)*s; }   // Kopf und Vorderbeine drücken im Takt
+    else if (w && a.workI !== a.inn.i){ const q = tileC(L,a.workI); an = Math.atan2(q.y-y,q.x-x); x += Math.cos(tt*14+a.no)*1.3; if (run && Math.random() < .5){ const s = ts*(.05+Math.random()*.05); oval(ctx,x+Math.cos(an)*ts*.5+(Math.random()-.5)*ts*.3,y+Math.sin(an)*ts*.5+(Math.random()-.5)*ts*.3,s,s,0,'#b58a58'); } }
     if (a.task === 'speichern' && a.inn.i === a.inn.j){ an = Math.PI/2; y = p.y-ts*.22; }
     if (ur(a.sp) === 'o1' && R.inv.length) y = p.y-ts*.3;
     blutSpur(a,(x-ox)/ts,(y+ts*.12-oy)/ts,true,len/ts); twGeht(a,(x-ox)/ts,(y-oy)/ts,len/ts*ART_K,isZ(a.sp) || isK(a.sp) ? 'tier' : 'ameise'); const [ak,ap] = twAkt(a,p.a !== null,w || a.task === 'pflegen' && a.job && p.a === null,a.carry || a.load); nestAnt(a.sp,stOf(c,a.sp),x,y,an,len,ak,ap);
     kTier(a,x,y,an,len);
     if (ur(a.sp) === 'myrmeco' && a.bauch > 1){ const q = Math.sqrt(a.bauch/VO.topf)*len*.3; oval(ctx,x-Math.cos(an)*len*.24,y-Math.sin(an)*len*.24,q,q*.92,0,'rgba(255,184,40,.85)','#7a4408'); oval(ctx,x-Math.cos(an)*len*.24-q*.3,y-Math.sin(an)*len*.24-q*.3,q*.28,q*.2,0,'rgba(255,245,200,.9)'); }
     if (a.gast){ ctx.strokeStyle = 'rgba(255,216,74,.85)'; ctx.lineWidth = Math.max(1.5,ts*.035); ctx.beginPath(); ctx.arc(x,y,len*.6,0,6.283); ctx.stroke(); }
-    const hx = x+Math.cos(an)*len*.52, hy = y+Math.sin(an)*len*.52, ld = a.carry ? 'food' : a.load; if (ld === 'food') klumpen([[a.carry && a.ck || a.job && a.job.k === 'beute' && 'carcass' || mixArt(R,a.no),hx,hy,a.no]],ts*.14); else if (ld && SORTE[ld]) sorte(ld,hx,hy,ts*(ld === 'egg' ? .11 : ld === 'chit' ? .17 : .13));
+    const hx = x+Math.cos(an)*len*.52, hy = y+Math.sin(an)*len*.52, ld = a.carry ? 'food' : a.load; if (ld === 'food' && !(w && a.bp)) klumpen([[a.carry && a.ck || a.job && a.job.k === 'beute' && 'carcass' || mixArt(R,a.no),hx,hy,a.no]],ts*.14); else if (ld && ld !== 'food' && SORTE[ld]) sorte(ld,hx,hy,ts*(ld === 'egg' ? .11 : ld === 'chit' ? .17 : .13));
     if (a.hitT && g.t-a.hitT < .3) bissFx(hx,hy,an,(g.t-a.hitT)/.3,ts*.62,NATUR[a.sp].fx.acid);
     if (a.hp < a.maxHp) bar(x,y-len*.4-4,ts*.7,a.hp/a.maxHp,'#8fd16a');
   }
