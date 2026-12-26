@@ -50,4 +50,12 @@ for (const [w,h] of [[844,390],[568,320]]){
   }
   ok(!F.length,n+'keine JS-Fehler '+F.join(' | '));
 }
+// Safari lädt erst nach play(): Vorladen abschalten. Dazu direkter Sprung in Teil 2 wie im Testmenü
+gibt = true;
+for (const faul of [0,1]){
+  const p = await neu(844,390), n = (faul ? 'Laden erst beim Abspielen' : 'Direkter Sprung')+': '; if (faul) await p.addInitScript(() => { Object.defineProperty(HTMLMediaElement.prototype,'preload',{set(){ this.setAttribute('preload','none'); }}); });
+  await p.goto(B.replace('?film','#ohnefilm')); await p.waitForTimeout(2500); await p.evaluate(() => { FILM.start({ab:'teil2'}); FILM.zeit(32); });
+  await p.waitForFunction(() => FILM.an() && FILM.video() && FILM.an().t > 32,null,{timeout:12000}).catch(() => {});
+  ok(await p.evaluate(() => !!FILM.video() && FILM.an().t > 32 && FILM.an().t < 40),n+'Video läuft ab der gewünschten Stelle');
+}
 await b.close(); srv.close(); process.exit(fehl ? 1 : 0);
