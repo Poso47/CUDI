@@ -13,7 +13,7 @@ const QPIC = {};
 const queenPic = (k,st = 5,e = qeVon(k)) => QPIC[k+st+e] || (QPIC[k+st+e] = koenBild(k,st,360,e).toDataURL());
 let cardArt = 'ameise', queenSel = null, queenSt = 5;
 const kcard = (k,extra='') => `<button class="kc r${NATUR[k].r}${isZ(k) ? ' zahm' : ''}${famGold(k) ? ' fgold' : ''}" ${extra} data-id="${k}" style="--rc:${RAR[NATUR[k].r].c}">${tierL(k)}<b>${spName(k)}</b><small>${taskTxt(k)}</small><i class="rs">${RAR[NATUR[k].r].s}</i>${grZ(k)}</button>`;
-const foes = L => [...new Set([...(L.waves || []).map(w => w.k), ...(L.nests || []), ...(L.herd ? ['ladybug'] : [])])].map(k => INSECTS[k].pl).concat(L.pits ? ['Ameisenlöwen'] : [], L.lion ? ['der Riesen-Ameisenlöwe'] : [], L.beetles ? ['Laufkäfer'] : [], L.kings ? L.kings.map(k => k.n) : L.king ? [L.king.n] : L.boss ? ['die Wolfsspinne'] : []);
+const foes = L => [...new Set([...(L.waves || []).map(w => w.k), ...(L.nests || []), ...(L.herd ? ['ladybug'] : []), ...(L.neu ? [L.neu] : [])])].map(k => INSECTS[k].pl).concat(L.pits ? ['Ameisenlöwen'] : [], L.lion ? ['der Riesen-Ameisenlöwe'] : [], L.beetles && L.neu !== 'lauf' ? ['Laufkäfer'] : [], L.kings ? L.kings.map(k => k.n) : L.king ? [L.king.n] : L.boss ? ['die Wolfsspinne'] : []);
 function renderStory(){
   if (settings.story > cards.won || settings.story >= STORY.length) settings.story = Math.min(cards.won, STORY.length-1);
   const i = settings.story, L = STORY[i], fix = L.deck, kn = kapNow(), K = KAP[kn], n = K.bis-K.von+1, max = rvn();

@@ -14,7 +14,7 @@ function tpKuppel(){   // Licht und Schatten einer gewölbten Chitinschale, wird
 
 const ZTINT = {5:'#f6f4ff',10:'#5ad0ff',11:'#8aff2a',12:'#2a1216',13:'#3a2a90',14:'#5ab0a0',15:'#ffd860'};
 function tierTeile(sp,st){   // Teile einer Art, einmal gemalt. Zucht, Mutation und Kreuzung verändern dieselben Teile
-  const L = biom(); if (!isG(sp)) return L.F5.teile(sp,st-1);
+  const L = biom(); if (isFT(sp)) return FNZ.kit(sp.slice(1),st); if (!isG(sp)) return L.F5.teile(sp,st-1);
   const g = SPECIES[sp].zu; return tierZucht(L,g,st); }
 function tierZucht(L,g,st){
   const t = {...(g.b ? L.CH.C1.teile(() => L.CH.chim(zuOpt(L,g,st))) : L.F5.teile(g.a,st-1))}, alle = f => { for (const k of ['unter','wings','arme','koerper','kiefer','sicheln']) if (t[k]) t[k] = f(t[k]); };
@@ -47,6 +47,7 @@ function twBiss(x,K){   // herausgebissenes Stück: gezackte Bissspuren, dahinte
 const twOhne = akt => akt.split('#')[0];
 function twStumpf(x,a,b,w,col){ x.fillStyle = '#1a0a08'; x.beginPath(); x.arc(a,b,w,0,6.283); x.fill(); x.fillStyle = WCOL[1]; x.beginPath(); x.arc(a,b,w*.72,0,6.283); x.fill(); x.fillStyle = WCOL[2]; x.beginPath(); x.arc(a,b,w*.36,0,6.283); x.fill(); }
 function twMal(x,t,akt0,i){   // ein Bild einer Bewegung, Mitte = Bildmitte, Einheit = Zeichnung
+  if (t.mal) return t.mal(x,akt0.split('#')[0],i/RIG[akt0.split('#')[0]].length);   // Raupe: eigener Körper ohne Beine
   const [akt,vz] = akt0.split('#'), wund = parseInt(vz) || 0, ab = BEINAB.slice(0,[0,1,3,4][wund]);
   const A = RIG[akt], z = A[i%A.length], ph = i/A.length, W = v => v/100, ox = t.ox, U = t.U, sk = t.sk, dreh = z[3]/100, bauch = dreh < 0, ameise = t.legs === 'ameise', dick = ameise ? t.dick : t.legs === 'dick' ? 1.12 : .8, HO = 8;
   x.translate(ox-U/2,0); x.scale(sk,sk);
@@ -77,7 +78,7 @@ function twMal(x,t,akt0,i){   // ein Bild einer Bewegung, Mitte = Bildmitte, Ein
 const twTeile = {};
 function twT(sp,st){ const k = sp+'.'+st; let t = twTeile[k]; delete twTeile[k]; if (!t){ const n = Object.keys(twTeile); if (n.length > 9) delete twTeile[n[0]]; try { t = tierTeile(sp,st); } catch(e){ t = {aus:1}; DBG.errors.push({t:0,msg:'Tier '+k+': '+e.message}); } } twTeile[k] = t; return t.aus ? null : t; }   // die zehn zuletzt gebrauchten Baukästen
 function twRahmen(x,t,F,r = [0,0]){ const s = F/(t.U*TW.vor)*(t.gr || 1); x.setTransform(s,0,0,s,F/2-Math.round(F*r[0]),F/2-Math.round(F*r[1])); x.imageSmoothingQuality = 'high'; }
-const twAn = sp => !!(IMG.teile && biom() && SPECIES[sp] && (isG(sp) || LIB.F5.ANT[sp] || LIB.F5.TIER[sp]));
+const twAn = sp => !!(IMG.teile && biom() && (isFT(sp) || SPECIES[sp] && (isG(sp) || LIB.F5.ANT[sp] || LIB.F5.TIER[sp])));
 function twSatz(sp,st,akt,gr = 1){ const k = sp+'.'+st+'.'+akt+(gr > 1 ? '.g' : ''); let s = TW.set[k]; if (!s){ s = TW.set[k] = {k,sp,st,akt,gr,n:RIG[twOhne(akt)].length,b:[],fertig:0,t:0}; TW.jobs.push(s); } s.t = performance.now(); return s; }   // b = ein kleines Bild je Schritt (ein großer Streifen wäre beim Zeichnen viel teurer), gr 2 = doppelt so scharf, nur für Bosse
 function twRand(t,akt,n){   // wie viel vom Rahmen braucht diese Bewegung? Klein vorgezeichnet und nachgemessen, spart zwei Drittel Speicher
   const N = 72; if (!TW.mess){ const c = document.createElement('canvas'); c.width = c.height = N; TW.mess = c.getContext('2d',{willReadFrequently:true}); } const x = TW.mess; x.setTransform(1,0,0,1,0,0); x.globalAlpha = 1; x.clearRect(0,0,N,N);
@@ -109,8 +110,9 @@ const STREIF = {ladybug:'marien', spider:'wolf'};
 const STRB = {};
 function streifBild(n,i){ const k = n+i; if (STRB[k]) return STRB[k]; const im = IMG[n], F = im.height, K = Math.min(F,TW.F < 200 ? 280 : F), [c,x] = mkCv(K,K); x.imageSmoothingQuality = 'high'; x.drawImage(im,i*F,0,F,F,0,0,K,K); return STRB[k] = c; }
 function twStreif(n,akt,ph,x,y,an,w,X = ctx){ akt = twOhne(akt); const q = IMG[n+'_'+akt] ? n+'_'+akt : n+'_lauf', im = IMG[q]; if (!im) return false; const z = im.width/im.height|0, i = akt === 'biss' || akt === 'tot' ? Math.min(z-1,Math.max(0,ph)*z|0) : (((ph%1)+1)%1*z)|0; X.save(); X.translate(x,y); X.rotate(an); X.drawImage(streifBild(q,i),-w/2,-w/2,w,w); X.restore(); return true; }
+const FNTIER_K = ['toten','mist','grille','zikade','raupe','libelle','raub'];   // gibt es nur als Feinde, Zeichnung in 05m-feindnestbild.js
 // Gegner: dieselben Tiere wie die zähmbaren, die Panzerstufe ist die sichtbare Stufe
-const FEINDTIER = {firebug:'z0', termite:'t0', roach:'s0', earwig:'o0', locust:'h0', wasp:'w0', bombard:'b0', mantis:'m0', ironclad:'k4', stag:'g2'};
+const FEINDTIER = {firebug:'z0', termite:'t0', roach:'s0', earwig:'o0', locust:'h0', wasp:'w0', bombard:'b0', mantis:'m0', ironclad:'k4', stag:'g2', lauf:'k1', ...Object.fromEntries(FNTIER_K.map(k => [k,'_'+k]))};
 const feindSt = T => Math.max(1,Math.min(5,(T|0)+1));
 function twFeind(k,T,akt,ph,x,y,an,len,X = ctx){ if (STREIF[k]) return twStreif(STREIF[k],akt,ph,x,y,an,len*(k === 'spider' ? 1.5 : 2),X); const sp = FEINDTIER[k]; return !!sp && twAn(sp) && twZeig(sp,feindSt(T),akt,ph,x,y,an,len*1.5,X); }   // len = Körperlänge
 function feindBild(k,T,px = 220){ if (STREIF[k]){ const im = IMG[STREIF[k]+'_lauf']; if (!im) return null; const [c,x] = mkCv(px,px), F = im.height; x.drawImage(im,F*.16,F*.16,F*.68,F*.68,0,0,px,px); return c; } const sp = FEINDTIER[k]; return sp && twAn(sp) ? tierBild(sp,feindSt(T),px) : null; }

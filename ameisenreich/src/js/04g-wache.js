@@ -11,7 +11,7 @@ const wAb = (a,o) => Math.hypot(a.x-o.x,a.y-o.y), wReich = o => o.tr ? 12 : INSE
 function wFeinde(c){   // Angreifer nahe am Nest, einmal je Schritt
   const g = G; if (c.wf && c.wf.s === g.steps) return c.wf.l;
   const l = [], d = o => Math.hypot(o.x-c.x,o.y-c.y);
-  for (const b of g.bugs) if (b.hp > 0 && !b.z && d(b) < (b.raid > 0 || b.wave ? WA.auge : WA.nah)) l.push(b);
+  for (const b of g.bugs) if (b.hp > 0 && !b.z && !faZu(b) && d(b) < (b.raid > 0 || b.wave ? WA.auge : WA.nah)) l.push(b);
   for (const s of g.spiders) if (s.kind !== 'pit' && s.hp > 0 && !s.gone && d(s) < (s.boss ? WA.auge : WA.nah)) l.push(s);
   for (const u of c.rev.tr || []) if (u.hp > 0 && !u.gone) l.push(u);
   c.wf = {s:g.steps, l}; return l;
