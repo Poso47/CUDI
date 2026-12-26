@@ -381,7 +381,7 @@ Auftrag: Der Nutzer springt beim Testen gezielt an jede Stelle, ohne alles durch
 - [x] Dieselbe Regel für den Kampf in Film 2 (`filmrettung.py`), Vorschau mit 461 Bildern gerechnet und gezeigt (26.12.), Ja offen. Danach behoben (`gelenk.py`): Der Umhang folgt dem Hinterleib und klappt nicht mehr um, gilt ab der Endfassung
 
 ## 26.12.: Ergänzung des Nutzers
-- [ ] Film, Abschnitte vor dem Kampf: genauso detailliert in 3D wie der Kampf
+- [x] Film, Abschnitte vor dem Kampf: genauso detailliert in 3D wie der Kampf (Film 1 komplett gerechnet, 71 s, `assets/video/film1.mp4`, gezeigt 26.12., Ja offen)
 - [ ] Ameisen: alles mit ✔ fertig bauen und ins Spiel bringen
 - [x] Gegner-Nester: Familie, Größe, Trupp, Takt und Verhalten je Level und Volksstärke verschieden, immer schwerer (gebaut)
 - [ ] 20 Feinde mit eigenem Nest und eigener Angriffsart, zuerst Skizze
