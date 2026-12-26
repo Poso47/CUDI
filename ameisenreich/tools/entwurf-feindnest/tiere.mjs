@@ -1,0 +1,7 @@
+// node tiere.mjs <Ausgabe.jpg> : neue Tiere und Nester einzeln groß, nur zur Prüfung
+import {createRequire} from 'module'; import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url'; const {chromium}=createRequire(import.meta.url)('playwright'),D=path.dirname(fileURLToPath(import.meta.url));
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:844,height:390}}); p.on('pageerror',e=>console.log('FEHLER',(e.stack||'').slice(0,400))); await p.goto('file://'+path.join(D,'../../index.html')+'#ohnefilm'); await p.waitForTimeout(1200); for(const f of['nester.js','zwanzig.js'])await p.addScriptTag({path:D+'/'+f});
+const u=await p.evaluate(()=>{biom();const c=document.createElement('canvas');c.width=1500;c.height=1240;const x=c.getContext('2d');x.fillStyle='#8a9a4a';x.fillRect(0,0,1500,1240);const er=[];
+['toten','mist','grille','zikade','raupe','libelle','raub'].forEach((k,i)=>{try{x.drawImage(neuTier(k),(i%5)*300,(i/5|0)*300,300,300);}catch(e){er.push(k+e.stack.slice(0,300));}});
+['lauf','marien','loewe','toten','mist','grille','zikade','raupe','libelle','raub'].forEach((k,i)=>{try{x.drawImage(FN[k](),(i%5)*300,600+(i/5|0)*310,300,300);}catch(e){er.push(k+e.stack.slice(0,300));}});window.er=er;return [c.toDataURL('image/jpeg',.9),er];});
+console.log(u[1].join('\n'));fs.writeFileSync(process.argv[2],Buffer.from(u[0].split(',')[1],'base64')); await b.close();
