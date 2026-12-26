@@ -434,4 +434,4 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 - [x] Infofenster je Paket: Beschreibung, Wahrscheinlichkeiten, alle ziehbaren Karten
 - [ ] Später, wenn das Spiel sitzt: Rüstungen und Nest-Designs für Sonnenjuwelen (erst Skizzen)
 - [ ] Pakete mit Sonnenjuwelen gegen echtes Geld (Preise fragen)
-
+- [x] Fassung 44: alle 60 Testgruppen grün, Spiel aktualisiert (26.12.)

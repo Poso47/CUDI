@@ -425,13 +425,45 @@ EIN=[
  (T_F2,T_ZU,[(0,BC[2]['P']+V((-1.2,-3.0,.32)),BC[2]['P']+V((.32,-.20,.02)),36),(3.6,BC[2]['P']+V((-.55,-3.0,.26)),BC[2]['P']+V((.24,-.25,.02)),40)],[(0,-.05),(3.6,.03)]),
  (T_ZU,TEND,[(0,O3+V((1.3,-3.6,.40)),O3+V((.15,.1,.55)),32),(2.2,O3+V((1.0,-3.1,.32)),O3+V((.35,0,.60)),33),(4.6,O3+V((.95,-2.7,.36)),O3+V((.50,0,.66)),36)],[(0,.05),(4.6,0)])]
 ENDE=EIN[-1][1]
-DEHN=[(0,8.3,1),(8.3,11.6,1.75),(11.6,29.5,1),(29.5,31.4,6.5),(31.4,ENDE,1)]; FILM=sum((b_-a_)*k_ for a_,b_,k_ in DEHN)
+# Flug in den Kokon: erst im Bogen tief um ihn herum und immer schneller, dann durch einen Tunnel aus Seide, dicht vor ihr Gesicht und zurück in die Totale
+FL_A,FL_B=3.2,2.89   # Sekunden im Film: außen, innen. Zusammen 90 Bilder länger als die alte Fahrt, danach bleibt alles gleich
+def fluss(L,x):   # weiche Kurve durch alle Punkte, ohne an ihnen stehen zu bleiben
+    if x<=L[0][0]: return np.array(L[0][1:],float)
+    if x>=L[-1][0]: return np.array(L[-1][1:],float)
+    k=next(i for i in range(len(L)-1) if x<=L[i+1][0]); P=lambda i:np.array(L[i][1:],float); T=lambda i:L[i][0]
+    def m(i): return np.zeros(len(L[0])-1) if i in(0,len(L)-1) else (P(i+1)-P(i-1))/(T(i+1)-T(i-1))
+    h=T(k+1)-T(k); q=(x-T(k))/h; m0=(P(1)-P(0))/(T(1)-T(0)) if k==0 else m(k); m1=m(k+1)
+    return (2*q**3-3*q*q+1)*P(k)+(q**3-2*q*q+q)*h*m0+(3*q*q-2*q**3)*P(k+1)+(q**3-q*q)*h*m1
+# Zeit, Winkel (0 = von vorn), Abstand, Höhe, Blick x, Blick z, Brennweite, Neigung
+FLA=[(0,66,4.4,1.55,.0,.10,30,.10),(.9,36,3.5,.80,.0,.08,28,.02),(1.7,2,2.6,.02,.0,.10,25,-.10),(2.3,-20,2.1,-.16,.06,.10,23,-.20),(2.75,-20,1.65,.02,.08,.06,21,-.10),(3.0,-9,1.05,.05,.08,.03,18,.10),(3.2,0,.56,.02,.06,.0,15,.32)]
+# Zeit, Ort x y z, Blick x y z, Brennweite, Neigung
+FLB=[(0,.0,-8.6,.30,.05,-6.0,.32,15,.32),(.45,.12,-6.4,.40,.25,-4.0,.26,15,.58),(.85,.55,-4.2,.32,.85,-1.6,.22,17,.34),(1.15,1.20,-2.35,.24,.92,-.4,.20,20,.10),(1.60,1.42,-1.22,.24,.80,-.24,.20,23,-.05),(2.0,1.02,-1.40,.32,.58,-.10,.26,22,-.06),(2.45,.26,-1.94,.46,.14,.0,.40,21,-.01),(2.89,.0,-2.12,.50,.0,.0,.42,20.5,0)]
+def flug(t):
+    if t<T_IN:
+        a,r_,h,bx,bz,br,ro=fluss(FLA,(t-29.5)/(T_IN-29.5)*FL_A); a=math.radians(a); p=KM+V((bx+S(a)*r_,-C(a)*r_,h)); z=KM+V((bx,0,bz))
+    else: q=fluss(FLB,(t-T_IN)/(T_ENT-T_IN)*FL_B); p=KM+V(q[:3]); z=KM+V(q[3:6]); br,ro=q[6:]
+    return p,(z-p).to_track_quat('-Z','Y')@Quaternion((0,0,1),float(ro)),float(br),(z-p).length
+TUN=[]; _z=__import__('random').Random(77); TM=lambda y:fluss([(k_[2],k_[1],k_[3]) for k_ in FLB[:4]],y); TW=lambda y:.80+.42*sanft(-3.6,-2.1,y)   # Mitte und Weite des Tunnels
+_n=Netz(_g); _x={}
+for a in range(61):   # Wand aus Seide: vorn dunkel, zur Kammer hin hell
+    for b in range(49):
+        q=b/48*TAU; y=-9.2+7.05*a/60; m_=TM(y); w_=TW(y)*(1+.10*noise.noise(V((C(q)*2,S(q)*2,y*1.3)))); h=max(0,min(1,.06+.62*sanft(-8.8,-2.6,y)+.55*noise.noise(V((C(q)*4,S(q)*4,y*.9))))); _x[a,b]=_pt(_n,KM+V((m_[0]+C(q)*w_*1.12,y,m_[1]+S(q)*w_*.82)),mi(hx('#3a1608'),hx('#e79c40'),h))
+_n.f+=[(_x[a,b],_x[a,b+1],_x[a+1,b+1],_x[a+1,b]) for a in range(60) for b in range(48)]; TUN.append(_fe(_n,'tunnelwand'))
+_n=Netz(sm)
+for i in range(1500):   # Fäden rundum, die sich leicht drehen und sich nach vorn öffnen
+    q0=_z.uniform(0,TAU); L_=_z.uniform(.6,2.2); y0=_z.uniform(-9.2,-2.05-L_); dr=_z.uniform(-1.1,1.1); f0=_z.choice((.97,.94,.90,.82,.66)) if i%7 else _z.uniform(.36,.6); dk=(.0035+.009*_z.random()**2.4)*(1 if f0>.62 else .7); P_=[]
+    for j_ in range(15):
+        u=j_/14; y=y0+L_*u; q=q0+dr*u; m_=TM(y); r_=TW(y)*(f0+.02*S(i*1.7+u*4)); P_.append(KM+V((m_[0]+C(q)*r_*1.12,y,m_[1]+S(q)*r_*.82)))
+    _ro(_n,P_,lambda t_,d_=dk:d_*(.3+.7*S(min(1,t_*.96+.02)*math.pi)**.4),mi(hx('#ffeccb'),hx('#d9954f'),_z.random()),5)
+TUN.append(_fe(_n,'seidentunnel')); [setattr(b,q_,False) for b in TUN for q_ in('visible_shadow','visible_diffuse','visible_glossy')]
+DEHN=[(0,8.3,1),(8.3,11.6,1.75),(11.6,29.5,1),(29.5,T_IN,FL_A/(T_IN-29.5)),(T_IN,T_ENT,FL_B/(T_ENT-T_IN)),(T_ENT,31.4,6.5),(31.4,ENDE,1)]; FILM=sum((b_-a_)*k_ for a_,b_,k_ in DEHN)
 def tz(f):   # Filmzeit -> Szenenzeit
     for a_,b_,k_ in DEHN:
         if f<(b_-a_)*k_-1e-9: return a_+f/k_
         f-=(b_-a_)*k_
     return ENDE-1e-4
 def kamera(t):
+    if 29.5<=t<T_ENT: return flug(t)
     e=next((e for e in EIN if t<e[1]),EIN[-1]); s=t-e[0]; K_=e[2]; w=sum(a*math.exp(-(t-z)*7) for z,a in((3.55,.10),(32.6,.03),(33.2,.04)) if t>=z); p=bahn([(a[0],a[1]) for a in K_],s)+V((.012*S(t*2.1)+w*S(t*61),0,.012*S(t*2.7)+w*S(t*73))); z=bahn([(a[0],a[2]) for a in K_],s); return p,(z-p).to_track_quat('-Z','Y')@Quaternion((0,0,1),bahn(e[3],s)),bahn([(a[0],a[3]) for a in K_],s),(z-p).length
 c=bpy.data.cameras.new('k'); KAM=bpy.data.objects.new('k',c); sc.collection.objects.link(KAM); sc.camera=KAM; KAM.rotation_mode='QUATERNION'; c.clip_end=80; c.dof.use_dof=True; c.dof.aperture_fstop=1.4
 # ---------- Licht
@@ -442,6 +474,7 @@ def leuchte(art,p,ziel,e,cc,g):
     if ziel is not None: q.rotation_euler=(V(ziel)-V(p)).to_track_quat('-Z','Y').to_euler()
     return q
 leuchte('AREA',(-5,-5.5,3.9),(-1.4,0,.6),230,'#ffd2a0',2.4); leuchte('AREA',(3.6,2.0,3.6),(-1,0,.6),230,'#7a9cff',1.6); leuchte('AREA',(-6.0,1.9,3.3),(-2,0,.6),120,'#ff9a5a',1.2); GLL=leuchte('POINT',(0,-.9,.8),None,60,'#ff7a2a',.4); LAL=leuchte('POINT',(0,0,1),None,0,'#ffca7a',.25); KOL=leuchte('POINT',(KOK.x,KOK.y,.9),None,0,'#ffb04a',.2); FRL=leuchte('POINT',(0,0,2),None,0,'#ffd8b0',.35)
+TUN.append(leuchte('POINT',KM+V((.5,-3.4,.7)),KM,1,'#ffc27a',.25))
 INL=[leuchte('AREA',KM+V((-.7,-2.0,1.35)),KM+V((.1,0,0)),46,'#ffe6c0',.8),leuchte('AREA',KM+V((1.9,.9,1.3)),KM,20,'#ffa860',1.2),leuchte('AREA',KM+V((-1.7,1.1,1.0)),KM,18,'#ffc880',1.2),leuchte('AREA',KM+V((.2,-4.4,1.4)),KM+V((0,-2.4,.4)),90,'#ffd090',1.6)]
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(*hx('#5a4036'),1); w.node_tree.nodes['Background'].inputs[1].default_value=.28
 _n=w.node_tree.nodes; _l=w.node_tree.links; _p=_n.new('ShaderNodeLightPath'); _b=_n.new('ShaderNodeBackground'); _b.inputs[0].default_value=(*hx('#1c0f08'),1); _b.inputs[1].default_value=1; _m=_n.new('ShaderNodeMixShader'); _l.new(_p.outputs['Is Camera Ray'],_m.inputs[0]); _l.new(_n['Background'].outputs[0],_m.inputs[1]); _l.new(_b.outputs[0],_m.inputs[2]); _l.new(_m.outputs[0],_n['World Output'].inputs[0])   # Lücken der Höhle sind dunkel statt grau
@@ -520,10 +553,14 @@ for i in LISTE:
     for b in JOB: b.hide_render=t<33.3
     [setattr(JK['kn'][k_],'scale',(jszene(t)['k'],)*3) for k_ in KOPFT]; JM.scale=(jszene(t)['g'],)*3; JM.location=jszene(t)['o']+V((0,0,bahn([(0,.22),(33.85,.22),(34.35,0),(60,0)],t)))
     teil_setzen(t); _,_,br,ab_=kamera(t); c.lens=br; c.dof.focus_distance=ab_; c.dof.aperture_fstop=.55 if T_IN<=t<31.4 else 1.4
-    innen=T_IN<=t<31.4; bleibt={b.name for b in INN+INL+PUP+[LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]}
+    innen=T_IN<=t<31.4; bleibt={b.name for b in INN+INL+TUN+PUP+[LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]}
     if innen:
         for o_ in sc.objects:
             if o_.name not in bleibt and o_.type in('MESH','LIGHT','CURVE') and not o_.hide_render: o_.hide_render=True; o_['war']=1
     for b in INN+INL: b.hide_render=not innen
     if innen and t>=T_ENT: LB.hide_render=True
+    im_flug=29.5<=t<T_ENT; fz=(t-T_IN)/(T_ENT-T_IN)*FL_B if im_flug else 9
+    for b in TUN: b.hide_render=not(0<=fz<1.6)
+    TUN[2].location=kamera(t)[0]+V((.0,.75,.30)); TUN[2].data.energy=15*(1-sanft(.8,1.4,fz)) if 0<=fz<1.6 else 0
+    if im_flug: c.dof.aperture_fstop=4.5 if fz<0 else 3.2
     r.filepath=ziel; bpy.ops.render.render(write_still=True); print('BILD',i,round(t,2),round(time.time()-t1,1),flush=True)
