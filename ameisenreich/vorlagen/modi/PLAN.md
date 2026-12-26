@@ -95,3 +95,5 @@ Beide spielen auf **einer gemeinsamen Wiese**. Das ist technisch neu: Im Duell u
 Start wie ein Duell, aber schnell: 3 min Nest aufbauen · 3 min angreifen · ab Minute 6 Hochwasser: Larven aus dem Nest retten und zugleich oben um den sicheren Platz kämpfen. Sieg auch vorher möglich, wenn der Gegner besiegt ist.
 
 **Wasser (26.12.):** Zellen-Wasser in `tools/entwurf-modi/fluss.js`: fallen, sonst in der Reihe ausgleichen, überlaufen. Probe `hochwasser_fluss.mp4`: gleicher Regen, zwei verschieden gebaute Nester. Fester Rechenschritt ohne Zufall. Bild 3 in `hochwasser.jpg` (überall gleich hoch) ist damit überholt.
+
+**Belagerung, Ergänzung ✔ (Nutzer 26.12.):** Karten mehr dekorieren (Natur in der Erde, Wege frei). Vor der Suche eigene Karten oder Zufallskarten wählen.
