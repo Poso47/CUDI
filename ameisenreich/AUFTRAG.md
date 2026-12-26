@@ -395,3 +395,4 @@ Auftrag: Jede Tätigkeit ist zu sehen, auch der Umzug der Königin. Angriffe kom
 - [x] Zusammengeführt mit „Ruckeln“, Fassung 37 (26.12.). 34 von 39 Tests im ersten Lauf grün, die fünf übrigen behoben und einzeln wiederholt. Echter Fehler dabei: Feld `z` am Eindringling war schon das Kennzeichen wilder Tiere, heißt jetzt `fz`
 - [x] Vier übrige Spielmodi skizziert (`tools/entwurf-modi/`), Ja abwarten
 - [ ] Vier Spielmodi bauen (nach dem Ja)
+- [x] Fassung 38 (26.12.): neue Teamwahl im Standbild, 39 von 39 Tests grün, Spiel aktualisiert, Version `1798261887-d1d7`
