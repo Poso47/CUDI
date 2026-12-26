@@ -403,8 +403,8 @@ Auftrag: Jede Tätigkeit ist zu sehen, auch der Umzug der Königin. Angriffe kom
 Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon wird wirklich gesponnen, Musik geht von friedlich zu düster, Figuren reden in Sprechblasen, nichts wirkt nach KI.
 - [ ] Larve: Biss, Stück reißt ab, kauen, schlucken, Loch wächst genau dort
 - [ ] Kokon: Larve spinnt selbst, Faden kommt aus dem Mund, Schicht um Schicht
-- [ ] Musik friedlich zu düster, passend zu den Schnitten
-- [ ] Sprechblasen in Film 1 und 2, folgen den Köpfen
+- [x] Musik friedlich zu düster, passend zu den Schnitten
+- [x] Sprechblasen in Film 1 und 2, folgen den Köpfen
 - [ ] Durchgang „Nicht nach KI“ durch alle Szenen
-- [ ] Urei und Kronenjagd bauen ✔
+- [x] Urei und Kronenjagd bauen ✔
 - [ ] Eroberung und Lange Nacht ausbauen, neue Skizze

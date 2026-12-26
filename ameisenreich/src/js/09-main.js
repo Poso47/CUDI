@@ -13,7 +13,7 @@ function frame(t){
     }
     const t1 = performance.now();
     frameN++; const zu = menuZu(); twTick(zu ? 9 : 4); feldBilder(t); lebTick(t);
-    if (zu){} else if (G && view === 'under') renderUnder(); else render();
+    if (zu){} else if (G && view === 'under') renderUnder(); else if (view === 'mitte' && G && G.mi) mitteMal(); else render();
     DBG.renMs = DBG.renMs*.9 + (performance.now()-t1)*.1;
     if (G && !zu && view === 'surface' && frameN % 8 === 0) renderMini();
     if (frameN % 10 === 0) updateHud();

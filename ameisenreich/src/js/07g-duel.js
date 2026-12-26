@@ -5,13 +5,13 @@
 // Vor dem Start für viele Spieler: eigenen Dienst eintragen. Die Adressen hier sind öffentliche Testdienste ohne Garantie.
 const NETZ = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], NETZ_T = 'k7q2vx/4/';
 const TUNE_D = {gap:.3, dmg:1.3, hp:1.2};   // gleich starker Angriff: abgewehrt, kostet aber rund ein Drittel der Verteidigung
-const DUEL_V = 9, DUEL_MARSCH = 20, DUEL_ENG = 900;
+const DUEL_V = 10, DUEL_MARSCH = 20, DUEL_ENG = 900;
 const DUEL_L = {n:'Duell', ants:{lasius:2,flavus:2}, aphids:1, biome:'meadow', goals:[{k:'duel',v:1}], waves:[{t:260,k:'earwig',n:3,T:0},{t:480,k:'locust',n:8,T:0}], story:''};
 for (const sp in NATUR) INV_X['a_'+sp] = {n:SPECIES[sp].n, pl:SPECIES[sp].n, sp, spd:NATUR[sp].spd, dmg:Math.max(1,NATUR[sp].dmg), arm:0, beh:'ant', food:4, chit:.5};
 const DU = {n:5, mo:0, net:null, phase:'start', me:null, peer:null, seen:0, t0:0, play:false, room:undefined, code:'', err:'', inc:[], att:{}, last:0, spy:null, pick:{}, lost:false, welt:false, auto:0};
 const duelOn = () => !!(G && G.opts && G.opts.mode === 'duel' && !G.over);
 // Größe des Duells: 5 oder 10 Karten. 10 erst mit 10 Plätzen, getrennte Suche, beim Freund gilt die Größe seines Raums
-const duel10 = () => rvn() >= 10, duelWahl = () => settings.duelN === 10 && duel10() ? 10 : 5, duelMo = () => settings.duelMo && raubFrei() ? 1 : 0;
+const duel10 = () => rvn() >= 10, duelWahl = () => settings.duelN === 10 && duel10() ? 10 : 5, duelMo = () => { const i = settings.duelMo|0; return i > 0 && i < MODI.length && modusFrei(i) ? i : 0; };
 function duelDeck(){   // eigenes Deck je Größe. Solange keins gewählt ist: Vorschlag aus dem Level-Deck, immer mit Sammlerin und Gräberin
   const E = cards.duel[DU.n]; if (E) return E.filter(k => cards.c[k]).slice(0,DU.n);
   const d = cards.deck.slice(0,rvn()), kann = t => d.find(k => NATUR[k].auf.includes(t)), P = new Set([kann('sammeln'),kann('graben')].filter(Boolean)); for (const k of d) if (P.size < DU.n) P.add(k); return d.filter(k => P.has(k)); }
@@ -29,7 +29,7 @@ function cleanPeer(s){   // Fremde Daten: nur erwartete Felder und Grenzen durch
   if (!s || typeof s !== 'object') return null; const arr = x => Array.isArray(x) ? x.slice(-6) : [];
   if (Array.isArray(s.zu)) for (const g0 of s.zu.slice(0,10)){ const g = zuPruef(g0); if (g && !Object.hasOwn(NATUR,zuId(g)) && zuFremd < 300){ zuFremd++; zuMeld(g); } }
   const n = s.n === 10 ? 10 : 5, L = Array.isArray(s.lv) ? s.lv : [], D = (Array.isArray(s.deck) ? s.deck.slice(0,n) : []).map((k,i) => [k, num(L[i],1,5)|0]).filter(([k],i,l) => typeof k === 'string' && Object.hasOwn(NATUR,k) && l.findIndex(q => q[0] === k) === i).filter(([k],i,l) => !zuBes(k) || l.slice(0,i).filter(q => zuBes(q[0])).length < ZU.deck[n]);
-  return {v:num(s.v,0,99), n, mo:s.mo ? 1 : 0, spl:[...new Set((Array.isArray(s.spl) ? s.spl.slice(0,6) : []).map(i => num(i,0,5)|0))], fin:s.fin && typeof s.fin === 'object' ? {r:num(s.fin.r,0,999)|0, n:num(s.fin.n,0,6)|0} : null, name:cleanName(s.name), kq:Object.hasOwn(RQ,String(s.kq)) ? s.kq : 'fertile', qe:qeSauber(s.qe), qs:num(s.qs,1,5)|0, host:s.host ? 1 : 0, seed:num(s.seed,0,1e9)|0, r:num(s.r,1,999)|0, ready:s.ready ? 1 : 0, rang:num(s.rang,1,12)|0,
+  return {v:num(s.v,0,99), n, mo:num(s.mo,0,3)|0, mb:miBefehl(s.mb), mt:s.mo > 1 && s.host ? miSauber(s.mt) : null, spl:[...new Set((Array.isArray(s.spl) ? s.spl.slice(0,6) : []).map(i => num(i,0,5)|0))], fin:s.fin && typeof s.fin === 'object' ? {r:num(s.fin.r,0,999)|0, n:num(s.fin.n,0,6)|0} : null, name:cleanName(s.name), kq:Object.hasOwn(RQ,String(s.kq)) ? s.kq : 'fertile', qe:qeSauber(s.qe), qs:num(s.qs,1,5)|0, host:s.host ? 1 : 0, seed:num(s.seed,0,1e9)|0, r:num(s.r,1,999)|0, ready:s.ready ? 1 : 0, rang:num(s.rang,1,12)|0,
     deck:D.map(q => q[0]), lv:D.map(q => q[1]), hp:num(s.hp,0,100), pop:num(s.pop,0,999)|0, t:num(s.t,0,1e5),
     out:arr(s.out).map(o => ({id:num(o && o.id,0,1e5)|0, r:num(o && o.r,0,999)|0, w:num(o && o.w || DUEL_MARSCH,RAUB.flug,DUEL_MARSCH), l:(o && Array.isArray(o.l) ? o.l.slice(0,n) : []).map(e => Array.isArray(e) ? [String(e[0]), num(e[1],0,80)|0, num(e[2],.1,1), num(e[3],1,3)] : ['',0,1,1]).filter((e,i,l) => Object.hasOwn(NATUR,e[0]) && e[1] > 0 && duelCan(e[0]) && l.findIndex(q => q[0] === e[0]) === i)})),
     heim:(Array.isArray(s.heim) ? s.heim.slice(-30) : []).map(o => ({id:num(o && o.id,0,1e5)|0, r:num(o && o.r,0,999)|0, sp:String(o && o.sp || '').slice(0,40), h:num(o && o.h,.1,1), s:num(o && o.s,-1,5)|0})),
@@ -93,7 +93,7 @@ async function weltPair(other){
 }
 async function weltSuche(){
   DU.err = ''; DU.welt = true; DU.phase = 'welt'; W.id = rid(); W.seit = Date.now(); renderDuel();
-  try { const n = await kanal('duell-welt-'+DU.n+(DU.mo ? '-raub' : ''), weltMsg); if (DU.phase !== 'welt') return n.close(); W.net = n; weltSend(true); W.tick = setInterval(() => { if (!W.m) weltPick(); weltSend(true); }, 1500); renderDuel(); }
+  try { const n = await kanal('duell-welt-'+DU.n+MODI[DU.mo].k, weltMsg); if (DU.phase !== 'welt') return n.close(); W.net = n; weltSend(true); W.tick = setInterval(() => { if (!W.m) weltPick(); weltSend(true); }, 1500); renderDuel(); }
   catch(e){ duelClose('Gerade ist kein Online-Dienst erreichbar. Prüfe deine Internetverbindung.'); }
 }
 
@@ -104,8 +104,8 @@ function computerNet(){   // Deck so groß wie das Duell, ohne Verteidigerinnen 
   const kraft = (sp,n,g) => n*Math.sqrt(NATUR[sp].hp*Math.max(1,NATUR[sp].dmg))*g, own = () => army*kraft(F[0] || 'rufa',1,f), nest = {t:Array.from({length:NW*NH}, (_,i) => { const x = i%NW, y = (i/NW)|0; return x === NW>>1 && y < 11 || y === 6 && x > 7 && x < 20 || y > 9 && y < 12 && x > 11 && x < 15 ? 0 : 1; })};
   return {send(s){ if (s.r !== me.r && !DU.play){ Object.assign(me, {r:s.r, over:null, out:[], res:[], heim:[], fin:null, hp:100}); zNeu(); army = 0; next = 330; lt = last = nr = 0; hp = 100; eta.length = 0; }
     if (DU.play && G){ const t = G.t, d = Math.max(0,t-lt); lt = t; if (t > 200) army = Math.min(12+cards.rang*5, army+d*(.045+.008*cards.rang)); me.pop = Math.round(Math.min(70,4+t*.055)+army);
-      if (DU.mo){ pcRaub(me,s,z,t); army += z.zurueck; z.zurueck = 0; }
-      for (const o of s.out) if (o.r === s.r && o.id > last){ last = o.id; eta.push({o, at:t+(o.w || DUEL_MARSCH)}); }
+      if (DU.mo > 1){ pcMitte(me,s,z,t); army = 0; } else if (DU.mo){ pcRaub(me,s,z,t); army += z.zurueck; z.zurueck = 0; }
+      if (DU.mo < 2) for (const o of s.out) if (o.r === s.r && o.id > last){ last = o.id; eta.push({o, at:t+(o.w || DUEL_MARSCH)}); }
       for (const e of eta) if (!e.done && t >= e.at){ e.done = 1; const A = e.o.l.reduce((q,l) => q+kraft(l[0],l[1],l[2]*l[3]),0), D = own()*1.25, win = A > D, k = Math.round(Math.min(army, win ? army : army*.45*A/(D || 1))); army -= k; if (DU.mo) pcBeute(me,z,e.o,A,D); const dq = win && !DU.mo ? Math.min(hp,Math.round((A-D)/9)) : 0; hp -= dq; me.res = [...me.res,{id:e.o.id, r:me.r, k, d:dq, n:nestBits({nest}), q:[12,10]}].slice(-6); }
       if (!DU.mo && t > DUEL_ENG) hp -= d*.13; me.hp = Math.max(0,Math.round(hp)); if (hp <= 0) me.over = {r:me.r};
       if (t > next && army >= 5){ const n = Math.round(army*(.4+Math.random()*.25)); army -= n; next = t+90+Math.random()*50; me.out = [...me.out,{id:++nr, r:me.r, l:[[F[0] || 'rufa',n,1,f]]}].slice(-6); } }
@@ -150,25 +150,26 @@ async function duelAnswer(txt){ try { await DU.net.pc.setRemoteDescription(readS
 function duelSync(){
   const m = DU.me, p = DU.peer; if (!m || !p) return;
   if (!DU.play){
-    if (p.v === DUEL_V && p.n === m.n && p.mo === m.mo && (!m.mo || raubFrei()) && (m.n < 10 || duel10()) && m.ready && p.ready && m.r === p.r) duelStart(); return;
+    if (p.v === DUEL_V && p.n === m.n && p.mo === m.mo && modusFrei(m.mo) && (m.n < 10 || duel10()) && m.ready && p.ready && m.r === p.r) duelStart(); return;
   }
+  if (DU.mo > 1 && !m.host && p.mt && p.mt.r === m.r && p.mt.e) return;   // das Feld ist entschieden, miEnde zeigt den Schluss
   if (DU.mo && p.fin && p.fin.r === m.r && (m.fin || p.fin.n === 6)){ const n = m.fin ? m.fin.n : 0; return duelEnd(n > p.fin.n ? 'win' : n < p.fin.n ? 'lose' : 'draw'); }
   if (p.over && p.over.r === m.r) return duelEnd('win');
   if (p.r !== m.r) return;
-   for (const o of p.out) if (o.r === m.r && o.id > DU.last && o.l.length){ DU.last = o.id; const n = o.l.reduce((s,e) => s+e[1],0); DU.inc.push({...o, at:G.t+(DU.mo ? o.w : DUEL_MARSCH)}); toast(p.name+(DU.mo ? ' schickt Räuber: ' : ' greift an: ')+n+(n > 1 ? ' Kriegerinnen' : ' Kriegerin')+' in '+sek(DU.mo ? o.w : DUEL_MARSCH)+' Sekunden.','danger'); alarm('now'); }
+  if (DU.mo < 2) for (const o of p.out) if (o.r === m.r && o.id > DU.last && o.l.length){ DU.last = o.id; const n = o.l.reduce((s,e) => s+e[1],0); DU.inc.push({...o, at:G.t+(DU.mo ? o.w : DUEL_MARSCH)}); toast(p.name+(DU.mo ? ' schickt Räuber: ' : ' greift an: ')+n+(n > 1 ? ' Kriegerinnen' : ' Kriegerin')+' in '+sek(DU.mo ? o.w : DUEL_MARSCH)+' Sekunden.','danger'); alarm('now'); }
   for (const o of p.res) if (o.r === m.r && !DU.att['r'+o.id]){ DU.att['r'+o.id] = 1; if (o.n) DU.spy = {n:o.n, q:o.q, t:G.t}; toast(DU.mo ? `Raubzug vorbei: ${o.k} ${o.k === 1 ? 'Gegnerin' : 'Gegnerinnen'} besiegt.` : `Angriff vorbei: ${o.k} ${o.k === 1 ? 'Gegnerin' : 'Gegnerinnen'} besiegt, Königin −${o.d} %.`, o.d ? 'good' : 'rain'); }
 }
 function duelStart(){
   const m = DU.me, seed = ((m.host ? m.seed : DU.peer.seed)+m.r*7919)%1e9; Object.assign(DU, {play:true, inc:[], att:{}, last:0, spy:null, pick:{}, t0:Date.now(), hunger:false}); Object.assign(m, {out:[], res:[], heim:[], fin:null, spl:[], over:null, hp:100, t:0});
-  rtool = {k:'none'}; begin({mode:'duel', level:12, species:m.deck.includes('lasius') ? 'lasius' : m.deck[0], queen:cards.queen, deck:m.deck.slice(), seed}); if (DU.mo) raubStart(G.colonies[0]); G.tut = null; camStart(); revHud();
-  toast('Das Duell gegen '+DU.peer.name+' beginnt!','good'); alarm('now'); duelPush();
+  rtool = {k:'none'}; begin({mode:'duel', level:12, species:m.deck.includes('lasius') ? 'lasius' : m.deck[0], queen:cards.queen, deck:m.deck.slice(), seed}); if (DU.mo === 1) raubStart(G.colonies[0]); else if (DU.mo){ mitteStart(); G.colonies[0].food += 40; } G.tut = null; camStart(); revHud();
+  if (DU.mo > 1) setView('mitte'); toast(DU.mo > 1 ? MODI[DU.mo].n+' gegen '+DU.peer.name+': '+MODI[DU.mo].t : 'Das Duell gegen '+DU.peer.name+' beginnt!','good'); alarm('now'); duelPush();
 }
 const duelCan = sp => NATUR[sp].auf.includes('kampf') || NATUR[sp].auf.includes('wache');
 function duelSend(){   // Kriegerinnen losschicken: gesündeste zuerst
   const c = G.colonies[0], m = DU.me, l = [];
-  for (const sp of c.rev.deck){ const n = DU.pick[sp] || 0; if (!n || !duelCan(sp)) continue; const a = c.ants.filter(x => x.sp === sp && !x.dead).sort((x,y) => y.hp/y.maxHp-x.hp/x.maxHp).slice(0,n); if (!a.length) continue;
+  for (const sp of c.rev.deck){ const n = DU.pick[sp] || 0; if (!n || !(DU.mo > 1 ? mitteCan : duelCan)(sp)) continue; const a = c.ants.filter(x => x.sp === sp && !x.dead).sort((x,y) => y.hp/y.maxHp-x.hp/x.maxHp).slice(0,n); if (!a.length) continue;
     l.push([sp, a.length, Math.round(a.reduce((s,x) => s+x.hp/x.maxHp,0)/a.length*100)/100, Math.round(warF(sp)*(splKraft(0) ? RAUB.dmg : 1)*100)/100]); for (const x of a){ dropBrood(c,x); x.dead = true; } c.ants = c.ants.filter(x => !x.dead); }
-  if (!l.length) return; m.nr = (m.nr || 0)+1; const wz = marsch(splKraft(1)); m.out = [...m.out, {id:m.nr, r:m.r, w:wz, l}].slice(-6); DU.pick = {}; duelPush(); closeModal(); const n = l.reduce((s,e) => s+e[1],0); toast(n+(n > 1 ? ' Kriegerinnen sind' : ' Kriegerin ist')+' unterwegs. Ankunft in '+sek(wz)+' Sekunden.','good'); sfx('thud',.5);
+  if (!l.length) return; m.nr = (m.nr || 0)+1; const wz = marsch(splKraft(1)); m.out = [...m.out, {id:m.nr, r:m.r, w:wz, l}].slice(-6); DU.pick = {}; duelPush(); closeModal(); const n = l.reduce((s,e) => s+e[1],0); if (DU.mo > 1){ setView('mitte'); toast(n+(n > 1 ? ' Ameisen laufen' : ' Ameise läuft')+' aufs Schlachtfeld.','good'); } else toast(n+(n > 1 ? ' Kriegerinnen sind' : ' Kriegerin ist')+' unterwegs. Ankunft in '+sek(wz)+' Sekunden.','good'); sfx('thud',.5);
 }
 const nestBits = c => { const o = new Uint8Array(NW*NH/8+1|0); c.nest.t.forEach((v,i) => { if (v === 0) o[i>>3] |= 1<<(i&7); }); return btoa(String.fromCharCode(...o)); };
 function duelStep(c,dt){   // läuft im Simulationsschritt
@@ -176,7 +177,7 @@ function duelStep(c,dt){   // läuft im Simulationsschritt
   for (const w of DU.inc) if (!w.in && g.t >= w.at){ w.in = true; w.k = w.d = 0; let i = 0; const da = wDa(c) || !!DU.mo; w.drin = !da; for (const [sp,n,h,f=1] of w.l) for (let k=0;k<n;k++){ const hp = NATUR[sp].hp*TUNE_D.hp*f; const u = {k:'a_'+sp, T:0, hp:hp*h, maxHp:hp, f, at:w, inn:{i:ENT0(), j:ENT0(), t:1}, cd:0, ph:rnd()*6, loot:0, stun:i++*.35*TUNE_D.gap, ven:0}; if (da) trRein(c,u,i); else R.inv.push(u); } toast(DU.peer.name+(da ? 's Kriegerinnen stehen vor deinem Nest!' : 's Kriegerinnen sind im Nest!'),'danger'); alarm(da ? 'now' : 'nest'); }
   trStep(c,dt);
   if (g.steps%15 === 0) for (const w of DU.inc) if (w.in && !w.done && !R.inv.some(u => u.at === w) && !(R.tr || []).some(u => u.at === w)){ w.done = true; m.res = [...m.res, {id:w.id, r:m.r, k:w.k, d:Math.round(w.d/c.maxHp*100), n:nestBits(c), q:[c.chambers[0].gx,c.chambers[0].gy]}].slice(-6); toast(DU.mo ? 'Der Raubzug ist vorbei.' : 'Angriff abgewehrt!','good'); duelPush(); }
-  if (DU.mo && raubStep(c,dt), !DU.play) return;
+  if (DU.mo === 1) raubStep(c,dt); else if (DU.mo) mitteStep(c,dt); if (!DU.play) return;
   if (!DU.mo && g.t > DUEL_ENG){ if (!DU.hunger){ DU.hunger = true; toast('Dürre! Ab jetzt verlieren beide Königinnen langsam Leben.','danger'); alarm('soon'); } c.hp -= c.maxHp*.0013*dt; }
 }
 function duelTick(){   // Uhr statt Bildrate: beide Spiele laufen gleich schnell, auch nach kurzem Wegwischen der App
@@ -196,11 +197,12 @@ function duelEnd(how){   // how: win, lose, weg
   if (how === 'lose' && DU.peer && DU.peer.over && DU.peer.over.r === m.r) how = 'draw';
   if (how !== 'win' && how !== 'weg') m.over = {r:m.r}; m.r++; m.ready = 0; if (DU.net) duelPush();
   dayRoll(); if (how !== 'weg' && g.t > 120){ misAdd('duel',1); saveNek(); if (how === 'win'){ tat('duell'); achHeil(); } }
-  if (DU.mo && how === 'win' && m.fin && m.fin.n === 6) tat('raub');
+  if (DU.mo === 1 && how === 'win' && m.fin && m.fin.n === 6) tat('raub');
   const who = DU.peer ? DU.peer.name : 'Gegner';
   $('endTitle').textContent = {win:'Sieg gegen '+who+'!', lose:who+' gewinnt', draw:'Unentschieden', weg:'Verbindung verloren'}[how];
   $('endSub').textContent = {win:'Die gegnerische Königin ist gefallen.', lose:'Deine Königin ist gefallen. '+(stk() > 0 ? 'Die andere Seite hatte stärkere Karten. In der Geschichte steigst du im Rang auf und verbesserst deine Karten.' : 'Ein längerer Weg und mehr Wachen halten Angreifer auf.'), draw:'Beide Königinnen sind gefallen.', weg:who+' war über eine Minute nicht erreichbar. Das Duell zählt nicht.'}[how];
-  if (DU.mo && how !== 'weg'){ const a = m.fin ? m.fin.n : splHab().length, b = m.fin && DU.peer.fin ? DU.peer.fin.n : DU.peer.spl.length, tot = c.hp <= 0 || how === 'win' && DU.peer.over && DU.peer.over.r === m.r-1 && a < 6 && !m.fin; $('endSub').textContent = tot || DU.quit && how === 'lose' ? (how === 'win' ? 'Die andere Seite hat aufgegeben oder ihre Königin verloren.' : c.hp <= 0 ? 'Deine Königin ist gefallen.' : 'Du hast aufgegeben.') : `Splitter am Ende: du ${a}, ${who} ${b}.`; }
+  if (DU.mo > 1 && how !== 'weg'){ const ok = G.mi && G.mi.T && G.mi.T.e; $('endSub').textContent = ok ? miText(how) : DU.quit && how === 'lose' ? 'Du hast aufgegeben.' : how === 'win' ? 'Die andere Seite hat aufgegeben oder ihre Königin verloren.' : 'Deine Königin ist gefallen.'; }
+  if (DU.mo === 1 && how !== 'weg'){ const a = m.fin ? m.fin.n : splHab().length, b = m.fin && DU.peer.fin ? DU.peer.fin.n : DU.peer.spl.length, tot = c.hp <= 0 || how === 'win' && DU.peer.over && DU.peer.over.r === m.r-1 && a < 6 && !m.fin; $('endSub').textContent = tot || DU.quit && how === 'lose' ? (how === 'win' ? 'Die andere Seite hat aufgegeben oder ihre Königin verloren.' : c.hp <= 0 ? 'Deine Königin ist gefallen.' : 'Du hast aufgegeben.') : `Splitter am Ende: du ${a}, ${who} ${b}.`; }
   { const r = how === 'weg' || g.t < 120 ? null : expPlus(how === 'win' ? EXPT.duell : EXPT.niederlage,0,true); $('endExp').innerHTML = r ? `<div class="expb"><b>Volkslevel ${r.bis}</b><i><u style="--a:0%;--b:${Math.round(expTeil()*100)}%"></u></i><span>${cards.vl < VL_MAX ? '+'+r.exp+' EXP' : ''}</span></div>${r.bis > r.von ? `<p class="auf">Aufgestiegen!${r.neu.length ? ' Neu: '+r.neu.join(', ') : ''}</p>` : ''}` : ''; }
   $('endStars').innerHTML = ''; endZahlen(c.st.gathered,c.st.born,c.st.kills,c.nest.dug);
   if (how === 'weg') duelClose('Die Verbindung ging verloren.');
@@ -208,18 +210,18 @@ function duelEnd(how){   // how: win, lose, weg
 }
 
 // ---------- Anzeige ----------
-const duelInfo = () => { if (DU.mo && G.spl) return raubInfo(); const p = DU.peer, w = DU.inc.find(w => !w.in); return `<span>${esc(p ? p.name : '')}: Königin <b>${p ? p.hp : 0} %</b> · ${p ? p.pop : 0} Ameisen</span>${DU.lost ? '<span class="a">Verbindung unterbrochen</span>' : ''}${w ? `<span class="a">Angriff in ${Math.max(0,Math.ceil(w.at-G.t))} s</span>` : ''}`; };
+const duelInfo = () => { if (DU.mo > 1) return G.mi ? mitteInfo() : ''; if (DU.mo && G.spl) return raubInfo(); const p = DU.peer, w = DU.inc.find(w => !w.in); return `<span>${esc(p ? p.name : '')}: Königin <b>${p ? p.hp : 0} %</b> · ${p ? p.pop : 0} Ameisen</span>${DU.lost ? '<span class="a">Verbindung unterbrochen</span>' : ''}${w ? `<span class="a">Angriff in ${Math.max(0,Math.ceil(w.at-G.t))} s</span>` : ''}`; };
 const kcs = (l,lv) => `<div class="slots ${l.length > 5 ? 'zehn' : ''}">${l.map((k,i) => `<span class="kc pa ${kBild(k)} r${NATUR[k].r}" style="--rc:${RAR[NATUR[k].r].c}">${tierL(k,lv[i],{alt:l.length > 5 ? SPECIES[k].n : ''})}<b>${kartenName(k,spName(k))}</b>${pkt(lv[i])}${grZ(k)}</span>`).join('')}</div>`;
 function hugBild(cv,q,st,e){   // Hügel und Königin des Gegners
   const x = cv.getContext('2d'), H = H7(), W = cv.width, h = cv.height, k = h/(NB*2.7), b = hugArt(q); if (!H) return; const g = x.createLinearGradient(0,0,0,h); H.HIMMEL[b].forEach((c,i) => g.addColorStop(i,c)); x.fillStyle = g; x.fillRect(0,0,W,h); x.fillStyle = '#5e3a22'; x.fillRect(0,h*.88,W,h);
   x.save(); x.translate(W*.36-((NW>>1)+.5)*NB*k,h*.9); x.scale(k,k); x.lineCap = x.lineJoin = 'round'; try { H.seite[b](x,{i:0},40); } catch(e){} x.restore(); const B = koenBild(q,st,360,e), w = 170; x.drawImage(B,W-w-2,h-w*B.height/B.width+4,w,w*B.height/B.width);
 }
 function renderSend(){
-  $('dsT').textContent = DU.mo ? 'Raubzug' : 'Angriff';
-  const c = G.colonies[0], sum = Object.values(DU.pick).reduce((s,v) => s+v,0), f = c.rev.deck.filter(duelCan);
-  $('dsBody').innerHTML = `<div class="spyb"><canvas id="spyH" width="416" height="150"></canvas><p class="spyq"><b>${QUEENS[DU.peer.kq].n}</b> ${QST[DU.peer.qs-1]}</p><canvas id="spy" ${DU.spy ? '' : 'hidden'} width="${NW*8}" height="${NH*8}"></canvas><p>${DU.spy ? 'Nest von '+esc(DU.peer.name)+' beim letzten Angriff' : 'Nach deinem ersten Angriff siehst du hier das gegnerische Nest.'}</p></div>
+  $('dsT').textContent = ['Angriff','Raubzug','Aufs Feld schicken','Aufs Feld schicken'][DU.mo];
+  const c = G.colonies[0], sum = Object.values(DU.pick).reduce((s,v) => s+v,0), f = c.rev.deck.filter(DU.mo > 1 ? mitteCan : duelCan);
+  $('dsBody').innerHTML = `<div class="spyb"><canvas id="spyH" width="416" height="150"></canvas><p class="spyq"><b>${QUEENS[DU.peer.kq].n}</b> ${QST[DU.peer.qs-1]}</p><canvas id="spy" ${DU.spy ? '' : 'hidden'} width="${NW*8}" height="${NH*8}"></canvas><p>${DU.mo > 1 ? 'Im Feld haben je Seite '+MI.max+' Ameisen Platz. Weitere warten und rücken nach.' : DU.spy ? 'Nest von '+esc(DU.peer.name)+' beim letzten Angriff' : 'Nach deinem ersten Angriff siehst du hier das gegnerische Nest.'}</p></div>
     <div class="sendl">${f.length ? f.map(sp => { const n = rvPop(c,sp), k = DU.pick[sp] = Math.min(DU.pick[sp] || 0, n); return `<div class="srow">${tierL(sp)}<p><b>${SPECIES[sp].n}</b><small>${n} im Volk</small></p><button data-ds="-5" data-sp="${sp}" ${k ? '' : 'disabled'}>−5</button><b class="cnt">${k}</b><button data-ds="5" data-sp="${sp}" ${k < n ? '' : 'disabled'}>+5</button></div>`; }).join('') : '<p>In deinem Deck ist keine Art, die kämpft.</p>'}
-    <p class="hinw">${DU.mo ? 'Räuberinnen holen Splitter und laufen damit heim. Solange fehlen sie in deiner Verteidigung.' : 'Wer losläuft, kommt nicht zurück und fehlt in deiner Verteidigung.'}</p><button class="go" data-ds="go" ${sum ? '' : 'disabled'}>${sum ? sum+' losschicken' : 'Losschicken'}</button><button class="go ghost" data-ds="quit">${DU.quit ? 'Wirklich aufgeben?' : 'Duell aufgeben'}</button></div>`;
+    <p class="hinw">${DU.mo > 1 ? DU.mo === 2 ? 'Arbeiterinnen ziehen am stärksten, Kriegerinnen halten den Gegner vom Ei fern.' : 'Kriegerinnen jagen die Trägerin. Wer die Krone trägt, kann nicht beißen und läuft langsamer.' : DU.mo ? 'Räuberinnen holen Splitter und laufen damit heim. Solange fehlen sie in deiner Verteidigung.' : 'Wer losläuft, kommt nicht zurück und fehlt in deiner Verteidigung.'}</p><button class="go" data-ds="go" ${sum ? '' : 'disabled'}>${sum ? sum+' losschicken' : 'Losschicken'}</button><button class="go ghost" data-ds="quit">${DU.quit ? 'Wirklich aufgeben?' : 'Duell aufgeben'}</button></div>`;
   hugBild($('spyH'),DU.peer.kq,DU.peer.qs,DU.peer.qe); const x = $('spy').getContext('2d'); x.fillStyle = '#4a3322'; x.fillRect(0,0,NW*8,NH*8);
   if (DU.spy) try { const b = atob(DU.spy.n); x.fillStyle = '#d8b98a'; x.fill(fieldPath((X,Y) => Y < 0 ? X === NW>>1 : inNest(X,Y) && !!(b.charCodeAt(nIdx(X,Y)>>3)>>(nIdx(X,Y)&7)&1), 8)); x.fillStyle = '#ffcf4a'; x.beginPath(); x.arc((DU.spy.q[0]+1)*8,(DU.spy.q[1]+1)*8,9,0,6.283); x.fill(); } catch(e){}
 }
@@ -243,11 +245,11 @@ function renderDuel(){
   const share = `<div class="two2"><button class="go" data-du="copy" ${DU.code ? '' : 'disabled'}>${DU.code ? navigator.share ? 'Teilen' : 'Kopieren' : 'Wird erstellt …'}</button><button class="go ghost" data-du="end">Abbrechen</button></div>`; let h;
   if (DU.phase === 'start' && !DU.me) DU.n = duelWahl(); const d0 = duelDeck(), ok0 = deckOk(d0), kf0 = d0.some(duelCan), zu0 = ok0 ? '' : 'disabled'; if (DU.phase === 'start') DU.mo = duelMo();
   if (DU.phase === 'start') h = DU.room === undefined ? '<div class="mid"><p>Verbindung wird vorbereitet …</p></div>' : `<div class="bu dst">
-    <div class="mos" role="group" aria-label="Art des Duells">${['Normales Duell','Splitterraub'].map((n,i) => `<button class="mo" data-mo="${i}" aria-pressed="${DU.mo === i}" ${i && !raubFrei() ? 'disabled' : ''}><i class="tu t-tab_${DU.mo === i ? 'an' : 'aus'}"></i><b>${n}</b>${i && !raubFrei() ? `<small>ab Level ${RAUB.ab}</small>` : ''}</button>`).join('')}</div>
+    <div class="mos" role="group" aria-label="Art des Duells">${MODI.map(({n,ab},i) => `<button class="mo" data-mo="${i}" aria-pressed="${DU.mo === i}" ${!modusFrei(i) ? 'disabled' : ''}><i class="tu t-tab_${DU.mo === i ? 'an' : 'aus'}"></i><b>${n}</b>${!modusFrei(i) ? `<small>ab Level ${ab}</small>` : ''}</button>`).join('')}</div>
     ${tuB('stufe_flach',28,206,336,42)}${tuB('stufe_grau',484,206,324,42)}<span class="w dq" style="${tuP(56,20,284,197)}">${koenL(cards.queen)}</span><span class="w dq geg" style="${tuP(514,20,284,197)}">${koenL('warrior',5)}</span>${tuW('?',668,136,70,'go2')}
     ${tuW('Du',54,28,24)}${tuW('Gegner',762,28,24)}<input id="duN" maxlength="14" autocomplete="off" value="${esc(settings.duelName || '')}" placeholder="Dein Name" aria-label="Dein Name, für andere sichtbar">
-    ${tuW('gegen',424,104,40,'go2 schr')}${DU.mo ? `<span class="w spr" style="${tuP(388,128,76,40)}">${splB(1,'k')+splB(0)+splB(2,'k')}</span>` : ''}${ok0 && kf0 ? tuB('ant_wut',372,168,58,43)+tuB('ant_blau',426,168,58,43,'transform:scaleX(-1)') : ''}
-    ${tuW(ok0 && kf0 ? DU.mo ? 'Stiehl die Splitter und bring sie heim.' : 'Wessen Königin zuerst fällt, verliert.' : ddWarn(d0),424,ok0 && kf0 ? 236 : 210,12.5,'kl'+(ok0 && kf0 ? '' : ' rot2'),118)}${DU.err ? `<p class="warn w" style="${tuP(300,-2,250,40)}">${esc(DU.err)}</p>` : ''}
+    ${tuW('gegen',424,104,40,'go2 schr')}${DU.mo ? `<span class="w spr" style="${tuP(388,128,76,40)}">${DU.mo > 1 ? `<img class="spl" src="${ASSETS[DU.mo === 2 ? 'm_urei' : 'm_krone']}" alt="">` : splB(1,'k')+splB(0)+splB(2,'k')}</span>` : ''}${ok0 && kf0 ? tuB('ant_wut',372,168,58,43)+tuB('ant_blau',426,168,58,43,'transform:scaleX(-1)') : ''}
+    ${tuW(ok0 && kf0 ? MODI[DU.mo].t : ddWarn(d0),424,ok0 && kf0 ? 236 : 210,12.5,'kl'+(ok0 && kf0 ? '' : ' rot2'),118)}${DU.err ? `<p class="warn w" style="${tuP(300,-2,250,40)}">${esc(DU.err)}</p>` : ''}
     <button class="w ddk" data-go="ddeck" aria-label="Duell-Deck ändern" style="${tuP(14,244,DU.n > 5 ? 250 : 246,82)}">${tuB('schnur',0,4,250,14)}${d0.slice(0,DU.n).map((k,i) => `<span class="sk" style="--x:${DU.n > 5 ? 2+i*24 : 4+i*48};--y:${12+i%2*3};--d:${[-3,2,-1.5,3,-2][i%5]}deg">${pappe(k,DU.n > 5 ? 40 : 44)}</span>`).join('')}${d0.length < DU.n ? `<span class="plus" style="--x:${DU.n > 5 ? 20+d0.length*24 : 6+d0.length*48}">+</span>` : ''}</button>
     ${[5,10].map((n,i) => { const zu = n > 5 && !duel10(); return `<button class="w dn" data-dn="${n}" aria-pressed="${DU.n === n}" ${zu ? 'disabled' : ''} style="${tuP(270,[246,287][i],122,41)}">${preis(zu ? '10 ab Level '+PLATZ[5] : n+' Karten',0,1,120,38,zu ? 12.5 : 16,DU.n === n ? 'gelb' : 'grau',[-1.5,1][i])}</button>`; }).join('')}
     <button class="w brt gross" data-du="welt" ${zu0} style="${tuP(396,254,222,64)}">${tuB('brett_gelb',0,0,222,64)}${tuW('Gegner suchen',108,29,24,'du')}</button>
@@ -258,8 +260,8 @@ function renderDuel(){
   else if (DU.phase === 'search') h = `<div class="mid"><p>Suche Duell ${esc(DU.code)} …</p><p>Wenn sich nichts tut, prüfe den Code. Dein Freund muss die Seite offen lassen.</p><button class="go ghost" data-du="end">Abbrechen</button></div>`;
   else if (DU.phase === 'invite') h = `<div class="mid"><p><b>1.</b> Schicke diese Einladung an deinen Freund, zum Beispiel per Messenger.</p><textarea readonly rows="2">${DU.code}</textarea>${share}<p><b>2.</b> Füge seine Antwort hier ein. Lass die Seite so lange offen.</p><div class="inl"><input id="duC" placeholder="Antwort einfügen" autocomplete="off"><button class="go" data-du="ans">Verbinden</button></div>${er}</div>`;
   else if (DU.phase === 'answer') h = `<div class="mid"><p>Fast fertig: Schicke diese Antwort an deinen Freund zurück und lass die Seite offen.</p><textarea readonly rows="3">${DU.code}</textarea>${share}<p>Sobald er sie einfügt, seid ihr verbunden.</p></div>`;
-  else { const d = duelDeck(), ok = deckOk(d), kf = d.some(duelCan), alt = p.v !== DUEL_V, rz = m.mo && !raubFrei(), gr = m.n > 5 && !duel10() || rz, rest = DU.auto ? Math.max(0,Math.ceil((DU.auto-Date.now())/1000)) : 0;
-    h = `<div class="duo"><div class="side"><h3>${esc(duelName())} <small>Rang ${cards.rang}</small></h3>${kcs(d,d.map(cardLv))}<p class="${ok && kf && !gr ? '' : 'warn'}">${rz ? 'Dieses Duell ist ein Splitterraub. Den öffnest du mit Level '+RAUB.ab+' in der Wüste.' : gr ? 'Dieses Duell läuft mit 10 Karten. Dafür brauchst du 10 Plätze, die hast du nach Level '+PLATZ[5]+'.' : ddWarn(d)}</p><button class="go ghost" data-go="ddeck">Duell-Deck ändern</button></div>
+  else { const d = duelDeck(), ok = deckOk(d), kf = d.some(duelCan), alt = p.v !== DUEL_V, rz = !modusFrei(m.mo), gr = m.n > 5 && !duel10() || rz, rest = DU.auto ? Math.max(0,Math.ceil((DU.auto-Date.now())/1000)) : 0;
+    h = `<div class="duo"><div class="side"><h3>${esc(duelName())} <small>Rang ${cards.rang}</small></h3>${kcs(d,d.map(cardLv))}<p class="${ok && kf && !gr ? '' : 'warn'}">${rz ? 'Diese Spielart heißt '+MODI[m.mo].n+'. Du öffnest sie mit Level '+MODI[m.mo].ab+'.' : gr ? 'Dieses Duell läuft mit 10 Karten. Dafür brauchst du 10 Plätze, die hast du nach Level '+PLATZ[5]+'.' : ddWarn(d)}</p><button class="go ghost" data-go="ddeck">Duell-Deck ändern</button></div>
       <div class="side"><h3>${esc(p.name)} <small>Rang ${p.rang}</small></h3>${kcs(p.deck,p.lv)}<p>${alt ? 'Ihr habt verschiedene Spielversionen. Ladet beide die Seite neu.' : DU.lost ? 'Verbindung unterbrochen …' : m.pc ? 'Übung: Dein Gegner ist der Computer.' : p.ready ? 'Ist bereit.' : 'Bereitet sich vor …'}</p><button class="go" data-du="ready" ${ok && !alt && !gr ? '' : 'disabled'}>${m.ready ? 'Warte auf '+esc(p.name)+' …' : rest && ok ? 'Start in '+rest : 'Bereit'}</button><button class="go ghost" data-du="end">Verlassen</button></div></div>`; }
   if (h === duelH && el.firstChild) return; duelH = h; el.classList.toggle('frei',DU.phase === 'start');
   const f = document.activeElement, id = f && f.id, val = id === 'duN' || id === 'duC' ? f.value : null; el.innerHTML = h; if (val !== null && $(id)){ $(id).value = val; $(id).focus(); }

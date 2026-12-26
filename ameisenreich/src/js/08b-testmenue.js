@@ -75,7 +75,7 @@ const TFILM = {teil1:['Der Weltenbaum','Der Bund','Das Herz bricht','Kälte und 
 const tmRaum = k => tmSeite(AUFAB[k],() => { cards.won = Math.max(cards.won,AUFAB[k]); cards.auf = Object.keys(AUFAB).filter(r => r !== k && aufAb(r,cards.won)); saveCards(); showMenu(); });
 function tmEnde(won){ tmIn(c => { if (won){ c.hp = c.maxHp; } endGame(won); },() => true,1); }
 function tmSchluepf(){ tmSichern(); if (cards.won < 26) tmStand(26); cards.lar = [0,1,2,3].slice(0,LT.max).map(r => ({sp:rollSp(r,[],true) || rollSp(0,[],true), r, f:LT.futter[r], lv:LT.level[r]-1})); saveCards(); const k = TM.karten; TM.karten = 0; try { tmLevel(26,1); } finally { TM.karten = k; } endGame(true); }
-function tmDuell(mo){ return tmSeite(20,() => { goPage('duel'); DU.mo = mo; duelUeben(); }); }
+function tmDuell(mo){ return tmSeite(MODI[mo].ab || 20,() => { goPage('duel'); DU.mo = mo; duelUeben(); }); }
 const TMENUE = {
   ereignis:['Im Level', () => [
     ['Zeit und Vorrat',[['1 Minute vor',() => tmVor(60)],['5 Minuten vor',() => tmVor(300)],['Lager voll',() => tmIn(c => { c.food = revStore(c); c.rev.qf = Math.max(c.rev.qf,60); })],['Lager leer',() => tmIn(c => { c.food = c.rev.qf = 0; })],['+50 Chitin',() => tmIn(c => { c.mat.chit += 50; })],['Karte aufdecken',() => tmIn(() => { G.fog.fill(1); G.fogDirty = true; setView('surface'); })]]],
@@ -95,7 +95,7 @@ const TMENUE = {
     ['Räume',[['Lobby',tmSeite(1,() => goPage('home',true))],['Levelkarte',tmSeite(1,() => goPage('map'))],['Karten',tmSeite(5,() => goPage('cards'))],['Königinnen',tmSeite(5,() => goPage('queen'))],['Insektenbuch',tmSeite(26,() => { goPage('cards'); cardArt = 'tier'; renderStory(); })],['Aufgaben',tmSeite(5,() => goPage('quests'))]]],
     ['Zucht und Erbgut',[['Zucht',tmSeite(45,tmZucht(0))],['Mutation',tmSeite(45,tmZucht(1))],['Kreuzung',tmSeite(45,tmZucht(2))],['Erbstücke',tmSeite(45,tmZucht(3))],['+50 Erbgut je Sorte',() => { tmSichern(); cards.erb = cards.erb.map(n => n+50); saveCards(); syncMenu(); toast('Je 50 Erbgut dazu.','good'); }]]],
     ['Schatzkammer',[['Schätze',tmSeite(5,tmShop('fenster'))],['Juwelen',tmSeite(5,tmShop('waben'))],['Traumkarten',tmSeite(5,tmShop('wunsch'))],['Nektar',tmSeite(5,tmShop('nektar'))],['+500 Nektar',() => { tmSichern(); nektar(500,'Test'); syncMenu(); toast('500 Nektar dazu.','good'); }]]],
-    ['Duell gegen den Computer',[['Normales Duell',tmDuell(0)],['Splitterraub',tmDuell(1)]]],
+    ['Duell gegen den Computer',[['Normales Duell',tmDuell(0)],['Splitterraub',tmDuell(1)],['Urei',tmDuell(2)],['Kronenjagd',tmDuell(3)]]],
     ['Raum bricht auf',[['Karten','ka'],['Schatzkammer','sc'],['Aufgaben','au'],['Duell','du']].map(([n,k]) => [n,tmRaum(k)])],
   ]],
   film:['Film', () => [

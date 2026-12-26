@@ -788,7 +788,7 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 .erbe .ztext{flex:none;overflow:visible;} .qef{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:3px;} .qef button{flex:0 0 98px;min-height:0;} .erbe .zbuehne{overflow-y:auto;}
 .zbuch{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));}
 .sp .spb{width:40px;height:40px;float:right;margin:-4px -4px 0 4px;object-fit:contain;}
-#app#app#app.rev.knapp #meldO#meldO #toasts{position:absolute!important;left:50%!important;right:auto!important;bottom:auto!important;top:100%!important;transform:translateX(-50%);max-width:60%!important;width:max-content;z-index:3;}
+#app#app#app.rev.knapp #meldO#meldO #toasts,#app#app#app.rev.raub #meldO#meldO #toasts{position:absolute!important;left:50%!important;right:auto!important;bottom:auto!important;top:100%!important;transform:translateX(-50%);max-width:60%!important;width:max-content;z-index:3;}
 .qhd h3{hyphens:manual;overflow-wrap:normal;} #app.lc .qhd h3{font-size:17px;} #app.lc #queenInfo .qst button{width:38px;height:38px;} #app.lc #queenInfo .scroll p{margin-bottom:5px;}
 #app.lc .erbe .qeh{font-size:12.5px;line-height:1.2;} #app.lc .erbe .zbuehne{gap:4px;} #app.lc .qef button{flex-basis:88px;} #app.lc .erbe .go{margin-top:0;padding-top:8px;padding-bottom:10px;}
 .sp{position:relative;} .sp .spb{position:absolute;right:4px;bottom:4px;float:none;margin:0;width:42px;height:42px;} .sp i,.sp .tag2{padding-right:44px;}
@@ -848,3 +848,10 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 /* Kleines Handy: Karten im Duell ohne Namen, dafür Bild, Punkte und Zeichen klar getrennt */
 @container (max-width:700px){.tp .duo .slots .kc.pa>b,#app.lc .tp .duo .slots .kc.pa>b{display:none!important;} .tp .duo .slots .kc.pa .gz{left:52%;top:59%;width:35%;} .tp .duo .slots .kc.pa .pkt{top:71%;} #app.lc .slots:not(.zehn) .kc:not(.pa):not(.qslot)>.tl{width:33px;height:33px;transform:none;} .slots .kc:not(.pa) .gz{width:15px;left:3px;top:4px;} .slots .kc:not(.pa) .rs{right:3px;}}
 .tp .duo .slots.zehn .kc.pa .gz{left:52%;top:59%;width:35%;} .tp .duo .slots.zehn .kc.pa .pkt{top:71%;}
+/* Urei und Kronenjagd: Schlachtfeld in der Mitte */
+#btnMitte{display:none;} #app.mimo #btnMitte{display:flex;} #app.mitte #btnMitte{display:none!important;} #app.mitte #tools,#app.mitte #buildG{display:none!important;} #app.mitte #mini{display:none;}
+#mitB{position:absolute;z-index:4;right:calc(16px + var(--sr,0px));bottom:calc(27px + var(--sb,0px));display:flex;gap:22px;align-items:flex-end;} #mitB[hidden]{display:none;} .rk2{position:relative;width:76px;height:76px;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;color:#fff3d0;} .rk2 .sy{width:100%;height:100%;overflow:visible;} .rk2>.sy .kn{display:inline;} .rk2 b{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:700 12.5px/1.1 var(--f-display);text-shadow:var(--tsh);white-space:nowrap;margin-top:1px;} .rk2[aria-pressed="true"]>.sy .kr{fill:#ffc43a;} .rk2[aria-pressed="true"] b{color:#ffd23a;} .rk2[aria-pressed="false"]{opacity:.82;}
+#raubH .rk.hat{color:#ffd23a;} #raubH .rk .spl{height:25px;}
+@container (max-width:700px){.rk2{width:58px;height:58px;} #mitB{gap:16px;} .rk2 b{font-size:11px;}}
+.dst .mo{padding:0 calc(var(--u)*11) calc(var(--u)*3);}
+#app#app#app.rev.raub #meldO#meldO #toasts{top:calc(100% + 16px)!important;}

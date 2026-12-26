@@ -658,7 +658,7 @@ function revGoal(g,c,goal){
     case 'lion': return [R.lionK ? 1 : 0, 'Riesen-Ameisenlöwen besiegen'];
     case 'boss': return G.cfg.story.kings ? [Math.min(R.kn || 0,goal.v), 'Zurückgekehrte Anführer besiegen'] : [R.bossK ? 1 : 0, 'Besiege: '+bossN(G.cfg.story,R)];
     case 'laub': case 'flut': case 'frost': case 'netze': return gZiel(c,goal);
-    case 'duel': return raubAn() ? [0, 'Splitter rauben'] : [0, 'Gegnerische Königin besiegen'];
+    case 'duel': return DU.mo > 1 ? [0, DU.mo === 2 ? 'Urei heimziehen und ausbrüten' : 'Krone drei Minuten halten'] : raubAn() ? [0, 'Splitter rauben'] : [0, 'Gegnerische Königin besiegen'];
     case 'waves': return [R.waveOk, 'Angriffe überstehen'];
   }
   return null;

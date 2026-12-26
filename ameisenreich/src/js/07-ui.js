@@ -144,11 +144,11 @@ function setTool(t){
   document.querySelectorAll('.tool').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
   $('hint').textContent = view === 'under' ? HINTS.under : HINTS[t];
 }
-function setView(v){
+function setView(v){ if (v === 'mitte' && !(G && G.mi)) v = 'surface';
   if (view !== v) toastsWeg(); view = v; if (G) tutCheck();
   $('btnView').setAttribute('aria-pressed', String(v === 'under'));
   $('btnView').querySelector('b').textContent = v === 'under' ? 'Oberfläche' : 'Bau';
-  $('mini').hidden = v === 'under';
+  $('mini').hidden = v !== 'surface';
   $('bar').classList.toggle('under', v === 'under');
   document.querySelectorAll('.tool').forEach(b => b.disabled = v === 'under');
   $('hint').textContent = v === 'under' ? (revOn() ? '' : HINTS.under) : HINTS[tool];
@@ -172,7 +172,7 @@ function local(e, el=cv){ const r = el.getBoundingClientRect(); return ROT ? {x:
 cv.addEventListener('pointerdown', e => {
   if (!G) return;
   cv.setPointerCapture(e.pointerId);
-  const p = local(e); pts.set(e.pointerId,p);
+  const p = local(e); pts.set(e.pointerId,p); if (view === 'mitte'){ gesture = 'mitte'; if (mitteAn() && pts.size === 1) mitteTipp(p); return; }
   if (view === 'under'){
     if (revOn()){ gesture = 'rev'; if (pts.size === 1) revDown(p); else if (pts.size === 2) revPinch(); return; }
     moved = 0; gesture = 'utap'; lastU = p; markOn = true;
@@ -230,7 +230,7 @@ cv.addEventListener('pointermove', e => { if (G && view === 'under' && !pts.size
 $('buildG').addEventListener('click', e => { const b = e.target.closest('[data-bt]'); if (!b) return; if (b.dataset.bt === 'cancel'){ moveSel = -1; renderBuildBar(); } else setBuild(b.dataset.bt); });
 cv.addEventListener('pointercancel', endPointer);
 cv.addEventListener('wheel', e => {
-  if (!G) return; if (view === 'under'){ if (revOn()){ e.preventDefault(); nestZoom(local(e), Math.exp(-e.deltaY*.0015)); } return; } e.preventDefault();
+  if (!G) return; if (view === 'mitte') return; if (view === 'under'){ if (revOn()){ e.preventDefault(); nestZoom(local(e), Math.exp(-e.deltaY*.0015)); } return; } e.preventDefault();
   const p = local(e), w = toWorld(p.x,p.y);
   cam.z *= Math.exp(-e.deltaY*.0015); clampCam();
   cam.x = w.x - p.x/cam.z; cam.y = w.y - p.y/cam.z; clampCam();
