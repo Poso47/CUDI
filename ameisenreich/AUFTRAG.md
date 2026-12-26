@@ -361,3 +361,16 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [ ] Film 1 in 3D: Weltenbaum, Bund, Herz zerbricht, Kälte und Hunger, Anklagen, Aufmarsch, Schlacht
 - [ ] Teamwahl-Bilder aus `filmkreis.py teile=1` neu rechnen (neuer Schauplatz)
 - [x] Fassung 35 (26.12.): Baustellen mit Futterklumpen, 33 von 33 Tests grün (Hof einzeln wiederholt), Spiel aktualisiert, Version `1798249601-c0ac`
+
+## 26.12.: Testmenü (Fassung 36)
+Auftrag: Der Nutzer springt beim Testen gezielt an jede Stelle, ohne alles durchzuspielen, und verliert dabei nie seinen Spielstand.
+- [x] Knopf in Lobby und Spiel, sechs Bereiche, 50 Level in drei Bauständen
+- [x] Ereignisse starten selbst ein passendes Level, wenn das laufende nicht passt
+- [x] Sicherung und Rückkehr, auch nach Neuladen geprüft
+- [x] Nebenbei behoben: Das Endfenster klappte verspätet auf, wenn inzwischen etwas anderes lief
+- [ ] Vor der öffentlichen Veröffentlichung ausschalten
+
+## 26.12.: Dreikampf neu, über das ganze Feld
+- [ ] Ablaufplan mit verschiedenen Bewegungen und Orten, Umgebung geht kaputt (Bäume, Boden, Glut)
+- [ ] Jeder Kamerastoß liegt auf einem gemessenen Treffer, keine Körper ineinander
+- [ ] Endbild für die Teamwahl bleibt gleich

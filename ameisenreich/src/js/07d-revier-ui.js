@@ -264,7 +264,7 @@ function revEnd(won){
   if (first && !i){ settings.fuehr = 1; saveSettings(); $('btnAgain').textContent = 'Weiter'; endAction = () => { settings.story = 1; saveSettings(); $('end').hidden = true; showMenu(); }; }   // der Geist zeigt Karten und Schatzkammer
   else if (won && !last){ $('btnAgain').textContent = STORY[i+1].deck ? 'Nächstes Level' : 'Deck wählen'; endAction = () => { settings.story = i+1; saveSettings(); if (STORY[i+1].deck) beginStory(i+1); else { $('end').hidden = true; showMenu('prep'); } }; }
   else { $('btnAgain').textContent = 'Nochmal'; endAction = () => beginStory(i); }
-  const hw = hofSagt(won ? 'sieg' : 'niederlage',2500); setTimeout(() => { hofStill(); $('end').hidden = false; }, hw ? 2400 : 900);
+  const hw = hofSagt(won ? 'sieg' : 'niederlage',2500); const g0 = G; setTimeout(() => { if (G !== g0) return; hofStill(); $('end').hidden = false; }, hw ? 2400 : 900);   // inzwischen läuft schon etwas anderes: nicht mehr aufklappen
 }
 
 $('ralarm').addEventListener('click', () => { setView('under'); revHud(); });

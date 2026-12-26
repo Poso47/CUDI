@@ -824,3 +824,15 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 #fuehr.f_shop{left:auto;right:max(10px,env(safe-area-inset-right));width:min(400px,calc(100% - 200px));}
 #fuehr.los{bottom:78px;}
 #fuehr.neu{width:min(560px,calc(100% - 20px));} @container (max-width:640px){#fuehr p{font-size:14px;}} #fuehr.rechts{left:auto;right:max(10px,env(safe-area-inset-right));}
+/* ---------- Testmenü (08b-testmenue.js), vor der Veröffentlichung aus ---------- */
+#testK{position:absolute;left:0;top:47%;transform:translateY(-50%);z-index:21;width:26px;height:64px;padding:0;border:0;border-radius:0 9px 9px 0;background:#2b1a10;color:#ffe9c4;font:700 14px/26px Grandstander,Fredoka,sans-serif;writing-mode:vertical-rl;text-align:center;opacity:.85;cursor:pointer} #testK:before{content:"";position:absolute;inset:-6px -14px -6px 0}
+#testK.an{background:#c8361e;color:#fff;opacity:1}
+#app .overlay#testm{z-index:40;padding:0;background:#2b1a10;color:#ffe9c4;flex-direction:column;overflow:hidden;font-family:Grandstander,Fredoka,sans-serif;backdrop-filter:none;-webkit-backdrop-filter:none}
+#testm[hidden]{display:none!important}
+#testm button{min-height:44px;padding:6px 12px;border:0;border-radius:9px 11px 8px 12px;background:#5a3a22;color:#ffe9c4;font:700 14px/1.15 Grandstander,Fredoka,sans-serif;text-align:left;cursor:pointer}
+#testm button:active{background:#7a5030} #testm button[aria-pressed=true]{background:#ffc83a;color:#2b1a10}
+#testm .tmk{display:flex;align-items:center;gap:10px;padding:8px 12px 6px} #testm .tmk h2{margin:0;font:900 20px Grandstander,sans-serif;color:#fff;flex:1} #testm .tmk p{margin:0;font-size:13px} #testm .tmk [data-tzu]{background:#3f8a2c;color:#fff} #testm .tmk [data-tx]{width:44px;font-size:24px;text-align:center;padding:0}
+#testm nav{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;flex:none} #testm nav button{flex:none}
+#testm .tmi{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#3d2716;padding:4px 12px 24px}
+#testm h3{margin:12px 0 6px;font:900 15px Grandstander,sans-serif;color:#ffc83a} #testm .tmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:7px} #testm .tmg b{color:#ffc83a}
+#testm .tmw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px} #testm .tmw span{width:52px;font-size:14px}

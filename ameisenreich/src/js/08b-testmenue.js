@@ -1,0 +1,129 @@
+// ---------- Testmenü: gezielt an jede Stelle des Spiels springen ----------
+// Vor der öffentlichen Veröffentlichung TESTMENUE auf false setzen, dann ist nichts davon zu sehen.
+// Der echte Spielstand wird beim ersten Test gesichert (Schlüssel TKEY, auch im Speicher) und kommt mit einem Tipp zurück.
+const TESTMENUE = true, TKEY = 'ar-testsicherung.v1';
+const TM = {alt:store.get(TKEY), tab:'level', stand:0, karten:1};
+const tmAn = () => TESTMENUE && (!navigator.webdriver || /[?&#]testmenue/.test(location.href));
+const tmKopie = o => JSON.parse(JSON.stringify(o)), tmFuell = (o,n) => { for (const k in o) delete o[k]; Object.assign(o,tmKopie(n)); };
+function tmSichern(){   // nur beim ersten Test, danach bleibt die Sicherung unangetastet
+  if (TM.alt) return; if (G && !G.demo && !duelOn()) saveGame();
+  TM.alt = {cards:tmKopie(cards), settings:tmKopie(settings), nek:tmKopie(NEK), tat:tmKopie(TAT), ach:tmKopie(achDone), spiel:store.get(SAVE_KEY), bak:store.get(SAVE_BAK)};
+  if (!store.set(TKEY,TM.alt)) toast('Achtung: Die Sicherung hält nur, solange das Spiel offen ist.','danger');
+}
+function tmZurueck(){
+  const A = TM.alt; if (!A) return; tmFilmZu(); if (duelOn()) duelClose(); closeModal();
+  tmFuell(cards,A.cards); tmFuell(settings,A.settings); tmFuell(NEK,A.nek); tmFuell(TAT,A.tat); tmFuell(achDone,A.ach);
+  saveCards(); saveSettings(); saveNek(); tatT.save(); store.set('ameisenreich.ach',achDone);
+  TM.alt = null; $('end').hidden = true; showMenu();   // erst das Menü zeigen: es speichert nichts mehr aus dem Test
+  if (A.spiel) store.set(SAVE_KEY,A.spiel); else store.del(SAVE_KEY); if (A.bak) store.set(SAVE_BAK,A.bak); else store.del(SAVE_BAK);
+  store.del(TKEY); syncMenu(); tmKnopf(); toast('Dein eigener Spielstand ist wieder da.','good');
+}
+// ---- Spielstand wie bei einem Spieler, der n Level geschafft hat
+const tmRein = k => !isZ(k) && !isG(k) && !isK(k);
+function tmDeck(){ const c = Object.keys(cards.c).filter(k => cards.c[k] && NATUR[k]), H = HAUPT.filter(k => cards.c[k]).reverse(), z = c.filter(isZ)[0], w = c.filter(k => isW(k) && !H.includes(k))[0];
+  return [...new Set(['lasius','flavus',H[0],'rufa',z,H[1],'campo',w,...H.slice(2),...c.filter(tmRein)].filter(k => k && cards.c[k]))].slice(0,rvn()); }
+function tmStand(n){
+  tmSichern(); const v2 = cards.v2; tmFuell(cards,CARDS0()); cards.v2 = v2 || 1; n = Math.max(0,Math.min(STORY.length,n)); cards.won = n; cards.vl = Math.min(VL_MAX,n+1);
+  for (let i=0;i<n;i++){ const L = STORY[i]; for (const k of [].concat(L.gibt || [])) cards.c[k] = 1; if (L.rang) cards.rang = Math.max(cards.rang,L.rang); cards.st[i] = 3; }
+  const alle = Object.keys(NATUR).filter(k => tmRein(k) && !HAUPT.includes(k)).sort((a,b) => NATUR[a].r-NATUR[b].r); if (n > 1) for (const k of alle.slice(0,Math.ceil(alle.length*Math.min(1,.2+n/45)))) cards.c[k] = cards.c[k] || 1;
+  if (n >= ZAB) for (const k of ZAHM_KEYS.filter((k,i) => i%Math.max(1,Math.round(30/(n-ZAB+2))) === 0)) cards.c[k] = 1;
+  for (const k in cards.c) cards.c[k] = 1+Math.floor(Math.max(0,n-3)*.28);
+  cards.kq = Object.keys(RQ).filter(k => RQ[k].ab <= cards.vl); cards.auf = Object.keys(AUFAB).filter(k => aufAb(k,n)); if (n >= 25) cards.erb = [30,18,8,3];
+  cards.deck = tmDeck(); settings.gs = undefined; settings.fuehr = 0; settings.story = Math.min(n,STORY.length-1); if (n) nStand(); saveCards(); saveSettings();
+}
+// ---- Fertiges Nest: 0 = wie im Spiel, 1 = halb gebaut, 2 = groß. Gänge auf festen Höhen, darunter je vier Räume zu 4 × 2 Blöcken
+function tmNest(c,gross){
+  if (!gross) return; const N = c.nest, R = c.rev, cx = NW>>1, F = R.deck.filter(isR).slice(0,gross > 1 ? 9 : 2);
+  const Z = gross > 1 ? ['lager','brut','brut','lager',...F] : ['lager','brut',...F], reihen = Math.ceil(Z.length/4), SX = [cx+3,cx-6,cx+8,cx-11], auf = (x,y) => { const i = nIdx(x,y); N.t[i] = 0; N.mk[i] = 0; if (N.it) N.it[i] = 0; return i; };
+  R.solo = 0; R.sawQ = true; for (let y=0;y<=reihen*4+2;y++) auf(cx,y); const B = [];
+  Z.forEach((z,k) => { const r = ((k/4)|0)+1, y = r*4, x0 = SX[k%4], w = gross > 1 || k < 2 ? 4 : Math.max(2,Math.ceil(NATUR[z].min/2)); for (let x=Math.min(cx,x0);x<=Math.max(cx,x0+w-1);x++) auf(x,y); for (let b=1;b<3;b++) for (let a=0;a<w;a++) B.push([auf(x0+a,y+b),z]); });
+  const qy = reihen*4+2; for (let y=qy;y<qy+2;y++) for (let x=cx;x<cx+2;x++) auf(x,y); N.ver++; R.mv++;
+  const m = moveQueen(c,cx,qy); if (m) throw Error('Testnest: '+m);
+  for (const [i,z] of B) if (revBau(c,i,z,true)){ N.fit[i] = 1; R.mv++; } N.ver++; R.mv++;
+  const setz = (sp,n) => { const T = zTiles(c,isR(sp) ? rvId(c,sp) : BRUT), l = T.length ? T : queenTiles(c); for (let k=rvPop(c,sp);k<n;k++) revAnt(c,sp,l[k%l.length]); };
+  const V = R.deck.filter(k => !isR(k) && !isW(k)), platz = Math.floor((wCap(c)-wVoll(c))*(gross > 1 ? .9 : .6)); V.forEach(sp => setz(sp,rvPop(c,sp)+Math.max(2,Math.floor(platz/V.length/platzW(sp)))));
+  for (const sp of R.deck) if (isR(sp) || isW(sp)) setz(sp,Math.ceil(rvCap(c,sp)*(gross > 1 ? .9 : .6)));
+  for (const sp of R.deck) R.auto[sp] = true; c.maxHp = Math.max(c.maxHp,REV.queenHp); c.hp = c.maxHp; c.food = Math.round(revStore(c)*.8); R.qf = Math.min(c.food,60); c.mat.chit = gross > 1 ? 60 : 25;
+}
+function tmLevel(i,gross = TM.stand){
+  tmSichern(); if (TM.karten) tmStand(i); else { const D = cards.deck.filter(k => cards.c[k] && NATUR[k]).slice(0,rvn()); cards.deck = deckOk(D) ? D : tmDeck(); }
+  tmZu(); $('end').hidden = true; beginStory(i); if (gross){ tmNest(G.colonies[0],gross); settings.tippZu = true; camStart(); revHud(); } saveGame(); tmKnopf();
+}
+// ---- Ereignisse. Passt das laufende Level nicht, startet ein passendes mit großem Nest
+const tmL = f => STORY.findIndex(f), tmSpielt = () => !!(G && !G.demo && !G.over && G.opts.mode === 'story' && G.colonies[0].rev);
+function tmIn(f,ok = () => true,gross = 2){ tmSichern(); const da = tmSpielt() && ok(G.cfg.story,G.opts.level) && !G.colonies[0].rev.solo; if (!da){ const i = tmL(ok); const k = TM.karten; TM.karten = 1; try { tmLevel(i,gross); } finally { TM.karten = k; } } tmZu(); f(G.colonies[0],G.cfg.story,G.colonies[0].rev); revHud(); }
+function tmZeig(x,y){ setView('surface'); reveal(x,y,5); cam.x = x-VW/cam.z/2; cam.y = y-VH/cam.z/2; clampCam(); }
+const tmNah = (c,a,b) => findFree(rnd,300,(x,y) => { const d = Math.hypot(x-c.x,y-c.y); return d > a && d < b; }) || edgeSpot(c);
+const tmTier = (r,ph) => tmIn(c => { for (const b of G.bugs) if (b.z) b.hp = -1; G.bugs = G.bugs.filter(b => !b.z); const l = ZAHM_KEYS.filter(k => NATUR[k].r === r), b = zNeu(l[Math.random()*l.length|0]); if (!b) return toast('Kein Platz für das Tier, bitte noch einmal.');
+  const p = tmNah(c,170,320); b.x = p.x; b.y = p.y; b.z.seen = true; if (ph > 1){ b.hp = b.maxHp*.12; b.z.ph = 2; b.z.rt = ZT.ruhe; } if (ph > 2){ b.z.ph = 3; b.z.wart = 0; b.z.jt = G.t+8; b.z.jag = ZT.jaeger[b.z.r]; b.hp = b.maxHp*.7; zz().duft = 20; } G.zweg = {}; tmZeig(b.x,b.y); toast(SPECIES[b.z.sp].n+', '+RAR[r].n.toLowerCase()+'.','good'); },(L,i) => i+1 >= ZAB);
+const tmHp = v => tmIn(c => { c.ants.forEach((a,i) => { a.hp = Math.max(1,a.maxHp*(v || [.6,.38,.16][i%3])); }); toast('Dein ganzes Volk ist verletzt.','danger'); });
+const tmWetter = (k,z,z2) => tmIn((c,L) => { const B = gbZ(c); B[z] = G.t+(z2 || 0); if (k === 'flut') B.fa = B.fw = 0; if (k === 'laub') gStep(c,STEP); },L => !!L[k]);
+function tmBaue(){ tmIn(c => { const N = c.nest; let n = 0; for (let i=0;i<N.t.length;i++){ if (N.mk[i] === 1 && diggable(N.t[i])){ N.t[i] = 0; N.mk[i] = 0; n++; } } N.ver++; for (let i=0;i<N.t.length;i++) if (N.rv[i] && !N.fit[i]){ N.fit[i] = 1; delete N.pr[i]; n++; } N.ver++; c.rev.mv++; toast(n ? n+' Blöcke sind sofort fertig.' : 'Gerade ist nichts geplant. Erst graben oder bauen antippen.','good'); }); }
+function tmBaustelle(){ tmIn(c => { const T = zTiles(c,BRUT).concat(zTiles(c,LAGER)).slice(0,6); T.forEach(i => { c.nest.fit[i] = 0; c.nest.pr[i] = 0; }); c.nest.ver++; c.rev.mv++; c.food = revStore(c); setView('under'); toast('Sechs Baustellen. Deine Arbeiterinnen kneten Futter in den Boden.','good'); }); }
+const tmVor = s => tmIn(() => { dbgSkip(s); toast('Vorgespult: '+Math.round(s/60)+' Minuten Spielzeit.','good'); });
+const tmSeite = (n,f) => () => { tmSichern(); if (cards.won < n) tmStand(n); tmZu(); $('end').hidden = true; if (!G || !G.demo) showMenu(); f(); };
+const tmGeh = (p,f) => () => { goPage('home',true); goPage(p); if (f) f(); };
+const tmZucht = t => () => { goPage('zucht'); $('zuTabs').querySelectorAll('button')[t].click(); };
+const tmShop = (t,e = null) => () => { shopTab = t; euroSel = e; goPage('shop'); renderShop(); };
+function tmFilmZu(){ if (FILM.an()) FILM.ende(); }
+function tmFilm(ab,sek){ tmSichern(); tmZu(); tmFilmZu(); if (G && !G.demo) showMenu(); FILM.start({ab, fertig:() => showMenu()}); FILM.laden().then(() => setTimeout(() => { if (FILM.an()) FILM.zeit(sek || 0); },60)); }
+const tmSzene = (teil,i) => FILM.TEILE[teil].slice(0,i).reduce((s,z) => s+z[0],0)+.02;
+const TFILM = {teil1:['Der Weltenbaum','Der Bund','Das Herz bricht','Kälte und Hunger','Die Anklagen','Der Aufmarsch','Die Schlacht','Königin gegen Königin','Der Baum fällt'], teil2:['Keinen Schritt zurück','Durch die Reihen','Verletzt','Ihr Volk fällt','Der letzte Bissen','Eingraben','Allein unter der Erde','Das letzte Kind','Karmina stirbt','Die Larve frisst','Der Kokon','Der Anfang']};
+const tmRaum = k => tmSeite(AUFAB[k],() => { cards.won = Math.max(cards.won,AUFAB[k]); cards.auf = Object.keys(AUFAB).filter(r => r !== k && aufAb(r,cards.won)); saveCards(); showMenu(); });
+function tmEnde(won){ tmIn(c => { if (won){ c.hp = c.maxHp; } endGame(won); },() => true,1); }
+function tmSchluepf(){ tmSichern(); if (cards.won < 26) tmStand(26); cards.lar = [0,1,2,3].slice(0,LT.max).map(r => ({sp:rollSp(r,[],true) || rollSp(0,[],true), r, f:LT.futter[r], lv:LT.level[r]-1})); saveCards(); const k = TM.karten; TM.karten = 0; try { tmLevel(26,1); } finally { TM.karten = k; } endGame(true); }
+function tmDuell(mo){ return tmSeite(20,() => { goPage('duel'); DU.mo = mo; duelUeben(); }); }
+const TMENUE = {
+  ereignis:['Im Level', () => [
+    ['Zeit und Vorrat',[['1 Minute vor',() => tmVor(60)],['5 Minuten vor',() => tmVor(300)],['Lager voll',() => tmIn(c => { c.food = revStore(c); c.rev.qf = Math.max(c.rev.qf,60); })],['Lager leer',() => tmIn(c => { c.food = c.rev.qf = 0; })],['+50 Chitin',() => tmIn(c => { c.mat.chit += 50; })],['Karte aufdecken',() => tmIn(() => { G.fog.fill(1); G.fogDirty = true; setView('surface'); })]]],
+    ['Bauen',[['Baustellen kneten',tmBaustelle],['Alles sofort fertig',tmBaue],['Nest halb gebaut',() => tmIn(c => { tmNest(c,1); setView('under'); camStart(); })],['Nest groß',() => tmIn(c => { tmNest(c,2); setView('under'); camStart(); })]]],
+    ['Angriffe',[['Angriff jetzt',() => tmIn((c,L,R) => { const w = waveAt(L,R.wave,R.wz) || {k:'earwig',n:8,T:1}; spawnWave(c,w); setView('surface'); },L => !!(L.waves && L.waves.length))],['Großer Angriff',() => tmIn(c => { spawnWave(c,{k:'earwig',n:22,T:2}); setView('surface'); })],['Anführer jetzt',() => tmIn((c,L,R) => { R.bT = G.t+.1; R.boss = false; R.bossWarn = true; setView('surface'); },L => !!L.boss)],['Feinde im Nest',() => tmIn(c => { spawnWave(c,{k:'earwig',n:8,T:1}); for (const b of G.bugs) if (b.wave){ b.x = c.x+NEST_R+6; b.y = c.y; } setView('under'); })],['Alle Feinde weg',() => tmIn((c,L,R) => { G.bugs = G.bugs.filter(b => !b.wave); G.spiders = G.spiders.filter(s => !s.boss); R.inv = []; R.waveOn = false; if (R.boss) R.bossK = true; c.hp = c.maxHp; })],['Königin fast tot',() => tmIn(c => { c.hp = c.maxHp*.12; c.lastHit = G.t; setView('under'); })]]],
+    ['Verletzungen',[['Alle Stufen gemischt',() => tmHp()],['Alle leicht',() => tmHp(.6)],['Alle schwer',() => tmHp(.16)]]],
+    ['Wetter und Gebiete',[['Regen',() => tmIn(() => { G.rain.on = true; G.rain.end = G.t+30; setView('surface'); })],['Hitze',() => tmLevel(tmL(L => !!L.heat),2)],['Laubfall',() => tmWetter('laub','lt')],['Hochwasser',() => tmWetter('flut','ft')],['Schneesturm',() => tmWetter('frost','rt')],['Spinnennetze',() => tmIn(c => { const q = qMap(c); let n = 0; for (let i=0;i<q.length && n<8;i+=3) if (q[i] > 1 && c.nest.t[i] === 0){ gNetz(c,i); n++; } setView('under'); },L => !!L.netze)]]],
+    ['Level beenden',[['Gewinnen',() => tmEnde(true)],['Verlieren',() => tmEnde(false)]]],
+  ]],
+  zahm:['Tiere', () => [
+    ['Wildes Tier in der Nähe',RAR.map((r,i) => [r.n,() => tmTier(i,1)])], ['Schon erschöpft: füttern',RAR.map((r,i) => [r.n,() => tmTier(i,2)])], ['Vertraut dir: Duftspur legen',RAR.map((r,i) => [r.n,() => tmTier(i,3)])],
+    ['Unbekannte Larven',[['Larve auf der Wiese',() => tmIn(c => { cards.lar = []; const p = tmNah(c,150,260); zz().lar = [{...zLarveNeu(), x:p.x, y:p.y}]; tmZeig(p.x,p.y); },(L,i) => i+1 >= LAB)],['Drei Larven im Nest',tmSeite(26,() => { cards.lar = [0,1,3].map(r => ({sp:rollSp(r,[],true) || rollSp(0,[],true), r, f:0, lv:0})); saveCards(); goPage('cards'); })],['Larven schlüpfen',tmSchluepf]]],
+  ]],
+  lobby:['Lobby', () => [
+    ['Räume',[['Lobby',tmSeite(1,() => goPage('home',true))],['Levelkarte',tmSeite(1,() => goPage('map'))],['Karten',tmSeite(5,() => goPage('cards'))],['Königinnen',tmSeite(5,() => goPage('queen'))],['Insektenbuch',tmSeite(26,() => { goPage('cards'); cardArt = 'tier'; renderStory(); })],['Aufgaben',tmSeite(5,() => goPage('quests'))]]],
+    ['Zucht und Erbgut',[['Zucht',tmSeite(45,tmZucht(0))],['Mutation',tmSeite(45,tmZucht(1))],['Kreuzung',tmSeite(45,tmZucht(2))],['Erbstücke',tmSeite(45,tmZucht(3))],['+50 Erbgut je Sorte',() => { tmSichern(); cards.erb = cards.erb.map(n => n+50); saveCards(); syncMenu(); toast('Je 50 Erbgut dazu.','good'); }]]],
+    ['Schatzkammer',[['Schätze',tmSeite(5,tmShop('fenster'))],['Juwelen',tmSeite(5,tmShop('waben'))],['Traumkarten',tmSeite(5,tmShop('wunsch'))],['Nektar',tmSeite(5,tmShop('nektar'))],['+500 Nektar',() => { tmSichern(); nektar(500,'Test'); syncMenu(); toast('500 Nektar dazu.','good'); }]]],
+    ['Duell gegen den Computer',[['Normales Duell',tmDuell(0)],['Splitterraub',tmDuell(1)]]],
+    ['Raum bricht auf',[['Karten','ka'],['Schatzkammer','sc'],['Aufgaben','au'],['Duell','du']].map(([n,k]) => [n,tmRaum(k)])],
+  ]],
+  film:['Film', () => [
+    ['Ganz von vorn, wie ein neuer Spieler',[['Film, Teamwahl, Anleitung',() => { tmStand(0); settings.film = 0; settings.duelName = ''; settings.gs = undefined; settings.tippZu = false; settings.story = 0; saveSettings(); tmZu(); tmFilmZu(); showMenu(); FILM.start({erst:1, fertig:() => { beginStory(0); $('menu').hidden = true; tmKnopf(); }}); }],['Name und Anleitung',() => { tmStand(0); settings.duelName = ''; settings.tippZu = false; saveSettings(); tmZu(); beginStory(0); $('menu').hidden = true; geistStart(); tmKnopf(); }],['Führung in der Lobby',() => { tmStand(1); tmZu(); $('end').hidden = true; showMenu(); fuehrSetz(1); }]]],
+    ['Teil 1',TFILM.teil1.map((n,i) => [n,() => tmFilm('teil1',tmSzene('teil1',i))])], ['Teamwahl',[['Teamwahl',() => tmFilm('wahl')]]], ['Flucht',TFILM.teil2.map((n,i) => [n,() => tmFilm('teil2',tmSzene('teil2',i))])],
+  ]],
+  stand:['Spielstand', () => [
+    ['So weit bin ich im Spiel',[['Ganz neu',0],['Level 7',6],['Level 13',12],['Level 21',20],['Level 26',25],['Level 37',36],['Level 50',49],['Alles geschafft',50]].map(([n,k]) => [n,() => { tmStand(k); tmZu(); $('end').hidden = true; showMenu(); }])],
+    ['Dazu',[['Alle Karten',() => { tmSichern(); for (const k in NATUR) if (!isG(k)) cards.c[k] = Math.max(1,cards.c[k] || 0); saveCards(); syncMenu(); toast('Alle Karten sind da.','good'); }],['Alle Karten Stufe 5',() => { tmSichern(); cards.rang = 12; for (const k in NATUR) if (!isG(k)) cards.c[k] = Math.max(LVN[NATUR[k].r][4],cards.c[k] || 0); saveCards(); syncMenu(); toast('Alle Karten sind auf Stufe 5.','good'); }],['Alle Königinnen',() => { tmSichern(); cards.kq = Object.keys(RQ); saveCards(); syncMenu(); toast('Alle 15 Königinnen sind frei.','good'); }]]],
+    ['Für Fehler',[['Fehlerbericht kopieren',() => dbgCopy(dbgReport(),'Fehlerbericht')],['Werte und Regler',() => { tmZu(); dbgToggle(true); }]]],
+  ]],
+};
+// ---- Oberfläche
+function tmHtml(){
+  const T = [['level','Level'],...Object.keys(TMENUE).map(k => [k,TMENUE[k][0]])]; let h = '';
+  if (TM.tab === 'level') h = `<div class="tmw"><span>Start</span>${['Von Anfang an','Nest halb gebaut','Nest groß'].map((n,i) => `<button data-tst="${i}" aria-pressed="${TM.stand === i}">${n}</button>`).join('')}</div><div class="tmw"><span>Karten</span><button data-tka="1" aria-pressed="${!!TM.karten}">Passend zum Level</button><button data-tka="0" aria-pressed="${!TM.karten}">So wie gerade</button></div>`+
+    KAP.map(K => `<h3>${K.n}</h3><div class="tmg">${STORY.slice(K.von,K.bis+1).map((L,j) => `<button data-tlv="${K.von+j}"><b>${K.von+j+1}</b> ${L.n}</button>`).join('')}</div>`).join('');
+  else h = TMENUE[TM.tab][1]().map(([n,l],a) => `<h3>${n}</h3><div class="tmg">${l.map(([t],b) => `<button data-te="${a}.${b}">${t}</button>`).join('')}</div>`).join('');
+  return `<div class="tmk"><h2>Testmenü</h2>${TM.alt ? '<button data-tzu>Zurück zu meinem Spielstand</button>' : '<p>Dein Spielstand bleibt sicher.</p>'}<button data-tx aria-label="Schließen">×</button></div><nav>${T.map(([k,n]) => `<button data-tt="${k}" aria-pressed="${TM.tab === k}">${n}</button>`).join('')}</nav><div class="tmi">${h}</div>`;
+}
+function tmAuf(){
+  if (duelOn()) return toast('Beende zuerst das Duell.'); let e = $('testm');
+  if (!e){ e = document.createElement('div'); e.id = 'testm'; e.className = 'overlay'; e.hidden = true; e.setAttribute('role','dialog'); e.setAttribute('aria-label','Testmenü'); $('app').append(e); e.addEventListener('click',tmTipp); for (const t of ['pointerdown','wheel']) e.addEventListener(t,v => v.stopPropagation()); }
+  openModal('testm'); tmMal();
+}
+function tmMal(){ const e = $('testm'); e.innerHTML = tmHtml(); e.querySelector('.tmi').scrollTop = 0; }
+function tmZu(){ if (modal === 'testm') closeModal(); tmKnopf(); }
+function tmTipp(e){
+  const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+  try {
+    if (D.tx !== undefined) tmZu(); else if (D.tzu !== undefined) tmZurueck(); else if (D.tt){ TM.tab = D.tt; tmMal(); } else if (D.tst){ TM.stand = +D.tst; const s = $('testm').querySelector('.tmi').scrollTop; tmMal(); $('testm').querySelector('.tmi').scrollTop = s; } else if (D.tka){ TM.karten = +D.tka; tmMal(); }
+    else if (D.tlv) tmLevel(+D.tlv); else if (D.te){ const [a,c] = D.te.split('.'); TMENUE[TM.tab][1]()[a][1][c][1](); tmKnopf(); if (modal === 'testm'){ const s = $('testm').querySelector('.tmi').scrollTop; tmMal(); $('testm').querySelector('.tmi').scrollTop = s; } }
+  } catch(x){ dbgError(x,'testmenü'); toast('Dieser Test ging schief. Der Fehler steht im Fehlerbericht.','danger'); }
+}
+function tmKnopf(){ let b = $('testK'); if (!tmAn()){ if (b) b.remove(); return; } if (!b){ b = document.createElement('button'); b.id = 'testK'; b.textContent = 'Test'; b.onclick = tmAuf; $('app').append(b); } b.classList.toggle('an',!!TM.alt); b.setAttribute('aria-label',TM.alt ? 'Testmenü, ein Test läuft' : 'Testmenü'); }
+tmKnopf();

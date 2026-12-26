@@ -204,7 +204,7 @@ function duelEnd(how){   // how: win, lose, weg
   { const r = how === 'weg' || g.t < 120 ? null : expPlus(how === 'win' ? EXPT.duell : EXPT.niederlage,0,true); $('endExp').innerHTML = r ? `<div class="expb"><b>Volkslevel ${r.bis}</b><i><u style="--a:0%;--b:${Math.round(expTeil()*100)}%"></u></i><span>${cards.vl < VL_MAX ? '+'+r.exp+' EXP' : ''}</span></div>${r.bis > r.von ? `<p class="auf">Aufgestiegen!${r.neu.length ? ' Neu: '+r.neu.join(', ') : ''}</p>` : ''}` : ''; }
   $('endStars').innerHTML = ''; endZahlen(c.st.gathered,c.st.born,c.st.kills,c.nest.dug);
   if (how === 'weg') duelClose('Die Verbindung ging verloren.');
-  $('btnMenu').hidden = false; $('btnAgain').textContent = how === 'weg' ? 'Neues Duell' : 'Revanche'; endAction = () => { $('end').hidden = true; showMenu('duel'); }; const hw = (how === 'win' || how === 'lose') && hofSagt(how === 'win' ? 'sieg' : 'niederlage',2500); setTimeout(() => { hofStill(); $('end').hidden = false; }, hw ? 2400 : 700);
+  $('btnMenu').hidden = false; $('btnAgain').textContent = how === 'weg' ? 'Neues Duell' : 'Revanche'; endAction = () => { $('end').hidden = true; showMenu('duel'); }; const hw = (how === 'win' || how === 'lose') && hofSagt(how === 'win' ? 'sieg' : 'niederlage',2500); const g0 = G; setTimeout(() => { if (G !== g0) return; hofStill(); $('end').hidden = false; }, hw ? 2400 : 700);
 }
 
 // ---------- Anzeige ----------

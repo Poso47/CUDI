@@ -351,7 +351,7 @@ function endGame(won){
   endZahlen(c.st.gathered,c.st.born,c.st.kills,c.chambers.filter(Boolean).length,'bau','Kammern'); $('endExp').innerHTML = ''; $('endWende').hidden = true;
   $('btnMenu').hidden = false; if (old){ $('btnAgain').textContent = 'Zur Geschichte'; endAction = () => { $('end').hidden = true; showMenu('map'); }; }
   else { $('btnAgain').textContent = 'Neue Kolonie, gleiche Regeln'; endAction = () => begin({...o, seed:undefined}); }
-  setTimeout(() => { $('end').hidden = false; }, 900);
+  setTimeout(() => { if (G === g) $('end').hidden = false; }, 900);
 }
 
 document.addEventListener('keydown', e => {

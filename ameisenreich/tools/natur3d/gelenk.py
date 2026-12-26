@@ -117,6 +117,9 @@ class Laeufer:
         soll=[]
         for k,f in s.fuss.items():
             b=F['bein'][k]; h=s.heim(b,s.pos,g)+v*min(.16,dauer*.95); gr=(b['i']+(b['e']>0))%2
+            if r.get('wurf',0)>.5: f['s']=None; f['war']=1; continue   # wird herumgeschleudert: die Beine hängen am Körper, siehe unten
+            if r.get('rutsch',0)>.5:   # rutscht: Beine breit gegen den Boden gestemmt, ohne zu treten
+                h0=s.heim(b,s.pos,g)-v*.035; h0+=(h0-s.pos)*.12; h0.z=0; f['p']=f['p'].lerp(h0,1-math.exp(-26*dt)); f['s']=None; f.pop('war',0); continue
             if luft>.5: zp=s.heim(b,s.pos,g)+V((0,0,r.get('z',0)*1.0+.12*S(t*9+b['i']*1.3)))+V((-.25*b['i']+.2,0,0)); f['p']=f['p'].lerp(zp,1-math.exp(-14*dt)); f['s']=None; f['war']=1; continue
             if f.pop('war',0): f['s']=0; f['v']=f['p'].copy()
             if f['s'] is not None:
@@ -129,7 +132,9 @@ class Laeufer:
             if inluft[1-gr]==0 or d>weit*2.1: s.fuss[k]['s']=0; s.fuss[k]['v']=s.fuss[k]['p'].copy(); inluft[gr]+=1
         # Körper: atmet, federt über den Beinen, legt sich in die Bewegung
         vorn=Matrix.Rotation(-g,3,'Z')@s.a; at=S(t*2.6+(2 if F['nyx'] else 0)); hoch=np.mean([f['p'].z for f in s.fuss.values()]); si=s.sinkt.zu(V((max(-.35,min(.35,-vorn.x*.012)),vorn.y*.008,(hoch-.03)*.35 if luft<.5 else 0)),dt)
-        nick=r.get('nick',0)-si.x*.5; roll=r.get('roll',0)+si.y; z=r.get('z',0)+.018*at+si.z; mi_=V((0,0,1.15)); M=T_(s.pos+V((0,0,z)))@Rz(g)@um(mi_+V((-.35,0,-.25)),Ry(-nick))@um(mi_,Rx(roll)); X={'B':M,'K':M,'C':M}
+        nick=r.get('nick',0)-si.x*.5; roll=r.get('roll',0)+si.y; z=r.get('z',0)+.018*at+si.z; mi_=V((0,0,1.15)); M=T_(s.pos+V((0,0,z)))@Rz(g)@um(mi_+V((-.35,0,-.25)),Ry(-nick-r.get('salto',0)))@um(mi_,Rx(roll+r.get('rolle',0))); X={'B':M,'K':M,'C':M}
+        if r.get('wurf',0)>.5:
+            for k,f in s.fuss.items(): b=F['bein'][k]; f['p']=f['p'].lerp(M@V((b['f'].x*.8,b['f'].y*.72,.35+.22*S(t*11+b['i']*1.7+b['e']))),1-math.exp(-20*dt)); f['p'].z=max(0,f['p'].z)
         ks=s.fk.zu(V((r.get('kopf',(0,0))[0]-.35*si.x,r.get('kopf',(0,0))[1],0)),dt); K=M@um(F['nacken'],Rz(ks.y)@Ry(-ks.x)); X['K']=X['C']=K
         if F['nyx']: X['K']=X['C']=M
         for e,sg in(('r',-1),('l',1)):

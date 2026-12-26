@@ -22,6 +22,9 @@ zahm2 zahm-test.mjs $B z2,z3,l
 duft duft-test.mjs $B
 kraft kraft-test.mjs
 debug debug-test.mjs 50
+testmenue1 testmenue-test.mjs - level
+testmenue3 testmenue-test.mjs - gross
+testmenue2 testmenue-test.mjs - rest
 zucht zucht-test.mjs"
 geraete=$(for t in A B C D E F; do echo "geraete$t geraete-test.mjs $t"; done; for t in 1/3 2/3 3/3; do echo "geraeteG${t%/3} geraete-test.mjs G $t"; done)
 rundgang=$(for t in neu mitte ende tiere; do echo "rund_$t rundgang.mjs $B $t"; done)
