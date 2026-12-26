@@ -75,37 +75,17 @@ function insSprite(k,T,f){
   return INS_SPR[id] = cv2;
 }
 function drawBug(b,tt){
-  blutSpur(b,b.x,b.y,false,bugSz(b.k,b.T)); const I = INSECTS[b.k], sz = bugSz(b.k,b.T)*(b.king ? 1.9 : 1), w = sz*1.68, up = I.fly ? 9+Math.sin(tt*5+b.ph)*2 : I.beh === 'plague' && !b.idle ? Math.max(0,Math.sin(((b.ph*.35)%1)/.45*3.14))*7 : 0;
+  blutSpur(b,b.x,b.y,false,bugSz(b.k,b.T)); const I = INSECTS[b.k], sz = bugSz(b.k,b.T)*(b.king ? 1.9 : 1), w = sz*1.68, up = I.fly && !b.singt ? 9+Math.sin(tt*5+b.ph)*2 : I.beh === 'plague' && !b.idle ? Math.max(0,Math.sin(((b.ph*.35)%1)/.45*3.14))*7 : 0;
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(b.x+2+up*.4,b.y+3+up*.6,sz*.46,sz*.22,b.a,0,6.283); ctx.fill();
-  if (I.beh === 'ambush' && b.idle && G.t-(b.hit ?? -9) > 2) ctx.globalAlpha = .45;
+  if (I.beh === 'ambush' && b.idle && G.t-(b.hit ?? -9) > 2) ctx.globalAlpha = .45; faVorne(b,tt);
   if (b.king && kingBild(kingOf(gbL(),G.colonies[0].rev),b.x,b.y,b.a,w*1.05,b.ph,...twAkt(b,twGeht(b,b.x,b.y,w,'tier')))){ ctx.restore(); if (b.hp < b.maxHp) bar(b.x,b.y-sz*.6,Math.max(12,sz*.9),b.hp/b.maxHp,'#e0573f'); return; }
-  const [ak,ap] = b.play > 0 ? ['tot',1] : twAkt(b,twGeht(b,b.x,b.y,sz*(b.k === 'ladybug' ? 2 : 1.5),b.k === 'ladybug' ? 'marien' : 'tier')), fl = I.fly && ak !== 'biss';
+  const [ak,ap] = b.play > 0 || b.liegt > G.t ? ['tot',1] : b.gr ? ['grab',tt*1.4] : twAkt(b,twGeht(b,b.x,b.y,sz*(b.k === 'ladybug' ? 2 : 1.5),b.k === 'ladybug' ? 'marien' : 'tier')), fl = I.fly && !b.singt && ak !== 'biss' && ak !== 'tot';
   if (!twFeind(b.k,b.T,fl ? 'flug' : ak,fl ? tt*4 : ap,b.x,b.y-up,b.a,sz)){ const fr = insSprite(b.k,b.T,0); ctx.translate(b.x,b.y-up); ctx.rotate(b.a); ctx.drawImage(fr,-w/2,-w/2,w,w); } ctx.restore();
   if (b.carry){ ctx.fillStyle = '#f0d9a0'; ctx.strokeStyle = '#4a3418'; ctx.lineWidth = .8; ctx.beginPath(); ctx.arc(b.x+Math.cos(b.a)*sz*.55,b.y+Math.sin(b.a)*sz*.55,2.4,0,6.283); ctx.fill(); ctx.stroke(); }
   if (b.hp < b.maxHp) bar(b.x,b.y-up-sz*.45-5,Math.max(12,sz*.8),b.hp/b.maxHp,'#e0573f');
 }
 function bar(x,y,w,p,c){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(x-w/2,y,w,4,2); ctx.fill(); ctx.fillStyle = c; roundRect(x-w/2+.7,y+.7,Math.max(2,(w-1.4)*p),2.6,1.3); ctx.fill(); }
-const NEST_SPR = {};
-function insNestSprite(kind){
-  if (NEST_SPR[kind]) return NEST_SPR[kind];
-  const c = document.createElement('canvas'); c.width = c.height = 220; const x = c.getContext('2d'), R = mulberry32(kind.length*97+kind.charCodeAt(0)); x.translate(110,118); x.lineJoin = x.lineCap = 'round';
-  const OUT = '#1c120c', blob = (cx,cy,rx,ry,c1,c2,n=14,w=.12) => { const g = x.createRadialGradient(cx-rx*.35,cy-ry*.45,2,cx,cy,Math.max(rx,ry)*1.15); g.addColorStop(0,c1); g.addColorStop(1,c2); x.fillStyle = g; x.beginPath();
-    for (let i=0;i<=n;i++){ const a = i/n*6.283, k = i === n ? 1 : 1-w*R(); const px = cx+Math.cos(a)*rx*k, py = cy+Math.sin(a)*ry*k; i ? x.lineTo(px,py) : x.moveTo(px,py); } x.closePath(); x.fill(); x.strokeStyle = OUT; x.lineWidth = 4; x.stroke(); };
-  const hole = (cx,cy,rx,ry) => { x.fillStyle = '#140c07'; x.beginPath(); x.ellipse(cx,cy,rx,ry,0,0,6.283); x.fill(); x.strokeStyle = 'rgba(255,230,190,.35)'; x.lineWidth = 2; x.beginPath(); x.ellipse(cx,cy+1,rx+1,ry+1,0,.3,2.8); x.stroke(); };
-  x.fillStyle = 'rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(8,36,84,40,0,0,6.283); x.fill();
-  if (kind === 'mound'){ blob(0,26,82,40,'#c98d5a','#7a4526'); for (const [px,py,w,h] of [[-40,8,20,42],[38,2,22,52],[0,-10,30,78]]) blob(px,py,w,h,'#dca06a','#8a4f2c',12,.16); hole(0,30,13,10); hole(-40,20,6,7); hole(38,14,7,8); hole(6,-22,6,8); }
-  else if (kind === 'paper'){ blob(0,4,72,62,'#d9d2c2','#8d8373',20,.05); x.strokeStyle = 'rgba(90,78,62,.6)'; x.lineWidth = 3; for (let i=0;i<6;i++){ x.beginPath(); x.ellipse(0,8+i*3,66-i*9,54-i*9,0,3.3,6.1); x.stroke(); }
-    for (let r=-2;r<=2;r++) for (let q=-2;q<=2;q++){ if (Math.abs(r+q) > 2) continue; const cx = q*17+r*8.5, cy = 16+r*14.5; x.beginPath(); for (let i=0;i<6;i++){ const a = i/6*6.283+.52; x.lineTo(cx+Math.cos(a)*9.4,cy+Math.sin(a)*9.4); } x.closePath(); x.fillStyle = R() < .3 ? '#f1e6c8' : '#3b2f22'; x.fill(); x.strokeStyle = '#b8a988'; x.lineWidth = 2.4; x.stroke(); } }
-  else if (kind === 'wood'){ x.save(); x.rotate(-.18); const g = x.createLinearGradient(0,-36,0,40); g.addColorStop(0,'#9a6a42'); g.addColorStop(1,'#4a2c18'); x.fillStyle = g; x.beginPath(); x.roundRect(-88,-32,170,66,24); x.fill(); x.strokeStyle = OUT; x.lineWidth = 4; x.stroke();
-    x.strokeStyle = 'rgba(30,16,8,.5)'; x.lineWidth = 2.6; for (let i=0;i<9;i++){ const y = -24+i*6.6, a = -78+R()*30; x.beginPath(); x.moveTo(a,y); x.lineTo(a+40+R()*70,y+(R()-.5)*4); x.stroke(); }
-    x.fillStyle = '#d9ac74'; x.beginPath(); x.ellipse(72,1,14,31,0,0,6.283); x.fill(); x.strokeStyle = OUT; x.lineWidth = 3.4; x.stroke(); x.strokeStyle = 'rgba(110,64,30,.7)'; x.lineWidth = 2; for (const k of [.7,.42]){ x.beginPath(); x.ellipse(72,1,14*k,31*k,0,0,6.283); x.stroke(); }
-    x.fillStyle = '#7f9a3e'; for (let i=0;i<9;i++){ x.beginPath(); x.ellipse(-70+R()*110,-30+R()*7,8+R()*8,5,0,0,6.283); x.fill(); } hole(-16,8,18,14); hole(-54,14,8,7); x.restore(); }
-  else if (kind === 'foam'){ x.strokeStyle = OUT; x.lineWidth = 13; x.beginPath(); x.moveTo(-70,60); x.quadraticCurveTo(-10,20,62,-70); x.stroke(); x.strokeStyle = '#7d8f42'; x.lineWidth = 7; x.stroke(); blob(2,0,34,46,'#f1dfae','#a87f45',16,.08); x.strokeStyle = 'rgba(110,74,30,.6)'; x.lineWidth = 3; for (let i=0;i<7;i++){ x.beginPath(); x.moveTo(-26,-32+i*11); x.quadraticCurveTo(2,-24+i*11,30,-32+i*11); x.stroke(); } }
-  else if (kind === 'leaf'){ const cs = ['#8a5a2a','#b5762f','#6f7a34','#9c4526','#c79a45']; for (let i=0;i<26;i++){ const a = R()*6.283, d = 66*(1-i/30); x.save(); x.translate(Math.cos(a)*d,Math.sin(a)*d*.6+8-i*.5); x.rotate(R()*6.283); x.fillStyle = cs[(R()*5)|0]; x.beginPath(); x.moveTo(-24,0); x.quadraticCurveTo(0,-17,24,0); x.quadraticCurveTo(0,17,-24,0); x.fill(); x.strokeStyle = OUT; x.lineWidth = 2.6; x.stroke(); x.beginPath(); x.moveTo(-20,0); x.lineTo(20,0); x.lineWidth = 1.4; x.stroke(); x.restore(); } hole(0,20,15,10); }
-  else { blob(0,12,74,46,'#b08254','#5d3d22',18,.1); for (let i=0;i<12;i++){ const a = i/12*6.283; const g = 100+R()*60|0; x.fillStyle = `rgb(${g+14},${g+6},${g-8})`; x.beginPath(); x.ellipse(Math.cos(a)*56,12+Math.sin(a)*33,9+R()*5,7+R()*4,a,0,6.283); x.fill(); x.strokeStyle = OUT; x.lineWidth = 2.6; x.stroke(); } hole(0,14,28,18); }
-  return NEST_SPR[kind] = c;
-}
 function drawInsLabel(n){
   const I = INSECTS[n.k], s = fnbBreit(n.k,n.T)*1.36;
   ctx.font = '700 11px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -117,5 +97,5 @@ function renderInsectHelp(){
   const el = $('insHelp'); if (!el || el.children.length) return;
   for (const k of INS_KEYS){ const I = INSECTS[k], d = document.createElement('div'), c = document.createElement('canvas'); d.className = 'ins'; c.width = c.height = 168;
     c.getContext('2d').drawImage(insSprite(k,1,1),0,0); d.append(c);
-    const p = document.createElement('p'); p.innerHTML = `<b>${I.n}</b> <small>${I.cap >= 18 ? 'Schwarm' : I.arm >= .4 ? 'Panzer' : I.fly ? 'Flieger' : I.beh === 'ambush' ? 'Jäger' : 'Wächter'} · ${I.cap ? 'bis zu '+I.cap+' je Nest am Anfang' : 'ohne Nest'}</small><br>${I.d}${NATUR_G[k] ? '<br><em>In der Natur: '+NATUR_G[k]+'</em>' : ''}`.replace('bis zu '+I.cap, 'etwa '+Math.round(I.cap*.75)); d.append(p); el.append(d); }
+    const p = document.createElement('p'); p.innerHTML = `<b>${I.n}</b> <small>${I.cap >= 18 ? 'Schwarm' : I.arm >= .4 ? 'Panzer' : I.fly ? 'Flieger' : I.beh === 'ambush' ? 'Jäger' : 'Wächter'} · ${I.cap ? 'bis zu '+I.cap+' je Nest am Anfang' : 'ohne Nest'}${FAT[k] ? ' · ab Level '+FAT[k].ab : ''}</small><br>${I.d}${NATUR_G[k] ? '<br><em>In der Natur: '+NATUR_G[k]+'</em>' : ''}`.replace('bis zu '+I.cap, 'etwa '+Math.round(I.cap*.75)); d.append(p); el.append(d); }
 }

@@ -65,7 +65,7 @@ function revRender(c,L,tt){
   if (!kD) kZ();
   leichen(L);
   // Eindringlinge
-  const iA = (u,p) => { blutSpur(u,(p.x-ox)/ts,(p.y+ts*.15-oy)/ts,true,.75); const Z = u.k === 'spider' || u.k === 'ladybug'; twGeht(u,(p.x-ox)/ts,(p.y-oy)/ts,u.king ? 2.5 : INV_X[u.k] && INV_X[u.k].sp ? antLen(INV_X[u.k].sp)*ART_K : nestLen(u.k,u.T,1)*(u.k === 'ladybug' ? 2 : 1.5),Z ? 'wolf' : INV_X[u.k] && INV_X[u.k].sp && !isZ(INV_X[u.k].sp) ? 'ameise' : 'tier'); return twAkt(u,p.a !== null); };
+  const iA = (u,p) => { blutSpur(u,(p.x-ox)/ts,(p.y+ts*.15-oy)/ts,true,.75); const Z = u.k === 'spider' || u.k === 'ladybug'; twGeht(u,(p.x-ox)/ts,(p.y-oy)/ts,u.king ? 2.5 : INV_X[u.k] && INV_X[u.k].sp ? antLen(INV_X[u.k].sp)*ART_K : nestLen(u.k,u.T,1)*(u.k === 'ladybug' ? 2 : 1.5),Z ? 'wolf' : INV_X[u.k] && INV_X[u.k].sp && !isZ(INV_X[u.k].sp) ? 'ameise' : 'tier'); return u.liegt > g.t ? ['tot',1] : twAkt(u,p.a !== null); };
   R.inv.forEach((u,k) => { const p = pos(u), big = u.k === 'spider', off = ((k*29)%7-3)/7*ts*(big ? 0 : .4); if (p.a !== null) u.na = p.a; const x = p.x+off, y = p.y+off*.6; oval(ctx,x,y+ts*.2,ts*.5,ts*.16,0,'rgba(60,10,6,.3)');
     if (big){ const s = {x:0,y:0,a:0,ph:u.ph,hp:1,maxHp:1,akt:iA(u,p)}; ctx.save(); ctx.translate(x,y); ctx.rotate(u.na ?? 1.57); ctx.scale(ts/22,ts/22); drawSpider(s); ctx.restore(); }
     else if (INV_X[u.k] && INV_X[u.k].sp && istBild(INV_X[u.k].sp)){ ctx.strokeStyle = 'rgba(255,60,40,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x,y+ts*.1,ts*.5,ts*.3,0,0,6.283); ctx.stroke(); nestAnt(INV_X[u.k].sp,1,x,y,u.na ?? 1.57,antLen(INV_X[u.k].sp)*ts,...iA(u,p)); }
@@ -77,7 +77,7 @@ function revRender(c,L,tt){
     if (u.hitT && g.t-u.hitT < .25) bissFx(x,y,k,(g.t-u.hitT)/.25,ts*(big || u.king ? 1.1 : .7));
     bar(x,y-ts*(big ? 1.1 : u.king ? 1.45 : .7),ts*(big ? 2 : .9),u.hp/u.maxHp,'#ff6a4a'); });
   dunkelheit(c,L,tt);
-  gNest(c,L,tt); zNest(c,L); kNestBild(c,L,tt); raubOben(c,L,pos);
+  gNest(c,L,tt); zNest(c,L); kNestBild(c,L,tt); raubOben(c,L,pos); faNest(c,L,tt,ts,pos);
   if (R.fund && g.t-R.fund.t < 2){ const F = R.fund, k = (g.t-F.t)/2, a = tileC(L,F.i), y = a.y-ts*k*.9; ctx.globalAlpha = Math.min(1,(1-k)*2.5); for (let j=0;j<7;j++){ const w = j*.9+k; ctx.strokeStyle = 'rgba(255,232,150,.8)'; ctx.lineWidth = ts*.05; ctx.beginPath(); ctx.moveTo(a.x+Math.cos(w)*ts*(.35+k*.3),y+Math.sin(w)*ts*(.35+k*.3)); ctx.lineTo(a.x+Math.cos(w)*ts*(.5+k*.4),y+Math.sin(w)*ts*(.5+k*.4)); ctx.stroke(); } if (F.k === 'chit') sorte('chit',a.x,y,ts*.24); else klumpen([0,1,2].map(j => ['leaf',a.x+(j-1)*ts*.2,y+(j%2)*ts*.13,j]),ts*.13); nText('+'+F.n,a.x+ts*.5,y-ts*.32,Math.max(12,ts*.3),'#fff3b0'); ctx.globalAlpha = 1; }
   // Aufwertung fertig: Schein über dem Revier
   if (R.neu && g.t-R.neu.t < 2.5){ const l = isR(R.neu.sp) ? rvTiles(c,R.neu.sp) : queenTiles(c), k = (g.t-R.neu.t)/2.5; ctx.fillStyle = `rgba(255,240,170,${.5*(1-k)})`; for (const i of l){ const a = tileC(L,i); ctx.beginPath(); ctx.arc(a.x,a.y,ts*(.4+k*.7),0,6.283); ctx.fill(); } }

@@ -2,7 +2,7 @@
 // Neue Art: hier eintragen, Zeichnung in 05c-insects-draw.js. beh = Verhalten, arm = Anteil des Schadens, den der Panzer schluckt,
 // cap = Tiere je Nest, breed = Sekunden je Tier, lv = ab welcher Bedrohungsstufe die Art auftaucht, ag = Angriffsradius, sz = Körperlänge.
 const INSECTS = {
-  firebug:  {n:'Feuerwanze',      pl:'Feuerwanzen',      nest:'leaf',  beh:'graze', hp:16, dmg:1.5,spd:16, arm:0,   cap:18, breed:13, lv:0, ag:18, sz:13, nhp:260, food:3,  chit:.3, bio:['forest','meadow'], d:'Viele und friedlich. Beißen nur zurück.'},
+  firebug:  {n:'Feuerwanze',      pl:'Feuerwanzen',      nest:'leaf',  beh:'graze', hp:16, dmg:1.5,spd:16, arm:0,   cap:18, breed:13, lv:0, ag:18, sz:13, nhp:260, food:3,  chit:.3, bio:['forest','meadow'], d:'Kommen als dichter Klumpen. Am Rand sind sie leicht zu beißen, im Kern kaum.'},
   termite:  {n:'Termite',         pl:'Termiten',         nest:'mound', beh:'swarm', hp:13, dmg:2.5,spd:24, arm:0,   cap:36, breed:8,  lv:0, ag:70, sz:11, nhp:520, food:3,  chit:.2, bio:['desert','jungle','cave','volcano','forest'], d:'Riesige Schwärme. Greifst du den Hügel an, kommen alle.'},
   roach:    {n:'Schabe',          pl:'Schaben',          nest:'leaf',  beh:'thief', hp:20, dmg:1,  spd:52, arm:.1,  cap:20, breed:12, lv:0, ag:0,  sz:16, nhp:280, food:4,  chit:.4, bio:['forest','jungle','swamp','cave'], d:'Schnelle Diebe. Fliehen vor Soldatinnen und horten Futter im Nest.'},
   earwig:   {n:'Ohrwurm',         pl:'Ohrwürmer',        nest:'burrow',beh:'guard', hp:48, dmg:5,  spd:26, arm:.2,  cap:9,  breed:24, lv:0, ag:80, sz:20, nhp:320, food:8,  chit:1,  bio:['forest','meadow','swamp','cave'], d:'Bewachen ihre Brut. Am Nest kneifen sie viel härter zu.'},
@@ -12,7 +12,16 @@ const INSECTS = {
   mantis:   {n:'Gottesanbeterin', pl:'Gottesanbeterinnen',nest:'foam', beh:'ambush',hp:150,dmg:26, spd:22, arm:.15, cap:3,  breed:60, lv:2, ag:46, sz:40, nhp:240, food:45, chit:4,  bio:['jungle','meadow','forest'], d:'Lauert fast unsichtbar und schlägt blitzschnell zu.'},
   ironclad: {n:'Panzerkäfer',     pl:'Panzerkäfer',      nest:'wood',  beh:'dead',  hp:90, dmg:4,  spd:11, arm:.68, cap:5,  breed:55, lv:2, ag:26, sz:26, nhp:460, food:16, chit:7,  bio:['desert','volcano','cave'], d:'Der dickste Panzer von allen. Stellt sich tot, dann hält er noch mehr aus.'},
   stag:     {n:'Hirschkäfer',     pl:'Hirschkäfer',      nest:'wood',  beh:'tank',  hp:170,dmg:15, spd:15, arm:.55, cap:4,  breed:60, lv:3, ag:95, sz:38, nhp:520, food:45, chit:9,  raid:230, bio:['forest','jungle','swamp'], d:'Dicker Panzer, riesige Zangen. Schleudert Ameisen zur Seite.'},
-  ladybug:  {n:'Marienkäfer',     pl:'Marienkäfer',      nest:null,    beh:'herd',  hp:42, dmg:2,  spd:30, arm:.35, cap:0,  breed:99, lv:9, ag:0,  sz:17, nhp:1,   food:5,  chit:1,   bio:[], d:'Fressen deine Blattläuse. Ohne Nest, sie kommen vom Rand der Wiese.'},
+  ladybug:  {n:'Marienkäfer',     pl:'Marienkäfer',      nest:'marien',beh:'herd',  hp:42, dmg:2,  spd:30, arm:.35, cap:6,  breed:40, lv:9, ag:0,  sz:17, nhp:240, food:5,  chit:1,   bio:[], d:'Fressen deine Blattläuse, dein Lager rühren sie nicht an.'},
+  // Ab hier nur in der Geschichte: bio leer, darum tauchen sie im freien Spiel nicht auf. Angriffsart in 04q-feindart.js
+  mist:    {n:'Mistkäfer', pl:'Mistkäfer', nest:'sand', beh:'kugel', hp:110, dmg:4, spd:17, arm:0.45, cap:3, breed:60, lv:9, ag:20, sz:24, nhp:360, food:18, chit:3, bio:[], d:'Rollt eine Kugel in deinen Eingang und verstopft ihn.'},
+  zikade:  {n:'Singzikade', pl:'Singzikaden', nest:'stamm', beh:'singt', hp:60, dmg:1, spd:30, arm:0.2, cap:3, breed:60, lv:9, ag:0, sz:24, nhp:300, food:14, chit:1.5, fly:true, bio:[], d:'Singt so laut, dass deine Soldaten den Alarm überhören.'},
+  lauf:    {n:'Laufkäfer', pl:'Laufkäfer', nest:'moos', beh:'hetzt', hp:85, dmg:9, spd:56, arm:0.35, cap:3, breed:60, lv:9, ag:60, sz:30, nhp:380, food:22, chit:4, bio:[], d:'Hetzt draußen deine Sammlerinnen.'},
+  toten:   {n:'Totengräber', pl:'Totengräber', nest:'grab', beh:'vergräbt', hp:70, dmg:5, spd:28, arm:0.3, cap:4, breed:55, lv:9, ag:40, sz:22, nhp:320, food:12, chit:2, bio:[], d:'Vergräbt Gefallene und zieht damit neue Käfer groß.'},
+  grille:  {n:'Maulwurfsgrille', pl:'Maulwurfsgrillen', nest:'gang', beh:'unten', hp:120, dmg:9, spd:20, arm:0.3, cap:3, breed:60, lv:9, ag:34, sz:29, nhp:360, food:24, chit:3, bio:[], d:'Gräbt sich von unten in eine Kammer.'},
+  raupe:   {n:'Bläulingsraupe', pl:'Bläulingsraupen', nest:'knopf', beh:'tarnt', hp:62, dmg:1, spd:14, arm:0, cap:3, breed:60, lv:9, ag:0, sz:18, nhp:240, food:16, chit:0.3, bio:[], d:'Riecht wie Brut. Deine Ameisen tragen sie selbst hinein, und dort frisst sie Larven.'},
+  libelle: {n:'Libelle', pl:'Libellen', nest:'tuempel', beh:'sturz', hp:58, dmg:8, spd:78, arm:0.1, cap:3, breed:60, lv:9, ag:0, sz:33, nhp:300, food:14, chit:1, fly:true, bio:[], d:'Schnappt Trägerinnen aus der Luft.'},
+  raub:    {n:'Raubwanze', pl:'Raubwanzen', nest:'spalte', beh:'tarnt', hp:78, dmg:9, spd:18, arm:0.2, cap:3, breed:60, lv:9, ag:0, sz:26, nhp:320, food:16, chit:2, bio:[], d:'Trägt tote Ameisen als Tarnung. Wachen erkennen sie nicht.'},
 };
 const INS_KEYS = Object.keys(INSECTS), T_MAX = 5;
 const insT = () => {   // Bedrohungsstufe: wächst mit deiner Volk-Stufe, dem Level und der Schwierigkeit
@@ -57,12 +66,12 @@ function hitBug(att,b,dmg){ att.bisT = G.t;
   const I = INSECTS[b.k], c = att.c;
   if (I.fly && rnd() < .2) return;
   if (b.z && b.z.ph !== 1) return; let arm = b.z ? .1+.08*b.z.r : bugArm(b.k,b.T); if (b.play > 0) arm = Math.min(.93, arm+.15);
-  arm *= 1-.1*c.up.jaw; if (b.umg > G.t) arm = 0;
+  arm *= 1-.1*c.up.jaw; if (b.umg > G.t) arm = 0; dmg *= faTreffer(att,b,zNeben);
   const d = dmg*(1+.25*(att.rk||0))*(1-arm)*(att.type ? CM(c, att.type === 'nest' ? 'soldier' : att.type, 'beast') : 1); b.hp -= b.z ? zSchaden(b,d) : d; if (att.sp) zTrifft(att,b,dmg);
-  b.lh = G.t; if (b.n) b.n.alarm = G.t;
+  b.lh = G.t; if (b.n) b.n.alarm = G.t; faNachTreffer(b);
   if (rnd() < .3) fxHit(b.x,b.y, arm > .4 ? '#cfe0ea' : '#fff1c9');
-  if (I.beh === 'dead' && b.play <= 0 && rnd() < .12) b.play = 3;
-  if (b.hp <= 0){ if (b.z) zVerloren(b); else zuSieg(c,att,b,!!(b.king || b.boss)); kSieg(att);
+  if (I.beh === 'dead' && !faEcht(b) && b.play <= 0 && rnd() < .12) b.play = 3;
+  if (b.hp <= 0){ if (b.z) zVerloren(b); else zuSieg(c,att,b,!!(b.king || b.boss)); kSieg(att); faTod(b);
     c.st.kills++; gainXp(c, 5+b.maxHp*.12*(1+arm)); if (c.mat) c.mat.chit += I.chit*(1+.15*b.T)*(1+qE(c,'r','g'));
     dropCrumb(b.x,b.y,I.food+b.carry); fxDust(b.x,b.y,4,b.r); fxKadaver(b,b.z ? 26*ANT_VIS*1.35*zGr(b.z.sp) : bugSz(b.k,b.T)*(b.king ? 1.9 : 1)); if (I.chit >= 2.5 && c.isPlayer) fxText(b.x,b.y-14,'+'+Math.round(I.chit*(1+.15*b.T))+' Chitin','#9fe0d6');
     vetUp(att);
@@ -89,14 +98,15 @@ function nearBug(a,range){
   const g = G; if (!g.bugs.length || !g.bugBk) return null;
   const rc = Math.ceil(range/HC), cx = (a.x/HC)|0, cy = (a.y/HC)|0; let best = null, bd = range;
   for (let gy=Math.max(0,cy-rc); gy<=Math.min(g.HH-1,cy+rc); gy++) for (let gx=Math.max(0,cx-rc); gx<=Math.min(g.HW-1,cx+rc); gx++)
-    for (const b of g.bugBk[gy*g.HW+gx]){ if (b.hp <= 0 || (b.z && (b.z.ph !== 1 || !(a.c && a.c.rally)))) continue; const d = Math.hypot(b.x-a.x,b.y-a.y)-b.r; if (d < bd){ bd = d; best = b; } }
+    for (const b of g.bugBk[gy*g.HW+gx]){ if (b.hp <= 0 || faZu(b) || (b.z && (b.z.ph !== 1 || !(a.c && a.c.rally)))) continue; const d = Math.hypot(b.x-a.x,b.y-a.y)-b.r; if (d < bd){ bd = d; best = b; } }
   return best;
 }
 const nearNest = (a,range) => { for (const n of G.nests) if (!n.gone && Math.hypot(n.x-a.x,n.y-a.y) < range) return n; return null; };
 
 function bite(b,t,dmg){ b.bisT = G.t;
   kVon = b; t.hp -= wTeilen(t, dmg*(1+.14*b.T)*TUNE.insDmg*(t.c ? M(t.c,'spdr') : 1)); kVon = null; if (rnd() < .5) fxHit(t.x,t.y,'#e0573f');
-  if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; fxDeath(t.x,t.y,t.c.color,t.sp || t.c.spKey,t.type,t.a); if (t.carry) dropCrumb(t.x,t.y,t.carry); }
+  if (t.hp <= 0 && !t.dead){ t.dead = true; t.c.st.lost++; fxDeath(t.x,t.y,t.c.color,t.sp || t.c.spKey,t.type,t.a); if (t.carry) dropCrumb(t.x,t.y,t.carry); faTot(t.x,t.y); }
+  else if (b.k === 'earwig') faPacken(b,t);
 }
 function bugMove(b,dist){
   if (!INSECTS[b.k].fly) return move(b,dist);
@@ -108,13 +118,13 @@ function bugStep(b,dt,i){
   if (b.cd > 0) b.cd -= dt;
   if (b.play > 0){ b.play -= dt; return; }
   if (b.raus > g.t) return;
-  if (kBug(b,dt)) return; if (wHalt(b,dt)) return; if (b.z) return zTier(b,dt); if (b.jagd) return zJagd(b,dt);
+  if (kBug(b,dt)) return; if (wHalt(b,dt)) return; if (b.z) return zTier(b,dt); if (b.jagd) return zJagd(b,dt); if (faBug(b,dt)) return;
   if (!n){ b.od -= dt; if (b.od <= 0) b.hp = -1; }   // Nest weg: das Tier irrt umher und verschwindet
   const hx = n ? n.x : b.hut ? b.hut.x : b.x, hy = n ? n.y : b.hut ? b.hut.y : b.y, hd = Math.hypot(hx-b.x,hy-b.y), alarm = n && g.t-(n.alarm ?? -99) < 5;
   const hurt = g.t-(b.lh ?? -99) < 3;
   // Ziel suchen, reihum statt in jedem Schritt
   if ((g.steps+i)%6 === 0 || (b.tg && b.tg.dead)){
-    const ag = winter ? 22 : b.wave ? 13 : b.raid > 0 ? 80 : alarm && beh !== 'thief' ? Math.max(I.ag,190) : hurt ? Math.max(I.ag,50) : I.ag*qSicht();
+    const ag = winter ? 22 : b.wave ? b.k === 'bombard' ? 32 : Math.max(13,b.r+9) : b.raid > 0 ? 80 : alarm && beh !== 'thief' ? Math.max(I.ag,190) : hurt ? Math.max(I.ag,50) : I.ag*qSicht();
     b.tg = ag ? nearestEnemy({x:b.x,y:b.y,c:null}, ag, true) : null;
     if (b.tg && b.tg.task === 'sammeln'){ const v = qE(b.tg.c,'r','s'); if (v && !b.wave && !hurt && Math.hypot(b.tg.x-b.x,b.tg.y-b.y) > ag*(1-v)) b.tg = null; }
     const leash = beh === 'swarm' ? 320 : beh === 'raid' ? 300 : beh === 'tank' ? 260 : 200;
@@ -207,10 +217,10 @@ function insectWinter(){
   if (k) toast('Der Frost hat die meisten Wespen geholt. Ihr Nest ist jetzt schwach.','good');
 }
 const packInsects = () => ({nk:G.nestKills, nn:Math.round(G.nextNest), im:G.insMax, ns:G.nests.map(n => [n.k,r1(n.x),r1(n.y),n.T,r1(n.hp),r1(n.bt),r1(n.raid),r1(n.loot),n.known?1:0,n.zu?1:0]), nw:(G.nestNeu || []).map(w => [w.k,w.zu,r1(w.t)]),
-  bs:G.bugs.filter(b => !b.z && !b.jagd && !b.hut).map(b => [b.k,b.T,G.nests.indexOf(b.n),r1(b.x),r1(b.y),r1(b.a),r1(b.hp),r1(b.raid),r1(b.carry),r1(b.od),b.king?3:b.wave?1:b.herd?2:0,b.king?b.maxHp:0]), z:zPack()});
+  bs:G.bugs.filter(b => !b.z && !b.jagd && !b.hut).map(b => [b.k,b.T,G.nests.indexOf(b.n),r1(b.x),r1(b.y),r1(b.a),r1(b.hp),r1(b.raid),r1(b.carry),r1(b.od),b.king?3:b.wave?1:b.herd?2:0,b.king?b.maxHp:0,faBits(b)]), z:zPack(), fa:faPack()});
 function unpackInsects(d){
   const g = G; g.nestKills = d.nk; g.nextNest = d.nn; g.insMax = d.im;
   g.nests = d.ns.map(r => ({k:r[0],x:r[1],y:r[2],T:r[3],hp:r[4],maxHp:nestHp(r[0],r[3]),bt:r[5],raid:r[6],loot:r[7],known:!!r[8],lastHit:-99,fd:null,zu:!!r[9]})); g.nestNeu = (d.nw || []).filter(r => INSECTS[r[0]]).map(r => ({k:r[0],zu:r[1],t:r[2]}));
-  g.bugs = d.bs.filter(r => INSECTS[r[0]]).map(r => ({k:r[0],T:r[1],n:g.nests[r[2]]||null,x:r[3],y:r[4],a:r[5],hp:r[6],maxHp:r[11]||bugHp(r[0],r[1]),r:bugSz(r[0],r[1])*.42*(r[10]===3?1.7:1),raid:r[7],carry:r[8],od:r[9],wave:r[10]===1||r[10]===3,king:r[10]===3,herd:r[10]===2,cd:0,ph:rnd()*6,play:0,tg:null}));
-  zUnpack(d.z);
+  g.bugs = d.bs.filter(r => INSECTS[r[0]]).map(r => ({k:r[0],T:r[1],n:g.nests[r[2]]||null,x:r[3],y:r[4],a:r[5],hp:r[6],maxHp:r[11]||bugHp(r[0],r[1]),r:bugSz(r[0],r[1])*.42*(r[10]===3?1.7:1),raid:r[7],carry:r[8],od:r[9],wave:r[10]===1||r[10]===3,king:r[10]===3,herd:r[10]===2,cd:0,ph:rnd()*6,play:0,tg:null,...faAusBits(r[12])}));
+  zUnpack(d.z); faUnpack(d.fa);
 }

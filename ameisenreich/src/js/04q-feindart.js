@@ -24,7 +24,43 @@ const FAT = {
   libelle: {ab:38, r:'dieb',  n:[1,5],   kap:[8,10]},
   raub:    {ab:42, r:'stoer', n:[1,4],   kap:[9,10]},
 };
-for (const k in FAT) if (FAT[k].ab > 9 && FAT[k].r !== 'fern' || k === 'toten') STORY[FAT[k].ab-1].neu = k;   // auf diesem Level tritt sie zum ersten Mal auf, allein und in kleiner Zahl
+const faErst = k => FAT[k].ab-1;   // auf diesem Level tritt die Art zum ersten Mal auf, allein und in kleiner Zahl. Dafür weicht ein Angriff der Ohrwürmer
+for (const k in FAT){ const L = STORY[faErst(k)], f = FAT[k], W = L.waves; if (f.ab < 4 || k === 'roach' || k === 'locust' || k === 'ladybug' || k === 'loewe') continue; L.neu = k; if (f.r === 'fern') continue;
+  let i = W.findIndex(w => w.k === k); if (i < 0){ i = W.findIndex((w,j) => j && w.k === 'earwig'); if (i < 0) i = Math.min(1,W.length-1); W[i] = {t:W[i].t, k, n:f.n[0]/REV.wn, T:W[i].T, mit:f.r === 'stoer' && k !== 'raub' ? {k:W[i].k, n:W[i].n*.45} : null}; } W[i].neu = 1; }
+{ const W = STORY[4].waves, i = W.findIndex(w => w.k === 'bombard'); if (i >= 0) W[i] = {...W[i], k:'firebug', n:18}; }   // Level 5: der Bombardierkäfer kommt erst auf Level 10
+
+// ---------- Wer wohnt draußen, wer marschiert zusammen, wann ----------
+// nest = Nester draußen, T = höchste Stufe eines Nests, arten = Arten je Trupp, dazu das Verhalten je Kapitel
+function fnStufe(i){ const L = i+1, z = (a,b,c,d,e,f,g) => L < 7 ? a : L < 14 ? b : L < 22 ? c : L < 26 ? d : L < 32 ? e : L < 42 ? f : g;
+  return {nest:L > 45 ? 5 : z(2,3,3,4,4,4,4), T:L > 28 && L < 32 ? 4 : z(1,2,L > 17 ? 3 : 2,3,3,4,5), arten:z(1,1.5,2,2.5,3,3,3.5), seiten:L > 21, vorn:L > 25, schein:L > 31, spaet:L > 45}; }
+const fnStreu = i => i < 0 ? [.72,1.28] : i < 6 ? [.85,1.15] : i < 25 ? [.72,1.28] : [.6,1.45];   // Abstand zum nächsten Angriff
+const faWert = (k,T=1) => Math.sqrt(INSECTS[k].hp*(1+.2*T)/(1-bugArm(k,T))*Math.max(1.5,INSECTS[k].dmg)*(1+.14*T))*(FAT[k].w || 1);   // Kampfwert eines Tiers
+const faGrenze = (k,i) => { const f = FAT[k], q = Math.max(0,Math.min(1,(i+1-f.ab)/(50-f.ab))); return Math.max(1,Math.round((f.n[0]+(f.n[1]-f.n[0])*q)*1.15)); };
+function faZieh(R,l,g){ let s = 0; const w = l.map(k => { const x = Math.max(0,g(k)); s += x; return x; }); let r = R()*s; for (let i=0;i<l.length;i++){ r -= w[i]; if (r <= 0 && w[i]) return l[i]; } return l[0]; }
+function fnBesetzung(L,i,R){   // die Hauptart des Levels, die neue Art, dann passende Bekannte aus dem Gebiet
+  const Z = {}; for (const w of L.waves) if (!w.neu || w.k !== L.neu) Z[w.k] = (Z[w.k] || 0)+1; const haupt = Object.keys(Z).sort((a,b) => Z[b]-Z[a]), S = fnStufe(i), kap = kapOf(i), P = [];
+  const rein = k => { if (k && !P.includes(k)) P.push(k); }; rein(haupt[0]); rein(L.neu); if (L.herd) rein('ladybug'); if (i < 6){ L.waves.forEach(w => rein(w.k)); return P; } for (const k of L.nests || []) rein(k);
+  if (i > 10 && L.neu !== 'toten' && R() < .45){ const l = ['mantis','toten','ladybug'].filter(k => FAT[k].ab <= i && !P.includes(k) && (k === 'ladybug' ? L.aphids : FAT[k].kap.includes(kap))); if (l.length) rein(l[(R()*l.length)|0]); }
+  for (let n=0;n<8 && P.filter(k => FAT[k].r !== 'fern').length < Math.ceil(S.arten)+1 && P.length < S.nest+1;n++){ const l = Object.keys(FAT).filter(k => FAT[k].ab <= i && FAT[k].r !== 'fern' && !P.includes(k)); if (!l.length) break;
+    rein(faZieh(R,l,k => (haupt.includes(k) ? 2.2 : 0)+(FAT[k].kap.includes(kap) ? 1.6 : .12)*(P.some(o => FAT[o].r === FAT[k].r) ? .3 : 1)*(i+1-FAT[k].ab < 8 ? 1.4 : 1))); }
+  return P; }
+function fnMischung(c,w){   // aus der Menge des Levels wird ein gemischter Trupp gleicher Stärke
+  const R = c.rev, i = G.opts.level, N = fnZahl(c,w), S = fnStufe(i), boss = R.boss && !R.bossK && (G.cfg.story.king || G.cfg.story.kings), solo = [{k:w.k, n:N, T:w.T}];
+  if (w.neu && w.mit) return [{k:w.k, n:Math.max(1,Math.min(N,faGrenze(w.k,i))), T:w.T},{k:w.mit.k, n:Math.max(1,Math.round(w.mit.n*REV.wn*fnFaktor(c))), T:w.T}]; if (i < 6 || w.neu || boss || !FAT[w.k]) return solo;
+  let z = R.wave*13; const wu = () => wuerfel(R.wz || 1,300+z++), B = N*faWert(w.k,w.T), da = (G.fnP || []).filter(k => FAT[k].r !== 'fern' && (k !== G.cfg.story.neu || R.wave > 1+G.cfg.story.waves.findIndex(x => x.neu)));
+  let E = null; for (let v=0;v<4;v++){ const masse = da.filter(k => FAT[k].r === 'masse'), k0 = wu() < .5 || !da.length ? w.k : (masse.length ? masse : da)[(wu()*(masse.length || da.length))|0], l = [k0]; let m = Math.floor(S.arten)+(wu() < S.arten%1 ? 1 : 0)+(fnFaktor(c) >= 1.15 ? 1 : 0);
+    for (const k of da.slice().sort(() => wu()-.5)) if (l.length < m && !l.includes(k) && !l.some(o => FAT[o].r === FAT[k].r && FAT[k].r !== 'masse')) l.push(k); E = l; if (l.slice().sort().join() !== R.fnV) break; }
+  R.fnV = E.slice().sort().join(); const T = [[1],[.65,.35],[.55,.25,.2],[.5,.2,.16,.14],[.46,.18,.14,.12,.1]][Math.min(4,E.length-1)];
+  return E.map((k,j) => ({k, n:Math.max(1,Math.min(faGrenze(k,i),Math.round(B*(T[j] || .1)/faWert(k,w.T)))), T:w.T})); }
+const fnFlut = c => { const L = G.cfg.story; return !!L.flut && G.opts.level > 35 && gbZ(c).fw; };
+const fnZeit = (c,w) => fnAn() ? Math.max(w.t-(fnFlut(c) ? 40 : 0),c.rev.ruheT || 0) : w.t;   // mit dem Hochwasser kommen sie früher
+function fnVorbei(c){ if (!fnAn()) return; const R = c.rev, n = c.ants.filter(a => a.task === 'kampf' || a.task === 'wache').length, w = waveAt(G.cfg.story,R.wave,R.wz), schwer = R.sold0 > 3 && n < R.sold0/2, p = w ? Math.max(0,w.t-G.t) : 0; R.feig = 0; R.ruheT = G.t+(schwer ? Math.max(68,Math.min(p+90,p*1.5)) : 45); }   // nach einem Angriff ist immer Ruhe, nach schweren Verlusten länger
+const faPits = L => { const i = G.opts.level; if (!faAn() || L.lion || i < 9 || !FAT.loewe.kap.includes(kapOf(i)) || rnd() > .5) return 0; return Math.max(1,Math.round(faGrenze('loewe',i)*(.5+rnd()*.5))); };
+const faTorZu = a => !!a.c.rev.kugel || faRuft(a.c) && SAM(a);
+const FBIT = ['tarn','lagSchon','kug','flucht','geht','schein','ent','boden'];
+const faBits = o => { let m = 0; if (o.liegt > G.t) o.boden = 1; else o.boden = 0; FBIT.forEach((k,i) => { if (o[k]) m |= 1<<i; }); return m; };
+const faAusBits = m => { const o = {}; if (m) FBIT.forEach((k,i) => { if (m & 1<<i) o[k] = 1; }); if (o.boden) o.liegt = (G ? G.t : 0)+3; if (o.tarn) o.tT = G ? G.t : 0; return o; };
+function faTod(b){ if (b.halt) faLos(b); if (b.k === 'lauf' && faAn()) G.bugKills = (G.bugKills || 0)+1; }
 const faAn = () => typeof fnAn === 'function' && fnAn(), faVolk = () => G.colonies[0], faD = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
 const faTempo = b => 1.2*INSECTS[b.k].spd*(1+.03*b.T)*(G.rain.on ? (INSECTS[b.k].fly ? .5 : .8) : 1);
 function faText(o,t,col = '#fff1c9'){ if (o.inn) kFx(faVolk(),o,'text',1.3,t); else fxText(o.x,o.y-16,t,col); }
@@ -39,7 +75,7 @@ const faSaeure = (x,y,r) => faVolk().ants.some(a => !a.inn && !a.dead && NATUR[a
 const faEcht = b => faAn() && !b.king && !b.z && !b.boss;
 
 // ---- Ohrwurm: packt eine Ameise. Sie kommt frei, sobald eine zweite zubeißt
-function faPacken(b,a){ if (!faEcht(b) || b.k !== 'earwig' || b.halt || a.pack || a.dead || rnd() > .5) return; b.halt = a; a.pack = {o:b, t:G.t+6}; faText(b,'Gepackt!','#ff9a7a'); }
+function faPacken(b,a){ if (!faEcht(b) || b.k !== 'earwig' || b.halt || a.pack || a.dead || b.packT > G.t || rnd() > .5) return; b.packT = G.t+5; b.halt = a; a.pack = {o:b, t:G.t+6}; faText(b,'Gepackt!','#ff9a7a'); }
 function faLos(b,frei){ const a = b.halt; b.halt = null; if (a && a.pack && a.pack.o === b){ a.pack = null; a.cd = .3; if (frei) faText(b,'Frei!','#b8f07a'); } }
 function faHaelt(b,dt){ const a = b.halt; if (!a) return false; if (a.dead || !a.pack || a.pack.o !== b || !a.inn !== !b.inn || G.t > a.pack.t){ faLos(b); b.cd = 1.4; return false; }
   if (!b.inn){ a.x = b.x+Math.cos(b.a)*b.r*1.9; a.y = b.y+Math.sin(b.a)*b.r*1.9; a.a = b.a+2.3+Math.sin(G.t*13)*.35; } a.hp -= INSECTS.earwig.dmg*.16*TUNE.insDmg*(1+.14*b.T)*dt; if (a.hp <= 0){ a.dead = true; const c = a.c; c.st.lost++; if (!a.inn) fxDeath(a.x,a.y,c.color,a.sp,a.type,a.a); else dropBrood(c,a); faLos(b); }
@@ -82,8 +118,8 @@ function faAus(n,k,T,i){ const b = addBug({k, T, x:n.x, y:n.y}); b.n = null; b.o
 const FAB = {
   firebug(b,dt){ const K = b.wave && faKlumpen(); if (!K || b.tg) return false; const d = faD(b,K); if (d > K.r+16){ if (faD(b,faVolk()) > NEST_R+30){ faGeh(b,K.x,K.y,faTempo(b)*1.35,dt); return true; } } else if (d > K.r*.7){ b.x += (K.x-b.x)*.5*dt; b.y += (K.y-b.y)*.5*dt; } return false; },
   locust(b,dt,c){ if (!b.wave || !c.rev.waveOn || b.tg) return false; if (b.kahl === undefined) b.kahl = G.t+42; if (G.t > b.kahl) return false; if (!b.fz || b.fz.amount < 1 || !G.foods.includes(b.fz)){ b.fz = null; let bd = 1e9; for (const f of G.foods) if (!f.regen && f.amount >= 1){ const d = faD(f,b)+faD(f,c)*.6; if (faD(f,c) < 560 && d < bd){ bd = d; b.fz = f; } } if (!b.fz){ b.kahl = 0; return false; } }
-    const f = b.fz; if (faD(f,b) < f.r+9){ f.amount = Math.max(0,f.amount-.42*dt); b.hitA = G.t-.2; b.idle = true; wander(b,.2); faSag('kahl','Heuschrecken fressen draußen deine Futterstellen kahl!'); return true; }
-    const h = (b.ph*.35)%1; faGeh(b,f.x,f.y,faTempo(b)*(h < .45 ? 1.9 : .15),dt); b.ph += faTempo(b)*dt*(h < .45 ? 0 : .25); return true; },
+    const f = b.fz; if (b.kr === undefined) b.kr = rnd()*6.28; const fx = f.x+Math.cos(b.kr)*(f.r+5), fy = f.y+Math.sin(b.kr)*(f.r+5); if (Math.hypot(fx-b.x,fy-b.y) < 8){ steerTo(b,f.x,f.y,.4); f.amount = Math.max(0,f.amount-.42*dt); b.hitA = G.t-.2; b.idle = true; wander(b,.2); faSag('kahl','Heuschrecken fressen draußen deine Futterstellen kahl!'); return true; }
+    const h = (b.ph*.35)%1; faGeh(b,fx,fy,faTempo(b)*(h < .45 ? 1.9 : .15),dt); b.ph += faTempo(b)*dt*(h < .45 ? 0 : .25); return true; },
   ladybug(b,dt){ if (b.geht) return faHeim(b,dt); if (b.herd || !b.n) return false; const n = b.n, h = faD(b,n); if (h > 46) steerTo(b,n.x,n.y,.2); wander(b,.4); b.ph += 6*dt; bugMove(b,INSECTS.ladybug.spd*.3*dt); return true; },
   bombard(b,dt){ if (b.lade){ b.lade -= dt; if (b.lade > 0) return true; b.lade = 0; const x = b.lx, y = b.ly, l = faVolk().ants.filter(a => !a.dead && !a.inn && Math.hypot(a.x-x,a.y-y) < 26); faWolke(b,x,y); for (const a of l) bite(b,a,INSECTS.bombard.dmg*(l.length > 2 ? 1.15 : .45)); b.cd = 2.6; return true; }
     const t = b.tg; if (t && !t.dead && b.cd <= 0 && faD(t,b) < 36){ b.lade = .75; b.lx = t.x; b.ly = t.y; b.a = Math.atan2(t.y-b.y,t.x-b.x)+Math.PI; return true; } return false; },
@@ -109,7 +145,7 @@ const FAB = {
     if (b.beute){ const n = fnNest(b,'libelle')[0]; b.carry = Math.max(b.carry,1); if (n && faD(b,n) > 30 || !n && faD(b,c) < 520) faGeh(b,n ? n.x : b.x*2-c.x,n ? n.y : b.y*2-c.y,sp,dt); else { if (n) n.loot += b.carry; b.carry = 0; b.beute = 0; b.zug2 = (b.zug2 || 0)+1; if (b.zug2 > 1) b.hp = -1; } return true; }
     if (b.sturz){ const a = b.sturz; if (a.dead || a.inn){ b.sturz = null; return true; } b.sT -= dt; if (faSaeure(a.x,a.y,80)){ b.sturz = null; b.cd = 5; b.hp -= 7; faText(a,'Vertrieben!','#d9ff8a'); fxHit(b.x,b.y,'#d9ff8a'); return true; } faGeh(b,a.x,a.y,sp*(b.sT < .5 ? 1.5 : .9),dt,.35);
       if (faD(a,b) < 13 && b.sT <= 0){ b.carry = a.carry || 1; a.dead = true; c.st.lost++; b.beute = {sp:a.sp}; b.sturz = null; b.cd = 3; fxDust(a.x,a.y,6,8); faText(b,'Geschnappt!','#ff9a7a'); faSag('luft','Libellen holen Trägerinnen aus der Luft. Säure vertreibt sie, begleite deine Trägerinnen mit Spritzerinnen.'); } return true; }
-    if (G.t > b.jT){ b.geht = 1; return true; } if (b.cd <= 0 && (G.steps+(b.x|0))%12 === 0){ const l = faDraussen(c,a => SAM(a) && a.carry > 0), a = faNah(b,l.length ? l : faDraussen(c,SAM),340); if (a){ b.sturz = a; b.sT = 1.2; return true; } } const w = G.t*.5+b.ph*0+(b.T+b.x*0); faGeh(b,c.x+Math.cos(w)*170,c.y+Math.sin(w)*120,sp*.7,dt); return true; },
+    if (G.t > b.jT){ b.geht = 1; return true; } if (b.cd <= 0 && (G.steps+(b.x|0))%12 === 0){ const frei = a => SAM(a) && !G.bugs.some(o => o.sturz === a), l = faDraussen(c,a => frei(a) && a.carry > 0), a = faNah(b,l.length ? l : faDraussen(c,frei),340); if (a){ b.sturz = a; b.sT = 1.2; return true; } } if (b.kr === undefined) b.kr = rnd()*6.28; const w = G.t*.5+b.kr; faGeh(b,c.x+Math.cos(w)*170,c.y+Math.sin(w)*120,sp*.7,dt); return true; },
   raub(b,dt,c){ if (!b.wave || !b.tarn) return false; const d = faD(b,c); if (c.rev.marsch && d < FN.fund) fnFund(c,b); if (b.via && c.rev.marsch) return false; if (d < NEST_R+6 && !c.rev.kugel){ faRein(c,b); return true; } faGeh(b,c.x,c.y,faTempo(b),dt); return true; },
 };
 function faBug(b,dt,i){

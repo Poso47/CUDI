@@ -2,16 +2,24 @@
 // Gemerkt wird in settings.gs. Im Spiel: L = gibt es das in diesem Level, da = jetzt ist der Moment. In der Lobby: da = ist offen.
 // Neue Gegner, Königinnen, Karten und Plätze leiten sich aus den Daten ab. Kommt etwas dazu, fehlt höchstens der Satz, und der Prüfpunkt unten meldet es.
 const NFEIND = {
-  earwig:'Ohrwürmer kneifen hart zu. Schick ihnen nie eine Kriegerin allein.',
-  firebug:'Feuerwanzen sind friedlich. Sie beißen nur, wenn du anfängst. Lass sie bis zuletzt.',
-  roach:'Schaben beißen kaum, sie klauen. Schütze dein Lager, dort wollen sie hin.',
-  bombard:'Bombardierkäfer sprühen kochend heiß und treffen mehrere auf einmal. Schlag zu, solange sie nachladen.',
-  locust:'Heuschrecken fressen jede Futterstelle kahl. Sei schneller als sie.',
-  wasp:'Wespen fliegen über jeden Stein. Fang sie im Nest ab, in engen Gängen können sie nicht fliegen.',
-  mantis:'Eine Gottesanbeterin. Sie steht still, bis du zu nah bist. Komm mit vielen oder gar nicht.',
-  ironclad:'Panzerkäfer sind langsam, aber fast nicht zu beißen. Nimm Arten mit, die Panzer knacken oder vergiften.',
+  earwig:'Ohrwürmer packen eine Kriegerin und halten sie fest. Kommt eine zweite dazu, lassen sie los. Schick nie eine allein.',
+  firebug:'Feuerwanzen kommen als dichter Klumpen. In der Mitte triffst du kaum. Beiß von mehreren Seiten, dann bricht er auf.',
+  roach:'Schaben schnappen Futter und rennen weg. Schütze dein Lager und schneide ihnen draußen den Weg ab.',
+  bombard:'Glüht der Hinterleib, sprüht der Bombardierkäfer gleich kochend heiß. Stehen viele zusammen, trifft er alle. Verteile sie.',
+  locust:'Heuschrecken fressen draußen jede Futterstelle kahl. Ernte vorher oder stelle sie dort mit {flag}.',
+  wasp:'Wespen fliegen an deinen Wachen vorbei und holen Larven. Stell Kriegerinnen auf {wache} neben die Brut.',
+  mantis:'Eine Gottesanbeterin wartet still am Weg. Achte auf ihre Augen. Eine Späherin entdeckt sie, bevor sie zuschlägt.',
+  ironclad:'Der Panzerkäfer stellt sich tot und steht wieder auf. Tippe den liegenden an, dann beißen alle weiter.',
   termite:'Termiten sind klein, aber es sind viele. Greifst du ihren Hügel an, kommen alle heraus.',
-  stag:'Hirschkäfer tragen dicke Panzer und schleudern dein Volk zur Seite. Einer nach dem anderen, nie zwei zugleich.',
+  stag:'Der Hirschkäfer wirft alle, die vor ihm stehen, zur Seite. Von hinten und von den Seiten triffst du ihn viel härter.',
+  mist:'Der Mistkäfer rollt eine Kugel in deinen Eingang. Dann kommt niemand rein oder raus. Tippe sie an, dann ziehen alle.',
+  zikade:'Die Singzikade übertönt deinen Alarm. Deine Soldaten kommen später. Setze {flag} zuerst auf sie.',
+  lauf:'Laufkäfer hetzen deine Sammlerinnen und fressen Futterstellen leer. Tippe einen an, dann rennen alle ins Nest.',
+  toten:'Totengräber vergraben Gefallene und ziehen damit neue Käfer groß. Siehst du einen Erdhügel, tippe ihn schnell an.',
+  grille:'Bebt die Erde, gräbt sich eine Maulwurfsgrille in dein Nest. Tippe die Stelle an, dann wartet ein Trupp auf sie.',
+  raupe:'Diese Raupe riecht wie Brut. Deine Ameisen tragen sie selbst hinein. Tippe die rosa Raupe zwischen den Larven an.',
+  libelle:'Libellen holen Trägerinnen aus der Luft. Säure vertreibt sie. Schick Spritzerinnen mit hinaus.',
+  raub:'Die Raubwanze trägt tote Ameisen auf dem Rücken. Deine Wachen erkennen sie nicht. Tippe den wackelnden Haufen an.',
 };
 const NBOSS = {
   5:'Die Wolfsspinne jagt zu Fuß und kommt bis in dein Nest. Stell Kriegerinnen auf {wache}, an den Weg zu dir.',
@@ -27,13 +35,12 @@ const NBOSS = {
   47:'Drei alte Bekannte, einer nach dem anderen. Heile dein Volk in jeder Pause.',
   49:'Das ist sie. Die Netzherrin. Sie hat mir alles genommen. Beiß jedes Netz durch, {name}, und dann sie.',
 };
-const nGegner = L => [...new Set([...(L.waves || []).map(w => w.k), ...(L.nests || []), ...(L.probe ? [L.probe.k] : [])])];
+const nGegner = L => [...new Set([...(L.waves || []).map(w => w.k), ...(L.nests || []), ...(L.probe ? [L.probe.k] : []), ...(L.neu ? [L.neu] : [])])];
 const NEUES = [   // Regeln der Welt, in der Reihenfolge, in der sie wichtig werden. Hitze, Winter, Marienkäfer, Sandtrichter, Zähmen und Larven erklärt RTUT mit Mitmach-Schritten
   {k:'nest',   L:L => !!L.nests, da:() => G.t > 12, t:'Neu: Nester. Setze {flag} auf das Nest da draußen, dann ziehen deine Kriegerinnen los. Sammle erst eine Truppe.'},
   {k:'regen',  L:L => (L.rainEvery || 999) <= 60, da:() => G.rain.on, t:'Regen wäscht jede Duftspur weg. Hört er auf, ziehst du sie neu.'},
   {k:'laus',   L:L => !!L.aphids, da:() => G.t > 14, t:'Siehst du die Blattläuse? Ihr Honigtau wächst nach. Das ist Futter, das nie leer wird.'},
   {k:'vorrat', L:L => L.goals.some(g => g.k === 'stock'), da:() => G.t > 16, t:'Heute zählt, was im Lager liegt, nicht, was du gesammelt hast. Gib nicht alles gleich aus.'},
-  {k:'kaefer', L:L => !!L.beetles, da:() => G.t > 60, t:'Laufkäfer fressen Futterstellen leer. Greif mit allen an. Ein toter Käfer macht dein ganzes Volk satt.'},
   {k:'nacht',  L:(L,i) => kapOf(i) === 6, da:() => G.t > 10, t:'Hier unten wird es nie hell. Du gewöhnst dich daran. Ich musste auch.'},
   {k:'burg',   L:L => (L.nestX || 1) > 2, da:() => G.t > 20, t:'Das ist kein Nest, das ist eine Festung. Sie hält viel mehr aus als alles bisher.'},
   {k:'laub',   L:L => !!L.laub, da:() => G.t > gbZ(G.colonies[0]).wind, t:'Der Wind deckt dein Futter mit Laub zu. Deine Sammlerinnen räumen es weg. Manchmal sitzt etwas darunter.'},
@@ -44,7 +51,7 @@ const NEUES = [   // Regeln der Welt, in der Reihenfolge, in der sie wichtig wer
   ...Object.keys(NBOSS).map(b => ({k:'b_'+b, L:(L,i) => i === +b, da:() => { const L = G.cfg.story, R = G.colonies[0].rev; return L.boss ? G.t > bossT(L,R)-75 : G.t > 26; }, t:NBOSS[b]})),
 ];
 // Ein Gegner wird erklärt, kurz bevor er kommt, oder wenn sein Nest schon draußen steht
-function nKommt(f){ if (fnAn()) return G.t > 34 && (G.cfg.story.nests || []).includes(f) || G.nests.some(n => n.k === f && n.known) || G.colonies[0].rev.waveOn && G.bugs.some(b => b.wave && b.k === f); const L = G.cfg.story, R = G.colonies[0].rev, w = waveAt(L,R.wave,R.wz); return !!(w && w.k === f && w.t-G.t < 50) || G.t > 34 && (L.nests || []).includes(f); }
+function nKommt(f){ if (fnAn()) return G.t > 34 && ((G.cfg.story.nests || []).includes(f) || f === G.cfg.story.neu && G.t > 60) || G.nests.some(n => n.k === f && n.known) || G.colonies[0].rev.waveOn && G.bugs.some(b => b.wave && b.k === f); const L = G.cfg.story, R = G.colonies[0].rev, w = waveAt(L,R.wave,R.wz); return !!(w && w.k === f && w.t-G.t < 50) || G.t > 34 && (L.nests || []).includes(f); }
 const NLOB = [
   {k:'au', z:'.lr.au', p:'quests', da:() => cards.auf.includes('au'), t:'Drei <b>Aufgaben</b>, jeden Tag neu. Schaffst du sie, werden sie schwerer. So wie du.'},
   ...Object.keys(CARDS_NEU()).map(k => ({k:'c_'+k, p:'cards', z:'.lr.ka', da:() => !!cards.c[k], t:() => `Neue Karte: <b>${spName(k).replace(/\u00ad/g,'')}</b>. ${nSatz(NATUR[k].kann)}`})),

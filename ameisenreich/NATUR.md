@@ -101,3 +101,16 @@ Hier genannt ist nur, was die Quelle wirklich sagt. Alles Übrige ist angelehnt.
 - **Sandohrwurm** (Labidura riparia): bis 26 Millimeter, reiner Fleischfresser, lebt an Küsten und sandigen Flussufern. https://idw-online.de/de/news881100
 - **Netze am Nesteingang:** Die Spinne Steatoda fulva spinnt Netze vor Nester von Ernteameisen, die ersten Ameisen bleiben hängen (Suchtreffer, Hölldobler 1970). https://groups.csail.mit.edu/mac/projects/psyche/77/77-202.html
 - **Erfunden:** Weltenbaum, Netzherrin, Hirschkönig, Laubfall über dem Futter, Netze in den Gängen. Bodenfrost ist angelehnt, nicht einzeln belegt.
+
+## Die 20 Feinde (26.12.)
+Gelesen wurden Suchauszüge, nicht jede Seite ganz.
+- **Feuerwanze:** Gruppen, Samen https://en.wikipedia.org/wiki/Pyrrhocoris_apterus
+- **Laufkäfer:** schnelle Jäger am Boden, meist nachts https://mdc.mo.gov/discover-nature/field-guide/ground-beetles-carabids · https://hort.extension.wisc.edu/articles/ground-beetles/
+- **Totengräber:** vergräbt kleine Kadaver, Brutpflege https://en.wikipedia.org/wiki/Burying_beetle · https://pmc.ncbi.nlm.nih.gov/articles/PMC6217399
+- **Mistkäfer:** rollt Dungkugeln https://en.wikipedia.org/wiki/Scarabaeus_sacer · https://en.wikipedia.org/wiki/Dung_beetle
+- **Maulwurfsgrille:** Grabbeine, Gesang aus der Röhre https://en.wikipedia.org/wiki/Gryllotalpa_gryllotalpa · https://en.wikipedia.org/wiki/Mole_cricket
+- **Singzikade:** Trommelorgane, Lautstärke https://en.wikipedia.org/wiki/Cicada · https://entnemdept.ufl.edu/walker/ufbir/chapters/chapter_24.shtml
+- **Bläulingsraupe:** riecht wie Ameisenbrut, wird eingetragen https://link.springer.com/article/10.1007/s10841-010-9337-8 · https://pmc.ncbi.nlm.nih.gov/articles/PMC7565011
+- **Libelle:** fängt im Flug, sehr hohe Trefferquote https://www.nationalgeographic.com/animals/invertebrates/facts/dragonflies
+- **Raubwanze** (Acanthaspis petax): tote Ameisen auf dem Rücken https://en.wikipedia.org/wiki/Acanthaspis_petax · https://www.smithsonianmag.com/science-nature/this-insect-uses-its-victims-carcasses-as-camouflage-83656246/
+- **Erfunden für das Spiel:** Feuerwanzen greifen an. Der Mistkäfer verstopft Nester. Die Zikade übertönt den Alarm (Ameisen warnen vor allem mit Duft). Der Totengräber nimmt Ameisen statt Mäuse. Die Maulwurfsgrille überfällt Nester. Die Libelle holt laufende Trägerinnen. Die Tarnung der Raubwanze ist gegen Springspinnen untersucht, nicht gegen Ameisen, und nur Jungtiere tragen sie.

@@ -52,7 +52,9 @@ const FNZ = (()=>{
  o.loewe=B(x=>{const R=M(63);sch(x,14,80,200,74,.2);x.save();const P=(f,c,l)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<=40;i++){const t=i/40*TAU,q=f*(1+.03*sin(t*5)+.02*sin(t*9+1));x[i?'lineTo':'moveTo'](cos(t)*200*q,46+(1-f)*34+sin(t)*88*q);}x.closePath();x.fill();if(l){x.strokeStyle=l;x.lineWidth=6;x.stroke();}};   // Trichter
   P(1,'#e6c07a','#5a3614');P(.88,'#d8aa62');P(.74,'#bf8a48');P(.58,'#a06c36');P(.42,'#7c4c26');P(.25,'#452412');for(let i=0;i<150;i++){const t=R()*TAU,f=.3+R()*.66,c=cos(t),s=sin(t);x.fillStyle=R()<.5?'rgba(255,238,186,.6)':'rgba(90,50,20,.5)';x.beginPath();x.ellipse(c*200*f,46+(1-f)*34+s*88*f,2.4+R()*3,2+R()*2,0,0,7);x.fill();}
   for(let i=0;i<20;i++){const t=.3+R()*2.5,f=.42,g=.8+R()*.1;strich(x,[`M${cos(t)*200*g} ${46+(1-g)*34+sin(t)*88*g}Q${cos(t+.06)*200*.6} ${46+13+sin(t+.06)*88*.6} ${cos(t)*200*f} ${46+20+sin(t)*88*f}`],'rgba(255,226,160,.35)',4);}x.restore();
-  wall(x,R,0,46,198,88,'#d0a05a','#f2d492',34,11);kor(x,PP('M-34 84C-34 58 34 58 34 84C30 102 -30 102 -34 84Z'),'#9a7450',[-34,58,68,46],{lw:6});li(x,'M-16 66C-62 40 -58 -6 -22 -18',13,'#c8702a');li(x,'M16 66C62 40 58 -6 22 -18',13,'#c8702a');strich(x,['M-46 26l18 2','M-44 6l17 6','M46 26l-18 2','M44 6l-17 6'],'#4a1e08',6);x.fillStyle='#120805';for(const a of[-13,13]){x.beginPath();x.arc(a,74,5,0,7);x.fill();}});
+  wall(x,R,0,46,198,88,'#d0a05a','#f2d492',34,11);});
+ o.loewenkopf=B(x=>{kor(x,PP('M-34 84C-34 58 34 58 34 84C30 102 -30 102 -34 84Z'),'#9a7450',[-34,58,68,46],{lw:6});
+ o.loewenzange=B(x=>{li(x,'M16 66C62 40 58 -6 22 -18',13,'#c8702a');strich(x,['M46 26l-18 2','M44 6l-17 6'],'#4a1e08',6);});li(x,'M-16 66C-62 40 -58 -6 -22 -18',13,'#c8702a');li(x,'M16 66C62 40 58 -6 22 -18',13,'#c8702a');strich(x,['M-46 26l18 2','M-44 6l17 6','M46 26l-18 2','M44 6l-17 6'],'#4a1e08',6);x.fillStyle='#120805';for(const a of[-13,13]){x.beginPath();x.arc(a,74,5,0,7);x.fill();}});
  o.toten=B(x=>{const R=M(71);sch(x,20,100,196,56,.36);wall(x,R,0,58,150,56,'#5c3a24','#94643c',26,28,.5,1);loch(x,0,66,136,48,'rgba(110,62,34,.65)');   // frisches Grab, halb versunkener Mäuseschädel
   kor(x,PP('M-104 60C-112 0 -70 -54 -14 -52C24 -50 46 -26 76 -8C104 6 122 24 116 46C110 62 90 66 72 66L-70 80C-92 82 -102 76 -104 60Z'),'#ead9b4',[-112,-54,232,136],{lw:8,tex:y=>{strich(y,['M-60 -40C-40 -20 -44 6 -62 24','M-20 -50C-10 -34 -16 -22 -4 -10'],'rgba(110,74,36,.55)',4);}});x.fillStyle='#22100a';x.beginPath();x.ellipse(-2,8,29,25,.3,0,7);x.fill();x.beginPath();x.ellipse(98,24,10,8,.4,0,7);x.fill();glanz(x,-56,-22,26,11,-.7,.6);
   li(x,'M108 44C120 58 116 76 104 86',9,'#f0c868');li(x,'M94 52C102 64 98 76 90 84',8,'#f0c868');wall(x,R,0,72,146,58,'#6a4428','#a8764a',28,26,.03,.47);krume(x,R,18,-20,140,170,14,'#6a4428','#a8764a',6,8);});
@@ -122,7 +124,7 @@ const FNZ = (()=>{
 // Tiere nur als Feinde: Schlüssel mit Unterstrich, damit sie nie mit zähmbaren Arten verwechselt werden
 const isFT = sp => typeof sp === 'string' && sp[0] === '_' && FNTIER_K.includes(sp.slice(1));
 // Nest auf die Wiese: Fuß in der Erdfarbe, Licht von oben links, schräger Schatten, Gras davor. Mit der Stufe wächst es und bekommt Ableger
-const FNB = {set:{}, w:{mantis:150,stag:178,termite:178,zikade:172,raupe:172,ladybug:160}, bild:k => k === 'ladybug' ? 'marien' : FNZ[k] ? k : 'earwig'};
+const FNB = {set:{}, w:{mantis:150,stag:178,termite:178,zikade:172,raupe:172,ladybug:160,loewe:132}, bild:k => k === 'ladybug' ? 'marien' : FNZ[k] ? k : 'earwig'};
 const fnbBreit = (k,T) => (FNB.w[k] || 168)*(.7+.05*T);
 const fnbWelt = () => weltVon(BIOMES[G.biome] ? G.biome : 'forest',G.bgKey < 0 ? 1 : G.bgKey);
 function fnbMal(x,k,px,py,w,W,sd,gras){

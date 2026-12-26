@@ -41,7 +41,7 @@ const NATUR = {
 };
 // Naturwissen zu den Gegnern (Anleitung) – das Verhalten im Nest steht in invStep()
 const NATUR_G = {
-  firebug:'Bildet dichte Gruppen, frisst vor allem Samen, etwa von Linden. Für dein Nest harmlos.',
+  firebug:'Bildet dichte Gruppen und frisst vor allem Samen, etwa von Linden. In der Natur greift sie keine Nester an.',
   termite:'Bei manchen Termiten spritzen Soldaten ein klebriges Gift gegen Ameisen. Arbeiter klammern sich an Angreifer.',
   roach:'Findet Artgenossen über Duftstoffe, die mit Hilfe von Darmbakterien entstehen. Im Nest stiehlt sie Futter und rennt davon.',
   earwig:'Eine der wenigen Mütter im Insektenreich, die ihre Eier bewacht und vor Schimmel schützt. Die Zange dient Abwehr und Jagd.',
@@ -53,6 +53,14 @@ const NATUR_G = {
   stag:'Die meiste Zeit lebt er als Larve in morschem Holz. Männchen hebeln Rivalen mit dem Geweih aus.',
   spider:'Jagt ohne Netz. Das Weibchen trägt erst den Eiersack an den Spinnwarzen, dann die Jungen auf dem Rücken.',
   ladybug:'Ein erwachsener Siebenpunkt frisst rund 25 Blattläuse am Tag. Schwarze Wegameisen vertreiben ihn von ihren Herden.',
+  mist:'Formt aus Dung eine Kugel und rollt sie rückwärts fort, oft weit schwerer als er selbst. Ameisennester verstopft er nur im Spiel.',
+  zikade:'Das Männchen singt mit Trommelhäuten am Hinterleib. Manche Arten gehören zu den lautesten Insekten. Die Larven leben jahrelang im Boden.',
+  lauf:'Ein schneller Jäger, der meist nachts unterwegs ist und andere Insekten am Boden erbeutet.',
+  toten:'Ein Paar vergräbt eine tote Maus oder einen Vogel und füttert dort die Larven. Dass er Ameisen nimmt, gibt es nur im Spiel.',
+  grille:'Gräbt mit schaufelförmigen Vorderbeinen Gänge. Das Männchen baut eine Röhre wie einen Trichter, die seinen Gesang verstärkt.',
+  raupe:'Manche Bläulingsraupen riechen wie Ameisenbrut. Knotenameisen tragen sie ins Nest, dort lassen sie sich füttern oder fressen Larven.',
+  libelle:'Fängt ihre Beute im Flug und trifft fast immer. Laufende Ameisen vom Boden holt sie nur im Spiel.',
+  raub:'Junge Tiere der Art Acanthaspis petax kleben ausgesaugte Ameisen auf ihren Rücken. Untersucht ist, dass das vor Springspinnen schützt.',
   pit:'Die Larve baut den Trichter so steil, dass Sand gerade noch hält, und wirft Sand nach rutschenden Ameisen.',
 };
 // Königinnen der Geschichte: ab = so viele Level müssen geschafft sein, w = Wirkung bei Wachstumsstufe 1 und 5 (nur unterstützend, 04k). Die Wirkung ist eine Spielregel, der Naturtext ist belegt (NATUR.md)
@@ -182,7 +190,7 @@ let WLF = {l:[]};
 function waveAt(L,k,s){
   if (!s) return welleFest(L,k); if (WLF.L !== L || WLF.s !== s) WLF = {L, s, l:[], f:0, t:0};
   const F = WLF, los = STORY.indexOf(L) >= 5 ? wuerfel(s,99) : 0, dicht = 1.04-.2*los;   // los: wie unruhig diese Runde ist
-  while (F.l.length <= k){ const i = F.f, w = welleFest(L,i); if (!w) return null; F.f++; const v = i ? welleFest(L,i-1).t : 0, g = (w.t-v)*dicht, t = i ? F.t+g*(.72+.56*wuerfel(s,i)) : w.t*(.92+.16*wuerfel(s,i));
+  while (F.l.length <= k){ const i = F.f, w = welleFest(L,i); if (!w) return null; F.f++; const v = i ? welleFest(L,i-1).t : 0, g = (w.t-v)*dicht, [u,o] = fnStreu(STORY.indexOf(L)), t = i ? F.t+g*(u+(o-u)*wuerfel(s,i)) : w.t*(.92+.16*wuerfel(s,i));
     if (i && t-F.t > 70 && wuerfel(s,i+50) < los*.85) F.l.push({...w, n:Math.max(1,Math.round(w.n*.5)), t:F.t+(t-F.t)*(.35+.3*wuerfel(s,i+70))});
     F.l.push({...w,t}); F.t = t; }
   return F.l[k];
@@ -252,7 +260,7 @@ function revStart(c, L, deck){
   if (L.allein && !duel0) alleinStart(c);
   const g = G, k0 = kapOf(g.opts.level), near = (a,b,w=0) => findFree(rnd, 300, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); if (w && g.foods.some(f => Math.hypot(f.x-c.x,f.y-c.y) < 450 && Math.min(Math.hypot(f.x-x,f.y-y), Math.hypot((f.x+c.x)/2-x,(f.y+c.y)/2-y)) < w)) return false; return d > a && d < b && g.spiders.every(s => Math.hypot(s.x-x,s.y-y) > 130); });
   for (let i=0;i<(L.aphids || 0);i++){ const p = near(240,400); if (p){ makeFood(p.x,p.y,'aphid',90); reveal(p.x,p.y,3); } }
-  for (let i=0;i<(L.pits || 0);i++){ const p = near(250,440,70); if (p){ g.spiders.push({kind:'pit', x:p.x, y:p.y, a:0, hp:TUNE.pitHp, maxHp:TUNE.pitHp, cd:0, ph:0, lastBy:null}); reveal(p.x,p.y,2); } }
+  for (let i=0;i<(L.pits || faPits(L));i++){ const p = near(250,440,70); if (p){ g.spiders.push({kind:'pit', x:p.x, y:p.y, a:0, hp:TUNE.pitHp, maxHp:TUNE.pitHp, cd:0, ph:0, lastBy:null}); reveal(p.x,p.y,2); } }
   if (L.lion){ const p = near(340,470,170) || near(340,520,120) || edgeSpot(c); g.foods = g.foods.filter(f => Math.hypot(f.x-p.x,f.y-p.y) > 90); g.spiders.push({kind:'pit', big:1.6, x:p.x, y:p.y, a:0, hp:REV.lionHp, maxHp:REV.lionHp, cd:6, ph:0, lastBy:null}); reveal(p.x,p.y,4); }
 }
 const ENT0 = () => nIdx(NW>>1, 0);
@@ -354,10 +362,10 @@ function amble(u,tiles,k,c){   // im Revier umherlaufen
   const p = u.inn; if (p.t < 1){ p.t += k; if (p.t >= 1){ p.i = p.j; p.t = 1; } return; }
   const voll = i => { let n = 0; for (const a of c.ants) if (a.inn && a.inn.j === i) n++; return n; }; if (rnd() > .08) return; const hier = voll(p.i); if (hier < 3 && rnd() > .5) return; const o = nb4(p.i).filter(j => c.nest.t[j] === 0 && (!tiles.length || tiles.includes(j)) && voll(j) < Math.max(2,hier-1)); if (o.length){ p.j = o[(rnd()*o.length)|0]; p.t = 0; }
 }
-const enter = a => { a.inn = {i:ENT0(), j:ENT0(), t:1}; a.x = a.c.x; a.y = a.c.y; a.state = 0; };
+const enter = a => { if (a.c.rev && a.c.rev.kugel) return; a.inn = {i:ENT0(), j:ENT0(), t:1}; a.x = a.c.x; a.y = a.c.y; a.state = 0; };
 function trailDir(c){   // Richtung der stärksten Futterspur am Ausgang, sonst zufällig
   let b = -1, bv = .05; const o = rnd()*6.283; for (let k=0;k<16;k++){ const w = o+k*.3927; let v = 0; for (const r of [26,40,54]){ const x = ((c.x+Math.cos(w)*r)/CELL)|0, y = ((c.y+Math.sin(w)*r)/CELL)|0; v += c.foodP[y*G.GW+x] || 0; } v *= .6+rnd()*.6; if (v > bv){ bv = v; b = w; } } return b < 0 ? o : b; }
-const leave = a => { a.inn = null; a.a = a.task === 'sammeln' ? trailDir(a.c) : rnd()*6.283; a.x = a.c.x+Math.cos(a.a)*8; a.y = a.c.y+Math.sin(a.a)*8; a.state = 0; a.str = 1; };
+const leave = a => { if (faTorZu(a)) return; a.inn = null; a.a = a.task === 'sammeln' ? trailDir(a.c) : rnd()*6.283; a.x = a.c.x+Math.cos(a.a)*8; a.y = a.c.y+Math.sin(a.a)*8; a.state = 0; a.str = 1; };
 // Mittagshitze (Wüste, Vulkan): nur Arten mit fx.heat sammeln weiter
 const hitzeOn = () => { const H = G.cfg.story && G.cfg.story.heat; return !!H && G.t%H.every > H.every-H.dur; }, heatOn = () => hitzeOn() || frostOn(), wetterFest = F => !!F.fx.heat && !frostOn();   // frostOn: 04m-gebiete.js
 const revSpd = a => NATUR[a.sp].spd*qTempo(a)*(G.rain.on && ur(a.sp) !== 'solen' && !a.inn ? .75 : 1)*(a.inn ? 1 : (G.S.winter ? .6 : 1)*(heatOn() && !wetterFest(NATUR[a.sp]) ? .6 : 1))*REV.pace*TUNE.antSpeed*kTempo(a)*gTempo(a)*wundTempo(a);
@@ -365,7 +373,7 @@ const revDmg = a => { const f = NATUR[a.sp].fx; let m = (a.gast ? VO.lino.dmg : 
   if (f.swarm){ let n = -1; for (const o of a.c.ants) if (o.sp === a.sp && !!o.inn === !!a.inn && (a.inn ? Math.abs(o.inn.i%NW-a.inn.i%NW)+Math.abs(((o.inn.i/NW)|0)-((a.inn.i/NW)|0)) < 3 : Math.hypot(o.x-a.x,o.y-a.y) < 50)) n++; m *= 1+Math.min(.6, n*f.swarm); }
   if (f.mutter && a.inn && nahBrut(a.c,a.inn.i)) m *= f.mutter; if (f.lauer && G.t-(a.lt ?? -9) > 4) m *= f.lauer; if (f.hinten && a.inn) m *= f.hinten; if (a.wut > G.t) m = Math.max(m,3);
   return m; };
-const kampfLos = c => !!(c.rally || c.rev.waveOn || wFeinde(c).length);   // ohne Fahne und ohne Gefahr bleiben Kriegerinnen in ihrem Revier
+const kampfLos = c => !faStumm(c) && !!(c.rally || c.rev.waveOn || wFeinde(c).length);   // ohne Fahne und ohne Gefahr bleiben Kriegerinnen in ihrem Revier
 function schlendern(a,dt){   // Eine Duftspur gibt nur die Richtung vor: Schlangenlinien, Bummeln und Eilen, beim Suchen kleine Abstecher. Der Bogen kostet kaum Weg, das höhere Tempo gleicht ihn aus, damit die Ernte gleich bleibt
   const n = a.no*2.399, t = G.t, k = a.carry ? .7 : 1; a.a += dt*k*(.75*Math.sin(t*2.6+n)+.45*Math.sin(t*4.7+n*1.7)); a.tm = 1.06+.13*Math.sin(t*.9+n)+.08*Math.sin(t*2.3+n*2);
   if (a.ab > 0){ a.ab -= dt; a.a += dt*a.abd; } else if (!a.carry && !a.fo && rnd() < dt*.04){ a.ab = .3+rnd()*.3; a.abd = (rnd() < .5 ? -1 : 1)*(.8+rnd()*.8); }
@@ -373,7 +381,7 @@ function schlendern(a,dt){   // Eine Duftspur gibt nur die Richtung vor: Schlang
 function revAntStep(a,dt){
   const c = a.c, R = c.rev, spd = revSpd(a);
   a.age += dt; if (a.cd > 0) a.cd -= dt; if (a.age > a.life*(1+qKr(c,'water'))){ a.dead = true; dropBrood(c,a); return; }
-  a.ph += spd*dt*.6;
+  a.ph += spd*dt*.6; if ((a.pack || a.wurf || a.traegt) && faFest(a,dt)) return;
   if (a.inn){ if (!R.inv.length && a.hp < a.maxHp) a.hp = Math.min(a.maxHp, a.hp+.3*dt); if (a.hp < a.maxHp){ const h = qKr(c,'frost'); if (h) a.hp = Math.min(a.maxHp, a.hp+a.maxHp*h*dt); } }
   else if (heatOn() && !wetterFest(NATUR[a.sp]) && !isW(a.sp)){ a.hp -= .25*dt; if (a.hp <= 0){ a.dead = true; c.st.lost++; return; } }
   if ((a.spl || a.splZ) && splSchritt(a,spd,spd*REV.home/REV.tile*dt,dt)) return;
@@ -381,6 +389,7 @@ function revAntStep(a,dt){
   if (a.trg || isW(a.sp)) return wStep(a,spd,dt);
   if (a.bote) return zBote(a,spd,dt);
   if (vDraussen(a,spd,dt) || kDraussen(a,spd,dt)) return;
+  if (faRuft(c) && SAM(a)){ steerTo(a,c.x,c.y,.5); if (Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); return move(a,spd*1.3*dt); }
   const foe = (a.task === 'sammeln' || a.task === 'spaehen') && R.waveOn ? nearBug(a,55) : null;   // Alarm: Sammlerinnen kämpfen nicht, sie weichen aus
   if (a.tu && a.tu.dreh && !tuHalt(a)){ a.a += Math.PI; a.tu.dreh = 0; }
   if (!foe && a.tu && a.carry && tuHalt(a)) return;   // draußen: erst packen, dann los
@@ -494,12 +503,13 @@ function revInside(a,k,dt){
   const fighter = a.task === 'kampf' || a.task === 'wache' || a.wut > G.t;
   if (vDrinnen(a,k,dt)) return;
   if (!(a.tot > G.t) && kDrinnen(a,k,dt)) return;
-  if (fighter && R.inv.length){
+  if (fighter && faSicht(c).length){
     if (a.tot > G.t) return; let e = invNear(c, a.inn.i, F.fx.acid ? 3 : 1); { const z = kZiel(c,a); if (z && tdist(z.inn.i,a.inn.i) <= (ur(a.sp) === 'g4' ? 2 : 1)) e = z; }
     if (e){ if (a.cd <= 0){ a.cd = F.fx.wolke || F.fx.lad || (F.fx.acid ? 1 : .7); invHit(c,a,e, revDmg(a)*(F.fx.first && a.last !== e ? F.fx.first : 1)); a.last = e; a.hitT = G.t; } if (a.inn.t < 1) go(a, flow(c,'ent',[ENT0()]), k); return; }
-    const em = flow(c,'inv', R.inv.map(u => u.inn.i), G.steps/10|0), far = em[a.inn.i];
+    const em = flow(c,'inv', faSicht(c).map(u => u.inn.i), G.steps/10|0), far = em[a.inn.i];
     if (far >= 0 && (a.task === 'kampf' || far < 9)){ go(a,em,k); return; }
-  } else if (R.inv.length && a.cd <= 0 && F.dmg >= 1){ const e = invNear(c,a.inn.i,0); if (e){ a.cd = 1; invHit(c,a,e,F.dmg*.5); } }   // Notwehr auf demselben Feld
+  } else if (fighter && a.task === 'kampf' && faPosten(c) >= 0){ const p = faPosten(c); if (tdist(a.inn.i,p) > 1) go(a,flow(c,'beb',[p]),k); return; }
+  else if (R.inv.length && a.cd <= 0 && F.dmg >= 1){ const e = invNear(c,a.inn.i,0); if (e){ a.cd = 1; invHit(c,a,e,F.dmg*.5); } }   // Notwehr auf demselben Feld
   if (a.load === 'egg') return carryEgg(a,k);
   if (a.job) return tragen(a,k,dt);
   if (a.load === 'soil'){ if (go(a, entMap(c), k)){ a.load = null; tuSag(a,'raus','soil'); N.hug = (N.hug || 0)+1; } return; }
@@ -554,15 +564,15 @@ function invade(c,k,T,hp,maxHp,wave,king){
   c.rev.inv.push({k, T, hp, maxHp:maxHp || hp, wave:!!wave, king:!!king, inn:{i:ENT0(), j:ENT0(), t:1}, cd:0, ph:0, loot:0, stun:0, ven:0, brut:!king && k !== 'spider' && !!((c.rev.brutN = (c.rev.brutN || 0)+1)%2 === 0)}); { const u = c.rev.inv[c.rev.inv.length-1], z = king ? '' : fnZiel(c,k); if (z){ u.fz = z; u.brut = z === 'b'; } } c.lastHit = G.t; alarm('nest');
 }
 const tdist = (i,j) => Math.abs(i%NW-j%NW)+Math.abs(((i/NW)|0)-((j/NW)|0));
-function invNear(c,i,r){ let b = null, bd = r+.5; const m = r > 1 ? flow(c,'see'+i,[i],0) : null; for (const u of c.rev.inv){ if (u.hp <= 0) continue; const d = m ? m[u.inn.i] : tdist(i,u.inn.i); if (d >= 0 && d < bd){ bd = d; b = u; } } return b; }
+function invNear(c,i,r){ let b = null, bd = r+.5; const m = r > 1 ? flow(c,'see'+i,[i],0) : null; for (const u of faSicht(c)){ if (u.hp <= 0) continue; const d = m ? m[u.inn.i] : tdist(i,u.inn.i); if (d >= 0 && d < bd){ bd = d; b = u; } } return b; }
 function invHit(c,a,u,dmg,neben){ if (!neben) a.bisT = G.t;
   if (!neben) zTreffer(c,a,u,dmg); if (u.done || u.gone) return;
-  const I = INSECTS[u.k], f = NATUR[a.sp].fx; let arm = I ? bugArm(u.k,u.T) : INV_X[u.k].arm; if (f.crush) arm *= f.crush; if (u.umg > G.t) arm = 0;
+  const I = INSECTS[u.k], f = NATUR[a.sp].fx; let arm = I ? bugArm(u.k,u.T) : INV_X[u.k].arm; if (f.crush) arm *= f.crush; if (u.umg > G.t) arm = 0; dmg *= faTreffInn(c,a,u,neben);
   { const v = a.task === 'kampf' ? qE(c,'k','z') : 0; if (v && a.hp < a.maxHp) a.hp = Math.min(a.maxHp,a.hp+dmg*v); } u.hp -= dmg*REV.ambush*(1-arm)*zuPlus(u);   // im eigenen dunklen Gang sind Ameisen im Vorteil
-  u.hitT = G.t; if (f.venom){ u.stun = Math.max(u.stun,.8); u.ven = 4; }
+  u.hitT = G.t; faNachTreffer(u); if (f.venom){ u.stun = Math.max(u.stun,.8); u.ven = 4; }
   if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); }
 }
-function invDead(c,u,a){ if (u.inn) leiche(c,{...u, sp:0});
+function invDead(c,u,a){ faBeuteTot(c,u); if (u.inn) leiche(c,{...u, sp:0});
   const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; kSieg(a); zuSieg(c,a,u,!!(u.king || u.boss)); const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = (I ? I.chit : 10)*(1+qE(c,'r','g'))+(u.chB || 0);
   if (u.inn && c.nest.t[u.inn.i] === 0) beute(c,u.inn.i,food,ch); else { rein(c,food,0,'carcass'); c.mat.chit += ch; }
   if (u.k === 'spider'){ G.spiderKills++; toast('Die Wolfsspinne ist besiegt!','good'); sfx('thud',.7); }
@@ -572,15 +582,15 @@ function invStep(c,u,dt){
   if (u.ven > 0){ u.ven -= dt; u.hp -= 5*dt; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u); return; } }
   if (u.stun > 0){ u.stun -= dt; return; } if (u.leim > 0) u.leim -= dt;
   if (kFeind(c,u,dt)) return;
-  if (c.nest.t[u.inn.i] !== 0 || c.nest.t[u.inn.j] !== 0) u.inn = {i:ENT0(), j:ENT0(), t:1};
+  if (c.nest.t[u.inn.i] !== 0 || c.nest.t[u.inn.j] !== 0) u.inn = {i:ENT0(), j:ENT0(), t:1}; if (faInv(c,u,dt)) return;
   const thief = I.beh === 'thief' && !u.king, dmg = (u.k === 'spider' ? REV.bossDmg : I.dmg*(1+.14*u.T)*(u.king ? kingOf(G.cfg.story,R).dmg : 1))*TUNE.insDmg, at = c.ants.filter(a => a.inn && !a.dead && tdist(a.inn.i,u.inn.i) <= 1).filter((a,i,l) => kBeissbar(u,a,l));
   const wa = at.filter(a => a.task === 'wache' || a.task === 'kampf'), wall = wa.find(a => !NATUR[a.sp].fx.warn) || wa[0];
   const bite1 = a => { const f = NATUR[a.sp].fx; if (u.done) return; kVon = u; a.hp -= zSchutz(a, dmg*(I.sp ? TUNE_D.dmg*(u.f || 1) : 1)*(f.shield && a.task === 'wache' ? f.shield : 1)); kVon = null; a.hitT = G.t; if (f.thorn){ u.hp -= f.thorn; if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); } } if (a.hp <= 0){ a.dead = true; c.st.lost++; if (u.at) u.at.k++; dropBrood(c,a); } };
   const k = I.spd*REV.crawl/REV.tile*dt*(u.leim > 0 ? .4 : 1)*qeFeind(c,u,dt); if (u.stun > 0) return;
-  if (u.cd <= 0 && at.length && !thief){ const t = wall || at[(rnd()*at.length)|0]; if (I.beh === 'spray') at.slice(0,6).forEach(bite1); else bite1(t); u.cd = I.beh === 'spray' ? 2.6 : u.k === 'spider' ? 1 : 1.1; u.hitA = G.t; }
+  if (u.cd <= 0 && at.length && !thief){ const t = wall || at[(rnd()*at.length)|0]; if (I.beh === 'spray') at.slice(0,6).forEach(bite1); else { bite1(t); if (u.k === 'earwig' && !u.done) faPacken(u,t); } u.cd = I.beh === 'spray' ? 2.6 : u.k === 'spider' ? 1 : 1.1; u.hitA = G.t; }
   if (thief){   // Schabe: Futter greifen und wieder hinaus, Wachen versperren ihr den Weg
     if (wall && rnd() < .85) return; const d = u.loot ? flow(c,'ent',[ENT0()]) : qMap(c);
-    if (go(u,d,k)){ if (u.loot){ u.gone = true; toast('Eine Schabe entkommt mit '+Math.round(u.loot)+' Futter.','danger'); } else { u.loot = Math.min(c.food,12); nimm(c,u.loot); if (!u.loot) u.loot = .1; } } return;
+    if (go(u,d,k)){ if (u.loot){ if (R.kugel) return; u.gone = true; faEntkommt(c,u); toast('Eine Schabe entkommt mit '+Math.round(u.loot)+' Futter.','danger'); } else { u.loot = Math.min(c.food,12); nimm(c,u.loot); if (!u.loot) u.loot = .1; } } return;
   }
   const rb = !!u.at && raubAn(); if (u.fz && !u.at){ fnPlan(c,u); if (fnTun(c,u)) return; }
   if (!rb && beisstBrut(c,u,dmg*(u.f || 1))) return;
@@ -618,15 +628,15 @@ function revColony(c,dt){
   // Angriffe
   for (const u of R.inv) if (u.hp > 0) invStep(c,u,dt);
   R.inv = R.inv.filter(u => u.hp > 0 && !u.gone);
-  const L = g.cfg.story;
-  for (let w; (w = waveAt(L,R.wave,R.wz)) && g.t >= w.t-fnFrueh(c,w);){ R.wave++; spawnWave(c,w); }
+  const L = g.cfg.story; faStep(c,dt);
+  for (let w; (w = waveAt(L,R.wave,R.wz)) && g.t >= fnZeit(c,w)-fnFrueh(c,w);){ R.wave++; spawnWave(c,w); }
   if (L.probe && !R.wave){ const P = L.probe; if (!R.probeT && rvPop(c,P.sp) >= P.ab && !R.solo){ R.probeT = g.t+30; toast('Zwei Ohrwürmer sind unterwegs. Noch 30 Sekunden.','danger'); alarm('soon'); } else if (R.probeT && g.t >= R.probeT){ R.wave++; spawnWave(c,{...P}); } }
   fnMerk(c); const nx = fnAn() ? null : waveAt(L,R.wave,R.wz);
   if (nx && !R.warned && nx.t-g.t < 30){ R.warned = true; toast('Angriff in '+sek(30)+' Sekunden: '+nx.n+' × '+(nx.n > 1 ? INSECTS[nx.k].pl : INSECTS[nx.k].n)+'.','danger'); alarm('soon'); }
   if (R.inv.length && view === 'surface' && !g.demo) alarm('nest', 6);   // solange Feinde im Nest sind, auch oben hörbar
-  if (L.herd && g.t >= (R.herdT ?? L.herd.t*REV.wt)){ R.herdN = (R.herdN || 0)+1; R.herdT = g.t+L.herd.every*REV.wt; const n = L.herd.n+(R.herdN >> 1), p = edgeSpot(c);
-    for (let i=0;i<n;i++){ const b = addBug({k:'ladybug',T:R.herdN > 3 ? 1 : 0,x:p.x,y:p.y}); b.n = null; b.od = 9999; b.herd = true; } toast(n+' Marienkäfer fliegen zu deinen Blattläusen.','danger'); alarm('soon'); }
-  if ((R.waveOn || R.marsch) && !R.inv.some(u => u.wave) && !g.bugs.some(b => b.wave && b.hp > 0)){ R.waveOn = R.marsch = false; R.waveOk = R.wave; toast('Angriff überstanden!','good'); }
+  if (L.herd && g.t >= (R.herdT ?? L.herd.t*REV.wt)){ R.herdN = (R.herdN || 0)+1; R.herdT = g.t+L.herd.every*REV.wt; const n = L.herd.n+(R.herdN >> 1), q = fnNest(c,'ladybug')[0], p = q || edgeSpot(c);
+    for (let i=0;i<n;i++){ const b = addBug({k:'ladybug',T:R.herdN > 3 ? 1 : 0,x:p.x,y:p.y}); b.n = null; b.od = 9999; b.herd = true; if (q) b.raus = g.t+i*.3; } toast(n+' Marienkäfer fliegen zu deinen Blattläusen.','danger'); alarm('soon'); }
+  if ((R.waveOn || R.marsch) && !R.inv.some(u => u.wave) && !g.bugs.some(b => b.wave && b.hp > 0)){ R.waveOn = R.marsch = false; R.waveOk = R.wave; fnVorbei(c); toast('Angriff überstanden!','good'); }
   if (L.boss && !R.boss && g.t >= bossT(L,R)-30 && !R.bossWarn){ R.bossWarn = true; toast('Der Boden zittert. '+bossN(L,R)+' kommt in '+sek(30)+' Sekunden!','danger'); alarm('soon'); }
   if (L.boss && !R.boss && g.t >= bossT(L,R)){ R.boss = true; const p = edgeSpot(c), K = kingOf(L,R);
     if (!K) g.spiders.push({x:p.x,y:p.y,a:0,hp:REV.bossHp,maxHp:REV.bossHp,cd:0,ph:0,lastBy:null,boss:true});
@@ -664,12 +674,12 @@ function revGoal(g,c,goal){
   return null;
 }
 // ---------- Speichern ----------
-const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wz:R.wz, pr:Object.fromEntries(Object.entries(c.nest.pr).filter(([k,v]) => c.nest.rv[k] && v > 0).map(([k,v]) => [k,Math.round(v*100)/100])), wave:R.wave, probeT:R.probeT ? r1(R.probeT) : undefined, waveOk:R.waveOk, waveOn:!!R.waveOn, marsch:!!R.marsch, kraft:r1(R.kraft || 0), warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, mix:R.mix, garten:r1(R.garten || 0), saat:r1(R.saat || 0), honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, kn:R.kn || 0, bT:R.bT, gb:gbPack(R.gb), escT:R.escT, beetT:R.beetT, hot:!!R.hot,
+const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wz:R.wz, pr:Object.fromEntries(Object.entries(c.nest.pr).filter(([k,v]) => c.nest.rv[k] && v > 0).map(([k,v]) => [k,Math.round(v*100)/100])), wave:R.wave, probeT:R.probeT ? r1(R.probeT) : undefined, waveOk:R.waveOk, waveOn:!!R.waveOn, marsch:!!R.marsch, kraft:r1(R.kraft || 0), ruheT:R.ruheT ? r1(R.ruheT) : undefined, tn:R.tn, feig:R.feig ? 1 : undefined, warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, mix:R.mix, garten:r1(R.garten || 0), saat:r1(R.saat || 0), honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, kn:R.kn || 0, bT:R.bT, gb:gbPack(R.gb), escT:R.escT, beetT:R.beetT, hot:!!R.hot,
   qf:r1(R.qf), solo:R.solo || undefined, frei:R.frei === undefined ? undefined : r1(R.frei), duft:duSauber(R.duft), lv:R.lv, ups:Object.fromEntries(Object.entries(R.ups).map(([k,u]) => [k,{n:u.n, weg:u.da, da:u.da}])), hug:c.nest.hug || 0, qst:R.qst || 1, drop:[...R.drop.map(d => [d.i,r1(d.f),r1(d.ch)]), ...S.filter(a => a.job && a.inn && (a.load === 'food' || (a.job.k === 'beute' && a.job.p))).map(a => [a.inn.i, r1(a.job.amt || 0), r1(a.job.ch || 0)])],
   fit:String.fromCharCode(...c.nest.fit.map(v => 48+v)), rv:String.fromCharCode(...c.nest.rv.map(v => 48+v)), brood:R.brood.map(b => [R.deck.indexOf(b.sp), Math.round(b.t*1000)/1000, b.home?1:0, b.i, b.hp === undefined ? null : r1(b.hp), b.flu?1:0]),
-  inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0,u.brut?1:0,u.fz || '',r1(u.chB || 0)]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2, a.gast?1:0, r1(a.bauch || 0)])}; };
+  inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0,u.brut?1:0,u.fz || '',r1(u.chB || 0),faBits(u),u.larve ? [R.deck.indexOf(u.larve.sp),r1(u.larve.t)] : 0]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2, a.gast?1:0, r1(a.bauch || 0)])}; };
 function unpackRev(c,s){
-  c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],brut:!!u[8],fz:u[9] || '',chB:u[10] || 0,cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],hp:b[4] ?? undefined,flu:!!b[5],car:null})), mv:1, maxDeep:0};
+  c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],brut:!!u[8],fz:u[9] || '',chB:u[10] || 0,cd:0,ph:0,stun:0,ven:0,...faAusBits(u[11]),larve:u[12] && s.deck[u[12][0]] ? {sp:s.deck[u[12][0]],t:u[12][1]} : null})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],hp:b[4] ?? undefined,flu:!!b[5],car:null})), mv:1, maxDeep:0};
   c.qe = c.isPlayer ? qeVon(c.qKey) : '';
   const N = c.nest, R = c.rev, u8 = t => Uint8Array.from(t, ch => ch.charCodeAt(0)-48); for (const k of ['rv','a','fit','hug','pr']) delete R[k];
   N.rv = u8(s.rv); N.pr = {}; if (s.pr && typeof s.pr === 'object') for (const k in s.pr) if (N.rv[+k] && s.pr[k] > 0) N.pr[+k] = Math.min(BAU.zeit-.1,+s.pr[k] || 0); N.hug = s.hug ?? N.dug; c.fl = c.rvc = c.dj = c.hof = null;
@@ -679,5 +689,5 @@ function unpackRev(c,s){
     c.chambers.forEach((ch,k) => { if (k && ch && ch.type === 'store' && ch.gx !== undefined) for (let y=ch.gy;y<ch.gy+2;y++) for (let x=ch.gx;x<ch.gx+2;x++){ N.rv[nIdx(x,y)] = LAGER; N.fit[nIdx(x,y)] = 1; } }); c.chambers = c.chambers.slice(0,1); c.digSlot = -1; if (c.mat) c.mat.soil = 0;
   }
   c.ants.forEach((a,k) => { const r = s.a[k]; a.sp = s.deck[r[0]]; a.no = r[2]; a.inn = r[1] >= 0 ? {i:r[1],j:r[1],t:1} : null; a.load = null; a.job = null; a.bauch = r[4] || 0; if (r[3]) a.dead = a.geht = true; revTask(a); }); c.ants = c.ants.filter(a => !a.dead);
-  antNo = 1000;
+  antNo = 1000; faUnpackRev(c);
 }

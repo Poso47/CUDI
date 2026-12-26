@@ -401,6 +401,7 @@ function render(){
     drawNest(c, tt);
   }
   for (const n of g.nests) if (n.x > x0-60 && n.x < x1+60 && n.y > y0-60 && n.y < y1+60 && (!fogOn || seen(n.x,n.y))) drawFeindNest(n, tt);
+  faBoden(tt);
   for (const f of g.foods) if (inView(f.x,f.y)) drawFood(f, tt);
   gBoden();
   for (const s of g.spiders) if (s.kind === 'pit' && inView(s.x,s.y) && (!fogOn || seen(s.x,s.y))) drawPit(s, tt);
@@ -458,7 +459,7 @@ function render(){
   }
   for (const b of g.bugs) if (!(b.raus > g.t) && inView(b.x,b.y) && (!fogOn || seen(b.x,b.y))) b.z ? zZeichnen(b,tt) : drawBug(b, tt);
   for (const n of g.nests) if (inView(n.x,n.y) && (!fogOn || seen(n.x,n.y))) drawInsLabel(n);
-  wOben(); zOben(tt); kOben(tt); vOben(tt); fxDraw(1);
+  wOben(); zOben(tt); kOben(tt); vOben(tt); faOben(tt); fxDraw(1);
   for (const c of g.colonies){
     if (!c.rally || !c.alive) continue;
     if (fogOn && !c.isPlayer) continue;
@@ -668,17 +669,11 @@ function drawBeetle(s){
   if (s.hp < s.maxHp){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-26,34,5,2.5); ctx.fill(); ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-25,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill(); }
 }
 // Sandtrichter als Höhenbild gerechnet: loser Rand, rutschende Stufen, Körner, Licht von oben links
-const PITB = {}; function pitBild(k){   // Trichter in der Erde des Gebiets: Wall aus Krümeln, Rillen bis zum Grund
-  const W = weltVon(BIOMES[G.biome] ? G.biome : 'forest',G.bgKey < 0 ? 1 : G.bgKey), id = k+W.e[0]; if (PITB[id]) return PITB[id]; const [c,x] = mkCv(320,320), Z = KW.zeug, R = mulberry32(k*17+5), [e0,e1] = W.e, hell = Z.mix(e1,'#ffe8bc',.32); x.translate(160,160); x.lineJoin = x.lineCap = 'round';
-  x.fillStyle = 'rgba(16,10,4,.28)'; x.beginPath(); x.ellipse(8,14,136,112,0,0,6.283); x.fill(); Z.kor(x,Z.rund(0,0,132,R,{n:13,q:.84,un:.05}),hell,[-132,-112,264,224],{lw:6,z:.5,ol:'#2e160a'});
-  for (let i=0;i<7;i++){ const q = 1-i*.135, P = Z.rund(0,i*2.2,100*q,R,{n:12,q:.8,un:.035}); x.fillStyle = Z.mix(e1,'#1c0c06',.1+i*.12); x.fill(P); x.strokeStyle = i ? 'rgba(20,8,2,.3)' : '#2e160a'; x.lineWidth = i ? 3 : 5; x.stroke(P); x.strokeStyle = 'rgba(255,228,180,.16)'; x.lineWidth = 3; x.beginPath(); x.ellipse(0,i*2.2,95*q,76*q,0,.4,2.7); x.stroke(); }
-  const L = []; for (let i=0;i<54;i++){ const t = R()*6.283, q = 104+R()*26; L.push([Math.cos(t)*q,Math.sin(t)*q*.83,5+R()*8]); } for (let i=0;i<16;i++){ const t = R()*6.283, q = 40+R()*50; L.push([Math.cos(t)*q,Math.sin(t)*q*.8,3+R()*4]); } L.sort((a,b) => a[1]-b[1]); for (const [a,b,r] of L) Z.klump(x,a,b,r,Z.mix(hell,e0,R()*.7),R,{lw:2.6,ol:'#2e160a',z:.8}); return PITB[id] = c; }
 function drawPit(s, tt){
   if (s.big){ ctx.save(); ctx.translate(s.x,s.y); ctx.scale(s.big,s.big); ctx.translate(-s.x,-s.y); drawPit({...s,big:0},tt); ctx.restore(); return; }
-  const R = PIT_R*1.15, x = s.x, y = s.y, b = pitBild((s.x*7+s.y*3|0)&3), w = R*2.9; ctx.drawImage(b,x-w/2,y-w/2,w,w);
-  const m = Math.sin(tt*3+s.x)*.25; ctx.lineCap = 'round';   // Kopf und schnappende Kiefer, halb im Sand
-  ctx.fillStyle = '#2a1a0e'; ctx.beginPath(); ctx.ellipse(x,y+3,4.6,3.6,0,0,6.283); ctx.fill(); ctx.fillStyle = '#6a4526'; ctx.beginPath(); ctx.ellipse(x,y+2.4,3.6,2.5,0,0,6.283); ctx.fill();
-  for (const [c,l] of [['#1c0f07',3],['#a86a34',1.5]]){ ctx.strokeStyle = c; ctx.lineWidth = l; for (const k of [-1,1]){ ctx.beginPath(); ctx.moveTo(x+k*2, y+1); ctx.quadraticCurveTo(x+k*(7+m*4), y-4, x+k*(2-m*3), y-10); ctx.stroke(); } }
+  const x = s.x, y = s.y, [b,B,H,f] = fnbBild('loewe',0,(x*7+y*3|0)&1,fnbWelt()), w = fnbBreit('loewe',0), q = w/460, oy = y+4-w*(FNB.my+46)/460; ctx.drawImage(b,x-B/2,oy+w*.78-f,B,H);
+  const m = .1+Math.sin(tt*3+x)*.1+Math.max(0,Math.sin(tt*1.1+y))*.12, K = fnbTeil('loewenkopf'), Z = fnbTeil('loewenzange'), my = FNB.my*q;   // Kopf und schnappende Zangen, halb im Sand
+  for (const k of [-1,1]){ ctx.save(); ctx.translate(x,oy+my+66*q); ctx.scale(k,1); ctx.rotate(m); ctx.drawImage(Z,-w/2,-my-66*q,w,w); ctx.restore(); } ctx.drawImage(K,x-w/2,oy,w,w);
   if (s.hp < s.maxHp){ ctx.fillStyle = 'rgba(0,0,0,.65)'; roundRect(s.x-17,s.y-PIT_R-8,34,5,2.5); ctx.fill(); ctx.fillStyle = '#e0573f'; roundRect(s.x-16,s.y-PIT_R-7,Math.max(2,32*s.hp/s.maxHp),3,1.5); ctx.fill(); }
 }
 
