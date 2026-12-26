@@ -291,7 +291,7 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [x] 20 Keine aufploppenden Kommentare, keine Namen im Nest
 - [x] 21 Anleitung klappt zu einem Knopf zusammen
 - [x] 22 Eine kompakte Anleitung in Level 1 (Ja 26.12.): Graben, Bauen, Lager, Umzug, erster kleiner Angriff, dann kurz Karten und Laden. Level 2 und 3 werden echte Level, 50 bleiben
-- [ ] 23 Ruckeln und Ladezeit: Ursache finden und beheben
+- [x] 23 Ruckeln und Ladezeit: Ursache finden und beheben
 
 **D Karten, Laden, Geschichte**
 - [ ] 24 Oberkategorien, Pflichtrollen im Deck
@@ -375,7 +375,7 @@ Auftrag: Der Nutzer springt beim Testen gezielt an jede Stelle, ohne alles durch
 - [x] Jeder Kamerastoß liegt auf einem gemessenen Treffer, keine Körper ineinander
 - [x] Endbild für die Teamwahl bleibt gleich
 - [x] Kamera hält Abstand zu Körpern und Bäumen, für jedes Bild nachgemessen
-- [ ] Vorschau gezeigt, Rückmeldung abwarten
+- [x] Vorschau gezeigt (26.12.), Rückmeldung offen
 - [ ] Dieselbe Regel für den Kampf in Film 2 (`filmrettung.py`)
 
 ## 26.12.: Ergänzung des Nutzers
@@ -389,5 +389,5 @@ Auftrag: Jede Tätigkeit ist zu sehen, auch der Umzug der Königin. Angriffe kom
 - [x] Umzug als Zug durch die Gänge: Späherinnen vorn, Königin, Trägerinnen mit Eiern und Futter (`06g-umzug.js`, `tools/umzug-test.mjs`)
 - [x] Handgriffe sichtbar: aufheben, ablegen, Erde hinauswerfen, legen, fressen, schlüpfen, Larven füttern (`06h-gesten.js`, `tools/gesten-test.mjs`)
 - [x] Feindnester (`04p-feindnest.js`, `tools/nest-test.mjs`): je angreifende Art ein Nest, höchstens drei zusätzliche; Trupp läuft sichtbar los, sucht, findet; Warnung erst beim Fund; Ziele Futter, Brut, Chitin, Königin mit Ausnahmen; zerstörtes Nest schickt niemanden und entsteht nach 170 bis 290 Sekunden woanders neu
-- [ ] Stärke nach Spieler: Tabelle der üblichen Kraft je Level messen (`FN.E`) und mit dem Bot nachprüfen
-- [ ] Zusammenführen, alle Tests, Fassung 37
+- [x] Stärke nach Spieler: übliche Kraft über Level 2 bis 50 gemessen (`fnSoll`), zwölf schwere Level nachgeprüft: 25 von 48 Siegen, keines unmöglich
+- [x] Zusammengeführt mit „Ruckeln“, Fassung 37 (26.12.). 34 von 39 Tests im ersten Lauf grün, die fünf übrigen behoben und einzeln wiederholt. Echter Fehler dabei: Feld `z` am Eindringling war schon das Kennzeichen wilder Tiere, heißt jetzt `fz`

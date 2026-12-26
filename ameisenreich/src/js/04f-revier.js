@@ -551,7 +551,7 @@ function guardPost(c,sp){   // Wachposten: Feld am Weg zur Königin, das dem Rev
 const INV_X = {spider:{n:'Wolfsspinne', spd:22, arm:.1}};
 function invade(c,k,T,hp,maxHp,wave,king){
   const I = INSECTS[k] || INV_X[k]; if (king) toast(kingOf(G.cfg.story,c.rev).n+' ist im Nest!','danger'); else if (!c.rev.inv.length) toast((INSECTS[k] ? INSECTS[k].pl : 'Die Wolfsspinne')+(INSECTS[k] ? ' sind im Nest!' : ' ist im Nest!'),'danger');
-  c.rev.inv.push({k, T, hp, maxHp:maxHp || hp, wave:!!wave, king:!!king, inn:{i:ENT0(), j:ENT0(), t:1}, cd:0, ph:0, loot:0, stun:0, ven:0, brut:!king && k !== 'spider' && !!((c.rev.brutN = (c.rev.brutN || 0)+1)%2 === 0)}); { const u = c.rev.inv[c.rev.inv.length-1], z = king ? '' : fnZiel(c,k); if (z){ u.z = z; u.brut = z === 'b'; } } c.lastHit = G.t; alarm('nest');
+  c.rev.inv.push({k, T, hp, maxHp:maxHp || hp, wave:!!wave, king:!!king, inn:{i:ENT0(), j:ENT0(), t:1}, cd:0, ph:0, loot:0, stun:0, ven:0, brut:!king && k !== 'spider' && !!((c.rev.brutN = (c.rev.brutN || 0)+1)%2 === 0)}); { const u = c.rev.inv[c.rev.inv.length-1], z = king ? '' : fnZiel(c,k); if (z){ u.fz = z; u.brut = z === 'b'; } } c.lastHit = G.t; alarm('nest');
 }
 const tdist = (i,j) => Math.abs(i%NW-j%NW)+Math.abs(((i/NW)|0)-((j/NW)|0));
 function invNear(c,i,r){ let b = null, bd = r+.5; const m = r > 1 ? flow(c,'see'+i,[i],0) : null; for (const u of c.rev.inv){ if (u.hp <= 0) continue; const d = m ? m[u.inn.i] : tdist(i,u.inn.i); if (d >= 0 && d < bd){ bd = d; b = u; } } return b; }
@@ -582,7 +582,7 @@ function invStep(c,u,dt){
     if (wall && rnd() < .85) return; const d = u.loot ? flow(c,'ent',[ENT0()]) : qMap(c);
     if (go(u,d,k)){ if (u.loot){ u.gone = true; toast('Eine Schabe entkommt mit '+Math.round(u.loot)+' Futter.','danger'); } else { u.loot = Math.min(c.food,12); nimm(c,u.loot); if (!u.loot) u.loot = .1; } } return;
   }
-  const rb = !!u.at && raubAn(); if (u.z && !u.at){ fnPlan(c,u); if (fnTun(c,u)) return; }
+  const rb = !!u.at && raubAn(); if (u.fz && !u.at){ fnPlan(c,u); if (fnTun(c,u)) return; }
   if (!rb && beisstBrut(c,u,dmg*(u.f || 1))) return;
   if (!rb && u.inn.t >= 1 && !(u.brut && brutWeg(c)) && qMap(c)[u.inn.i] <= 1){ if (u.cd <= 0){ const qd = dmg*(u.f || 1)*REV.qbite*(1-qE(c,'k','k')); c.hp -= qd; if (u.at) u.at.d += qd; u.cd = 1; c.lastHit = G.t; if (G.t-G.lastWarn > 8){ G.lastWarn = G.t; toast('Die Königin wird angegriffen!','danger'); alarm('queen'); } } if (qMap(c)[u.inn.i] === 0) return; }
   if (wall && u.inn.t >= 1) return;
@@ -643,7 +643,7 @@ function revColony(c,dt){
 }
 function edgeSpot(c){ for (let k=0;k<60;k++){ const a = rnd()*6.283, x = c.x+Math.cos(a)*430, y = c.y+Math.sin(a)*430; if (x > 40 && y > 40 && x < G.W-40 && y < G.H-40 && !blockedR(x,y,20)) return {x,y}; } return {x:Math.min(G.W-60,c.x+400), y:c.y}; }
 function spawnWave(c,w){
-  if (fnTrupp(c,w)) return;
+  if (!w.fest && fnTrupp(c,w)) return;   // fest: sofort vom Rand, nur im Testmenü
   const p = edgeSpot(c), R = c.rev; R.waveOn = true; R.warned = false;
   for (let i=0;i<w.n;i++){ const b = addBug({k:w.k, T:w.T, x:p.x, y:p.y}); b.x += (rnd()-.5)*50; b.y += (rnd()-.5)*50; if (blocked(b.x,b.y)){ b.x = p.x; b.y = p.y; } b.n = null; b.od = 9999; b.raid = 9999; b.wave = true; }
   toast((w.n > 1 ? w.n+' '+INSECTS[w.k].pl+' laufen' : 'Ein Angreifer läuft')+' auf dein Nest zu!','danger'); alarm('now');
@@ -667,9 +667,9 @@ function revGoal(g,c,goal){
 const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.task, auto:R.auto, q:R.q, eggT:r1(R.eggT), wz:R.wz, pr:Object.fromEntries(Object.entries(c.nest.pr).filter(([k,v]) => c.nest.rv[k] && v > 0).map(([k,v]) => [k,Math.round(v*100)/100])), wave:R.wave, probeT:R.probeT ? r1(R.probeT) : undefined, waveOk:R.waveOk, waveOn:!!R.waveOn, marsch:!!R.marsch, kraft:r1(R.kraft || 0), warned:!!R.warned, boss:R.boss, moved:!!R.moved, tut:R.tut || 0, mix:R.mix, garten:r1(R.garten || 0), saat:r1(R.saat || 0), honig:r1(R.honig || 0), lionK:!!R.lionK, herdT:R.herdT, herdN:R.herdN || 0, bossWarn:!!R.bossWarn, bossK:!!R.bossK, kn:R.kn || 0, bT:R.bT, gb:gbPack(R.gb), escT:R.escT, beetT:R.beetT, hot:!!R.hot,
   qf:r1(R.qf), solo:R.solo || undefined, frei:R.frei === undefined ? undefined : r1(R.frei), duft:duSauber(R.duft), lv:R.lv, ups:Object.fromEntries(Object.entries(R.ups).map(([k,u]) => [k,{n:u.n, weg:u.da, da:u.da}])), hug:c.nest.hug || 0, qst:R.qst || 1, drop:[...R.drop.map(d => [d.i,r1(d.f),r1(d.ch)]), ...S.filter(a => a.job && a.inn && (a.load === 'food' || (a.job.k === 'beute' && a.job.p))).map(a => [a.inn.i, r1(a.job.amt || 0), r1(a.job.ch || 0)])],
   fit:String.fromCharCode(...c.nest.fit.map(v => 48+v)), rv:String.fromCharCode(...c.nest.rv.map(v => 48+v)), brood:R.brood.map(b => [R.deck.indexOf(b.sp), Math.round(b.t*1000)/1000, b.home?1:0, b.i, b.hp === undefined ? null : r1(b.hp), b.flu?1:0]),
-  inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0,u.brut?1:0,u.z || '',r1(u.chB || 0)]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2, a.gast?1:0, r1(a.bauch || 0)])}; };
+  inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0,u.brut?1:0,u.fz || '',r1(u.chB || 0)]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2, a.gast?1:0, r1(a.bauch || 0)])}; };
 function unpackRev(c,s){
-  c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],brut:!!u[8],z:u[9] || '',chB:u[10] || 0,cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],hp:b[4] ?? undefined,flu:!!b[5],car:null})), mv:1, maxDeep:0};
+  c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],brut:!!u[8],fz:u[9] || '',chB:u[10] || 0,cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],hp:b[4] ?? undefined,flu:!!b[5],car:null})), mv:1, maxDeep:0};
   c.qe = c.isPlayer ? qeVon(c.qKey) : '';
   const N = c.nest, R = c.rev, u8 = t => Uint8Array.from(t, ch => ch.charCodeAt(0)-48); for (const k of ['rv','a','fit','hug','pr']) delete R[k];
   N.rv = u8(s.rv); N.pr = {}; if (s.pr && typeof s.pr === 'object') for (const k in s.pr) if (N.rv[+k] && s.pr[k] > 0) N.pr[+k] = Math.min(BAU.zeit-.1,+s.pr[k] || 0); N.hug = s.hug ?? N.dug; c.fl = c.rvc = c.dj = c.hof = null;

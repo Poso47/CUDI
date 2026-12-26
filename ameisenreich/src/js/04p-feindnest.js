@@ -39,18 +39,18 @@ function fnFund(c,b){ const R = c.rev, l = G.bugs.filter(o => o.wave && o.hp > 0
   toast((l.length > 1 ? l.length+' '+INSECTS[b.k].pl+' haben' : INSECTS[b.k].n+' hat')+' deinen Hügel gefunden!','danger'); alarm('now'); }
 const fnDa = () => G.bugs.filter(b => b.wave && b.hp > 0).length;   // unterwegs, nur gezeigt, wenn der Hügel gefunden ist
 // ---- Im Nest: erst Futter, dann Brut, dann Chitin, dann die Königin. Manche halten sich nicht daran, und steht die Königin direkt daneben, geht es gleich auf sie
-const FZIEL = ['f','b','c','q'], FNG = {f:7, c:2, nah:3};
+const FZIEL = ['f','b','c','q'], FNG = {f:7, c:2, nah:2};
 function fnZiel(c,k){ const R = c.rev; if (!fnAn() || k === 'spider' || INSECTS[k].beh === 'thief') return ''; if (!R.fnL || G.t-(R.fnT ?? -99) > 25) R.fnL = rnd()*.4; R.fnT = G.t; const x = rnd(); return x < .72-R.fnL ? 'f' : x < .86-R.fnL*.5 ? 'b' : x < .92 ? 'c' : 'q'; }
-function fnWeiter(u){ u.z = FZIEL[Math.min(3,FZIEL.indexOf(u.z)+1)]; u.zt = G.t; u.brut = u.z === 'b'; }
+function fnWeiter(u){ u.fz = FZIEL[Math.min(3,FZIEL.indexOf(u.fz)+1)]; u.brut = u.fz === 'b'; }
 function fnPlan(c,u){   // hält das Ziel gültig, ohne Lager oder Brut geht es zum nächsten
-  if (!u.z || u.z === 'q') return; if (qMap(c)[u.inn.i] >= 0 && qMap(c)[u.inn.i] <= FNG.nah){ u.z = 'q'; u.brut = false; return; }
-  for (let k=0;k<3 && u.z !== 'q';k++){ if (u.z === 'f' ? zTiles(c,LAGER).length && c.food >= 5 && (u.fr || 0) < FNG.f : u.z === 'b' ? brutOrte(c).length && !u.bz : zTiles(c,LAGER).length && c.mat.chit >= 1 && (u.cr || 0) < FNG.c) break; fnWeiter(u); }
+  if (!u.fz || u.fz === 'q') return; if (qMap(c)[u.inn.i] >= 0 && qMap(c)[u.inn.i] <= FNG.nah){ u.fz = 'q'; u.brut = false; return; }
+  for (let k=0;k<3 && u.fz !== 'q';k++){ if (u.fz === 'f' ? zTiles(c,LAGER).length && c.food >= 5 && (u.fr || 0) < FNG.f : u.fz === 'b' ? brutOrte(c).length && !u.bz : zTiles(c,LAGER).length && c.mat.chit >= 1 && (u.cr || 0) < FNG.c) break; fnWeiter(u); }
 }
-const fnWegZu = (c,u) => { if (u.z !== 'f' && u.z !== 'c') return null; const l = zTiles(c,LAGER), m = l.length ? flow(c,'fnl',l) : null; return m && m[u.inn.i] >= 0 ? m : null; };
+const fnWegZu = (c,u) => { if (u.fz !== 'f' && u.fz !== 'c') return null; const l = zTiles(c,LAGER), m = l.length ? flow(c,'fnl',l) : null; return m && m[u.inn.i] >= 0 ? m : null; };
 function fnTun(c,u){   // am Lager: frisst sich satt oder schleppt Chitin weg. true = Schritt vergeben
-  if ((u.z !== 'f' && u.z !== 'c') || u.inn.t < 1 || !zTiles(c,LAGER).includes(u.inn.i)) return false;
+  if ((u.fz !== 'f' && u.fz !== 'c') || u.inn.t < 1 || !zTiles(c,LAGER).includes(u.inn.i)) return false;
   if (u.cd <= 0){ u.cd = 1.2; u.hitA = G.t; c.lastHit = G.t; const R = c.rev;
-    if (u.z === 'f'){ const k = Math.min(c.food,2+(u.T || 0)*.4); nimm(c,k); u.loot += k; u.fr = (u.fr || 0)+k; } else { const k = Math.min(1,c.mat.chit); c.mat.chit -= k; u.chB = (u.chB || 0)+k; u.cr = (u.cr || 0)+k; }
-    if (G.t-(R.lagW ?? -99) > 12){ R.lagW = G.t; toast(u.z === 'f' ? 'Feinde fressen dein Lager leer!' : 'Feinde plündern dein Chitin!','danger'); alarm('nest'); } }
+    if (u.fz === 'f'){ const k = Math.min(c.food,2+(u.T || 0)*.4); nimm(c,k); u.loot += k; u.fr = (u.fr || 0)+k; } else { const k = Math.min(1,c.mat.chit); c.mat.chit -= k; u.chB = (u.chB || 0)+k; u.cr = (u.cr || 0)+k; }
+    if (G.t-(R.lagW ?? -99) > 12){ R.lagW = G.t; toast(u.fz === 'f' ? 'Feinde fressen dein Lager leer!' : 'Feinde plündern dein Chitin!','danger'); alarm('nest'); } }
   return true;
 }

@@ -10,7 +10,7 @@ await Promise.all([[844,390],[568,320],[390,844]].map(async ([w,h]) => {
     for (const k of document.querySelectorAll('#app button')){ const r = k.getBoundingClientRect(); if (r.width && !(G.over && k.closest('#rpan')) && k.checkVisibility() && !k.closest('.overlay,#menu') && r.left < q.right-1 && r.right > q.left+1 && r.top < q.bottom-1 && r.bottom > q.top+1) return 'verdeckt '+(k.id || k.dataset.rt || k.dataset.tool || k.textContent); } return $('hofT').textContent; });
   const da = async (a,m) => { const t = await lage(), L = await p.evaluate(a => SPRUCH.ameise[a], a); ok(L.includes(t), n+m+': '+t); };
   const still = async (m,a) => { const z = await p.evaluate(() => [$('hofS').hidden,HOF.merk && HOF.merk.a]); ok(z[0] && z[1] === a, n+m+': nichts ploppt auf, gemerkt: '+z[1]); };
-  await p.waitForTimeout(7200); await still('Start','start');
+  await p.waitForFunction(() => HOF.merk && HOF.merk.a === 'start',null,{timeout:40000}).catch(() => {}); await still('Start','start');
   await p.evaluate(() => { const c = G.colonies[0]; c.hp = c.maxHp*.8; hofUhr(); }); await still('verletzt','verletzt');
   await p.evaluate(() => { G.colonies[0].rev.waveOn = true; hofUhr(); }); await still('Angriff','angriff'); await p.evaluate(() => hofTipp()); await da('angriff','angetippt nach Angriff'); await bild('angriff'); await p.evaluate(() => { hofStill(); HOF.tipp = []; });
   await p.evaluate(() => { G.t = 40; HOF.f = false; G.colonies[0].food = 0; hofUhr(); }); await still('Hunger','hunger'); await p.evaluate(() => { G.colonies[0].food = 60; });
@@ -21,7 +21,7 @@ await Promise.all([[844,390],[568,320],[390,844]].map(async ([w,h]) => {
   await p.evaluate(() => { hofTipp(); hofTipp(); hofTipp(); hofUhr(); }); await da('oft','oft angetippt');
   const R = await p.evaluate(() => { const o = {}; for (const q in SPRUCH) for (const a in SPRUCH[q]){ delete SPB[q+a]; const s = Array.from({length:40}, () => spruch(q,a)); o[q+a] = [0,10,20,30].every(i => new Set(s.slice(i,i+10)).size === 10) && s.every((x,i) => !i || x !== s[i-1]); } return Object.values(o).every(Boolean); }); ok(R, n+'zehn verschiedene, bevor sich etwas wiederholt');
   await p.evaluate(() => { rpan = null; hofStill(); G.over = true; revEnd(true); }); await da('sieg','Sieg'); await p.waitForTimeout(2900); ok(await p.evaluate(() => !$('end').hidden && $('hofS').hidden), n+'danach kommt die Auswertung');
-  await p.evaluate(() => { $('end').hidden = true; beginStory(4); }); await p.waitForTimeout(1300); await p.evaluate(() => { hofStill(); G.over = true; revEnd(false); }); await da('niederlage','Niederlage');
+  await p.evaluate(() => { $('end').hidden = true; beginStory(4); }); await p.waitForFunction(() => HOF.g === G,null,{timeout:20000}); await p.evaluate(() => { hofStill(); G.over = true; revEnd(false); }); await da('niederlage','Niederlage');
   await p.evaluate(() => { HOF.pause = 75; HOF.r = 0; hofStill(); HOF.t = performance.now()/1000; G.over = false; }); ok(await p.evaluate(() => !hofSagt('karte')), n+'zwischen kleinen Sprüchen ist Pause');
   ok(!(await p.evaluate(() => DBG.errors.map(e => e.kurz).join('|'))), n+'keine Fehler'); await c.close();
 }));
