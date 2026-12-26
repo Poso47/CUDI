@@ -281,10 +281,10 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [x] 12 Bauen: Futter holen, tragen, arbeiten, zurück; gemeinsam; stärkere Arten tragen mehr
 - [x] 13 Arbeiterinnen sammeln nicht, bei vielen teilen sie sich auf
 - [x] 14 Graben ein wenig schneller
-- [ ] 15 Umzug der Königin als Animation, Animation für jede Tätigkeit
+- [x] 15 Umzug der Königin als Animation, Animation für jede Tätigkeit
 - [x] 16 Ein Block reicht für das erste Kampftier (große mehr), nah an der Königin erlaubt, ein Block Abstand, Kreuzungen dürfen fließen
 - [x] 17 Duftspur: natürliche Bewegung statt gerader Linie
-- [ ] 18 Feindliche Nester draußen, Trupp zieht sichtbar heran, auf der Wiese aufzuhalten, Ziele Futter, Brut, Chitin, Königin
+- [x] 18 (Regeln und zehn vorhandene Arten, neue 10 Arten warten aufs Ja) Feindliche Nester draußen, Trupp zieht sichtbar heran, auf der Wiese aufzuhalten, Ziele Futter, Brut, Chitin, Königin
 - [x] 19 Überfälle zufällig verteilt und häufiger, Anzahl nach Level
 
 **C Bedienung und Einstieg**
@@ -383,3 +383,11 @@ Auftrag: Der Nutzer springt beim Testen gezielt an jede Stelle, ohne alles durch
 - [ ] Ameisen: alles mit ✔ fertig bauen und ins Spiel bringen
 - [ ] Gegner-Nester: Familie, Größe, Trupp, Takt und Verhalten je Level und Volksstärke verschieden, immer schwerer
 - [ ] 20 Feinde mit eigenem Nest und eigener Angriffsart, zuerst Skizze
+
+## 26.12.: Alles lebt, Feinde wohnen draußen (Zweig `claude/ameisen-tun`)
+Auftrag: Jede Tätigkeit ist zu sehen, auch der Umzug der Königin. Angriffe kommen aus echten Nestern auf der Wiese und passen sich dem Spieler an.
+- [x] Umzug als Zug durch die Gänge: Späherinnen vorn, Königin, Trägerinnen mit Eiern und Futter (`06g-umzug.js`, `tools/umzug-test.mjs`)
+- [x] Handgriffe sichtbar: aufheben, ablegen, Erde hinauswerfen, legen, fressen, schlüpfen, Larven füttern (`06h-gesten.js`, `tools/gesten-test.mjs`)
+- [x] Feindnester (`04p-feindnest.js`, `tools/nest-test.mjs`): je angreifende Art ein Nest, höchstens drei zusätzliche; Trupp läuft sichtbar los, sucht, findet; Warnung erst beim Fund; Ziele Futter, Brut, Chitin, Königin mit Ausnahmen; zerstörtes Nest schickt niemanden und entsteht nach 170 bis 290 Sekunden woanders neu
+- [ ] Stärke nach Spieler: Tabelle der üblichen Kraft je Level messen (`FN.E`) und mit dem Bot nachprüfen
+- [ ] Zusammenführen, alle Tests, Fassung 37
