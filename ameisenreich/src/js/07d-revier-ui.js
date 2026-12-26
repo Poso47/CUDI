@@ -26,14 +26,15 @@ function revRender(c,L,tt){
   const chN = Math.min(6,Math.ceil(c.mat.chit/6)), chP = bo.length > 1 && abChit() ? bo[0] : -1, eng = bo.length === 1 && chN > 0;
   if (lag.length){ const B = lagerBild(c,lag,Math.min(1,rest/Math.max(1,revStore(c)-BAU.qf)),chP,eng); if (chN) fluegelH(tileC(L,bo[0]).x+(eng ? -.25 : wand(bo[0])*1.2)*ts,tileC(L,bo[0]).y+ts*.42,chN,ts*(eng ? .085 : .15)); ctx.drawImage(B.cv,ox+B.bx*ts,oy+B.by*ts,B.W*ts,B.H*ts); }
   bauWeich(c,ox,oy,ts,true);
-  const chQ = chN > 0 && !bo.length, brutUnten = () => { if (R.qf < 1) return; const v = Math.min(1,R.qf/BAU.qf); schicht(ctx,qx-ts*.84,qx-ts*(chQ ? .34 : .04),qb+ts*.02,ts*(.1+.26*v),1,1,ts,R); };
+  const chQ = chN > 0 && !bo.length, brutUnten = () => { if (R.qf < 1) return; const zp = R.zug ? Math.max(0,Math.min(1,(R.zug.s-R.zug.L)/Math.max(.1,R.zug.ende))) : 1, v = Math.min(1,R.qf/BAU.qf)*zp; if (zp <= 0) return; schicht(ctx,qx-ts*.84,qx-ts*(chQ ? .34 : .04),qb+ts*.02,ts*(.1+.26*v),1,1,ts,R); };
   // Beute, die noch im Gang liegt
   for (const d of R.drop){ const a = tileC(L,d.i); if (d.f >= 1) schicht(ctx,a.x-ts*.42,a.x+ts*.06,a.y+ts*.42,ts*(.1+Math.min(.16,d.f*.006)),1,1,ts,R); if (d.ch >= 1) sorte('chit',a.x+ts*.27,a.y+ts*.34,ts*.15); }
+  if (R.zug && R.zug.qf >= 1){ const Z = R.zug, v = Math.min(1,Z.qf/BAU.qf)*Math.max(0,1-Z.s/Math.max(1,Z.ende)), ax = ox+(Z.alt.gx+1)*ts; if (v > .02) schicht(ctx,ax-ts*.84,ax-ts*.04,oy+(Z.alt.gy+2)*ts-ts*.08,ts*(.1+.26*v),1,1,ts,R); }   // was in der alten Kammer noch liegt
   const brutZeichen = (b,x,y,ts) => { if (b.seide > g.t) vSeide(x,y,ts*.13); if (b.hitT && g.t-b.hitT < .2) oval(ctx,x,y,ts*.17,ts*.14,0,'rgba(255,90,60,.6)'); if (b.hp < VO.brutHp) bar(x,y-ts*.2,ts*.3,b.hp/VO.brutHp,'#ffd84a'); };
   // Brut: jedes Tier behält seinen Platz, solange es wächst
   const voll = {}; for (const b of R.brood){ const f = b.home ? 'q' : b.i; if (b.car && b.car.inn){ b.sf = null; continue; } if (b.sf === f && !(voll[f] = voll[f] || new Set()).has(b.sl)) voll[f].add(b.sl); else b.sf = null; }
   const eier = []; R.brood.forEach((b,k) => { if (b.car && b.car.inn) return; const f = b.home ? 'q' : b.i, S = voll[f] = voll[f] || new Set(); if (b.sf !== f){ let n = 0; while (S.has(n)) n++; S.add(n); b.sf = f; b.sl = n; }
-    if (b.home) eier.push([b,k]); else { const a = tileC(L,b.i), w = N.rv[b.i] === BRUT, p = w ? wiege(b.sl) : [(b.sl%3-1)*.27,.38], x = a.x+p[0]*ts, y = a.y+(p[1]+(w ? .045 : 0))*ts; brutZeichnen(b,x,y,ts*(w ? .105 : .118),tt,k); brutZeichen(b,x,y-ts*.07,ts); } });
+    if (b.home){ if (!R.zug) eier.push([b,k]); } else { const a = tileC(L,b.i), w = N.rv[b.i] === BRUT, p = w ? wiege(b.sl) : [(b.sl%3-1)*.27,.38], x = a.x+p[0]*ts, y = a.y+(p[1]+(w ? .045 : 0))*ts; brutZeichnen(b,x,y,ts*(w ? .105 : .118),tt,k); brutZeichen(b,x,y-ts*.07,ts); } });
   // Ameisen im Nest
   const pos = u => { const p = tileC(L,u.inn.i), q = tileC(L,u.inn.j), k = u.inn.i === u.inn.j ? 0 : Math.min(1,u.inn.t); return {x:p.x+(q.x-p.x)*k, y:p.y+(q.y-p.y)*k, a:u.inn.i === u.inn.j ? null : Math.atan2(q.y-p.y,q.x-p.x)}; };
   const SL = {klein:[[-.25,-.2],[.25,-.2],[-.25,.26],[.25,.26]], mittel:[[-.2,-.14],[.2,.24]], 'groß':[[0,.08]], riesig:[[0,.08]]};
@@ -46,17 +47,17 @@ function revRender(c,L,tt){
     if (a.nx === undefined){ a.nx = t[0]; a.ny = t[1]; } else { a.nx += (t[0]-a.nx)*.1; a.ny += (t[1]-a.ny)*.1; }
     if (p.x < -ts*2 || p.x > VW+ts*2 || p.y < -ts*2 || p.y > VH+ts*2) continue; D.push({a,p,len,x:p.x+a.nx*ts,y:p.y+a.ny*ts}); }
   raubKammer(c,L); blutMal(true,ox,oy,ts); D.sort((a,b) => a.y-b.y); for (const d of D) oval(ctx,d.x,d.y+ts*.13,d.len*.36,d.len*.13,0,'rgba(60,25,8,.22)');
-  const kY = oy+(q0.gy+1.3)*ts; let kD = false; const kZ = () => { kD = true; koenigin(c,L,tt); brutUnten(); if (chQ) fluegelH(qx-ts*.12,qb,chN,ts*.075); for (const [b,k] of eier) brutZeichnen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2,ts*.11,tt,k); for (const [b] of eier) brutZeichen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2-ts*.06,ts); vPilz(c,L); };
+  const kY = R.zug && R.zug.s < R.zug.L ? oy+(zugOrt(R.zug,R.zug.s)[1]+.3)*ts : oy+(q0.gy+1.3)*ts; let kD = false; const kZ = () => { kD = true; koenigin(c,L,tt); brutUnten(); if (chQ) fluegelH(qx-ts*.12,qb,chN,ts*.075); for (const [b,k] of eier) brutZeichnen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2,ts*.11,tt,k); for (const [b] of eier) brutZeichen(b,qx+ts*.18+(b.sl%3)*ts*.255,qb-(b.sl/3|0)*ts*.2-ts*.06,ts); vPilz(c,L); };
   for (const d of D){ if (!kD && d.y > kY) kZ(); const {a,p,len} = d; if (p.a !== null) a.na = p.a; let an = a.na ?? 0, x = d.x, y = d.y; const w = a.workT !== undefined && g.t-a.workT < .2;
     if (w && a.bp){ let q = a.bp.w-an; q = Math.atan2(Math.sin(q),Math.cos(q)); an = a.na = an+q*.2; const s = (knetDruck(a)-.35)*ts*.05; x += Math.cos(an)*s; y += Math.sin(an)*s; }   // Kopf und Vorderbeine drücken im Takt
     else if (w && a.workI !== a.inn.i){ const q = tileC(L,a.workI); an = Math.atan2(q.y-y,q.x-x); x += Math.cos(tt*14+a.no)*1.3; if (run && Math.random() < .5){ const s = ts*(.05+Math.random()*.05); oval(ctx,x+Math.cos(an)*ts*.5+(Math.random()-.5)*ts*.3,y+Math.sin(an)*ts*.5+(Math.random()-.5)*ts*.3,s,s,0,'#b58a58'); } }
     if (a.task === 'speichern' && a.inn.i === a.inn.j){ an = Math.PI/2; y = p.y-ts*.22; }
     if (ur(a.sp) === 'o1' && R.inv.length) y = p.y-ts*.3;
-    blutSpur(a,(x-ox)/ts,(y+ts*.12-oy)/ts,true,len/ts); twGeht(a,(x-ox)/ts,(y-oy)/ts,len/ts*ART_K,isZ(a.sp) || isK(a.sp) ? 'tier' : 'ameise'); const [ak,ap] = twAkt(a,p.a !== null,w || a.task === 'pflegen' && a.job && p.a === null,a.carry || a.load); nestAnt(a.sp,stOf(c,a.sp),x,y,an,len,ak,ap);
+    blutSpur(a,(x-ox)/ts,(y+ts*.12-oy)/ts,true,len/ts); twGeht(a,(x-ox)/ts,(y-oy)/ts,len/ts*ART_K,isZ(a.sp) || isK(a.sp) ? 'tier' : 'ameise'); const [ak,ap] = twAkt(a,p.a !== null,w || a.task === 'pflegen' && a.job && p.a === null,a.carry || a.load || a.zug && a.zug.da && (a.zug.e || a.zug.f)); nestAnt(a.sp,stOf(c,a.sp),x,y,an,len,ak,ap);
     kTier(a,x,y,an,len);
     if (ur(a.sp) === 'myrmeco' && a.bauch > 1){ const q = Math.sqrt(a.bauch/VO.topf)*len*.3; oval(ctx,x-Math.cos(an)*len*.24,y-Math.sin(an)*len*.24,q,q*.92,0,'rgba(255,184,40,.85)','#7a4408'); oval(ctx,x-Math.cos(an)*len*.24-q*.3,y-Math.sin(an)*len*.24-q*.3,q*.28,q*.2,0,'rgba(255,245,200,.9)'); }
     if (a.gast){ ctx.strokeStyle = 'rgba(255,216,74,.85)'; ctx.lineWidth = Math.max(1.5,ts*.035); ctx.beginPath(); ctx.arc(x,y,len*.6,0,6.283); ctx.stroke(); }
-    const hx = x+Math.cos(an)*len*.52, hy = y+Math.sin(an)*len*.52, ld = a.carry ? 'food' : a.load; if (ld === 'food' && !(w && a.bp)) klumpen([[a.carry && a.ck || a.job && a.job.k === 'beute' && 'carcass' || mixArt(R,a.no),hx,hy,a.no]],ts*.14); else if (ld && ld !== 'food' && SORTE[ld]) sorte(ld,hx,hy,ts*(ld === 'egg' ? .11 : ld === 'chit' ? .17 : .13));
+    const hx = x+Math.cos(an)*len*.52, hy = y+Math.sin(an)*len*.52, ld = a.carry ? 'food' : a.load; if (a.zug && a.zug.da) zugLast(a,hx,hy,an,ts,R); if (ld === 'food' && !(w && a.bp)) klumpen([[a.carry && a.ck || a.job && a.job.k === 'beute' && 'carcass' || mixArt(R,a.no),hx,hy,a.no]],ts*.14); else if (ld && ld !== 'food' && SORTE[ld]) sorte(ld,hx,hy,ts*(ld === 'egg' ? .11 : ld === 'chit' ? .17 : .13));
     if (a.hitT && g.t-a.hitT < .3) bissFx(hx,hy,an,(g.t-a.hitT)/.3,ts*.62,NATUR[a.sp].fx.acid);
     if (a.hp < a.maxHp) bar(x,y-len*.4-4,ts*.7,a.hp/a.maxHp,'#8fd16a');
   }
@@ -221,7 +222,7 @@ function revUp(){
   if (d.moved || d.on !== null) return;
   const {x,y} = d.t, i = nIdx(x,y);
   if (rpan && !(roomAt(c,x,y) === 0 || c.nest.rv[i])){ rpan = null; return revHud(); }
-  if (rtool.k === 'queen'){ const e = moveQueen(c,x,y); toast(e || 'Die Königin ist umgezogen.', e ? 'rain' : 'good'); if (!e) rtool = {k:'none'}; revHud(); return; }
+  if (rtool.k === 'queen'){ const e = moveQueen(c,x,y); toast(e || 'Die Königin zieht um.', e ? 'rain' : 'good'); if (!e) rtool = {k:'none'}; revHud(); return; }
   const r = roomAt(c,x,y); if (r === 0){ const so = c.rev.solo; openRev({k:'queen'},i); return so ? undefined : hofTipp(); }
   const z = c.nest.rv[i]; if (z) return openRev(z <= 10 ? {k:'rv', sp:c.rev.deck[z-1]} : {k:z === LAGER ? 'lager' : 'brut'},i);
   toast(c.nest.t[i] === 3 ? 'Stein hält jeden auf, auch deine Gräberinnen.' : c.nest.t[i] === 0 ? 'Freie Fläche. Mit dem Hammer kannst du hier bauen.' : rtool.k === 'bau' ? 'Hier ist noch Erde. Grabe zuerst mit der Schaufel frei.' : 'Erde. Mit der Schaufel gräbst du sie weg.');

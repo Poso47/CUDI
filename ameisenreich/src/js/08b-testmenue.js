@@ -38,7 +38,7 @@ function tmNest(c,gross){
   R.solo = 0; R.sawQ = true; for (let y=0;y<=reihen*4+2;y++) auf(cx,y); const B = [];
   Z.forEach((z,k) => { const r = ((k/4)|0)+1, y = r*4, x0 = SX[k%4], w = gross > 1 || k < 2 ? 4 : Math.max(2,Math.ceil(NATUR[z].min/2)); for (let x=Math.min(cx,x0);x<=Math.max(cx,x0+w-1);x++) auf(x,y); for (let b=1;b<3;b++) for (let a=0;a<w;a++) B.push([auf(x0+a,y+b),z]); });
   const qy = reihen*4+2; for (let y=qy;y<qy+2;y++) for (let x=cx;x<cx+2;x++) auf(x,y); N.ver++; R.mv++;
-  const m = moveQueen(c,cx,qy); if (m) throw Error('Testnest: '+m);
+  const m = moveQueen(c,cx,qy); if (m) throw Error('Testnest: '+m); R.zug = null; for (const a of c.ants) a.zug = null;
   for (const [i,z] of B) if (revBau(c,i,z,true)){ N.fit[i] = 1; R.mv++; } N.ver++; R.mv++;
   const setz = (sp,n) => { const T = zTiles(c,isR(sp) ? rvId(c,sp) : BRUT), l = T.length ? T : queenTiles(c); for (let k=rvPop(c,sp);k<n;k++) revAnt(c,sp,l[k%l.length]); };
   const V = R.deck.filter(k => !isR(k) && !isW(k)), platz = Math.floor((wCap(c)-wVoll(c))*(gross > 1 ? .9 : .6)); V.forEach(sp => setz(sp,rvPop(c,sp)+Math.max(2,Math.floor(platz/V.length/platzW(sp)))));
@@ -60,6 +60,9 @@ const tmHp = v => tmIn(c => { c.ants.forEach((a,i) => { a.hp = Math.max(1,a.maxH
 const tmWetter = (k,z,z2) => tmIn((c,L) => { const B = gbZ(c); B[z] = G.t+(z2 || 0); if (k === 'flut') B.fa = B.fw = 0; if (k === 'laub') gStep(c,STEP); },L => !!L[k]);
 function tmBaue(){ tmIn(c => { const N = c.nest; let n = 0; for (let i=0;i<N.t.length;i++){ if (N.mk[i] === 1 && diggable(N.t[i])){ N.t[i] = 0; N.mk[i] = 0; n++; } } N.ver++; for (let i=0;i<N.t.length;i++) if (N.rv[i] && !N.fit[i]){ N.fit[i] = 1; delete N.pr[i]; n++; } N.ver++; c.rev.mv++; toast(n ? n+' Blöcke sind sofort fertig.' : 'Gerade ist nichts geplant. Erst graben oder bauen antippen.','good'); }); }
 function tmBaustelle(){ tmIn(c => { const T = zTiles(c,BRUT).concat(zTiles(c,LAGER)).slice(0,6); T.forEach(i => { c.nest.fit[i] = 0; c.nest.pr[i] = 0; }); c.nest.ver++; c.rev.mv++; c.food = revStore(c); setView('under'); toast('Sechs Baustellen. Deine Arbeiterinnen kneten Futter in den Boden.','good'); }); }
+function tmUmzug(){ tmIn(c => { const N = c.nest, cx = NW>>1; for (let y=1;y<3;y++) for (let x=cx-5;x<=cx-4;x++) N.t[nIdx(x,y)] = 0; for (let x=cx-3;x<cx;x++) N.t[nIdx(x,2)] = 0; N.ver++; c.rev.mv++; while (c.rev.brood.filter(b => b.home).length < 7) c.rev.brood.push({sp:'lasius', t:c.rev.brood.length*.1%.9, home:true, i:queenTiles(c)[2], car:null});
+  c.rev.qf = Math.max(c.rev.qf,40); c.food = Math.max(c.food,60); const o = c.chambers[0].gy < 5, m = moveQueen(c,o ? cx : cx-5,o ? qTief(c) : 1); setView('under'); if (m) toast(m,'rain'); }); }
+const qTief = c => { for (let y=NH-3;y>4;y--){ const f = [0,1,2,3].every(k => c.nest.t[nIdx((NW>>1)+(k&1),y+(k>>1))] === 0 && !c.nest.rv[nIdx((NW>>1)+(k&1),y+(k>>1))]); if (f) return y; } return 6; };
 const tmVor = s => tmIn(() => { dbgSkip(s); toast('Vorgespult: '+Math.round(s/60)+' Minuten Spielzeit.','good'); });
 const tmSeite = (n,f) => () => { tmSichern(); if (cards.won < n) tmStand(n); tmZu(); $('end').hidden = true; if (!G || !G.demo) showMenu(); f(); };
 const tmGeh = (p,f) => () => { goPage('home',true); goPage(p); if (f) f(); };
@@ -76,6 +79,7 @@ function tmDuell(mo){ return tmSeite(20,() => { goPage('duel'); DU.mo = mo; duel
 const TMENUE = {
   ereignis:['Im Level', () => [
     ['Zeit und Vorrat',[['1 Minute vor',() => tmVor(60)],['5 Minuten vor',() => tmVor(300)],['Lager voll',() => tmIn(c => { c.food = revStore(c); c.rev.qf = Math.max(c.rev.qf,60); })],['Lager leer',() => tmIn(c => { c.food = c.rev.qf = 0; })],['+50 Chitin',() => tmIn(c => { c.mat.chit += 50; })],['Karte aufdecken',() => tmIn(() => { G.fog.fill(1); G.fogDirty = true; setView('surface'); })]]],
+    ['Königin',[['Königin zieht um',tmUmzug]]],
     ['Bauen',[['Baustellen kneten',tmBaustelle],['Alles sofort fertig',tmBaue],['Nest halb gebaut',() => tmIn(c => { tmNest(c,1); setView('under'); camStart(); })],['Nest groß',() => tmIn(c => { tmNest(c,2); setView('under'); camStart(); })]]],
     ['Angriffe',[['Angriff jetzt',() => tmIn((c,L,R) => { const w = waveAt(L,R.wave,R.wz) || {k:'earwig',n:8,T:1}; spawnWave(c,w); setView('surface'); },L => !!(L.waves && L.waves.length))],['Großer Angriff',() => tmIn(c => { spawnWave(c,{k:'earwig',n:22,T:2}); setView('surface'); })],['Anführer jetzt',() => tmIn((c,L,R) => { R.bT = G.t+.1; R.boss = false; R.bossWarn = true; setView('surface'); },L => !!L.boss)],['Feinde im Nest',() => tmIn(c => { spawnWave(c,{k:'earwig',n:8,T:1}); for (const b of G.bugs) if (b.wave){ b.x = c.x+NEST_R+6; b.y = c.y; } setView('under'); })],['Alle Feinde weg',() => tmIn((c,L,R) => { G.bugs = G.bugs.filter(b => !b.wave); G.spiders = G.spiders.filter(s => !s.boss); R.inv = []; R.waveOn = false; if (R.boss) R.bossK = true; c.hp = c.maxHp; })],['Königin fast tot',() => tmIn(c => { c.hp = c.maxHp*.12; c.lastHit = G.t; setView('under'); })]]],
     ['Verletzungen',[['Alle Stufen gemischt',() => tmHp()],['Alle leicht',() => tmHp(.6)],['Alle schwer',() => tmHp(.16)]]],

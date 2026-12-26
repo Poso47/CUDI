@@ -334,11 +334,11 @@ function revBau(c,i,z,on){   // Block für ein Revier, Lager oder eine Brutstät
   N.rv[i] = on ? id : 0; N.fit[i] = 0; delete N.pr[i]; if (on) N.mk[i] = 0; c.rev.mv++; return true;
 }
 function moveQueen(c,x,y){   // Umzug der Königin auf freie 2 × 2 Felder
-  if (c.rev.inv.length) return 'Während eines Angriffs bleibt die Königin, wo sie ist.';
+  if (c.rev.inv.length) return 'Während eines Angriffs bleibt die Königin, wo sie ist.'; if (c.rev.zug) return 'Die Königin ist schon unterwegs.';
   const p = placeAt(c,'queen',x,y), m = flow(c,'ent',[ENT0()]);
   if (!spotOk(c,'queen',p.gx,p.gy,0) || splBau(nIdx(p.gx,p.gy)) || splBau(nIdx(p.gx+1,p.gy+1)) || splBau(nIdx(p.gx+1,p.gy)) || splBau(nIdx(p.gx,p.gy+1)) || m[nIdx(p.gx,p.gy)] < 0) return 'Die Königin braucht 2 × 2 freie, erreichbare Felder.';
-  c.chambers[0].gx = p.gx; c.chambers[0].gy = p.gy; for (const i of queenTiles(c)){ c.nest.rv[i] = c.nest.fit[i] = 0; c.nest.mk[i] = 0; }
-  for (const b of c.rev.brood) if (!b.car && b.home) b.i = queenTiles(c)[2]; c.rev.mv++; c.rev.moved = true; return null;
+  const alt = {gx:c.chambers[0].gx, gy:c.chambers[0].gy}; c.chambers[0].gx = p.gx; c.chambers[0].gy = p.gy; for (const i of queenTiles(c)){ c.nest.rv[i] = c.nest.fit[i] = 0; c.nest.mk[i] = 0; }
+  for (const b of c.rev.brood) if (!b.car && b.home) b.i = queenTiles(c)[2]; c.rev.mv++; c.rev.moved = true; if (!G.demo) zugStart(c,alt); return null;   // 06g-umzug.js
 }
 // ---------- Bewegung im Nest ----------
 function go(u,d,k){   // einen Schritt entlang der Wegekarte; true = am Ziel
@@ -404,7 +404,7 @@ function dropBrood(c,a){
   if (J){ if (J.d) J.d.a = null; if (a.load === 'food' && J.amt) beute(c,i,J.amt,0); if (a.load === 'chit'){ const u = c.rev.ups[J.sp]; if (J.k === 'auf' && u) u.weg -= J.amt; else if (J.ch) beute(c,i,0,J.ch); } a.job = null; }
   a.load = null; a.egg = null;
 }
-const brutZiel = c => zTiles(c,BRUT).length > 0 && c.rev.brood.reduce((s,b) => s+(!b.home || b.car ? 1 : 0),0) < BAU.brut*zTiles(c,BRUT).length;
+const brutZiel = c => !c.rev.zug && zTiles(c,BRUT).length > 0 && c.rev.brood.reduce((s,b) => s+(!b.home || b.car ? 1 : 0),0) < BAU.brut*zTiles(c,BRUT).length;
 function takeEgg(a){   // Ei von der Königin in die Brutstätte tragen
   const c = a.c; if (!brutZiel(c)) return false;
   const b = c.rev.brood.find(b => b.home && !b.car && (b.i === a.inn.i || (qMap(c)[a.inn.i] === 0 && qMap(c)[b.i] === 0)));
@@ -488,6 +488,7 @@ function dug(c,i){
 function revInside(a,k,dt){
   const c = a.c, R = c.rev, N = c.nest, F = NATUR[a.sp];
   if (N.t[a.inn.i] !== 0 || N.t[a.inn.j] !== 0) a.inn = {i:ENT0(), j:ENT0(), t:1};
+  if (a.zug && zugSchritt(a,k)) return;
   const fighter = a.task === 'kampf' || a.task === 'wache' || a.wut > G.t;
   if (vDrinnen(a,k,dt)) return;
   if (!(a.tot > G.t) && kDrinnen(a,k,dt)) return;
@@ -527,7 +528,8 @@ function revInside(a,k,dt){
   if (HAND(a) && brutZiel(c) && R.brood.some(b => b.home && !b.car)){ if (go(a,qMap(c),k)) takeEgg(a); return; }
   if (a.task === 'wache' && posten(c,a)){ const p = guardPost(c,a.sp); if (p >= 0){ go(a, flow(c,'post'+a.sp,[p],p), k); return; } }
   if (a.task === 'patrouille' || (a.task === 'kampf' && kampfLos(c))){ if (go(a, flow(c,'ent',[ENT0()]), k)) leave(a); return; }
-  const [n,l] = heim(c,a); if (l.length && !l.includes(a.inn.i)) go(a, flow(c,'heim'+n,l,R.mv+'.'+c.chambers[0].gx+'.'+c.chambers[0].gy), k); else amble(a,l,k,c);
+  const [n,l] = heim(c,a); if (R.zug && !R.zug.an && n === 'hof') return amble(a,[],k,c);   // wer nicht mitträgt, wartet, bis die Königin da ist
+  if (l.length && !l.includes(a.inn.i)) go(a, flow(c,'heim'+n,l,R.mv+'.'+c.chambers[0].gx+'.'+c.chambers[0].gy), k); else amble(a,l,k,c);
 }
 function posten(c,a){   // drei Tiere je Art stehen Posten, die anderen warten im Revier und stürmen bei Alarm los
   const k = (G.steps/60|0)+'|'+c.ants.length; if (!c.po || c.po.k !== k){ const m = {}; for (const o of c.ants) if (o.task === 'wache' && !o.dead && (m[o.sp] = m[o.sp] || []).length < 3) m[o.sp].push(o); c.po = {k,m}; }
@@ -595,6 +597,7 @@ function revColony(c,dt){
   // Königin legt Eier, solange Futter und Platz da sind
   if (g.steps%30 === 0) for (const sp of R.deck) if (R.auto[sp] && !R.q.includes(sp) && rvReady(c,sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp)) R.q.push(sp);
   if (R.solo) alleinSchritt(c);
+  if (R.zug){ zugTakt(c,dt); R.eggT = Math.max(R.eggT,.4); }   // unterwegs legt sie keine Eier
   R.eggT -= dt;
   // Notbrut: ohne Sammlerin zieht die Königin aus eigenen Reserven eine auf, damit kein Spiel stecken bleibt
   const gath = sp => !isZ(sp) && NATUR[sp].auf.includes('sammeln');
