@@ -106,12 +106,8 @@ function insNestSprite(kind){
   else { blob(0,12,74,46,'#b08254','#5d3d22',18,.1); for (let i=0;i<12;i++){ const a = i/12*6.283; const g = 100+R()*60|0; x.fillStyle = `rgb(${g+14},${g+6},${g-8})`; x.beginPath(); x.ellipse(Math.cos(a)*56,12+Math.sin(a)*33,9+R()*5,7+R()*4,a,0,6.283); x.fill(); x.strokeStyle = OUT; x.lineWidth = 2.6; x.stroke(); } hole(0,14,28,18); }
   return NEST_SPR[kind] = c;
 }
-function drawInsNest(n,tt){
-  const I = INSECTS[n.k], s = 118+n.T*7, sh = G.t-n.lastHit < .5 ? Math.sin(tt*60)*1.5 : 0;
-  ctx.drawImage(insNestSprite(I.nest), n.x-s/2+sh, n.y-s*.54, s, s);
-}
 function drawInsLabel(n){
-  const I = INSECTS[n.k], s = 118+n.T*7;
+  const I = INSECTS[n.k], s = fnbBreit(n.k,n.T)*1.36;
   ctx.font = '700 11px "Fredoka", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   const tx = I.pl+' · Stufe '+(n.T+1), y = n.y-s*.5-4; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,12,6,.85)'; ctx.strokeText(tx,n.x,y); ctx.fillStyle = '#ffe2b0'; ctx.fillText(tx,n.x,y);
   if (n.hp < n.maxHp) bar(n.x,y+4,52,n.hp/n.maxHp,'#e0a13f');

@@ -400,7 +400,7 @@ function render(){
     if (fogOn && !c.isPlayer && !seen(c.x,c.y)) continue;
     drawNest(c, tt);
   }
-  for (const n of g.nests) if (n.x > x0-60 && n.x < x1+60 && n.y > y0-60 && n.y < y1+60 && (!fogOn || seen(n.x,n.y))) drawInsNest(n, tt);
+  for (const n of g.nests) if (n.x > x0-60 && n.x < x1+60 && n.y > y0-60 && n.y < y1+60 && (!fogOn || seen(n.x,n.y))) drawFeindNest(n, tt);
   for (const f of g.foods) if (inView(f.x,f.y)) drawFood(f, tt);
   gBoden();
   for (const s of g.spiders) if (s.kind === 'pit' && inView(s.x,s.y) && (!fogOn || seen(s.x,s.y))) drawPit(s, tt);
