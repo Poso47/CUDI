@@ -634,7 +634,7 @@ function revColony(c,dt){
   fnMerk(c); const nx = fnAn() ? null : waveAt(L,R.wave,R.wz);
   if (nx && !R.warned && nx.t-g.t < 30){ R.warned = true; toast('Angriff in '+sek(30)+' Sekunden: '+nx.n+' × '+(nx.n > 1 ? INSECTS[nx.k].pl : INSECTS[nx.k].n)+'.','danger'); alarm('soon'); }
   if (R.inv.length && view === 'surface' && !g.demo) alarm('nest', 6);   // solange Feinde im Nest sind, auch oben hörbar
-  if (L.herd && g.t >= (R.herdT ?? L.herd.t*REV.wt)){ R.herdN = (R.herdN || 0)+1; R.herdT = g.t+L.herd.every*REV.wt; const n = L.herd.n+(R.herdN >> 1), q = fnNest(c,'ladybug')[0], p = q || edgeSpot(c);
+  const H = L.herd || faHerde(c); if (H && g.t >= (R.herdT ?? H.t*REV.wt)){ R.herdN = (R.herdN || 0)+1; R.herdT = g.t+H.every*REV.wt; const n = H.n+(R.herdN >> 1), q = fnNest(c,'ladybug')[0], p = q || edgeSpot(c);
     for (let i=0;i<n;i++){ const b = addBug({k:'ladybug',T:R.herdN > 3 ? 1 : 0,x:p.x,y:p.y}); b.n = null; b.od = 9999; b.herd = true; if (q) b.raus = g.t+i*.3; } toast(n+' Marienkäfer fliegen zu deinen Blattläusen.','danger'); alarm('soon'); }
   if ((R.waveOn || R.marsch) && !R.inv.some(u => u.wave) && !g.bugs.some(b => b.wave && b.hp > 0)){ R.waveOn = R.marsch = false; R.waveOk = R.wave; fnVorbei(c); toast('Angriff überstanden!','good'); }
   if (L.boss && !R.boss && g.t >= bossT(L,R)-30 && !R.bossWarn){ R.bossWarn = true; toast('Der Boden zittert. '+bossN(L,R)+' kommt in '+sek(30)+' Sekunden!','danger'); alarm('soon'); }

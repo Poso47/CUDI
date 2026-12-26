@@ -36,6 +36,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
       { const kt = [240,600][path.kr = path.kr || 0]; if (kt && G.t >= kt){ (path.kw = path.kw || []).push(Math.round(R.kraft || 0)); path.kr++; } }
       if (R.solo){ R.sawQ = true; if (c.ants.length) for (const i of schacht(c)) revMark(c,i,1); continue; }   // Level 1 beginnt eingegraben
       if (G.t < nextT) continue; nextT = G.t+4;
+      if (typeof faTipp === 'function' && st === 'gut'){ if (R.kugel) R.kugel.ruf = 1; for (const e of R.beben || []) if (e.t-G.t < 6) e.ruf = 1; for (const u of R.inv) if (u.tarn && ((u.satt || u.stN || 0) > 0)) faEnttarnt(u,true); else if (u.liegt > G.t) u.mark = 1; if (!c.rally){ const q = (G.graeb || [])[0]; if (q) faTipp(q); } }   // tippt wie ein Spieler, sobald ein Zeichen zu sehen ist
       const lagerN = 4+(l > 2 ? 4 : 0)+(l > 12 ? 4 : 0)+(STORY[l].goals.some(g => g.k === 'stock') ? 8 : 0), pop = wVoll(c), sam = rvPop(c,'flavus');
       grow('brut', 4); if (c.st.born >= 2) grow('lager', Math.min(lagerN, revStore(c)*.75 < c.food ? 99 : 4)); if (pop > wCap(c)-3 && c.food > 30) grow('brut', Math.min(l > 5 ? 14 : 10, (PL.brut||[]).length+1));
       if (c.st.born >= (l > 1 ? 2 : 0)) use.filter(isR).forEach((sp,k) => { const n0 = NATUR[sp].min; if (k && !rvReady(c,use.filter(isR)[k-1])) return; if (rvReady(c,sp) && rvPop(c,sp) >= rvCap(c,sp)-1 && zPlan(c,sp) < (l > 5 ? 12 : 9)) grow(sp,(PL[sp]||[]).length+1); else grow(sp,n0); });
