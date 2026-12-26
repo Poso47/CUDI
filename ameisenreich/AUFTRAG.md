@@ -432,6 +432,6 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 - [x] Zweite Währung: 3 je Boss, 10 je Gebiet, 100 für das volle Insektenbuch, jede Belohnung genau einmal
 - [x] Alle Pakete für Nektar oder Sonnenjuwelen (1 Juwel = 20 Nektar)
 - [x] Infofenster je Paket: Beschreibung, Wahrscheinlichkeiten, alle ziehbaren Karten
-- [ ] Rüstungen und Nest-Designs für Sonnenjuwelen (erst Skizzen)
+- [ ] Später, wenn das Spiel sitzt: Rüstungen und Nest-Designs für Sonnenjuwelen (erst Skizzen)
 - [ ] Pakete mit Sonnenjuwelen gegen echtes Geld (Preise fragen)
 
