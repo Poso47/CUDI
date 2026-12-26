@@ -120,3 +120,6 @@ Gelesen wurden Suchauszüge, nicht jede Seite ganz.
 - Frisch geschlüpfte Blattschneiderameisen (Atta sexdens) sind hell und brauchen etwa 3 bis 4 Wochen, bis sie ausgefärbt sind; die Zähne der Kiefer sind beim Schlüpfen schon dunkel: Schofield u. a. 2002, https://darkwing.uoregon.edu/~rmss/hardpaper.pdf
 - Dass zuerst die Augen und dann der Leib dunkel werden, ist **angelehnt, nicht belegt**.
 - **Erfunden für die Geschichte:** Eine Ameisenkönigin legt Eier, keine Larven. Dass Karmina die Larve direkt zur Welt bringt, ist der Wunsch der Geschichte. Auch das Nachdunkeln in Sekunden ist stark gerafft.
+
+### Kokon oder nackte Puppe (Film 2)
+Nicht jede Ameise spinnt einen Kokon. Urameisen (Ponerinae) fast immer, Schuppenameisen (Formicinae) meistens, Knotenameisen (Myrmicinae) nie. Quellen: Canadian Entomologist „Naked and cocoon pupae of ants“, https://pmc.ncbi.nlm.nih.gov/articles/PMC3854126 , Greer & Moreau 2022. Im Film mit Kokon, liegend. **Erfunden:** Der Kokon wird durchscheinend, damit man die Entwicklung sieht, und die geschlüpfte Ameise wächst noch.
