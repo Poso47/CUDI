@@ -295,7 +295,7 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 
 **D Karten, Laden, Geschichte**
 - [x] 24 Oberkategorien, Pflichtrollen im Deck ✔ (26.12.): Symbol klein auf der Karte, groß auf der Rückseite
-- [ ] 25 Zweite, seltene Währung
+- [x] 25 Zweite, seltene Währung
 - [x] 26 Gratiswabe alle 24 Stunden und kleine Geschenke
 - [ ] 27 Film, Schlacht: Beine und Fühler fallen ab, kurz, hart und episch, kein Disney-Film (Wirkung wie im Anime, aber unser Stil)
 - [ ] 28 Film, Flucht (zuerst Ameise, danach Biene und Spinne genauso): Königin schwer ramponiert, kommt kaum voran, findet unterwegs etwas Futter, gräbt sich ein, hinterlässt mit letzter Kraft eine **gewöhnliche** Königinnenlarve, die sich von der eigenen Mutter ernährt. Mit dieser gewöhnlichen Königin startet das Spiel
@@ -324,7 +324,7 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Eigene Arten behalten ihren vollen Namen
 - [x] Weltkarte ohne Kanten, hochkant richtig geteilt; Freies Spiel mit Bildern der Arten
 - [x] Meldungen verdecken die Leiste nicht; Ameisen stehen nicht im Raster im Schacht
-- [ ] Offen, Nutzer fragen: Erfolge passen noch zum alten Spiel
+- [x] Offen, Nutzer fragen: Erfolge passen noch zum alten Spiel
 
 ## 26.12.: Skizzen Spielstart und Erfolge
 - [x] Spielstart als Bildfolge in echter Spielgrafik (`tools/entwurf-start/start.mjs`)
@@ -395,7 +395,7 @@ Auftrag: Jede Tätigkeit ist zu sehen, auch der Umzug der Königin. Angriffe kom
 - [x] Stärke nach Spieler: übliche Kraft über Level 2 bis 50 gemessen (`fnSoll`), zwölf schwere Level nachgeprüft: 25 von 48 Siegen, keines unmöglich
 - [x] Zusammengeführt mit „Ruckeln“, Fassung 37 (26.12.). 34 von 39 Tests im ersten Lauf grün, die fünf übrigen behoben und einzeln wiederholt. Echter Fehler dabei: Feld `z` am Eindringling war schon das Kennzeichen wilder Tiere, heißt jetzt `fz`
 - [x] Vier übrige Spielmodi skizziert (`tools/entwurf-modi/`), Ja abwarten
-- [ ] Vier Spielmodi bauen (nach dem Ja)
+- [x] Vier Spielmodi bauen (nach dem Ja)
 - [x] Fassung 38 (26.12.): neue Teamwahl im Standbild, 39 von 39 Tests grün, Spiel aktualisiert, Version `1798261887-d1d7`
 - [x] Fassung 39 (26.12.): Film 1 (71 s) und Film 2 (69 s) in 3D im Spiel, 39 von 39 Tests und Videotest grün, Version `1798271368-c4c9`. Offen: auf einem echten iPhone ansehen
 
@@ -411,7 +411,7 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 - [x] Alle vier Modi auf Fehler prüfen, faire Suche, eigene oder Zufallskarten
 - [x] Hochwasser: gebaut, getestet, Testmenü (Fassung 41)
 - [x] Belagerung umbauen: Nest selbst graben, bauen, sammeln, alles beschleunigt oder billiger (Ablauf, Fallen und Sturm stehen schon). Vorher: Ja unter der Bedingung „Maps mehr dekorieren“; eigene Karten oder Zufallskarten; dann bauen (gebaut, Tests grün, in Fassung 42)
-- [ ] Sonnenjuwel: Kern ohne Stern, glüht von innen (Skizze sonnenjuwel2.jpg), danach zweite Währung einbauen
+- [x] Sonnenjuwel: Kern ohne Stern, glüht von innen (Skizze sonnenjuwel2.jpg), danach zweite Währung einbauen
 
 ## Danach (Nutzer 26.12.)
 - [ ] Kampf-Animationen im ganzen Spiel, alle Tiergruppen und Gegner: erst bewegte Probe, dann Einbau. Beginn erst, wenn die aktuellen Aufgaben fertig sind
