@@ -38,12 +38,12 @@ function belFest(){   // Bauzeit vorbei: Das Nest steht, das Volk ruht
   const B = G.mi, c = B.c[0], N = c.nest, me = DU.me.bl; if (B.fest) return; Object.assign(me,belHeer(c)); B.fest = 1; if (c.rev.zug) c.rev.zug = null; for (let i=0;i<N.rv.length;i++) if (N.rv[i] && !N.fit[i]) N.rv[i] = 0; N.mk = new Uint8Array(NW*NH); N.pr = {}; N.t = new Uint8Array(N.t); if (rtool.k !== 'none') rtool = {k:'none'};
   if (N.t[ENT0()]) N.t[ENT0()] = 0; N.ver++; c.rev.mv++; if (belKarte(c).D[ENT0()] < 0){ const q = c.chambers[0]; for (let x=Math.min(13,q.gx);x<=Math.max(13,q.gx);x++) N.t[nIdx(x,q.gy)] = 0; for (let y=0;y<=q.gy;y++) N.t[nIdx(13,y)] = 0; N.ver++; toast('Der Weg zur Königin bleibt offen, sonst käme niemand hinein.','rain'); }
   c.ants = []; c.rev.brood = []; c.rev.inv = []; c.rev.q = []; c.hp = c.maxHp; B.f = belSaubF(B.f,belKarte(c)); me.L = belCode(c); me.q = [c.chambers[0].gx,c.chambers[0].gy]; saveBel(); if (B.pc){ const [L,q] = pcNest(B.t0,DU.peer.deck.length); Object.assign(B.pc,{L,q,kr:Math.min(18,9+cards.rang),hf:Math.min(6,2+(cards.rang>>2)),wn:Math.min(4,1+(cards.rang>>2))}); belFremd(); B.pc.f = pcBau(belKarte(B.c[1])); } duelPush(); }
-function belFremd(){   // das Nest des Gegners aus seinem Text aufbauen
+function belFremd(){ if (!belAn()) return null;   // das Nest des Gegners aus seinem Text aufbauen
   const B = G.mi, p = belPeer(); if (!p.L || p.r !== DU.me.bl.r) return null; if (B.c[1] && B.cL === p.L) return B.c[1]; const c = B.c[0], P = DU.peer, n = c.nest; B.cL = p.L;
   const q = {...c, qKey:P.kq, qe:P.qe, ants:[], bk:null, fl:{}, rvc:{}, nest:{...n,t:n.t.slice(),deko:null}, chambers:c.chambers.map(k => k && {...k}), rev:{...c.rev, mv:c.rev.mv+5000, brood:[], inv:[], deck:P.deck.slice(), lv:Object.fromEntries(P.deck.map((k,i) => [k,P.lv[i]])), qst:P.qs}}; belLege(q,p.L,p.q); return B.c[1] = q; }
 const belNest = () => belIchV() ? G.mi.c[0] : belFremd();
 // ---------- Ablauf ----------
-function belStep(dt){   // ersetzt im Belagerungsmodus den ganzen Schritt des Volks
+function belStep(dt){ if (!belAn()) return;   // ersetzt im Belagerungsmodus den ganzen Schritt des Volks
   const B = G.mi, m = DU.me, r = dt/TEMPO, me = m.bl, p = belPeer(), ph = belPh(); if (ph[0] !== 'bau' && view !== 'mitte') setView('mitte'); if (!DU.play) return; B.r -= r; B.zeit += r; const nun = p.r === m.r;
   if (B.S) belSturm(B.S,r); if (ph[0] === 'bau' && !B.fest){ if (B.r <= 0 || p.i > 0 && nun || me.fe === 0 && p.fe === 0 && nun) belFest(); else if (G.steps%15 === 0){ const K = belKarte(B.c[0]), n = belSaubF(B.f,K); if (n.length !== B.f.length){ for (const [i,k] of B.f) if (!n.some(q => q[0] === i)) belZahl(k,1); B.f = n; } } }
   const k = ph[1], dv = k === undefined ? 0 : BDEF[k], res = k === undefined ? null : belRes(dv,k);
@@ -194,7 +194,7 @@ function belLage(){   // Stand jetzt: aus der eigenen Rechnung oder weich zwisch
   const B = G.mi, S = B.S; if (!['spaeh','sturm'].includes(belPh()[0])) return null; if (S) return {los:S.los, hp:S.hp/S.mx, U:S.u.map(u => ({i:u.i,ang:u.ang,sq:u.sq,k:u.k,st:u.st,feld:u.feld,x:u.x,y:u.y,h:u.hp/u.mx,ak:u.ak,a:u.a,tor:u.tor,sperr:u.sperr > 0,fest:u.fest})), T:S.tr.map(t => ({i:t.i,k:t.k,s:t.s,l:t.l,n:t.n,u:t.u}))};
   const T = B.T; if (!T) return null; const q = Math.min(1.15,(performance.now()-B.ta)/1050), P = new Map(B.A.u.map(u => [u[0],u])), v = belVert() === belS() ? DU.me : DU.peer, an = v === DU.me ? DU.peer : DU.me, l = (a,b) => a+(b-a)*q;
   return {los:!!T.los, hp:T.hp/100, U:T.u.map(u => { const o = P.get(u[0]), a = o && o[3] === u[3] ? o : u, d = u[2] ? an : v, m = u[3] ? 1 : 50; return {i:u[0],ang:u[2] ? 1 : 0,sq:u[2]-1,k:d.deck[u[1]] || d.deck[0],st:d.lv[u[1]] || 1,feld:u[3],x:l(a[4],u[4])/m,y:l(a[5],u[5])/m,h:u[6]/20,ak:u[7],a:u[8]/10,tor:u[9]&1,sperr:!!(u[9]&2)}; }), T:T.tr.map(t => ({i:t[0]|0,k:BARTK[t[1]|0],s:t[2]|0,l:t[3]|0,n:t[4]|0}))}; }
-function belMal(){
+function belMal(){ if (!belAn()) return;
   if (belPh()[0] !== 'bau' && !belNest()) G.mi.v = 'feld';
   const B = G.mi, x = ctx, tt = performance.now()/1000, dt = Math.min(.1,tt-(B.vt || tt)); B.vt = tt; const Z = belLage(); B.U = Z ? Z.U : null; if (Z) belBewegt(B,Z,dt);
   if (!B.hand && belPh()[0] === 'spaeh'){ B.v = B.zeit-B.auf < 5 ? 'nest' : 'feld'; } if (!B.hand && belPh()[0] === 'sturm' && Z){ const drin = Z.U.some(u => u.ang && !u.feld); if (drin) B.v = 'nest'; else if (belIchV() || DU.me.bl.o.q.some(q => q >= 0)) B.v = 'feld'; }
