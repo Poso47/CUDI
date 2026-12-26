@@ -209,7 +209,7 @@ function duelEnd(how){   // how: win, lose, weg
 
 // ---------- Anzeige ----------
 const duelInfo = () => { if (DU.mo && G.spl) return raubInfo(); const p = DU.peer, w = DU.inc.find(w => !w.in); return `<span>${esc(p ? p.name : '')}: Königin <b>${p ? p.hp : 0} %</b> · ${p ? p.pop : 0} Ameisen</span>${DU.lost ? '<span class="a">Verbindung unterbrochen</span>' : ''}${w ? `<span class="a">Angriff in ${Math.max(0,Math.ceil(w.at-G.t))} s</span>` : ''}`; };
-const kcs = (l,lv) => `<div class="slots ${l.length > 5 ? 'zehn' : ''}">${l.map((k,i) => `<span class="kc pa ${kBild(k)} r${NATUR[k].r}" style="--rc:${RAR[NATUR[k].r].c}">${tierL(k,lv[i],{alt:l.length > 5 ? SPECIES[k].n : ''})}<b>${spName(k)}</b>${pkt(lv[i])}</span>`).join('')}</div>`;
+const kcs = (l,lv) => `<div class="slots ${l.length > 5 ? 'zehn' : ''}">${l.map((k,i) => `<span class="kc pa ${kBild(k)} r${NATUR[k].r}" style="--rc:${RAR[NATUR[k].r].c}">${tierL(k,lv[i],{alt:l.length > 5 ? SPECIES[k].n : ''})}<b>${kartenName(k,spName(k))}</b>${pkt(lv[i])}${grZ(k)}</span>`).join('')}</div>`;
 function hugBild(cv,q,st,e){   // Hügel und Königin des Gegners
   const x = cv.getContext('2d'), H = H7(), W = cv.width, h = cv.height, k = h/(NB*2.7), b = hugArt(q); if (!H) return; const g = x.createLinearGradient(0,0,0,h); H.HIMMEL[b].forEach((c,i) => g.addColorStop(i,c)); x.fillStyle = g; x.fillRect(0,0,W,h); x.fillStyle = '#5e3a22'; x.fillRect(0,h*.88,W,h);
   x.save(); x.translate(W*.36-((NW>>1)+.5)*NB*k,h*.9); x.scale(k,k); x.lineCap = x.lineJoin = 'round'; try { H.seite[b](x,{i:0},40); } catch(e){} x.restore(); const B = koenBild(q,st,360,e), w = 170; x.drawImage(B,W-w-2,h-w*B.height/B.width+4,w,w*B.height/B.width);

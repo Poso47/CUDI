@@ -13,7 +13,7 @@ function antPic(sp, st = cardLv(sp) || 1){   // kleines Bild der Art für Karten
 }
 const rarTag = sp => { const r = RAR[NATUR[sp].r]; return `<span class="rar" style="color:${r.c}">${r.s} ${r.n}</span>`; };
 const qName = q => QUEENS[q].n.replace(/([a-zäöüß]{3,})(königin|herrin|kaiserin)/, '$1\u00ad$2');
-const spName = sp => SPECIES[sp].n.replace(/([a-zäöüß]{4,})(ameise|termite|käfer|schröter|schrecke|mantis|wespe|schabe|ohrwurm|wanze)/, '$1\u00ad$2').replace('Blattschneider','Blatt\u00adschneider').replace('Argentinische','Argenti\u00adnische').replace('Schildkröten','Schild\u00adkröten').replace('Explodierende','Explo\u00addierende').replace('Schnappkiefer','Schnapp\u00adkiefer').replace('Wegameise','Weg\u00adameise');
+const spName = sp => SPECIES[sp].n.replace(/([A-ZÄÖÜa-zäöüß]{4,})(ameise|termite|käfer|schröter|schrecke|mantis|wespe|schabe|ohrwurm|wanze)/, '$1\u00ad$2').replace('Blattschneider','Blatt\u00adschneider').replace('Argentinische','Argenti\u00adnische').replace('Schildkröten','Schild\u00adkröten').replace('Explodierende','Explo\u00addierende').replace('Schnappkiefer','Schnapp\u00adkiefer').replace('Wegameise','Weg\u00adameise');
 const taskTxt = sp => NATUR[sp].auf.map(t => TASKS[t].n).join(' · ');
 function pathWord(n){ return n < 0 ? 'zu' : n <= 5 ? 'zu kurz' : n <= 8 ? 'knapp' : n <= 18 ? 'gut' : 'sehr lang'; }
 

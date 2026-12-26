@@ -86,14 +86,14 @@ function gesHol(){ nekT.pull(); if (!gesDa()) return; NEK.ges = today(); NEK.gn+
 // Öffnen in drei Schritten: Wabe antippen, die beste Karte groß, danach alle Karten in der Übersicht
 let wb = null;
 function openWabe(l, lv0, t, wabe, x = {}){ wb = {l, lv0, t, x, z:0, P:wabe && wabe.f ? wabe : PACK[l.length > 2 ? 1 : 0], ges:wabe === 'geschenk'}; $('wabe').hidden = false; wbZeig(); }
-const wbNeu = (k,lv0) => !lv0[k] ? 'neu in deiner Sammlung' : cardLv(k) > lv0[k] ? 'jetzt Stufe '+cardLv(k) : lvInfo(k).max ? 'höchste Stufe für deinen Rang' : 'noch '+lvInfo(k).noch+' bis Stufe '+(cardLv(k)+1);
+const wbNeu = (k,lv0) => !lv0[k] ? 'neu in deiner Sammlung' : cardLv(k) > lv0[k] ? 'jetzt Stufe '+cardLv(k) : lvInfo(k).max ? 'höchste Stufe für deinen Rang' : 'noch '+lvInfo(k).noch+' bis Stufe\u00a0'+(cardLv(k)+1);
 const juwel = (P,st = '') => `<i class="tu t-j${PACK.indexOf(P)+1} jw" style="${st}" aria-hidden="true"></i>`;
 function wbZeig(){
   const {l,lv0,t,z,P,x,ges} = wb, best = l[l.length-1], r = NATUR[best[0]].r, R = RAR[r]; $('wabe').className = 'overlay wz'+z+' r'+(z ? r : 0); $('wbW').className = 'twand t-wand_'+(z ? ['karten','blau','lila','gold'][r] : 'pink');
   $('wbT').textContent = z === 1 ? R.n+'!' : z ? 'Deine Karten' : t; $('wbOk').textContent = z ? z === 1 ? 'Weiter' : 'Fertig' : 'Öffnen'; const ant = '<i class="tu t-ant_rot wbA"></i><i class="tu t-ant_braun wbA um"></i>';
   if (!z) $('wbGrid').innerHTML = `<button class="wbZu" data-auf aria-label="Öffnen">${ges ? '<i class="tu t-geschenk jw"></i>' : juwel(P)}</button>${ant}<p>${l.reduce((n,y) => n+y[1],0)} ${l.reduce((n,y) => n+y[1],0) > 1 ? 'Karten' : 'Karte'}</p>`;
-  else if (z === 1) $('wbGrid').innerHTML = ['pink','blau','lila','gold','pink','blau','gold','lila'].map((f,i) => `<i class="tu t-spitze_${f} splitt" style="--d:${i*45+12}deg"></i>`).join('')+`<div class="gr">${pappe(best[0],138,{um:!sanft(), x:best[1] > 1 ? '×'+best[1] : ''})}</div><p><b>${SPECIES[best[0]].n}</b>${wbNeu(best[0],lv0)}</p>`;
-  else $('wbGrid').innerHTML = `<div class="alle">${x.mut ? `<div>${pappe(x.mut,64)}<small><b>Mutation!</b> ${MUT[zuMut(x.mut)][0]}</small></div>` : ''}${l.slice().reverse().map(([k,n]) => `<div>${pappe(k,64,{um:!sanft() && k !== best[0], x:'×'+n})}<small>${wbNeu(k,lv0)}</small></div>`).join('')}${x.erb ? `<div class="eg"><i class="tu t-erbgut"></i><small><b>Erbgut</b>${x.erb.map((n,i) => n ? n+' '+['gewöhnlich','selten','episch','legendär'][i] : '').filter(Boolean).join('<br>')}</small></div>` : ''}</div>`;
+  else if (z === 1) $('wbGrid').innerHTML = ['pink','blau','lila','gold','blau','pink'].map((f,i) => `<i class="tu t-spitze_${f} splitt" style="--d:${[-106,-72,-38,38,72,106][i]}deg"></i>`).join('')+`<div class="gr">${pappe(best[0],138,{um:!sanft()})}</div><p><b>${SPECIES[best[0]].n}${best[1] > 1 ? ' ×'+best[1] : ''}</b>${wbNeu(best[0],lv0)}</p>`;
+  else $('wbGrid').innerHTML = `<div class="alle">${x.mut ? `<div>${pappe(x.mut,64)}<small><b>Mutation!</b> ${MUT[zuMut(x.mut)][0]}</small></div>` : ''}${l.slice().reverse().map(([k,n]) => `<div>${pappe(k,64,{um:!sanft() && k !== best[0]})}<small><b>×${n}</b>${wbNeu(k,lv0)}</small></div>`).join('')}${x.erb ? `<div class="eg"><i class="tu t-erbgut"></i><small><b>Erbgut</b>${x.erb.map((n,i) => n ? n+' '+['gewöhnlich','selten','episch','legendär'][i] : '').filter(Boolean).join('<br>')}</small></div>` : ''}</div>`;
   const me = wb; [...$('wbGrid').querySelectorAll('.pk.um')].forEach((e,i) => setTimeout(() => { if (wb === me && e.isConnected) drehK([e],() => { e.classList.remove('um'); sfx('click',.3); }); },(z === 1 ? 520 : 260)+i*150));   // Rückseite zuerst, dann dreht sich jede Karte um
 }
 function wbWeiter(){ if (!wb) return; if (wb.z === 2){ $('wabe').hidden = true; wb = null; return renderStory(); } wb.z++; if (wb.z === 1) sfx('thud',.4+.15*NATUR[wb.l[wb.l.length-1][0]].r); else sfx('click',.5); wbZeig(); }
@@ -110,7 +110,7 @@ const bal = (x,y,w,h,q,f) => `<span class="bk2" style="${tuP(x,y,w,h)}"><i class
 const kName = k => esc(SPECIES[k].n).replace(/([a-zäöüß]{4,})(ameise|wespe|schrecke|käfer|schabe|termite|wanze|kneifer|mantis)$/i,'$1&shy;$2');
 // Pappkarte. w in Bühnenmaß. Punkte = Stufe
 const pkt = st => `<u class="pkt" aria-label="Stufe ${st}">${[1,2,3,4,5].map(i => `<i class="${i <= st ? 'an' : ''}"></i>`).join('')}</u>`, kBild = k => 't-karte'+NATUR[k].r+(k.charCodeAt(k.length-1)%2 ? 'b' : '');
-function pappe(k,w,o = {}){ const st = o.st || cardLv(k); return `<span class="pk tu ${kBild(k)}${o.um ? ' um' : ''}" style="--kw:${w};${o.css || ''}">${tierL(k,st)}<b>${kName(k)}</b>${pkt(st)}${grZ(k)}${o.x ? `<em>${o.x}</em>` : ''}${rueck(k)}</span>`; }
+function pappe(k,w,o = {}){ const st = o.st || cardLv(k); return `<span class="pk tu ${kBild(k)}${o.um ? ' um' : ''}" style="--kw:${w};${o.css || ''}">${tierL(k,st)}<b>${kartenName(k,kName(k))}</b>${pkt(st)}${grZ(k)}${rueck(k)}</span>`; }
 const WANDB = {};
 function wandBild(k){   // Kartenhintergrund: die Wand des eigenen Reviers
   if (WANDB[k] !== undefined) return WANDB[k]; let u = ''; try { const L = biom(), B = L && (L.BIO['s5_'+k+'_3'] || L.BIO['s5_'+k+'_2'] || L.BIO['r_'+k]); if (B && B.w){ const [c,x] = mkCv(240,208); B.w(x,0,0,240,208,mulberry32(7),44); u = c.toDataURL('image/jpeg',.86); } } catch(e){ DBG.errors.push({t:0, msg:'Karte '+k+': '+e.message}); } return WANDB[k] = u; }
