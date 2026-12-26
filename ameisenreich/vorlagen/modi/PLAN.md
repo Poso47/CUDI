@@ -70,3 +70,8 @@ Beide spielen auf **einer gemeinsamen Wiese**. Das ist technisch neu: Im Duell u
 1. Eroberung: Bleibt jede Wurzelwirkung fest, oder wird sie jede Runde neu verteilt? Vorschlag: neu verteilt, dann ist keine Runde gleich.
 2. Lange Nacht: Erfrorene auftauen (Vorschlag) oder sofort tot?
 3. Reihenfolge beim Bauen. Vorschlag: Urei, Kronenjagd, Eroberung, Lange Nacht, weil alle vier dieselbe gemeinsame Karte brauchen und die Nacht am meisten Neues hat.
+
+## Zehn Ideen in zwei Richtungen ○ (Nutzer 26.12.: „einmal schnelle Spiele, die Strategie und Reaktionsvermögen benötigen, und einmal, dass Strategie und schlauer sein als der Gegner im Vordergrund steht“; erst nur Erklärungen, keine Skizzen)
+**Schnell, 2 bis 3 Minuten:** 1 Tunnelkampf (drei Gänge, Karte gegen Karte, wenige Sekunden zum Kontern) · 2 Hochwasser (Brut Kammer für Kammer retten, Wasser zum Gegner umleiten) · 3 Fallobst (Schatten zeigt, wo es fällt: hin, weg oder den Gegner darunter locken) · 4 Entlaufene Herde (Blattläuse mit Duft heimtreiben, Marienkäfer stören) · 5 Duftlauf (Weg mit dem Finger ziehen, Regen und Trichter, fremde Spur umlenken)
+**Schlau, 5 bis 8 Minuten:** 6 Falsche Fährte (geheim auf drei Wege verteilen, mit falschen Spuren täuschen, dann aufdecken) · 7 Belagerung (Nest mit Fallen bauen, der andere greift an, dann Tausch) · 8 Das versteckte Ei (echtes und falsche Eier, Späherinnen lesen die Laufwege) · 9 Umzingeln (abwechselnd setzen, abgeschnittene Gebiete fallen) · 10 Geheimes Gebot (verdeckt Futter auf wilde Insekten bieten, dann damit kämpfen)
+Empfehlung: zuerst 1 und 2, dazu 7 und 6.
