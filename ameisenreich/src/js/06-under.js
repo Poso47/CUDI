@@ -13,7 +13,8 @@ function camZiel(){   // Ausschnitt um alles Gegrabene. Der erste Gang nach oben
 function camStart(){ const z = camZiel(); ncam.ts = z.ts; ncam.x = z.x; ncam.y = z.y; camAuto = true; camBox = z.n; }
 function camFolgt(){   // weich nachziehen, nie während ein Finger drückt oder ein Feld offen ist
   if (pts.size || modal || rpan || rtool.k === 'queen') return; const z = camZiel();
-  if (z.n > camBox){ camBox = z.n; if (!camAuto && z.ts < ncam.ts) camAuto = true; } if (!camAuto) return; if (rtool.k === 'bau') z.y += $('bauwahl').offsetHeight*.42/z.ts;   // die Baufläche bleibt über dem Feld sichtbar
+  if (z.n > camBox){ camBox = z.n; if (!camAuto && z.ts < ncam.ts) camAuto = true; } if (!camAuto) return; const zg = G.colonies[0].rev && G.colonies[0].rev.zug; if (zg && zg.geht && !zg.an){ const o = zugOrt(zg,zg.s); z.ts = Math.max(z.ts,Math.min(58,VH/6)); z.x = o[0]; z.y = o[1]; }   // Umzug: die Kamera geht mit der Königin
+  if (rtool.k === 'bau') z.y += $('bauwahl').offsetHeight*.42/z.ts;   // die Baufläche bleibt über dem Feld sichtbar
   const d = Math.abs(z.ts-ncam.ts), k = .035; if (d > .15) ncam.ts += (z.ts-ncam.ts)*k; else ncam.ts = z.ts; ncam.x += (z.x-ncam.x)*k; ncam.y += (z.y-ncam.y)*k;
 }
 const nestFit = () => Math.max(8, Math.floor(Math.min((VW-20)/(NW+1.4), (VH-20)/(NH+3.6))));

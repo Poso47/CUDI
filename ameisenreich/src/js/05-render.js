@@ -456,7 +456,7 @@ function render(){
     if (s.kind === 'pit' || !inView(s.x,s.y) || (fogOn && !seen(s.x,s.y))) continue;
     if (s.kind === 'beetle') drawBeetle(s); else drawSpider(s);
   }
-  for (const b of g.bugs) if (inView(b.x,b.y) && (!fogOn || seen(b.x,b.y))) b.z ? zZeichnen(b,tt) : drawBug(b, tt);
+  for (const b of g.bugs) if (!(b.raus > g.t) && inView(b.x,b.y) && (!fogOn || seen(b.x,b.y))) b.z ? zZeichnen(b,tt) : drawBug(b, tt);
   for (const n of g.nests) if (inView(n.x,n.y) && (!fogOn || seen(n.x,n.y))) drawInsLabel(n);
   wOben(); zOben(tt); kOben(tt); vOben(tt); fxDraw(1);
   for (const c of g.colonies){

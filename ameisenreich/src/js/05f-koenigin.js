@@ -36,7 +36,8 @@ const kiefer=(x,c,l=1,far)=>{x.save();x.translate(196,28);x.rotate((far?-.3:.06)
 const kopf=(x,c,o={})=>{const e=erbT('k');if(!e)return kopf0(x,c,o);const f=ERB.k;if('goz'.includes(f)){o={...o,kl:.1};if(ERB.q==='warrior')o.vorn=o.hinten=null;}const T=z=>{x.save();if(KM){x.translate(108,-6);x.rotate(.045*KM.k);x.translate(-108,6);}ERB.T.haupt(x,e,o,z);x.restore();};T(1);kopf0(x,c,o);T(0);};
 const kopf0=(x,c,o={})=>{if(KM)o={...o,t:(o.t??.1)+.045*KM.k};const s=o.s||1;x.save();x.translate(108,-6);x.rotate(o.t??.1);x.scale(s*(o.b||1),s*(o.h||1));x.translate(-108,6);if(o.hinten)o.hinten(x);kiefer(x,dk(o.k||c,.25),o.kl||1,1);const P=PP('M108 -12C108 -34 124 -50 148 -50C174 -50 192 -34 200 -12C206 4 206 20 196 28C182 38 150 38 130 30C114 24 108 8 108 -12Z');chitin(x,P,c,[106,-50,100,86],y=>{y.strokeStyle='rgba(16,4,8,.65)';y.lineWidth=2.8;y.stroke(PP('M206 -4C190 -2 184 12 190 36'));y.stroke(PP('M112 6C132 16 150 14 164 34'));if(o.tex)o.tex(y);});glanz(x,146,-37,25,7.5,.08,.62);for(const [a,b] of[[137,-46],[148,-49],[159,-47]]){x.fillStyle=OL;x.beginPath();x.arc(a,b,3.8,0,7);x.fill();x.fillStyle=o.oc||'#ffd98a';x.beginPath();x.arc(a-.5,b-.8,2,0,7);x.fill();}auge(x,o.ax||149,o.ay||-13,o.ar||15,o.a||'#5a1c10');x.strokeStyle='rgba(255,230,200,.5)';x.lineWidth=1.4;for(const [a,b] of[[196,30],[190,33],[183,35]]){x.beginPath();x.moveTo(a,b);x.lineTo(a+4,b+8);x.stroke();}if(o.vorn)o.vorn(x);kiefer(x,o.k||c,o.kl||1);x.restore();};
 const NAH=[[34,28,-18,-28,-52,132],[58,32,52,-14,34,136],[86,26,124,-2,130,134]],FERN=[[26,24,-34,-10,-92,126],[60,26,74,0,84,130],[90,20,136,10,170,128]];
-const boden=([a,b,k,l,f,g])=>KM?[a,b,k-KM.s*.5,l-KM.h*.5,f-KM.s,g-KM.h]:[a,b,k,l,f,g];
+const TRITT={26:0,58:.08,90:.06,34:.5,60:.55,86:.52};   // Dreibein: vorn und hinten der einen Seite mit der Mitte der anderen
+const boden=([a,b,k,l,f,g])=>{if(KM&&KM.g!=null){const u=((KM.g+(TRITT[a]||0))%1+1)%1,vor=u<.42,q=vor?u/.42:(u-.42)/.58,x=(vor?-1+2*q*q*(3-2*q):1-2*q)*30,h=vor?Math.sin(q*Math.PI)*24:0;return [a,b,k+x*.42-KM.s*.5,l-h*.7-KM.h*.5,f+x-KM.s,g-h-KM.h];}return KM?[a,b,k-KM.s*.5,l-KM.h*.5,f-KM.s,g-KM.h]:[a,b,k,l,f,g];};
 const beine=(x,L,w,c)=>{L=L.map(boden);if(erbT('b'))ERB.T.lauf(x,L,w,c,ERB.nr++);else beine0(x,L,w,c);};
 const beine0=(x,L,w,c)=>L.forEach(([a,b,k,l,f,g])=>bein(x,a,b,k,l,f,g,w,c,f>50?1:-1));
 // kleine Krone sitzt am Hinterkopf, aus dem Material der Königin
@@ -157,13 +158,14 @@ const mal=(x,f,q,stufe,erb,km)=>{x.save();x.scale(f,f);x.translate(268,246);x.li
 // gemerkte Bilder, die zuletzt gebrauchten bis KMAX Bildpunkte. Die ältesten geben ihren Speicher sofort frei
 let KN_=0;const KMAX=navigator.deviceMemory&&navigator.deviceMemory<=3?6e6:11e6;
 const koen=(q,stufe=5,b=620,erb='',ph=-1)=>{const id=q+stufe+'_'+b+erb+(ph<0?'':'#'+ph);if(K[id]){const c=K[id];delete K[id];return K[id]=c;}const c=document.createElement('canvas');c.width=b;c.height=Math.round(b*430/620);mal(c.getContext('2d'),b/620,q,stufe,erb,ph<0?null:KTAKT(ph/16*6.2832));KN_+=c.width*c.height;for(const k of Object.keys(K)){if(KN_<=KMAX)break;const o=K[k];KN_-=o.width*o.height;delete K[k];o.width=o.height=0;}return K[id]=c;};
-koen.max=KMAX;koen.frei=(x,b,q,stufe,erb,t)=>mal(x,b/620,q,stufe,erb||'',KFREI(t));
+koen.max=KMAX;koen.frei=(x,b,q,stufe,erb,t,g,T)=>{const m=KFREI(t);if(T)koenMehr(m,T);if(g!=null){m.g=g;m.h=Math.sin(g*12.566)*4;m.s=0;m.k*=.6;}mal(x,b/620,q,stufe,erb||'',m);};   // g = Schritt beim Laufen
 koen.W={OL,mix,lt,dk,PP,gl,chitin,bein,beine0,flug,auge,ERB,stufe:()=>KS};return koen;
 })();
 // Laufende Bewegung der Königin im Nest: auf flotten Geräten jedes Mal frisch gemalt, sonst aus 16 gemerkten Bildern. Wird sie angegriffen, bewegt sie sich doppelt so schnell
 const KPH = {id:'', n:0, o:0, t:0, z:-9};
 function koenPhase(c,tt){ const id = c.qKey+qSt(c)+(c.qe || ''); if (KPH.id !== id){ KPH.id = id; KPH.n = 0; KPH.z = -9; } const dt = Math.min(.1,Math.max(0,tt-KPH.t)); KPH.t = tt; KPH.o += dt*(G.t-(c.lastHit ?? -99) < 2 && c.hp < c.maxHp ? 8 : 3.6); if (!LEB.arm) return KPH.o; if (KPH.n < 16){ koenBild(c.qKey,qSt(c),620,c.qe,KPH.n++); return 0; } return KPH.o%16; }
+function koenLauf(c,tt,g){ const cv = KPH.l || (KPH.l = mkCv(620,430)[0]); if (Math.abs(tt-(KPH.lz ?? -9)) > (LEB.arm ? .07 : .03)){ KPH.lz = tt; const x = cv.getContext('2d'); x.clearRect(0,0,620,430); koenBild.frei(x,620,c.qKey,qSt(c),c.qe,tt*1.4,g); } return cv; }   // im Umzug: echte Schritte
 function koenJetzt(c,tt){   // eigene Leinwand, damit sie nicht von Bild zu Bild springt
   const ph = koenPhase(c,tt), st = qSt(c), f = i => koenBild(c.qKey,st,620,c.qe,i), cv = KPH.c || (KPH.c = mkCv(620,430)[0]), x = cv.getContext('2d');
-  if (!LEB.arm){ if (Math.abs(tt-KPH.z) > .03){ KPH.z = tt; x.clearRect(0,0,620,430); koenBild.frei(x,620,c.qKey,st,c.qe,ph/3.6); } return cv; }
+  if (!LEB.arm){ if (Math.abs(tt-KPH.z) > .03){ KPH.z = tt; x.clearRect(0,0,620,430); koenBild.frei(x,620,c.qKey,st,c.qe,ph/3.6,null,koenTut(c)); } return cv; }
   if (KPH.n < 16) return f(0); x.clearRect(0,0,620,430); lebWeich(x,ph/16,16,i => x.drawImage(f(i),0,0)); return cv; }
