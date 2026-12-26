@@ -447,7 +447,7 @@ TUN=[]; _z=__import__('random').Random(77); TM=lambda y:fluss([(k_[2],k_[1],k_[3
 _n=Netz(_g); _x={}
 for a in range(69):   # Wand aus Seide: vorn dunkel, zur Kammer hin hell, hinter der Kammer geschlossen
     for b in range(49):
-        q=b/48*TAU; y=-9.2+7.05*a/44 if a<=44 else -2.15+3.4*min(1,(a-44)/16)+.3*max(0,a-60)/8; m_=TM(y); w_=TW(y)*(1+.10*noise.noise(V((C(q)*2,S(q)*2,y*1.3))))*min(1,(68.01-a)/8); h=max(0,min(1,.06+.62*sanft(-8.8,-2.6,y)-.22*sanft(-1.6,.6,y)+.55*noise.noise(V((C(q)*4,S(q)*4,y*.9))))); _x[a,b]=_pt(_n,KM+V((m_[0]*TX(y)+C(q)*w_*1.12,y,m_[1]+S(q)*w_*.82)),mi(hx('#3a1608'),hx('#e79c40'),h))
+        q=b/48*TAU; y=-9.2+7.05*a/44 if a<=44 else -2.15+5.2*min(1,(a-44)/16)+.3*max(0,a-60)/8; m_=TM(y); w_=TW(y)*(1+.10*noise.noise(V((C(q)*2,S(q)*2,y*1.3))))*min(1,(68.01-a)/8); h=max(0,min(1,.06+.62*sanft(-8.8,-2.6,y)-.22*sanft(-1.6,.6,y)+.55*noise.noise(V((C(q)*4,S(q)*4,y*.9))))); _x[a,b]=_pt(_n,KM+V((m_[0]*TX(y)+C(q)*w_*1.12,y,m_[1]+S(q)*w_*.82)),mi(hx('#3a1608'),hx('#e79c40'),h))
 _n.f+=[(_x[a,b],_x[a,b+1],_x[a+1,b+1],_x[a+1,b]) for a in range(68) for b in range(48)]; TUN.append(_fe(_n,'tunnelwand'))
 _n=Netz(sm)
 for i in range(2300):   # Fäden rundum, die sich leicht drehen und sich nach vorn öffnen
