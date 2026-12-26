@@ -1,27 +1,29 @@
 {
- "erzeugt": "2026-12-25T18:53:31Z",
- "anzahl": 5,
+ "erzeugt": "2026-12-26T06:20:21Z",
+ "anzahl": 2,
  "nur_ausland": 0,
- "hinweise": [],
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Felipe Obradovich dejó Ferro para jugar en Nüremberg: el aporte clave de Javier Pinola, ayudante de Klose",
-   "kurz": "“Lo estuve viendo todo el año”, cuenta a LA NACION el ex defensor de River, que trabaja como ayudante técnico de Miroslav Klose en el club alemán",
-   "link": "https://www.lanacion.com.ar/deportes/futbol/felipe-obradovich-dejo-ferro-para-jugar-en-nuremberg-el-aporte-clave-de-javier-pinola-ayudante-de-nid25122026/",
-   "sprache": "es",
-   "zeit": "2026-12-25T17:07:10Z",
+   "titel": "Kindergeld, Altersvorsorge, Mindestlohn, digitale Brieftasche: Das ändert sich 2027 in Deutschland",
+   "kurz": "Das neue Jahr bringt viele neue Gesetze und Regelungen mit sich. Worauf müssen sich die Bürger einstellen?",
+   "link": "https://www.nzz.ch/international/kindergeld-altersvorsorge-mindestlohn-digitale-brieftasche-das-aendert-sich-2027-in-deutschland-ld.10093310",
+   "sprache": "de",
+   "zeit": "2026-12-26T04:30:00Z",
    "ausland_quellen": 1,
    "laender": [
-    "Argentinien"
+    "Schweiz"
    ],
    "laender_einig": [
-    "Argentinien"
+    "Schweiz"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "La Nación (Argentinien): Felipe Obradovich dejó Ferro para jugar en Nüremberg: el aporte clave de Javier Pinola, ayudante de Klose"
+    "NZZ (Schweiz): Kindergeld, Altersvorsorge, Mindestlohn, digitale Brieftasche: Das ändert sich 2027 in Deutschland"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -31,13 +33,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "La Nación",
-     "land": "Argentinien",
+     "quelle": "NZZ",
+     "land": "Schweiz",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Felipe Obradovich dejó Ferro para jugar en Nüremberg: el aporte clave de Javier Pinola, ayudante de Klose",
-     "link": "https://www.lanacion.com.ar/deportes/futbol/felipe-obradovich-dejo-ferro-para-jugar-en-nuremberg-el-aporte-clave-de-javier-pinola-ayudante-de-nid25122026/",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Kindergeld, Altersvorsorge, Mindestlohn, digitale Brieftasche: Das ändert sich 2027 in Deutschland",
+     "link": "https://www.nzz.ch/international/kindergeld-altersvorsorge-mindestlohn-digitale-brieftasche-das-aendert-sich-2027-in-deutschland-ld.10093310",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -75,121 +77,6 @@
      "titel": "Einbrecher vermutet: Saugroboter in Deutschland löste zu Weihnachten Polizeieinsatz aus",
      "link": "https://www.derstandard.at/story/3000000355895/saugroboter-in-deutschland-l246ste-zu-weihnachten-polizeieinsatz-aus?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "With threats rising , crisis - response advocate touts German volunteer model for Canada",
-   "kurz": "",
-   "link": "https://medicinehatnews.com/news/national-news/2026/12/25/with-threats-rising-crisis-response-advocate-touts-german-volunteer-model-for-canada/",
-   "sprache": "en",
-   "zeit": "2026-12-25T12:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "United States"
-   ],
-   "laender_einig": [
-    "United States"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "medicinehatnews.com (United States): With threats rising , crisis - response advocate touts German volunteer model for Canada"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "medicinehatnews.com",
-     "land": "United States",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "With threats rising , crisis - response advocate touts German volunteer model for Canada",
-     "link": "https://medicinehatnews.com/news/national-news/2026/12/25/with-threats-rising-crisis-response-advocate-touts-german-volunteer-model-for-canada/",
-     "eigentuemer": "gehört Alta Newspaper Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Horror Tattoos - Deutschland , wir retten Deine Haut - Augsburg ( Doku - Soap ): Freitag , 25 . 12 ., 12 : 35 , sixx",
-   "kurz": "",
-   "link": "https://www.tele.at/tv-programm/sendungen/184459/horror-tattoos-deutschland-wir-retten-deine-haut-augsburg",
-   "sprache": "de",
-   "zeit": "2026-12-25T12:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Austria"
-   ],
-   "laender_einig": [
-    "Austria"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "tele.at (Austria): Horror Tattoos - Deutschland , wir retten Deine Haut - Augsburg ( Doku - Soap ): Freitag , 25 . 12 ., 12 : 35 , sixx"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "tele.at",
-     "land": "Austria",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Horror Tattoos - Deutschland , wir retten Deine Haut - Augsburg ( Doku - Soap ): Freitag , 25 . 12 ., 12 : 35 , sixx",
-     "link": "https://www.tele.at/tv-programm/sendungen/184459/horror-tattoos-deutschland-wir-retten-deine-haut-augsburg",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Flu, COVID-19 infections rise across Europe ahead of holidays",
-   "kurz": "Spain’s influenza incidence nearly doubles in a week as Germany records estimated 8.4 million new respiratory infections",
-   "link": "https://www.aa.com.tr/en/health/flu-covid-19-infections-rise-across-europe-ahead-of-holidays/4169253",
-   "sprache": "en",
-   "zeit": "2026-12-24T01:17:25+03:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Türkei"
-   ],
-   "laender_einig": [
-    "Türkei"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Spanien"
-   ],
-   "zusammenfassung": [
-    "Anadolu (Türkei): Flu, COVID-19 infections rise across Europe ahead of holidays"
-   ],
-   "staatsnah": [
-    "Anadolu"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Flu, COVID-19 infections rise across Europe ahead of holidays",
-     "link": "https://www.aa.com.tr/en/health/flu-covid-19-infections-rise-across-europe-ahead-of-holidays/4169253",
-     "eigentuemer": "staatlich (Türkei)",
      "zaehlt_nicht": ""
     }
    ]
