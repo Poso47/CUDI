@@ -1,10 +1,168 @@
 {
- "erzeugt": "2026-12-25T12:20:50Z",
+ "erzeugt": "2026-12-26T11:45:59Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 50,
- "neu": 10,
+ "anzahl": 47,
+ "neu": 4,
  "ideen": [
+  {
+   "id": "idee-2466eaa1",
+   "bereich": "reportage",
+   "titel": "Krieg in der Ukraine nach Waffenruhe",
+   "thema": "Nach Ende der Waffenruhe meldet die Ukraine neue Angriffe auf Kiew.",
+   "begruendung": "Gestützt auf die bestätigte Meldung „Nach Ende der Waffenruhe: Ukraine meldet neue Angriffe auf Kiew“ (Tagesschau).",
+   "quelle": {
+    "name": "Nach Ende der Waffenruhe: Ukraine meldet neue Angriffe auf Kiew",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Nach Ende der Waffenruhe meldet die Ukraine neue Angriffe auf Kiew.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-26T11:45:14Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "recherche": [
+    {
+     "text": "Krieg gegen die Ukraine Waffenruhe scheint weitgehend zu halten",
+     "status": "einzeln",
+     "datum": "2026-12-26",
+     "quellen": [
+      {
+       "quelle": "Tagesschau (ARD)",
+       "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
+       "datum": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "text": "Kurz nach dem Ende der Waffenruhe in der Ukraine hat Russland erneut angegriffen.",
+     "status": "einzeln",
+     "datum": "2026-12-26",
+     "quellen": [
+      {
+       "quelle": "Tagesschau (ARD)",
+       "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
+       "datum": "2026-12-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-e66789b2",
+   "bereich": "reportage",
+   "titel": "Luftraumverletzung in Finnland",
+   "thema": "Finnland wirft Russland eine Luftraumverletzung vor.",
+   "begruendung": "Gestützt auf die bestätigte Meldung „Finnland wirft Russland Luftraumverletzung vor“ (Tagesschau).",
+   "quelle": {
+    "name": "Finnland wirft Russland Luftraumverletzung vor",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "rnz.de"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Finnland wirft Russland eine Luftraumverletzung vor.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-26T11:45:14Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "recherche": [
+    {
+     "text": "Nach Raketenabschuss Finnland meldet Luftraumverletzung durch Russland",
+     "status": "einzeln",
+     "datum": "2026-12-26",
+     "quellen": [
+      {
+       "quelle": "Tagesschau (ARD)",
+       "url": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
+       "datum": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "text": "Finnland ist nach eigenen Angaben kurz vor der Luftraumverletzung am Mittwoch gewarnt worden.",
+     "status": "einzeln",
+     "datum": "2026-12-26",
+     "quellen": [
+      {
+       "quelle": "Tagesschau (ARD)",
+       "url": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
+       "datum": "2026-12-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-db58ad91",
+   "bereich": "reportage",
+   "titel": "Weihnachtssegen von Papst Leo",
+   "thema": "Papst Leo betet bei einem Weihnachtssegen für Kinder in verschiedenen Krisengebieten.",
+   "begruendung": "Gestützt auf die bestätigte Meldung „Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing“ (BBC World).",
+   "quelle": {
+    "name": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Papst Leo betet bei einem Weihnachtssegen für Kinder in verschiedenen Krisengebieten.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-26T11:45:14Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-c3a39b98",
+   "bereich": "reportage",
+   "titel": "Heimbrand in Brasilien",
+   "thema": "Bei einem Brand in einem Seniorenheim in Südbrasilien sterben Menschen.",
+   "begruendung": "Gestützt auf die bestätigte Meldung „At least 14 elderly killed in retirement home fire in southern Brazil“ (BBC World).",
+   "quelle": {
+    "name": "At least 14 elderly killed in retirement home fire in southern Brazil",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "theguardian.com"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Bei einem Brand in einem Seniorenheim in Südbrasilien sterben Menschen.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-26T11:45:14Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-6b467bd2",
    "bereich": "ranking",
@@ -933,32 +1091,6 @@
    ]
   },
   {
-   "id": "idee-d7735e05",
-   "bereich": "reportage",
-   "titel": "Nach Explosion in Serbien: Hilfe läuft",
-   "thema": "Russland bietet Katastrophenhilfe an und europäische Ermittler unterstützen vor Ort.",
-   "begruendung": "Gestützt auf die bestätigten Nachrichtenmeldungen von Tagesschau und BBC World zu den Ereignissen nach der Explosion in Serbien.",
-   "quelle": {
-    "name": "Nach Explosion: Russland bietet Serbien Katastrophenhilfe an",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Russland bietet Katastrophenhilfe an und europäische Ermittler unterstützen vor Ort.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-22T12:46:28Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-ad63b1e7",
    "bereich": "ranking",
    "titel": "Riesige Auslegerbrücken im Vergleich",
@@ -1189,85 +1321,6 @@
    "erstellt": "2026-12-21T13:07:34Z"
   },
   {
-   "id": "idee-29a8d40f",
-   "bereich": "reportage",
-   "titel": "Hintergründe zum Stopp des Schienenverkehrs auf der Krim-Brücke",
-   "thema": "Auswirkungen von Schlägen auf die Krim-Brücke auf den Bahnverkehr",
-   "begruendung": "Stützt sich auf die bestätigte Meldung 'Ukraine says strikes on Putin's Crimean Bridge halted rail traffic' (BBC World).",
-   "quelle": {
-    "name": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Auswirkungen von Schlägen auf die Krim-Brücke auf den Bahnverkehr",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-21T13:07:34Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-43e35e63",
-   "bereich": "reportage",
-   "titel": "Lage in Beirut nach Massenprotesten von Hisbollah-Anhängern",
-   "thema": "Die aktuelle Situation und Berichte aus Beirut nach den Protesten",
-   "begruendung": "Basiert auf der bestätigten Meldung zu den Protesten in Beirut (BBC World / Tagesschau).",
-   "quelle": {
-    "name": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "Wikipedia · Al Jazeera"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die aktuelle Situation und Berichte aus Beirut nach den Protesten",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-21T13:07:34Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-44f9f388",
-   "bereich": "reportage",
-   "titel": "Rettungsarbeiten nach Kohleminen-Explosion in Asansol",
-   "thema": "Der Stand der Rettungs- und Bergungsarbeiten nach dem Grubenunglück in Indien",
-   "begruendung": "Stützt sich auf die bestätigte Meldung 'The death toll from the explosion in a coal mine in Asansol... rises to 50' (Reuters / Wikipedia).",
-   "quelle": {
-    "name": "The death toll from the explosion in a coal mine in Asansol , West Bengal , India , rises to 50, while around eight others are ‌missing…",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · Reuters",
-     "Wikipedia · Al Jazeera"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Der Stand der Rettungs- und Bergungsarbeiten nach dem Grubenunglück in Indien",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-21T13:07:34Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-bcac084a",
    "bereich": "ranking",
    "titel": "Die gigantischsten Auslegerbrücken der Welt",
@@ -1396,115 +1449,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-20T10:54:09Z"
-  },
-  {
-   "id": "idee-cbad91d7",
-   "bereich": "ranking",
-   "titel": "Die größten Auslegerbrücken im Überblick",
-   "thema": "Eine Übersicht der größten Auslegerbrücken weltweit nach ihren Spannweiten und Maßen.",
-   "begruendung": "Bezieht sich auf den Wikipedia-Trend 'Liste der größten Auslegerbrücken', der auf Platz 4 der meistgelesenen deutschsprachigen Wikipedia-Seiten lag.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12281 heißt 'Molló', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Eine Übersicht der größten Auslegerbrücken weltweit nach ihren Spannweiten und Maßen."
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-19T10:50:29Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-5c903e6e",
-   "bereich": "fakten",
-   "titel": "Was hinter der Methode 'Harvest now, decrypt later' steckt",
-   "thema": "Fakten und Hintergründe zur Datenspeicherung für zukünftige Entschlüsselung.",
-   "begruendung": "Basiert auf dem Wikipedia-Trend 'Harvest now, decrypt later', der auf Platz 8 der englischsprachigen Wikipedia-Seiten stand.",
-   "quelle": {
-    "name": "Harvest now, decrypt later",
-    "typ": "trend",
-    "score": 74.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Fakten und Hintergründe zur Datenspeicherung für zukünftige Entschlüsselung.",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-19T10:50:29Z",
-   "recherche": [
-    {
-     "text": "Harvest Now, Decrypt Later, October 2026",
-     "status": "bestaetigt",
-     "datum": "2026-12-12",
-     "quellen": [
-      {
-       "quelle": "brandefense.io",
-       "url": "https://brandefense.io/pqc/threats/harvest-now-decrypt-later/",
-       "datum": "2026-12-12"
-      },
-      {
-       "quelle": "ibm.com",
-       "url": "https://www.ibm.com/de-de/think/topics/harvest-now-decrypt-later",
-       "datum": "2026-12-11"
-      }
-     ]
-    },
-    {
-     "text": "Europol and UC3M publish their Harvest Now, Decrypt Later report",
-     "status": "einzeln",
-     "datum": "2026-12-12",
-     "quellen": [
-      {
-       "quelle": "brandefense.io",
-       "url": "https://brandefense.io/pqc/threats/harvest-now-decrypt-later/",
-       "datum": "2026-12-12"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-afb9a619",
-   "bereich": "erklaer",
-   "titel": "Wie die Welt von Dune Teil 3 aufgebaut ist",
-   "thema": "Eine Erklärung der Handlungsstränge und des Universums rund um Dune.",
-   "begruendung": "Stützt sich auf den Wikipedia-Trend 'Dune: Part Three', der zu den meistgelesenen Seiten in Deutschland und den USA gehörte.",
-   "quelle": {
-    "name": "Dune: Part Three",
-    "typ": "trend",
-    "score": 90.7,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Eine Erklärung der Handlungsstränge und des Universums rund um Dune."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-19T10:50:29Z"
   }
  ]
 }
