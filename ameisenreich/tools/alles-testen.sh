@@ -34,7 +34,8 @@ geraete=$(for t in A B C D E F; do echo "geraete$t geraete-test.mjs $t"; done; f
 rundgang=$(for t in neu mitte ende tiere; do echo "rund_$t rundgang.mjs $B $t"; done)
 duell="$(for t in 1 2 3 4 5; do echo "raub$t raub-test.mjs $t"; done)
 $(for t in 1 2 3 4 5; do echo "mitte$t mitte-test.mjs $t"; done)
-suche suche-test.mjs 2,7,12"
+suche suche-test.mjs 2,7,12
+fair fair-test.mjs"
 case $G in kern) L=$kern;; geraete) L=$geraete;; rundgang) L=$rundgang;; duell) L=$duell;; alle) L="$kern
 $geraete
 $rundgang";; *) echo "unbekannte Gruppe"; exit 2;; esac

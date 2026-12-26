@@ -66,11 +66,6 @@ Beide spielen auf **einer gemeinsamen Wiese**. Das ist technisch neu: Im Duell u
 **Was der Spieler sieht:** Oben stehen nur die wachen Ameisen beider Völker und die Zeit. Wie stark die Glut ist, zeigt der Lichtkreis selbst.
 **Eigen an diesem Modus:** Der Gegner ist zuerst die Nacht, dann das andere Volk. Man rettet Ameisen, statt Punkte zu sammeln, und muss umziehen.
 
-## Offen für den Nutzer
-1. Eroberung: Bleibt jede Wurzelwirkung fest, oder wird sie jede Runde neu verteilt? Vorschlag: neu verteilt, dann ist keine Runde gleich.
-2. Lange Nacht: Erfrorene auftauen (Vorschlag) oder sofort tot?
-3. Reihenfolge beim Bauen. Vorschlag: Urei, Kronenjagd, Eroberung, Lange Nacht, weil alle vier dieselbe gemeinsame Karte brauchen und die Nacht am meisten Neues hat.
-
 ## Zehn Ideen in zwei Richtungen ○ (Nutzer 26.12.: „einmal schnelle Spiele, die Strategie und Reaktionsvermögen benötigen, und einmal, dass Strategie und schlauer sein als der Gegner im Vordergrund steht“; erst nur Erklärungen, keine Skizzen)
 **Schnell, 2 bis 3 Minuten:** 1 Tunnelkampf (drei Gänge, Karte gegen Karte, wenige Sekunden zum Kontern) · 2 Hochwasser (Brut Kammer für Kammer retten, Wasser zum Gegner umleiten) · 3 Fallobst (Schatten zeigt, wo es fällt: hin, weg oder den Gegner darunter locken) · 4 Entlaufene Herde (Blattläuse mit Duft heimtreiben, Marienkäfer stören) · 5 Duftlauf (Weg mit dem Finger ziehen, Regen und Trichter, fremde Spur umlenken)
 **Schlau, 5 bis 8 Minuten:** 6 Falsche Fährte (geheim auf drei Wege verteilen, mit falschen Spuren täuschen, dann aufdecken) · 7 Belagerung (Nest mit Fallen bauen, der andere greift an, dann Tausch) · 8 Das versteckte Ei (echtes und falsche Eier, Späherinnen lesen die Laufwege) · 9 Umzingeln (abwechselnd setzen, abgeschnittene Gebiete fallen) · 10 Geheimes Gebot (verdeckt Futter auf wilde Insekten bieten, dann damit kämpfen)
@@ -89,3 +84,9 @@ Beide spielen auf **einer gemeinsamen Wiese**. Das ist technisch neu: Im Duell u
 **Belagerung ○ (Ausarbeitung):** Bauen (90 s, gleiche Punkte) · Spähen (Angreifer sieht drei Kammern, der Verteidiger weiß welche) · Sturm (Verteidiger löst Fallen selbst aus) · Tausch · zweite Runde, jeder darf genau eine Sache ändern. Das Nest bleibt erhalten, bekommt einen Namen und eine Chronik; der Schluss zeigt immer, was gehalten hat.
 **Vorhandene ○:** Splitterraub: Trägerin mit mehr Splittern ist langsamer und leuchtet · Urei: Riss mit letztem gemeinsamen Ruck · Kronenjagd: Wer führt, wird überall sichtbar.
 **Vier neue Ideen ○:** Das schlafende Ungeheuer (schnell; Beute stehlen, Lärm wächst, aufhören oder gierig werden) · Lebende Brücke (schnell; Ameisen in der Brücke fehlen im Kampf) · Der Gast (schlau; getarnter Eindringling im fremden Nest, am Verhalten erkennen) · Der Pakt (schlau; fünf Ernten, erst ankündigen, dann geheim teilen oder stehlen)
+
+## Entscheidung des Nutzers 26.12. ✔ (ersetzt alles Ältere hier)
+- **Spielmodi sind genau sechs:** normales Duell, Splitterraub, Urei, Kronenjagd (gebaut), dazu **Hochwasser** und **Belagerung**. Keine weiteren. Die vier neuen Ideen sind abgelehnt; Eroberung und Lange Nacht sind nicht dabei und werden nicht gebaut.
+- **Alle Modi auf Fehler und Unsinn prüfen**, dann die Spielpsychologie überall anwenden (Bausteine oben).
+- **Vor der Suche einstellbar:** mit den eigenen Karten oder mit Zufallskarten. Zufallskarten richten sich immer nach dem Fortschritt.
+- **Zu starke Gegner treten nie gegen neue Spieler an.** Die Suche richtet sich nach dem Fortschritt.

@@ -244,14 +244,13 @@ Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farb
 ### Für alle Spieler ✔
 Das Spiel wird veröffentlicht. Was auf einem Gerät geht, muss auf jedem gehen, auch auf vielen Geräten gleichzeitig.
 
-### Kriegsgründe und Spielmodi ✔ (Splitterraub im Spiel. Skizzen `vorlagen/modi/alle.jpg`: Urei und Kronenjagd ✔ Nutzer 26.12., Eroberung und Lange Nacht müssen weiter ausgebaut und verbessert werden, neue Skizze nötig)
+### Kriegsgründe und Spielmodi ✔ (Splitterraub im Spiel. Skizzen `vorlagen/modi/alle.jpg`: Urei und Kronenjagd ✔ Nutzer 26.12., Eroberung und Lange Nacht entfallen ✗ Nutzer 26.12., früher: müssen ausgebaut werden, neue Skizze nötig)
 Alle fünf werden eigene Spielmodi. Das Duell bleibt unverändert daneben bestehen.
 | Modus | Grund | Ziel |
 |---|---|---|
 | Splitterraub | Bernsteinherz: Riesenkraft, Fliegen, Zauberseide | Splitter aus dem gegnerischen Nest holen |
 | Tauziehen und Ausbrüten | Urei: schlüpft als Rieseninsekt des eigenen Volks | Ei heimziehen und bis zum Schlüpfen verteidigen |
 | Kronenjagd | Krone der Urkönigin: wilde Insekten gehorchen | Krone insgesamt drei Minuten halten |
-| Eroberung | der letzte gesunde Baum | die meisten der fünf Wurzeln halten |
 | Überleben | die lange Nacht, Glutsteine geben Wärme | letztes Volk auf der schrumpfenden Karte |
 
 Zahlen (drei Minuten, fünf Wurzeln) ○. Freischaltung über die Geschichte vorgeschlagen ○ (`GESCHICHTE.md`). **Entschieden ✔ (25.12.):** zuerst Ameise gegen Ameise mit echten Spielern, Bienen und Spinnen später; zu zweit; angeboten werden zuerst das **normale Duell** (unverändert) und **Splitterraub**, die übrigen vier danach. Splitterraub ab Wüste, Level 14 bis 17 ○. Skizzen gezeigt (25.12., `vorlagen/bedienfelder/raub_*.jpg`): **Grundidee ✔, das Aussehen der Splitter abgelehnt**, neue Splitter gezeigt (`raub_0_splitter.jpg`): 3D-Bruchstücke des Bernsteinherzens mit sichtbarem Einschluss, Hornkäfer = Riesenkraft, zwei Schwingen = Flügel, Kokon = Seide; **bestätigt ✔ (25.12.)**. Regeln ✔ (25.12.): Jeder startet mit drei Splittern (Riesenkraft, Flügel, Seide) in einer Splitterkammer; Räuberinnen tragen sie heim; ein Splitter gibt seinem Besitzer die Kraft; wer alle hat oder bei Zeitende mehr, gewinnt. Wird die Trägerin besiegt, bleibt der Splitter liegen; wer ihn zuerst aufhebt, trägt ihn zu sich. **Im Spiel seit Fassung 22.** Eigene Zahlen, noch ohne Ja ○: 10 Minuten; je Raubzug höchstens ein Splitter, die anderen geben Geleit; Riesenkraft 25 % mehr Biss, Flügel 12 statt 20 Sekunden Marsch, Seide bremst Feinde im Nest auf 72 %; offen nach dem Sieg in Level 14; die Splitterkammer liegt fest unter der Königin und lässt sich nicht zuschütten; Räuberinnen lassen Königin und Brut in Ruhe; keine automatische Dürre. Gesucht wird getrennt nach Art und nach 5 oder 10 Karten.
@@ -619,3 +618,12 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
   - Fairness gemessen mit `tools/mitte-bot.mjs` (110 Spiele je Art): 59 zu 51 und 50 zu 59. Test: `tools/mitte-test.mjs`, zwei echte Spiele gegeneinander.
 - **Film, Durchgang „Nicht nach KI“ (26.12.):** Feuer und Rauch kommen für alle Teile aus `tools/natur3d/feuerrauch.py`: ungleich große Brände, abreißende Fetzen, kriechende Glutfront, ein gemeinsamer Wind, zerfaserte Rauchfahnen statt Kugeln. Der Blitz ist fein gezackt mit auslaufenden Ästen, sein Einschlag kein runder Funkenball. Im Zweikampf zeigt die Kamera beim zweiten und dritten Bein die Seite statt Karminas Rücken.
 - **Nester brauchen echten Abstand ✔ (Nutzer 26.12.: „bei den Spielmodis die Nester viel zu nah aneinander, das muss schon Relations gemäß sein“):** gilt für alle Spielarten und ihre Skizzen. Größen und Entfernungen stehen im Verhältnis: Das Nest ist viel größer als eine Ameise, der Weg zum Gegner viele Nestbreiten lang. Das Feld ist länger als der Bildschirm, die Kamera fährt mit. Nie beide Nester in ein Bild quetschen.
+- **Sechs Spielmodi ✔ (Nutzer 26.12.):** normales Duell, Splitterraub, Urei, Kronenjagd, Hochwasser, Belagerung. Eroberung („Der letzte Baum“) und Lange Nacht entfallen. Vor der Suche wählbar: eigene Karten oder Zufallskarten nach Fortschritt. Zu starke Gegner nie gegen neue Spieler (schränkt „Duell ist nicht fair“ ein: Unterschiede ja, aber nur zwischen ähnlich weiten Spielern). Spielpsychologie gilt für alle Modi, Bausteine und Grenzen in `vorlagen/modi/PLAN.md`.
+- **Alle vier Modi geprüft und ausgebessert (26.12.; Auftrag ✔, Zahlen ○):**
+  - Suche: nur Spieler mit ähnlichem Story-Level und ähnlich starken Karten. Unter Level 14 höchstens 4, nach 45 s Warten 7 Level Abstand, sonst 6 bis 14. Neue treffen nie auf Starke, auch nicht nach langem Warten. Mit Code einladen bleibt frei.
+  - Zufallskarten: beide Seiten gleich seltene Arten, gleiche Stufe, gleiche Königin, gemessen am weniger weiten Spieler. Immer Sammlerin, Gräberin und Kämpferin dabei.
+  - Normales Duell: Dürre nach 10 statt 23 Minuten, danach endet es spätestens nach 6 Minuten. Angriffszeit und Schlusstexte stimmen. Wer die Verbindung nach 2 Spielminuten verlässt, verliert.
+  - Splitterraub: Letzter Raub, wenn beim Schluss noch ein Splitter unterwegs ist. Wer weniger Splitter hat, dessen Räuberinnen sind früher da.
+  - Urei: Das Ei strampelt regelmäßig mit Vorwarnung und rutscht dann dreimal so weit; kurz vor dem Schlüpfen wackelt es und lässt sich leichter wegziehen; wer hinten liegt, hat schnelleren Nachschub.
+  - Kronenjagd: Die Krone wird schwerer, je länger eine Seite sie hält; nach 50 s greifen die wilden Insekten die Trägerin an, statt ihr weiter zu helfen.
+  - Schluss: Echter Abstand („Dir fehlten noch 12 Sekunden“), nur wenn es wirklich knapp war.

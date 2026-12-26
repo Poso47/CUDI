@@ -3,7 +3,7 @@
 // Ein Splitter wirkt nur, solange er auf einem Sockel liegt. Es gewinnt, wer alle sechs hat, sonst wer am Ende die meisten hat.
 // Leitung wie im Duell: Was in meinem Nest und auf meiner Wiese passiert, rechnet mein Gerät. Verlässt eine Räuberin mein Gebiet,
 // steht sie in DU.me.heim, und die andere Seite nimmt sie auf (jede Nummer nur einmal). So gibt es jeden Splitter immer genau einmal.
-const RAUB = {dauer:390, marsch:20, flug:12, dmg:1.25, seide:.72, ab:14};   // dauer in Spielzeit = 10 Minuten; Kräfte: Biss, kürzerer Marsch, Tempo der Feinde im eigenen Nest
+const RAUB = {dauer:390, nach:40, marsch:20, flug:12, dmg:1.25, seide:.72, ab:14};   // dauer in Spielzeit = 10 Minuten; Kräfte: Biss, kürzerer Marsch, Tempo der Feinde im eigenen Nest
 const SPL = [['Riesenkraft','Deine Kriegerinnen beißen 25 % stärker'],['Flügel','Deine Räuberinnen sind 8 Sekunden früher da'],['Seide','Fäden bremsen Feinde in deinem Nest']];
 const raubFrei = () => cards.won >= RAUB.ab, raubAn = () => duelOn() && DU.mo === 1, splB = (i,z = '') => `<img class="spl ${z}" src="${ASSETS['splitter'+i]}" alt="${SPL[i][0]}">`;
 const splHab = () => (G.spl || []).filter(s => s.w === 'sockel').map(s => s.id), splKraft = k => raubAn() && G.spl.some(s => s.w === 'sockel' && s.id%3 === k);
@@ -13,6 +13,7 @@ function raubStart(c){   // Kammer unter der Königin, ein Gang führt hinunter
   for (let j=q.gy+2;j<=y+1;j++) frei0(q.gx+1,j); for (let i=q.gx+1;i<x;i++) frei0(i,y+1); for (let j=0;j<2;j++) for (let i=0;i<3;i++) frei0(x+i,y+j);
   N.ver++; c.rev.mv++; g.splK = [0,1,2].map(i => nIdx(x+i,y+1)); g.splF = g.splK.concat([0,1,2].map(i => nIdx(x+i,y))); const h = DU.me.host ? 0 : 3; g.spl = [0,1,2].map(i => ({id:h+i, w:'sockel'})); g.splAn = []; g.heimN = 0; g.heimS = new Set();
 }
+const raubHinten = () => raubAn() && !!DU.peer && splHab().length < DU.peer.spl.length;   // Aufholen: Wer weniger Splitter hat, dessen Räuberinnen kennen den Weg schon und sind früher da
 const splBau = i => !!(G && G.splF && G.splF.includes(i));   // hier wird nicht gebaut und nicht zugeschüttet
 const lebt = (c,s) => s.a ? !s.a.dead && c.ants.includes(s.a) : s.u && s.u.hp > 0 && !s.u.gone && !s.u.done && (c.rev.inv.includes(s.u) || (c.rev.tr || []).includes(s.u));
 const splOrt = o => o.inn ? {i:o.inn.i} : {x:o.x, y:o.y};
@@ -55,13 +56,14 @@ function raubStep(c,dt){
     if (b){ dropBrood(c,b); b.splZ = s; } }
   for (const s of g.spl) if (s.w === 'boden' && s.o.x !== undefined){ const u = (R.tr || []).find(u => u.hp > 0 && !u.gone && !u.spl && !zugVoll(u) && Math.hypot(u.x-s.o.x,u.y-s.o.y) < 14); if (u){ splNimm(s,'u',u); u.zur = 1; } }
   const h = splHab(); m.spl = h; if (h.length === 6){ m.fin = {r:m.r, n:6}; return duelEnd('win'); }
-  if (g.t >= RAUB.dauer && !m.fin){ m.fin = {r:m.r, n:h.length}; toast('Zeit abgelaufen! Es wird gezählt.','rain'); duelPush(); }
+  const offen = h.length+p.spl.length < 6 && g.t < RAUB.dauer+RAUB.nach && !DU.lost; if (g.t >= RAUB.dauer && !m.fin && offen && !g.nach){ g.nach = 1; toast('Letzter Raub! Ein Splitter ist noch unterwegs. Gezählt wird, sobald er liegt.','danger'); alarm('now'); }
+  if (g.t >= RAUB.dauer && !m.fin && !offen){ m.fin = {r:m.r, n:h.length}; toast('Zeit abgelaufen! Es wird gezählt.','rain'); duelPush(); }
 }
 const marsch = f => DU.mo && f ? RAUB.flug : DUEL_MARSCH;
 // ---------- Computer als Gegner: gleiche Rechnung wie im normalen Duell, dazu Beute und Heimweg ----------
 function pcRaub(me,s,z,t){   // z = Gedächtnis: spl, an (unterwegs zu ihm), seh (schon gebucht), nr
   for (const h of s.heim || []) if (h.r === s.r && !z.seh.has(h.id)){ z.seh.add(h.id); if (h.s >= 0) z.an.push({s:h.s, at:t+DUEL_MARSCH}); z.zurueck++; }
-  for (const h of z.an) if (!h.da && t >= h.at){ h.da = 1; if (!z.spl.includes(h.s)) z.spl.push(h.s); } me.spl = z.spl.slice(); if ((t >= RAUB.dauer || z.spl.length === 6) && !me.fin) me.fin = {r:me.r, n:z.spl.length};
+  for (const h of z.an) if (!h.da && t >= h.at){ h.da = 1; if (!z.spl.includes(h.s)) z.spl.push(h.s); } me.spl = z.spl.slice(); if ((t >= RAUB.dauer && (z.spl.length+(s.spl || []).length >= 6 || t >= RAUB.dauer+RAUB.nach) || z.spl.length === 6) && !me.fin) me.fin = {r:me.r, n:z.spl.length};
 }
 function pcBeute(me,z,o,A,D){   // unser Raubzug o trifft auf seine Verteidigung
   const l = o.l.flatMap(([sp,n]) => Array(n).fill(sp)), rest = Math.floor(l.length*Math.max(0,Math.min(1,A > D ? 1-.55*D/A : .5*(A/(D || 1)-.55))));

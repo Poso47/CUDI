@@ -219,7 +219,7 @@ const cardT = store.teil('ameisenreich.karten.v1', cards, cleanCards), saveCards
 const LVN = [[1,4,12,34,90],[1,4,10,22,45],[1,3,5,9,16],[1,2,4,6,10]];
 const LVR = [1,2,3,5,7];   // ab diesem Rang ist Stufe 1 bis 5 erreichbar
 if (!cards.v2){ for (const k in cards.c) if (NATUR[k]) cards.c[k] = Math.max(cards.c[k], LVN[NATUR[k].r][Math.min(4,cards.rang,Math.floor((cards.c[k]-1)/2))]); cards.v2 = 1; saveCards(); }   // alte Sammlungen behalten ihre Stufe
-const cardLv = sp => { if (isG(sp)){ const g = SPECIES[sp].zu; return g.b ? Math.max(1,Math.floor((cardLv(g.a)+cardLv(g.b))/2)) : cardLv(g.a); } const T = LVN[NATUR[sp].r], n = cards.c[sp] || 1; let l = 1; while (l < T.length && cards.rang >= LVR[l] && n >= T[l]) l++; return l; };
+const cardLv = sp => { const z = G && !G.over && G.opts && G.opts.zl; if (z && z[sp]) return z[sp]; if (isG(sp)){ const g = SPECIES[sp].zu; return g.b ? Math.max(1,Math.floor((cardLv(g.a)+cardLv(g.b))/2)) : cardLv(g.a); } const T = LVN[NATUR[sp].r], n = cards.c[sp] || 1; let l = 1; while (l < T.length && cards.rang >= LVR[l] && n >= T[l]) l++; return l; };
 const lvInfo = sp => { const T = LVN[NATUR[sp].r], n = cards.c[sp] || 0, lv = cardLv(sp), max = lv >= T.length || cards.rang < LVR[lv]; return {n, lv, max, noch:max ? 0 : T[lv]-n, p:max ? 1 : Math.max(0,(n-T[lv-1])/(T[lv]-T[lv-1]))}; };
 const lvF = sp => 1+.24*(cardLv(sp)-1);
 const stOf = (c,sp) => (c.rev && c.rev.lv && c.rev.lv[sp]) || 1, stF = sp => 1+.24*(stOf(G.colonies[0],sp)-1);   // Stufe in dieser Runde: beginnt bei 1, Chitin wertet auf, die Karte begrenzt
@@ -247,7 +247,7 @@ function revStart(c, L, deck){
   c.rev = {deck, task:{}, auto:{}, q:[], brood:[], inv:[], eggT:0, wave:0, wz:1+Math.floor(Math.random()*9999), waveOk:0, boss:false, mv:1, maxDeep:0, lv:{}, ups:{}, drop:[]};
   for (const sp of deck) c.rev.task[sp] = NATUR[sp].auf[0];
   c.nest.rv = new Uint8Array(NW*NH); c.nest.fit = new Uint8Array(NW*NH); c.nest.pr = {}; const duel0 = G.opts.mode === 'duel'; c.food = duel0 ? 60 : 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((duel0 ? REV.queenHp*2*(1+.06*(cards.rang-1)) : REV.queenHp)); c.mat = {soil:0, chit:duel0 ? 12 : Math.round(Math.max(0,G.opts.level-6)*1.2)};   // Startpaket zum Aufwerten, wächst mit dem Level
-  c.rev.qf = c.food; c.qe = c.isPlayer && !G.demo ? qeVon(c.qKey) : '';
+  c.rev.qf = c.food; c.qe = c.isPlayer && !G.demo && !G.opts.zl ? qeVon(c.qKey) : '';
   const kp = duel0 ? 0 : kapOf(G.opts.level); GRUND.forEach((sp,j) => { const t = NATUR[sp].auf[0], w = deck.includes(sp) ? sp : deck.find(k => NATUR[k].auf.includes(t)) || sp; for (let i=0;i<(L.ants[sp] || 0)+((kp+1-j)>>1);i++) revAnt(c,w,ENT0()); });   // Anfangsvolk: Arbeiterinnen und Sammlerinnen
   if (L.allein && !duel0) alleinStart(c);
   const g = G, k0 = kapOf(g.opts.level), near = (a,b,w=0) => findFree(rnd, 300, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); if (w && g.foods.some(f => Math.hypot(f.x-c.x,f.y-c.y) < 450 && Math.min(Math.hypot(f.x-x,f.y-y), Math.hypot((f.x+c.x)/2-x,(f.y+c.y)/2-y)) < w)) return false; return d > a && d < b && g.spiders.every(s => Math.hypot(s.x-x,s.y-y) > 130); });
@@ -670,7 +670,7 @@ const packRev = c => { const R = c.rev, S = c.ants; return {deck:R.deck, task:R.
   inv:R.inv.map(u => [u.k,u.T,r1(u.hp),u.maxHp,u.wave?1:0,u.inn.i,r1(u.loot),u.king?1:0,u.brut?1:0,u.fz || '',r1(u.chB || 0)]), a:S.map(a => [R.deck.indexOf(a.sp), a.inn ? a.inn.i : -1, a.no%2, a.gast?1:0, r1(a.bauch || 0)])}; };
 function unpackRev(c,s){
   c.rev = {...s, inv:s.inv.map(u => ({k:u[0],T:u[1],hp:u[2],maxHp:u[3],wave:!!u[4],inn:{i:u[5],j:u[5],t:1},loot:u[6],king:!!u[7],brut:!!u[8],fz:u[9] || '',chB:u[10] || 0,cd:0,ph:0,stun:0,ven:0})), brood:s.brood.map(b => ({sp:s.deck[b[0]],t:b[1],home:!!b[2],i:b[3],hp:b[4] ?? undefined,flu:!!b[5],car:null})), mv:1, maxDeep:0};
-  c.qe = c.isPlayer ? qeVon(c.qKey) : '';
+  c.qe = c.isPlayer && !G.opts.zl ? qeVon(c.qKey) : '';
   const N = c.nest, R = c.rev, u8 = t => Uint8Array.from(t, ch => ch.charCodeAt(0)-48); for (const k of ['rv','a','fit','hug','pr']) delete R[k];
   N.rv = u8(s.rv); N.pr = {}; if (s.pr && typeof s.pr === 'object') for (const k in s.pr) if (N.rv[+k] && s.pr[k] > 0) N.pr[+k] = Math.min(BAU.zeit-.1,+s.pr[k] || 0); N.hug = s.hug ?? N.dug; c.fl = c.rvc = c.dj = c.hof = null;
   R.mix = s.mix; R.lv = s.lv || {}; R.ups = s.ups || {}; R.drop = (s.drop || []).map(d => ({i:d[0], f:d[1], ch:d[2], t:G ? G.t : 0, a:null})); R.qf = s.qf ?? c.food; R.duft = duSauber(s.duft);

@@ -407,4 +407,6 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 - [x] Sprechblasen in Film 1 und 2, folgen den Köpfen
 - [ ] Durchgang „Nicht nach KI“ durch alle Szenen
 - [x] Urei und Kronenjagd bauen ✔
-- [ ] Eroberung und Lange Nacht ausbauen, neue Skizze
+- [x] Eroberung und Lange Nacht: entfallen (Nutzer 26.12.)
+- [x] Alle vier Modi auf Fehler prüfen, faire Suche, eigene oder Zufallskarten
+- [ ] Hochwasser und Belagerung: Skizzen, nach dem Ja bauen
