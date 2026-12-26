@@ -27,6 +27,13 @@ for (const [w,h] of [[844,390],[568,320]]){
   await p.evaluate(() => FILM.zeit(33.6)); await p.waitForTimeout(1500);
   ok(await p.evaluate(() => FILM.an().t > 33 && FILM.an().t < 40),n+'Sprung im Video'); await bild('1_text');
   ok(await p.evaluate(() => { const m = FILM.musik(); return !m || Math.abs(m.bei-FILM.an().t) < .6; }),n+'Musik passt zum Bild');
+  await p.evaluate(() => FILM.zeit(30.4)); await p.waitForTimeout(700);
+  ok(await p.evaluate(() => { const t = FILM.an().t, b = FBLASE.jetzt('teil1',t)[0], c = $('filmC'), k = c.width/FILM.W; if (!b) return false; const S = b.T.reduce((a,q) => q[0] <= t ? q : a,b.T[0]), d = c.getContext('2d').getImageData((S[3]-b.w*.42)*k,(S[4]-6)*k,1,1).data; return d[0] > 225 && d[1] > 200 && d[2] > 150; }),n+'Sprechblase steht im Bild'); await bild('1_blase');
+  if (w === 844) for (const f of await p.evaluate(() => { const F = []; for (const f in FBLASE.L){ const L = FBLASE.L[f]; L.forEach((b,i) => { const t = b.z.join(' '), n = f+' '+b.von+' „'+t+'“: ';
+    if (b.bis-b.von < Math.max(.75,t.length*.05)) F.push(n+'zu kurz zum Lesen'); if ((b.art === 'N' || b.art === 's') && t.includes('!')) F.push(n+'Spinnen rufen nicht'); if ((t.match(/[.!?]/g) || []).length > 2) F.push(n+'mehr als zwei Sätze');
+    for (const q of b.T) if (q[3]-b.w/2 < 60 || q[3]+b.w/2 > 1220 || q[4]-b.h/2 < 8 || q[4]+b.h/2 > 510 || (q[3]+b.w/2 > 995 && q[4]-b.h/2 < 110)) F.push(n+'außerhalb des sicheren Bereichs'); if (i && b.von < L[i-1].bis-.4) F.push(n+'überdeckt die vorige Blase');
+    for (const [q,a,e] of FILM.VTEXT[f]) if (a < b.bis-.12 && e > b.von+.12) F.push(n+'gleichzeitig mit „'+q+'“'); }); } return F; })) ok(false,f);
+  ok(await p.evaluate(() => FBLASE.L.teil1.length >= 20 && FBLASE.L.teil2.length >= 12),n+'Dialog in beiden Teilen');
   await p.tap('#filmSkip'); await p.waitForTimeout(2500);
   ok(await p.evaluate(() => FILM.an().z === 'wahl' && FILM.an().tw && !FILM.video()),n+'Teamwahl im Standbild'); await bild('2_wahl');
   const K = await p.$$('#filmWahl button');

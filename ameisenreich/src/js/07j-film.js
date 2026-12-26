@@ -242,8 +242,8 @@ const zeichne=(x,n,t)=>{const F=TEILE[n];let i=0,a=0;while(i<F.length-1&&t>=a+F[
 // ---- Musik und Geräusche, im Browser erzeugt. Je Szene: Akkord (Hertz), Trommel (Schläge je Sekunde), Wind, Feuer
 const STIMMUNG={teil1:[[[131,196,262,330],0,.02],[[147,220,294,370],0,.02],[[110,131,165],1.2,.05],[[98,117,147],0,.12],[[82,123,164],1.6,.03],[[82,98,123],2.6,.05],[[73,110,147],3.4,.06],[[65,98,131,156],4,.06],[[62,93,110],1,.14]],
  teil2:[[[82,123,147],4,.05],[[82,123,147],4,.08],[[73,87,110],4,.05],[[62,93,110],2,.1],[[73,87,110],3,.14],[[65,82,98],2,.08],[[55,82],0,.03],[[62,93,110],.8,.02],[[55,82],0,.02],[[62,73,93],.6,.02],[[98,123,147],0,.02],[[131,165,196,247],1.1,.02]]};
-// Musik „Titan“ von Scott Buckley (CC BY 4.0, gekürzt und auf die Szenen geschnitten): film1 = Teil 1, daraus eine nahtlose Schleife für die Teamwahl, film2 = Flucht. Die erzeugten Klänge bleiben der Ersatz
-const MUS={b:{},l:0},SCHL=[2.4,26.4];let mus=null;
+// Musik von Scott Buckley (CC BY 4.0), geschnitten mit tools/filmmusik.py: „Echoes Of Home“ (friedlich), „The Long Dark“ (Kälte, Trauer), „Goliath“ (Krieg). film1 = Teil 1, dahinter eine nahtlose Schleife für die Teamwahl, film2 = Kampf, Flucht, Höhle. Die erzeugten Klänge bleiben der Ersatz
+const MUS={b:{},l:0},SCHL=[74,92.668];let mus=null;
 const musLaden=()=>{if(MUS.l||!AUD.ctx)return;MUS.l=1;for(const k of['film1','film2']){const d=ASSETS['mus_'+k];if(!d)continue;try{const s=atob(d.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);AUD.ctx.decodeAudioData(u.buffer,b=>{if(MUS.l)MUS.b[k]=b;},()=>{});}catch(e){dbgError(e,'filmmusik');}}};
 const musAus=(d=.4)=>{if(!mus)return;const {q,g}=mus,t=AUD.ctx.currentTime;mus=null;try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,d/3);q.stop(t+d*1.6);}catch(e){}};
 const musAn=(k,ab,schl,ein)=>{musAus(ein);const A=AUD.ctx,t=A.currentTime,q=A.createBufferSource(),g=A.createGain();q.buffer=MUS.b[k];if(schl){q.loop=true;q.loopStart=SCHL[0];q.loopEnd=SCHL[1];}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.85,t+ein);q.connect(g);g.connect(AUD.master);q.start(t,ab);mus={k,schl,q,g,t0:t-ab};};
@@ -280,17 +280,15 @@ const vidWeg=()=>{for(const n in VID){const v=VID[n];if(v.pause){v.onerror=null;
 const VS={teil1:[0,9,15.5,21.92,29.92,37.42,43.42,55.71],teil2:[0,19.21,30.21]},vt=(n,L)=>L.map(([i,t,a,b,o])=>[t,VS[n][i]+a,VS[n][i]+b,o]);
 // Sprungstellen des Testmenüs im 3D-Film, Reihenfolge wie TFILM
 const VSPR={teil1:[...VS.teil1,64.4],teil2:[0,2.8,5.9,10.6,21.3,25.2,32.8,35.4,41.8,47.2,55.1,61.6]};
-const KAR={y:H-40,c:'#ffb060',z:42},LAV={y:H-40,c:'#ffd85a',z:42},NYX={y:H-40,c:'#c4ccff',z:42};
-const VTEXT={teil1:vt('teil1',[[0,'Unter dem Weltenbaum lebten drei Völker.',1,4.8],[0,'Ein Herz aus Bernstein hielt sie alle am Leben.',5.1,8.8],[1,'Drei Königinnen hielten den Bund.',1,5.8],[2,'Bis zu dieser einen Nacht.',.6,3.7],
- [3,'Das Licht ging aus. Die Kälte kam und mit ihr der Hunger.',.7,4.5],[3,'Und jeder suchte einen Schuldigen.',4.9,7.7],[4,'„Die Bienen waren es!“',.3,2.4,KAR],[4,'„Seide? Wie ordinär. Die Spinnen!“',2.75,4.9,LAV],[4,'„Ameisen. Sie graben immer.“',5.25,7.4,NYX],
- [5,'Aus Schwestern wurden Feinde.',.6,4.6]]),
- teil2:vt('teil2',[[0,'„Keinen Schritt zurück.“',.15,1.65,KAR],[1,'Karmina flieht.',.4,2.2],[1,'Ein letzter Bissen Futter. Mehr bleibt nicht.',2.6,5.8],[1,'Allein. Tief unter der Erde.',8.2,10.8],
- [2,'Mit letzter Kraft gebärt sie ein Kind.',4.4,8],[2,'Eine einzige Königinlarve.',8.6,11.4],[2,'Karmina ist tot.',12.6,14.6],[2,'Und die Kleine hat Hunger.',14.9,16.8],[2,'Das Einzige, was sie nährt,',17.6,20.6],[2,'ist ihre eigene Mutter.',20.8,24.4],
- [2,'Larve. Kokon.',25.3,27.8],[2,'Von Karmina bleibt nur der Panzer.',28.2,31.2],[2,'Kein Volk. Keine Krone.',34.9,36.7],[2,'Nicht einmal einen Namen.',36.9,38.8]])};
+// Was gesprochen wird, steht in Sprechblasen (07ia, 07ib). Hier nur die Erzählstimme, nie gleichzeitig mit einer Blase
+const VTEXT={teil1:vt('teil1',[[0,'Unter dem Weltenbaum lebten drei Völker.',.4,2.8],[0,'Ein Herz aus Bernstein hielt ihren Bund am Leben.',6.5,8.95],[2,'Bis zu dieser einen Nacht.',.5,3.5],
+ [3,'Erst kam die Kälte. Dann der Hunger. Dann das Feuer.',4.75,7.85],[6,'Aus Schwestern wurden Feinde.',0,1.5]]),
+ teil2:vt('teil2',[[1,'Allein. Tief unter der Erde.',8.3,10.9],[2,'Mit letzter Kraft gebärt sie ein Kind.',6.5,9.6],[2,'Das Einzige, was die Kleine nährt,',17.4,20.4],[2,'ist ihre eigene Mutter.',20.6,24.2],
+ [2,'Von Karmina bleibt nur der Panzer.',27.6,31],[2,'Kein Volk. Keine Krone.',34.2,36.4]])};
 // Geräusche zum 3D-Film: [Teilstück, Sekunde, Art, Stärke], Zeiten aus den gemessenen Treffern in tools/natur3d
 const VHALL={teil1:vt('teil1',[[2,'riss',4.04,0,.9],[2,'rumms',4.12,0,1],[3,'rumms',6.2,0,.9],[7,'klinge',1.3,0,1],[7,'rumms',3.03,0,.7],[7,'klinge',4.15,0,1],[7,'schlag',5.82,0,1.1],[7,'rumms',6.74,0,1],[7,'klinge',7.86,0,.9],[7,'rumms',8.84,0,1.2],[7,'schlag',10.66,0,1],[7,'klinge',12.64,0,1.2],[7,'rumms',12.7,0,1]]),
  teil2:vt('teil2',[[0,'klinge',.5,0,.9],[0,'klinge',3.34,0,1],[0,'riss',3.4,0,1],[0,'riss',4.28,0,.7],[0,'klinge',6.24,0,1],[0,'riss',6.3,0,1],[0,'klinge',7.38,0,1],[0,'riss',7.44,0,1.1],[0,'rumms',8.65,0,.9],[0,'schlag',11.17,0,1.3],[0,'rumms',12.4,0,1],[0,'schlag',14.5,0,.8]])};
-const vidBild=(x,v,dt)=>{const vor=an.t;if(v.currentTime===an.vt){an.vh+=dt;if(an.vh>9){v.pause();an.vid=null;an.t=0;return;}}else an.vh=0;an.vt=an.t=v.currentTime;const k=cv.width/W;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(v,0,0,cv.width,cv.height);x.setTransform(k,0,0,k,0,0);text(x,an.t,VTEXT[an.z]);if(an.t-vor<.5)for(const [a,h,,st] of VHALL[an.z])if(h<=an.t&&h>vor)hall(a,st);};
+const vidBild=(x,v,dt)=>{const vor=an.t;if(v.currentTime===an.vt){an.vh+=dt;if(an.vh>9){v.pause();an.vid=null;an.t=0;return;}}else an.vh=0;an.vt=an.t=v.currentTime;const k=cv.width/W;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(v,0,0,cv.width,cv.height);x.setTransform(k,0,0,k,0,0);text(x,an.t,VTEXT[an.z]);FBLASE.zeichne(x,an.z,an.t);if(an.t-vor<.5)for(const [a,h,,st] of VHALL[an.z])if(h<=an.t&&h>vor)hall(a,st);};
 // Teamwahl im angehaltenen 3D-Bild
 const TWB=()=>({alle:FB.tw_alle,karmina:FB.tw_karmina,lavinia:FB.tw_lavinia,nyxara:FB.tw_nyxara});
 const TWA=[['„Einer von euch fällt heute. Ich nicht.“','„Wie laut. Und das auf unserem Fest.“',''],['„Viel Gold. Wenig Kiefer.“','',''],['','„Sie lächelt nie. Wir verzeihen es ihr nicht.“','']];

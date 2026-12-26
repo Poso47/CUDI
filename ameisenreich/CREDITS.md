@@ -38,10 +38,16 @@ Regen-Rauschen wird im Spiel erzeugt.
 |---|---|---|
 | `assets/fonts/fredoka-latin-500/700-normal.woff2` | Fredoka, The Fredoka Project Authors (github.com/hafontia/Fredoka-One), über @fontsource | SIL Open Font License 1.1 (`assets/fonts/OFL-Fredoka.txt`) |
 
-## Filmmusik (Fassung 24)
+## Filmmusik
+Lizenz am 26.12.2026 auf der Seite jedes Stücks nachgelesen: „released under CC-BY 4.0“, Nutzung mit Nennung erlaubt. Nennung auch im Spiel unter „Mehr“.
+
 | Datei | Quelle | Lizenz |
 |---|---|---|
-| `assets/musik/film1.mp3`, `assets/musik/film2.mp3` | "Titan" by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au. Bearbeitet: gekürzt, auf die Szenen geschnitten, überblendet, kleiner gerechnet | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Nennung auch im Spiel unter „Mehr“ |
+| `assets/musik/film1.mp3`, `assets/musik/film2.mp3` | 'Echoes Of Home' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au ([Seite](https://www.scottbuckley.com.au/library/echoes-of-home/)) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| ebenso | 'The Long Dark' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au ([Seite](https://www.scottbuckley.com.au/library/the-long-dark/)) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| ebenso | 'Goliath' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au ([Seite](https://www.scottbuckley.com.au/library/goliath/)) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+Bearbeitet mit `tools/filmmusik.py`: gekürzt, auf die Szenen geschnitten, überblendet, in der Lautstärke angepasst, kleiner gerechnet. Nachhall, Wind und tiefer Schlag beim Zerbrechen des Herzens sind dort selbst erzeugt.
 
 ## Entwicklungshilfen (nicht im Spiel enthalten)
 - Skills in `.claude/skills/`: [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), Stand `2edd54a`, Abhishek Barali und Mitwirkende, Apache-2.0, unverändert (`LICENSE` und `NOTICE` liegen bei).
