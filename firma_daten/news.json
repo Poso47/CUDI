@@ -1,142 +1,28 @@
 {
- "erzeugt": "2026-12-26T09:40:30Z",
+ "erzeugt": "2026-12-26T12:38:53Z",
  "anzahl": 60,
- "bestaetigt": 19,
- "hinweise": [],
+ "bestaetigt": 11,
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
-   "titel": "Wer hilft im Katastrophenfall ? Feuerwehr droht Engpässe",
-   "kurz": "",
-   "link": "https://www.ksta.de:443/panorama/wer-hilft-im-katastrophenfall-feuerwehr-droht-engpaesse-1448497",
-   "quelle": "ksta.de",
-   "sprache": "de",
-   "zeit": "2026-12-26T06:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 5,
-   "unabhaengig_n": 5,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "ksta.de",
-    "noz.de",
-    "weser-kurier.de",
-    "stimme.de",
-    "rnz.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "ksta.de",
-     "titel": "Wer hilft im Katastrophenfall ? Feuerwehr droht Engpässe",
-     "link": "https://www.ksta.de:443/panorama/wer-hilft-im-katastrophenfall-feuerwehr-droht-engpaesse-1448497",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "noz.de",
-     "titel": "Wer hilft im Katastrophenfall ? Feuerwehr droht Engpässe",
-     "link": "https://www.noz.de/deutschland-welt/panorama/artikel/wer-hilft-im-katastrophenfall-feuerwehr-droht-engpaesse-51944827",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "weser-kurier.de",
-     "titel": "Wer hilft im Katastrophenfall ? Feuerwehr droht Engpässe",
-     "link": "https://www.weser-kurier.de/deutschland-welt/wer-hilft-im-katastrophenfall-feuerwehr-droht-engpaesse-doc892boyx88xgxmhppj23",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "stimme.de",
-     "titel": "Wer hilft im Katastrophenfall ? Feuerwehr droht Engpässe",
-     "link": "https://www.stimme.de/leben/panorama/wer-hilft-im-katastrophenfall-feuerwehr-droht-engpaesse-art-5250424",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "rnz.de",
-     "titel": "Erhebung geplant : Wer hilft im Katastrophenfall ? Feuerwehr droht Engpässe - Panorama",
-     "link": "https://www.rnz.de/politik/panorama_artikel,-Erhebung-geplant-Wer-hilft-im-Katastrophenfall-Feuerwehr-droht-Engpaesse-_arid,2519318.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 4,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "DR Congo floods kill at least 115 in Kinshasa",
-   "kurz": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
-   "link": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-26T03:09:00Z",
-   "status": "bestätigt",
-   "n_quellen": 5,
-   "unabhaengig_n": 5,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "DR Congo floods kill at least 115 in Kinshasa",
-     "link": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Ecuador floods and landslides kill at least 17",
-     "link": "https://www.dw.com/en/ecuador-floods-and-landslides-kill-at-least-17/a-80296630?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "Landslides caused by heavy rainfall associated with El Niño kill at least 17 people in Atacames and Esmeraldas , Ecuador .",
-     "link": "https://www.reuters.com/business/environment/ecuador-landslides-triggered-by-heavy-rains-kill-17-2026-12-26/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "A Paraguayan Army official reports that storms and floods associated with El Niño have killed at least 28 people nationwide since December…",
-     "link": "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount",
-     "eigentuemer": "gehört Agence France-Presse",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Xinhua",
-     "titel": "Three people are killed and several others are seriously injured when a helicopter crashes near Inoni Falaise, Democratic Republic of the…",
-     "link": "https://english.news.cn/20261224/d00086806a5445a99a83320bd7f7fba0/c.html",
-     "eigentuemer": "staatlich (China)",
-     "gruppe": 4,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "At least 14 elderly killed in retirement home fire in southern Brazil",
-   "kurz": "A number of other people were rescued from the facility in the southern Santa Catarina state, officials say.",
+   "titel": "At least 14 elderly people killed in retirement home fire in Brazil",
+   "kurz": "A number of others were rescued from the facility in the southern Santa Catarina state, officials say.",
    "link": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T08:00:00Z",
+   "zeit": "2026-12-26T12:10:29Z",
    "status": "bestätigt",
-   "n_quellen": 4,
-   "unabhaengig_n": 4,
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "At least 14 elderly killed in retirement home fire in southern Brazil",
+     "titel": "At least 14 elderly people killed in retirement home fire in Brazil",
      "link": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
@@ -151,30 +37,22 @@
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "theguardian.com",
-     "titel": "At least 14 die in retirement home fire in Brazil",
-     "link": "https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil",
-     "eigentuemer": "gehört Guardian Media Group",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
      "quelle": "Wikipedia · Reuters",
-     "titel": "A fire at a retirement home in Porto Belo , Santa Catarina , Brazil , kills at least 13 people and injures seven others.",
+     "titel": "A fire at a retirement home in Porto Belo , Santa Catarina , Brazil , kills 14 people and injures seven others.",
      "link": "https://www.reuters.com/world/americas/least-13-killed-7-injured-brazil-retirement-home-fire-afp-reports-2026-12-26/",
      "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 3,
+     "gruppe": 2,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Harry Potter fans and critics give their verdicts on new TV show",
-   "kurz": "After years of waiting, the first two episodes of the new Harry Potter TV show are finally here.",
-   "link": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss",
+   "titel": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+   "kurz": "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations.",
+   "link": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-26T09:45:00Z",
    "status": "bestätigt",
    "n_quellen": 3,
    "unabhaengig_n": 3,
@@ -183,25 +61,64 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Harry Potter fans and critics give their verdicts on new TV show",
-     "link": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss",
+     "titel": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+     "link": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "moneycontrol.com",
-     "titel": "HBO Harry Potter series : New scenes and book details that fans didnt see in the Daniel Radcliffe films",
-     "link": "https://www.moneycontrol.com/entertainment/hbo-s-harry-potter-series-new-scenes-and-book-details-that-fans-didn-t-see-in-the-daniel-radcliffe-films-article-14111564.html",
-     "eigentuemer": "gehört Network 18 und Reliance Industries",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Boko Haram attack kills 56 Chadian soldiers, army says",
+     "link": "https://www.dw.com/en/boko-haram-attack-kills-56-chadian-soldiers-army-says/a-80297108?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "newsweek.com",
-     "titel": "J . K . Rowling Praises New Harry Potter Series With Apparent Dig at Films",
-     "link": "https://www.newsweek.com/entertainment/j-k-rowling-praises-new-harry-potter-series-with-apparent-dig-at-films-12874660",
-     "eigentuemer": "gehört The Washington Post Company",
+     "quelle": "NPR",
+     "titel": "Boko Haram attack kills dozens of Chadian soldiers",
+     "link": "https://www.npr.org/2026/12/26/g-s1-161168/boko-haram-attack-kills-dozens-of-chadian-soldiers",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ecuador floods and landslides kill at least 17",
+   "kurz": "Torrential rains have triggered floods and landslides in the Latin American country, destroying homes, blocking roads and burying people.",
+   "link": "https://www.dw.com/en/ecuador-floods-and-landslides-kill-at-least-17/a-80296630?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-26T03:09:00Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Ecuador floods and landslides kill at least 17",
+     "link": "https://www.dw.com/en/ecuador-floods-and-landslides-kill-at-least-17/a-80296630?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "Landslides caused by heavy rainfall associated with El Niño kill at least 17 people in Atacames and Esmeraldas , Ecuador .",
+     "link": "https://www.reuters.com/business/environment/ecuador-landslides-triggered-by-heavy-rains-kill-17-2026-12-26/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AFP",
+     "titel": "A Paraguayan Army official reports that storms and floods associated with El Niño have killed at least 28 people nationwide since December…",
+     "link": "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount",
+     "eigentuemer": "gehört Agence France-Presse",
      "gruppe": 2,
      "zaehlt_nicht": ""
     }
@@ -247,12 +164,12 @@
    ]
   },
   {
-   "titel": "Nach Ende der Waffenruhe: Ukraine meldet neue Angriffe auf Kiew",
-   "kurz": "Kurz nach dem Ende der Waffenruhe in der Ukraine hat Russland erneut angegriffen. In Kiew starb mindestens ein Mensch, weitere wurden verletzt. Zuvor hatte es…",
-   "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-106.html",
+   "titel": "Viele Tote bei Gefechten mit Boko Haram im Tschad",
+   "kurz": "Bei einem Angriff der islamistischen Miliz Boko Haram im Tschad sind nach Militärangaben 56 Soldaten getötet worden. Bei den folgenden Gefechten nahe der…",
+   "link": "https://www.tagesschau.de/ausland/afrika/boko-haram-tschad-102.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-26T10:18:59+01:00",
+   "zeit": "2026-12-26T11:42:00Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -261,48 +178,17 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Weihnachts-Waffenruhe im Ukraine-Krieg offiziell zu Ende",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-104.html",
+     "titel": "Viele Tote bei Gefechten mit Boko Haram im Tschad",
+     "link": "https://www.tagesschau.de/ausland/afrika/boko-haram-tschad-102.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Deutsche Welle",
-     "titel": "Kurze Waffenruhe im Ukraine-Krieg vorbei - Kyjiw unter Beschuss",
-     "link": "https://www.dw.com/de/kurze-waffenruhe-im-ukraine-krieg-vorbei-kyjiw-unter-beschuss/a-80297048?maca=de-rss-de-all-1119-xml-mrss",
+     "titel": "Islamisten-Miliz Boko Haram tötet viele Soldaten im Tschad",
+     "link": "https://www.dw.com/de/islamisten-miliz-boko-haram-tötet-viele-soldaten-im-tschad/a-80297793?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mindestens 17 Tote durch Erdrutsche nach Starkregen in Ecuador",
-   "kurz": "In Ecuador haben starke Regenfälle zu mehreren Erdrutschen geführt. Dabei sind nach offiziellen Angaben mindestens 17 Menschen gestorben. Mehrere…",
-   "link": "https://www.tagesschau.de/ausland/amerika/ecuador-el-nino-104.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T10:03:27+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Mindestens 17 Tote durch Erdrutsche nach Starkregen in Ecuador",
-     "link": "https://www.tagesschau.de/ausland/amerika/ecuador-el-nino-104.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "hna.de",
-     "titel": "El Niño : Mindestens 17 Tote nach Erdrutschen in Ecuador",
-     "link": "https://www.hna.de/welt/el-nin-mindestens-17-tote-nach-erdrutschen-in-ecuador-zr-94654404.html",
-     "eigentuemer": "gehört Radio/Tele FFH und Antenne Thüringen",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -340,235 +226,31 @@
    ]
   },
   {
-   "titel": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
-   "kurz": "Bei KI-Entwicklung legen die USA und China ein hohes Tempo vor. Digitalminister Wildberger warnte aber davor, durch zu viel Regulierung die Entwicklung in…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
+   "titel": "Weihnachts-Waffenruhe im Ukraine-Krieg offiziell zu Ende",
+   "kurz": "Im Krieg gegen die Ukraine ist die befristete Weihnachts-Waffenruhe am Abend ausgelaufen. Die Feuerpause brachte dem Hinterland der Ukraine weitgehende Ruhe…",
+   "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-104.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-26T07:21:22+01:00",
+   "zeit": "2026-12-26T06:53:00Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "ksta.de"
-   ],
+   "eigentuemer_unbekannt": [],
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
+     "titel": "Weihnachts-Waffenruhe im Ukraine-Krieg offiziell zu Ende",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-104.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "ksta.de",
-     "titel": "KI : Digitalminister Karsten Wildberger warnt vor Abhängigkeit",
-     "link": "https://www.ksta.de:443/politik/ki-digitalminister-karsten-wildberger-warnt-vor-abhaengigkeit-1448071",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Finnland wirft Russland Luftraumverletzung vor",
-   "kurz": "Finnland wirft Russland Luftraumverletzung vor",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1706878.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T06:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "rnz.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Finnland meldet Luftraumverletzung durch Russland",
-     "link": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "rnz.de",
-     "titel": "Verteidigung : Finnland : Mutmaßliche Luftraumverletzung durch Russland - Politik",
-     "link": "https://www.rnz.de/politik/nachrichten_artikel,-Verteidigung-Finnland-Mutmassliche-Luftraumverletzung-durch-Russland-_arid,2519298.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wirtschaft - BDI sieht Industrie weiterhin in schwieriger Lage",
-   "kurz": "",
-   "link": "https://www.deutschlandfunk.de/bdi-sieht-industrie-weiterhin-in-schwieriger-lage-102.html",
-   "quelle": "deutschlandfunk.de",
-   "sprache": "de",
-   "zeit": "2026-12-26T06:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "rnz.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "deutschlandfunk.de",
-     "titel": "Wirtschaft - BDI sieht Industrie weiterhin in schwieriger Lage",
-     "link": "https://www.deutschlandfunk.de/bdi-sieht-industrie-weiterhin-in-schwieriger-lage-102.html",
-     "eigentuemer": "gehört Deutschlandradio",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "rnz.de",
-     "titel": "Industrie : Industrie : Lage spitzt sich zu - Produktion geht zurück - Wirtschaft Regional",
-     "link": "https://www.rnz.de/politik/wirtschaft-regional_artikel,-Industrie-Industrie-Lage-spitzt-sich-zu-Produktion-geht-zurueck-_arid,2519309.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Darum geht es in der Boykott - Debatte um „ Harry Potter",
-   "kurz": "",
-   "link": "https://www.ksta.de:443/kultur-medien/darum-geht-es-in-der-boykott-debatte-um-harry-potter-1448481",
-   "quelle": "ksta.de",
-   "sprache": "de",
-   "zeit": "2026-12-26T06:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "ksta.de",
-    "weser-kurier.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "ksta.de",
-     "titel": "Darum geht es in der Boykott - Debatte um „ Harry Potter",
-     "link": "https://www.ksta.de:443/kultur-medien/darum-geht-es-in-der-boykott-debatte-um-harry-potter-1448481",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "weser-kurier.de",
-     "titel": "Darum geht es in der Boykott - Debatte um „ Harry Potter",
-     "link": "https://www.weser-kurier.de/kultur/literatur/darum-geht-es-in-der-boykott-debatte-um-harry-potter-doc892ahtxslk7ih6b06j0",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Hubig verteidigt Kandidatur - Sperre nach Volksverhetzung",
-   "kurz": "",
-   "link": "https://www.weser-kurier.de/politik/inland/hubig-verteidigt-kandidatur-sperre-nach-volksverhetzung-doc8929xx57rhxajvhgk9o",
-   "quelle": "weser-kurier.de",
-   "sprache": "de",
-   "zeit": "2026-12-26T06:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "weser-kurier.de",
-    "rnz.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "weser-kurier.de",
-     "titel": "Hubig verteidigt Kandidatur - Sperre nach Volksverhetzung",
-     "link": "https://www.weser-kurier.de/politik/inland/hubig-verteidigt-kandidatur-sperre-nach-volksverhetzung-doc8929xx57rhxajvhgk9o",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "rnz.de",
-     "titel": "Bundestag : Hubig verteidigt Kandidatur - Sperre nach Volksverhetzung",
-     "link": "https://www.rnz.de/politik/nachrichten_artikel,-Bundestag-Hubig-verteidigt-Kandidatur-Sperre-nach-Volksverhetzung-_arid,2519310.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Auf gefragte E - Autos gibt es weniger Rabatt",
-   "kurz": "",
-   "link": "https://www.weser-kurier.de/wirtschaft/auf-gefragte-e-autos-gibt-es-weniger-rabatt-doc892acqejyd414t1pv3ks",
-   "quelle": "weser-kurier.de",
-   "sprache": "de",
-   "zeit": "2026-12-26T06:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "weser-kurier.de",
-    "rnz.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "weser-kurier.de",
-     "titel": "Auf gefragte E - Autos gibt es weniger Rabatt",
-     "link": "https://www.weser-kurier.de/wirtschaft/auf-gefragte-e-autos-gibt-es-weniger-rabatt-doc892acqejyd414t1pv3ks",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "rnz.de",
-     "titel": "Regelmige Marktstudie : Auf gefragte E - Autos gibt es weniger Rabatt - Wirtschaft Regional",
-     "link": "https://www.rnz.de/politik/wirtschaft-regional_artikel,-Regelmaessige-Marktstudie-Auf-gefragte-E-Autos-gibt-es-weniger-Rabatt-_arid,2519313.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Lies zu Steuerentlastung : Söder hat im Ansatz recht",
-   "kurz": "",
-   "link": "https://www.weser-kurier.de/politik/inland/lies-zu-steuerentlastung-soeder-hat-im-ansatz-recht-doc892acsozkdj1e2c1o6j0",
-   "quelle": "weser-kurier.de",
-   "sprache": "de",
-   "zeit": "2026-12-26T06:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "weser-kurier.de",
-    "rnz.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "weser-kurier.de",
-     "titel": "Lies zu Steuerentlastung : Söder hat im Ansatz recht",
-     "link": "https://www.weser-kurier.de/politik/inland/lies-zu-steuerentlastung-soeder-hat-im-ansatz-recht-doc892acsozkdj1e2c1o6j0",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "rnz.de",
-     "titel": "Kalte Progression : Lies zu Steuerentlastung : Söder hat im Ansatz recht - Politik",
-     "link": "https://www.rnz.de/politik/nachrichten_artikel,-Kalte-Progression-Lies-zu-Steuerentlastung-Soeder-hat-im-Ansatz-recht-_arid,2519312.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Deutsche Welle",
+     "titel": "Kurze Waffenruhe im Ukraine-Krieg vorbei - Kyjiw unter Beschuss",
+     "link": "https://www.dw.com/de/kurze-waffenruhe-im-ukraine-krieg-vorbei-kyjiw-unter-beschuss/a-80297048?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -668,34 +350,354 @@
    ]
   },
   {
-   "titel": "Saudi Arabia intercepts four drones launched by the Houthis towards the Riyadh Governorate .",
-   "kurz": "",
-   "link": "https://aje.news/uocksi?update=5272238",
-   "quelle": "Wikipedia · Al Jazeera",
+   "titel": "The Tokyo District Court in Japan sentences a former army officer to 18 months in prison , suspended for four years, for unlawfully…",
+   "kurz": "The Tokyo District Court in Japan sentences a former army officer to 18 months in prison , suspended for four years, for unlawfully entering the Chinese…",
+   "link": "https://www.rfi.fr/en/international-news/20261224-suspended-sentence-for-japanese-patriot-who-stormed-china-embassy",
+   "quelle": "Wikipedia · AFP via RFI",
    "sprache": "en",
    "zeit": "",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "aje.news"
-   ],
+   "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "Saudi Arabia intercepts four drones launched by the Houthis towards the Riyadh Governorate .",
-     "link": "https://aje.news/uocksi?update=5272238",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Wikipedia · AFP via RFI",
+     "titel": "The Tokyo District Court in Japan sentences a former army officer to 18 months in prison , suspended for four years, for unlawfully…",
+     "link": "https://www.rfi.fr/en/international-news/20261224-suspended-sentence-for-japanese-patriot-who-stormed-china-embassy",
+     "eigentuemer": "gehört Radio France internationale und France Médias Monde",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Al Arabiya",
-     "titel": "Saudi Arabia provides US$ 59.6 million (224 million SAR ) in funding to Yemen 's internationally-recognized government for economic…",
-     "link": "https://english.alarabiya.net/News/middle-east/2026/12/23/saudi-arabia-provides-over-596-mln-in-fresh-budget-support-to-yemen",
-     "eigentuemer": "gehört Middle East Broadcasting Center und Public Investment Fund",
+     "quelle": "Wikipedia · Reuters",
+     "titel": "The Seoul High Court in South Korea increases Unification Church leader Hak Ja Han 's prison sentence from two years to 28 months for…",
+     "link": "https://www.reuters.com/world/asia-pacific/seoul-appeals-court-gives-2-years-4-months-jail-term-unification-church-leader-2026-12-24/",
+     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Zahl der Ebola-Toten im Kongo steigt auf mehr als 7000",
+   "kurz": "Zahl der Ebola-Toten im Kongo steigt auf mehr als 7000",
+   "link": "https://www.tagesschau.de/video/video-1706964.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T13:10:16+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "DR Kongo: Zahl der Ebola-Toten steigt auf mehr als 7.000",
+     "link": "https://www.tagesschau.de/ausland/afrika/ebola-tote-dr-kongo-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Finnland meldet Luftraumverletzung durch Russland",
+   "kurz": "Finnland meldet Luftraumverletzung durch Russland",
+   "link": "https://www.tagesschau.de/video/video-1706962.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T12:39:32+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Finnland meldet Luftraumverletzung durch Russland",
+     "link": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Starke Schneefälle und Lawinengefahr in Österreich",
+   "kurz": "Starke Schneefälle und Lawinengefahr in Österreich",
+   "link": "https://www.tagesschau.de/video/video-1706968.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T12:36:20+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Österreich: Schneefall sorgt für Lawinengefahr und abgeschnittene Orte",
+     "link": "https://www.tagesschau.de/ausland/europa/oesterreich-lawinen-schnee-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Sorgen vor Militäreinsatz: US-Drohungen inmitten der Krise in Kuba",
+   "kurz": "Kommt es zu einem Militärschlag gegen Kuba? Präsident Trump deutete dies wiederholt an. Nun wurde vor der Küste ein Schiff der US-Marine gesichtet - das nährt…",
+   "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-kriegsschiff-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T12:27:32+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Sorgen vor Militäreinsatz: US-Drohungen inmitten der Krise in Kuba",
+     "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-kriegsschiff-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
+   "kurz": "In der Therme im brandenburgischen Bad Saarow in Brandenburg ist am Freitagabend ein 25-jähriger Mann aus Berlin durch mehrere Schüsse schwer verletzt worden…",
+   "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T11:47:25+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
+     "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mann stirbt nach Schüssen - Täter auf der Flucht",
+   "kurz": "Ein Mann ist in der Region Hannover an Heiligabend auf offener Straße durch Schüsse getötet worden. Der Täter sei geflohen und werde gesucht, teilte die…",
+   "link": "https://www.tagesschau.de/inland/regional/niedersachsen/mann-in-laatzen-erschossen-leichnam-wird-heute-untersucht,laatzen-112.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T11:40:05+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Mann stirbt nach Schüssen - Täter auf der Flucht",
+     "link": "https://www.tagesschau.de/inland/regional/niedersachsen/mann-in-laatzen-erschossen-leichnam-wird-heute-untersucht,laatzen-112.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Far right in power: How Europe's parties compare to AfD",
+   "kurz": "The AfD in Germany is not alone: In many European countries, parties far to the right of the political spectrum are on the rise or even in government. What…",
+   "link": "https://www.dw.com/en/far-right-in-power-how-europe-s-parties-compare-to-afd/a-80272507?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-26T10:58:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Far right in power: How Europe's parties compare to AfD",
+     "link": "https://www.dw.com/en/far-right-in-power-how-europe-s-parties-compare-to-afd/a-80272507?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "DR Congo: Ebola outbreak death toll tops 7,000",
+   "kurz": "Medical experts are concerned about a lack of surveillance and access to care in North Kivu province.",
+   "link": "https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7-000/a-80297642?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-26T10:48:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "DR Congo: Ebola outbreak death toll tops 7,000",
+     "link": "https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7-000/a-80297642?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany news: Avalanche warnings in place in Bavarian Alps",
+   "kurz": "Several ski resorts in Germany issued warnings about avalanche danger levels because of heavy snowfall. Germany is also struggling to revive its industrial…",
+   "link": "https://www.dw.com/en/germany-news-avalanche-warnings-in-place-in-bavarian-alps/live-80297313?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-26T10:47:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Germany news: Avalanche warnings in place in Bavarian Alps",
+     "link": "https://www.dw.com/en/germany-news-avalanche-warnings-in-place-in-bavarian-alps/live-80297313?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US-Kriegsschiff vor Kubas Küste gesichtet",
+   "kurz": "US-Präsident Trump will in den kommenden Wochen über einen Militäreinsatz gegen den Karibikstaat entscheiden. Während Havanna seine Verteidigungsvorbereitungen…",
+   "link": "https://www.dw.com/de/us-kriegsschiff-vor-kubas-küste-gesichtet/a-80297619?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-26T10:36:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "US-Kriegsschiff vor Kubas Küste gesichtet",
+     "link": "https://www.dw.com/de/us-kriegsschiff-vor-kubas-küste-gesichtet/a-80297619?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nach Ende der Waffenruhe: Russland greift erneut Kiew mit Raketen an",
+   "kurz": "Kurz nach dem Ende der Waffenruhe in der Ukraine hat Russland erneut angegriffen. In Kiew starb mindestens ein Mensch, weitere wurden verletzt. Zuvor hatte es…",
+   "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T10:18:59+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Nach Ende der Waffenruhe: Russland greift erneut Kiew mit Raketen an",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Sudan: Rival armies clash near Ethiopian border, both claim victory",
+   "kurz": "Sudan's army accused the Rapid Support Forces (RSF) paramilitaries of attacking from Ethiopian territory. Artillery fire also hit Ethiopian towns, injuring…",
+   "link": "https://www.dw.com/en/sudan-rival-armies-clash-near-ethiopian-border-both-claim-victory/a-80296295?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-26T10:10:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Sudan: Rival armies clash near Ethiopian border, both claim victory",
+     "link": "https://www.dw.com/en/sudan-rival-armies-clash-near-ethiopian-border-both-claim-victory/a-80296295?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mindestens 17 Tote durch Erdrutsche nach Starkregen in Ecuador",
+   "kurz": "In Ecuador haben starke Regenfälle zu mehreren Erdrutschen geführt. Dabei sind nach offiziellen Angaben mindestens 17 Menschen gestorben. Mehrere…",
+   "link": "https://www.tagesschau.de/ausland/amerika/ecuador-el-nino-104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T10:03:27+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Mindestens 17 Tote durch Erdrutsche nach Starkregen in Ecuador",
+     "link": "https://www.tagesschau.de/ausland/amerika/ecuador-el-nino-104.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "LGBTQ+ in der Türkei unter Druck: Bilanz des Jahres 2026",
+   "kurz": "Razzien, Verbote, Ermittlungen: 2026 hat sich der Druck auf queere Menschen in der Türkei weiter verstärkt. Mit gemischten Gefühlen blickt die Community auf…",
+   "link": "https://www.dw.com/de/lgbtq-in-der-türkei-unter-druck-bilanz-des-jahres-2026/a-80032985?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-26T10:02:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "LGBTQ+ in der Türkei unter Druck: Bilanz des Jahres 2026",
+     "link": "https://www.dw.com/de/lgbtq-in-der-türkei-unter-druck-bilanz-des-jahres-2026/a-80032985?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
@@ -740,52 +742,6 @@
      "quelle": "Tagesschau",
      "titel": "tagesschau in 100 Sekunden",
      "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1706948.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Viele Tote bei Gefechten mit Boko Haram im Tschad",
-   "kurz": "Bei einem Angriff der islamistischen Miliz Boko Haram im Tschad sind nach Militärangaben 56 Soldaten getötet worden. Bei den folgenden Gefechten nahe der…",
-   "link": "https://www.tagesschau.de/ausland/afrika/boko-haram-tschad-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T09:38:19+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Viele Tote bei Gefechten mit Boko Haram im Tschad",
-     "link": "https://www.tagesschau.de/ausland/afrika/boko-haram-tschad-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mann stirbt nach Schüssen - Täter auf der Flucht",
-   "kurz": "Ein Mann ist in der Region Hannover an Heiligabend auf offener Straße durch Schüsse getötet worden. Der Täter sei geflohen und werde gesucht, teilte die…",
-   "link": "https://www.tagesschau.de/inland/regional/niedersachsen/mann-in-laatzen-erschossen-polizei-fahndet-nach-taeter,laatzen-112.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T09:37:22+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Mann stirbt nach Schüssen - Täter auf der Flucht",
-     "link": "https://www.tagesschau.de/inland/regional/niedersachsen/mann-in-laatzen-erschossen-polizei-fahndet-nach-taeter,laatzen-112.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -862,29 +818,6 @@
    ]
   },
   {
-   "titel": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
-   "kurz": "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations.",
-   "link": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-26T08:34:20Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
-     "link": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Edle Tropfen aus Fernost: Japans Winzer wollen klimaresistente Weine produzieren",
    "kurz": "Ramen, Sushi, Matcha: Japanische Ess- und Trinkkultur ist weltweit verbreitet. Nun versuchen sich Winzer in dem ostasiatischen Land mit Wein aus besonders…",
    "link": "https://www.tagesschau.de/wirtschaft/unternehmen/japanischer-wein-export-100.html",
@@ -931,29 +864,6 @@
    ]
   },
   {
-   "titel": "Österreich: Schneefall sorgt für Lawinengefahr und abgeschnittene Orte",
-   "kurz": "Bis zu einem Meter Neuschnee, dazu eine hohe Lawinengefahr - in Österreich sind deswegen einige Orte nicht mehr mit dem Auto zu erreichen. Am Dachstein wurden…",
-   "link": "https://www.tagesschau.de/ausland/europa/oesterreich-lawinen-schnee-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T08:21:56+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Österreich: Schneefall sorgt für Lawinengefahr und abgeschnittene Orte",
-     "link": "https://www.tagesschau.de/ausland/europa/oesterreich-lawinen-schnee-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Iran: Victims without justice one year after protests",
    "kurz": "A year ago, Iranians rose up against the regime in mass protests which escalated into nationwide unrest and triggered a brutal government response.",
    "link": "https://www.dw.com/en/iran-victims-without-justice-one-year-after-protests/a-80295560?maca=en-rss-en-all-1573-xml-mrss",
@@ -971,6 +881,29 @@
      "titel": "Iran: Victims without justice one year after protests",
      "link": "https://www.dw.com/en/iran-victims-without-justice-one-year-after-protests/a-80295560?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
+   "kurz": "Bei KI-Entwicklung legen die USA und China ein hohes Tempo vor. Digitalminister Wildberger warnte aber davor, durch zu viel Regulierung die Entwicklung in…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T07:21:22+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1023,12 +956,12 @@
    ]
   },
   {
-   "titel": "How Italy Operation Red Deer is bringing a special species back from the brink of extinction | Italy",
-   "kurz": "",
-   "link": "https://www.theguardian.com/environment/2026/dec/26/italy-how-operation-red-deer-bringing-back-endemic-species-rewilding-aoe",
-   "quelle": "theguardian.com",
+   "titel": "Japan's defence minister admits failures over soldier's death",
+   "kurz": "The case of a young soldier allegedly beaten to death during a training session has shocked Japan.",
+   "link": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-26T05:10:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1036,22 +969,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "theguardian.com",
-     "titel": "How Italy Operation Red Deer is bringing a special species back from the brink of extinction | Italy",
-     "link": "https://www.theguardian.com/environment/2026/dec/26/italy-how-operation-red-deer-bringing-back-endemic-species-rewilding-aoe",
-     "eigentuemer": "gehört Guardian Media Group",
+     "quelle": "BBC World",
+     "titel": "Japan's defence minister admits failures over soldier's death",
+     "link": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "One day in burning Britain : inside the wildfire crisis that took hold this summer",
-   "kurz": "",
-   "link": "https://www.theguardian.com/world/2026/dec/26/wildfires-britain-new-normal",
-   "quelle": "theguardian.com",
+   "titel": "How one family went from auto shop owners to environmental campaigners",
+   "kurz": "Owners of a local car shop in Southeastern Virginia have become fierce advocates for rainwater harvesting — even helping to change state law.",
+   "link": "https://www.npr.org/2026/12/26/nx-s1-5860973/virginia-rainwater-capture-climate",
+   "quelle": "NPR",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-26T05:00:00-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1059,22 +992,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "theguardian.com",
-     "titel": "One day in burning Britain : inside the wildfire crisis that took hold this summer",
-     "link": "https://www.theguardian.com/world/2026/dec/26/wildfires-britain-new-normal",
-     "eigentuemer": "gehört Guardian Media Group",
+     "quelle": "NPR",
+     "titel": "How one family went from auto shop owners to environmental campaigners",
+     "link": "https://www.npr.org/2026/12/26/nx-s1-5860973/virginia-rainwater-capture-climate",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Indian - style Christmas leftovers : Maunika Gowardhan recipes for roast potato and spinach stir - fry , turkey biryani and curried garlic roast spuds | Food",
-   "kurz": "",
-   "link": "https://www.theguardian.com/food/2026/dec/26/roast-potato-stir-fry-curry-spiced-roast-potato-and-turkey-biryani-recipes-maunika-gowardhan",
-   "quelle": "theguardian.com",
+   "titel": "Ahead of 2028, Vance navigates the VP trap",
+   "kurz": "It has become clear that serving as President Trump's No. 2 has in no way cleared a 2028 path for Vance.",
+   "link": "https://www.npr.org/2026/12/26/nx-s1-6090358/ahead-of-2028-vance-navigates-the-vp-trap",
+   "quelle": "NPR",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-26T05:00:00-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1082,22 +1015,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "theguardian.com",
-     "titel": "How to turn leftover turkey into a lip - smacking curry – recipe | Food",
-     "link": "https://www.theguardian.com/food/2026/dec/26/how-to-turn-leftover-turkey-into-a-lip-smacking-curry-recipe",
-     "eigentuemer": "gehört Guardian Media Group",
+     "quelle": "NPR",
+     "titel": "Ahead of 2028, Vance navigates the VP trap",
+     "link": "https://www.npr.org/2026/12/26/nx-s1-6090358/ahead-of-2028-vance-navigates-the-vp-trap",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "The party that went wrong : quirky people and strong cocktails – a terrible mix for Christmas drinks",
-   "kurz": "",
-   "link": "https://www.theguardian.com/lifeandstyle/2026/dec/26/the-party-that-went-wrong-quirky-people-and-strong-cocktails-a-terrible-mix-for-christmas-drinks",
-   "quelle": "theguardian.com",
+   "titel": "India news: Coal mine blast in Meghalaya kills 8",
+   "kurz": "An explosion at a coal mine in Meghalaya puts the spotlight on India's illegal coal mining practices. Follow the latest.",
+   "link": "https://www.dw.com/en/india-news-coal-mine-blast-in-meghalaya-kills-8/live-80296675?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-26T04:56:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1105,22 +1038,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "theguardian.com",
-     "titel": "The party that went wrong : quirky people and strong cocktails – a terrible mix for Christmas drinks",
-     "link": "https://www.theguardian.com/lifeandstyle/2026/dec/26/the-party-that-went-wrong-quirky-people-and-strong-cocktails-a-terrible-mix-for-christmas-drinks",
-     "eigentuemer": "gehört Guardian Media Group",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "India news: Coal mine blast in Meghalaya kills 8",
+     "link": "https://www.dw.com/en/india-news-coal-mine-blast-in-meghalaya-kills-8/live-80296675?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Forget the seven - year itch : 20 years is the real danger zone for a marriage . But this advice could help | Philippa Perry",
-   "kurz": "",
-   "link": "https://www.theguardian.com/commentisfree/2026/dec/26/marriage-20-years-divorce-advice-reasons-why",
-   "quelle": "theguardian.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "Chile schließt Kupfermine wegen Umweltzerstörung",
+   "kurz": "Chile fördert ein Viertel des weltweiten Kupfers. Doch aus der Mine eines britischen Bergbaukonzerns treten seit Wochen giftige Flüssigkeiten aus. Nun wurde…",
+   "link": "https://www.tagesschau.de/ausland/amerika/chile-umweltverschmutzung-kupfermine-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T03:51:34+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1128,22 +1061,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "theguardian.com",
-     "titel": "Forget the seven - year itch : 20 years is the real danger zone for a marriage . But this advice could help | Philippa Perry",
-     "link": "https://www.theguardian.com/commentisfree/2026/dec/26/marriage-20-years-divorce-advice-reasons-why",
-     "eigentuemer": "gehört Guardian Media Group",
+     "quelle": "Tagesschau",
+     "titel": "Chile schließt Kupfermine wegen Umweltzerstörung",
+     "link": "https://www.tagesschau.de/ausland/amerika/chile-umweltverschmutzung-kupfermine-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "From Jumanji to The Traitors : your complete entertainment guide to the week ahead",
-   "kurz": "",
-   "link": "https://www.theguardian.com/culture/2026/dec/26/jumanji-making-wallace-hokusai-gromit-your-complete-entertainment-guide-to-the-week-ahead",
-   "quelle": "theguardian.com",
+   "titel": "Rescuers search for survivors after deadly Ecuador landslides",
+   "kurz": "At least 17 people have been killed in Esmeraldas province following landslides caused by torrential rain, the country's government says.",
+   "link": "https://www.bbc.co.uk/news/videos/cklyyvr00yvpo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-26T03:50:18Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1151,22 +1084,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "theguardian.com",
-     "titel": "From Jumanji to The Traitors : your complete entertainment guide to the week ahead",
-     "link": "https://www.theguardian.com/culture/2026/dec/26/jumanji-making-wallace-hokusai-gromit-your-complete-entertainment-guide-to-the-week-ahead",
-     "eigentuemer": "gehört Guardian Media Group",
+     "quelle": "BBC World",
+     "titel": "Rescuers search for survivors after deadly Ecuador landslides",
+     "link": "https://www.bbc.co.uk/news/videos/cklyyvr00yvpo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Blind date : I accidentally pulled a face when he mentioned a mutual acquaintance | Dating",
-   "kurz": "",
-   "link": "https://www.theguardian.com/lifeandstyle/2026/dec/26/blind-date-becca-ben",
-   "quelle": "theguardian.com",
+   "titel": "Cockroaches, memes and cricket: What got India talking in 2026",
+   "kurz": "Here are some of the memes, personalities and moments that defined the Indian internet this year.",
+   "link": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-26T02:46:24Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1174,22 +1107,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "theguardian.com",
-     "titel": "Blind date : I accidentally pulled a face when he mentioned a mutual acquaintance | Dating",
-     "link": "https://www.theguardian.com/lifeandstyle/2026/dec/26/blind-date-becca-ben",
-     "eigentuemer": "gehört Guardian Media Group",
+     "quelle": "BBC World",
+     "titel": "Cockroaches, memes and cricket: What got India talking in 2026",
+     "link": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Country diary : Here a local speciality – Christmas pudding in rock form | Environment",
-   "kurz": "",
-   "link": "https://www.theguardian.com/environment/2026/dec/26/country-diary-heres-a-local-speciality-christmas-pudding-in-rock-form",
-   "quelle": "theguardian.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "Bundespräsident Steinmeier ruft in seiner Weihnachtsansprache zu mehr Dankbarkeit auf",
+   "kurz": "Bundespräsident Steinmeier ruft in seiner Weihnachtsansprache zu mehr Dankbarkeit auf",
+   "link": "https://www.tagesschau.de/video/video-1706906.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-25T23:31:28+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1197,22 +1130,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "theguardian.com",
-     "titel": "Country diary : Here a local speciality – Christmas pudding in rock form | Environment",
-     "link": "https://www.theguardian.com/environment/2026/dec/26/country-diary-heres-a-local-speciality-christmas-pudding-in-rock-form",
-     "eigentuemer": "gehört Guardian Media Group",
+     "quelle": "Tagesschau",
+     "titel": "Weihnachtsansprache des Bundespräsidenten Steinmeier",
+     "link": "https://www.tagesschau.de/video/video-1706892.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Christmas Day Present Event Guide - Disney Dreamlight Valley Guide",
-   "kurz": "",
-   "link": "https://www.ign.com/wikis/disney-dreamlight-valley/Christmas_Day_Present_Event_Guide",
-   "quelle": "ign.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "tagesschau mit Gebärdensprache",
+   "kurz": "tagesschau mit Gebärdensprache",
+   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12446.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-25T21:15:19+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1220,22 +1153,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "ign.com",
-     "titel": "Christmas Day Present Event Guide - Disney Dreamlight Valley Guide",
-     "link": "https://www.ign.com/wikis/disney-dreamlight-valley/Christmas_Day_Present_Event_Guide",
-     "eigentuemer": "gehört Ziff Davis und J2 Global",
+     "quelle": "Tagesschau",
+     "titel": "tagesschau mit Gebärdensprache",
+     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12446.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Clyanto Dremuzen Scam Alert : How an Unlicensed Bonus Trap Cost Me Everything ⚠️ - Investment Defense Line Notes",
-   "kurz": "",
-   "link": "http://blog.udn.com/2c5e58fe/193313279",
-   "quelle": "blog.udn.com",
+   "titel": "Bruce Willis' wife calls for US dementia registry",
+   "kurz": "Emma Heming Willis says it would increase research into the condition that has taken her husband's ability to say his famous movie line.",
+   "link": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-25T21:01:04Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1243,22 +1176,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "blog.udn.com",
-     "titel": "Clyanto Dremuzen Scam Alert : How an Unlicensed Bonus Trap Cost Me Everything ⚠️ - Investment Defense Line Notes",
-     "link": "http://blog.udn.com/2c5e58fe/193313279",
-     "eigentuemer": "gehört United Daily News Group",
+     "quelle": "BBC World",
+     "titel": "Bruce Willis' wife calls for US dementia registry",
+     "link": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Katrina Kaif - Vicky Kaushal , Alia Bhatt - Ranbir Kapoor and more : Inside Bollywood Christmas celebrations 2026",
-   "kurz": "",
-   "link": "https://www.moneycontrol.com/entertainment/katrina-kaif-vicky-kaushal-alia-bhatt-ranbir-kapoor-and-more-inside-bollywood-s-christmas-celebrations-2026-article-14111539.html",
-   "quelle": "moneycontrol.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "Bilanz der Weihnachtsmärkte",
+   "kurz": "Bilanz der Weihnachtsmärkte",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1706888.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-25T20:24:38+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1266,22 +1199,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "moneycontrol.com",
-     "titel": "Katrina Kaif - Vicky Kaushal , Alia Bhatt - Ranbir Kapoor and more : Inside Bollywood Christmas celebrations 2026",
-     "link": "https://www.moneycontrol.com/entertainment/katrina-kaif-vicky-kaushal-alia-bhatt-ranbir-kapoor-and-more-inside-bollywood-s-christmas-celebrations-2026-article-14111539.html",
-     "eigentuemer": "gehört Network 18 und Reliance Industries",
+     "quelle": "Tagesschau",
+     "titel": "Bilanz der Weihnachtsmärkte",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1706888.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "UP elections : Akhilesh Yadav calls for Ahir PM day after Rahul Gandhi I dont care remark",
-   "kurz": "",
-   "link": "https://www.moneycontrol.com/elections/assembly-election/uttar-pradesh/up-elections-akhilesh-yadav-calls-for-ahir-pm-day-after-rahul-gandhi-s-i-don-t-care-remark-article-14111568.html",
-   "quelle": "moneycontrol.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "EU: Sorgenvoller Blick auf viele Wahlen",
+   "kurz": "In drei großen EU-Ländern wird 2027 gewählt - in Frankreich, Italien und Polen. In Brüssel stellt man sich darauf ein, dass EU-kritische Stimmen in den Wahlen…",
+   "link": "https://www.tagesschau.de/ausland/europa/eu-wahlen-2027-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-25T20:21:23+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1289,22 +1222,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "moneycontrol.com",
-     "titel": "UP elections : Akhilesh Yadav calls for Ahir PM day after Rahul Gandhi I dont care remark",
-     "link": "https://www.moneycontrol.com/elections/assembly-election/uttar-pradesh/up-elections-akhilesh-yadav-calls-for-ahir-pm-day-after-rahul-gandhi-s-i-don-t-care-remark-article-14111568.html",
-     "eigentuemer": "gehört Network 18 und Reliance Industries",
+     "quelle": "Tagesschau",
+     "titel": "EU: Sorgenvoller Blick auf viele Wahlen",
+     "link": "https://www.tagesschau.de/ausland/europa/eu-wahlen-2027-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Meet Mr Stubbs : The alligator who spent 8 years without a tail before researchers built him an artificial one",
-   "kurz": "",
-   "link": "https://www.moneycontrol.com/science/meet-mr-stubbs-the-alligator-who-spent-8-years-without-a-tail-before-researchers-built-him-an-artificial-one-article-14111554.html",
-   "quelle": "moneycontrol.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "Papst Leo XIV. hält seine Weihnachtsbotschaft und spendet den Segen \"Urbi et Orbi\"",
+   "kurz": "Papst Leo XIV. hält seine Weihnachtsbotschaft und spendet den Segen \"Urbi et Orbi\"",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1706880.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-25T20:19:08+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1312,22 +1245,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "moneycontrol.com",
-     "titel": "Meet Mr Stubbs : The alligator who spent 8 years without a tail before researchers built him an artificial one",
-     "link": "https://www.moneycontrol.com/science/meet-mr-stubbs-the-alligator-who-spent-8-years-without-a-tail-before-researchers-built-him-an-artificial-one-article-14111554.html",
-     "eigentuemer": "gehört Network 18 und Reliance Industries",
+     "quelle": "Tagesschau",
+     "titel": "Weihnachten: Papst Leo XIV. mahnt zu Menschlichkeit und Frieden",
+     "link": "https://www.tagesschau.de/ausland/europa/vatikan-papst-weihnachtspredigt-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Dhansafal Finse Share Price , Dhansafal Finse Stock Price , Dhansafal Finserve Ltd . Stock Price , Share Price , Live BSE / NSE , Dhansafal Finserve Ltd . Bids…",
-   "kurz": "",
-   "link": "https://www.moneycontrol.com/india/stockpricequote/film-production-distributionentertainment/dhansafalfinserve/SMW",
-   "quelle": "moneycontrol.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "Charles' Weihnachtsansprache: Das Verbindende nicht aus den Augen verlieren",
+   "kurz": "Bei seiner fünften Weihnachtsansprache sprach König Charles III. über KI, über Menschlichkeit - und über Entfremdung. Auffallend: In den begleitenden…",
+   "link": "https://www.tagesschau.de/ausland/europa/charles-ansprache-106.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-25T19:41:30+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1335,22 +1268,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "moneycontrol.com",
-     "titel": "Dhansafal Finse Share Price , Dhansafal Finse Stock Price , Dhansafal Finserve Ltd . Stock Price , Share Price , Live BSE / NSE , Dhansafal Finserve Ltd . Bids…",
-     "link": "https://www.moneycontrol.com/india/stockpricequote/film-production-distributionentertainment/dhansafalfinserve/SMW",
-     "eigentuemer": "gehört Network 18 und Reliance Industries",
+     "quelle": "Tagesschau",
+     "titel": "Charles' Weihnachtsansprache: Das Verbindende nicht aus den Augen verlieren",
+     "link": "https://www.tagesschau.de/ausland/europa/charles-ansprache-106.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "IT minister Ashwini Vaishnaw on growing cybersecurity threats : It time to regulate AI to ...",
-   "kurz": "",
-   "link": "https://www.moneycontrol.com/news/india/it-minister-ashwini-vaishnaw-on-growing-cybersecurity-threats-it-s-time-to-regulate-ai-to-14111543.html",
-   "quelle": "moneycontrol.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "Saudi-Arabiens Musikszene boomt: Wer profitiert wirklich?",
+   "kurz": "Saudi-Arabien fördert im Rahmen seiner Vision 2030 Indie, Pop und Hip-Hop mit Milliarden. Für viele Musiker eröffnen sich neue Möglichkeiten. Doch wie sehr…",
+   "link": "https://www.dw.com/de/saudi-arabiens-musikszene-boomt-wer-profitiert-wirklich/a-80088606?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-25T19:40:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1358,22 +1291,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "moneycontrol.com",
-     "titel": "IT minister Ashwini Vaishnaw on growing cybersecurity threats : It time to regulate AI to ...",
-     "link": "https://www.moneycontrol.com/news/india/it-minister-ashwini-vaishnaw-on-growing-cybersecurity-threats-it-s-time-to-regulate-ai-to-14111543.html",
-     "eigentuemer": "gehört Network 18 und Reliance Industries",
+     "quelle": "Deutsche Welle",
+     "titel": "Saudi-Arabiens Musikszene boomt: Wer profitiert wirklich?",
+     "link": "https://www.dw.com/de/saudi-arabiens-musikszene-boomt-wer-profitiert-wirklich/a-80088606?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Rohit Pawar calls meeting of NCP ( SP ) leaders who quit over delimitation bill",
-   "kurz": "",
-   "link": "https://www.moneycontrol.com/news/india/rohit-pawar-calls-meeting-of-ncp-sp-leaders-who-quit-over-delimitation-bill-14111575.html",
-   "quelle": "moneycontrol.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "Finnischer Grenzschutz: \"Es handelt sich um einen russischen Marschflugkörper\"",
+   "kurz": "Nach Angaben des finnischen Grenzschutzes handelt es sich bei dem abgeschossenen Flugobjekt um einen russischen Marschflugkörper. Sein Land sei militärisch…",
+   "link": "https://www.tagesschau.de/ausland/europa/finnland-marschflugkoerper-russland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-25T19:09:04+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1381,22 +1314,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "moneycontrol.com",
-     "titel": "Rohit Pawar calls meeting of NCP ( SP ) leaders who quit over delimitation bill",
-     "link": "https://www.moneycontrol.com/news/india/rohit-pawar-calls-meeting-of-ncp-sp-leaders-who-quit-over-delimitation-bill-14111575.html",
-     "eigentuemer": "gehört Network 18 und Reliance Industries",
+     "quelle": "Tagesschau",
+     "titel": "Finnischer Grenzschutz: \"Es handelt sich um einen russischen Marschflugkörper\"",
+     "link": "https://www.tagesschau.de/ausland/europa/finnland-marschflugkoerper-russland-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Caught on cam : Man dragged for 3 km by car after row over spilled tea in Bhopal",
-   "kurz": "",
-   "link": "https://www.moneycontrol.com/city/caught-on-cam-man-dragged-for-3-km-by-car-after-row-over-spilled-tea-in-bhopal-article-14111540.html",
-   "quelle": "moneycontrol.com",
+   "titel": "Nigeria: Christmas Day stampede leaves many dead",
+   "kurz": "Police are investigating whether the deadly gathering in Nigeria's Cross River State, an alleged food drive, was planned or the product of misinformation.",
+   "link": "https://www.dw.com/en/nigeria-christmas-day-stampede-leaves-many-dead/a-80296330?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-25T18:50:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1404,22 +1337,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "moneycontrol.com",
-     "titel": "Caught on cam : Man dragged for 3 km by car after row over spilled tea in Bhopal",
-     "link": "https://www.moneycontrol.com/city/caught-on-cam-man-dragged-for-3-km-by-car-after-row-over-spilled-tea-in-bhopal-article-14111540.html",
-     "eigentuemer": "gehört Network 18 und Reliance Industries",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Nigeria: Christmas Day stampede leaves many dead",
+     "link": "https://www.dw.com/en/nigeria-christmas-day-stampede-leaves-many-dead/a-80296330?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Rajasthan govt websites down : CM Office , Finance Dept portals hit amid suspected ransomware threat",
-   "kurz": "",
-   "link": "https://www.moneycontrol.com/city/rajasthan-govt-websites-down-cm-office-finance-dept-portals-hit-amid-suspected-ransomware-threat-article-14111566.html",
-   "quelle": "moneycontrol.com",
+   "titel": "Saudi pop music is thriving — but for the right reasons?",
+   "kurz": "As part of Vision 2030, Saudi Arabia's music scene has evolved hugely thanks to state funding and support. Local musicians and DJs are optimistic. But are they…",
+   "link": "https://www.dw.com/en/saudi-pop-music-is-thriving-but-for-the-right-reasons/a-80036013?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-25T18:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1427,22 +1360,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "moneycontrol.com",
-     "titel": "Rajasthan govt websites down : CM Office , Finance Dept portals hit amid suspected ransomware threat",
-     "link": "https://www.moneycontrol.com/city/rajasthan-govt-websites-down-cm-office-finance-dept-portals-hit-amid-suspected-ransomware-threat-article-14111566.html",
-     "eigentuemer": "gehört Network 18 und Reliance Industries",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Saudi pop music is thriving — but for the right reasons?",
+     "link": "https://www.dw.com/en/saudi-pop-music-is-thriving-but-for-the-right-reasons/a-80036013?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Worst Airline : Apoorva Mukhija Slams Lufthansa Over $4 , 500 Business - Class Flight Nightmare",
-   "kurz": "",
-   "link": "https://www.oneindia.com/india/worst-airline-apoorva-mukhija-slams-lufthansa-over-4500-business-class-flight-nightmare-8300449.html",
-   "quelle": "oneindia.com",
+   "titel": "Falling birth rates: Russia's controversial anti-abortion drive",
+   "kurz": "Russia's birthrate is the lowest it's been in two centuries. The state is investing millions of rubles into anti-abortion projects. Who's behind them?",
+   "link": "https://www.dw.com/en/falling-birth-rates-russia-s-controversial-anti-abortion-drive/a-80111404?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-25T18:28:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1450,22 +1383,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "oneindia.com",
-     "titel": "Worst Airline : Apoorva Mukhija Slams Lufthansa Over $4 , 500 Business - Class Flight Nightmare",
-     "link": "https://www.oneindia.com/india/worst-airline-apoorva-mukhija-slams-lufthansa-over-4500-business-class-flight-nightmare-8300449.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Falling birth rates: Russia's controversial anti-abortion drive",
+     "link": "https://www.dw.com/en/falling-birth-rates-russia-s-controversial-anti-abortion-drive/a-80111404?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Golmaal 5 Box Office Collection Prediction Hit Or Flop : Will Ajay Devgn Deliver First Hit Of 2027| Golmaal 5 Box Office Astrological Prediction",
-   "kurz": "",
-   "link": "https://www.filmibeat.com/bollywood/news/2026/golmaal-5-box-office-collection-prediction-hit-or-flop-ajay-devgn-deliver-first-hit-of-2027-akshay-542337.html",
-   "quelle": "filmibeat.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "AfD in Sachsen-Anhalt: Widerstand gegen den Rechtsruck",
+   "kurz": "Mit der AfD übernimmt eine rechtsextreme Partei erstmals die Regierung eines deutschen Bundeslandes. Wie können freie Medien, Kirchen und lokale Initiativen…",
+   "link": "https://www.dw.com/de/afd-in-sachsen-anhalt-widerstand-gegen-den-rechtsruck/a-80254653?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-25T17:53:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1473,22 +1406,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "filmibeat.com",
-     "titel": "Golmaal 5 Box Office Collection Prediction Hit Or Flop : Will Ajay Devgn Deliver First Hit Of 2027| Golmaal 5 Box Office Astrological Prediction",
-     "link": "https://www.filmibeat.com/bollywood/news/2026/golmaal-5-box-office-collection-prediction-hit-or-flop-ajay-devgn-deliver-first-hit-of-2027-akshay-542337.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Deutsche Welle",
+     "titel": "AfD in Sachsen-Anhalt: Widerstand gegen den Rechtsruck",
+     "link": "https://www.dw.com/de/afd-in-sachsen-anhalt-widerstand-gegen-den-rechtsruck/a-80254653?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "King Controversy Maa Durga Scene : Why Has Shah Rukh Khan Film Received A Legal Notice After Release| King Movie Controversy : Advocate Gives Makers 7 Days To…",
-   "kurz": "",
-   "link": "https://www.filmibeat.com/bollywood/news/2026/king-controversy-maa-durga-scene-why-has-shah-rukh-khan-film-got-legal-notice-after-release-542347.html",
-   "quelle": "filmibeat.com",
+   "titel": "Harry Potter fans and critics give their verdicts on new TV show",
+   "kurz": "After years of waiting, the first two episodes of the new Harry Potter TV show are finally here.",
+   "link": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-25T17:42:42Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1496,22 +1429,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "filmibeat.com",
-     "titel": "King Controversy Maa Durga Scene : Why Has Shah Rukh Khan Film Received A Legal Notice After Release| King Movie Controversy : Advocate Gives Makers 7 Days To…",
-     "link": "https://www.filmibeat.com/bollywood/news/2026/king-controversy-maa-durga-scene-why-has-shah-rukh-khan-film-got-legal-notice-after-release-542347.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "BBC World",
+     "titel": "Harry Potter fans and critics give their verdicts on new TV show",
+     "link": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "King 2 Days Collection | King Day 2 Collection | King Christmas Day Collection | King Total India Collection | King Highest Christmas Day Collection | King vs…",
-   "kurz": "",
-   "link": "https://www.filmibeat.com/bollywood/box-office/2026/king-box-office-day-2-srk-s-film-misses-to-touch-100cr-on-christmas-but-breaks-dangal-10-year-record-542341.html",
-   "quelle": "filmibeat.com",
+   "titel": "Faith leaders warn AI personhood would harm society",
+   "kurz": "Leaders across faiths and the political spectrum warn that giving artificial intelligence legal rights would harm society. \"Human identity and human destiny…",
+   "link": "https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence",
+   "quelle": "NPR",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-25T17:23:20-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1519,22 +1452,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "filmibeat.com",
-     "titel": "King 2 Days Collection | King Day 2 Collection | King Christmas Day Collection | King Total India Collection | King Highest Christmas Day Collection | King vs…",
-     "link": "https://www.filmibeat.com/bollywood/box-office/2026/king-box-office-day-2-srk-s-film-misses-to-touch-100cr-on-christmas-but-breaks-dangal-10-year-record-542341.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "NPR",
+     "titel": "Faith leaders warn AI personhood would harm society",
+     "link": "https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "MTV Roadies 21 Elimination : Who Got Eliminated From Roadies Rebirth ? Britney R Ranglong Evicted From MTV Roadies Season 21| MTV Roadies 21 Eliminated…",
-   "kurz": "",
-   "link": "https://www.filmibeat.com/television/news/2026/mtv-roadies-21-elimination-who-got-eliminated-roadies-rebirth-britney-r-ranglong-evicted-list-542339.html",
-   "quelle": "filmibeat.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "titel": "Kirchen rufen zu mehr Mitgefühl auf",
+   "kurz": "Mehr Zusammenhalt, weniger Ausgrenzung - dazu haben die Kirchen zu Weihnachten aufgerufen. Der Vorsitzende der Deutschen Bischofskonferenz beklagte…",
+   "link": "https://www.tagesschau.de/inland/weihnachtsbotschaften-kirchen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-25T17:02:39+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1542,22 +1475,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "filmibeat.com",
-     "titel": "MTV Roadies 21 Elimination : Who Got Eliminated From Roadies Rebirth ? Britney R Ranglong Evicted From MTV Roadies Season 21| MTV Roadies 21 Eliminated…",
-     "link": "https://www.filmibeat.com/television/news/2026/mtv-roadies-21-elimination-who-got-eliminated-roadies-rebirth-britney-r-ranglong-evicted-list-542339.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Tagesschau",
+     "titel": "Kirchen rufen zu mehr Mitgefühl auf",
+     "link": "https://www.tagesschau.de/inland/weihnachtsbotschaften-kirchen-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Are the Seahawks in the Playoffs ? Postseason Update After Win vs . Rams",
-   "kurz": "",
-   "link": "https://www.si.com/nfl/seahawks/onsi/are-the-seahawks-in-the-playoffs-postseason-update-after-win-vs-rams",
-   "quelle": "si.com",
+   "titel": "Why are tensions high between the US and Cuba right now?",
+   "kurz": "A series of economic sanctions and Trump's escalating threats of military action have pushed tensions with Cuba to a new high.",
+   "link": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
+   "zeit": "2026-12-25T14:55:53Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1565,79 +1498,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "si.com",
-     "titel": "5 Winners & 1 Loser From Seahawks Christmas Night Win Over Rams",
-     "link": "https://www.si.com/nfl/seahawks/onsi/5-winners-1-loser-from-seahawks-christmas-night-win-over-rams",
-     "eigentuemer": "gehört WarnerMedia und AT&T",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ram Super Team Falls Apart With Season on the Line in 20 - 13 Loss to Seahawks",
-   "kurz": "",
-   "link": "https://www.si.com/nfl/rams/onsi/rams-biggest-stars-disappear-seahawks-loss-playoff-hopes",
-   "quelle": "si.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "si.com",
-     "titel": "Ram Super Team Falls Apart With Season on the Line in 20 - 13 Loss to Seahawks",
-     "link": "https://www.si.com/nfl/rams/onsi/rams-biggest-stars-disappear-seahawks-loss-playoff-hopes",
-     "eigentuemer": "gehört WarnerMedia und AT&T",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sean McVay May Have Cost the Rams Their Season With One Play Call",
-   "kurz": "",
-   "link": "https://www.si.com/nfl/rams/onsi/rams-sean-mcvay-costly-fourth-down-play-call-seahawks",
-   "quelle": "si.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "si.com",
-     "titel": "Sean McVay May Have Cost the Rams Their Season With One Play Call",
-     "link": "https://www.si.com/nfl/rams/onsi/rams-sean-mcvay-costly-fourth-down-play-call-seahawks",
-     "eigentuemer": "gehört WarnerMedia und AT&T",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wall Street banks forecast gold 2027 rebound after sell - off , FT reports · Digg",
-   "kurz": "",
-   "link": "https://digg.com/world-business/p1i9qpfx",
-   "quelle": "digg.com",
-   "sprache": "en",
-   "zeit": "2026-12-26T06:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "digg.com",
-     "titel": "Wall Street banks forecast gold 2027 rebound after sell - off , FT reports · Digg",
-     "link": "https://digg.com/world-business/p1i9qpfx",
-     "eigentuemer": "gehört Betaworks",
+     "quelle": "BBC World",
+     "titel": "Why are tensions high between the US and Cuba right now?",
+     "link": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
