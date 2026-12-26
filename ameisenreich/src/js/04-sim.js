@@ -360,7 +360,7 @@ function workerAI(a){
       if (Math.hypot(f.x-a.x,f.y-a.y) < f.r+3 && f.laub > 0 && c.rev) gRaeumen(a,f);
       else if (Math.hypot(f.x-a.x,f.y-a.y) < f.r+3){
         const take = Math.min(f.amount, (c.rev ? REV.load*stF(a.sp)*kLast(a) : TYPES.worker.carry)+c.up.crop+carryAdd(c)+CA(c,'worker','carry'));
-        if (take >= 1){ f.amount -= take; a.carry = take; a.ck = f.kind; a.state = 1; a.str = 1; a.a += Math.PI; }
+        if (take >= 1){ f.amount -= take; a.carry = take; a.ck = f.kind; tuSag(a,'auf','food'); a.state = 1; a.str = 1; if (c.rev) a.tu.dreh = 1; else a.a += Math.PI; }
       }
     } else if (!follow(a,c.foodP)) wander(a,.5);
   } else {

@@ -129,4 +129,4 @@ function bissFx(x,y,an,u,s,saeure){ if (u < 0 || u > 1) return; ctx.save(); ctx.
   ctx.restore(); }
 // Welche Bewegung gerade passt. w = arbeitet mit den Kiefern
 function twAkt(a,geht,w,last){ const r = twAkt0(a,geht,w,last), v = wundStufe(a); if (v) r[0] += '#'+v+((a.wS ??= Math.random() < .5) ? 'm' : ''); return r; }
-function twAkt0(a,geht,w,last){ const t = G.t, bt = Math.max(a.bisT ?? -9,a.hitA ?? -9); if (t-bt < .6 && t >= bt) return ['biss',(t-bt)/.6]; if (w) return ['grab',performance.now()/700+(a.no || 0)*.13]; if (geht) return [last ? 'trag' : 'lauf',a.zp || 0]; return ['ruhe',performance.now()/3600+(a.no || 0)*.271]; }
+function twAkt0(a,geht,w,last){ const t = G.t, bt = Math.max(a.bisT ?? -9,a.hitA ?? -9); if (t-bt < .6 && t >= bt) return ['biss',(t-bt)/.6]; { const q = tuT(a); if (q >= 0 && q < 1) return ['grab',q*.5+(a.no || 0)*.13]; } if (w) return ['grab',performance.now()/700+(a.no || 0)*.13]; if (geht) return [last ? 'trag' : 'lauf',a.zp || 0]; return ['ruhe',performance.now()/3600+(a.no || 0)*.271]; }

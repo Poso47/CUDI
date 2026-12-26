@@ -382,6 +382,8 @@ function revAntStep(a,dt){
   if (a.bote) return zBote(a,spd,dt);
   if (vDraussen(a,spd,dt) || kDraussen(a,spd,dt)) return;
   const foe = (a.task === 'sammeln' || a.task === 'spaehen') && R.waveOn ? nearBug(a,55) : null;   // Alarm: Sammlerinnen kämpfen nicht, sie weichen aus
+  if (a.tu && a.tu.dreh && !tuHalt(a)){ a.a += Math.PI; a.tu.dreh = 0; }
+  if (!foe && a.tu && a.carry && tuHalt(a)) return;   // draußen: erst packen, dann los
   if (!foe) schlendern(a,dt);
   if (foe && foe.wave){ steerTo(a, a.x*2-foe.x, a.y*2-foe.y, .5); if (a.carry && Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); return move(a,spd*1.25*dt); }
   if (a.task === 'sammeln' || a.task === 'spaehen'){ if (a.task === 'sammeln' || (a.carry && a.state)) workerAI(a); else scoutAI(a); }
@@ -408,7 +410,7 @@ const brutZiel = c => !c.rev.zug && zTiles(c,BRUT).length > 0 && c.rev.brood.red
 function takeEgg(a){   // Ei von der Königin in die Brutstätte tragen
   const c = a.c; if (!brutZiel(c)) return false;
   const b = c.rev.brood.find(b => b.home && !b.car && (b.i === a.inn.i || (qMap(c)[a.inn.i] === 0 && qMap(c)[b.i] === 0)));
-  if (!b) return false; b.car = a; a.load = 'egg'; a.egg = b; return true;
+  if (!b) return false; b.car = a; a.load = 'egg'; a.egg = b; tuSag(a,'auf','egg'); return true;
 }
 function brutPlatz(c,b){ const n = {}; for (const o of c.rev.brood) if (o !== b){ const i = o.car ? o.wz : o.home ? -1 : o.i; n[i] = (n[i] || 0)+1; } const l = zTiles(c,BRUT), v = i => (n[i] || 0)*100-i/NW; return l.reduce((x,y) => v(y) < v(x) ? y : x); }
 function carryEgg(a,k){
@@ -418,7 +420,7 @@ function carryEgg(a,k){
   if (b.wz === undefined || !l.includes(b.wz)) b.wz = brutPlatz(c,b);   // jedes Ei bekommt seine eigene Wiege
   const r = go(a, zuFeld(c,b.wz), k); b.i = a.inn.i;
   if (r === null) return dropBrood(c,a);
-  if (r){ b.home = b.flu = false; b.i = b.wz; b.wz = undefined; b.car = null; a.load = a.egg = null; }
+  if (r){ b.home = b.flu = false; b.i = b.wz; b.wz = undefined; b.car = null; a.load = a.egg = null; tuSag(a,'ab',''); }
 }
 // ---------- Trägerinnen: holen Futter und Chitin aus dem Vorrat und bringen es dorthin, wo es gebraucht wird ----------
 const vorrat = c => { const l = zTiles(c,LAGER); return l.length ? l : queenTiles(c); };
@@ -450,15 +452,15 @@ function neuJob(a){
 function tragen(a,k,dt){
   const c = a.c, R = c.rev, N = c.nest, J = a.job, weg = () => { dropBrood(c,a); };
   if (J.k === 'beute'){
-    if (!J.p){ const r = go(a,zuFeld(c,J.d.i),k); if (r === null) return weg(); if (r){ J.p = 1; J.amt = J.d.f; J.ch = J.d.ch; a.load = J.ch >= 1 ? 'chit' : 'food'; R.drop.splice(R.drop.indexOf(J.d),1); J.d = null; } return; }
-    const r = go(a,zuVorrat(c),k); if (r === null) return weg(); if (r){ rein(c,J.amt,0,'carcass'); c.mat.chit += J.ch; a.load = null; a.job = null; } return;
+    if (!J.p){ const r = go(a,zuFeld(c,J.d.i),k); if (r === null) return weg(); if (r){ J.p = 1; J.amt = J.d.f; J.ch = J.d.ch; a.load = J.ch >= 1 ? 'chit' : 'food'; R.drop.splice(R.drop.indexOf(J.d),1); J.d = null; tuSag(a,'auf',a.load); } return; }
+    const r = go(a,zuVorrat(c),k); if (r === null) return weg(); if (r){ rein(c,J.amt,0,'carcass'); c.mat.chit += J.ch; tuSag(a,'ab',a.load); a.load = null; a.job = null; } return;
   }
   if (!J.p){   // im Vorrat aufnehmen
     const r = go(a,zuVorrat(c),k); if (r === null) return weg(); if (!r) return;
-    if (J.res === 'food'){ if (c.food < J.n) { a.job = null; return; } nimm(c,J.n); J.amt = J.n; } a.load = J.res; J.p = 1; return;
+    if (J.res === 'food'){ if (c.food < J.n) { a.job = null; return; } nimm(c,J.n); J.amt = J.n; } a.load = J.res; J.p = 1; tuSag(a,'auf',J.res); return;
   }
   if (J.k === 'larve'){ const l = zTiles(c,BRUT); if (!l.length) return weg(); const r = go(a,flow(c,'brut',l,c.rev.mv),k); if (r === null) return weg(); if (r){ zLarveSatt(J.l,J.amt); a.load = null; a.job = null; } return; }
-  if (J.k === 'fuettern'){ const r = go(a,qMap(c),k); if (r === null) return weg(); if (r){ rein(c,J.amt,1); R.fed = G.t; a.load = null; a.job = null; } return; }
+  if (J.k === 'fuettern'){ const r = go(a,qMap(c),k); if (r === null) return weg(); if (r){ rein(c,J.amt,1); R.fed = G.t; a.load = null; a.job = null; tuSag(a,'ab','food'); } return; }
   if (J.k === 'auf'){
     const u = R.ups[J.sp], l = isR(J.sp) ? rvTiles(c,J.sp) : []; if (!u){ a.job = null; a.load = null; return; }
     const r = go(a, l.length ? flow(c,'rv'+J.sp,l,R.mv) : qMap(c), k); if (r === null) return weg();
@@ -488,7 +490,7 @@ function dug(c,i){
 function revInside(a,k,dt){
   const c = a.c, R = c.rev, N = c.nest, F = NATUR[a.sp];
   if (N.t[a.inn.i] !== 0 || N.t[a.inn.j] !== 0) a.inn = {i:ENT0(), j:ENT0(), t:1};
-  if (a.zug && zugSchritt(a,k)) return;
+  if (a.zug && zugSchritt(a,k)) return; if ((tuHalt(a) || a.geb !== undefined && schlT(a) >= 0 && schlT(a) < .75) && !R.inv.length) return;   // 06h-gesten.js
   const fighter = a.task === 'kampf' || a.task === 'wache' || a.wut > G.t;
   if (vDrinnen(a,k,dt)) return;
   if (!(a.tot > G.t) && kDrinnen(a,k,dt)) return;
@@ -500,10 +502,10 @@ function revInside(a,k,dt){
   } else if (R.inv.length && a.cd <= 0 && F.dmg >= 1){ const e = invNear(c,a.inn.i,0); if (e){ a.cd = 1; invHit(c,a,e,F.dmg*.5); } }   // Notwehr auf demselben Feld
   if (a.load === 'egg') return carryEgg(a,k);
   if (a.job) return tragen(a,k,dt);
-  if (a.load === 'soil'){ if (go(a, entMap(c), k)){ a.load = null; N.hug = (N.hug || 0)+1; } return; }
+  if (a.load === 'soil'){ if (go(a, entMap(c), k)){ a.load = null; tuSag(a,'raus','soil'); N.hug = (N.hug || 0)+1; } return; }
   if (a.task === 'sammeln' || a.task === 'spaehen'){
     if (a.carry){ if (a.zq === undefined) a.zq = R.qf < BAU.qf || !zTiles(c,LAGER).length; const r = go(a, a.zq ? qMap(c) : zuVorrat(c), k); if (r){   // Futter zuerst an die Königin, was übrig ist ins Lager
-        const amt = a.carry*(a.ck === 'leaf' && F.fx.leaf ? F.fx.leaf : 1)*(a.ck === 'leaf' || a.ck === 'berry' || a.ck === 'fruit' ? 1+qE(c,'r','m') : 1); if (a.ck === 'aphid') R.honig = (R.honig || 0)+amt; rein(c,amt,a.zq,a.ck); vErnte(a,amt); if (a.zq) R.fed = G.t; a.zq = undefined; c.st.gathered += amt; a.carry = 0; a.ck = null; } return; }
+        const amt = a.carry*(a.ck === 'leaf' && F.fx.leaf ? F.fx.leaf : 1)*(a.ck === 'leaf' || a.ck === 'berry' || a.ck === 'fruit' ? 1+qE(c,'r','m') : 1); if (a.ck === 'aphid') R.honig = (R.honig || 0)+amt; rein(c,amt,a.zq,a.ck); vErnte(a,amt); if (a.zq) R.fed = G.t; a.zq = undefined; c.st.gathered += amt; tuSag(a,'ab','food'); a.carry = 0; a.ck = null; } return; }
     if (heatOn() && !wetterFest(F) && (a.inn.i !== ENT0() || a.inn.t < 1)) return amble(a,[],k,c);
     if (go(a, flow(c,'ent',[ENT0()]), k) && (!heatOn() || wetterFest(F))) leave(a); return;
   }
@@ -536,7 +538,7 @@ function posten(c,a){   // drei Tiere je Art stehen Posten, die anderen warten i
   return (c.po.m[a.sp] || []).includes(a);
 }
 function heim(c,a){   // Wartet eine Ameise: Kämpferinnen im Revier, Honigtöpfe im Lager, alle anderen bei der Königin
-  if (isR(a.sp)) return [a.sp, rvTiles(c,a.sp)]; if (a.task === 'speichern' && zTiles(c,LAGER).length) return ['lager', zTiles(c,LAGER)];
+  if (isR(a.sp)) return [a.sp, rvTiles(c,a.sp)]; if (a.task === 'pflegen' && amme(c,a)) return ['ammen', zTiles(c,BRUT)]; if (a.task === 'speichern' && zTiles(c,LAGER).length) return ['lager', zTiles(c,LAGER)];
   const k = c.nest.ver+'|'+c.rev.mv+'|'+c.chambers[0].gx+'.'+c.chambers[0].gy; if (!c.hof || c.hof.k !== k){ const m = qMap(c), l = []; for (let i=0;i<m.length;i++) if (m[i] > 0 && m[i] <= 3 && !c.nest.rv[i] && i !== ENT0()) l.push(i); if (l.length < 4) l.push(...queenTiles(c)); const N = c.nest.t, weit = l.filter(i => N[i-1] === 0 || N[i+1] === 0); c.hof = {k, l:weit.length > 3 ? weit : l};   // nicht im Schacht stehen und den Weg versperren
   } return ['hof', c.hof.l];
 }
@@ -605,12 +607,12 @@ function revColony(c,dt){
   else if ((R.notT = (R.notT || 0)+dt) > 25){ R.notT = 0; revAnt(c, R.deck.find(gath), queenTiles(c)[2]); c.st.born++; toast('Die Königin hat aus eigener Kraft eine Sammlerin aufgezogen.','good'); }
   if (R.q.length && R.eggT <= 0 && !R.solo){ let i = R.q.findIndex(sp => rvReady(c,sp) && c.mat.chit >= zChit(sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp)); if (i >= 0 && (isZ(R.q[i]) ? c.food < broodCost(R.q[i])+5 : R.qf < broodCost(R.q[i])*.5+(bauJobs(c).length ? BAU.futter+4 : 0) || R.brood.length >= brutCap(c))) i = -1;   // der Reihe nach, teure Arten werden nicht übergangen
     if (i >= 0 && isZ(R.q[i])) zEinzug(c,R.q.splice(i,1)[0]); else if (i >= 0){ const sp = R.q.splice(i,1)[0], l = zTiles(c,BRUT), own = NATUR[sp].fx.selbst && brutZiel(c); c.food -= broodCost(sp)*.5; R.qf -= broodCost(sp)*.5; R.eggT = REV.eggT; R.laid = g.t;
-      R.brood.push({sp, t:0, home:!own, i:own ? brutPlatz(c) : queenTiles(c)[(rnd()*4)|0], car:null}); if (rnd() < .3) sfx('click',.08); } }
+      R.brood.push({sp, t:0, home:!own, i:own ? brutPlatz(c) : queenTiles(c)[(rnd()*4)|0], car:null, gel:own ? undefined : g.t}); if (rnd() < .3) sfx('click',.08); } }
   const care = 1+Math.min(1, .1*c.ants.reduce((s,a) => s+(a.task === 'pflegen' ? (NATUR[a.sp].fx.care || 1)*stF(a.sp) : 0), 0))+duMehr(c,'b');
   for (const b of R.brood){ const N = NATUR[b.sp], T = (6+N.cost*.35)*(N.fx.hatch || 1)*TUNE.hatch;
     const larva = b.t >= .3 && b.t < .7, v = (R.gb && R.gb.fz > (b.home ? qDeep(c)+1 : (b.i/NW)|0) ? 0 : 1)*dt/T*care*(b.home ? .75 : 1)*(g.S.winter && !kk(c).klima ? qDeep(c) >= 9 ? .8 : .4 : 1);
     if (larva){ const eat = broodCost(b.sp)*.5*v/.4; if (c.food < eat){ if (!vTopf(c,b,eat)){ b.hungry = true; continue; } } else nimm(c,eat); } b.hungry = false;   // nur Larven fressen
-    b.t += v*(1+(b.home || qNah(c,b.i) ? qKr(c,'fertile') : 0)+qE(c,'r','b')*(g.S.winter ? 2 : 1)); if (b.t >= 1 && !b.car){ b.out = true; revAnt(c,b.sp,b.i).neu = g.t; c.st.born++; } }
+    b.t += v*(1+(b.home || qNah(c,b.i) ? qKr(c,'fertile') : 0)+qE(c,'r','b')*(g.S.winter ? 2 : 1)); if (b.t >= 1 && !b.car){ b.out = true; { const a = revAnt(c,b.sp,b.i); a.neu = a.geb = g.t; } c.st.born++; } }
   R.brood = R.brood.filter(b => !b.out);
   // Angriffe
   for (const u of R.inv) if (u.hp > 0) invStep(c,u,dt);

@@ -21,6 +21,8 @@ zahm1 zahm-test.mjs $B z0,z1
 zahm2 zahm-test.mjs $B z2,z3,l
 duft duft-test.mjs $B
 kraft kraft-test.mjs
+umzug umzug-test.mjs
+gesten gesten-test.mjs
 debug debug-test.mjs 50
 testmenue1 testmenue-test.mjs - level
 testmenue3 testmenue-test.mjs - gross

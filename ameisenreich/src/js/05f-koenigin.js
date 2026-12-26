@@ -158,7 +158,7 @@ const mal=(x,f,q,stufe,erb,km)=>{x.save();x.scale(f,f);x.translate(268,246);x.li
 // gemerkte Bilder, die zuletzt gebrauchten bis KMAX Bildpunkte. Die ältesten geben ihren Speicher sofort frei
 let KN_=0;const KMAX=navigator.deviceMemory&&navigator.deviceMemory<=3?6e6:11e6;
 const koen=(q,stufe=5,b=620,erb='',ph=-1)=>{const id=q+stufe+'_'+b+erb+(ph<0?'':'#'+ph);if(K[id]){const c=K[id];delete K[id];return K[id]=c;}const c=document.createElement('canvas');c.width=b;c.height=Math.round(b*430/620);mal(c.getContext('2d'),b/620,q,stufe,erb,ph<0?null:KTAKT(ph/16*6.2832));KN_+=c.width*c.height;for(const k of Object.keys(K)){if(KN_<=KMAX)break;const o=K[k];KN_-=o.width*o.height;delete K[k];o.width=o.height=0;}return K[id]=c;};
-koen.max=KMAX;koen.frei=(x,b,q,stufe,erb,t,g)=>{const m=KFREI(t);if(g!=null){m.g=g;m.h=Math.sin(g*12.566)*4;m.s=0;m.k*=.6;}mal(x,b/620,q,stufe,erb||'',m);};   // g = Schritt beim Laufen
+koen.max=KMAX;koen.frei=(x,b,q,stufe,erb,t,g,T)=>{const m=KFREI(t);if(T)koenMehr(m,T);if(g!=null){m.g=g;m.h=Math.sin(g*12.566)*4;m.s=0;m.k*=.6;}mal(x,b/620,q,stufe,erb||'',m);};   // g = Schritt beim Laufen
 koen.W={OL,mix,lt,dk,PP,gl,chitin,bein,beine0,flug,auge,ERB,stufe:()=>KS};return koen;
 })();
 // Laufende Bewegung der Königin im Nest: auf flotten Geräten jedes Mal frisch gemalt, sonst aus 16 gemerkten Bildern. Wird sie angegriffen, bewegt sie sich doppelt so schnell
@@ -167,5 +167,5 @@ function koenPhase(c,tt){ const id = c.qKey+qSt(c)+(c.qe || ''); if (KPH.id !== 
 function koenLauf(c,tt,g){ const cv = KPH.l || (KPH.l = mkCv(620,430)[0]); if (Math.abs(tt-(KPH.lz ?? -9)) > (LEB.arm ? .07 : .03)){ KPH.lz = tt; const x = cv.getContext('2d'); x.clearRect(0,0,620,430); koenBild.frei(x,620,c.qKey,qSt(c),c.qe,tt*1.4,g); } return cv; }   // im Umzug: echte Schritte
 function koenJetzt(c,tt){   // eigene Leinwand, damit sie nicht von Bild zu Bild springt
   const ph = koenPhase(c,tt), st = qSt(c), f = i => koenBild(c.qKey,st,620,c.qe,i), cv = KPH.c || (KPH.c = mkCv(620,430)[0]), x = cv.getContext('2d');
-  if (!LEB.arm){ if (Math.abs(tt-KPH.z) > .03){ KPH.z = tt; x.clearRect(0,0,620,430); koenBild.frei(x,620,c.qKey,st,c.qe,ph/3.6); } return cv; }
+  if (!LEB.arm){ if (Math.abs(tt-KPH.z) > .03){ KPH.z = tt; x.clearRect(0,0,620,430); koenBild.frei(x,620,c.qKey,st,c.qe,ph/3.6,null,koenTut(c)); } return cv; }
   if (KPH.n < 16) return f(0); x.clearRect(0,0,620,430); lebWeich(x,ph/16,16,i => x.drawImage(f(i),0,0)); return cv; }
