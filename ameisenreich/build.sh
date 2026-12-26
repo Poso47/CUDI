@@ -49,5 +49,6 @@ VER=$(date -u +%Y%m%d.%H%M)
   cat game.html; printf '</html>\n'; } > game.tmp && mv game.tmp game.html
 rm -rf www && mkdir -p www/assets
 cp index.html manifest.webmanifest sw.js www/
+if [ -d assets/video ]; then cp -r assets/video www/assets/; fi
 cp assets/icon-180.png assets/icon-192.png assets/icon-512.png www/assets/
 echo "Gebaut: game.html, index.html, www/ ($VER)"

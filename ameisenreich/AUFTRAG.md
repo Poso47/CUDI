@@ -348,7 +348,7 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Geist erklärt bis Level 50 jede Neuheit einmal (Fassung 34, `tools/neues-test.mjs`)
 - [x] Baustelle: Futter einmassieren, Nummer 1 gewählt, zweiter Durchgang und Einbau
 - [ ] Film in 3D: Probe Zweikampf gezeigt (`vorlagen/start/Zweikampf_Probe.mp4`), Aussehen ✔, Schlag muss treffen, mehr Wucht und Effekte, danach lückenlos jede Szene von Film 1 und Film 2
-- [ ] Teamwahl als angehaltener Film: drei Skizzen, Auswahl offen
+- [x] Teamwahl als angehaltener Film: Nr. 1 „Die Zeit steht“ gebaut (`07i-teamwahl.js`), Zeile antippen erklärt sie, Bienen und Spinnen nur ansehen
 - [ ] Film 2: das Dreieck (dritte Königin mischt sich ein, die gewählte flüchtet), für alle drei Völker
 - [x] Klingen treffen jetzt Knie und Fühler wirklich (gemessen 0,06 und 0,01), Glied fällt erst bei Berührung, Einschlag, Funken, Trefferpause
 - [ ] Kampf neu: Karmina verliert mehrere Gliedmaßen und fällt gerade um, Lavinia greift ein, Karmina flüchtet. Dabei die Kamera weiter weg: zweiter Treffer lag über dem Bildrand, der Einschlagstern verdeckt die Klinge
@@ -359,7 +359,9 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Film 2 unter der Erde in 3D (`tools/natur3d/filmhoehle.py`): Zusammenbruch, letzte Kraft, Tod, Larve frisst, Kokon, junge Königin; Endfassung mit 60 Bildern fehlt noch
 - [ ] Film 2: Flucht mit letztem Bissen und Eingraben in 3D (zwischen `filmrettung.py` und `filmhoehle.py`)
 - [ ] Film 1 in 3D: Weltenbaum, Bund, Herz zerbricht, Kälte und Hunger, Anklagen, Aufmarsch, Schlacht
-- [ ] Teamwahl-Bilder aus `filmkreis.py teile=1` neu rechnen (neuer Schauplatz)
+- [x] Teamwahl-Bilder aus `filmkreis.py teile=1` neu gerechnet (`assets/film/f_tw_*.webp`)
+- [x] 3D-Film im Spiel: `assets/video/film1.mp4` und `film2.mp4` werden abgespielt, sobald sie da sind, mit Texten, Musik und Schlaggeräuschen auf den gemessenen Treffern (`07j-film.js`: `VS`, `VTEXT`, `VHALL`, `VSPR`). Ohne Datei läuft der gezeichnete Film. Test: `tools/video-test.mjs`
+- [ ] Videos fertig rechnen und als Dateien neben das Spiel legen, erst Vorschau, dann Endfassung mit 60 Bildern
 - [x] Fassung 35 (26.12.): Baustellen mit Futterklumpen, 33 von 33 Tests grün (Hof einzeln wiederholt), Spiel aktualisiert, Version `1798249601-c0ac`
 
 ## 26.12.: Testmenü (Fassung 36)

@@ -69,7 +69,7 @@ const tmGeh = (p,f) => () => { goPage('home',true); goPage(p); if (f) f(); };
 const tmZucht = t => () => { goPage('zucht'); $('zuTabs').querySelectorAll('button')[t].click(); };
 const tmShop = (t,e = null) => () => { shopTab = t; euroSel = e; goPage('shop'); renderShop(); };
 function tmFilmZu(){ if (FILM.an()) FILM.ende(); }
-function tmFilm(ab,sek){ tmSichern(); tmZu(); tmFilmZu(); if (G && !G.demo) showMenu(); FILM.start({ab, fertig:() => showMenu()}); FILM.laden().then(() => setTimeout(() => { if (FILM.an()) FILM.zeit(sek || 0); },60)); }
+function tmFilm(ab,sek,i){ tmSichern(); tmZu(); tmFilmZu(); if (G && !G.demo) showMenu(); FILM.start({ab, fertig:() => showMenu()}); FILM.laden().then(() => setTimeout(() => { if (FILM.an()) FILM.zeit(sek || 0,i); },60)); }
 const tmSzene = (teil,i) => FILM.TEILE[teil].slice(0,i).reduce((s,z) => s+z[0],0)+.02;
 const TFILM = {teil1:['Der Weltenbaum','Der Bund','Das Herz bricht','Kälte und Hunger','Die Anklagen','Der Aufmarsch','Die Schlacht','Königin gegen Königin','Der Baum fällt'], teil2:['Keinen Schritt zurück','Durch die Reihen','Verletzt','Ihr Volk fällt','Der letzte Bissen','Eingraben','Allein unter der Erde','Das letzte Kind','Karmina stirbt','Die Larve frisst','Der Kokon','Der Anfang']};
 const tmRaum = k => tmSeite(AUFAB[k],() => { cards.won = Math.max(cards.won,AUFAB[k]); cards.auf = Object.keys(AUFAB).filter(r => r !== k && aufAb(r,cards.won)); saveCards(); showMenu(); });
@@ -100,7 +100,7 @@ const TMENUE = {
   ]],
   film:['Film', () => [
     ['Ganz von vorn, wie ein neuer Spieler',[['Film, Teamwahl, Anleitung',() => { tmStand(0); settings.film = 0; settings.duelName = ''; settings.gs = undefined; settings.tippZu = false; settings.story = 0; saveSettings(); tmZu(); tmFilmZu(); showMenu(); FILM.start({erst:1, fertig:() => { beginStory(0); $('menu').hidden = true; tmKnopf(); }}); }],['Name und Anleitung',() => { tmStand(0); settings.duelName = ''; settings.tippZu = false; saveSettings(); tmZu(); beginStory(0); $('menu').hidden = true; geistStart(); tmKnopf(); }],['Führung in der Lobby',() => { tmStand(1); tmZu(); $('end').hidden = true; showMenu(); fuehrSetz(1); }]]],
-    ['Teil 1',TFILM.teil1.map((n,i) => [n,() => tmFilm('teil1',tmSzene('teil1',i))])], ['Teamwahl',[['Teamwahl',() => tmFilm('wahl')]]], ['Flucht',TFILM.teil2.map((n,i) => [n,() => tmFilm('teil2',tmSzene('teil2',i))])],
+    ['Teil 1',TFILM.teil1.map((n,i) => [n,() => tmFilm('teil1',tmSzene('teil1',i),i)])], ['Teamwahl',[['Teamwahl',() => tmFilm('wahl')]]], ['Flucht',TFILM.teil2.map((n,i) => [n,() => tmFilm('teil2',tmSzene('teil2',i),i)])],
   ]],
   stand:['Spielstand', () => [
     ['So weit bin ich im Spiel',[['Ganz neu',0],['Level 7',6],['Level 13',12],['Level 21',20],['Level 26',25],['Level 37',36],['Level 50',49],['Alles geschafft',50]].map(([n,k]) => [n,() => { tmStand(k); tmZu(); $('end').hidden = true; showMenu(); }])],

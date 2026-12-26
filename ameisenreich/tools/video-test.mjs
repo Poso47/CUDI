@@ -1,0 +1,53 @@
+// 3D-Film im Spiel: spielt das Video, laufen Texte und Musik mit, kommt die Teamwahl im Standbild, geht es danach weiter? Und: ohne Video läuft der gezeichnete Film.
+// node tools/video-test.mjs <Ordner mit film1.webm film2.webm (dem Testbrowser fehlt MP4)> <Bilderordner>
+import {createRequire} from 'module';
+import path from 'path';
+import url from 'url';
+import fs from 'fs';
+import http from 'http';
+const pw = createRequire(import.meta.url)('playwright'), [,,V,out] = process.argv, WZ = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)),'..'); let fehl = 0;
+const ok = (c,m) => { console.log((c ? 'OK   ' : 'FEHL ')+m); if (!c) fehl++; };
+let gibt = true;
+const srv = http.createServer((q,r) => {
+  const u = q.url.split(/[?#]/)[0], m = u.match(/(film\d)\.mp4/), f = m ? path.join(V,m[1]+'.webm') : path.join(WZ,u === '/' ? 'index.html' : u);
+  if ((m && !gibt) || !fs.existsSync(f)){ r.writeHead(404); r.end(); return; }
+  const n = fs.statSync(f).size, b = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ''), t = m ? 'video/webm' : f.endsWith('.html') ? 'text/html' : 'application/octet-stream';
+  if (b){ const a = +b[1], e = b[2] ? +b[2] : n-1; r.writeHead(206,{'Content-Type':t,'Content-Range':'bytes '+a+'-'+e+'/'+n,'Content-Length':e-a+1,'Accept-Ranges':'bytes'}); fs.createReadStream(f,{start:a,end:e}).pipe(r); }
+  else { r.writeHead(200,{'Content-Type':t,'Content-Length':n,'Accept-Ranges':'bytes'}); fs.createReadStream(f).pipe(r); }
+});
+await new Promise(k => srv.listen(0,k));
+const B = 'http://localhost:'+srv.address().port+'/index.html?film', b = await pw.chromium.launch();
+const neu = async (w,h) => (await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,serviceWorkers:'block'})).newPage();
+const bereit = p => p.waitForFunction(() => FILM.an() && FILM.an().da,null,{timeout:40000});
+for (const [w,h] of [[844,390],[568,320]]){
+  gibt = true; const p = await neu(w,h), n = w+'×'+h+' ', F = []; p.on('pageerror',e => F.push(e.message));
+  const bild = async s => { if (out) await p.screenshot({path:path.join(out,'video_'+w+'_'+s+'.png')}); };
+  await p.goto(B); await bereit(p); await p.waitForTimeout(3000); await p.tap('#filmTitel'); await p.waitForTimeout(1500);
+  ok(await p.evaluate(() => !!FILM.video() && FILM.an().t > .3),n+'Teil 1 läuft als Video');
+  await p.evaluate(() => FILM.zeit(33.6)); await p.waitForTimeout(1500);
+  ok(await p.evaluate(() => FILM.an().t > 33 && FILM.an().t < 40),n+'Sprung im Video'); await bild('1_text');
+  ok(await p.evaluate(() => { const m = FILM.musik(); return !m || Math.abs(m.bei-FILM.an().t) < .6; }),n+'Musik passt zum Bild');
+  await p.tap('#filmSkip'); await p.waitForTimeout(2500);
+  ok(await p.evaluate(() => FILM.an().z === 'wahl' && FILM.an().tw && !FILM.video()),n+'Teamwahl im Standbild'); await bild('2_wahl');
+  const K = await p.$$('#filmWahl button');
+  for (const i of [1,2]){
+    await K[i].tap(); await p.waitForTimeout(1500);
+    ok(await p.evaluate(() => $('filmNimm').hidden && !$('filmZur').hidden),n+'gesperrtes Volk lässt sich nur ansehen'); await bild('3_'+i);
+    await p.tap('#filmZur'); await p.waitForTimeout(600);
+  }
+  await K[0].tap(); await p.waitForTimeout(1500); await bild('4_ameise');
+  const z = await p.evaluate(() => { const r = $('filmC').getBoundingClientRect(); return [r.left+r.width*.62,r.top+r.height*.5]; });
+  await p.touchscreen.tap(z[0],z[1]); await p.waitForTimeout(900);
+  ok(await p.evaluate(() => FILM.an().tipp === 2),n+'Zeile antippen erklärt sie'); await bild('5_erklaert');
+  await p.tap('#filmNimm'); await p.waitForTimeout(1800);
+  ok(await p.evaluate(() => FILM.an().z === 'teil2' && !!FILM.video() && FILM.an().t > .3),n+'Teil 2 läuft als Video');
+  await p.evaluate(() => FILM.zeit(FILM.video().duration-.6)); await p.waitForFunction(() => !FILM.an(),null,{timeout:15000}).catch(() => {});
+  ok(await p.evaluate(() => !FILM.an() && G && G.opts.level === 0),n+'danach startet Level 1');
+  if (w === 568){
+    gibt = false; const q = await neu(w,h); q.on('pageerror',e => F.push(e.message));
+    await q.goto(B); await bereit(q); await q.tap('#filmTitel'); await q.waitForTimeout(1500);
+    ok(await q.evaluate(() => !FILM.video() && FILM.an().z === 'teil1' && FILM.an().t > .3),n+'ohne Video läuft der gezeichnete Film');
+  }
+  ok(!F.length,n+'keine JS-Fehler '+F.join(' | '));
+}
+await b.close(); srv.close(); process.exit(fehl ? 1 : 0);

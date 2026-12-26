@@ -836,3 +836,6 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 #testm .tmi{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#3d2716;padding:4px 12px 24px}
 #testm h3{margin:12px 0 6px;font:900 15px Grandstander,sans-serif;color:#ffc83a} #testm .tmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:7px} #testm .tmg b{color:#ffc83a}
 #testm .tmw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px} #testm .tmw span{width:52px;font-size:14px}
+/* Teamwahl im angehaltenen Film: der Knopf ist ins Bild geschnitzt, darüber liegt nur die Tippfläche */
+#app~#film.tw #filmNimm,#film.tw #filmNimm{left:54.6%;top:87.6%;bottom:auto;width:18.5%;height:11%;min-height:44px;padding:0;background:none;border:0;box-shadow:none;color:transparent;text-shadow:none}
+#film.tw #filmZur{left:2%;top:auto;bottom:3%}
