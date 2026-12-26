@@ -612,9 +612,10 @@ function revColony(c,dt){
   if (R.solo) alleinSchritt(c);
   if (R.zug){ zugTakt(c,dt); R.eggT = Math.max(R.eggT,.4); }   // unterwegs legt sie keine Eier
   R.eggT -= dt;
-  // Notbrut: ohne Sammlerin zieht die Königin aus eigenen Reserven eine auf, damit kein Spiel stecken bleibt
+  // Notbrut: ohne Sammlerin, oder bei leerem Lager mit weniger als vier, zieht die Königin aus eigenen Reserven eine auf. Sonst verhungert das Volk langsam und das Spiel bleibt stecken
   const gath = sp => !isZ(sp) && NATUR[sp].auf.includes('sammeln');
-  if (R.solo || c.ants.some(a => gath(a.sp)) || R.brood.some(b => gath(b.sp) && !b.hungry)) R.notT = 0;
+  const nG = c.ants.reduce((s,a) => s+(gath(a.sp) ? 1 : 0),0)+R.brood.reduce((s,b) => s+(gath(b.sp) && !b.hungry ? 1 : 0),0);
+  if (R.solo || nG >= 4 || nG && c.food >= 6) R.notT = 0;
   else if ((R.notT = (R.notT || 0)+dt) > 25){ R.notT = 0; revAnt(c, R.deck.find(gath), queenTiles(c)[2]); c.st.born++; toast('Die Königin hat aus eigener Kraft eine Sammlerin aufgezogen.','good'); }
   if (R.q.length && R.eggT <= 0 && !R.solo){ let i = R.q.findIndex(sp => rvReady(c,sp) && c.mat.chit >= zChit(sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp)); if (i >= 0 && (isZ(R.q[i]) ? c.food < broodCost(R.q[i])+5 : R.qf < broodCost(R.q[i])*.5+(bauJobs(c).length ? BAU.futter+4 : 0) || R.brood.length >= brutCap(c))) i = -1;   // der Reihe nach, teure Arten werden nicht übergangen
     if (i >= 0 && isZ(R.q[i])) zEinzug(c,R.q.splice(i,1)[0]); else if (i >= 0){ const sp = R.q.splice(i,1)[0], l = zTiles(c,BRUT), own = NATUR[sp].fx.selbst && brutZiel(c); c.food -= broodCost(sp)*.5; R.qf -= broodCost(sp)*.5; R.eggT = REV.eggT; R.laid = g.t;
