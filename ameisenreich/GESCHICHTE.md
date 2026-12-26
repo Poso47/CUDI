@@ -21,7 +21,7 @@
 - **Teamwahl (10 Sekunden Vorschau):** im stillstehenden Augenblick, „Wen führst du?“.
 - **Film 2 der Ameisen ✔ (79 Sekunden, Bildfolge `vorlagen/start/film_ende.jpg`):** Blick in ihr Gesicht, Sturmlauf, Zweikampf mit Nyxara in Zeitlupe (Beine, Fühler und Krone fallen ab), ihr Volk fällt, Flucht mit letztem Bissen, Eingraben, Zusammenbruch, die letzte Kraft, Stille, die Larve frisst, Kokon, die junge Königin. Sie trägt den Namen ihrer Mutter ○, darum heißt sie in der Geschichte weiter Karmina.
 - **Film 2 der anderen Völker (noch zu bauen, in derselben Art) ○:** Lavinia fliegt durch die brennende Krone, Nyxara schwingt am Faden über die Flammen. Das letzte Bild geht in die erste Aufgabe über.
-- **Königinnen:** Karmina ○, Lavinia ✔, Nyxara ○. Charakter: `CHARAKTER.md`. Echter, wuchtiger Insektenkörper in Rüstung, ruhiger stolzer Blick. Quelle `tools/geschichte/mitte.js`, von vorn und von der Seite.
+- **Königinnen:** Karmina ✔, Lavinia ✔, Nyxara ✔. Charakter: `CHARAKTER.md`. Echter, wuchtiger Insektenkörper in Rüstung, ruhiger stolzer Blick. Quelle `tools/geschichte/mitte.js`, von vorn und von der Seite.
 - **○ Die gewählte Königin ist die spielbare:** Sie verliert die Krone und wird mit den Stufen wieder mächtig (passt zu „die Königin soll sich im Laufe des Spiels verbessern“).
 - Solange Bienen und Spinnen noch nicht gebaut sind, darf die Teamwahl nur anbieten, was wirklich spielbar ist.
 

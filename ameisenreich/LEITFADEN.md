@@ -582,8 +582,8 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
   | Gewählt | fast getötet von | es mischt sich ein |
   |---|---|---|
   | Ameise Karmina | Spinne Nyxara ✔ | Biene Lavinia ✔ |
-  | Biene Lavinia | Ameise Karmina ○ | Spinne Nyxara ○ |
-  | Spinne Nyxara | Biene Lavinia ○ | Ameise Karmina ○ |
+  | Biene Lavinia | Ameise Karmina ✔ | Spinne Nyxara ✔ |
+  | Spinne Nyxara | Biene Lavinia ○ | Ameise Karmina ✔ |
 - **Immer das aktuellste Modell ✔ Regel (Nutzer 26.12.):** „Wir hatten schon viel bessere Modelle für die Königinnen, arbeite immer mit dem aktuellsten“. Königinnen in Film und Teamwahl nutzen die zuletzt bestätigten Modelle in voller Güte.
 - **Film detailliert, spannend und mit Sprüchen ✔ (Nutzer 26.12.: „detailliert, es soll spannend sein und Sprüche müssen gedrückt werden“):** Die Königinnen werfen sich im Kampf und in der Teamwahl Sprüche an den Kopf, jede in ihrem Charakter (`CHARAKTER.md`): Karmina hart, Lavinia königlich, Nyxara stumpf und emotionslos. Genauer Wortlaut ○.
 - **Teamwahl: zweiter Durchgang „Nicht nach KI“ ist Pflicht ✔ (Nutzer 26.12.)**, vor dem Einbau der gewählten Skizze. Zu ändern: gleiche grüne Blätter als Aufzählung, überall gleich dicker Leuchtrand, gleich geformte Sprechkästen, Liste im gleichmäßigen Abstand. Stattdessen kleine Tuschebilder, die jede Stärke zeigen.
@@ -661,3 +661,5 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 - **Thronpass ✔ (Nutzer 26.12.: „der Pass soll 4,99 € kosten zum Start, vielleicht machen wir es später teurer“, „und jaa“):** 4,99 € statt 9,99 €, dafür 60 Nektar am Tag, 1.800 in 30 Tagen. Ersetzt 9,99 € und 40 am Tag.
 - **Seite „Sonnenjuwelen kaufen“, eingebaut ✔ (Nutzer 26.12.: „Jaa bau die Seite für die Sonnenjuwelen so ein“):** `vorlagen/waehrung/juwelen_kaufen.jpg` (Quelle `tools/entwurf-waehrung/juwelen.mjs`), hinter dem Reiter Nektar. Namen ✔: Morgenrot, Sonnenstrahl, Mittagsglut, Sonnenkrone.
 - **Entwicklung im Kokon ✔, Flug hinein epischer (Nutzer 26.12.: „Es soll epischer reingezoomt werden, aber sonst super“):** Larve, Puppe und Ameise bleiben genau so. Neu wird nur die Kamerafahrt in den Kokon.
+- **Namen Karmina und Nyxara ✔ (Nutzer 26.12.: „Beides passt so“).** Damit stehen alle drei: Karmina, Lavinia, Nyxara.
+- **Reihenfolge der Arbeit ✔ (Nutzer 26.12.):** Film → Kampf-Animationen im ganzen Spiel (erst bewegte Probe) → Bienen → Spinnen → Bezahlen und Server.
