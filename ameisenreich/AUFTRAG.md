@@ -371,6 +371,9 @@ Auftrag: Der Nutzer springt beim Testen gezielt an jede Stelle, ohne alles durch
 - [ ] Vor der öffentlichen Veröffentlichung ausschalten
 
 ## 26.12.: Dreikampf neu, über das ganze Feld
-- [ ] Ablaufplan mit verschiedenen Bewegungen und Orten, Umgebung geht kaputt (Bäume, Boden, Glut)
-- [ ] Jeder Kamerastoß liegt auf einem gemessenen Treffer, keine Körper ineinander
-- [ ] Endbild für die Teamwahl bleibt gleich
+- [x] Ablaufplan mit verschiedenen Bewegungen und Orten, Umgebung geht kaputt (Bäume, Boden, Glut)
+- [x] Jeder Kamerastoß liegt auf einem gemessenen Treffer, keine Körper ineinander
+- [x] Endbild für die Teamwahl bleibt gleich
+- [x] Kamera hält Abstand zu Körpern und Bäumen, für jedes Bild nachgemessen
+- [ ] Vorschau gezeigt, Rückmeldung abwarten
+- [ ] Dieselbe Regel für den Kampf in Film 2 (`filmrettung.py`)

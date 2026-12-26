@@ -14,8 +14,8 @@ PLAN_=[dict(t=1.30,a=('K','0r'),b=('N','0r'),p=(.30,-.30,2.15),k=1.1,w=-720,m=(.
        dict(t=3.75,a=('N','0r'),b=('K','0l'),p=(-1.15,-2.6,2.85),k=1.0,w=-545,m=(-1.0,-2.5,2.0)),
        dict(t=5.30,a=('K','kopf'),b=('N','kopf'),p=(2.75,.65,1.7),k=1.5,w=-478,m=(2.8,.9,1.6)),
        dict(t=6.10,a=('N','leib'),b=('baum',''),p=(3.7,8.1,1.9),k=1.5,w=-462,m=(3.5,6.2,2.2)),
-       dict(t=7.10,a=('K','0l'),b=('L','tip'),p=(.75,.2,2.45),k=1.1,w=-432,m=(1.2,.3,2.3)),
-       dict(t=7.85,a=('stamm',''),b=('boden',''),p=(2.3,3.2,.1),k=1.7,w=-398,m=(1.7,1.6,1.5)),
+       dict(t=7.10,a=('K','0l'),b=('L','tip'),p=(.75,.2,2.45),k=1.1,w=-392,m=(1.2,.3,2.3)),
+       dict(t=7.85,a=('stamm',''),b=('boden',''),p=(2.3,3.2,.1),k=1.7,w=-297,m=(2.0,2.4,1.9)),
        dict(t=9.15,a=('N','0r'),b=('K','kopf'),p=(.4,-1.15,2.1),k=1.4,w=-262,m=(.2,-1.0,1.9)),
        dict(t=11.0,a=('L','tip'),b=('N','0l'),c=('K','0r'),p=(.10,-.05,2.55),k=2.0,w=-32,m=(.1,0,2.4))]
 T=[h['t'] for h in PLAN_]; S_=T[8]-8.40; ENDE=9.75+S_; DT=1/120; NSIM=int(ENDE/DT)+3; P3=math.pi; H2=P3/2
@@ -219,11 +219,51 @@ def stoss(s):
         if v>g: g,n_=v,i
     return g,n_
 def ruck(s): return sum((.13 if h['k']<1.5 else .30)*h['k']**.5*math.exp(-(s-z)*8) for h,z in zip(PLAN_,SF) if s>=z)
-def kamera(s):
+def kamera0(s):
     th=math.radians(bahn(WI,s)); hin=(1-C(th))/2; g,i=stoss(s); u=max(0,min(1,(s-(SF[8]+.45))/(ENDF-.1-SF[8]-.45))); u=u*u*(3-2*u); an=max(0,1-s/1.0)
     mitte=bahn(MIT,s); weit=max((LAGER[int(t_/DT)][q]['B'].translation-V((mitte.x,mitte.y,0))).length for q in(0,1) for t_ in(zeit(s),)); R_=6.6+.42*max(0,min(6,weit-2))-1.0*hin+2.2*an*an; ho=1.35+.8*S(s*.83+.6)+1.4*an; z=mitte.lerp(ORT[i]+V((0,0,.35)),.45*g); R_*=1-.26*g; ho=ho*(1-.5*g)+.7*.5*g; p=V((mitte.x,mitte.y,0))+V((R_*S(th),-R_*C(th),ho)); p.y=p.y if p.y<5.6 else 5.6+1.2*math.tanh((p.y-5.6)/1.2); p.x=max(-11.5,min(11.5,p.x)); br=23+3.5*g
     e_p,e_z=V((.35,-11.6,1.15)),V((.35,0,2.3)); p=p.lerp(e_p,u); z=z.lerp(e_z,u); br=br+(32-br)*u; r_=(.13*S(s*1.35)+.10*g*(1 if i%2 else -1))*(1-u); w=ruck(s)
+    return p,z,br,r_,w,u
+# Kamera hält Abstand zu Körpern und Bäumen und wählt den Ausschnitt so, dass beide Kämpferinnen im Bild bleiben. Einmal vorgerechnet und geglättet
+BAUMORT=[(-7.8,7.9),(-2.8,9.4),(3.7,8.6),(9.4,7.4),(6.6,12.2),(-12.2,9.8),(-14.6,3),(14.8,2.2),(-15,-4.6),(15.2,-5.4),(-11.2,-12.6),(-4.6,-15),(2.6,-14.4),(8.6,-13.6),(12.8,-10.2)]
+def koerper_(s):
+    X=LAGER[min(NSIM-1,int(zeit(s)/DT))]; B_,H_=lage_l(min(ENDE,zeit(s))); return [X[0]['B']@V((.5,0,1.4)),X[0]['H']@V((-1.5,0,1.1)),X[1]['B']@V((.2,0,1.2)),X[1]['H']@V((-1.4,0,1.6)),B_@V((.2,0,1.3)),H_@V((-1.2,0,.6))]
+RATE=60; KA_N=int(DAUER*RATE)+2; KTAB=[]; MIN_=[4.2,3.9,4.2,4.1,3.0,2.9]
+for i in range(KA_N):
+    s=i/RATE; p,z,br,r_,w,u=kamera0(s); KO=koerper_(s)
+    for _ in range(4):
+        for q,m in zip(KO,MIN_):
+            d=p-q; m=m*(1-u); 
+            if d.length<m: d.z*=.35; p=p+d.normalized()*(m-(p-q).length)
+        for x_,y_ in BAUMORT:
+            d=V((p.x-x_,p.y-y_,0))
+            if d.length<1.5: p=p+d.normalized()*(1.5-d.length)
+    p.z=max(.45,p.z); KTAB.append((*p,*z,r_,w,u,br))
+KTAB=np.array(KTAB); GW=np.exp(-.5*(np.arange(-15,16)/6.0)**2); GW/=GW.sum()
+def glatt(a): return np.convolve(np.pad(a,15,mode='edge'),GW,'valid')
+for k_ in(0,1,2,3,4,5,6): KTAB[:,k_]=glatt(KTAB[:,k_])
+LIN=[]
+for i in range(KA_N):   # Brennweite: weit genug für beide Kämpferinnen
+    p,z=V(KTAB[i,:3]),V(KTAB[i,3:6]); Q=(z-p).to_track_quat('-Z','Y').inverted(); KO=koerper_(i/RATE); tx=.1
+    for q in KO[:4]:
+        v=Q@(q-p); t_=-v.z
+        if t_>.6: tx=max(tx,(abs(v.x)+1.0)/t_,(abs(v.y)+.8)/t_*1280/590)
+        else: tx=max(tx,1.4)
+    LIN.append(min(KTAB[i,9],max(14.5,18/tx)))
+LIN=glatt(np.array([min(LIN[max(0,i-8):i+9]) for i in range(KA_N)])); LIN=LIN*(1-KTAB[:,8])+KTAB[:,9]*KTAB[:,8]
+def kamera(s):
+    x=min(KA_N-1.001,s*RATE); i=int(x); k=KTAB[i]*(1-x+i)+KTAB[i+1]*(x-i); br=LIN[i]*(1-x+i)+LIN[i+1]*(x-i); p,z,r_,w=V(k[:3]),V(k[3:6]),k[6],k[7]
     p=p+V((w*S(s*61),w*.5*S(s*47),w*S(s*73+1))); z=z+V((w*.5*S(s*67),0,w*.6*S(s*59))); return p,(z-p).to_track_quat('-Z','Y')@Quaternion((0,0,1),r_),br,(z-p).length
+def bildpruefung():
+    schl={}; nah=9
+    for i in range(0,KA_N,3):
+        s=i/RATE; p,q,br,_=kamera(s); Q=q.inverted(); KO=koerper_(s); nah=min(nah,*[(p-o).length for o in KO])
+        for n_,o in(('Karmina',KO[0]),('Nyxara',KO[2])):
+            v=Q@(o-p); ok=v.z<-.3 and abs(v.x/-v.z)<18/br and abs(v.y/-v.z)<18/br*590/1280
+            if not ok: schl.setdefault(n_,[]).append(round(s,2))
+    print('BILDPRUEFUNG kleinster Abstand',round(nah,2),'nicht im Bild:',schl,flush=True)
+bildpruefung()
+if 'pruef' in OPT: sys.exit()
 c=bpy.data.cameras.new('k'); KAM=bpy.data.objects.new('k',c); sc.collection.objects.link(KAM); sc.camera=KAM; KAM.rotation_mode='QUATERNION'; c.clip_end=120; c.dof.use_dof=True; c.dof.aperture_fstop=2.0
 leuchte('AREA',(0,-5,6.5),(0,1,3.6),70,'#ffd98a',2.5)
 N=int(DAUER*FPS)+1; LISTE=[int(v) for v in OPT['bilder'].split(',')] if 'bilder' in OPT else list(range(int(OPT.get('von',0)),min(N,int(OPT.get('bis',9999))),int(OPT.get('schritt',1))))
