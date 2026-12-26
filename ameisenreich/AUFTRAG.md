@@ -415,3 +415,9 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 
 ## Danach (Nutzer 26.12.)
 - [ ] Kampf-Animationen im ganzen Spiel, alle Tiergruppen und Gegner: erst bewegte Probe, dann Einbau. Beginn erst, wenn die aktuellen Aufgaben fertig sind
+
+## 26.12.: Belagerung mit 5 Minuten, ohne Baustopp, mit Täuschung
+- [x] Weiterbauen die ganze Partie, Angriff ab Minute 3, Heer aus dem eigenen Volk
+- [x] Lockkammern, verborgene Königin, Überraschungen nach dem Spähen
+- [x] Computer baut mit, Balance mit ganzen Partien gemessen
+- [ ] Alle Tests, Fassung 43

@@ -342,7 +342,7 @@ function revBau(c,i,z,on){   // Block für ein Revier, Lager oder eine Brutstät
   N.rv[i] = on ? id : 0; N.fit[i] = 0; delete N.pr[i]; if (on) N.mk[i] = 0; c.rev.mv++; return true;
 }
 function moveQueen(c,x,y){   // Umzug der Königin auf freie 2 × 2 Felder
-  if (c.rev.inv.length) return 'Während eines Angriffs bleibt die Königin, wo sie ist.'; if (c.rev.zug) return 'Die Königin ist schon unterwegs.';
+  if (c.rev.inv.length || belAn() && belSturmt() && belIchV()) return 'Während eines Angriffs bleibt die Königin, wo sie ist.'; if (c.rev.zug) return 'Die Königin ist schon unterwegs.';
   const p = placeAt(c,'queen',x,y), m = flow(c,'ent',[ENT0()]);
   if (!spotOk(c,'queen',p.gx,p.gy,0) || splBau(nIdx(p.gx,p.gy)) || splBau(nIdx(p.gx+1,p.gy+1)) || splBau(nIdx(p.gx+1,p.gy)) || splBau(nIdx(p.gx,p.gy+1)) || m[nIdx(p.gx,p.gy)] < 0) return 'Die Königin braucht 2 × 2 freie, erreichbare Felder.';
   const alt = {gx:c.chambers[0].gx, gy:c.chambers[0].gy}; c.chambers[0].gx = p.gx; c.chambers[0].gy = p.gy; for (const i of queenTiles(c)){ c.nest.rv[i] = c.nest.fit[i] = 0; c.nest.mk[i] = 0; }
@@ -618,7 +618,7 @@ function revColony(c,dt){
   const nG = c.ants.reduce((s,a) => s+(gath(a.sp) ? 1 : 0),0)+R.brood.reduce((s,b) => s+(gath(b.sp) && !b.hungry ? 1 : 0),0);
   if (R.solo || flutZeit() || nG >= 5 || nG && c.food >= 12) R.notT = 0;
   else if ((R.notT = (R.notT || 0)+dt) > 25){ R.notT = 0; revAnt(c, R.deck.find(gath), queenTiles(c)[2]); c.st.born++; toast('Die Königin hat aus eigener Kraft eine Sammlerin aufgezogen.','good'); }
-  if (R.q.length && R.eggT <= 0 && !R.solo && !flutZeit()){ const kann = sp => rvReady(c,sp) && c.mat.chit >= zChit(sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp); let i = /* hungert das Volk, kommen Sammlerinnen zuerst */ c.food < 12 && nG < c.ants.length*.5 ? R.q.findIndex(sp => gath(sp) && kann(sp)) : -1; if (i < 0) i = R.q.findIndex(kann); if (i >= 0 && (isZ(R.q[i]) ? c.food < broodCost(R.q[i])+5 : R.qf < broodCost(R.q[i])*.5+(bauJobs(c).length ? BAU.futter+4 : 0) || R.brood.length >= brutCap(c))) i = -1;   // der Reihe nach, teure Arten werden nicht übergangen
+  if (R.q.length && R.eggT <= 0 && !R.solo && !flutZeit()){ const spar = belAn() ? BL.rest : 0, kann = sp => rvReady(c,sp) && c.food >= broodCost(sp)*.5+spar && c.mat.chit >= zChit(sp) && rvPop(c,sp)+rvBrood(c,sp) < rvCap(c,sp); let i = /* hungert das Volk, kommen Sammlerinnen zuerst */ c.food < 12 && nG < c.ants.length*.5 ? R.q.findIndex(sp => gath(sp) && kann(sp)) : -1; if (i < 0) i = R.q.findIndex(kann); if (i >= 0 && (isZ(R.q[i]) ? c.food < broodCost(R.q[i])+5 : R.qf < broodCost(R.q[i])*.5+(bauJobs(c).length ? BAU.futter+4 : 0) || R.brood.length >= brutCap(c))) i = -1;   // der Reihe nach, teure Arten werden nicht übergangen
     if (i >= 0 && isZ(R.q[i])) zEinzug(c,R.q.splice(i,1)[0]); else if (i >= 0){ const sp = R.q.splice(i,1)[0], l = zTiles(c,BRUT), own = NATUR[sp].fx.selbst && brutZiel(c); c.food -= broodCost(sp)*.5; R.qf -= broodCost(sp)*.5; R.eggT = REV.eggT/flutMehr('brut'); R.laid = g.t;
       R.brood.push({sp, t:0, home:!own, i:own ? brutPlatz(c) : queenTiles(c)[(rnd()*4)|0], car:null, gel:own ? undefined : g.t}); if (rnd() < .3) sfx('click',.08); } }
   const care = 1+Math.min(1, .1*c.ants.reduce((s,a) => s+(a.task === 'pflegen' ? (NATUR[a.sp].fx.care || 1)*stF(a.sp) : 0), 0))+duMehr(c,'b');
