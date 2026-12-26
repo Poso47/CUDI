@@ -247,7 +247,7 @@ function rollSp(r, not=[], alles=false){   // alles: auch z채hmbare Insekten, f�
 const rollCard = () => { let r = rollR(cards.vl), k; while (!(k = rollSp(r)) && r > 0) r--; return k; };
 // Insektenbuch: volle Familie = einmal wenig Nektar und goldener Rahmen, keine st채rkeren Werte
 const FAM_N = 15, famVoll = f => ZFAM[f].a.every((_,i) => cards.c[f+i]), famGold = k => isZ(k) && cards.fam.includes(SPECIES[k].zahm);
-function famCheck(){ cardT.pull(); for (const f in ZFAM) if (!cards.fam.includes(f) && famVoll(f)){ cards.fam.push(f); saveCards(); nektar(FAM_N,'Familie vollst채ndig: '+ZFAM[f].n); toast(ZFAM[f].n+' vollst채ndig! +'+FAM_N+' Nektar und goldener Rahmen','good'); sfx('thud',.5); } }
+function famCheck(){ cardT.pull(); for (const f in ZFAM) if (!cards.fam.includes(f) && famVoll(f)){ cards.fam.push(f); saveCards(); nektar(FAM_N,'Familie vollst채ndig: '+ZFAM[f].n); toast(ZFAM[f].n+' vollst채ndig! +'+FAM_N+' Nektar und goldener Rahmen','good'); sfx('thud',.5); } const sj = sjCheck(); if (sj) toast(`+${sj} Sonnenjuwelen!`,'good'); }
 const giveCard = k => { const neu = !cards.c[k]; cards.c[k] = (cards.c[k] || 0)+1; if (neu) expPlus(EXPT.neu,0,true); return {k, neu}; };
 
 // ---------- Aufbau ----------

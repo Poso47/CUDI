@@ -427,3 +427,11 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 - [x] Drei Königinnenarten vom Nutzer bestätigt: Mutter, Gräber, Sammler
 - [ ] Film: Einspinnen im Liegen, Entwicklung innen, Baby-Ameise frisst und wächst (für alle drei)
 - [ ] Wahl im Spiel einbauen, führt ins Tutorial, Testmenü, Tests
+
+## 26.12.: Fassung 44, Sonnenjuwel im Spiel
+- [x] Zweite Währung: 3 je Boss, 10 je Gebiet, 100 für das volle Insektenbuch, jede Belohnung genau einmal
+- [x] Alle Pakete für Nektar oder Sonnenjuwelen (1 Juwel = 20 Nektar)
+- [x] Infofenster je Paket: Beschreibung, Wahrscheinlichkeiten, alle ziehbaren Karten
+- [ ] Rüstungen und Nest-Designs für Sonnenjuwelen (erst Skizzen)
+- [ ] Pakete mit Sonnenjuwelen gegen echtes Geld (Preise fragen)
+
