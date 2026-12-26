@@ -663,3 +663,4 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 - **Entwicklung im Kokon ✔, Flug hinein epischer (Nutzer 26.12.: „Es soll epischer reingezoomt werden, aber sonst super“):** Larve, Puppe und Ameise bleiben genau so. Neu wird nur die Kamerafahrt in den Kokon.
 - **Namen Karmina und Nyxara ✔ (Nutzer 26.12.: „Beides passt so“).** Damit stehen alle drei: Karmina, Lavinia, Nyxara.
 - **Reihenfolge der Arbeit ✔ (Nutzer 26.12.):** Film → Kampf-Animationen im ganzen Spiel (erst bewegte Probe) → Bienen → Spinnen → Bezahlen und Server.
+- **Flug in den Kokon ✔ (Nutzer 26.12.: „Jaa“ auf die Frage, ob er jetzt episch genug ist):** Kamera um den Kokon, durch die Seide, vors Gesicht der Larve (`vorlagen/film/im_kokon.mp4`, `filmhoehle.py` Bild 768 bis 913). Bild 913 ist das Standbild der Königinnenwahl.

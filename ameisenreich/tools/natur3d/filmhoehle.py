@@ -357,9 +357,9 @@ def puppe(t):   # 29,5 bis 29,7 zu und dicht (hier steht der Film für die Wahl)
     else: [setattr(b,'hide_render',True) for b in PUP]
     KOE.hide_render=not da
 # ---------- junge Königin, klein und gewöhnlich
-JK=figur('k_ameise',True); JM=bpy.data.objects.new('jung',None); sc.collection.objects.link(JM); JM.scale=(.52,)*3; JM.location=(KOK.x,KOK.y,0)
+KIND=True; JK=figur('k_'+OPT.get('art','mutter'),True); KIND=False; JM=bpy.data.objects.new('jung',None); sc.collection.objects.link(JM); JM.scale=(.52,)*3; JM.location=(KOK.x,KOK.y,0)
 for b in JK['kn'].values(): b.parent=JM
-BLASS=[faerb(m,'#f2bd74',0) for m in {m for k_,b in JK['obj'] for m in b.data.materials} if not any(q in m.name.lower() for q in('aug','glanz','pup','iris')) and m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].links]; print('Stoffe jung',[m.name for m in {m for k_,b in JK['obj'] for m in b.data.materials}],flush=True)
+BLASS=[faerb(m,'#f2bd74',0) for m in {m for k_,b in JK['obj'] for m in b.data.materials} if not any(q in m.name.lower() for q in('aug','glanz','pup','iris','honig')) and m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].links]; print('Stoffe jung',[m.name for m in {m for k_,b in JK['obj'] for m in b.data.materials}],flush=True)
 def regie_j(t):   # liegt im Kokon nach rechts, dreht sich zum Loch, klettert über die Klappe heraus und wendet sich zur Mutter
     y=bahn([(0,.35),(33.35,.35),(33.75,-.10),(34.2,-1.9),(34.75,-3.7),(60,-3.9)],t)
     return dict(x=bahn([(0,-.35),(33.3,-.35),(33.8,.10),(34.3,.35),(34.8,.75),(60,.9)],t),y=y,z=bahn([(0,.45),(33.3,.45),(33.8,.55),(34.3,.10),(34.7,0),(60,0)],t),nick=bahn([(0,.1),(33.3,.05),(33.8,-.10),(34.1,.28),(34.6,.02),(60,0)],t),roll=.05*S(t*7),gier=bahn([(0,-.35),(33.2,-.45),(33.7,-1.25),(34.3,-1.15),(34.8,-.45),(60,-.4)],t),kopf=(bahn([(0,.3),(33.3,.2),(33.7,-.30),(34.2,.05),(34.7,-.1),(60,-.1)],t),bahn([(0,0),(33.6,-.2),(34.0,.35),(34.4,-.3),(34.8,.3),(60,.2)],t)),kief=bahn([(0,.1),(33.2,.8),(33.4,.1),(33.6,.7),(34.4,.2),(60,.3)],t),leib=(.08*S(t*4.2),.06*S(t*3.1)),hand={},fuhl=bahn([(0,-1.0),(33.4,-.9),(33.9,.3),(34.4,-.1),(60,.2)],t))

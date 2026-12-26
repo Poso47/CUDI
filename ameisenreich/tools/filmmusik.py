@@ -29,11 +29,16 @@ leg(A,29.2,GOL,29.2+4.58,ENDE1+1.6-29.2,[(0,-40),(1.2,1),(5.5,4),(8,10),(SCHLACH
 # Schleife: 18,7 s gespannte Ruhe, das Ende blendet in das Stück vor dem Anfang
 n=int((S1-S0)*R); v=int(.35*R); q0=int(209.778*R); L=GOL[q0:q0+n].copy(); u=np.linspace(0,1,v)[:,None]; L[-v:]=L[-v:]*np.sqrt(1-u)+GOL[q0-v:q0]*np.sqrt(u); L*=10**(1/20); i=int(S0*R); A[i:i+n]+=L; t=L[:int(2*R)]*np.linspace(1,0,int(2*R))[:,None]; A[i+n:i+n+len(t)]+=t[:len(A)-i-n]
 fertig(A,'film1.mp3')
-# ---------- Film 2: Kampf, Flucht, der Schacht stürzt zu, Trauer, am Schlüpfen kehrt die warme Melodie vom Anfang leise zurück
-H=30.21; TOD=46.7; B=np.zeros((int(76*R),2))
+# ---------- Film 2: Kampf, Flucht, der Schacht stürzt zu, Trauer, der Flug in den Kokon schwillt an und bricht in Stille ab
+H=30.21; TOD=49.18; FLUG=62.21; DURCH=65.42; WAHL=68.25; B=np.zeros((int((WAHL+2.6)*R),2))
 leg(B,0,GOL,118.8,35.4,[(0,-40),(.08,0),(19.2,0),(25,-1.5),(28.5,-6),(H+3.4,-9),(H+3.6,-24),(35.4,-60)])
 wumms(B,H+3.5,-9); hall(B,H+3.55,GOL[int((118.8+H+2.4)*R):int((118.8+H+3.55)*R)],3.4,-10,700)
 leg(B,H+4.2,DUN,14,TOD-H-4.2+1.2,[(0,-40),(2.5,0),(8,2),(TOD-H-4.2-1,1),(TOD-H-3.0,-46)])
-leg(B,48.6,DUN,54,17,[(0,-40),(2.2,-6),(6,-3),(8,-3),(11.5,1),(13.4,1),(15.5,-14),(17,-50)])
-leg(B,62.6,ECH,54.0,13.2,[(0,-50),(1.2,-11),(3.2,-5),(6.6,-2),(9,-6),(13.2,-60)],2600)
+leg(B,51.0,DUN,54,WAHL-51+2,[(0,-40),(2.2,-6),(6,-3),(FLUG-51,-1),(DURCH-51,4),(DURCH-51+.5,-3),(WAHL-51,-9),(WAHL-51+2,-60)])
+wind(B,FLUG-.8,DURCH+1.2,-27); wumms(B,DURCH,-10,52)
 fertig(B,'film2.mp3')
+# ---------- Film 3: erst eine ruhige Schleife für die Wahl im Kokon (0 bis KS), ab K0 das Schlüpfen: die warme Melodie vom Anfang kehrt zurück und wächst mit der Kleinen
+KS=18.0; K0=20.0; D3=27.4; Q3=np.zeros((int((K0+D3+1.6)*R),2)); n=int(KS*R); v=int(2.2*R); q0=int(92*R); L=tief(DUN[q0:q0+n],1900); u=np.linspace(0,1,v)[:,None]; L[-v:]=L[-v:]*np.sqrt(1-u)+tief(DUN[q0-v:q0],1900)*np.sqrt(u); Q3[:n]+=L*10**(-7/20); t=tief(DUN[q0:q0+int(1.6*R)],1900)*np.linspace(1,0,int(1.6*R))[:,None]*10**(-7/20); Q3[n:n+len(t)]+=t
+leg(Q3,K0,DUN,92,10,[(0,-7),(4,-9),(10,-60)],1900)
+leg(Q3,K0+2.5,ECH,54.0,D3-2.5+1.4,[(0,-50),(3,-12),(9,-6),(16,-2.5),(D3-3.5,0),(D3-1.1,-60)])
+fertig(Q3,'film3.mp3')

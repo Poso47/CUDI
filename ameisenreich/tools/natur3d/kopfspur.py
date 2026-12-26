@@ -58,14 +58,14 @@ elif datei in('filmkreis.py','filmrettung.py'):
         return R
     lauf(G['DAUER'] if kr else sum(e['d'] for e in G['EIN']),f)
 else:
-    fl=datei=='filmflucht.py'; src=src.split("\nN=int(TOTAL*FPS)" if fl else "\ndef lagen(t):")[0]; exec(compile(src,datei,'exec'),G); mk=maske(G['KA'])
+    fl=datei=='filmflucht.py'; src=src.split("\nN=int(TOTAL*FPS)" if fl else "\ndef lagen(t):")[0]; exec(compile(src,datei,'exec'),G); mk=maske(G['KA']); mj=None if fl else maske(G['JK'])
     def f(t):
         kp,kq,br,_=G['kamera'](t); K_=(kp,kq,br)
         if fl: return dict(Karmina=wurf(G['LAG'][min(len(G['LAG'])-1,int(t/G['DT']))]['K'],K_,mk))
         A,B,_=G['kx'](t); R=dict(Karmina=wurf(A['K'],K_,mk))
         if 8.9<t<31:
             W,_=G['larve_glieder'](t); g=G['larve_lage'](t)[2]; c=np.array(W[0]); r=.30*g; k=np.array([[c[0]+x*r,c[1]+y*r,c[2]+z*r] for x in(-1,1) for y in(-1,1) for z in(-1,1)]); R['Larve']=wurf(np.eye(4),K_,('K',k,c))
-        if t>33.6:
-            L=G['LAJ']; M=np.array(G['JM'].matrix_basis); J=np.array(L[max(0,min(len(L)-1,int((t-G['T0J'])/G['DT'])))]['K']); sk=G['bahn']([(0,.27),(33.1,.28),(34.5,.52),(60,.52)],t); M=M.copy(); M[:3,:3]*=sk/np.linalg.norm(M[:3,0]); R['Junge']=wurf(M@J,K_,mk)
+        if t>41:   # die Kleine nach dem Schlüpfen: eigene Figur, eigene Größe
+            e=G['jszene'](t); p_,q_=G['jlage'](t,'K'); Q=np.array(q_.to_matrix()); W=np.eye(4); W[:3,:3]=Q*e['g']*e['k']; W[:3,3]=np.array(e['o'])+np.array(p_)*e['g']; R['Junge']=wurf(W,K_,mj)
         return R
-    lauf(G['TOTAL'] if fl else G['ENDE'],f)
+    lauf(G['TOTAL'],f) if fl else lauf(G['FILM'],lambda f_:f(G['tz'](f_)))   # Filmzeit, denn die Höhle läuft stellenweise langsamer als die Szene

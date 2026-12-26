@@ -244,12 +244,14 @@ const STIMMUNG={teil1:[[[131,196,262,330],0,.02],[[147,220,294,370],0,.02],[[110
  teil2:[[[82,123,147],4,.05],[[82,123,147],4,.08],[[73,87,110],4,.05],[[62,93,110],2,.1],[[73,87,110],3,.14],[[65,82,98],2,.08],[[55,82],0,.03],[[62,93,110],.8,.02],[[55,82],0,.02],[[62,73,93],.6,.02],[[98,123,147],0,.02],[[131,165,196,247],1.1,.02]]};
 // Musik von Scott Buckley (CC BY 4.0), geschnitten mit tools/filmmusik.py: „Echoes Of Home“ (friedlich), „The Long Dark“ (Kälte, Trauer), „Goliath“ (Krieg). film1 = Teil 1, dahinter eine nahtlose Schleife für die Teamwahl, film2 = Kampf, Flucht, Höhle. Die erzeugten Klänge bleiben der Ersatz
 const MUS={b:{},l:0},SCHL=[74,92.668];let mus=null;
-const musLaden=()=>{if(MUS.l||!AUD.ctx)return;MUS.l=1;for(const k of['film1','film2']){const d=ASSETS['mus_'+k];if(!d)continue;try{const s=atob(d.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);AUD.ctx.decodeAudioData(u.buffer,b=>{if(MUS.l)MUS.b[k]=b;},()=>{});}catch(e){dbgError(e,'filmmusik');}}};
+const musLaden=()=>{if(MUS.l||!AUD.ctx)return;MUS.l=1;for(const k of['film1','film2','film3']){const d=ASSETS['mus_'+k];if(!d)continue;try{const s=atob(d.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);AUD.ctx.decodeAudioData(u.buffer,b=>{if(MUS.l)MUS.b[k]=b;},()=>{});}catch(e){dbgError(e,'filmmusik');}}};
 const musAus=(d=.4)=>{if(!mus)return;const {q,g}=mus,t=AUD.ctx.currentTime;mus=null;try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,d/3);q.stop(t+d*1.6);}catch(e){}};
-const musAn=(k,ab,schl,ein)=>{musAus(ein);const A=AUD.ctx,t=A.currentTime,q=A.createBufferSource(),g=A.createGain();q.buffer=MUS.b[k];if(schl){q.loop=true;q.loopStart=SCHL[0];q.loopEnd=SCHL[1];}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.85,t+ein);q.connect(g);g.connect(AUD.master);q.start(t,ab);mus={k,schl,q,g,t0:t-ab};};
+const musAn=(k,ab,schl,ein)=>{musAus(ein);const A=AUD.ctx,t=A.currentTime,q=A.createBufferSource(),g=A.createGain();q.buffer=MUS.b[k];if(schl){q.loop=true;q.loopStart=schl[1];q.loopEnd=schl[2];}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.85,t+ein);q.connect(g);g.connect(AUD.master);q.start(t,ab);mus={k,schl:!!schl,q,g,t0:t-ab};};
+// Stück, Anfang im Stück, Ende der Schleife (0 = läuft mit dem Bild mit)
+const MPLAN={teil1:['film1',0,0],wahl:['film1',SCHL[0],SCHL[1]],teil2:['film2',0,0],kokon:['film3',0,18],teil3:['film3',20,0]};
 // jedes Bild: läuft das richtige Stück an der richtigen Stelle? Nach einem Ruckler springt die Musik zum Bild
-const musLauf=()=>{const w=an.z==='wahl',k=an.z==='teil1'||w?'film1':an.z==='teil2'?'film2':'';if(!k||!AUD.ctx||AUD.ctx.state!=='running'){return;}musLaden();if(!MUS.b[k])return;
- if(!mus||mus.k!==k||mus.schl!==w){tonAus();musAn(k,w?SCHL[0]:Math.min(an.t,MUS.b[k].duration-.1),w,w?1.4:.25);}else if(!w&&Math.abs(AUD.ctx.currentTime-mus.t0-an.t)>.3&&an.t<MUS.b[k].duration-.5)musAn(k,an.t,false,.12);};
+const musLauf=()=>{const P=MPLAN[an.z];if(!P||!AUD.ctx||AUD.ctx.state!=='running')return;const [k,ab,ende]=P;musLaden();if(!MUS.b[k])return;const soll=ab+(ende?0:an.t),lg=MUS.b[k].duration;
+ if(!mus||mus.z!==an.z){tonAus();musAn(k,Math.min(soll,lg-.1),ende&&P,ende?1.4:.25);mus.z=an.z;}else if(!ende&&Math.abs(AUD.ctx.currentTime-mus.t0-soll)>.3&&soll<lg-.5){musAn(k,soll,false,.12);mus.z=an.z;}};
 const musEnde=()=>{musAus(1.6);MUS.b={};MUS.l=0;};
 let ton=null;
 const tonAus=()=>{if(!ton)return;const {g}=ton,t=AUD.ctx.currentTime;try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.25);}catch(e){}ton=null;};
@@ -269,7 +271,8 @@ const HZ=HALL.map(([i,s,a,k])=>[TEILE.teil2.slice(0,i).reduce((n,z)=>n+z[0],0)+s
 // ---- Ablauf: Titel → Teil 1 → Wahl → Teil 2 → fertig()
 let an=null,cv=null;
 // 3D-Film aus Blender (tools/natur3d): liegt als eigene Datei neben dem Spiel. Fehlt sie oder lädt sie nicht, läuft der gezeichnete Film
-const VDATEI={teil1:'assets/video/film1.mp4',teil2:'assets/video/film2.mp4'},VID={};
+const VDATEI={teil1:'assets/video/film1.mp4',teil2:'assets/video/film2.mp4',teil3:'assets/video/film3_mutter.mp4',teil3_graeber:'assets/video/film3_graeber.mp4',teil3_sammler:'assets/video/film3_sammler.mp4'},VID={};
+const VT=z=>z==='teil3'&&an&&an.art&&an.art!=='mutter'?'teil3_'+an.art:z;   // nach der Wahl im Kokon gibt es den Film in drei Fassungen
 const vidLaden=()=>{for(const n in VDATEI){if(VID[n])continue;try{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.onerror=()=>{VID[n]={tot:1};};v.src=VDATEI[n];v.load();VID[n]=v;}catch(e){VID[n]={tot:1};}}};
 const vidAn=n=>{const v=VID[n];if(!v||v.tot||!(v.readyState>=3)||!(v.duration>5))return null;try{v.currentTime=0;const q=v.play();if(q&&q.catch)q.catch(()=>{if(an)an.vid=null;});}catch(e){return null;}return v;};
 const vidKommt=n=>{const v=VID[n];return !!v&&!v.tot&&!v.error;};   // kann noch kommen. networkState taugt nicht: direkt nach load() ist es noch 3, und Safari lädt erst nach play()
@@ -277,18 +280,18 @@ const vidStoss=n=>{const v=VID[n];if(!v||v.tot||!v.paused)return;try{const q=v.p
 const vidAus=()=>{for(const n in VID){const v=VID[n];if(v.pause){v.pause();}}};
 const vidWeg=()=>{for(const n in VID){const v=VID[n];if(v.pause){v.onerror=null;v.pause();v.removeAttribute('src');v.load();}delete VID[n];}};
 // Texte zum 3D-Film: [Text, von, bis, Lage]
-const VS={teil1:[0,9,15.5,21.92,29.92,37.42,43.42,55.71],teil2:[0,19.21,30.21]},vt=(n,L)=>L.map(([i,t,a,b,o])=>[t,VS[n][i]+a,VS[n][i]+b,o]);
+const VS={teil1:[0,9,15.5,21.92,29.92,37.42,43.42,55.71],teil2:[0,19.21,30.21],teil3:[0]},vt=(n,L)=>L.map(([i,t,a,b,o])=>[t,VS[n][i]+a,VS[n][i]+b,o]);
 // Sprungstellen des Testmenüs im 3D-Film, Reihenfolge wie TFILM
-const VSPR={teil1:[...VS.teil1,64.4],teil2:[0,2.8,5.9,10.6,21.3,25.2,32.8,35.4,41.8,47.2,55.1,61.6]};
+const VSPR={teil1:[...VS.teil1,64.4],teil2:[0,2.8,5.9,10.6,21.3,25.2,32.8,35.4,44.28,49.67,57.58,62.25],teil3:[0,10,13.2,15.6,19.2,22.8]};
 // Was gesprochen wird, steht in Sprechblasen (07ia, 07ib). Hier nur die Erzählstimme, nie gleichzeitig mit einer Blase
 const VTEXT={teil1:vt('teil1',[[0,'Unter dem Weltenbaum lebten drei Völker.',.4,2.8],[0,'Ein Herz aus Bernstein hielt ihren Bund am Leben.',6.5,8.95],[2,'Bis zu dieser einen Nacht.',.5,3.5],
  [3,'Erst kam die Kälte. Dann der Hunger. Dann das Feuer.',4.75,7.85],[6,'Aus Schwestern wurden Feinde.',0,1.5]]),
- teil2:vt('teil2',[[1,'Allein. Tief unter der Erde.',8.3,10.9],[2,'Mit letzter Kraft gebärt sie ein Kind.',6.5,9.6],[2,'Das Einzige, was die Kleine nährt,',17.4,20.4],[2,'ist ihre eigene Mutter.',20.6,24.2],
- [2,'Von Karmina bleibt nur der Panzer.',27.6,31],[2,'Kein Volk. Keine Krone.',34.2,36.4]])};
+ teil2:vt('teil2',[[1,'Allein. Tief unter der Erde.',8.3,10.9],[2,'Mit letzter Kraft gebärt sie ein Kind.',8.6,12.4],[2,'Das Einzige, was die Kleine nährt,',19.9,22.9],[2,'ist ihre eigene Mutter.',23.1,26.7]]),
+ teil3:vt('teil3',[[0,'Von Karmina bleibt nur der Panzer.',18.6,21.6],[0,'Kein Volk. Keine Krone.',22.6,24.5]])};
 // Geräusche zum 3D-Film: [Teilstück, Sekunde, Art, Stärke], Zeiten aus den gemessenen Treffern in tools/natur3d
 const VHALL={teil1:vt('teil1',[[2,'riss',4.04,0,.9],[2,'rumms',4.12,0,1],[3,'rumms',6.2,0,.9],[7,'klinge',1.3,0,1],[7,'rumms',3.03,0,.7],[7,'klinge',4.15,0,1],[7,'schlag',5.82,0,1.1],[7,'rumms',6.74,0,1],[7,'klinge',7.86,0,.9],[7,'rumms',8.84,0,1.2],[7,'schlag',10.66,0,1],[7,'klinge',12.64,0,1.2],[7,'rumms',12.7,0,1]]),
  teil2:vt('teil2',[[0,'klinge',.5,0,.9],[0,'klinge',3.34,0,1],[0,'riss',3.4,0,1],[0,'riss',4.28,0,.7],[0,'klinge',6.24,0,1],[0,'riss',6.3,0,1],[0,'klinge',7.38,0,1],[0,'riss',7.44,0,1.1],[0,'rumms',8.65,0,.9],[0,'schlag',11.17,0,1.3],[0,'rumms',12.4,0,1],[0,'schlag',14.5,0,.8]])};
-const vidBild=(x,v,dt)=>{const vor=an.t;if(v.currentTime===an.vt){an.vh+=dt;if(an.vh>9){v.pause();an.vid=null;an.t=0;return;}}else an.vh=0;an.vt=an.t=v.currentTime;const k=cv.width/W;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(v,0,0,cv.width,cv.height);x.setTransform(k,0,0,k,0,0);text(x,an.t,VTEXT[an.z]);FBLASE.zeichne(x,an.z,an.t);if(an.t-vor<.5)for(const [a,h,,st] of VHALL[an.z])if(h<=an.t&&h>vor)hall(a,st);};
+const vidBild=(x,v,dt)=>{const vor=an.t;if(v.currentTime===an.vt){an.vh+=dt;if(an.vh>9){v.pause();an.vid=null;an.t=0;return;}}else an.vh=0;an.vt=an.t=v.currentTime;const k=cv.width/W;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(v,0,0,cv.width,cv.height);x.setTransform(k,0,0,k,0,0);text(x,an.t,VTEXT[an.z]||[]);FBLASE.zeichne(x,an.z,an.t);if(an.t-vor<.5)for(const [a,h,,st] of VHALL[an.z]||[])if(h<=an.t&&h>vor)hall(a,st);};
 // Teamwahl im angehaltenen 3D-Bild
 const TWB=()=>({alle:FB.tw_alle,karmina:FB.tw_karmina,lavinia:FB.tw_lavinia,nyxara:FB.tw_nyxara});
 const TWA=[['„Einer von euch fällt heute. Ich nicht.“','„Wie laut. Und das auf unserem Fest.“',''],['„Viel Gold. Wenig Kiefer.“','',''],['','„Sie lächelt nie. Wir verzeihen es ihr nicht.“','']];
@@ -299,9 +302,14 @@ const knopf=(id,z)=>{const b=$(id);if(b)b.hidden=!z;};
 const GROB=[1600,1150,820,600];let grob=0,gz=0,gn=0;
 const tempo=ms=>{if(ms>1500)return;gz+=ms;if(++gn<20&&gz<1200)return;const m=gz/gn;gz=gn=0;if(m>30&&grob<3){grob+=m>70&&grob<2?2:1;lage();}};
 const lage=()=>{const r=Math.min(innerWidth/W,innerHeight/H),w=Math.round(W*r),h=Math.round(H*r),d=Math.min(window.devicePixelRatio||1,2),px=Math.min(GROB[grob],Math.round(w*d));cv.style.width=w+'px';cv.style.height=h+'px';$('filmBild').style.width=w+'px';$('filmBild').style.height=h+'px';if(cv.width!==px){cv.width=px;cv.height=Math.round(px*H/W);}};
-const stufe=(z,t0)=>{vidAus();an.z=z;an.t=t0||0;an.vid=(z==='teil1'||z==='teil2')&&!t0?vidAn(z):null;an.wart=(z==='teil1'||z==='teil2')&&!t0&&!an.vid&&vidKommt(z)?performance.now():0;if(an.wart)vidStoss(z);an.vh=0;an.tipp=-1;an.twn=an.twa=null;an.tw=z==='wahl'&&TWAHL.da(TWB());$('film').classList.toggle('tw',!!an.tw);an.sz=-1;an.wer=-1;an.q=0;knopf('filmSkip',z==='teil1'||z==='teil2'||z==='titel'&&!an.erst);knopf('filmTitel',z==='titel');$('filmWahl').hidden=z!=='wahl';knopf('filmNimm',false);knopf('filmZur',false);if(z==='wahl'){tonSzene('teil1',1,60);}};
-const weiter=()=>{if(!an)return;if(an.z==='titel'||an.z==='teil1')stufe('wahl');else if(an.z==='teil2')schluss();};
-const schluss=()=>{const f=an&&an.fertig;tonAus();vidWeg();TWAHL.leer();$('film').classList.remove('tw');musEnde();an=null;$('film').hidden=true;settings.film=1;saveSettings();for(const k in KC)delete KC[k];if(f)f();};
+const stufe=(z,t0)=>{vidAus();an.z=z;an.t=t0||0;an.vid=VDATEI[z]&&!t0?vidAn(VT(z)):null;an.wart=VDATEI[z]&&!t0&&!an.vid&&vidKommt(VT(z))?performance.now():0;if(an.wart)vidStoss(VT(z));an.kw=-1;an.vh=0;an.tipp=-1;an.twn=an.twa=null;an.tw=z==='wahl'&&TWAHL.da(TWB());$('film').classList.toggle('tw',!!an.tw);an.sz=-1;an.wer=-1;an.q=0;knopf('filmSkip',z==='teil1'||z==='teil2'||z==='teil3'||z==='titel'&&!an.erst);knopf('filmTitel',z==='titel');$('film').classList.toggle('kw',z==='kokon');$('filmWahl').hidden=z!=='wahl'&&z!=='kokon';if(z==='wahl'||z==='kokon')[...$('filmWahl').children].forEach((b,i)=>b.setAttribute('aria-label',z==='kokon'?KWAHL.V[i].n:['Karmina, Königin der Ameisen','Lavinia, Königin der Bienen, kommt bald','Nyxara, Königin der Spinnen, kommt bald'][i]));knopf('filmNimm',false);knopf('filmZur',false);if(z==='wahl'){tonSzene('teil1',1,60);}};
+const weiter=()=>{if(!an)return;if(an.z==='titel'||an.z==='teil1')stufe('wahl');else if(an.z==='teil2'){if(KWAHL.da(KWB()))stufe('kokon');else schluss();}else if(an.z==='kokon')nimmArt(Math.max(0,an.kw));else if(an.z==='teil3')schluss();};
+// Königinnenwahl im Kokon: die Larve wird, was der Spieler wählt. Die Wahl ist seine erste Königin, die anderen kommen wie gehabt mit dem Volkslevel
+const KWB=()=>({film:FB.kw_film,mutter:FB.kw_mutter,graeber:FB.kw_graeber,sammler:FB.kw_sammler});
+const kwahl=x=>{const n=KWAHL.bild(KWB(),an.kw,cv.width);if(an.kn!==n){an.ka=an.kn;an.kn=n;an.kt=an.t;}const q=Math.min(1,(an.t-an.kt)/(an.ka?.3:.9));x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(an.ka||FB.kw_film,0,0,cv.width,cv.height);x.globalAlpha=es(q);x.drawImage(n,0,0,cv.width,cv.height);x.globalAlpha=1;};
+const kwTipp=i=>{if(!an||an.z!=='kokon'||i<0||i===an.kw)return;an.kw=i;$('filmNimm').textContent='So soll sie werden';$('filmNimm').disabled=false;$('film').dataset.art=KWAHL.V[i].k;knopf('filmNimm',true);};
+const nimmArt=i=>{const v=KWAHL.V[i];an.art=v.k;if(an.erst||an.waehlt){cards.queen=v.q;if(RQ[v.q].ab>cards.vl&&!cards.kq.includes(v.q))cards.kq.push(v.q);saveCards();}if(vidKommt(VT('teil3')))stufe('teil3');else schluss();};
+const schluss=()=>{const f=an&&an.fertig;tonAus();vidWeg();TWAHL.leer();KWAHL.leer();$('film').classList.remove('tw','kw');musEnde();an=null;$('film').hidden=true;settings.film=1;saveSettings();for(const k in KC)delete KC[k];if(f)f();};
 const waehle=i=>{if(!an||an.z!=='wahl'||an.wer>=0)return;an.wer=i;an.q0=an.t;an.spruch=spruch(V[i].k,'wahl');$('filmWahl').hidden=true;const v=V[i];$('filmNimm').textContent=v.zu?'Kommt bald':'Rette sie!';$('filmNimm').disabled=!!v.zu;knopf('filmNimm',!(an.tw&&v.zu));knopf('filmZur',true);$('film').dataset.wer=v.k;};
 const zurueck=()=>{if(!an||an.wer<0)return;an.wer=-1;an.q=0;an.tipp=-1;$('filmWahl').hidden=false;knopf('filmNimm',false);knopf('filmZur',false);};
 const bildlauf=t=>{if(!an)return;const ms=t-an.l,dt=Math.min(.1,Math.max(0,ms/1000));an.l=t;if(an.da&&an.t>1)tempo(ms);requestAnimationFrame(bildlauf);if(document.hidden)return;const x=cv.getContext('2d');try{
@@ -309,16 +317,17 @@ const bildlauf=t=>{if(!an)return;const ms=t-an.l,dt=Math.min(.1,Math.max(0,ms/10
  an.t+=dt;musLauf();if(an.z==='titel'){zeichne(x,'teil1',3+S(an.t*.25)*1.4);blitz(x,'#0c0508',.35);return;}
  if(an.z==='wahl'&&an.tw){wahl3(x);return;}
  if(an.z==='wahl'){if(an.wer>=0)an.q=es(kl(0,.7,an.t-an.q0));x.setTransform(cv.width/W,0,0,cv.width/W,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';wahl(x,an.t,{auf:kl(0,2.6,an.t),wer:an.wer,q:an.q,spruch:an.spruch});return;}
- if(an.wart){an.vid=vidAn(an.z);if(an.vid){an.wart=0;if(an.ziel)an.vid.currentTime=an.ziel;an.ziel=0;}else if(performance.now()-an.wart>9000||!vidKommt(an.z))an.wart=0;an.t=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#0c0508';x.fillRect(0,0,cv.width,cv.height);const k=cv.width/W;x.setTransform(k,0,0,k,0,0);if(an.wart&&performance.now()-an.wart>500)text(x,1,[['Der Film lädt'+'...'.slice(0,1+(performance.now()/400|0)%3),0,9,{y:H/2}]]);return;}
+ if(an.z==='kokon'){kwahl(x);return;}
+ if(an.wart){an.vid=vidAn(VT(an.z));if(an.vid){an.wart=0;if(an.ziel)an.vid.currentTime=an.ziel;an.ziel=0;}else if(performance.now()-an.wart>9000||!vidKommt(VT(an.z)))an.wart=0;an.t=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#0c0508';x.fillRect(0,0,cv.width,cv.height);const k=cv.width/W;x.setTransform(k,0,0,k,0,0);if(an.wart&&performance.now()-an.wart>500)text(x,1,[['Der Film lädt'+'...'.slice(0,1+(performance.now()/400|0)%3),0,9,{y:H/2}]]);return;}
  if(an.vid){const v=an.vid;if(v.ended||an.t>=v.duration-.04){weiter();return;}vidBild(x,v,dt);if(an.vid)return;}
- if(an.t>=dauer(an.z)){weiter();return;}const i=zeichne(x,an.z,an.t);if(i!==an.sz){an.sz=i;tonSzene(an.z,i,TEILE[an.z][i][0]);}if(an.z==='teil2'&&dt>0)for(const [h,a,k] of HZ)if(h<=an.t&&h>an.t-dt)hall(a,k);
+ if(an.z==='teil3'||an.t>=dauer(an.z)){weiter();return;}const i=zeichne(x,an.z,an.t);if(i!==an.sz){an.sz=i;tonSzene(an.z,i,TEILE[an.z][i][0]);}if(an.z==='teil2'&&dt>0)for(const [h,a,k] of HZ)if(h<=an.t&&h>an.t-dt)hall(a,k);
 }catch(e){dbgError(e,'film');}};
-const start=(o={})=>{if(an)return;cv=$('filmC');an={z:'titel',t:0,l:performance.now(),da:false,fertig:o.fertig,erst:o.erst};$('film').hidden=false;vidLaden();lage();stufe(o.ab||'titel');requestAnimationFrame(bildlauf);const a=an;laden().then(()=>{a.da=true;a.t=0;});};
+const start=(o={})=>{if(an)return;cv=$('filmC');an={z:'titel',t:0,l:performance.now(),da:false,fertig:o.fertig,erst:o.erst,art:o.art||'mutter'};$('film').hidden=false;vidLaden();lage();stufe(o.ab||'titel');requestAnimationFrame(bildlauf);const a=an;laden().then(()=>{a.da=true;a.t=0;});};
 addEventListener('resize',()=>{if(an)lage();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musAus(.1);if(an&&an.vid){if(document.hidden)an.vid.pause();else{const q=an.vid.play();if(q&&q.catch)q.catch(()=>{});}}});
-$('filmTitel').onclick=()=>{audInit();musLaden();if(an&&an.da)stufe('teil1');};$('filmSkip').onclick=()=>{audInit();weiter();};$('filmNimm').onclick=()=>{if(an&&an.wer>=0&&!V[an.wer].zu){settings.volk=V[an.wer].k;stufe('teil2');}};$('filmZur').onclick=zurueck;
+$('filmTitel').onclick=()=>{audInit();musLaden();if(an&&an.da)stufe('teil1');};$('filmSkip').onclick=()=>{audInit();weiter();};$('filmNimm').onclick=()=>{if(an&&an.z==='kokon'){if(an.kw>=0)nimmArt(an.kw);return;}if(an&&an.wer>=0&&!V[an.wer].zu){settings.volk=V[an.wer].k;stufe('teil2');}};$('filmZur').onclick=zurueck;
 $('filmC').onclick=e=>{if(!an||!an.tw||an.wer!==0)return;const r=cv.getBoundingClientRect(),z=TWAHL.zeile((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H);an.tipp=z===an.tipp?-1:z;};
-[...$('filmWahl').children].forEach((b,i)=>b.onclick=()=>waehle(i));
-return {video:()=>an&&an.vid,VTEXT,start,laden,TEILE,dauer,V,FB,wahl,W,H,an:()=>an,stufe,ende:()=>an&&schluss(),zeit:(t,i)=>{if(!an)return;const v=i!=null&&VSPR[an.z]?VSPR[an.z][i]+.02:t;if(an.wart){an.ziel=v;return;}if(an.vid)an.t=an.vid.currentTime=v;else an.t=t;},musik:()=>mus&&{px:cv.width,k:mus.k,schl:mus.schl,bei:AUD.ctx.currentTime-mus.t0,geladen:Object.keys(MUS.b)},
+[...$('filmWahl').children].forEach((b,i)=>b.onclick=()=>{if(an&&an.z==='kokon')kwTipp(i);else waehle(i);});
+return {video:()=>an&&an.vid,VTEXT,start,laden,TEILE,dauer,V,FB,wahl,W,H,an:()=>an,stufe,ende:()=>an&&schluss(),zeit:(t,i)=>{if(!an)return;const v=i!=null&&VSPR[an.z]?VSPR[an.z][i]+.02:t;if(an.wart){an.ziel=v;return;}if(an.vid)an.t=an.vid.currentTime=v;else an.t=t;},musik:()=>mus&&{px:cv.width,k:mus.k,schl:mus.schl,bei:AUD.ctx.currentTime-mus.t0-MPLAN[mus.z||'teil1'][1],geladen:Object.keys(MUS.b)},
  bild:(n,t,w=640)=>{const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*H/W);const x=c.getContext('2d');if(n==='wahl'){x.scale(w/W,w/W);wahl(x,t,{wer:t>90?t-91:-1,q:t>90?1:0});}else zeichne(x,n,t);return c;}};
 })();

@@ -69,7 +69,7 @@ KOPF={k:'K' for k in('kopf','auge','lid')}
 def figur(art,soldat=False):
     global FIG,SO,UM
     SO=soldat; UM=not soldat; spin=art in('k_nyxara','k_spinne')
-    alt=set(sc.objects); FIG=dict(obj=[],bein={},fu={},zahl=0,regel=r_nyxara if spin else r_karmina,name=dict(brust='B',stiel='B',hinten='H',haut='H',leib='H',sterne='H',umhang='U',saum='U',schleier='U',faeden='U',augen='B',rand='B',**KOPF)); F=FIG
+    alt=set(sc.objects); FIG=dict(obj=[],bein={},fu={},zahl=0,regel=r_nyxara if spin else r_karmina,name=dict(brust='B',stiel='B',hinten='H',haut='H',leib='H',sterne='H',umhang='U',kiesel='H',honig='H',platten='H',saum='U',schleier='U',faeden='U',augen='B',rand='B',**KOPF)); F=FIG
     globals()[art](); FIG=None; F['art']=art; F['nyx']=spin; SO=False; UM=True
     for b in [b for b in sc.objects if b not in alt]:   # was über form() neu gebaut wurde, behält seinen Knochen
         if 'kn' not in b: k=dict(brust='B',stiel='B',kopf='K').get(b.name.split('.')[0],'B'); b['kn']=k; F['obj'].append((k,b))

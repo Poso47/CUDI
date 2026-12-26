@@ -6,7 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import url from 'url';
 const pw = createRequire(import.meta.url)('playwright'), D = process.argv[2], WZ = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)),'..'), W = 1280, H = 590;
-const SZ = {teil1:[['anfang_baum',0],['anfang_bund',9],['anfang_herz',15.5],['anfang_kaelte',21.92],['anfang_anklage',29.92],['anfang_marsch',37.42],['anfang_schlacht',43.42],['kreis',55.71]],teil2:[['rettung',0],['flucht',19.21],['hoehle',30.21]]};
+const SZ = {teil1:[['anfang_baum',0],['anfang_bund',9],['anfang_herz',15.5],['anfang_kaelte',21.92],['anfang_anklage',29.92],['anfang_marsch',37.42],['anfang_schlacht',43.42],['kreis',55.71]],teil2:[['rettung',0],['flucht',19.21],['hoehle',30.21]],teil3:[['hoehle',-914/24]]};
 // [von, bis, Figur im Bild (Name aus kopfspur oder Anfang davon), Art der Blase, Text mit | als Zeilenumbruch, 'r' = Blase muss rechts vom Mund stehen]. Art: K Karmina, L Lavinia, N Nyxara, a Ameise, b Biene, s Spinne
 const DIALOG = {teil1:[
  [2.9,4.7,'leitbiene','b','Verzeiht.|Ihr hängt im Weg.'],[4.8,6.4,'faden','s','Ich hing zuerst.'],
@@ -23,9 +23,9 @@ const DIALOG = {teil1:[
  teil2:[[.75,2.5,'Karmina','K','Keinen Schritt zurück.'],[4.5,6.15,'Nyxara','N','Fühler ab.|Ich zähle mit.','r'],[7.65,9.0,'Karmina','K','Ich habe noch drei!'],[9.1,10.65,'Nyxara','N','Gleich nicht mehr.'],
  [11.4,13.3,'Lavinia','L','Eine Königin fällt|nicht im Dreck!'],[13.4,14.9,'Nyxara','N','Du störst.'],[16.3,18.8,'Karmina','K','Ich hole mir|die Beine zurück.'],
  [19.45,21.35,'Karmina','K','Ich fliehe nicht.|Ich gehe schnell.'],[23.3,24.85,'Karmina','K','Mein letzter Bissen.|Meiner.'],
- [34.4,36.4,'Karmina','K','Noch nicht.|Erst du.'],[42.2,44.2,'Karmina','K','Da bist du ja.|Klein und hungrig.'],[44.4,46.7,'Karmina','K','Ich habe nur noch mich.|Also iss.'],
- [66.9,68.95,'Junge','j','Und wer|bin ich?']]};
-const TREFFER = {teil1:[57.01,58.74,59.86,61.53,62.45,63.57,64.55,66.37,68.35],teil2:[.5,3.34,4.28,6.24,7.38,8.65,11.17,12.4,14.5]};
+ [34.4,36.4,'Karmina','K','Noch nicht.|Erst du.'],[44.7,46.7,'Karmina','K','Da bist du ja.|Klein und hungrig.'],[46.9,49.2,'Karmina','K','Ich habe nur noch mich.|Also iss.']],
+ teil3:[[24.7,26.8,'Junge','j','Und wer|bin ich?']]};
+const TREFFER = {teil1:[57.01,58.74,59.86,61.53,62.45,63.57,64.55,66.37,68.35],teil2:[.5,3.34,4.28,6.24,7.38,8.65,11.17,12.4,14.5],teil3:[]};
 const B = await pw.chromium.launch(), p = await B.newPage(), schrift = fs.readFileSync(path.join(WZ,'assets/fonts/grandstander-latin-700-normal.woff2')).toString('base64');
 const breit = await p.evaluate(async ([s,T]) => { const f = new FontFace('Gr','url(data:font/woff2;base64,'+s+')',{weight:'700'}); document.fonts.add(await f.load()); const x = document.createElement('canvas').getContext('2d'); x.font = '700 37px Gr'; return T.map(t => Math.max(...t.split('|').map(q => x.measureText(q).width))); },[schrift,Object.values(DIALOG).flat().map(d => d[4])]); await B.close();
 const roh = {}, lade = n => roh[n] ||= JSON.parse(fs.readFileSync(path.join(D,n+'.json')));

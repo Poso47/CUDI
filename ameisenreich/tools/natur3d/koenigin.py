@@ -111,29 +111,32 @@ def larve3(p,s,t=0):
     k=M@V((S(1.12)*.44*s,0,C(1.12)*.42*s-.3*s)); n.kugel(k,.115*s,hx('#ffdca0'),n=24); n.fertig('larve',1); e=Netz(stoff('le',.08,0,1,bump=0,fleck=0))
     for sy in(-1,1): e.kugel(k+V((.055*s,sy*.075*s-.02*s,.035*s)),.03*s,(.01,.004,.008),n=16)
     e.fertig('augen'); l=bpy.data.lights.new('l','POINT'); l.energy=4*s; l.color=(1,.62,.22); l.shadow_soft_size=.2; b=bpy.data.objects.new('l',l); b.location=V(p)+V((0,-.35,.1)); sc.collection.objects.link(b)
-def k_ameise():
-    rot,tief,hell=hx('#8c1d0c'),hx('#2a0706'),hx('#d2541a'); ch=chitin('chitin')
-    hl=hinterleib(ch,(-.62,0,1.1),1.75,.62,.58,-.10,lambda t,k,q,j:mi(mi(rot,tief,.25+.5*max(0,-C(q))),hx('#ff9a3a'),max(0,(k-.84)/.16)*.6),hx('#f0923a'),6)
-    haare(flaeche(hl,900,lambda p,n:n.z>-.4),.075,hx('#ffb870'),.0032)
+def k_ameise(F=('#8c1d0c','#2a0706','#d2541a'),hinten=None,schmuck=None,kiefer=True):   # ohne Angaben Karmina; F, hinten, schmuck, kiefer für die gewöhnlichen Königinnen
+    rot,tief,hell=(hx(q) for q in F); ch=chitin('chitin'); BL=0 if schmuck else UM
+    hl=hinten(ch) if hinten else hinterleib(ch,(-.62,0,1.1),1.75,.62,.58,-.10,lambda t,k,q,j:mi(mi(rot,tief,.25+.5*max(0,-C(q))),hx('#ff9a3a'),max(0,(k-.84)/.16)*.6),hx('#f0923a'),6)
+    if hl: haare(flaeche(hl,900,lambda p,n:n.z>-.4),.075,hx('#ffb870'),.0032)
     b=form('brust',[((.3,0,1.2),(.42,.31,.33),rot),((.02,0,1.12),(.3,.25,.25),rot),((-.22,0,1.06),(.2,.19,.2),rot),((.58,0,1.2),(.17,.19,.19),rot),((.18,0,1.36),(.22,.2,.15),rot)],ch,.022,7); faerben(b,lambda p,n:mi(mi(rot,hell,max(0,n.z)*.35),tief,max(0,min(.85,max(0,-n.z)*.7+.9*(abs(p.x-.13)<.014)+.9*(abs(p.x+.1)<.013))))); haare(flaeche(b,420,lambda p,n:n.z>0),.07,hx('#ffb870'),.003)
     s=form('stiel',[((-.45,0,1.04),(.1,.12,.12),rot),((-.52,0,1.2),(.065,.13,.17),rot),((-.62,0,1.06),(.1,.1,.1),rot)],ch,.018,4); faerben(s,lambda p,n:mi(rot,tief,max(0,-n.z)*.6))
     kf=form('kopf',[((1.02,0,1.4),(.36,.36,.33),rot),((.9,.12,1.5),(.25,.22,.24),rot),((.9,-.12,1.5),(.25,.22,.24),rot),((1.24,0,1.3),(.2,.27,.2),rot)],ch,.022,8); faerben(kf,lambda p,n:mi(mi(rot,hell,max(0,n.z)*.4+.25*max(0,p.x-1.1)),tief,max(0,-n.z)*.55+.6*(abs(p.y)<.008 and p.x<1.15)))
     haare(flaeche(kf,420,lambda p,n:n.z>-.2 and n.y>-.75),.06,hx('#ffc080'),.0028)
-    auge3((1.05,-.33,1.44),.125,'#ffa516',(.18,-1,.12)); 
+    if schmuck: auge_rund((1.06,-.31,1.45),.15,(.22,-1,.12)); auge_rund((1.06,.31,1.45),.15,(.22,1,.12))
+    else: auge3((1.05,-.33,1.44),.125,'#ffa516',(.18,-1,.12))
     kn=Netz(stoff('horn',.3,.25,.6,bump=.2,bs=26,fleck=.15))   # Mandibeln mit Zähnen
-    for e in(-1,1):
+    for e in(-1,1) if kiefer else():
         P=[V((1.3,e*.2,1.24)),V((1.48,e*.27,1.2)),V((1.64,e*.22,1.13)),V((1.72,e*.1,1.07)),V((1.72,e*.02,1.03))]
         if AUF: P=[V((1.28,e*.2,1.22)),V((1.44,e*.38,1.17)),V((1.62,e*.44,1.1)),V((1.76,e*.34,1.04)),V((1.8,e*.2,1.0))]   # Kiefer drohend offen
         kn.rohr(P,[.1,.105,.085,.05,.012],lambda t,q:mi(hx('#c8741c'),hx('#2a0e06'),max(0,t-.55)*1.9),16,.62)
         for j in range(5): t=.42+j*.12; p=P[int(t*4)].lerp(P[min(4,int(t*4)+1)],t*4%1); kn.rohr([p,p+V((-.02,-e*.05,-.03)),p+V((-.03,-e*.085,-.055))],[.032,.02,.002],hx('#3a1408'),8)
-    kn.fertig('kiefer',1); f=Netz(ch)
+    if kiefer: kn.fertig('kiefer',1)
+    f=Netz(ch)
     for e in(-1,1): fuehler(f,(1.2,e*.13,1.56),(1.36,e*.25-.02,2.02),(1.98,e*.32-.04,1.86),.034,rot,'#ffa040')
     be=Netz(ch); hr=[]
     for i,(h,g,ft) in enumerate([((.5,.18,1.03),(.86,.62,1.42),(1.24,.92,.03)),((.18,.2,.98),(.16,.78,1.36),(.2,1.14,.03)),((-.12,.18,.98),(-.62,.56,1.1),(-1.02,.98,.03))]):
         for e in(-1,1): bein(be,(h[0],e*h[1],h[2]),(g[0],e*g[1]*.72,g[2]),(ft[0],e*ft[1]*.62,ft[2]),.082,rot,e,i,hr)
     be.fertig('beine'); f.fertig('fuehler'); haare(hr,.075,hx('#4a140a'),.005,(0,0,0))
-    if UM: umhang3((.42,0,1.5),(-1.95,0,1.12),.8,'#a30d12','#4a0410','#f0a020')
-    if SO: return
+    if BL: umhang3((.42,0,1.5),(-1.95,0,1.12),.8,'#a30d12','#4a0410','#f0a020')
+    if schmuck: schmuck()
+    if SO or schmuck: return
     m,cc=gold(); g=Netz(m)   # Schulterstück
     for e in(-1,1):
         for j in range(3): c=V((.36-.1*j,e*(.27+.035*j),1.4-.05*j)); g.kugel(c,(.2-.02*j,.085,.15),cc,0,1,28)
@@ -239,6 +242,71 @@ def k_netz():   # Netzherrin: Ameisenkörper, Flügel aus Seide, Hinterleib aus 
     krone3(Matrix.Translation((.93,0,1.71)),.25,.46,'#eef2ff','#ffb02a')
 def k_krone(): krone3(Matrix(),.6,1.05,'#ffb62e','#ff2a1a')
 def larve(): larve3((0,0,.5),1.6,.15)
+KIND=False   # True: frisch geschlüpft, ohne Schmuck und mit kleinem Hinterleib (Film)
+# Die drei gewöhnlichen Königinnen der Wahl im Kokon, Vorlage tools/entwurf-lobby/koenigin8.js (mutter, graber, sammler)
+def bluete(p,r,c,mitte,no):   # fünf runde Blütenblätter um eine Mitte
+    m=stoff('bluete',.6,.35,0,bump=.12,bs=40,fleck=.08); n=Netz(m); no=V(no).normalized(); a=no.orthogonal().normalized(); b=no.cross(a); p=V(p)
+    for k in range(5):
+        q=k/5*TAU+R.uniform(-.1,.1); d=a*C(q)+b*S(q); s=no.cross(d); n.blatt([p+d*r*t/7+no*r*.28*S(t/7*2.6) for t in range(8)],lambda t:r*.46*S(min(1,t*.86+.12)*math.pi)**.6+.001,lambda t,e:mi(hx(c),hx('#ffffff'),t*.35),.18,s,4)
+    n.fertig('bluete'); g=Netz(stoff('mitte',.7,.2,0,bump=.5,bs=80)); g.kugel(p+no*r*.12,(r*.26,)*3,hx(mitte),0,1,14); g.fertig('mitte')
+def auge_rund(p,r,no):   # großes dunkles Auge wie bei der Larve, freundlich und wach
+    no=V(no).normalized(); p=V(p); n=Netz(stoff('auge',.07,.05,1,bump=0,fleck=0,glanz=.9)); n.kugel(p,(r,r*.72,r*1.08),lambda d,q:mi(hx('#0b0403'),hx('#6a2d14'),max(0,-d.z-.15)*.8),0,1,32); n.fertig('auge')
+    w=Netz(stoff('glanzpunkt',.3,0,0,bump=0,fleck=0)); w.kugel(p+no*r*.6+V((.045,0,.062)),(r*.26,r*.14,r*.26),hx('#ffffff'),0,1,16); w.kugel(p+no*r*.66+V((-.03,0,-.05)),(r*.12,r*.08,r*.12),hx('#ffe9cf'),0,1,12); w.fertig('glanzpunkt')
+def zangen(c1,c2):   # schlanke, gebogene Kiefer mit Zähnen, leicht offen, damit sie nicht wie ein Schnabel wirken
+    k=Netz(stoff('horn',.32,.2,.5,bump=.25,bs=28,fleck=.15))
+    for e in(-1,1):
+        P=[V((1.22,e*.17,1.2)),V((1.36,e*.31,1.13)),V((1.52,e*.33,1.0)),V((1.63,e*.23,.89)),V((1.65,e*.08,.82))]; k.rohr(P,[.085,.085,.066,.042,.006],lambda t,q:mi(hx(c1),hx(c2),max(0,t-.35)*1.5),16,.7)
+        for j in range(4): t=.5+j*.12; p=P[int(t*4)].lerp(P[min(4,int(t*4)+1)],t*4%1); k.rohr([p,p+V((-.03,-e*.05,-.03)),p+V((-.05,-e*.09,-.05))],[.03,.02,.002],hx(c2),8)
+    k.fertig('kiefer',1)
+def kranz(z=1.66,x=.93,r=.27): return [(V((x+C(q)*r*.95,S(q)*r,z+.05*C(q)+.03*S(3*q))),V((C(q)*.6,S(q)*.8,.75))) for q in [k/11*TAU for k in range(11)]]
+def k_mutter():
+    def hi(m):
+        a,b,d=hx('#f2a596'),hx('#8e2f26'),hx('#5a1713')
+        h=hinterleib(m,(-.62,0,1.12),*((1.55,.58,.55) if KIND else (2.15,.86,.82)),-.06,lambda t,k,q,j:mi(mi(a,hx('#ffd5c6'),max(0,C(q))*.45),mi(b,d,max(0,-C(q))*.6),max(0,min(1,(k-.58)/.1))),hx('#ffcdbb'),6,.7); haare(flaeche(h,900,lambda p,n:n.z>-.2),.085,hx('#ffe0cc'),.0034)
+    def sch():
+        g=Netz(stoff('ranke',.7,.2,0,bump=.4,bs=40)); P=[p-n*.03 for p,n in kranz()]; g.rohr(P+[P[0]],[.018]*12,hx('#4f7a2a'),8); g.fertig('ranke',1)
+        for i,(p,n) in enumerate(kranz()): bluete(p,.085+.016*(i%3),('#ffffff','#ffd257','#f58aa8')[i%3],('#f2a81e','#b5541a','#ffe07a')[i%3],n)
+    k_ameise(('#8a3026','#30100c','#c8674c'),hi,lambda:(KIND or sch(),zangen('#a8482c','#2c0c07')),False)
+def brocken(p,r,c,m,s=0):   # ein echter Kiesel: Kugel mit Beulen
+    n=Netz(m); n.kugel(p,(r,r*R.uniform(.75,1),r*R.uniform(.6,.85)),c,.16,1.7/r*.35,20); n.fertig('kiesel')
+def k_graeber():
+    def hi(m):
+        a,b=hx('#6d4f33'),hx('#2c1c11')
+        h=hinterleib(m,(-.62,0,1.1),*((1.45,.54,.51) if KIND else (1.75,.66,.62)),-.10,lambda t,k,q,j:mi(mi(a,b,.15+.55*max(0,-C(q))),hx('#c9a573'),max(0,(k-.86)/.14)*.7),hx('#b98f5e'),6); haare(flaeche(h,700,lambda p,n:n.z>-.4),.07,hx('#d9b98a'),.0032)
+        st=stoff('kies',.85,.05,0,bump=.6,bs=26,fleck=.35)   # Erdkrumen haften auf dem Rücken
+        for i,(p,no) in enumerate(flaeche(h,16 if KIND else 54,lambda p,n:n.z<-.62)): brocken(V(p)-V(no)*.02,R.uniform(.035,.085),hx(('#6f5136','#8a6a48','#54402e')[i%3]),st)
+    def sch():
+        k=Netz(stoff('schaufel',.38,.2,.5,bump=.35,bs=30,fleck=.2))   # breite Grabkiefer mit Zacken
+        for e in(-1,1):
+            P=[V((1.28,e*.2,1.24)),V((1.46,e*.33,1.2)),V((1.68,e*.34,1.08)),V((1.86,e*.22,.94)),V((1.92,e*.06,.86))]; k.rohr(P,[.12,.17,.2,.16,.03],lambda t,q:mi(hx('#efd9a6'),hx('#7a5226'),max(0,t-.62)*1.6+.35*max(0,-S(q))),20,.5)
+            for j in range(4): t=.45+j*.14; p=P[int(t*4)].lerp(P[min(4,int(t*4)+1)],t*4%1); k.rohr([p+V((0,-e*.05,-.06)),p+V((.02,-e*.1,-.13)),p+V((.03,-e*.12,-.2))],[.05,.034,.004],hx('#a87a3c'),10)
+        k.fertig('kiefer',1)
+        if KIND: return
+        st=stoff('kiesel',.55,.05,.25,bump=.35,bs=22,fleck=.2)   # Krone aus blanken Kieseln
+        for i in range(9):
+            q=i/9*TAU; brocken((.93+C(q)*.235,S(q)*.25,1.71+.03*C(q)),.07,hx(('#cfc7ba','#a89a88','#e6e0d4')[i%3]),st)
+        for i in range(4): q=i/4*TAU+.5; brocken((.92+C(q)*.11,S(q)*.12,1.81),.068,hx(('#dcd5c8','#b5a896')[i%2]),st)
+        brocken((.92,0,1.91),.075,hx('#f2ede2'),st)
+    k_ameise(('#5d4029','#21140c','#94704a'),hi,sch,False)
+def k_sammler():
+    def hi(m):   # praller Honigbauch, die Rückenplatten sind auseinandergedrückt
+        A,L=(V((-1.22,0,1.12)),(.70,.60,.61)) if KIND else (V((-1.52,0,1.22)),(1.0,.9,.92)); h=Netz(stoff('honig',.24,.6,.35,bump=.05,bs=9,fleck=.16,fs=2.2,glanz=.5)); h.kugel(A,L,lambda d,p:mi(mi(hx('#f59a12'),hx('#ffc545'),max(0,d.z)**2*.7),hx('#a84a05'),max(0,min(1,-d.z*.75+.45*max(0,abs(d.x)-.55)))),.02,1.5,64); h.fertig('honig')
+        pl=Netz(m)
+        for j,x in enumerate((.72,.3,-.14,-.56,-.86)):
+            r=math.sqrt(max(0,1-x*x)); G=[]
+            for i in range(9):
+                u=x+(i/8-.5)*(.2-.02*j); rr=math.sqrt(max(.0,1-u*u)); G.append([pl.pt(A+V((u*L[0]*1.0,S(q)*rr*L[1],C(q)*rr*L[2]))*(1.012+.018*S(i/8*math.pi)),mi(hx('#8a4a16'),hx('#4a2208'),abs(i/8-.5)*1.4)) for q in [(k/16-.5)*1.5*(1-.35*abs(i/8-.5)*2) for k in range(17)]])
+            for i in range(8):
+                for k in range(16): pl.f.append((G[i][k],G[i][k+1],G[i+1][k+1],G[i+1][k]))
+        pl.fertig('platten')
+        if not KIND:
+            l=bpy.data.lights.new('honiglicht','POINT'); l.energy=14; l.color=(1,.55,.12); l.shadow_soft_size=.3; q=bpy.data.objects.new('honiglicht',l); q.location=A; sc.collection.objects.link(q)
+    def sch():
+        n=Netz(stoff('loewenzahn',.6,.3,0,bump=.1,bs=40,fleck=.1)); M=V((.93,0,1.9)); st=Netz(stoff('stiel2',.6,.2,0)); st.rohr([(.95,0,1.68),(.94,0,1.78),(.93,0,1.88)],[.035,.03,.045],hx('#7f9a3a'),10); st.fertig('blumenstiel',1)
+        for i in range(150):
+            z=1-i/150*1.15; q=i*2.39996; rr=math.sqrt(max(0,1-z*z)); d=V((C(q)*rr,S(q)*rr,z)).normalized(); l=.2+.05*(1-z); n.blatt([M+d*l*t/4+V((0,0,.03*(t/4)**2)) for t in range(5)],lambda t:.019*(1-.35*t),mi(hx('#ffcf2a'),hx('#f29a10'),max(0,1-z)*.7),.3,d.orthogonal(),2)
+        n.fertig('loewenzahn')
+    k_ameise(('#8a4a1c','#2e1506','#c9772c'),hi,lambda:(KIND or sch(),zangen('#a4561c','#2a1205')),False)
 exec(open(__file__.replace('modelle.py','reich.py')).read())
 globals()[N]()
 if 'vorn' in o or AUF:

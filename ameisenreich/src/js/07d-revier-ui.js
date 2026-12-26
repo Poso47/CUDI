@@ -253,7 +253,7 @@ function revSheet(){   // Info-Seite: nur zum Lesen, die Knöpfe sind im Feld
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && rpan && !modal){ rpan = null; revHud(); } });
 
 function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'none'}; rpan = null; if (RTUT[i] && cards.won <= i) settings.tippZu = false;   // etwas Neues: der Geist meldet sich wieder
-  begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; camStart(); hoverT = null; revHud(); if (!navigator.webdriver || /[?&#]geist/.test(location.href)) geistStart(); }
+  begin({mode:'story', level:i, species:'lasius', queen:cards.queen, deck:d}); G.tut = null; camStart(); hoverT = null; revHud(); if (!navigator.webdriver || /[?&#]geist/.test(location.href)) geistStart(); }
 function revEnd(won){
   const i = G.opts.level, L = STORY[i], first = won && i >= cards.won, got = [], K = KAP[kapOf(i)], vl0 = cards.vl, lv0 = {}; for (const k in cards.c) lv0[k] = cardLv(k);
   let nk = 0; { dayRoll(); misLevel(G.colonies[0]); if (won){ misAdd('win',1); if (sterneVon().every(Boolean)) misAdd('stern',1); } saveNek(); }
