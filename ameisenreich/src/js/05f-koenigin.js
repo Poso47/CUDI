@@ -39,7 +39,7 @@ const NAH=[[34,28,-18,-28,-52,132],[58,32,52,-14,34,136],[86,26,124,-2,130,134]]
 const TRITT={26:0,58:.08,90:.06,34:.5,60:.55,86:.52};   // Dreibein: vorn und hinten der einen Seite mit der Mitte der anderen
 const boden=([a,b,k,l,f,g])=>{if(KM&&KM.g!=null){const u=((KM.g+(TRITT[a]||0))%1+1)%1,vor=u<.42,q=vor?u/.42:(u-.42)/.58,x=(vor?-1+2*q*q*(3-2*q):1-2*q)*30,h=vor?Math.sin(q*Math.PI)*24:0;return [a,b,k+x*.42-KM.s*.5,l-h*.7-KM.h*.5,f+x-KM.s,g-h-KM.h];}return KM?[a,b,k-KM.s*.5,l-KM.h*.5,f-KM.s,g-KM.h]:[a,b,k,l,f,g];};
 const beine=(x,L,w,c)=>{L=L.map(boden);if(erbT('b'))ERB.T.lauf(x,L,w,c,ERB.nr++);else beine0(x,L,w,c);};
-const beine0=(x,L,w,c)=>L.forEach(([a,b,k,l,f,g])=>bein(x,a,b,k,l,f,g,w,c,f>50?1:-1));
+const beine0=(x,L,w,c)=>L.forEach(([a,b,k,l,f,g])=>koen.ohne&&koen.ohne.includes(a)?0:bein(x,a,b,k,l,f,g,w,c,f>50?1:-1));
 // kleine Krone sitzt am Hinterkopf, aus dem Material der Königin
 const krone=(x,a,b,s,t,f)=>{x.save();if(KM){x.translate(108,-6);x.rotate(.045*KM.k);x.translate(-108,6);}x.translate(a,b);x.rotate(t);x.scale(s,s);f();x.restore();};
 const flug=(x,P0,c1,c2,al,ader)=>{if(KM){x.translate(38,-26);x.rotate(KM.w*.022);x.scale(1,1+KM.w*.014);x.translate(-38,26);}const P=PP(P0);x.save();x.globalAlpha=al;const g=x.createLinearGradient(20,-30,-220,-60);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fill(P);x.globalAlpha=1;x.clip(P);x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=7;x.beginPath();x.moveTo(10,-40);x.lineTo(-240,-150);x.stroke();x.restore();x.lineJoin='round';x.strokeStyle=ader;x.lineWidth=2.6;return P;};
@@ -158,7 +158,7 @@ const mal=(x,f,q,stufe,erb,km)=>{x.save();x.scale(f,f);x.translate(268,246);x.li
 // gemerkte Bilder, die zuletzt gebrauchten bis KMAX Bildpunkte. Die ältesten geben ihren Speicher sofort frei
 let KN_=0;const KMAX=navigator.deviceMemory&&navigator.deviceMemory<=3?6e6:11e6;
 const koen=(q,stufe=5,b=620,erb='',ph=-1)=>{const id=q+stufe+'_'+b+erb+(ph<0?'':'#'+ph);if(K[id]){const c=K[id];delete K[id];return K[id]=c;}const c=document.createElement('canvas');c.width=b;c.height=Math.round(b*430/620);mal(c.getContext('2d'),b/620,q,stufe,erb,ph<0?null:KTAKT(ph/16*6.2832));KN_+=c.width*c.height;for(const k of Object.keys(K)){if(KN_<=KMAX)break;const o=K[k];KN_-=o.width*o.height;delete K[k];o.width=o.height=0;}return K[id]=c;};
-koen.max=KMAX;koen.frei=(x,b,q,stufe,erb,t,g,T)=>{const m=KFREI(t);if(T)koenMehr(m,T);if(g!=null){m.g=g;m.h=Math.sin(g*12.566)*4;m.s=0;m.k*=.6;}mal(x,b/620,q,stufe,erb||'',m);};   // g = Schritt beim Laufen
+koen.max=KMAX;koen.frei=(x,b,q,stufe,erb,t,g,T)=>{const m=KFREI(t);if(T)koenMehr(m,T);if(koen.pose)Object.assign(m,koen.pose);if(g!=null){m.g=g;m.h=Math.sin(g*12.566)*4;m.s=0;m.k*=.6;}mal(x,b/620,q,stufe,erb||'',m);};   // g = Schritt beim Laufen
 koen.W={OL,mix,lt,dk,PP,gl,chitin,bein,beine0,flug,auge,ERB,stufe:()=>KS};return koen;
 })();
 // Laufende Bewegung der Königin im Nest: auf flotten Geräten jedes Mal frisch gemalt, sonst aus 16 gemerkten Bildern. Wird sie angegriffen, bewegt sie sich doppelt so schnell
