@@ -48,7 +48,7 @@ function fnMischung(c,w){   // aus der Menge des Levels wird ein gemischter Trup
   const R = c.rev, i = G.opts.level, N = fnZahl(c,w), S = fnStufe(i), boss = R.boss && !R.bossK && (G.cfg.story.king || G.cfg.story.kings), solo = [{k:w.k, n:N, T:w.T}];
   if (w.neu && w.mit) return [{k:w.k, n:Math.max(1,Math.min(N,faGrenze(w.k,i))), T:w.T},{k:w.mit.k, n:Math.max(1,Math.round(w.mit.n*REV.wn*fnFaktor(c))), T:w.T}]; if (i < 6 || w.neu || boss || !FAT[w.k]) return solo;
   let z = R.wave*13; const wu = () => wuerfel(R.wz || 1,300+z++), B = N*faWert(w.k,w.T), da = (G.fnP || []).filter(k => FAT[k].r !== 'fern' && (k !== G.cfg.story.neu || R.wave > 1+G.cfg.story.waves.findIndex(x => x.neu)));
-  let E = null; for (let v=0;v<4;v++){ const masse = da.filter(k => FAT[k].r === 'masse'), k0 = wu() < .5 || !da.length ? w.k : (masse.length ? masse : da)[(wu()*(masse.length || da.length))|0], l = [k0]; let m = Math.floor(S.arten)+(wu() < S.arten%1 ? 1 : 0)+(fnFaktor(c) >= 1.15 ? 1 : 0);
+  let E = null; for (let v=0;v<4;v++){ const masse = da.filter(k => FAT[k].r === 'masse'), k0 = !da.length || wu() < .5 && da.includes(w.k) ? w.k : (masse.length ? masse : da)[(wu()*(masse.length || da.length))|0], l = [k0]; let m = Math.floor(S.arten)+(wu() < S.arten%1 ? 1 : 0)+(fnFaktor(c) >= 1.15 ? 1 : 0);
     for (const k of da.slice().sort(() => wu()-.5)) if (l.length < m && !l.includes(k) && !l.some(o => FAT[o].r === FAT[k].r && FAT[k].r !== 'masse')) l.push(k); E = l; if (l.slice().sort().join() !== R.fnV) break; }
   R.fnV = E.slice().sort().join(); const T = [[1],[.65,.35],[.55,.25,.2],[.5,.2,.16,.14],[.46,.18,.14,.12,.1]][Math.min(4,E.length-1)];
   return E.map((k,j) => ({k, n:Math.max(1,Math.min(faGrenze(k,i),Math.round(B*(T[j] || .1)/faWert(k,w.T)))), T:w.T})); }
