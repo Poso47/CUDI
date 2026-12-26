@@ -120,7 +120,15 @@ BA=[biss(17.75,50,2,.21),biss(18.72,60,14,.22),biss(19.62,45,20,.23),biss(20.48,
 VOR_=[biss(SCHNITT,*q) for q in((52,8,.34),(66,2,.36),(80,10,.36),(95,18,.36),(58,28,.38),(76,34,.40),(96,42,.40),(110,30,.36),(84,58,.42),(60,52,.40),(110,62,.40),(70,-12,.30),(90,-8,.30),(120,48,.34))]
 BB=[biss(21.62,33,4,.30),biss(22.72,25,24,.31),biss(23.80,36,-13,.30)]; BISSE=BA+BB
 for b_ in BISSE: SCHLUCK+=[b_['t']+.66,b_['t']+.84]
-def zust(t): return -1 if t<17 else sum(t>=b_['t']+.13 for b_ in BA) if t<SCHNITT else len(BA)+1+sum(t>=b_['t']+.13 for b_ in BB) if t<24.9 else 99
+# Danach frisst die Baby-Ameise weiter: zwei Bisse winzig, zwei Bisse schon größer. Höhe der Stelle = Höhe ihres Mauls
+T_LAUF,T_F1,T_F2,T_ZU=34.6,37.0,40.6,44.2; MUL=V((1.70,0,1.04))
+def hoehe(az,z_): return min(range(-60,50,2),key=lambda e:abs(stelle(az,e)[0].z-z_))
+BC=[biss(tb,az,hoehe(az,z_),r_) for tb,az,z_,r_ in((37.95,22,.31,.17),(39.25,6,.34,.18),(41.55,140,.42,.25),(42.95,126,.46,.27))]
+def zust(t):
+    if t>=T_ZU: return 99
+    if t>=24.9: return len(BA)+1+len(BB)+sum(t>=b_['t']+.13 for b_ in BC)
+    return zust0(t)
+def zust0(t): return -1 if t<17 else sum(t>=b_['t']+.13 for b_ in BA) if t<SCHNITT else len(BA)+1+sum(t>=b_['t']+.13 for b_ in BB) if t<24.9 else 99
 import bmesh
 bm=bmesh.new(); bm.from_mesh(HB.data); bmesh.ops.subdivide_edges(bm,edges=bm.edges[:],cuts=1,use_grid_fill=True); [setattr(v,'co',MH@v.co) for v in bm.verts]; bm.normal_update(); bm.verts.ensure_lookup_table()
 def drin(p,b_,k=1.0): q=p-b_['c']; return q.length<b_['r']*k*(1+.13*noise.noise(p*9)+.08*noise.noise(p*21))
@@ -139,9 +147,11 @@ def zustand(L):   # Panzer mit Löchern, darunter weiches Inneres mit Bissmulden
 bm.verts.index_update()
 for k_ in range(len(BA)+1): ZU.append(zustand(BA[:k_]))
 for k_ in range(len(BB)+1): ZU.append(zustand(BA+VOR_+BB[:k_]))
+for k_ in range(len(BC)): ZU.append(zustand(BA+VOR_+BB+BC[:k_+1]))
+ALLE=BISSE+BC
 STK=[]
-for i,b_ in enumerate(BISSE):   # das abgerissene Stück: Panzerscherbe mit Fleisch daran
-    vor=BA[:i] if i<len(BA) else BA+VOR_+BB[:i-len(BA)]; q=bm.copy(); bmesh.ops.delete(q,geom=[v for v in q.verts if not drin(v.co,b_) or any(drin(v.co,w) for w in vor)],context='VERTS'); me=bpy.data.meshes.new('st'); [setattr(v,'co',v.co-b_['P']) for v in q.verts]; q.to_mesh(me); q.free(); me.materials.append(HB.data.materials[0]); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); a=bpy.data.objects.new('stueck',me); sc.collection.objects.link(a); so=a.modifiers.new('s','SOLIDIFY'); so.thickness=.035; so.offset=-1; a.rotation_mode='QUATERNION'
+for i,b_ in enumerate(ALLE):   # das abgerissene Stück: Panzerscherbe mit Fleisch daran
+    vor=BA[:i] if i<len(BA) else BA+VOR_+(BB+BC)[:i-len(BA)]; q=bm.copy(); bmesh.ops.delete(q,geom=[v for v in q.verts if not drin(v.co,b_) or any(drin(v.co,w) for w in vor)],context='VERTS'); me=bpy.data.meshes.new('st'); [setattr(v,'co',v.co-b_['P']) for v in q.verts]; q.to_mesh(me); q.free(); me.materials.append(HB.data.materials[0]); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); a=bpy.data.objects.new('stueck',me); sc.collection.objects.link(a); so=a.modifiers.new('s','SOLIDIFY'); so.thickness=.035; so.offset=-1; a.rotation_mode='QUATERNION'
     n=Netz(fm); _ku(n,-b_['n']*b_['r']*.42,(b_['r']*.50,b_['r']*.62,b_['r']*.55),lambda d,p:mi(hx('#c4541e'),hx('#e88a3a'),.5+.5*noise.noise(p*13)),.55,3,20,i); f_=_fe(n,'stfl'); f_.parent=a; STK.append((a,f_))
 bm.free()
 def kiefer(t):   # Öffnung 0 zu, 1 weit
@@ -242,12 +252,12 @@ def spinn_lage(t):   # sie steht im Kokon, das Hinterende unten, der Kopf führt
     A[1]=A[1].lerp(K_-f*.11*g,.6); return [LG(a) for a in A],g,LG(K_),KRO@q
 # Aufgebissen wird nur eine Stelle: ein unregelmäßiges Loch zur Seite, ein Fetzen klappt heraus, der Rest bleibt stehen
 def fenster_k(v):   # Mitte und halbe Breite des Lochs auf Höhe v
-    return .5+.16*S(v*7+1),.82*math.sqrt(max(0,1-((v-.33)/.36)**2))*(1+.16*S(v*27)+.10*S(v*51+2))
+    return 1.15+.16*S(v*7+1),.80*math.sqrt(max(0,1-((v-.58)/.34)**2))*(1+.16*S(v*27)+.10*S(v*51+2))
 def lochrand(te,v):
     m_,h=fenster_k(v); return (m_+h,m_-h+TAU) if te==0 else (m_-h,m_+h)
-RI=V((C(.5),S(.5),0)); ANG=[LG(V((KOK.x,KOK.y,.02))),LG(V((KOK.x,KOK.y,.06))+RI*.30)]
+RI=V((C(.5),S(.5),0)); ANG=[LG(V((KOK.x,KOK.y,.02))),HU(.58,1.90)]
 def schale(te):
-    n=Netz(sm); NQ_,NV_=64,60; ix={}; v0,v1=(.015,.985) if te==0 else (.03,.66)
+    n=Netz(sm); NQ_,NV_=64,60; ix={}; v0,v1=(.015,.985) if te==0 else (.25,.92)
     for a in range(NV_+1):
         for b_ in range(NQ_+1): v=v0+(v1-v0)*a/NV_; q0,q1=lochrand(te,v); ix[a,b_]=_pt(n,HU(v,q0+(q1-q0)*b_/NQ_,.001),mi(hx('#caa066'),hx('#ecd3a0'),.5+.5*noise.noise(HU(v,q0+(q1-q0)*b_/NQ_)*6)))
     for a in range(NV_):
@@ -257,7 +267,7 @@ SCH=[schale(0),schale(1)]; HALB=[]
 for te,(b0,e0) in enumerate(SCH):   # gerissene Fäden, die Enden fransen aus
     n=Netz(sm)
     for i in range((800,230)[te]):
-        v0=RS.uniform(.02,.96) if te==0 else RS.uniform(.05,.64); dv=RS.uniform(-.13,.13); a0,a1=lochrand(te,v0)
+        v0=RS.uniform(.02,.96) if te==0 else RS.uniform(.27,.90); dv=RS.uniform(-.13,.13); a0,a1=lochrand(te,v0)
         if a1-a0<.25: continue
         if te==0 and a1-a0<6: a0-=RS.uniform(-.10,.22); a1+=RS.uniform(-.10,.22)
         P2=[]
@@ -338,12 +348,51 @@ def puppe(t):   # 29,5 bis 29,7 zu und dicht (hier steht der Film für die Wahl)
 JK=figur('k_ameise',True); JM=bpy.data.objects.new('jung',None); sc.collection.objects.link(JM); JM.scale=(.52,)*3; JM.location=(KOK.x,KOK.y,0)
 for b in JK['kn'].values(): b.parent=JM
 BLASS=[faerb(m,'#f2bd74',0) for m in {m for k_,b in JK['obj'] for m in b.data.materials} if not any(q in m.name.lower() for q in('aug','glanz','pup','iris')) and m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].links]; print('Stoffe jung',[m.name for m in {m for k_,b in JK['obj'] for m in b.data.materials}],flush=True)
-def regie_j(t):
-    x=bahn([(0,-.30),(33.2,-.30),(34.0,.25),(34.6,.55),(35.4,1.55),(36.2,2.1),(60,2.2)],t)
-    return dict(x=x,y=0,z=bahn([(0,-.1),(33.0,-.08),(33.6,.06),(36,-.02),(37,.06),(60,.04)],t),nick=bahn([(0,.2),(33.2,.15),(33.9,-.12),(34.8,.1),(36.3,-.02),(37.4,-.16),(60,-.16)],t),roll=.03*S(t*2.1),gier=bahn([(0,-.55),(36,-.5),(37.2,-.38),(60,-.38)],t),kopf=(bahn([(0,.4),(33.4,.3),(34.0,-.2),(35,.15),(36.2,.2),(37.2,-.28),(60,-.28)],t),bahn([(0,0),(34.2,.4),(35.0,-.4),(35.8,.3),(36.8,-.25),(60,-.2)],t)),kief=bahn([(0,.1),(34,.6),(35,.2),(37,.45),(60,.3)],t),leib=(.08*S(t*2.2),.06*S(t*1.6)),hand={},fuhl=bahn([(0,-1.0),(33.5,-.9),(34.3,.35),(35,-.2),(36,.2),(37.2,.35),(60,.3)],t))
-LJ=Laeufer(JK,regie_j); LAJ=[]; T0J=32.4; TEND=39.0
-for i in range(-60,int((TEND-T0J)/DT)+3): X=LJ.schritt(T0J+i*DT,DT); LAJ.append({k:v.copy() for k,v in X.items() if k!='tuch'})
-LAJ=LAJ[60:]
+def regie_j(t):   # liegt im Kokon nach rechts, dreht sich zum Loch, klettert über die Klappe heraus und wendet sich zur Mutter
+    y=bahn([(0,.35),(33.35,.35),(33.75,-.10),(34.2,-1.9),(34.75,-3.7),(60,-3.9)],t)
+    return dict(x=bahn([(0,-.35),(33.3,-.35),(33.8,.10),(34.3,.35),(34.8,.75),(60,.9)],t),y=y,z=bahn([(0,.45),(33.3,.45),(33.8,.55),(34.3,.10),(34.7,0),(60,0)],t),nick=bahn([(0,.1),(33.3,.05),(33.8,-.10),(34.1,.28),(34.6,.02),(60,0)],t),roll=.05*S(t*7),gier=bahn([(0,-.35),(33.2,-.45),(33.7,-1.25),(34.3,-1.15),(34.8,-.45),(60,-.4)],t),kopf=(bahn([(0,.3),(33.3,.2),(33.7,-.30),(34.2,.05),(34.7,-.1),(60,-.1)],t),bahn([(0,0),(33.6,-.2),(34.0,.35),(34.4,-.3),(34.8,.3),(60,.2)],t)),kief=bahn([(0,.1),(33.2,.8),(33.4,.1),(33.6,.7),(34.4,.2),(60,.3)],t),leib=(.08*S(t*4.2),.06*S(t*3.1)),hand={},fuhl=bahn([(0,-1.0),(33.4,-.9),(33.9,.3),(34.4,-.1),(60,.2)],t))
+def stand(b_,o,g,k):   # wo ihr Leib steht, damit das Maul genau an der Bissstelle ist
+    n_=b_['n']; gi=math.atan2(-n_.y,-n_.x); l=(b_['P']-o)/g; m_=JK['nacken'].x+(MUL.x-JK['nacken'].x)*k; return l.x-C(gi)*m_,l.y-S(gi)*m_,gi
+def fress_regie(BI,o,g,her,k):   # zupacken, zerren, Stück reißt ab, kauen. her = woher sie kommt (Ort, Zeit)
+    ST=[stand(b_,o,g,k) for b_ in BI]; kx_,ky_,kg_=[],[],[]
+    if her: (x0,y0,ta,tb)=her; kx_+=[(ta,x0),(tb,ST[0][0]-.10*C(ST[0][2]))]; ky_+=[(ta,y0),(tb,ST[0][1]-.10*S(ST[0][2]))]; w0=math.atan2(ST[0][1]-y0,ST[0][0]-x0); kg_+=[(ta,w0),(tb-.7,w0),(tb,ST[0][2])]
+    for b_,(x,y,gi) in zip(BI,ST):
+        T_=b_['t']; c_,s_=C(gi),S(gi)
+        for d_,v_ in((-.55,-.10),(-.22,-.20),(-.02,.0),(.10,.0),(.24,-.12),(.60,-.16),(.90,-.13)): kx_.append((T_+d_,x+c_*v_)); ky_.append((T_+d_,y+s_*v_))
+        kg_+=[(T_-.5,gi),(T_+.55,gi)]
+    kx_,ky_,kg_=sorted(kx_),sorted(ky_),sorted(kg_)
+    def regie(t):
+        ni,ki,ku,kd=0,.22,.0,0
+        for b_ in BI:
+            q=t-b_['t']
+            if -.55<q<=.10: ku=bahn([(-.55,0),(-.24,-.30),(-.02,.0),(.10,.02)],q); ki=bahn([(-.55,.2),(-.18,1.0),(-.05,1.0),(.04,.08),(.10,.08)],q)
+            elif .10<q<.45: ku=bahn([(.10,.02),(.24,-.34),(.45,-.22)],q)+.05*S(q*46); kd=.10*S(q*31); ki=.10
+            elif .45<=q<1.15: ku=-.10+.05*S(q*19); ki=.12+.42*abs(S((q-.45)*15))*max(0,1-(q-.45)*.8)
+        return dict(x=bahn(kx_,t),y=bahn(ky_,t),z=.015*S(t*5),nick=.04+.03*S(t*3.1),roll=.02*S(t*2.4)+kd*.4,gier=bahn(kg_,t),kopf=(ku,kd),kief=ki,leib=(.07*S(t*2.6),.05*S(t*1.9)),hand={},fuhl=.15+.25*S(t*5.3)*S(t*1.7))
+    return regie
+def regie_e(t):   # satt und größer: sie dreht sich von der leeren Hülle weg, richtet sich auf und schaut heraus
+    q=t-T_ZU; return dict(x=bahn([(0,.0),(.5,.0),(2.0,.55),(60,.6)],q),y=bahn([(0,0),(.5,0),(2.0,-.25),(60,-.25)],q),z=bahn([(0,-.08),(1.4,.0),(2.6,.07),(60,.05)],q)+.010*S(t*2.4),nick=bahn([(0,.12),(1.2,.05),(2.6,-.16),(60,-.16)],q),roll=.02*S(t*2.1),gier=bahn([(0,.15),(.5,.1),(1.8,-.45),(60,-.48)],q),kopf=(bahn([(0,.32),(.6,.30),(1.5,.05),(2.6,-.28),(60,-.26)],q),bahn([(0,.2),(1.0,.1),(2.4,-.25),(60,-.2)],q)),kief=.12+(.35*abs(S(t*11)) if q<1.1 else .15),leib=(.07*S(t*2.2),.05*S(t*1.6)),hand={},fuhl=bahn([(0,-.2),(1.3,.1),(2.6,.38),(60,.3)],q)+.06*S(t*3.4))
+def regie_l(t):   # tapsig zur Mutter, bleibt kurz stehen und wittert
+    q=t-T_LAUF; h=bahn([(0,1),(1.0,1),(1.25,0),(1.6,0),(1.85,1),(60,1)],q)
+    return dict(x=bahn([(-9,-1),(0,.55),(1.05,2.5),(1.75,2.6),(2.7,4.7),(60,5)],q),y=bahn([(-9,-3),(0,-3.55),(1.05,-4.1),(1.75,-4.1),(2.7,-3.6),(60,-3.5)],q),z=.05*abs(S(t*8.5))*h,nick=.03+.05*S(t*8.5)*h,roll=.09*S(t*8.5)*h,gier=bahn([(-9,-.5),(0,-.35),(1.0,-.05),(1.7,.02),(2.7,.35),(60,.35)],q),kopf=(bahn([(0,-.05),(1.0,0),(1.3,-.30),(1.65,-.30),(2.0,0),(60,0)],q),bahn([(0,.25),(.6,-.2),(1.2,.15),(1.7,.25),(60,.1)],q)),kief=.2+.15*S(t*4),leib=(.10*S(t*8.5+1),.09*S(t*4.2)),hand={},fuhl=bahn([(0,0),(1.2,.35),(1.7,.35),(2.1,0),(60,0)],q)+.10*S(t*11))
+O1=V((KOK.x+.6,KOK.y,0)); O2=V((LSP.x+.9,LSP.y-1.6,0)); O3=V((LSP.x-.45,-1.75,0)); G0,G1,G2,G3=.29,.29,.42,.56
+JS=[dict(a=31.4,b=T_LAUF,o=V((KM.x+.15,KM.y,0)),g=G0,r=regie_j,k=1.30),dict(a=T_LAUF,b=T_F1,o=V((KM.x+.15,KM.y,0)),g=G0,r=regie_l,k=1.30),dict(a=T_F1,b=T_F2,o=O1,g=G1,r=fress_regie(BC[:2],O1,G1,None,1.30),k=1.30),dict(a=T_F2,b=T_ZU,o=O2,g=G2,r=fress_regie(BC[2:],O2,G2,None,1.15),k=1.15),dict(a=T_ZU,b=99,o=O3,g=G3,r=regie_e,k=1.0)]
+TEND=48.8
+for e_ in JS:
+    L_=Laeufer(JK,e_['r']); T1=min(e_['b'],TEND); Q_=[L_.schritt(e_['a']+i*DT,DT) for i in range(-60,int((T1-e_['a'])/DT)+3)][60:] if 0 else None
+    Q_=[]
+    for i in range(-60,int((T1-e_['a'])/DT)+3): Q_.append({k:v.copy() for k,v in L_.schritt(e_['a']+i*DT,DT).items() if k!='tuch'})
+    e_['L']=Q_[60:]
+def mix(A,B,f): a,b=A.decompose(),B.decompose(); a[1].normalize(); return a[0].lerp(b[0],f),a[1].slerp(b[1],f)
+KOPFT=[k_ for k_ in JK['kn'] if k_ in('K','C','Kl','Kr')]
+def jszene(t): return next((e for e in JS if t<e['b']),JS[-1])
+def jlage(t,k_):
+    e=jszene(t); L_=e['L']; q=max(0,min(len(L_)-2,(t-e['a'])/DT)); i=int(q)
+    p_,q_=mix(L_[i][k_],L_[i+1][k_],q-i)
+    if e['k']!=1 and k_ in KOPFT: pk,qk=mix(L_[i]['K'],L_[i+1]['K'],q-i); n_=pk+qk@JK['nacken']; p_=n_+(p_-n_)*e['k']
+    return p_,q_
+def mund_j(t): e=jszene(t); p_,q_=jlage(t,'K'); return e['o']+(p_+q_@MUL*e['k'])*e['g'],q_
+for b_ in BC: m_,_q=mund_j(b_['t']+.04); print('BISS',b_['t'],'Maul daneben',round((m_-b_['P']).length,3),'Stelle',[round(c_,2) for c_ in b_['P']],'Maul',[round(c_,2) for c_ in m_],flush=True)
 # ---------- Einstellungen: von..bis in Sekunden, Kamera
 FA=sum((b_['P'] for b_ in BA),V((0,0,0)))/len(BA); FB=sum((b_['P'] for b_ in BB),V((0,0,0)))/len(BB)
 EIN=[
@@ -358,8 +407,11 @@ EIN=[
  (27.3,29.5,[(0,KOK+V((-.5,-3.9,1.2)),KOK+V((0,0,.98)),40),(2.2,KOK+V((.3,-3.8,.95)),KOK+V((0,0,1.08)),43)],[(0,-.03),(2.2,.03)]),
  (29.5,T_IN,[(0,KM+V((-.5,-4.6,1.1)),KM+V((0,0,.12)),38),(.05,KM+V((-.35,-3.4,.75)),KM+V((0,0,.06)),38),(.10,KM+V((-.05,-1.5,.25)),KM+V((.05,0,.03)),36),(.14,KM+V((.08,-.66,.05)),KM+V((.08,0,.02)),34)],[(0,.0),(.14,.05)]),
  (T_IN,31.4,[(0,KM+V((.10,-3.05,.36)),KM+V((.06,0,.36)),30),(.05,KM+V((.02,-2.34,.50)),KM+V((.0,0,.42)),22),(.10,KM+V((.0,-2.12,.50)),KM+V((.0,0,.42)),20.5),(T_ENT-T_IN,KM+V((.0,-2.12,.50)),KM+V((.0,0,.42)),20.5),(.55,KM+V((-.15,-2.2,.55)),KM+V((0,0,.10)),30),(1.76,KM+V((.40,-2.0,.45)),KM+V((.08,0,.02)),32)],[(0,.05),(.05,0),(1.76,0)]),
- (31.4,34.6,[(0,(-2.7,-6.0,.5),(-3.95,-1.2,1.15),36),(3.2,(-2.3,-6.0,.45),(-3.6,-1.3,1.05),33)],[(0,-.03),(3.2,.05)]),
- (34.6,39.0,[(0,(-1.2,-4.9,.35),(-3.1,-1.5,.65),30),(1.9,(-1.0,-4.4,.30),(-2.7,-1.7,.62),32),(4.4,(-1.15,-4.0,.34),(-2.72,-1.85,.70),37)],[(0,.06),(4.4,0)])]
+ (31.4,34.6,[(0,(KM.x+.9,-5.4,.62),(KM.x+.35,-1.3,.52),38),(1.9,(KM.x+.7,-5.0,.50),(KM.x+.25,-1.4,.44),40),(3.2,(KM.x+.9,-5.1,.42),(KM.x+.35,-1.6,.36),40)],[(0,-.03),(3.2,.03)]),
+ (T_LAUF,T_F1,[(0,(KM.x+1.4,-4.9,.34),(KM.x+.55,-2.0,.28),40),(1.3,(KM.x+1.9,-4.7,.26),(KM.x+1.05,-2.0,.28),42),(2.4,(KM.x+2.1,-4.8,.30),(KM.x+1.45,-1.8,.32),40)],[(0,.03),(2.4,-.02)]),
+ (T_F1,T_F2,[(0,BC[0]['P']+V((.35,-2.5,.24)),BC[0]['P']+V((-.24,-.0,.03)),38),(1.8,BC[0]['P']+V((.10,-2.15,.18)),BC[0]['P']+V((-.18,-.0,.03)),42),(3.6,BC[1]['P']+V((-.02,-2.3,.20)),BC[1]['P']+V((-.18,.0,.03)),44)],[(0,-.03),(3.6,.04)]),
+ (T_F2,T_ZU,[(0,BC[2]['P']+V((-1.2,-3.0,.32)),BC[2]['P']+V((.32,-.20,.02)),36),(3.6,BC[2]['P']+V((-.55,-3.0,.26)),BC[2]['P']+V((.24,-.25,.02)),40)],[(0,-.05),(3.6,.03)]),
+ (T_ZU,TEND,[(0,O3+V((1.3,-3.6,.40)),O3+V((.15,.1,.55)),32),(2.2,O3+V((1.0,-3.1,.32)),O3+V((.35,0,.60)),33),(4.6,O3+V((.95,-2.7,.36)),O3+V((.50,0,.66)),36)],[(0,.05),(4.6,0)])]
 ENDE=EIN[-1][1]
 DEHN=[(0,8.3,1),(8.3,11.6,1.75),(11.6,29.5,1),(29.5,31.4,6.5),(31.4,ENDE,1)]; FILM=sum((b_-a_)*k_ for a_,b_,k_ in DEHN)
 def tz(f):   # Filmzeit -> Szenenzeit
@@ -402,7 +454,6 @@ def teil_setzen(t):
 N=int(FILM*FPS); LISTE=[int(v) for v in OPT['bilder'].split(',')] if 'bilder' in OPT else list(range(int(OPT.get('von',0)),min(N,int(OPT.get('bis',99999))),int(OPT.get('schritt',1)))); spur={}
 def merk(b,f,p,q):
     l=spur.setdefault(b,[[],[],[]]); q=-q if l[2] and q.dot(l[2][-1])<0 else q; l[0].append(f); l[1].append(p); l[2].append(q)
-def mix(A,B,f): a,b=A.decompose(),B.decompose(); a[1].normalize(); return a[0].lerp(b[0],f),a[1].slerp(b[1],f)
 def larve_stand(t):
     if 8.3<=t<11.6: return geburt_lage(t)
     if 17.0<=t<24.9: return fress_lage(t)
@@ -410,13 +461,15 @@ def larve_stand(t):
     if t>=24.9: return spinn_lage(t)
     W,g=larve_glieder(t); return W,g,W[0],(W[0]-W[1]).to_track_quat('X','Z')
 def lagen(t):
-    A,B,f=kx(t); L=[(b,*mix(A[k_],B[k_],f)) for k_,b in KA['kn'].items()]; q=max(0,min(len(LAJ)-2,(t-T0J)/DT)); i=int(q); L+=[(b,*mix(LAJ[i][k_],LAJ[i+1][k_],q-i)) for k_,b in JK['kn'].items()]
+    A,B,f=kx(t); L=[(b,*mix(A[k_],B[k_],f)) for k_,b in KA['kn'].items()]; L+=[(b,*jlage(t,k_)) for k_,b in JK['kn'].items()]
     W,g,K_,kq=larve_stand(t); L.append((LKO,K_,kq)); au=kiefer(t)
     for b,e in KIL: L.append((b,K_+kq@(V((.095,e*.062,-.040))*g),kq@Rz(e*(.10+.62*au)).to_quaternion()))
-    for (a_,_f),b_ in zip(STK,BISSE):
+    for (a_,_f),b_ in zip(STK,ALLE):
+        if b_['t']>30:
+            u=min(1,max(0,(t-b_['t']-.11)/.05)); m_,mq=mund_j(t); m0,q0=mund_j(b_['t']+.11); dq=mq@q0.inverted() if u>0 else Quaternion(); L.append((a_,b_['P'].lerp(m_+dq@(b_['P']-m0),u),dq)); continue
         u=min(1,max(0,(t-b_['t']-.13)/.05)); m_,mq=maul(t,1.05 if t<SCHNITT else 1.55) if b_['t']-.2<t<b_['t']+1.0 and (t<SCHNITT)==(b_['t']<SCHNITT) else (b_['P'],Quaternion()); m0,q0=maul(b_['t']+.13,1.05 if b_['t']<SCHNITT else 1.55); dq=mq@q0.inverted() if u>0 else Quaternion(); L.append((a_,b_['P'].lerp(m_+dq@(b_['P']-m0),u),dq))
-    a=bahn([(0,0),(32.5,0),(32.7,.06),(32.9,.05),(33.15,.22),(33.35,.18),(33.75,1.25),(34.05,1.92),(34.25,1.80),(60,1.84)],t); ne=bahn([(0,0),(32.6,0),(33.4,.05),(34.0,-.13),(34.6,-.10),(60,-.10)],t); z=.012*S(t*37)*(1 if 31.8<t<33.1 else 0)
-    ac_=KRQ@V((-RI.y,RI.x,0)); L.append((SCH[0][1],ANG[0],Matrix.Rotation(ne+z,4,ac_).to_quaternion())); L.append((SCH[1][1],ANG[1],(Matrix.Rotation(a+z,4,ac_)).to_quaternion()))
+    a=bahn([(0,0),(32.5,0),(32.7,.06),(32.9,.05),(33.15,.22),(33.35,.18),(33.62,1.35),(33.88,2.42),(34.02,2.26),(34.16,2.36),(60,2.35)],t); ne=bahn([(0,0),(32.6,0),(33.4,.05),(34.0,-.13),(34.6,-.10),(60,-.10)],t); z=.012*S(t*37)*(1 if 31.8<t<33.1 else 0)
+    ac_=KRQ@V((-RI.y,RI.x,0)); L.append((SCH[0][1],ANG[0],Matrix.Rotation(ne+z,4,ac_).to_quaternion())); L.append((SCH[1][1],ANG[1],(Matrix.Rotation(a+z,4,V((1,0,0)))).to_quaternion()))
     return L
 for e in(SCH[0][1],SCH[1][1]): e.rotation_mode='QUATERNION'
 for i in LISTE:
@@ -443,17 +496,17 @@ for i in LISTE:
     oeffne(t) if 8.2<t<12.7 or i==LISTE[0] else None; st_=zust(t); [setattr(b,'hide_render',st_>=0) for b in HEIL]
     for j,L in enumerate(FR): [setattr(b,'hide_render',not(st_==99 and j==4)) for b in L]
     for j,L in enumerate(ZU): [setattr(b,'hide_render',j!=st_) for b in L]
-    for (a_,f_),b_ in zip(STK,BISSE):
+    for (a_,f_),b_ in zip(STK,ALLE):
         s_=t-b_['t']; k_=bahn([(.13,1),(.44,.94),(.50,.70),(.62,.66),(.68,.40),(.80,.36),(.88,.0),(9,0)],s_); a_.hide_render=f_.hide_render=not(.13<=s_<.88); a_.scale=(max(.001,k_),)*3
     for b in [LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]: b.hide_render=not(8.3<=t<S_K3 or T_IN<=t<T_ENT)
     LKO.scale=(lg,)*3; [setattr(b,'scale',(lg,)*3) for b,_e in KIL]
     for b,vm,i_ in FAD: b.hide_render=not fad_da(vm,i_,t)
-    puppe(t); [setattr(q_,'default_value',bahn([(0,.92),(34.2,.92),(35.6,.70),(38.0,.06),(38.7,0),(60,0)],t)) for q_ in BLASS]
+    puppe(t); [setattr(q_,'default_value',bahn([(0,.92),(35,.92),(T_F1,.80),(T_F2-.01,.66),(T_F2,.34),(T_ZU-.01,.22),(T_ZU,.12),(T_ZU+1.5,0),(60,0)],t)) for q_ in BLASS]
     for b,_e in SCH: b.hide_render=t<31.4
     for b in HALB: b.hide_render=t<=32.6
     KOL.location=(KM.x+.25,KM.y-.95,1.55) if t<31.4 else (KOK.x,KOK.y,.9); KOL.data.energy=11 if 29.5<=t<31.4 else bahn([(0,0),(29,0),(31,6),(32,14),(32.5,8),(33.0,26),(34,5),(60,3)],t)*(1+.3*S(t*5))
-    for b in JOB: b.hide_render=t<33.05
-    JM.scale=(bahn([(0,.27),(33.1,.28),(34.5,.52),(60,.52)],t),)*3   # entfaltet sich erst beim Schlüpfen
+    for b in JOB: b.hide_render=t<33.3
+    [setattr(JK['kn'][k_],'scale',(jszene(t)['k'],)*3) for k_ in KOPFT]; JM.scale=(jszene(t)['g'],)*3; JM.location=jszene(t)['o']+V((0,0,bahn([(0,.22),(33.85,.22),(34.35,0),(60,0)],t)))
     teil_setzen(t); _,_,br,ab_=kamera(t); c.lens=br; c.dof.focus_distance=ab_; c.dof.aperture_fstop=.55 if T_IN<=t<31.4 else 1.4
     innen=T_IN<=t<31.4; bleibt={b.name for b in INN+INL+PUP+[LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]}
     if innen:
