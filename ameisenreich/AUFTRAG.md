@@ -409,7 +409,8 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 - [x] Urei und Kronenjagd bauen ✔
 - [x] Eroberung und Lange Nacht: entfallen (Nutzer 26.12.)
 - [x] Alle vier Modi auf Fehler prüfen, faire Suche, eigene oder Zufallskarten
-- [ ] Hochwasser und Belagerung: Skizzen, nach dem Ja bauen
+- [x] Hochwasser: gebaut, getestet, Testmenü (Fassung 41)
+- [ ] Belagerung: Skizze nochmals gezeigt, wartet auf das Ja, dann bauen
 
 ## Danach (Nutzer 26.12.)
 - [ ] Kampf-Animationen im ganzen Spiel, alle Tiergruppen und Gegner: erst bewegte Probe, dann Einbau. Beginn erst, wenn die aktuellen Aufgaben fertig sind

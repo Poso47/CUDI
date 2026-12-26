@@ -21,7 +21,7 @@ function zugSchritt(a,k){   // eine Ameise im Zug: erst zur alten Kammer, dann i
   a.inn = t > .001 ? {i:Z.W[i], j:Z.W[i+1], t} : {i:Z.W[i], j:Z.W[i], t:1}; return true;
 }
 function zugTakt(c,dt){
-  const R = c.rev, Z = R.zug; if (!Z) return; const eile = R.inv.length ? 2.6 : 1;
+  const R = c.rev, Z = R.zug; if (!Z) return; if (Z.flut) return flutZug(c,dt); const eile = R.inv.length ? 2.6 : 1;
   if (eile > 1) for (const a of Z.F) if (a.zug && (a.task === 'kampf' || a.task === 'wache')) a.zug = null;   // Angriff: Kämpferinnen lassen den Zug stehen, die Königin eilt
   if (!Z.geht){ if (eile > 1 || G.t-Z.t0 > ZUG.warte || G.t-Z.t0 > .8 && Z.F.every(a => a.dead || !a.zug || a.zug.da)) Z.geht = G.t; else return; }
   const u = G.t-Z.geht, v = Z.v*eile*Math.min(1,.25+u*1.1)*(Z.s < Z.L ? Math.min(1,.35+(Z.L-Z.s)*.8) : 1); Z.s += v*dt; Z.ph += Z.s < Z.L ? v*dt : 0;

@@ -87,6 +87,7 @@ function tmFeind(k,wie){ tmIn(c => { const g = G, R = c.rev, p = tmNah(c,190,260
   tmZeig((p.x+c.x)/2,(p.y+c.y)/2); },(L,i) => !!(L.waves && L.waves.length),2); }
 function tmSchluepf(){ tmSichern(); if (cards.won < 26) tmStand(26); cards.lar = [0,1,2,3].slice(0,LT.max).map(r => ({sp:rollSp(r,[],true) || rollSp(0,[],true), r, f:LT.futter[r], lv:LT.level[r]-1})); saveCards(); const k = TM.karten; TM.karten = 0; try { tmLevel(26,1); } finally { TM.karten = k; } endGame(true); }
 function tmDuell(mo){ return tmSeite(MODI[mo].ab || 20,() => { goPage('duel'); DU.mo = mo; duelUeben(); }); }
+const tmFlut = t => () => { tmDuell(4)(); let n = 0; const u = setInterval(() => { if (++n > 60) return clearInterval(u); if (DU.me && DU.peer && !DU.play && !DU.me.ready){ DU.me.ready = 1; duelPush(); duelSync(); } if (!duelOn() || !G.fl) return; clearInterval(u); if (!t) return; const c = G.colonies[0], ab = FL.angriff-6; tmNest(c,1); c.hp = c.maxHp; G.t = Math.min(t,ab); if (t > ab){ setView('mitte'); for (let k=0;k<2500 && duelOn() && G.t < t;k++){ step(STEP); if (k%30 === 0) duelPush(); if (k === 600) for (const sp of c.rev.deck.filter(mitteCan)){ DU.pick[sp] = 6; } if (k === 601) duelSend(); } } DU.t0 = Date.now()-G.t/TEMPO*1000; },120); };
 const TMENUE = {
   ereignis:['Im Level', () => [
     ['Zeit und Vorrat',[['1 Minute vor',() => tmVor(60)],['5 Minuten vor',() => tmVor(300)],['Lager voll',() => tmIn(c => { c.food = revStore(c); c.rev.qf = Math.max(c.rev.qf,60); })],['Lager leer',() => tmIn(c => { c.food = c.rev.qf = 0; })],['+50 Chitin',() => tmIn(c => { c.mat.chit += 50; })],['Karte aufdecken',() => tmIn(() => { G.fog.fill(1); G.fogDirty = true; setView('surface'); })]]],
@@ -109,6 +110,7 @@ const TMENUE = {
     ['Zucht und Erbgut',[['Zucht',tmSeite(45,tmZucht(0))],['Mutation',tmSeite(45,tmZucht(1))],['Kreuzung',tmSeite(45,tmZucht(2))],['Erbstücke',tmSeite(45,tmZucht(3))],['+50 Erbgut je Sorte',() => { tmSichern(); cards.erb = cards.erb.map(n => n+50); saveCards(); syncMenu(); toast('Je 50 Erbgut dazu.','good'); }]]],
     ['Schatzkammer',[['Schätze',tmSeite(5,tmShop('fenster'))],['Juwelen',tmSeite(5,tmShop('waben'))],['Traumkarten',tmSeite(5,tmShop('wunsch'))],['Nektar',tmSeite(5,tmShop('nektar'))],['+500 Nektar',() => { tmSichern(); nektar(500,'Test'); syncMenu(); toast('500 Nektar dazu.','good'); }]]],
     ['Duell gegen den Computer',[['Normales Duell',tmDuell(0)],['Splitterraub',tmDuell(1)],['Urei',tmDuell(2)],['Kronenjagd',tmDuell(3)]]],
+    ['Hochwasser gegen den Computer',[['Von vorn',tmFlut(0)],['Ab Angreifen',tmFlut(FL.bau)],['Ab Hochwasser',tmFlut(FL.angriff-6)],['Schluss auf dem Hügel',tmFlut(FL.ende-22)]]],
     ['Raum bricht auf',[['Karten','ka'],['Schatzkammer','sc'],['Aufgaben','au'],['Duell','du']].map(([n,k]) => [n,tmRaum(k)])],
   ]],
   film:['Film', () => [
