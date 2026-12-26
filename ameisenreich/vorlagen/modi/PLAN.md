@@ -91,5 +91,5 @@ Beide spielen auf **einer gemeinsamen Wiese**. Das ist technisch neu: Im Duell u
 - **Vor der Suche einstellbar:** mit den eigenen Karten oder mit Zufallskarten. Zufallskarten richten sich immer nach dem Fortschritt.
 - **Zu starke Gegner treten nie gegen neue Spieler an.** Die Suche richtet sich nach dem Fortschritt.
 
-## Hochwasser, dritter Vorschlag ○ (erst Erklärung, noch keine Skizze)
-Ein gemeinsames Feld wie bei Urei und Kronenjagd. Wasser steigt überall gleich hoch und ist vorher angezeigt, tiefe Stellen verschwinden zuerst. Jede Seite hat 10 Larven im Nest und trägt sie auf Hügel. Kurzer Weg unten (bald überflutet) oder langer Weg oben. Trägerinnen kämpfen nicht, Begleiterinnen schon. Am Ende steht nur noch der große Hügel in der Mitte. Es gewinnt, wer dort nach 3 Minuten mehr Larven hat.
+## Hochwasser ✔ Ablauf vom Nutzer 26.12. (ersetzt alles Ältere)
+Start wie ein Duell, aber schnell: 3 min Nest aufbauen · 3 min angreifen · ab Minute 6 Hochwasser: Larven aus dem Nest retten und zugleich oben um den sicheren Platz kämpfen. Sieg auch vorher möglich, wenn der Gegner besiegt ist.

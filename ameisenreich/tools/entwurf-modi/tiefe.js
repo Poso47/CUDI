@@ -38,46 +38,61 @@ const fall=(a,b0,b1,w)=>{const x=ctx,E=(k,s)=>{const L=[],Rr=[];for(let i=0;i<=1
  for(let i=0;i<9;i++){const u=a+(i-4)*w*.32,v=b1-2-hash2(i,4,1)*9*(1-Math.abs(i-4)/6),r=3+hash2(i,1,7)*3.4;x.fillStyle=TO;x.beginPath();x.arc(u,v,r+1.5,0,7);x.fill();}for(let i=0;i<9;i++){const u=a+(i-4)*w*.32,v=b1-2-hash2(i,4,1)*9*(1-Math.abs(i-4)/6),r=3+hash2(i,1,7)*3.4;x.fillStyle='#d3f4ee';x.beginPath();x.arc(u,v,r,0,7);x.fill();}};
 const ohne=(R0,f)=>{ctx.save();const q=new Path2D();q.rect(-50,-50,1000,600);q.rect(...R0);ctx.clip(q,'evenodd');f();ctx.restore();};
 const KON=()=>[X(12.6),Y(9.25),X(15.6)-X(12.6),Y(12.4)-Y(9.25)];
-if(nr==='w1'){LY={ts:29,ox:45,oy:-22};mal();const p=offen();
- wasser(p,X(1.4),X(6.2),Y(10.05),Y(11.7),2);
- ohne(KON(),()=>wasser(p,X(5.75),X(15.1),Y(8.72),Y(11.7),1));
- // Überlauf in die linke Kammer, dort steht das Wasser noch tiefer
- fall(X(5.72),Y(8.8),Y(10.0),9);fall(X(13.5),Y(.6),Y(8.72),15);
- damm(X(13.5),Y(9.45),34,17,6);damm(X(15.35),Y(8.62),30,25,3);
- for(const [a,b,t] of[[14.55,8.25,.3],[15.9,8.3,2.7],[16.1,8.75,3.0]])tier('rufa',X(a),Y(b),t,'grab',.4,30);
- for(const [a,b,k] of[[2.9,10.05,1],[4.1,10.05,2]])larve(X(a),Y(b)+3,8,.5,k);
- for(const [a,b,t] of[[3.4,9.35,-.5],[4.9,8.35,0],[7.4,8.32,0],[9.6,8.34,0],[11.6,8.32,0],[17.6,8.4,0]])traegt('lasius',X(a),Y(b),t,30);
- for(let i=0;i<9;i++)larve(X(21.6)+(i%5)*17,Y(10.75)-(i/5|0)*13,7.5,i%4?.5:.8,i);
- uhr('2:05');titel('Der Regen läuft herein. Stopf zu, was trocken bleiben soll.');}
-if(nr==='w2'){LY={ts:29,ox:45,oy:-22};mal();const p=offen();
- ohne(KON(),()=>wasser(p,X(1.4),X(15.2),Y(4.62),Y(11.7),1));
- fall(X(13.5),Y(.6),Y(4.62),15);damm(X(13.5),Y(9.45),34,17,6);damm(X(15.4),Y(8.5),30,29,3);damm(X(15.4),Y(4.5),30,29,9);
- for(const [a,b,t] of[[16.1,4.3,3.0],[16.2,4.8,3.2],[16.15,8.3,3.0],[16.2,8.8,3.2]])tier('rufa',X(a),Y(b),t,'grab',.4,30);
- for(const [a,b,t] of[[18.2,4.45,0],[20.3,4.5,0],[19.4,8.4,0]])traegt('lasius',X(a),Y(b),t,30);
- for(const [a,b,r] of[[4.3,6.0,.4],[8.6,5.9,-.3],[9.4,9.6,.2]]){ctx.save();ctx.globalAlpha=.75;ctx.translate(X(a),Y(b));ctx.rotate(r);larve(0,0,7.5,.5,a);ctx.restore();}
- for(let i=0;i<9;i++)larve(X(21.6)+(i%5)*17,Y(10.75)-(i/5|0)*13,7.5,i%4?.5:.8,i);
- T('überall gleich hoch',X(6.5),Y(4.32),14,'#c9f1ea','center');T('trocken',X(20.2),Y(7.72),16,'#ffd23a','center');uhr('1:10');titel('Offene Räume laufen gleich hoch voll. Hinter dem Damm bleibt es trocken.',366,18);}
-if(nr==='w3'){const x=ctx,W=2400,H=1109,k=1688/W;Object.assign(G,{W,H,biome:'meadow',seasons:false,rocks:[]});G.sites=[{x:300,y:760},{x:420,y:640},{x:640,y:560},{x:2100,y:760},{x:1960,y:640},{x:1200,y:900}];G.opts.seed=55;const bg=wieseScharf(1);x.setTransform(1,0,0,1,0,0);x.drawImage(bg,0,0,1688,780);x.fillStyle='rgba(20,44,66,.24)';x.fillRect(0,0,1688,780);x.setTransform(k,0,0,k,0,0);
- const gl=(P,n=14)=>{const O=[];for(let i=0;i<P.length-1;i++){const a=P[max(0,i-1)],b=P[i],c=P[i+1],d=P[min(P.length-1,i+2)];for(let j=0;j<n;j++){const t=j/n;O.push([0,1,2].map(m=>.5*(2*b[m]+(c[m]-a[m])*t+(2*a[m]-5*b[m]+4*c[m]-d[m])*t*t+(3*b[m]-a[m]-3*c[m]+d[m])*t*t*t)));}}O.push(P[P.length-1]);return O;};
- const band=(O,z,s)=>{const L=[],Q=[];O.forEach(([a,b,r],i)=>{const p=O[max(0,i-1)],q=O[min(O.length-1,i+1)],t=atan2(q[1]-p[1],q[0]-p[0])+PI/2,w=r*(1+.08*sin(i*.9+s)+.05*sin(i*2.3))+z;L.push([a+cos(t)*w,b+sin(t)*w]);Q.unshift([a-cos(t)*w,b-sin(t)*w]);});const p=new Path2D();[...L,...Q].forEach((v,i)=>i?p.lineTo(...v):p.moveTo(...v));p.closePath();return p;};
- const oben=gl([[1230,-60,74],[1180,90,70],[1220,230,72],[1190,360,66]]),mein=gl([[1190,350,56],[1060,430,50],[930,480,46],[850,540,42]]),rest=gl([[700,590,26],[560,640,20],[420,700,15]]),sein=gl([[1190,350,66],[1330,450,70],[1540,480,72],[1740,580,70],[1920,640,64],[2070,740,50]]);
- const alle=[oben,mein,sein];x.lineJoin='round';for(const [f,z] of[['rgba(52,26,10,.55)',24],[TO,8]]){x.fillStyle=f;for(const O of alle)x.fill(band(O,z,1));}
- x.fillStyle='#2b7f9e';for(const O of alle)x.fill(band(O,0,1));x.fillStyle='#4aa8ba';for(const O of alle)x.fill(band(O.map(([a,b,r])=>[a-r*.1,b-r*.12,r*.62]),0,3));
- const N1=[260,770],N2=[2140,800],teich=z=>{const p=new Path2D();for(let i=0;i<=48;i++){const t=i/48*2*PI,w=1+.07*sin(t*3+1)+.05*sin(t*7),a=N2[0]+cos(t)*(212+z)*w,b=N2[1]+34+sin(t)*(150+z)*w;i?p.lineTo(a,b):p.moveTo(a,b);}p.closePath();return p;};
- for(const [f,z] of[['rgba(52,26,10,.55)',24],[TO,8],['#2b7f9e',0],['#4aa8ba',-24]]){x.fillStyle=f;if(z<=0||1)x.fill(teich(z));}{x.fillStyle='#2b7f9e';x.fill(band(sein,0,1));x.fillStyle='#4aa8ba';x.fill(band(sein.map(([a,b,r])=>[a-r*.1,b-r*.12,r*.62]),0,3));}
- x.lineCap='round';for(const O of alle)for(let z=-2;z<=2;z++){x.strokeStyle=z%2?'rgba(224,250,244,.75)':'rgba(12,54,88,.35)';x.lineWidth=5;for(let i=2+(z+2)*2;i<O.length-5;i+=9){x.beginPath();for(let j=0;j<5;j++){const [a,b,r]=O[i+j],q=O[i+j+1],t=atan2(q[1]-b,q[0]-a)+PI/2,d=z*r*.3;j?x.lineTo(a+cos(t)*d,b+sin(t)*d):x.moveTo(a+cos(t)*d,b+sin(t)*d);}x.stroke();}}
- for(const [q,n] of[[c.qKey,N1],['warrior',N2]])x.drawImage(hugOben(q),n[0]-150,n[1]-150,300,300);
- // Um den Hügel des Gegners staut sich ein Teich, bis das Wasser durch den Eingang läuft
- {const T0=teich(0);x.save();const u=new Path2D();u.rect(N2[0]-240,N2[1]+34,480,200);x.clip(u);x.globalAlpha=.86;x.fillStyle='#3a93ab';x.fill(teich(-26));x.restore();
-  x.strokeStyle=TO;x.lineWidth=5;x.beginPath();for(let i=0;i<=24;i++){const t=PI*i/24,a=N2[0]+cos(t)*(136+4*sin(i*1.9)),b=N2[1]+30+sin(t)*30+3*sin(i*2.7);i?x.lineTo(a,b):x.moveTo(a,b);}x.stroke();x.strokeStyle='rgba(226,250,244,.85)';x.lineWidth=5;for(const [r1,a0,a1] of[[1.1,.3,1.2],[1.1,1.6,2.7],[1.28,.6,1.5],[1.28,2,2.6]]){x.beginPath();x.ellipse(N2[0],N2[1]+34,140*r1,42*r1,0,a0,a1);x.stroke();}
-  const L=[[2128,836],[2140,822],[2156,836],[2160,868],[2124,868]];x.fillStyle=TO;x.beginPath();x.moveTo(2110,872);x.quadraticCurveTo(2112,820,2142,818);x.quadraticCurveTo(2172,820,2174,872);x.fill();x.fillStyle='#7ccbd2';x.beginPath();x.moveTo(2117,874);x.quadraticCurveTo(2122,846,2142,846);x.quadraticCurveTo(2164,846,2167,874);x.fill();x.strokeStyle='#e4fbf4';x.lineWidth=4;for(const d of[-13,0,12]){x.beginPath();x.moveTo(2142+d*1.3,870);x.lineTo(2142+d*.8,852);x.stroke();}}
- // Wall aus Erde quer im linken Arm
- x.save();x.translate(842,545);x.rotate(1.02);damm(0,0,190,78,4);x.restore();
- for(const [a,b,t] of[[760,470,.7],[720,520,.3],[735,590,-.2],[800,640,-.8],[770,560,.1],[880,650,-1.4]])tier('rufa',a,b,t,'grab',.4,50);
- for(const [a,b,t] of[[400,690,-.3],[500,660,-.25],[600,625,-.3],[660,560,-.5]]){tier('rufa',a,b,t,'lauf',(a*.17)%1,50);klump(x,a+cos(t)*30,b+sin(t)*30,11,'#96602f',mulberry32(a),{lw:3,un:.2,q:.8,gl:.1});}
- for(const [a,b,t] of[[1880,930,2.8],[1800,890,3.0],[1960,1000,2.4],[2190,770,1.2]])traegt('lasius',a,b,t,50);
- for(let i=0;i<150;i++){const a=hash2(i,1,3)*2500,b=hash2(i,2,9)*1109,l=34+hash2(i,3,3)*40;x.strokeStyle='rgba(214,240,246,'+(.25+hash2(i,4,4)*.35)+')';x.lineWidth=4;x.beginPath();x.moveTo(a,b);x.lineTo(a-l*.28,b+l);x.stroke();}
- x.setTransform(2,0,0,2,0,0);T('Du',92,212,19,'#ffb067','center');T('Gegner',752,205,19,'#a9c8ff','center');titel('Oben lenkst du den Bach: Dein Wall schickt ihn zum Gegner.');}
+const F2=nr[0]==='w'?(()=>{ // gemeinsames Feld von oben
+ const W=2400,H=1109,k=1688/W,x=ctx,N1=[265,640],N2=[2135,560];const o={W,k,x,N1,N2};
+ o.wiese=(sites,dunkel)=>{Object.assign(G,{W,H,biome:'meadow',seasons:false,rocks:[]});G.sites=sites.map(([x,y])=>({x,y}));G.opts.seed=55;const bg=wieseScharf(1);o.bg=bg;x.setTransform(1,0,0,1,0,0);x.drawImage(bg,0,0,1688,780);if(dunkel){x.fillStyle='rgba(20,44,66,'+dunkel+')';x.fillRect(0,0,1688,780);}x.setTransform(k,0,0,k,0,0);};
+ o.hug=()=>{for(const [q,n] of[[c.qKey,N1],['warrior',N2]])x.drawImage(hugOben(q),n[0]-150,n[1]-150,300,300);};
+ o.ant=(sp,a,b,t,akt='lauf',w=50)=>tier(sp,a,b,t,akt,(a*.137+b*.071)%1,w);
+ o.namen=(a=0)=>{x.setTransform(2,0,0,2,0,0);T('Du',93,150+a,20,'#ffb067','center');T('Gegner',751,122+a,20,'#a9c8ff','center');};
+ return o;})():null;
+const phase=(n,t,u)=>{fetzen(-14,31,196,42,4);T(n+'',14,40,25,'#ffd23a');ctx.fillStyle=HE;ctx.font='900 18px Grandstander';ctx.fillText(t,36,38);if(u)uhr(u,752,40);};
+const brocken=(u,v,r,f,s)=>{const x=ctx,g=z=>{x.beginPath();for(let i=0;i<9;i++){const t=i/9*2*PI,q=(r+z)*(.86+.28*hash2(i,s*10|0,3));i?x.lineTo(u+cos(t)*q,v+sin(t)*q):x.moveTo(u+cos(t)*q,v+sin(t)*q);}x.closePath();x.fill();};x.fillStyle=TO;g(2.2);x.fillStyle=f;g(0);x.fillStyle='rgba(255,226,170,.4)';x.beginPath();x.ellipse(u-r*.25,v-r*.3,r*.38,r*.26,-.4,0,7);x.fill();};
+if(nr==='w1'){LY={ts:33,ox:-14,oy:10};mal();const x=ctx;
+ // gerade entstehende Kammer: Erde wird herausgetragen
+ for(const [a,b,t] of[[4.6,5.3,2.6],[5.2,6.2,2.2],[3.6,6.4,3.0]])tier('lasius',X(a),Y(b),t,'grab',.5,38);
+ for(const [a,b,t] of[[7.3,4.45,0],[10.2,4.5,0],[13.4,2.9,-1.55]]){tier('lasius',X(a),Y(b),t,'lauf',(a*.3)%1,38);brocken(X(a)+cos(t)*22,Y(b)+sin(t)*22,8,'#96602f',a);}
+ for(const [a,b,t] of[[14.9,4.5,.1],[16.9,4.45,0]]){tier('flavus',X(a),Y(b),t,'lauf',(a*.3)%1,38);brocken(X(a)+22,Y(b)+2,7,'#e0b04a',a);}
+ for(const [a,b,t] of[[13.9,6.2,1.9],[13.5,4.9,1.5]])traegt('lasius',X(a),Y(b),t,36);
+ for(const [a,b,t] of[[21.8,5.4,.4],[22.5,5.9,2.8],[21.9,6.45,-.5]])tier('rufa',X(a),Y(b),t,'lauf',(a*.31)%1,40);
+ phase(1,'Aufbauen','2:10');titel('3 Minuten: Bring dein Nest schnell auf die Beine.');}
+if(nr==='w2'){const o=F2,{x,N1,N2}=o;const P=[];for(let i=0;i<=14;i++){const u=i/14;P.push([N1[0]+(N2[0]-N1[0])*u,N1[1]+(N2[1]-N1[1])*u+sin(u*5)*70]);}o.wiese([...P,[520,900],[1700,250],[1300,900]]);o.hug();
+ const weg=(u,q)=>[N1[0]+(N2[0]-N1[0])*u,N1[1]+(N2[1]-N1[1])*u+sin(u*5)*70+q],L=[];
+ for(let i=0;i<20;i++){const u=.12+i*.026,[a,b]=weg(u,(i%3-1)*42+hash2(i,2,1)*16);L.push([b,()=>o.ant('rufa',a,b,-.04+cos(u*5)*.18)]);}
+ for(let i=0;i<11;i++){const u=.665+hash2(i,1,4)*.1,[a,b]=weg(u,(hash2(i,2,4)-.5)*210);L.push([b,()=>o.ant('rufa',a,b,(hash2(i,3,4)-.5)*1.1,'biss',54)]);}
+ for(let i=0;i<12;i++){const u=.72+hash2(i,5,4)*.1,[a,b]=weg(u,(hash2(i,6,4)-.5)*220);L.push([b,()=>o.ant('lasius',a,b,PI+(hash2(i,7,4)-.5)*1.1,'biss',54)]);}
+ for(let i=0;i<7;i++){const u=.86+i*.018,[a,b]=weg(u,(i%2-.5)*60);L.push([b,()=>o.ant('lasius',a,b,PI)]);}
+ for(const [u,q,sp] of[[.69,-140,'lasius'],[.73,130,'rufa'],[.76,-60,'lasius'],[.7,40,'rufa']]){const [a,b]=weg(u,q);L.push([b-60,()=>o.ant(sp,a,b,2.2+q,'tot',50)]);}
+ L.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());o.namen();phase(2,'Angreifen','1:25');titel('3 Minuten: Greift euch an. Fällt eine Königin, ist es vorbei.');}
+if(nr==='w3'){LY={ts:33,ox:-14,oy:10};c.chambers[0].gx=16;c.chambers[0].gy=3;mal();const p=offen();
+ wasser(p,X(1),X(25.5),Y(5.72),Y(9),1);
+ for(const [a,b,t] of[[8.2,5.2,-.5],[9.9,4.5,.1],[11.7,4.45,0],[13.5,3.7,-1.5],[13.4,2.3,-1.57],[13.6,1.0,-1.55],[19.3,4.6,PI]])traegt('lasius',X(a),Y(b),t,37);
+ for(const [a,b,t] of[[12.4,4.65,.1],[15.1,4.5,PI],[20.8,4.5,PI],[6.2,4.5,0]])tier('rufa',X(a),Y(b),t,'lauf',(a*.31)%1,39);
+ for(const [a,k] of[[7.7,1],[8.9,2],[9.9,3]])larve(X(a),Y(5.78)+4,9.5,.5,k);
+ for(const [a,b,t] of[[9.4,5.55,2.7]])traegt('lasius',X(a),Y(b),t,35);
+ phase(3,'Hochwasser','0:48');titel('Das Wasser steigt überall gleich hoch. Larven und Königin müssen raus.');}
+if(nr==='w4'){const o=F2,{x,N1,N2}=o;o.wiese([[1200,540],[1120,600],[1290,500],[1210,640],[900,600],[1500,520]],.12);
+ // Land als Höhenfeld: nur was über dem Pegel liegt, ist trocken
+ const K=[[1200,560,330],[960,660,150],[720,690,120],[500,680,120],[1470,500,150],[1700,520,120],[1910,560,115],[250,650,120],[2150,570,120],[620,190,80],[1880,960,90],[1560,900,60]],hoehe=(a,b)=>{let s=0;for(const [u,v,r] of K)s+=Math.exp(-((a-u)**2+((b-v)*1.35)**2)/(r*r)*1.25);return s+.03*sin(a*.021+b*.013)+.025*sin(b*.04-a*.017);};
+ const q=8,gw=W0(),gh=H0();function W0(){return 301}function H0(){return 140}
+ const mask=(p,f)=>{const [m,y]=mkCv(gw*2,gh*2),I=y.createImageData(gw*2,gh*2);for(let j=0;j<gh*2;j++)for(let i=0;i<gw*2;i++){const v=max(0,min(1,(hoehe(i*4,j*4)-p)/.022));I.data[(j*gw*2+i)*4+3]=255*v;}y.putImageData(I,0,0);y.globalCompositeOperation='source-in';if(f){y.fillStyle=f;y.fillRect(0,0,gw*2,gh*2);}return m;};
+ const auftrag=m=>{x.imageSmoothingQuality='high';x.drawImage(m,0,0,gw*8,gh*8);};
+ const [L2,l]=mkCv(1688,780);l.setTransform(1,0,0,1,0,0);l.drawImage(cv,0,0);
+ x.setTransform(1,0,0,1,0,0);const g=x.createLinearGradient(0,0,0,780);g.addColorStop(0,'#2b7f9e');g.addColorStop(1,'#1d5f86');x.fillStyle=g;x.fillRect(0,0,1688,780);x.setTransform(o.k,0,0,o.k,0,0);
+ const Rn=mulberry32(5);for(let i=0;i<190;i++){const a=Rn()*2460-40,b=Rn()*1130,l0=60+Rn()*130;x.fillStyle=i%2?'rgba(196,240,234,.26)':'rgba(8,38,70,.22)';x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+l0*.5,b-16,a+l0,b+5);x.quadraticCurveTo(a+l0*.5,b+4,a,b);x.fill();}
+ auftrag(mask(.20,'rgba(110,196,200,.55)'));auftrag(mask(.26,'rgba(214,246,238,.8)'));auftrag(mask(.285,TO));
+ {const m=mask(.305),y=m.getContext('2d');y.globalCompositeOperation='source-in';const [B,b2]=mkCv(1688,780);b2.imageSmoothingQuality='high';b2.drawImage(m,0,0,gw*8*o.k,gh*8*o.k);b2.globalCompositeOperation='source-in';b2.drawImage(L2,0,0);x.setTransform(1,0,0,1,0,0);x.drawImage(B,0,0);x.setTransform(o.k,0,0,o.k,0,0);}
+ o.hug();
+ const A=[];const add=(sp,a,b,t,akt,w)=>A.push([b,()=>o.ant(sp,a,b,t,akt,w)]),tr=(a,b,t)=>A.push([b,()=>traegt('lasius',a,b,t,50)]),trR=(a,b,t)=>A.push([b,()=>traegt('rufa',a,b,t,50)]);
+ for(const [a,b,t] of[[420,672,.05],[540,690,0],[655,688,.02],[770,680,-.05],[880,665,-.1],[985,640,-.2]])trR(a,b,t);
+ for(const [a,b,t] of[[1990,556,PI],[1860,548,PI],[1735,520,3.2],[1610,505,3.2],[1480,498,3.0]])tr(a,b,t);
+ for(const [a,b,t] of[[480,640,.1],[720,650,0],[930,625,-.1]])add('rufa',a,b,t,'lauf');for(const [a,b,t] of[[1800,560,PI],[1550,545,PI]])add('lasius',a,b,t,'lauf');
+ for(let i=0;i<14;i++)add('rufa',1090+hash2(i,1,8)*125,430+hash2(i,2,8)*300,(hash2(i,3,8)-.5)*1.2,'biss',54);
+ for(let i=0;i<13;i++)add('lasius',1215+hash2(i,4,8)*125,420+hash2(i,5,8)*280,PI+(hash2(i,6,8)-.5)*1.2,'biss',54);
+ A.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());
+ for(let i=0;i<7;i++)larve(1010+(i%4)*32,560+(i/4|0)*26,14,i%3?.5:.8,i);for(let i=0;i<5;i++)larve(1385+(i%3)*32,560+(i/3|0)*26,14,i%3?.5:.8,i+3);
+ for(const [a,b,t,sp] of[[1290,850,2.4,'lasius'],[1090,880,.6,'rufa'],[1420,790,1.2,'rufa'],[800,480,3.6,'rufa'],[1620,350,.3,'lasius']]){twZeig(sp,1,'lauf',.4,a,b,t,50,x);x.strokeStyle='rgba(222,250,244,.8)';x.lineWidth=5;x.beginPath();x.ellipse(a,b+8,36,15,0,.2,2.9);x.stroke();}
+ for(let i=0;i<120;i++){const a=hash2(i,1,3)*2500,b=hash2(i,2,9)*1109,l1=34+hash2(i,3,3)*40;x.strokeStyle='rgba(214,240,246,'+(.2+hash2(i,4,4)*.3)+')';x.lineWidth=4;x.beginPath();x.moveTo(a,b);x.lineTo(a-l1*.28,b+l1);x.stroke();}
+ o.namen();phase(3,'Hochwasser','0:20');titel('Oben bleibt nur ein trockener Hügel. Beide wollen drauf.');}
 if(nr[0]==='b'){R.qx=0;auf(13,4);zu();LY={ts:29,ox:45,oy:-84};mal();}
 const falle=(k,a,b,w)=>{if(k==='stein'){stein(a,b,w);}if(k==='harz')harz(a,b+w*.2,w*1.1,w*.3);if(k==='tor'){ctx.save();ctx.translate(a,b);tier('rufa',0,0,-1.57,'ruhe',.2,w*1.15);ctx.restore();}if(k==='grube'){for(let i=0;i<5;i++)blatt(ctx,a-w*.5+i*w*.25,b+sin(i*2)*3,w*.4,w*.14,.2+sin(i*3)*.4,i%2?'#a8743a':'#c8924c');}};
 if(nr==='b1'){stein(X(13.5),Y(5.75),46,.2);harz(X(13.5),Y(6.75),50,10);harz(X(9),Y(8.95),74,13);for(const a of[16.5,17.4,18.3,19.2,20.1])blatt(ctx,X(a),Y(8.75)+sin(a*4)*3,34,11,.15*sin(a*5),a%2>1?'#a8743a':'#c8924c');
