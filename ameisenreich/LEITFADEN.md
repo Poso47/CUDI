@@ -659,5 +659,5 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 - **Rüstungen und Nest-Designs später ✔ (Nutzer 26.12.: „Rüstung und so machen wir später, wenn das Spiel sitzt“):** bis dahin nicht zeichnen und nicht bauen.
 - **Preise der Sonnenjuwelen ✔ (Nutzer 26.12.: „jaa passt“):** 25 / 4,99 €, 60 / 9,99 €, 125 / 19,99 €, 340 / 49,99 €.
 - **Thronpass ✔ (Nutzer 26.12.: „der Pass soll 4,99 € kosten zum Start, vielleicht machen wir es später teurer“, „und jaa“):** 4,99 € statt 9,99 €, dafür 60 Nektar am Tag, 1.800 in 30 Tagen. Ersetzt 9,99 € und 40 am Tag.
-- **Seite „Sonnenjuwelen kaufen“, Skizze ○:** `vorlagen/waehrung/juwelen_kaufen.jpg` (Quelle `tools/entwurf-waehrung/juwelen.mjs`), hinter dem Reiter Nektar. Namen ○: Morgenrot, Sonnenstrahl, Mittagsglut, Sonnenkrone.
+- **Seite „Sonnenjuwelen kaufen“, eingebaut ✔ (Nutzer 26.12.: „Jaa bau die Seite für die Sonnenjuwelen so ein“):** `vorlagen/waehrung/juwelen_kaufen.jpg` (Quelle `tools/entwurf-waehrung/juwelen.mjs`), hinter dem Reiter Nektar. Namen ✔: Morgenrot, Sonnenstrahl, Mittagsglut, Sonnenkrone.
 - **Entwicklung im Kokon ✔, Flug hinein epischer (Nutzer 26.12.: „Es soll epischer reingezoomt werden, aber sonst super“):** Larve, Puppe und Ameise bleiben genau so. Neu wird nur die Kamerafahrt in den Kokon.
