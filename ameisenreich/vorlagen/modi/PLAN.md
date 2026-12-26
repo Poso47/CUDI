@@ -80,7 +80,7 @@ Beide spielen auf **einer gemeinsamen Wiese**. Das ist technisch neu: Im Duell u
 5. Höhepunkt und Ende prägen die Erinnerung an die Schwierigkeit; beim Spaß uneinheitlich (Gutwin u. a., CHI 2016).
 **Grenzen:** kein gestelltes „fast gewonnen“, keine gekaufte Rettung mitten in der Runde, keine Strafe fürs Aufhören.
 
-**Hochwasser ○ (zweite Fassung 26.12., erste mit See von unten ✗):** Regen läuft durch den Eingang herein und fließt nach unten. Verbundene Räume stehen immer gleich hoch, hinter einem Damm bleibt es trocken. Dämme kosten Zeit und Ameisen, also muss man wählen, was man opfert, und die Brut vorher umtragen. Draußen speist ein Bach beide Nester: Ein Wall im eigenen Arm schickt mehr Wasser zum Gegner.
+**Hochwasser ✗ (zweite Fassung, abgelehnt: kein echtes Gegeneinander):** Regen läuft durch den Eingang herein und fließt nach unten. Verbundene Räume stehen immer gleich hoch, hinter einem Damm bleibt es trocken. Dämme kosten Zeit und Ameisen, also muss man wählen, was man opfert, und die Brut vorher umtragen. Draußen speist ein Bach beide Nester: Ein Wall im eigenen Arm schickt mehr Wasser zum Gegner.
 **Belagerung ○ (Ausarbeitung):** Bauen (90 s, gleiche Punkte) · Spähen (Angreifer sieht drei Kammern, der Verteidiger weiß welche) · Sturm (Verteidiger löst Fallen selbst aus) · Tausch · zweite Runde, jeder darf genau eine Sache ändern. Das Nest bleibt erhalten, bekommt einen Namen und eine Chronik; der Schluss zeigt immer, was gehalten hat.
 **Vorhandene ○:** Splitterraub: Trägerin mit mehr Splittern ist langsamer und leuchtet · Urei: Riss mit letztem gemeinsamen Ruck · Kronenjagd: Wer führt, wird überall sichtbar.
 **Vier neue Ideen ○:** Das schlafende Ungeheuer (schnell; Beute stehlen, Lärm wächst, aufhören oder gierig werden) · Lebende Brücke (schnell; Ameisen in der Brücke fehlen im Kampf) · Der Gast (schlau; getarnter Eindringling im fremden Nest, am Verhalten erkennen) · Der Pakt (schlau; fünf Ernten, erst ankündigen, dann geheim teilen oder stehlen)
@@ -90,3 +90,6 @@ Beide spielen auf **einer gemeinsamen Wiese**. Das ist technisch neu: Im Duell u
 - **Alle Modi auf Fehler und Unsinn prüfen**, dann die Spielpsychologie überall anwenden (Bausteine oben).
 - **Vor der Suche einstellbar:** mit den eigenen Karten oder mit Zufallskarten. Zufallskarten richten sich immer nach dem Fortschritt.
 - **Zu starke Gegner treten nie gegen neue Spieler an.** Die Suche richtet sich nach dem Fortschritt.
+
+## Hochwasser, dritter Vorschlag ○ (erst Erklärung, noch keine Skizze)
+Ein gemeinsames Feld wie bei Urei und Kronenjagd. Wasser steigt überall gleich hoch und ist vorher angezeigt, tiefe Stellen verschwinden zuerst. Jede Seite hat 10 Larven im Nest und trägt sie auf Hügel. Kurzer Weg unten (bald überflutet) oder langer Weg oben. Trägerinnen kämpfen nicht, Begleiterinnen schon. Am Ende steht nur noch der große Hügel in der Mitte. Es gewinnt, wer dort nach 3 Minuten mehr Larven hat.
