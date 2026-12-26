@@ -360,3 +360,4 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [ ] Film 2: Flucht mit letztem Bissen und Eingraben in 3D (zwischen `filmrettung.py` und `filmhoehle.py`)
 - [ ] Film 1 in 3D: Weltenbaum, Bund, Herz zerbricht, Kälte und Hunger, Anklagen, Aufmarsch, Schlacht
 - [ ] Teamwahl-Bilder aus `filmkreis.py teile=1` neu rechnen (neuer Schauplatz)
+- [x] Fassung 35 (26.12.): Baustellen mit Futterklumpen, 33 von 33 Tests grün (Hof einzeln wiederholt), Spiel aktualisiert, Version `1798249601-c0ac`
