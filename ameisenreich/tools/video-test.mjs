@@ -9,7 +9,7 @@ const pw = createRequire(import.meta.url)('playwright'), [,,V,out] = process.arg
 const ok = (c,m) => { console.log((c ? 'OK   ' : 'FEHL ')+m); if (!c) fehl++; };
 let gibt = true;
 const srv = http.createServer((q,r) => {
-  const u = q.url.split(/[?#]/)[0], m = u.match(/(film\d)\.mp4/), f = m ? path.join(V,m[1]+'.webm') : path.join(WZ,u === '/' ? 'index.html' : u);
+  const u = q.url.split(/[?#]/)[0], m = u.match(/(film\d(?:_[a-z]+)?)\.mp4/), f = m ? path.join(V,m[1]+'.webm') : path.join(WZ,u === '/' ? 'index.html' : u);
   if ((m && !gibt) || !fs.existsSync(f)){ r.writeHead(404); r.end(); return; }
   const n = fs.statSync(f).size, b = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ''), t = m ? 'video/webm' : f.endsWith('.html') ? 'text/html' : 'application/octet-stream';
   if (b){ const a = +b[1], e = b[2] ? +b[2] : n-1; r.writeHead(206,{'Content-Type':t,'Content-Range':'bytes '+a+'-'+e+'/'+n,'Content-Length':e-a+1,'Accept-Ranges':'bytes'}); fs.createReadStream(f,{start:a,end:e}).pipe(r); }
@@ -48,6 +48,10 @@ for (const [w,h] of [[844,390],[568,320]]){
   ok(await p.evaluate(() => FILM.an().tipp === 2),n+'Zeile antippen erklärt sie'); await bild('5_erklaert');
   await p.tap('#filmNimm'); await p.waitForTimeout(1800);
   ok(await p.evaluate(() => FILM.an().z === 'teil2' && !!FILM.video() && FILM.an().t > .3),n+'Teil 2 läuft als Video');
+  await p.evaluate(() => FILM.zeit(FILM.video().duration-.6)); await p.waitForFunction(() => FILM.an() && FILM.an().z === 'kokon',null,{timeout:15000}).catch(() => {});
+  ok(await p.evaluate(() => FILM.an() && FILM.an().z === 'kokon'),n+'Film hält im Kokon'); await p.waitForTimeout(1500); await bild('6_kokon'); const w3 = w === 844 ? 1 : 2, K3 = await p.$$('#filmWahl button'); await K3[w3].tap(); await p.waitForTimeout(600); await p.tap('#filmNimm'); await p.waitForTimeout(2500);
+  ok(await p.evaluate(a => FILM.an() && FILM.an().z === 'teil3' && FILM.an().art === a && !!FILM.video() && FILM.video().src.endsWith('film3_'+a+'.mp4') && FILM.an().t > .3,['mutter','graeber','sammler'][w3]),n+'sie schlüpft als die gewählte Königin');
+  ok(await p.evaluate(() => { const m = FILM.musik(); return !!m && m.k === 'film3' && Math.abs(m.bei-FILM.an().t) < .6; }),n+'Musik passt nach der Wahl zum Bild'); await p.evaluate(() => FILM.zeit(25.2)); await p.waitForTimeout(900); await bild('7_jung');
   await p.evaluate(() => FILM.zeit(FILM.video().duration-.6)); await p.waitForFunction(() => !FILM.an(),null,{timeout:15000}).catch(() => {});
   ok(await p.evaluate(() => !FILM.an() && G && G.opts.level === 0),n+'danach startet Level 1');
   if (w === 568){

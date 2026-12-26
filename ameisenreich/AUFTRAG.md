@@ -445,3 +445,8 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 - [ ] Werbevideos für Sonnenjuwelen (Wunsch vom 25.12.), Bezahlen, eigener Server
 - [x] Fassung 45 aktualisiert: Seite „Sonnenjuwelen kaufen“, 60 von 60 Tests grün
 - [x] Neuer Flug in den Kokon gerendert (`vorlagen/film/im_kokon.mp4`)
+
+## 26.12. abends: Königinnenwahl und Kampfprobe
+- [x] Königinnenwahl im Kokon im Spiel: Bild, Musikschleife, Wahl wird erste Königin, Testmenü, Filmtest
+- [ ] Endbilder ab dem Kokon in drei Fassungen (`voll.sh` rechnet: Geburt, Kokon, Flug, dann mutter, graeber, sammler), danach film2 bis Bild 913 und film3_*.mp4 schneiden, Videotest, Fassung 46
+- [ ] Kampfprobe `vorlagen/kampf/kampfprobe.mp4` vom Nutzer bestätigen lassen, dann in alle Kämpfe einbauen
