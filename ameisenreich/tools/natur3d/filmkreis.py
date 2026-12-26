@@ -26,9 +26,7 @@ def gn(t): return bahn(GNL,t)
 def dreh2(v,g): return V((v[0]*C(g)-v[1]*S(g),v[0]*S(g)+v[1]*C(g),v[2]))
 def puls(t,z,auf,schlag,nach,v=.36,n=.55): return bahn([(z-v-.16,0),(z-v*.5,auf),(z,schlag),(z+.09,nach),(z+.09+n,0)],t)   # ausholen, schlagen, nachgeben
 def summe(t,L): return sum(puls(t,*q) for q in L)
-def bogen_(t,a,b,h): u=(t-a)/(b-a); return 4*h*u*(1-u) if 0<u<1 else 0   # Flugbahn
 def zwischen(t,*L): return 1 if any(a<=t<b for a,b in L) else 0
-def dreher(t,a,b,w): u=max(0,min(1,(t-a)/(b-a))); u=u*u*(3-2*u); return w*u if u<1 else 0   # volle Drehung, danach wieder 0
 OFF=[]   # kleine Ortskorrekturen, damit Rammstoß und Aufprall wirklich berühren: (wer, Zeit, Vektor)
 def versatz(wer,t): v=V((0,0,0)); [v.__iadd__(o*max(0,1-abs(t-z)/.4)**2*(1+2*min(1,abs(t-z)/.4))) for w_,z,o in OFF if w_==wer]; return v
 ENDK,ENDN=regie_k(3.04),regie_n(2.9)   # Schlusshaltung aus der bestätigten Teamwahl
@@ -138,8 +136,6 @@ if 'mess' in OPT: sys.exit()
 exec(Q_[b0:b1]); LAGER=[]; HL_=None
 for i,(XK,XN) in enumerate(L):
     t=min(ENDE,i*DT); HL=[l_.schritt(t+6,DT) for _,l_ in HEER]; LAGER.append((XK,XN,*[{k:v.copy() for k,v in h.items() if k!='tuch'} for h in HL],knochen_l(t)))
-def brocken(t,p,n,v,streu,gr,a='brocken'):   # Erdklumpen und Holz: fliegen, fallen, bleiben liegen
-    for _ in range(n): w=RZ.uniform(0,TAU); q=RZ.uniform(.3,1)*streu; TEILCH.append(dict(t=t+RZ.uniform(0,.03),p=V(p)+V((C(w)*.2,S(w)*.2,0)),v=V(v)+V((C(w)*q,S(w)*q,RZ.uniform(.5,1.3)*streu)),l=99,g=RZ.uniform(*gr),a=a,ph=RZ.uniform(0,9)))
 for n_,(h,p) in enumerate(zip(PLAN_,ORT)):
     t,k=h['t'],h['k']
     if n_ in(1,6):   # Lanze und Baumkrone schlagen in den Boden
@@ -160,7 +156,7 @@ for i in range(12): q=lage_l(7.64+i*.035)[0].translation; brocken(7.64+i*.035,(q
 for t,wer in((1.05,0),(1.08,1),(5.20,0),(3.25,1),(2.38,0),(8.70,1)):   # Absprung und Bremsen
     p=LAGER[int(t/DT)][wer]['B'].translation; [spritz(t,(p.x+q*.3,p.y+RZ.uniform(-.8,.8),.06),12,(0,0,1.4),'erde',1.7,(.45,.9),(.02,.055)) for q in range(-2,3)]
 gt=set(); TREFF={}; SCHNITT=FUEHL=BEIN2=BEIN3=99
-S3=Q_[c0:c1]; i_=S3.index("for k_,a,b_ in(('0l',SCHNITT-.10"); S3=S3[:i_]+S3[i_:].replace(S3[i_:S3.index('\n',i_)],'for k_,a,b_ in():',1); S3=S3.replace("asche=('#ff9a4a',9)","asche=('#ff9a4a',9),brocken=('#3a2418',0),holz=('#2a140c',0)",1).replace("if a=='erde' else 0","if a in('erde','brocken','holz') else 0",1).replace("    if s<0 or s>d['l']:","    if d['a'] in('brocken','holz'):\n        if s<0: return V((0,0,-30)),Quaternion(),(.001,)*3\n        tl=(d['v'].z+math.sqrt(max(0,d['v'].z**2+19*d['p'].z)))/9.5; e=min(s,tl); r=d['g']; p=d['p']+d['v']*e; p.z=max(r*.35,d['p'].z+d['v'].z*e-4.75*e*e); return p,Quaternion((S(d['ph']),C(d['ph']*2),S(d['ph']*3)+.1),d['ph']+e*9),((r*3.2,r*.6,r*.5) if d['a']=='holz' else (r*1.25,r,r*.8))\n    if s<0 or s>d['l']:",1); assert 'brocken' in S3 and '19*d' in S3; exec(S3)
+S3=Q_[c0:c1]; i_=S3.index("for k_,a,b_ in(('0l',SCHNITT-.10"); S3=S3[:i_]+S3[i_:].replace(S3[i_:S3.index('\n',i_)],'for k_,a,b_ in():',1); exec(S3)
 stg.hide_render=stf.hide_render=True
 # Der Baum rechts hinten bricht: Stumpf und Krone getrennt, die Krone kippt über den Stumpf
 import bmesh

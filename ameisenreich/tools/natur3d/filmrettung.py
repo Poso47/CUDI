@@ -4,9 +4,22 @@ import sys,os
 OPT=dict(a.split('=') for a in sys.argv[2:]); AUS=sys.argv[1]; os.makedirs(AUS,exist_ok=True)
 __file__=os.path.join(os.path.dirname(os.path.abspath(__file__)),'gelenk.py'); exec(open(__file__).read())
 FPS=int(OPT.get('fps',24)); t0=time.time(); KA=figur('k_karmina'); [setattr(m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'],'default_value',1.3) for m in bpy.data.materials if m.name.startswith('saumglut')]; NY=figur('k_nyxara'); HEER=[]
+# ---------- Der Kampf wandert: RAHMEN verschiebt und dreht das Paar über das Feld (bis 3.1 unverändert, dort setzt die Teamwahl an). Treffer bleiben dabei gleich
+RX=[(0,0),(3.1,0),(3.6,-1.0),(4.4,-1.8),(5.0,-1.6),(5.8,-.6),(6.6,.5),(8.1,1.0),(14.2,1.0)]
+RY=[(0,0),(3.1,0),(3.6,.4),(4.4,.3),(5.0,.0),(5.6,-.4),(6.6,-.6),(14.2,-.5)]
+RW=[(0,0),(3.1,0),(3.95,.45),(4.4,.72),(4.9,.95),(5.5,1.5),(6.15,2.0),(6.7,2.35),(8.1,2.5),(9.5,2.75),(14.2,3.0)]
+DX=[(0,0),(8.12,0),(8.5,1.4),(8.9,2.5),(9.5,2.2),(10.4,1.2),(11.2,2.0),(12.4,1.0),(13.4,2.2),(14.2,2.6)]; DY=[(0,0),(8.12,0),(8.8,.8),(9.6,1.0),(10.6,2.2),(11.4,1.2),(12.4,.6),(13.4,1.6),(14.2,1.8)]   # Lavinia und Nyxara treiben sich nach dem Rammstoß weiter
+def rahmen(t,duell=False):
+    M=T_((bahn(RX,t),bahn(RY,t),0))@Rz(bahn(RW,t)); return M@T_((bahn(DX,t),bahn(DY,t),0)) if duell else M
+def aufs_feld(d,t,duell=False):
+    M=rahmen(t,duell); q=M@V((d['x'],d['y'],0)); d['x'],d['y']=q.x,q.y; d['gier']+=bahn(RW,t); d['hand']={k:(tuple(M@V(p_)),w_) for k,(p_,w_) in d['hand'].items()}; return d
+def zw_(t,*L): return 1 if any(a<=t<b for a,b in L) else 0
+def bogen_(t,a,b,h): u=(t-a)/(b-a); return 4*h*u*(1-u) if 0<u<1 else 0
+def dreher(t,a,b,w): u=max(0,min(1,(t-a)/(b-a))); u=u*u*(3-2*u); return w*u if u<1 else 0
 # ---------- Regie (Sekunden der Handlung)
 SCHNITT=4.62; FUEHL=4.80; BEIN2=5.55; BEIN3=6.15; FALL=6.62; RAMM=8.10; P=math.pi
-def regie_k(t):
+def regie_k(t): d=regie_k0(t); d['rutsch']=zw_(t,(3.14,3.62),(5.62,5.90),(6.28,6.95)); return aufs_feld(d,t)
+def regie_k0(t):
     x=bahn([(0,-4.7),(1.0,-4.25),(1.9,-3.85),(2.2,-4.05),(2.5,-3.3),(2.85,-1.95),(3.12,-1.42),(3.5,-1.18),(4.1,-.95),(4.5,-1.0),(4.75,-1.3),(5.1,-2.3),(5.55,-2.6),(5.8,-2.85),(6.15,-2.9),(6.62,-3.3),(8.2,-3.35),(9.3,-3.4),(10.0,-3.6),(10.6,-3.9),(11.4,-4.6),(12.1,-5.2),(12.9,-6.2),(14.2,-7.6)],t)
     y=bahn([(0,.35),(1.2,.1),(2.2,0),(3.2,0),(4.5,.0),(5.3,.05),(6.6,-.15),(9.3,-.3),(10.6,-.9),(14.2,-1.6)],t)
     nick=bahn([(0,.0),(.5,.04),(.95,.20),(1.5,.16),(1.95,-.02),(2.2,-.13),(2.6,.02),(2.95,.34),(3.2,.46),(3.6,.38),(4.1,.5),(4.5,.46),(4.75,.62),(5.1,.30),(5.55,.12),(5.75,.42),(6.15,.30),(6.40,.22),(6.62,-.06),(6.8,.03),(8.6,.05),(9.4,.10),(10.1,.12),(11,.2),(11.6,.06),(12.3,.2),(13,.08),(14.2,.16)],t)
@@ -22,18 +35,25 @@ def regie_k(t):
     return dict(x=x,y=y,z=z,nick=nick,roll=roll,gier=bahn([(0,-.10),(1.2,.05),(2.4,0),(4.5,0),(5.0,.10),(5.6,-.08),(6.6,.05),(9.3,-.1),(10.2,-1.0),(11.0,-2.2),(11.8,-2.75),(14.2,-2.95)],t),kopf=kopf,kief=kief,leib=leib,hand=hand,fuhl=bahn([(0,0),(.9,.25),(1.9,-.25),(2.6,-.45),(3.2,.1),(4.6,0),(5.0,.4),(5.6,-.4),(6.7,-.6),(8.2,-.2),(9.4,-.45),(14.2,-.35)],t),luft=1 if 2.72<t<3.02 else 0)
 ZIEL={'0l':[(4.62,(2.35,.85,1.9))],'0r':[(4.80,(2.45,-.35,2.75))]}   # Wege der Klingen, unten aus Karminas echter Haltung gerechnet
 Z2={'0l':[(6.15,(2,.8,1.2))],'0r':[(5.55,(2,-.8,1.2))]}
-NXB=[(0,5.2),(1.1,4.7),(2.0,4.1),(2.45,4.15),(2.75,3.3),(3.05,2.12),(3.3,2.02),(3.7,2.25),(4.1,2.42),(4.42,2.38),(4.60,1.86),(4.80,.36),(5.0,.42),(5.25,.65),(5.55,.22),(5.8,.38),(6.15,-.30),(6.5,.22),(7.0,.70),(7.6,.62),(7.92,.30),(8.10,.15),(8.22,.75),(8.5,2.2),(8.8,2.75),(9.3,2.55),(9.9,2.75),(10.5,2.9),(11.2,2.6),(12.0,2.95),(13.0,2.7),(14.2,2.9)]
-NYB=[(0,-.1),(1.5,.0),(4.4,.0),(4.62,.05),(4.80,-.28),(5.1,-.1),(5.55,.2),(6.15,-.2),(6.8,0),(8.1,0),(8.5,.3),(14.2,.35)]
+NXB=[(0,5.2),(1.1,4.7),(2.0,4.1),(2.45,4.15),(2.75,3.3),(3.05,2.12),(3.3,2.02),(3.7,2.25),(4.1,2.42),(4.42,2.38),(4.60,1.86),(4.80,.36),(5.0,.42),(5.25,.65),(5.55,.22),(5.8,.38),(6.15,-.30),(6.5,.22),(7.0,.70),(7.6,.62),(7.92,.30),(8.10,.15),(8.22,.75),(8.5,2.2),(8.8,2.75),(9.3,2.9),(9.55,3.2),(9.95,2.45),(10.3,2.6),(10.62,2.5),(10.95,4.3),(11.3,4.7),(11.75,4.0),(12.1,2.55),(12.5,2.2),(13.0,2.4),(13.3,2.5),(13.75,3.5),(14.2,3.6)]
+NYB=[(0,-.1),(1.5,.0),(4.4,.0),(4.62,.05),(4.80,-.28),(5.1,-.1),(5.55,.2),(6.15,-.2),(6.8,0),(8.1,0),(8.5,.3),(10.6,.3),(10.95,1.7),(11.4,1.9),(12.1,.35),(14.2,.35)]
 # Lavinia: rauscht vorbei, kommt im Sturzflug zurück, steht dann in der Luft und sticht
-LX=[(0,(-3.5,3.0,6.4)),(2.2,(-3.2,2.6,5.8)),(3.0,(-.15,1.25,3.45)),(3.25,(.35,1.0,3.35)),(3.7,(3.2,.4,4.6)),(4.2,(7.5,-.5,7.6)),(6.0,(-9.5,1.0,8.0)),(7.3,(-8.0,.8,6.4)),(7.8,(-4.9,.4,4.3)),(8.10,(-2.35,.15,3.12)),(8.3,(-1.9,.1,3.0)),(8.7,(-1.5,.3,3.55)),(9.1,(-.75,.3,3.25)),(9.55,(-1.35,.5,3.7)),(9.95,(-.6,.3,3.2)),(10.5,(-1.2,.0,3.65)),(10.95,(-.55,.3,3.2)),(11.6,(-1.1,.6,3.75)),(12.1,(-.6,.3,3.25)),(12.8,(-1.15,.2,3.6)),(13.3,(-.6,.3,3.2)),(14.2,(-1.0,.3,3.5))]
-LSTICH=[9.1,9.95,10.95,12.1,13.3]; LMIT=V((0,0,1.2)); LTAILLE=V((-.36,0,1.2)); LSPITZE=LTAILLE+Matrix.Rotation(-1.0,3,'Y')@V((-3.05,0,0)); LMASS=.86
-def lage_l(t):
+LX=[(0,(-3.5,3.0,6.4)),(2.2,(-3.2,2.6,5.8)),(3.0,(-.15,1.25,3.45)),(3.25,(.35,1.0,3.35)),(3.7,(3.2,.4,4.6)),(4.2,(7.5,-.5,7.6)),(6.0,(-9.5,1.0,8.0)),(7.3,(-8.0,.8,6.4)),(7.8,(-4.9,.4,4.3)),(8.10,(-2.35,.15,3.12)),(8.3,(-1.9,.1,3.0)),(8.7,(-1.5,.3,3.55)),(9.1,(-.75,.3,3.25)),(9.5,(-1.6,.6,4.1)),(9.95,(-.6,.3,3.95)),(10.12,(-1.9,.5,4.3)),(10.45,(-2.6,.9,5.2)),(10.72,(-.6,.6,4.1)),(10.95,(.3,.3,2.0)),(11.10,(.32,.3,2.05)),(11.55,(-1.0,.8,3.6)),(12.1,(-.6,.3,3.25)),(12.35,(-2.4,1.0,3.3)),(12.7,(-2.9,.8,3.9)),(13.3,(-.6,.3,3.2)),(14.2,(-.9,.3,3.4))]
+LSTICH=[9.1,9.95,10.95,12.1,13.3]; WEHR=[9.1,9.95,12.1,13.3]; BODEN=10.95; LMIT=V((0,0,1.2)); LTAILLE=V((-.36,0,1.2)); LSPITZE=LTAILLE+Matrix.Rotation(-1.0,3,'Y')@V((-3.05,0,0)); LMASS=.86
+def lage_l(t): B_,H_=lage_l0(t); M=rahmen(t,True); return M@B_,M@H_
+def lanze0(t): return lage_l0(t)[1]@LSPITZE
+def lage_l0(t):
     p=bahn(LX,t); v=(bahn(LX,t+.03)-bahn(LX,t-.03))/.06; still=bahn([(0,0),(8.3,0),(8.7,1),(14.2,1)],t); p=p+V((.05*S(t*3.1),.06*S(t*2.3),.09*S(t*4.2)))*(.4+.6*still)
     gier=bahn([(0,-.2),(2.4,-.5),(3.0,-1.28),(3.25,-1.05),(3.7,-.1),(6,0),(14.2,.0)],t); nick=max(-.5,min(.5,v.z*.05))*(1-still)+bahn([(0,0),(7.6,-.1),(8.05,.30),(8.3,.22),(14.2,.16)],t)-max(-.35,min(.35,v.x*.05))*still
     beuge=bahn([(0,.1),(3.0,.25),(3.7,-.3),(7.4,-.25),(7.85,.55),(8.08,1.30),(8.25,1.38),(8.7,.45)]+[z for q in LSTICH for z in((q-.16,.55),(q,1.36),(q+.10,1.40),(q+.42,.5))],t)
-    M=T_(p)@Rz(gier)@Ry(-nick)@Rx(.12*S(t*2.7)-max(-.3,min(.3,v.y*.08)))@Matrix.Scale(LMASS,4)@T_(-LMIT); return M,M@um(LTAILLE,Ry(-beuge))
+    M=T_(p)@Rz(gier)@Ry(-nick)@Rx(.12*S(t*2.7)-max(-.3,min(.3,v.y*.08))+dreher(t,12.12,12.62,TAU))@Matrix.Scale(LMASS,4)@T_(-LMIT); return M,M@um(LTAILLE,Ry(-beuge))
 def lanze(t): return lage_l(t)[1]@LSPITZE
+for _ in range(9):   # der Stich in den Boden trifft wirklich den Boden
+    q_=lanze0(BODEN); i_=[k for k,(a,_) in enumerate(LX) if a in(10.95,11.10)]
+    for k in i_: a,o_=LX[k]; LX[k]=(a,(o_[0]+(1.75-q_.x),o_[1]+(-.1-q_.y),o_[2]+(-.12-q_.z)))
 def regie_n(t):
+    d=regie_n0(t); d['z']+=bogen_(t,9.55,10.30,1.15)+bogen_(t,12.85,13.05,.3)-.35*zw_(t,(10.72,11.0)); d['luft']=max(d['luft'],zw_(t,(9.55,10.30))) if not 8.14<t<8.72 else 0; d['wurf']=zw_(t,(8.12,8.66)); d['rolle']=dreher(t,8.12,8.68,-TAU); d['rutsch']=zw_(t,(8.68,9.0),(10.32,10.55),(10.98,11.3),(13.32,13.9)); d['z']+=bogen_(t,8.10,8.70,1.0); return aufs_feld(d,t,True)
+def regie_n0(t):
     x=bahn(NXB,t); y=bahn(NYB,t)
     nick=bahn([(0,.02),(.9,.05),(1.7,.16),(2.1,.05),(2.45,-.12),(2.7,.10),(3.0,.36),(3.2,.22),(3.7,.34),(4.1,.26),(4.38,.48),(4.62,.05),(4.85,.12),(5.25,.30),(5.55,.0),(5.85,.30),(6.15,-.02),(6.6,.15),(7.1,.50),(7.7,.62),(8.02,.10),(8.10,.05),(8.25,.55),(8.6,.10),(9.0,.34),(9.5,.2),(9.95,.36),(10.5,.18),(10.95,.38),(11.6,.2),(12.1,.38),(12.8,.2),(13.3,.36),(14.2,.25)],t)
     z=bahn([(0,.05),(1.7,.12),(2.45,-.24),(2.72,.18),(2.9,.42),(3.1,.10),(3.6,.0),(4.38,.22),(4.62,-.10),(5.0,.02),(5.25,.16),(5.55,-.14),(5.85,.14),(6.15,-.18),(6.7,.1),(7.2,.38),(7.7,.46),(8.05,.0),(8.2,.12),(8.4,.30),(8.65,-.28),(9.1,.12),(9.95,.10),(10.5,-.05),(10.95,.12),(12.1,.12),(13.3,.12),(14.2,0)],t)
@@ -41,8 +61,8 @@ def regie_n(t):
     leib=(bahn([(0,.05),(1.7,.14),(2.45,-.12),(2.9,.24),(3.3,-.06),(4.38,.2),(4.65,-.16),(5.3,.1),(5.6,-.1),(6.1,.08),(7.4,.26),(8.1,-.1),(8.3,.3),(8.7,-.15),(9.5,.12),(14.2,.1)],t),bahn([(0,.08),(1.3,-.08),(3.1,.06),(3.8,-.1),(4.5,.12),(5.4,-.05),(8.1,.03),(8.35,.3),(9,-.05),(14.2,.05)],t))
     B=lambda dx,dy,dz:(x-dx,y-dy,dz); w=bahn([(0,0),(1.0,0),(1.45,1),(2.2,1),(14.2,1)],t); s1=S(t*2.2)*.08
     # Klingen wehren die Lanze ab: zum Stich gehen beide an ihre Spitze
-    def wehr(q,sg): p=lanze(q); xn,yn=bahn(NXB,q),bahn(NYB,q); return (xn-p.x+.05,yn-p.y+sg*.12,p.z+.10)
-    AB=lambda sg:[(8.3,(1.2,sg*1.1,3.2)),(8.65,(1.9,sg*1.2,.9))]+[z for q in LSTICH for z in((q-.22,(1.45,sg*.95,3.3)),(q,wehr(q,sg)),(q+.16,(1.9,sg*.8,2.4 if sg>0 else 3.1)))]
+    def wehr(q,sg): p=lanze0(q); xn,yn=bahn(NXB,q),bahn(NYB,q); return (xn-p.x+.05,yn-p.y+sg*.12,p.z+.10)
+    AB=lambda sg:[(8.3,(1.2,sg*1.1,3.2)),(8.65,(1.9,sg*1.2,.9))]+[z for q in WEHR for z in((q-.22,(1.45,sg*.95,3.3)),(q,wehr(q,sg)),(q+.16,(1.9,sg*.8,2.4 if sg>0 else 3.1)))]
     l=B(*bahn([(1.0,(1.8,1.05,.2)),(1.5,(1.7,1.2,3.0)),(1.9,(1.95,1.05,2.75+s1)),(2.45,(1.35,1.15,2.5)),(2.85,(1.6,1.0,3.6)),(3.08,(2.25,.8,2.1)),(3.4,(2.05,.85,2.35)),(3.7,(2.15,.75,2.0)),(4.05,(2.0,.8,2.5)),(4.38,(.75,1.0,3.95)),(4.50,(1.25,.95,3.75)),*ZIEL['0l'],(4.9,(1.5,.9,.7)),(5.4,(1.5,1.0,2.2)),(5.95,(1.0,1.0,3.5)),*Z2['0l'],(6.5,(1.7,.9,.8)),(7.0,(1.2,1.05,3.3)),(7.7,(.95,1.0,4.0+s1)),(8.02,(1.7,.8,3.0)),*AB(1)],t))
     r=B(*bahn([(1.0,(1.8,-1.05,.2)),(1.6,(1.9,-1.1,2.6)),(2.0,(1.7,-1.1,2.95-s1)),(2.45,(1.4,-1.1,2.3)),(2.9,(1.7,-1.0,3.4)),(3.12,(2.3,-.75,2.3)),(3.5,(2.0,-.85,2.0)),(4.0,(2.15,-.75,2.4)),(4.5,(1.6,-1.0,3.3)),(4.66,(1.3,-1.0,3.7)),*ZIEL['0r'],(5.0,(1.7,.5,1.3)),(5.30,(1.0,-.7,3.6)),*Z2['0r'],(5.85,(1.7,-.8,.9)),(6.5,(1.8,-1.0,2.2)),(7.1,(1.2,-1.0,3.5)),(7.7,(.95,-.95,4.1-s1)),(8.02,(1.8,-.7,3.1)),*AB(-1)],t))
     return dict(x=x,y=y,z=z,nick=nick,roll=bahn([(0,0),(3.1,0),(3.6,-.05),(4.38,.10),(4.65,-.12),(5.3,0),(8.08,0),(8.3,.28),(8.8,-.08),(9.3,0),(14.2,0)],t),gier=P+bahn([(0,.08),(1.5,-.05),(3.0,0),(4.38,.16),(4.65,-.18),(5.2,0),(5.5,-.16),(5.9,.14),(6.2,-.12),(6.8,0),(8.08,0),(8.4,.3),(9.0,.05),(14.2,.05)],t),kopf=(0,0),kief=kief,leib=leib,hand={'0l':(l,w),'0r':(r,w)},luft=1 if 2.62<t<3.0 or 8.18<t<8.5 else 0)
@@ -52,7 +72,7 @@ EIN=[   # r: Schräglage der Kamera
  dict(d=1.1,t=[(0,3.95),(1.1,4.42)],r=[(0,-.10),(1.1,-.20)],k=[(0,(-2.9,-5.4,.55),(.9,0,2.1),24),(1.1,(-1.9,-5.2,.35),(1.4,0,2.7),23)]),
  dict(d=3.1,t='schnitt',r=[(0,-.06),(.54,-.03),(.95,.10),(1.6,.02),(2.1,-.08),(3.1,0)],k=[(0,(-1.6,-7.8,1.0),(.25,-.2,2.25),30),(.54,(-1.5,-7.3,.9),(.1,-.2,2.2),30),(.95,(1.7,-7.0,.75),(-.05,-.3,2.2),30),(1.5,(2.0,-7.3,.8),(-.1,-.3,2.35),30),(1.95,(-.9,-7.6,.7),(-.3,-.3,2.3),30),(3.1,(-2.0,-7.7,.7),(-.9,-.3,2.0),30)]),
  dict(d=2.7,t='beine',r=[(0,.07),(.5,.03),(1.2,-.07),(1.6,-.04),(2.7,-.12)],k=[(0,(-.2,-7.8,.4),(-1.0,0,1.9),29),(.5,(-.9,-7.4,.42),(-1.2,0,1.75),29),(1.2,(-3.4,-7.3,.6),(-1.5,0,1.7),29),(1.6,(-3.9,-7.0,.65),(-1.7,0,1.6),29),(2.7,(-4.4,-7.0,1.3),(-2.3,0,1.35),28)]),
- dict(d=2.0,t=[(0,6.50),(.4,6.80),(2.0,7.80)],r=[(0,-.12),(.4,.16),(1.0,.10),(2.0,-.05)],k=[(0,(-4.6,-7.2,1.7),(-2.5,0,1.6),28),(.4,(-4.6,-7.0,.45),(-2.6,0,.95),28),(1.0,(-4.7,-6.7,.38),(-2.2,0,1.5),26),(2.0,(-4.6,-6.3,.34),(-1.3,0,2.5),24)]),
+ dict(d=2.0,t=[(0,6.50),(.4,6.80),(2.0,7.80)],r=[(0,-.12),(.4,.16),(1.0,.10),(2.0,-.05)],k=[(0,(-4.6,-7.2,1.7),(-2.5,0,1.6),28),(.4,(-4.6,-7.0,1.1),(-2.2,0,1.2),28),(1.0,(-4.7,-6.7,.9),(-1.6,0,1.6),26),(2.0,(-4.6,-6.3,.75),(-.9,0,2.3),24)]),
  dict(d=2.4,t=[(0,7.66),(.55,RAMM-.02),(.85,RAMM+.02),(1.6,8.30),(2.4,8.85)],r=[(0,.24),(.55,.10),(.85,-.06),(2.4,0)],k=[(0,(-10.8,-6.4,5.6),(-3.4,0,3.5),24),(.55,(-7.4,-8.0,3.2),(-1.4,0,2.85),25),(.85,(-5.2,-9.0,2.0),(-.8,0,2.8),26),(1.6,(-1.4,-10.0,1.1),(-.2,0,2.7),27),(2.4,(.2,-10.2,.9),(.2,0,2.7),27)]),
  dict(d=3.0,t=[(0,8.85),(3.0,11.1)],r=[(0,.05),(1.5,-.05),(3.0,.04)],k=[(0,(.8,-8.8,.7),(-.3,0,2.75),24),(1.5,(-3.6,-9.0,.6),(-.9,0,2.65),24),(3.0,(-7.2,-8.0,.6),(-1.5,-.2,2.6),24)]),
  dict(d=3.2,t=[(0,11.1),(3.2,14.0)],r=[(0,-.05),(.9,.06),(1.8,-.05),(2.6,.06),(3.2,0)],k=[(0,(-8.6,-7.2,.6),(-3.5,-.4,2.25),24),(1.6,(-10.2,-7.0,.5),(-4.6,-.7,2.1),24),(3.2,(-12.6,-6.6,.45),(-6.4,-1.0,1.9),24)])]
@@ -75,7 +95,7 @@ DT=1/120; NSIM=int(14/DT)+2; V0=Laeufer(KA,regie_k); WO={}
 for i in range(int(6.4/DT)): X0=V0.schritt(i*DT,DT); WO[i]=(X0['T0r']@KA['bein']['0r']['g'],X0['A1r']@KA['fu']['r'][1],X0['T0l']@KA['bein']['0l']['g'],X0['T1r']@KA['bein']['1r']['g'])
 def zielweg(teil,t,vor,durch,nach,ny=.05):   # Klinge kommt von oben, geht durch den Punkt und schwingt aus. Angaben als Abstand zum Treffpunkt
     L=[]
-    for dt,o in((-.05,vor),(0,durch),(.06,nach)): p=WO[int((t+dt)/DT)][teil]+V(o); xn=bahn(NXB,t+dt); L.append((t+dt,(xn-p.x,ny-p.y,p.z)))
+    for dt,o in((-.05,vor),(0,durch),(.06,nach)): p=rahmen(t+dt).inverted()@WO[int((t+dt)/DT)][teil]+V(o); xn=bahn(NXB,t+dt); L.append((t+dt,(xn-p.x,ny-p.y,p.z)))
     return L
 ZIEL['0l']=zielweg(0,SCHNITT,(.22,-.03,1.0),(-.30,.0,-.02),(.15,.05,-1.15)); ZIEL['0r']=zielweg(1,FUEHL,(.35,.75,.45),(-.13,-.12,.08),(.1,-.9,-.75),-.28)
 Z2['0r']=zielweg(2,BEIN2,(.45,.05,1.1),(-.30,.03,-.05),(-.1,-.1,-.8),bahn(NYB,BEIN2)); Z2['0l']=zielweg(3,BEIN3,(.45,-.05,1.1),(-.30,-.03,-.05),(-.1,.1,-.8),bahn(NYB,BEIN3))
@@ -88,6 +108,8 @@ def funken(t,p,n,v,art,streu=1.0,leben=(.35,.9),gr=(.012,.03)):
 RZ=random.Random(77); TREFF={}   # eigener Würfel, damit Boden und Bäume in allen Einstellungen gleich bleiben
 def spritz(t,p,n,v,art,streu,leben,gr):
     for _ in range(n): d=V((RZ.gauss(0,1),RZ.gauss(0,1),RZ.gauss(.35,1))).normalized()*RZ.uniform(.3,1)*streu; TEILCH.append(dict(t=t,p=V(p),v=V(v)+d,l=RZ.uniform(*leben),g=RZ.uniform(*gr),a=art))
+def brocken(t,p,n,v,streu,gr,a='brocken'):   # Erdklumpen und Holz: fliegen, fallen, bleiben liegen
+    for _ in range(n): w=RZ.uniform(0,TAU); q=RZ.uniform(.3,1)*streu; TEILCH.append(dict(t=t+RZ.uniform(0,.03),p=V(p)+V((C(w)*.2,S(w)*.2,0)),v=V(v)+V((C(w)*q,S(w)*q,RZ.uniform(.5,1.3)*streu)),l=99,g=RZ.uniform(*gr),a=a,ph=RZ.uniform(0,9)))
 STERNE=[]
 def mehr(t,p,k):   # Wucht: Funkenstoß in alle Richtungen, Splitter, Staubwelle am Boden, Einschlagstern
     spritz(t,p,int(70*k),(0,-.4,.6),'funke',7.5*k**.5,(.18,.5),(.008,.02)); spritz(t,p,int(34*k),(0,-.6,1.2),'glut',4.6,(.4,1.1),(.012,.038)); STERNE.append((t,V(p),k))
@@ -128,11 +150,17 @@ for i in range(NSIM):
         if d_<.14 and teile[0] not in gt: gt.add(teile[0]); TREFF[n_]=(t,k_); trennen(t,XK,None,teile,KA['bein'][k_]['g'],stoss,(.3,1,.3),tempo); spritz(t,g_,40,(-.5,-.5,1.5),'glut',3.2,(.35,.9),(.008,.02)); spritz(t,g_,34,(-.3,-.4,1.3),'saft',2.4,(.7,1.3),(.010,.030)); mehr(t,g_,.9)
     for k_ in('0l','1r'):
         if 'S'+k_ in gt and i%6==0 and t<12: spritz(t,XK['T'+k_]@KA['bein'][k_]['g'],1,(0,-.2,.2),'saft',.5,(.5,.9),(.014,.03))
-    if t>=FALL and 'fall' not in gt: gt.add('fall'); [spritz(t,(-2.9+q*.5,-.7,.08),16,(0,-.5,.7),'erde',1.9,(.5,1.0),(.02,.06)) for q in range(-3,4)]
-    if t>=RAMM and 'ramm' not in gt: gt.add('ramm'); p=lanze(t); mehr(t,p,1.5); spritz(t,p,60,(3,-.4,1.2),'funke',4.5,(.3,.8),(.01,.024)); TREFF['ramm']=p
-    if 8.6<t and 'land' not in gt: gt.add('land'); [spritz(t,(2.4+q*.4,-.6,.08),14,(.8,-.3,.9),'erde',1.7,(.5,1),(.02,.06)) for q in range(-2,4)]
+    if t>=FALL and 'fall' not in gt: gt.add('fall'); [(spritz(t,rahmen(t)@V((-2.9+q*.5,-.7,.08)),16,(0,-.5,.7),'erde',1.9,(.5,1.0),(.02,.06)),brocken(t,rahmen(t)@V((-2.9+q*.5,-.5,.05)),5,(-1.2,0,.4),1.6,(.04,.12))) for q in range(-3,4)]
+    if t>=RAMM and 'ramm' not in gt: gt.add('ramm'); p=lanze(t); brocken(t,(p.x,p.y,.05),14,(2,0,1),2.2,(.04,.12)); mehr(t,p,1.5); spritz(t,p,60,(3,-.4,1.2),'funke',4.5,(.3,.8),(.01,.024)); TREFF['ramm']=p
+    if 8.6<t and 'land' not in gt: gt.add('land'); [(spritz(t,(LN.pos.x+q*.4,LN.pos.y-.6,.08),20,(1.2,-.3,1.4),'erde',2.2,(.5,1.1),(.02,.07)),brocken(t,(LN.pos.x+q*.4,LN.pos.y,.05),7,(1.8,0,.8),2.2,(.04,.14))) for q in range(-2,4)]
     for q in LSTICH:
-        if t>=q and q not in gt: gt.add(q); mehr(t,lanze(q),.45)
+        if t>=q and q not in gt:
+            gt.add(q)
+            if q==BODEN: p=lanze(q); p.z=.05; brocken(t,p,40,(.6,0,1.2),3.0,(.05,.16)); [spritz(t,p,26,(0,0,2.6),'erde',2.8,(.6,1.2),(.02,.07)) for _ in range(4)]; spritz(t,p,40,(0,0,2.0),'glut',3.0,(.5,1.1),(.012,.03))
+            else: mehr(t,lanze(q),.8 if q in(9.95,12.1) else .5)
+    if i%4==0:   # Rutschen reißt den Boden auf
+        for wer,L_ in((XK,LK),(XN,LN)):
+            if L_.regie(t).get('rutsch') and L_.vel.length>.8: [(brocken(t,wer['B']@V((RZ.uniform(-.7,.7),e*RZ.uniform(.75,1.15),.03)),1,L_.vel*.35,1.0,(.03,.09)),spritz(t,wer['B']@V((0,e,.03)),4,L_.vel*.4+V((0,0,1.3)),'erde',1.3,(.4,.9),(.015,.05))) for e in(-1,1)]
     if t>10.2 and i%9==0: spritz(t,(LK.pos.x+.9,LK.pos.y-.3,.05),2,(.5,-.1,.6),'erde',.7,(.4,.8),(.015,.04))
     if 'S0r' in gt and i%5==0 and t<12: funken(t,knie,2 if t<5.4 else 1,(0,-.2,.2),'saft',.5,(.5,.9),(.014,.032))
     for a,b_ in((3.10,60),(3.45,18),(3.72,22),(4.05,20)):
@@ -270,23 +298,57 @@ FL=[leuchte('POINT',(-6,3.6,1.4),None,420,'#ff7a2a',.5),leuchte('POINT',(5,3.9,1
 BL=leuchte('POINT',(.4,-1.5,2.0),None,0,'#ffe2b0',.3)
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t_=w.node_tree; bg=t_.nodes['Background']; tc=t_.nodes.new('ShaderNodeTexCoord'); se=t_.nodes.new('ShaderNodeSeparateXYZ'); ra=t_.nodes.new('ShaderNodeValToRGB'); t_.links.new(tc.outputs['Generated'],se.inputs[0]); t_.links.new(se.outputs[2],ra.inputs[0]); t_.links.new(ra.outputs[0],bg.inputs[0]); E=ra.color_ramp.elements; E[0].position=0; E[0].color=(*hx('#e8682a'),1); E[1].position=.75; E[1].color=(*hx('#140c22'),1); q=E.new(.16); q.color=(*hx('#a8341c'),1); q=E.new(.38); q.color=(*hx('#3c1626'),1); bg.inputs[1].default_value=.62
 # ---------- Teilchen: Vorrat an Körpern
-FARB=dict(funke=('#ffd890',26),glut=('#ff8a2a',14),saft=('#ff5a12',3.2),erde=('#2a1a14',0),asche=('#ff9a4a',9)); VOR={}
+FARB=dict(funke=('#ffd890',26),glut=('#ff8a2a',14),saft=('#ff5a12',3.2),erde=('#2a1a14',0),asche=('#ff9a4a',9),brocken=('#3a2418',0),holz=('#2a140c',0)); VOR={}
 for a,(c,st) in FARB.items():
-    m=glueh(stoff('t_'+a,.5,0,bump=0,fleck=0),c,st); n=Netz(m); _ku(n,(0,0,0),1,hx(c),.25 if a=='erde' else 0,2,8); me=_fe(n,'t_'+a); me.hide_render=True; VOR[a]=(me.data,[])
+    m=glueh(stoff('t_'+a,.5,0,bump=0,fleck=0),c,st); n=Netz(m); _ku(n,(0,0,0),1,hx(c),.25 if a in('erde','brocken','holz') else 0,2,8); me=_fe(n,'t_'+a); me.hide_render=True; VOR[a]=(me.data,[])
 for _ in range(90): TEILCH.append(dict(t=-9,p=V((RS.uniform(-9,9),RS.uniform(-3.4,5),RS.uniform(0,5))),v=V((RS.uniform(.1,.5),0,RS.uniform(.25,.7))),l=99,g=RS.uniform(.006,.016),a='asche',ph=RS.uniform(0,9)))
 for d in TEILCH: b_=bpy.data.objects.new('t',VOR[d['a']][0]); sc.collection.objects.link(b_); b_.rotation_mode='QUATERNION'; b_.visible_shadow=False; b_.visible_diffuse=False; d['b']=b_
 def teilchen(d,t):
     s=t-d['t']
     if d['a']=='asche': tt=t+9; p=d['p'].copy(); p.x=(p.x+9+d['v'].x*tt)%18-9; p.z=(p.z+d['v'].z*tt)%5; p.x+=.15*S(tt*1.4+d['ph']); p.y+=.12*S(tt*1.1+d['ph']*2); return p,Quaternion(),(d['g'],)*3
+    if d['a'] in('brocken','holz'):
+        if s<0: return V((0,0,-30)),Quaternion(),(.001,)*3
+        tl=(d['v'].z+math.sqrt(max(0,d['v'].z**2+19*d['p'].z)))/9.5; e=min(s,tl); r=d['g']; p=d['p']+d['v']*e; p.z=max(r*.35,d['p'].z+d['v'].z*e-4.75*e*e); return p,Quaternion((S(d['ph']),C(d['ph']*2),S(d['ph']*3)+.1),d['ph']+e*9),((r*3.2,r*.6,r*.5) if d['a']=='holz' else (r*1.25,r,r*.8))
     if s<0 or s>d['l']: return V((0,0,-30)),Quaternion(),(.001,)*3
     lu=1.8 if d['a'] in('funke','glut') else .6; g=5.5 if d['a']!='glut' else 3.2; e=(1-math.exp(-lu*s))/lu; p=d['p']+d['v']*e+V((0,0,-g*s*s*.5)); v=d['v']*math.exp(-lu*s)+V((0,0,-g*s))
     if p.z<.015: p.z=.015; v*=.1
     r=d['g']*(1-(s/d['l'])**2)+.0005; la=1+min(6,v.length*(.9 if d['a']=='funke' else .30 if d['a']!='erde' else 0)); return p,(v.to_track_quat('X','Z') if v.length>.01 else Quaternion()),(r*la,r,r)
 # ---------- Kamera
 c=bpy.data.cameras.new('k'); KAM=bpy.data.objects.new('k',c); sc.collection.objects.link(KAM); sc.camera=KAM; KAM.rotation_mode='QUATERNION'; c.clip_end=120; c.dof.use_dof=True; c.dof.aperture_fstop=1.1
-def beben(t): return sum(a*math.exp(-(t-z)*7) for z,a in((3.10,.17),(SCHNITT,.24),(FUEHL,.12),(BEIN2,.20),(BEIN3,.22),(FALL,.16),(RAMM,.34),(8.62,.14),(9.1,.07),(9.95,.07)) if t>=z)
+def beben(t): return sum(a*math.exp(-(t-z)*7) for z,a in((3.10,.17),(SCHNITT,.24),(FUEHL,.12),(BEIN2,.20),(BEIN3,.22),(FALL,.16),(RAMM,.34),(8.66,.22),(9.1,.10),(9.95,.18),(BODEN,.20),(12.1,.16),(13.3,.10)) if t>=z)
+KW=[[(0,0),(.6,0),(1.7,18)],[(0,52),(1.1,34)],[(0,-26),(.54,-14),(1.5,26),(3.1,44)],[(0,40),(1.2,8),(2.7,-34)],[(0,-36),(.8,-28),(2.0,-10)],[(0,58),(.85,14),(2.4,-16)],[(0,-46),(1.5,4),(3.0,42)],[(0,-30),(1.4,-62),(3.2,-70)]]   # jede Einstellung hat ihre eigene Sicht: Grad um das Paar herum, + nach rechts
+NAH=[1,.82,.84,.76,.88,.80,.78,.74]
+def weich_(L,t): return sum(bahn(L,t+q*.05)*g for q,g in zip(range(-4,5),(.03,.07,.12,.18,.20,.18,.12,.07,.03)))   # Kamera folgt weich
+ORTE=[(-7.8,7.9,1.6),(-2.8,9.4,1.6),(3.7,8.6,1.6),(9.4,7.4,1.6),(6.6,12.2,1.6),(-12.2,9.8,1.6),(-14.6,3,1.6),(14.8,2.2,1.6),(-15,-4.6,1.6),(15.2,-5.4,1.6),(-11.2,-12.6,1.6),(-4.6,-15,1.6),(2.6,-14.4,1.6),(8.6,-13.6,1.6),(12.8,-10.2,1.6)]+[(b_[1].x,b_[1].y,3.0) for b_ in FEUER]
+def koerper_(t):
+    X=LAGER[min(NSIM-2,int(max(0,t)/DT))]; B_,H_=lage_l(t); return [X[0]['B']@V((.5,0,1.4)),X[0]['H']@V((-1.5,0,1.1)),X[1]['B']@V((.2,0,1.2)),X[1]['H']@V((-1.4,0,1.6)),B_@V((.2,0,1.3)),H_@V((-1.2,0,.6))]
+def tabelle(ei):   # je Einstellung einmal vorgerechnet: Abstand zu Körpern, Bäumen und Feuer, Ausschnitt weit genug, alles geglättet
+    e=EIN[ei]; n=int(e['d']*60)+2; T_AB=[]; an0=1 if ei==0 else 0
+    for i in range(n):
+        q_s=min(e['d'],i/60); t=handlung(e,q_s); p=bahn([(a[0],a[1]) for a in e['k']],q_s); z=bahn([(a[0],a[2]) for a in e['k']],q_s); w=math.radians(bahn(KW[ei],q_s)); d=p-z; d=V((d.x*C(w)-d.y*S(w),d.x*S(w)+d.y*C(w),d.z)); d.x*=NAH[ei]; d.y*=NAH[ei]; M_=T_((weich_(RX,t),weich_(RY,t),0))@Rz(weich_(RW,t))
+        p,z=M_@(z+d),M_@z; fr=1-an0*max(0,1-q_s/.9); KO=koerper_(t)
+        for _ in range(4):
+            for o_,m in zip(KO,(3.4,3.4,3.7,3.7,2.8,2.8)):
+                d=p-o_; m*=fr
+                if d.length<m: d.z*=.35; p=p+d.normalized()*(m-(p-o_).length)
+            for x_,y_,m in ORTE:
+                d=V((p.x-x_,p.y-y_,0)); m*=fr
+                if d.length<m: p=p+d.normalized()*(m-d.length)
+        p.z=max(.42,p.z); T_AB.append((*p,*z,bahn([(a[0],a[3]) for a in e['k']],q_s),fr))
+    A=np.array(T_AB); g=np.exp(-.5*(np.arange(-12,13)/5)**2); g/=g.sum(); gl=lambda a:np.convolve(np.pad(a,12,mode='edge'),g,'valid')
+    for k_ in range(6): A[:,k_]=gl(A[:,k_])*A[:,7]+A[:,k_]*(1-A[:,7])
+    L=[]
+    for i in range(n):
+        p,z=V(A[i,:3]),V(A[i,3:6]); Q=(z-p).to_track_quat('-Z','Y').inverted(); KO=koerper_(handlung(e,min(e['d'],i/60))); tx=.1
+        for o_ in(KO[:4] if ei<5 else KO if ei<7 else KO[:2]+KO[4:5]):
+            v=Q@(o_-p); t_=-v.z; tx=max(tx,(abs(v.x)+.7)/t_,(abs(v.y)+.6)/t_*1280/590) if t_>.6 else max(tx,1.3)
+        L.append(min(A[i,6],max(15,18/tx)))
+    L=gl(np.array([min(L[max(0,i-8):i+9]) for i in range(n)])); A[:,6]=L*A[:,7]+A[:,6]*(1-A[:,7]); return A
+KTAB={}
 def kamera(e,s,t):
-    p=bahn([(a[0],a[1]) for a in e['k']],s); z=bahn([(a[0],a[2]) for a in e['k']],s); br=bahn([(a[0],a[3]) for a in e['k']],s); w=beben(t); h=.012
+    ei=EIN.index(e)
+    if ei not in KTAB: KTAB[ei]=tabelle(ei)
+    A=KTAB[ei]; x=min(len(A)-1.001,max(0,s)*60); i=int(x); k=A[i]*(1-x+i)+A[i+1]*(x-i); p,z,br=V(k[:3]),V(k[3:6]),k[6]; w=beben(t); h=.012
     p=p+V((h*S(s*2.1)+w*S(t*61),h*S(s*1.7+1),h*S(s*2.6+2)+w*S(t*73+1))); z=z+V((w*.5*S(t*67),0,h*S(s*2.3)+w*.6*S(t*59))); return p,(z-p).to_track_quat('-Z','Y')@Quaternion((0,0,1),bahn(e['r'],s)),br,(z-p).length
 # ---------- alles auf die Zeitleiste (mit Zwischenschritten für echte Bewegungsunschärfe)
 EIN[2]['t']=[(0,4.36),(.36,4.50),(.54,SCHNITT-.004),(.92,SCHNITT+.016),(1.48,FUEHL-.004),(1.78,FUEHL+.014),(2.4,FUEHL+.17),(3.1,FUEHL+.46)]

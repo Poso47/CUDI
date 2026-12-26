@@ -377,3 +377,9 @@ Auftrag: Der Nutzer springt beim Testen gezielt an jede Stelle, ohne alles durch
 - [x] Kamera hält Abstand zu Körpern und Bäumen, für jedes Bild nachgemessen
 - [ ] Vorschau gezeigt, Rückmeldung abwarten
 - [ ] Dieselbe Regel für den Kampf in Film 2 (`filmrettung.py`)
+
+## 26.12.: Ergänzung des Nutzers
+- [ ] Film, Abschnitte vor dem Kampf: genauso detailliert in 3D wie der Kampf
+- [ ] Ameisen: alles mit ✔ fertig bauen und ins Spiel bringen
+- [ ] Gegner-Nester: Familie, Größe, Trupp, Takt und Verhalten je Level und Volksstärke verschieden, immer schwerer
+- [ ] 20 Feinde mit eigenem Nest und eigener Angriffsart, zuerst Skizze
