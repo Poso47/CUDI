@@ -356,3 +356,7 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [ ] Baustellen: „jede knetet ihren eigenen Klumpen“ einbauen
 - [ ] Film 1, letzte Einstellung: Kamera kreist 2–3 Mal um alle drei und hält im Bild der Teamwahl
 - [ ] Mehr Kamera im ganzen Film
+- [x] Film 2 unter der Erde in 3D (`tools/natur3d/filmhoehle.py`): Zusammenbruch, letzte Kraft, Tod, Larve frisst, Kokon, junge Königin; Endfassung mit 60 Bildern fehlt noch
+- [ ] Film 2: Flucht mit letztem Bissen und Eingraben in 3D (zwischen `filmrettung.py` und `filmhoehle.py`)
+- [ ] Film 1 in 3D: Weltenbaum, Bund, Herz zerbricht, Kälte und Hunger, Anklagen, Aufmarsch, Schlacht
+- [ ] Teamwahl-Bilder aus `filmkreis.py teile=1` neu rechnen (neuer Schauplatz)
