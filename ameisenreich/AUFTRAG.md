@@ -294,7 +294,7 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 - [x] 23 Ruckeln und Ladezeit: Ursache finden und beheben
 
 **D Karten, Laden, Geschichte**
-- [ ] 24 Oberkategorien, Pflichtrollen im Deck ✔ (26.12.): Symbol klein auf der Karte, groß auf der Rückseite
+- [x] 24 Oberkategorien, Pflichtrollen im Deck ✔ (26.12.): Symbol klein auf der Karte, groß auf der Rückseite
 - [ ] 25 Zweite, seltene Währung
 - [x] 26 Gratiswabe alle 24 Stunden und kleine Geschenke
 - [ ] 27 Film, Schlacht: Beine und Fühler fallen ab, kurz, hart und episch, kein Disney-Film (Wirkung wie im Anime, aber unser Stil)

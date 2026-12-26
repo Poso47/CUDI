@@ -715,6 +715,7 @@ function drawFlag(c){
 }
 
 function renderMini(){
+  if (!G.bg) return;   // direkt nach dem Start ist die Wiese noch nicht gemalt
   const g = G, mw = mini.width, mh = mini.height, sx = mw/g.W, sy = mh/g.H;
   mctx.setTransform(1,0,0,1,0,0);
   mctx.imageSmoothingEnabled = true;

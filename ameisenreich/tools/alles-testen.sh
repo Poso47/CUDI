@@ -25,6 +25,7 @@ umzug umzug-test.mjs
 gesten gesten-test.mjs
 nest nest-test.mjs
 debug debug-test.mjs 50
+gruppen gruppen-test.mjs
 testmenue1 testmenue-test.mjs - level
 testmenue3 testmenue-test.mjs - gross
 testmenue2 testmenue-test.mjs - rest

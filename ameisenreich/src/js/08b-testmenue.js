@@ -21,7 +21,7 @@ function tmZurueck(){
 // ---- Spielstand wie bei einem Spieler, der n Level geschafft hat
 const tmRein = k => !isZ(k) && !isG(k) && !isK(k);
 function tmDeck(){ const c = Object.keys(cards.c).filter(k => cards.c[k] && NATUR[k]), H = HAUPT.filter(k => cards.c[k]).reverse(), z = c.filter(isZ)[0], w = c.filter(k => isW(k) && !H.includes(k))[0];
-  return [...new Set(['lasius','flavus',H[0],'rufa',z,H[1],'campo',w,...H.slice(2),...c.filter(tmRein)].filter(k => k && cards.c[k]))].slice(0,rvn()); }
+  const sp = rvn() >= 8 ? c.find(k => tmRein(k) && gruppe(k) === 'spa') : null; return [...new Set(['lasius','flavus',H[0],'rufa',z,sp,'campo',H[1],w,...H.slice(2),...c.filter(tmRein)].filter(k => k && cards.c[k]))].slice(0,rvn()); }
 function tmStand(n){
   tmSichern(); const v2 = cards.v2; tmFuell(cards,CARDS0()); cards.v2 = v2 || 1; n = Math.max(0,Math.min(STORY.length,n)); cards.won = n; cards.vl = Math.min(VL_MAX,n+1);
   for (let i=0;i<n;i++){ const L = STORY[i]; for (const k of [].concat(L.gibt || [])) cards.c[k] = 1; if (L.rang) cards.rang = Math.max(cards.rang,L.rang); cards.st[i] = 3; }
