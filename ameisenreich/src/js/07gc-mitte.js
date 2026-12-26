@@ -86,7 +86,7 @@ function miMeld(M,T){ if (DU.mo === 4) return flutMeld(M,T);   // Hinweise nur, 
 // ---------- Bedienung ----------
 function mitteTipp(p){ const M = G.mi, Z = miSicht(), x = (p.x-Z.x)/Z.z, y = (p.y-Z.y)/Z.z, b = DU.me && DU.me.mb; if (!b || !duelOn() || x < 0 || x > MI.W) return; Object.assign(b,{n:b.n+1, x:Math.round(x), y:Math.round(Math.max(MI.hy-200,Math.min(MI.hy+200,y)))}); M.fx.push({a:'ziel',x,y:b.y,t:0,eigen:1}); sfx('click',.4); duelPush(); }
 $('mitB').addEventListener('click', e => { const k = e.target.closest('[data-mi]'); if (!k || !mitteAn() || !duelOn()) return; const b = DU.me.mb; if (k.dataset.mi === 'heim'){ b.h++; toast('Alle kehren ins Nest zurück.','rain'); } else b.t = +k.dataset.mi; sfx('click',.4); duelPush(); mitteHud(); });
-$('btnMitte').addEventListener('click', () => { if (mitteAn()) setView(view === 'mitte' ? DU.mo === 4 ? 'under' : 'surface' : 'mitte'); });
+$('btnMitte').addEventListener('click', () => { if (mitteAn()) setView(view === 'mitte' ? DU.mo > 3 ? 'under' : 'surface' : 'mitte'); });
 function mitteHud(){
   if (typeof belHud === 'function'){ belHud(); if (belAn()) return; }
   const an = mitteAn(), app = $('app'), da = an && view === 'mitte'; app.classList.toggle('mitte',da); app.classList.toggle('mimo',an && feldAn()); flutKnopf(); $('mitB').hidden = !da; if (!an) return;

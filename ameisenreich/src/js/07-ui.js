@@ -319,7 +319,7 @@ $('speciesList').addEventListener('click', e => { const b = e.target.closest('[d
 $('queenList').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b){ settings.queen = b.dataset.q; saveSettings(); syncMenu(); } });
 $('biomeList').addEventListener('click', e => { const b = e.target.closest('[data-bio]'); if (b){ settings.biome = b.dataset.bio; saveSettings(); syncMenu(); if (G && G.demo) newGame({mode:'demo', biome:settings.biome}); } });
 
-function begin(opts){
+function begin(opts){ BAU.futter = 3;
   $('menu').hidden = true; $('end').hidden = true; closeModal();
   toastsWeg(); newGame(opts);
   setSpeed(1); setTool('pan');

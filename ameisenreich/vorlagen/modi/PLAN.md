@@ -86,7 +86,7 @@ Beide spielen auf **einer gemeinsamen Wiese**. Das ist technisch neu: Im Duell u
 **Vier neue Ideen ○:** Das schlafende Ungeheuer (schnell; Beute stehlen, Lärm wächst, aufhören oder gierig werden) · Lebende Brücke (schnell; Ameisen in der Brücke fehlen im Kampf) · Der Gast (schlau; getarnter Eindringling im fremden Nest, am Verhalten erkennen) · Der Pakt (schlau; fünf Ernten, erst ankündigen, dann geheim teilen oder stehlen)
 
 ## Entscheidung des Nutzers 26.12. ✔ (ersetzt alles Ältere hier)
-- **Spielmodi sind genau sechs:** normales Duell, Splitterraub, Urei, Kronenjagd, **Hochwasser** (gebaut) und **Belagerung** (im Umbau). Keine weiteren. Die vier neuen Ideen sind abgelehnt; Eroberung und Lange Nacht sind nicht dabei und werden nicht gebaut.
+- **Spielmodi sind genau sechs:** normales Duell, Splitterraub, Urei, Kronenjagd, **Hochwasser** (gebaut) und **Belagerung** (gebaut, eigenes Nest). Keine weiteren. Die vier neuen Ideen sind abgelehnt; Eroberung und Lange Nacht sind nicht dabei und werden nicht gebaut.
 - **Alle Modi auf Fehler und Unsinn prüfen**, dann die Spielpsychologie überall anwenden (Bausteine oben).
 - **Vor der Suche einstellbar:** mit den eigenen Karten oder mit Zufallskarten. Zufallskarten richten sich immer nach dem Fortschritt.
 - **Zu starke Gegner treten nie gegen neue Spieler an.** Die Suche richtet sich nach dem Fortschritt.

@@ -4,7 +4,7 @@
 // Dort sinkt das Land, trocken bleibt nur der Hügel in der Mitte. Wessen Königin ertrinkt oder fällt, verliert. Leben beide, zählen die geretteten Larven.
 const FL = {bau:117, angriff:234, ende:312, marsch:9, bauen:4, brut:3, lauf:1.5, ernte:3, eile:1.55, futter:240, chit:20, K:4, ein:.21, koen:42, nass:4, qhp:430, larve:16, zaeh:2.2, platz:22};
 const flutAn = () => DU.mo === 4 && mitteAn(), flutPh = () => G.t < FL.bau ? 1 : G.t < FL.angriff ? 2 : 3, flutZeit = () => flutAn() && G.t >= FL.angriff;
-const feldAn = () => DU.mo > 1 && (DU.mo < 4 || flutZeit()), flutMehr = k => flutAn() ? FL[k] : 1;   // schneller graben, brüten, laufen
+const feldAn = () => DU.mo > 1 && (DU.mo < 4 || flutZeit()), flutMehr = k => flutAn() ? FL[k] : belBaut() ? BL.mehr[k] : 1;   // schneller graben, brüten, laufen
 const FLN = ['','Aufbauen','Angreifen','Hochwasser'];
 function flutStart(c){ const N = NW*FL.K*NH*FL.K; c.food += FL.futter; c.rev.qf = c.food; c.mat.chit += FL.chit; c.maxHp = c.hp = Math.round(c.maxHp*FL.zaeh); G.fl = {M:new Float32Array(N), O:new Uint8Array(N), ver:-1, nass:new Float32Array(NW*NH), ph:1, weg:0, nr:0, los:0, raus:false, wx:[]}; Object.assign(DU.me,{rs:[], rest:0}); G.rain.next = 1e9; }
 // ---------- Wasser im eigenen Nest: fallen, sonst in der Reihe ausgleichen ----------
@@ -16,7 +16,7 @@ function flutWasser(F,ein){
   for (let j=FLH-1;j>=0;j--) for (let i=0;i<FLW;i++){ const a = j*FLW+i; if (!O[a] || M[a] < .02 || !flFest(F,a)) continue; let u = i, s = M[a]; while (u+1 < FLW && O[j*FLW+u+1] && M[j*FLW+u+1] >= .02 && flFest(F,j*FLW+u+1)) s += M[j*FLW+(++u)];
     let l = i, r = u; if (s/(u-i+1) > .16){ if (l > 0 && O[j*FLW+l-1]) s += M[j*FLW+(--l)]; if (r+1 < FLW && O[j*FLW+r+1]) s += M[j*FLW+(++r)]; } const d = s/(r-l+1); for (let k=l;k<=r;k++) M[j*FLW+k] += (d-M[j*FLW+k])*.3; i = u+1; } }
 function flutNass(F){ F.nass.fill(0); for (let a=0;a<F.M.length;a++) if (F.M[a] > .02) F.nass[((a/FLW/FL.K)|0)*NW+((a%FLW)/FL.K|0)] += F.M[a]/(FL.K*FL.K); }
-const flNass = i => G.fl ? G.fl.nass[i] : 0, flutTempo = a => !flutAn() ? 1 : a.inn && flNass(a.inn.i) > .6 ? .6 : FL.lauf, flKoen = c => queenTiles(c).reduce((s,i) => s+flNass(i),0)/4;
+const flNass = i => G.fl ? G.fl.nass[i] : 0, flutTempo = a => !flutAn() ? belBaut() ? BL.mehr.lauf : 1 : a.inn && flNass(a.inn.i) > .6 ? .6 : FL.lauf, flKoen = c => queenTiles(c).reduce((s,i) => s+flNass(i),0)/4;
 // ---------- Ablauf im eigenen Nest ----------
 function flutStep(c,dt){
   const F = G.fl, R = c.rev, m = DU.me, ph = flutPh(); if (!F) return;

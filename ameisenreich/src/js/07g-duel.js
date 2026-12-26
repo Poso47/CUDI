@@ -193,7 +193,7 @@ function duelStep(c,dt){   // läuft im Simulationsschritt
   for (const w of DU.inc) if (!w.in && g.t >= w.at){ w.in = true; w.k = w.d = 0; let i = 0; const da = wDa(c) || DU.mo === 1; w.drin = !da; for (const [sp,n,h,f=1] of w.l) for (let k=0;k<n;k++){ const hp = NATUR[sp].hp*TUNE_D.hp*f; const u = {k:'a_'+sp, T:0, hp:hp*h, maxHp:hp, f, at:w, inn:{i:ENT0(), j:ENT0(), t:1}, cd:0, ph:rnd()*6, loot:0, stun:i++*.35*TUNE_D.gap, ven:0}; if (da) trRein(c,u,i); else R.inv.push(u); } toast(DU.peer.name+(da ? 's Kriegerinnen stehen vor deinem Nest!' : 's Kriegerinnen sind im Nest!'),'danger'); alarm(da ? 'now' : 'nest'); }
   trStep(c,dt);
   if (g.steps%15 === 0) for (const w of DU.inc) if (w.in && !w.done && !R.inv.some(u => u.at === w) && !(R.tr || []).some(u => u.at === w)){ w.done = true; m.res = [...m.res, {id:w.id, r:m.r, k:w.k, d:Math.round(w.d/c.maxHp*100), n:nestBits(c), q:[c.chambers[0].gx,c.chambers[0].gy]}].slice(-6); toast(DU.mo === 1 ? 'Der Raubzug ist vorbei.' : 'Angriff abgewehrt!','good'); duelPush(); }
-  if (DU.mo === 1) raubStep(c,dt); else if (DU.mo){ if (DU.mo === 4) flutStep(c,dt); if (DU.play) mitteStep(c,dt); } if (!DU.play) return;
+  if (DU.mo === 1) raubStep(c,dt); else if (DU.mo === 5) belStep(dt); else if (DU.mo){ if (DU.mo === 4) flutStep(c,dt); if (DU.play) mitteStep(c,dt); } if (!DU.play) return;
   if (!DU.mo && g.t > DUEL_ENG){ if (!DU.hunger){ DU.hunger = true; toast('Dürre! Beide Königinnen verlieren jetzt Leben. Wer mehr übrig hat, gewinnt.','danger'); alarm('soon'); } c.hp -= c.maxHp*DUEL_DUERRE*dt; }
 }
 function duelTick(){   // Uhr statt Bildrate: beide Spiele laufen gleich schnell, auch nach kurzem Wegwischen der App
@@ -209,7 +209,7 @@ setInterval(() => { try {
 } catch(e){ dbgError(e,'duell'); } }, 1000);
 const stk = () => { const p = DU.peer, m = DU.me, av = l => l && l.length ? l.reduce((a,b) => a+b,0)/l.length : 1; return p && m ? av(p.lv)-av(m.lv) : 0; };
 function duelEnd(how){   // how: win, lose, weg
-  const g = G, c = g.colonies[0], m = DU.me; if (!DU.play) return; DU.play = false; g.over = true; closeModal();
+  const g = G, c = g.colonies[0], m = DU.me; if (!DU.play) return; DU.play = false; g.over = true; BAU.futter = 3; closeModal();
   if (how === 'lose' && DU.peer && DU.peer.over && DU.peer.over.r === m.r) how = 'draw';
   if (how !== 'win' && how !== 'weg') m.over = {r:m.r}; m.r++; m.ready = 0; if (DU.net) duelPush();
   dayRoll(); if (how !== 'weg' && g.t > 120){ misAdd('duel',1); saveNek(); if (how === 'win'){ tat('duell'); achHeil(); } }

@@ -94,7 +94,7 @@ function addFood(c,amt){ c.food = Math.min(storeCap(c), c.food+amt); }
 function step(dt){
   const g = G;
   g.t += dt; g.steps++;
-  if (g.mi && g.mi.bel) return belStep(dt);   // Belagerung: eigener Ablauf ohne Volk
+  if (g.mi && g.mi.bel && !belBaut()) return belStep(dt);   // Belagerung: eigener Ablauf ohne Volk
   if (g.seasons){ const si = Math.floor(g.t/SEASON_LEN); if (si !== g.seasonIdx){ g.seasonIdx = si; onSeason(); } }
   const S = g.S = season();
   if (!g.rain.on && g.t >= g.rain.next){
