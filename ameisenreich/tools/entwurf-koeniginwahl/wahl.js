@@ -1,19 +1,19 @@
 // Wahl der Königinnenart: der Film steht am frischen Kokon. Aus ihm steigen drei Fäden, an jedem hängt, was die Larve werden kann.
 // male(x, w): w = -1 offen, 0..2 angetippt. Königinnen aus entwurf-lobby/koenigin8.js, Werte aus RQ (04f-revier.js)
 (()=>{const W=1280,H=590,T0='#1a0806',HE='#fff3d6',P=d=>new Path2D(d);
-const V=[{k:'mutter',n:'Mutterkönigin',c:'#ff9d86',f:'Fürsorge',d:['Eier und Larven in ihrer Nähe','wachsen etwas schneller.'],m:[222,196],s:[474,340]},
- {k:'graber',n:'Gräberkönigin',c:'#e0b06a',f:'Lockere Erde',d:['Arbeiterinnen graben','etwas schneller.'],m:[640,140],s:[636,290]},
- {k:'sammler',n:'Sammlerkönigin',c:'#ffc23a',f:'Süße Spur',d:['Duftspuren zum Futter','halten länger.'],m:[1060,196],s:[800,326]}];
+const V=[{k:'mutter',n:'Mutterkönigin',c:'#ff9d86',f:'Fürsorge',d:['Eier und Larven in ihrer Nähe','wachsen etwas schneller.'],m:[222,196],s:[470,352]},
+ {k:'graber',n:'Gräberkönigin',c:'#e0b06a',f:'Lockere Erde',d:['Arbeiterinnen graben','etwas schneller.'],m:[640,140],s:[640,338]},
+ {k:'sammler',n:'Sammlerkönigin',c:'#ffc23a',f:'Süße Spur',d:['Duftspuren zum Futter','halten länger.'],m:[1060,196],s:[830,352]}];
 const F=(x,g,s=700)=>{x.font=`${s} ${g}px Grandstander`;};
 const wo=(x,t,a,b,g,c,o={})=>{F(x,g,o.f||700);x.save();x.translate(a,b);x.rotate(o.r||0);x.textAlign=o.al||'center';x.lineJoin='round';x.strokeStyle=T0;x.lineWidth=g*.28;x.strokeText(t,1,2);x.fillStyle=c;x.fillText(t,0,0);x.restore();};
 const bez=(A,B,b,t)=>{const m=[(A[0]*.35+B[0]*.65)+b,(A[1]+B[1])/2+34],u=1-t;return[u*u*A[0]+2*u*t*m[0]+t*t*B[0],u*u*A[1]+2*u*t*m[1]+t*t*B[1]];};
  function faden(x,v,hell,i){const ziel=[v.m[0],v.m[1]+72];for(let k=0;k<4;k++){x.beginPath();for(let q=0;q<=40;q++){const t=q/40,[a,b]=bez(v.s,ziel,(k-1.5)*16,t),w=Math.sin(t*9+k*2+i)*5*Math.sin(t*3.14);q?x.lineTo(a+w,b+w*.5):x.moveTo(a+(k-1.5)*9,b);}x.lineCap='round';x.strokeStyle=T0;x.lineWidth=hell?6.5:4.5;x.globalAlpha=hell?.8:.5;x.stroke();x.strokeStyle=hell?(k%2?v.c:'#fff0c4'):'#c9a878';x.lineWidth=hell?3.4:1.8;x.globalAlpha=hell?1:.75;x.stroke();x.globalAlpha=1;}}
 // Hinter jeder Königin ein aufgerissenes Stück Gespinst statt eines Rahmens
- function gespinst(x,v,hell,i){const [a,b]=v.m,rx=hell?168:142,ry=hell?92:78;x.save();x.translate(a,b);const p=new Path2D(),n=46;for(let k=0;k<=n;k++){const t=k/n*6.283,z=1+.05*Math.sin(t*7+i*2)+.05*Math.sin(t*13+i)+(k%3?0:.05);p[k?'lineTo':'moveTo'](Math.cos(t)*rx*z,Math.sin(t)*ry*z);}p.closePath();x.fillStyle='rgba(22,7,4,.80)';x.fill(p);x.save();x.clip(p);const g=x.createRadialGradient(0,20,8,0,10,rx);g.addColorStop(0,v.c+(hell?'99':'44'));g.addColorStop(1,v.c+'00');x.fillStyle=g;x.fillRect(-rx*1.2,-ry*1.2,rx*2.4,ry*2.4);x.restore();
+ function gespinst(x,v,hell,i){const [a,b]=v.m,rx=hell?168:142,ry=hell?92:78;x.save();x.translate(a,b);const p=new Path2D(),n=46;for(let k=0;k<=n;k++){const t=k/n*6.283,z=1+.05*Math.sin(t*7+i*2)+.05*Math.sin(t*13+i)+(k%3?0:.05);p[k?'lineTo':'moveTo'](Math.cos(t)*rx*z,Math.sin(t)*ry*z);}p.closePath();x.fillStyle='rgba(26,9,5,.86)';x.fill(p);x.save();x.clip(p);const g=x.createRadialGradient(0,20,8,0,10,rx);g.addColorStop(0,v.c+(hell?'99':'44'));g.addColorStop(1,v.c+'00');x.fillStyle=g;x.fillRect(-rx*1.2,-ry*1.2,rx*2.4,ry*2.4);x.restore();
  for(let k=0;k<(hell?54:38);k++){const t=k*2.399+i,l=.35+.5*Math.abs(Math.sin(k*3.7+i)),q=.97+.09*Math.sin(k*5.1);x.beginPath();for(let s=0;s<=10;s++){const u=t+l*s/10,z=q+.05*Math.sin(s*.9+k);x[s?'lineTo':'moveTo'](Math.cos(u)*rx*z,Math.sin(u)*ry*z);}x.strokeStyle=hell?(k%3?'#ffe9bd':v.c):(k%3?'#c4a274':'#8f6d48');x.lineWidth=1.1+1.5*Math.abs(Math.sin(k*1.9));x.stroke();}x.restore();}
-window.male=(x,B,w)=>{x.drawImage(B.film,0,0,W,H);x.fillStyle=w<0?'rgba(14,4,8,.42)':'rgba(14,4,8,.60)';x.fillRect(0,0,W,H);
+window.male=(x,B,w)=>{x.drawImage(B.film,0,0,W,H);x.fillStyle=w<0?'rgba(20,6,6,.62)':'rgba(16,5,6,.74)';x.fillRect(0,0,W,H);
  // Kokon bleibt hell: gleiches Bild, weich ausgeschnitten
- const c=document.createElement('canvas');c.width=W;c.height=H;const y=c.getContext('2d');y.save();y.translate(640,455);y.scale(1,.55);const g=y.createRadialGradient(0,0,130,0,0,300);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=g;y.fillRect(-640,-900,1280,1800);y.restore();y.globalCompositeOperation='source-in';y.drawImage(B.film,0,0,W,H);x.drawImage(c,0,0);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const y=c.getContext('2d');y.save();y.translate(640,412);y.scale(1,.30);const g=y.createRadialGradient(0,0,250,0,0,420);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=g;y.fillRect(-640,-900,1280,1800);y.restore();y.globalCompositeOperation='source-in';y.drawImage(B.film,0,0,W,H);x.drawImage(c,0,0);
  V.forEach((v,i)=>{if(i!==w)faden(x,v,false,i);});if(w>=0)faden(x,V[w],true,w);
  V.forEach((v,i)=>{const h=i===w,b=(h?330:264),q=B[v.k];gespinst(x,v,h,i);x.save();if(w>=0&&!h)x.filter='brightness(.5) saturate(.6)';x.drawImage(q,v.m[0]-b*(v.k==='mutter'?.45:.45),v.m[1]-b*q.height/q.width*.56,b,b*q.height/q.width);x.restore();
   wo(x,v.n,v.m[0],v.m[1]+(h?124:106),h?33:27,w<0||h?v.c:'#9c8876',{f:900,r:[-.025,.012,.02][i]});});

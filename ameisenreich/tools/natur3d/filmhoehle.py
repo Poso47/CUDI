@@ -220,7 +220,7 @@ SVQ=np.tile(np.arange(VQ)/VQ*TAU,VN+1); _w=np.clip((np.cos(SVQ-math.atan2(3.0,1.
 def schleier(t):   # das Gespinst wird von unten nach oben dichter
     SLE.hide_render=not S_K1<=t<31.4
     if SLE.hide_render: return
-    ho,di=(bahn([(S_K1,.10),(S_K2,.22)],t),.30) if t<S_K2 else (bahn([(S_K2,.50),(S_K3,.70)],t),.62) if t<S_K3 else (1.2,.93); a=np.clip((ho-SVA)/.16+SNO*.5,0,1)*di*(1+.35*SNO); c_=np.empty((len(SVA),4),np.float32); c_[:,:3]=hx('#f2dcae'); c_[:,3]=np.clip(a,0,.97)*(1-.96*SVO*bahn([(29.7,0),(29.78,1),(60,1)],t) if t>=S_K3 else 1); SLE.data.color_attributes['c'].data.foreach_set('color',c_.ravel()); SLE.data.update()
+    ho,di=(bahn([(S_K1,.10),(S_K2,.22)],t),.30) if t<S_K2 else (bahn([(S_K2,.50),(S_K3,.70)],t),.62) if t<S_K3 else (1.2,.93); a=np.clip((ho-SVA)/.16+SNO*.5,0,1)*di*(1+.35*SNO); c_=np.empty((len(SVA),4),np.float32); c_[:,:3]=hx('#f2dcae'); c_[:,3]=np.clip(a,0,.97)*(1-.96*SVO*0 if t>=S_K3 else 1); SLE.data.color_attributes['c'].data.foreach_set('color',c_.ravel()); SLE.data.update()
 def spinn(t,HU=HU):   # Stelle, an die der Faden gerade geklebt wird: liegende Acht, wie Larven wirklich spinnen
     if t<S_K2: s_=t-S_K1; return HU(.13+.050*s_+.055*S(s_*8.6),-1.25+1.25*S(s_*4.3),.012)
     s_=t-S_K2; return HU(.55+.085*s_+.05*S(s_*11.6),-1.35+1.45*S(s_*5.8),.016)
@@ -264,6 +264,32 @@ for te,(b0,e0) in enumerate(SCH):   # gerissene Fäden, die Enden fransen aus
         for j_ in range(24): u=j_/23; fr=max(0,abs(u-.5)*2-.88)/.12*(1 if a1-a0<6 else 0); P2.append(HU(max(.02,min(.985,v0+dv*(u-.5)*2)),a0+(a1-a0)*u,.012*S(i*3.1)+.06*fr*S(i*7.)+.004)+V((0,0,-.07*fr*abs(S(i*5.)))))
         _ro(n,P2,lambda t:FD*(.35+.65*S(min(1,t*.96+.02)*math.pi)**.4),mi(hx('#fff6e0'),hx('#e2bd84'),RS.random()**1.5),5)
     b=_fe(n,'halb%d'%te); b.parent=e0; b.matrix_parent_inverse=T_(ANG[te]).inverted(); HALB.append(b)
+# ---------- Im Kokon: die Kamera fährt durch die Seide hinein. Von innen ist er groß gebaut: Decke und Wände aus Fäden, das Licht scheint von außen durch
+T_IN,T_ENT=29.64,29.86   # ab T_IN drinnen, bis T_ENT liegt die Larve da (hier steht der Film für die Wahl)
+def HI(v,q,d=0):   # v von links nach rechts, q rundum. Unten eine flache Mulde, in der sie liegt
+    r_=S(min(1,max(0,v))*math.pi)**.55*(1+.07*noise.noise(V((C(q)*1.4,S(q)*1.4,v*3+2))))-d; z=S(q); return KM+V((-2.75+5.5*v,C(q)*r_*2.55,(z*1.95 if z>0 else z*.40)*r_+.12))
+INN=[]; _g=stoff('innenlicht',.8,0,.2,bump=0,fleck=0); _k=_g.node_tree.nodes; _e=_k.new('ShaderNodeEmission'); _c=_k.new('ShaderNodeVertexColor'); _c.layer_name='c'; _g.node_tree.links.new(_c.outputs[0],_e.inputs[0]); _e.inputs[1].default_value=1; _g.node_tree.links.new(_e.outputs[0],_k['Material Output'].inputs[0])
+def _iw():
+    n=Netz(_g); A,B=90,96; ix={}
+    for a in range(A+1):
+        for b in range(B+1):
+            q=b/B*TAU; v=a/A; p_=HI(v,q,-.05); h=max(0,1-abs(v-.52)*1.75)*(.5+.5*max(0,C(q-math.pi*.62)))+.30*noise.noise(p_*1.1); ix[a,b]=_pt(n,p_,mi(hx('#4a1e0a'),hx('#f0a848'),max(0,min(1,h*.95+.08))))
+    for a in range(A):
+        for b in range(B):
+            if C((b+.5)/B*TAU)>-.55: n.f.append((ix[a,b],ix[a,b+1],ix[a+1,b+1],ix[a+1,b]))
+    INN.append(_fe(n,'innenwand'))
+_iw()
+_n=Netz(sm)
+for i in range(1700):
+    q0=RS.uniform(0,TAU); v0=RS.uniform(.0,1); dv=RS.uniform(-.28,.28); L_=RS.uniform(.5,2.6)*RS.choice((-1,1)); w_=RS.uniform(0,6); tf=RS.random()**2*.16; dk=.0032+.0062*RS.random()**2.4; qf=min(C(q0),C(q0+L_*.5),C(q0+L_))<-.3; tf=0 if qf else tf*.45
+    _ro(_n,[HI(max(.01,min(.99,v0+dv*j_/20+.02*S(j_*.6+w_))),q0+L_*j_/20,tf+.012*S(i*3.1+j_*.5)) for j_ in range(21)],lambda t:dk*(.3+.7*S(min(1,t*.96+.02)*math.pi)**.4),mi(hx('#fff4dc'),hx('#e3b273'),RS.random()),5) if not qf or i%3==0 else None
+for i in range(26):   # lose Fäden quer durch den Raum, hinter ihr
+    a=HI(RS.uniform(.08,.92),RS.uniform(.6,1.2)); b=HI(RS.uniform(.08,.92),RS.uniform(.0,.35)); _ro(_n,[a.lerp(b,j_/12)+V((0,0,-.10*S(j_/12*math.pi))) for j_ in range(13)],lambda t:.0045,hx('#f2d8a4'),5)
+INN.append(_fe(_n,'innenfaeden'))
+def inlage(t):   # die Larve ruht in der Mulde, atmet und hebt neugierig den Kopf
+    g=1.30; h=.055*S(t*9)+.03*S(t*21); K_=KM+V((.80,-.20,.17+h)); f=V((.80,-.66,.16+h*.8)).normalized(); q=f.to_track_quat('X','Z'); E_=KM+V((-.86,.10,.0)); c2=K_-f*.62*g; c1=E_+V((.62,.16,.05)); A=[]
+    for i in range(NL+1): u=i/NL; w=1-u; A.append(K_*w**3+c2*3*w*w*u+c1*3*w*u*u+E_*u**3)
+    A[1]=A[1].lerp(K_-f*.11*g,.6); return A,g,K_,q
 # ---------- Puppe im Gespinst: blass, Beine und Fühler frei angelegt. Zuerst werden die Augen dunkel, dann der Leib
 pw=stoff('puppe',.30,.75,.5,bump=.10,bs=20,fleck=.05); pa=stoff('puppenauge',.12,0,.9,bump=0,fleck=0); PG=1.0; PO=V((KOK.x+.02,KOK.y,0)); PUP=[]; PF=hx('#f8ecd0')
 MA,MB=150,44; KOE=gitter('puppe',pw,MA,MB,PF); PU=np.linspace(0,1,MA); PB=np.arange(MB)/MB*TAU; PUP.append(KOE)
@@ -299,13 +325,13 @@ def entwickeln(w,t):
         if g<.02: continue
         L=spline(P,60); m=max(2,int(2+57*g)); L=L[:m+1]; L=np.stack([np.interp(np.linspace(0,1,26),np.linspace(0,1,len(L)),L[:,a]) for a in range(3)],1); L[:,0]+=KOK.x+.006*S(t*5); L[:,1]+=KOK.y; T=np.gradient(L,axis=0); T/=np.maximum(1e-6,np.linalg.norm(T,axis=1))[:,None]; N1=np.cross(T,np.array((1,.2,.1))); N1/=np.maximum(1e-6,np.linalg.norm(N1,axis=1))[:,None]; N2=np.cross(T,N1); u=np.linspace(0,1,26); rr=(r0+(r1-r0)*u)*(1.5-.5*g)*np.sqrt(np.clip((1-u)/.05+.02,0,1))*(1+.12*np.maximum(0,np.cos(u*TAU*3))**6); q=np.arange(10)/10*TAU; Y=L[:,None,:]+rr[:,None,None]*(np.cos(q)[None,:,None]*N1[:,None,:]+np.sin(q)[None,:,None]*N2[:,None,:]); Y=lgn(Y); Y[...,2]=np.maximum(Y[...,2],.02); b.data.vertices.foreach_set('co',Y.astype(np.float32).ravel()); c2=np.ones((260,4),np.float32); c2[:,:3]=A0*(1-reif)+Z1*reif; b.data.color_attributes['c'].data.foreach_set('color',c2.ravel()); b.data.update()
     ag=sanft(.38,.62,w); PAF.default_value=sanft(.60,.74,w)
-    for b,e in AUG: b.hide_render=ag<.02; b.location=LG(V((KOK.x-.105+.006*S(t*5),KOK.y+e*.140,1.735))); b.rotation_mode='QUATERNION'; b.rotation_quaternion=KRO; b.scale=(.046*ag+.001,)*3
+    for b,e in AUG: b.hide_render=ag<.02; b.location=LG(V((KOK.x-.062+.006*S(t*5),KOK.y+e*.158,1.725))); b.rotation_mode='QUATERNION'; b.rotation_quaternion=KRO; b.scale=(.046*ag+.001,)*3
 def faerb(m,ziel,f):   # Grundfarbe des Stoffes wandert zu einem Ton
     nt_=m.node_tree; b_=nt_.nodes['Principled BSDF']; l=b_.inputs['Base Color'].links[0]; q=nt_.nodes.new('ShaderNodeMix'); q.data_type='RGBA'; nt_.links.new(l.from_socket,q.inputs[6]); q.inputs[7].default_value=(*hx(ziel),1); q.inputs[0].default_value=f; nt_.links.new(q.outputs[2],b_.inputs['Base Color']); return q.inputs[0]
 PAF=faerb(pa,'#140806',0)
 def puppe(t):   # 29,5 bis 29,7 zu und dicht (hier steht der Film für die Wahl), danach durchscheinend
-    da=29.7<=t<31.4
-    if da: entwickeln((t-29.72)/1.55,(t-29.7)*4)
+    da=T_ENT<=t<31.4
+    if da: entwickeln((t-T_ENT-.02)/1.42,(t-29.7)*4)
     else: [setattr(b,'hide_render',True) for b in PUP]
     KOE.hide_render=not da
 # ---------- junge Königin, klein und gewöhnlich
@@ -330,7 +356,8 @@ EIN=[
  (21.1,24.9,[(0,FB+V((1.3,-4.0,.95)),FB+V((-.05,-.1,.10)),42),(3.8,FB+V((.5,-3.9,.55)),FB+V((-.20,-.1,.08)),48)],[(0,-.03),(3.8,.03)]),
  (24.9,27.3,[(0,KOK+V((1.5,-3.3,.55)),KOK+V((0,0,.66)),40),(2.4,KOK+V((.7,-3.4,.42)),KOK+V((0,0,.74)),46)],[(0,.03),(2.4,-.02)]),
  (27.3,29.5,[(0,KOK+V((-.5,-3.9,1.2)),KOK+V((0,0,.98)),40),(2.2,KOK+V((.3,-3.8,.95)),KOK+V((0,0,1.08)),43)],[(0,-.03),(2.2,.03)]),
- (29.5,31.4,[(0,KM+V((-.5,-5.6,1.25)),KM+V((0,0,.56)),38),(.2,KM+V((-.5,-5.6,1.25)),KM+V((0,0,.56)),38),(.55,KM+V((-.75,-4.1,1.05)),KM+V((0,0,.04)),41),(1.0,KM+V((-.2,-3.8,.95)),KM+V((.03,0,0)),44),(1.9,KM+V((.55,-3.6,.80)),KM+V((.10,0,-.03)),48)],[(0,.0),(1.9,0)]),
+ (29.5,T_IN,[(0,KM+V((-.5,-4.6,1.1)),KM+V((0,0,.12)),38),(.05,KM+V((-.35,-3.4,.75)),KM+V((0,0,.06)),38),(.10,KM+V((-.05,-1.5,.25)),KM+V((.05,0,.03)),36),(.14,KM+V((.08,-.66,.05)),KM+V((.08,0,.02)),34)],[(0,.0),(.14,.05)]),
+ (T_IN,31.4,[(0,KM+V((.10,-3.05,.36)),KM+V((.06,0,.36)),30),(.05,KM+V((.02,-2.34,.50)),KM+V((.0,0,.42)),22),(.10,KM+V((.0,-2.12,.50)),KM+V((.0,0,.42)),20.5),(T_ENT-T_IN,KM+V((.0,-2.12,.50)),KM+V((.0,0,.42)),20.5),(.55,KM+V((-.15,-2.2,.55)),KM+V((0,0,.10)),30),(1.76,KM+V((.40,-2.0,.45)),KM+V((.08,0,.02)),32)],[(0,.05),(.05,0),(1.76,0)]),
  (31.4,34.6,[(0,(-2.7,-6.0,.5),(-3.95,-1.2,1.15),36),(3.2,(-2.3,-6.0,.45),(-3.6,-1.3,1.05),33)],[(0,-.03),(3.2,.05)]),
  (34.6,39.0,[(0,(-1.2,-4.9,.35),(-3.1,-1.5,.65),30),(1.9,(-1.0,-4.4,.30),(-2.7,-1.7,.62),32),(4.4,(-1.15,-4.0,.34),(-2.72,-1.85,.70),37)],[(0,.06),(4.4,0)])]
 ENDE=EIN[-1][1]
@@ -351,6 +378,7 @@ def leuchte(art,p,ziel,e,cc,g):
     if ziel is not None: q.rotation_euler=(V(ziel)-V(p)).to_track_quat('-Z','Y').to_euler()
     return q
 leuchte('AREA',(-5,-5.5,3.9),(-1.4,0,.6),230,'#ffd2a0',2.4); leuchte('AREA',(3.6,2.0,3.6),(-1,0,.6),230,'#7a9cff',1.6); leuchte('AREA',(-6.0,1.9,3.3),(-2,0,.6),120,'#ff9a5a',1.2); GLL=leuchte('POINT',(0,-.9,.8),None,60,'#ff7a2a',.4); LAL=leuchte('POINT',(0,0,1),None,0,'#ffca7a',.25); KOL=leuchte('POINT',(KOK.x,KOK.y,.9),None,0,'#ffb04a',.2); FRL=leuchte('POINT',(0,0,2),None,0,'#ffd8b0',.35)
+INL=[leuchte('AREA',KM+V((-.7,-2.0,1.35)),KM+V((.1,0,0)),46,'#ffe6c0',.8),leuchte('AREA',KM+V((1.9,.9,1.3)),KM,20,'#ffa860',1.2),leuchte('AREA',KM+V((-1.7,1.1,1.0)),KM,18,'#ffc880',1.2),leuchte('AREA',KM+V((.2,-4.4,1.4)),KM+V((0,-2.4,.4)),90,'#ffd090',1.6)]
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(*hx('#5a4036'),1); w.node_tree.nodes['Background'].inputs[1].default_value=.28
 _n=w.node_tree.nodes; _l=w.node_tree.links; _p=_n.new('ShaderNodeLightPath'); _b=_n.new('ShaderNodeBackground'); _b.inputs[0].default_value=(*hx('#1c0f08'),1); _b.inputs[1].default_value=1; _m=_n.new('ShaderNodeMixShader'); _l.new(_p.outputs['Is Camera Ray'],_m.inputs[0]); _l.new(_n['Background'].outputs[0],_m.inputs[1]); _l.new(_b.outputs[0],_m.inputs[2]); _l.new(_m.outputs[0],_n['World Output'].inputs[0])   # Lücken der Höhle sind dunkel statt grau
 # ---------- Krümel: Staub beim Sturz, Bröckchen beim Fressen, Fetzen beim Aufreißen
@@ -378,6 +406,7 @@ def mix(A,B,f): a,b=A.decompose(),B.decompose(); a[1].normalize(); return a[0].l
 def larve_stand(t):
     if 8.3<=t<11.6: return geburt_lage(t)
     if 17.0<=t<24.9: return fress_lage(t)
+    if T_IN<=t<31.4: return inlage(t)
     if t>=24.9: return spinn_lage(t)
     W,g=larve_glieder(t); return W,g,W[0],(W[0]-W[1]).to_track_quat('X','Z')
 def lagen(t):
@@ -406,6 +435,8 @@ JOB=[b for k_,b in JK['obj']]
 for i in LISTE:
     ziel=os.path.join(AUS,'%04d.png'%i)
     if os.path.exists(ziel): continue
+    for o_ in sc.objects:
+        if 'war' in o_: o_.hide_render=False; del o_['war']
     t=tz(i/FPS); t1=time.time(); g=max(0,glut(t)); sc.frame_set(5+i*3)
     for s_,v in GLUT: s_.default_value=v*g
     A,_,_=kx(t); GLL.location=A['B']@V((.6,-.9,.9)); GLL.data.energy=70*g; _,_,lg,_,_=larve_lage(t); W,lg,_k,_q=larve_stand(t); LAL.location=W[4]+V((0,-.6,.5)); LAL.data.energy=(9*lg if t>8.6 else 0)*(1 if t<29 else max(0,1-(t-29))); larve_haut(W,lg,t); schleier(t); spinnfaden(t); FRL.data.energy=46 if 17<=t<24.9 else 26 if 24.9<=t<S_K3 else 40 if S_K3<=t<32.6 else 0; FRL.location=(FA if t<SCHNITT else FB if t<24.9 else KOK+V((0,0,.8)))+V((.9,-1.7,1.3))
@@ -414,14 +445,20 @@ for i in LISTE:
     for j,L in enumerate(ZU): [setattr(b,'hide_render',j!=st_) for b in L]
     for (a_,f_),b_ in zip(STK,BISSE):
         s_=t-b_['t']; k_=bahn([(.13,1),(.44,.94),(.50,.70),(.62,.66),(.68,.40),(.80,.36),(.88,.0),(9,0)],s_); a_.hide_render=f_.hide_render=not(.13<=s_<.88); a_.scale=(max(.001,k_),)*3
-    for b in [LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]: b.hide_render=not(8.3<=t<S_K3)
+    for b in [LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]: b.hide_render=not(8.3<=t<S_K3 or T_IN<=t<T_ENT)
     LKO.scale=(lg,)*3; [setattr(b,'scale',(lg,)*3) for b,_e in KIL]
-    for b,vm,i_ in FAD: b.hide_render=not fad_da(vm,i_,t) or 29.7<=t<31.4 and vm>=0 and i_%10!=0
+    for b,vm,i_ in FAD: b.hide_render=not fad_da(vm,i_,t)
     puppe(t); [setattr(q_,'default_value',bahn([(0,.92),(34.2,.92),(35.6,.70),(38.0,.06),(38.7,0),(60,0)],t)) for q_ in BLASS]
     for b,_e in SCH: b.hide_render=t<31.4
     for b in HALB: b.hide_render=t<=32.6
     KOL.location=(KM.x+.25,KM.y-.95,1.55) if t<31.4 else (KOK.x,KOK.y,.9); KOL.data.energy=11 if 29.5<=t<31.4 else bahn([(0,0),(29,0),(31,6),(32,14),(32.5,8),(33.0,26),(34,5),(60,3)],t)*(1+.3*S(t*5))
     for b in JOB: b.hide_render=t<33.05
     JM.scale=(bahn([(0,.27),(33.1,.28),(34.5,.52),(60,.52)],t),)*3   # entfaltet sich erst beim Schlüpfen
-    teil_setzen(t); _,_,br,ab_=kamera(t); c.lens=br; c.dof.focus_distance=ab_
+    teil_setzen(t); _,_,br,ab_=kamera(t); c.lens=br; c.dof.focus_distance=ab_; c.dof.aperture_fstop=.55 if T_IN<=t<31.4 else 1.4
+    innen=T_IN<=t<31.4; bleibt={b.name for b in INN+INL+PUP+[LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]}
+    if innen:
+        for o_ in sc.objects:
+            if o_.name not in bleibt and o_.type in('MESH','LIGHT','CURVE') and not o_.hide_render: o_.hide_render=True; o_['war']=1
+    for b in INN+INL: b.hide_render=not innen
+    if innen and t>=T_ENT: [setattr(b,'hide_render',True) for b in [LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]]
     r.filepath=ziel; bpy.ops.render.render(write_still=True); print('BILD',i,round(t,2),round(time.time()-t1,1),flush=True)
