@@ -74,4 +74,18 @@ Beide spielen auf **einer gemeinsamen Wiese**. Das ist technisch neu: Im Duell u
 ## Zehn Ideen in zwei Richtungen ○ (Nutzer 26.12.: „einmal schnelle Spiele, die Strategie und Reaktionsvermögen benötigen, und einmal, dass Strategie und schlauer sein als der Gegner im Vordergrund steht“; erst nur Erklärungen, keine Skizzen)
 **Schnell, 2 bis 3 Minuten:** 1 Tunnelkampf (drei Gänge, Karte gegen Karte, wenige Sekunden zum Kontern) · 2 Hochwasser (Brut Kammer für Kammer retten, Wasser zum Gegner umleiten) · 3 Fallobst (Schatten zeigt, wo es fällt: hin, weg oder den Gegner darunter locken) · 4 Entlaufene Herde (Blattläuse mit Duft heimtreiben, Marienkäfer stören) · 5 Duftlauf (Weg mit dem Finger ziehen, Regen und Trichter, fremde Spur umlenken)
 **Schlau, 5 bis 8 Minuten:** 6 Falsche Fährte (geheim auf drei Wege verteilen, mit falschen Spuren täuschen, dann aufdecken) · 7 Belagerung (Nest mit Fallen bauen, der andere greift an, dann Tausch) · 8 Das versteckte Ei (echtes und falsche Eier, Späherinnen lesen die Laufwege) · 9 Umzingeln (abwechselnd setzen, abgeschnittene Gebiete fallen) · 10 Geheimes Gebot (verdeckt Futter auf wilde Insekten bieten, dann damit kämpfen)
-Empfehlung: zuerst 1 und 2, dazu 7 und 6.
+**Nutzer 26.12.: Nur Hochwasser (2) ✔ und Belagerung (7) ✔ gefallen. Die übrigen acht sind abgelehnt.**
+
+## Spielpsychologie in den Spielmodi (Auftrag des Nutzers 26.12.; Ausarbeitung ○)
+**Bausteine mit Beleg**
+1. Können, freie Wahl, Verbundenheit sagen Spaß und Weiterspielen voraus (Ryan, Rigby, Przybylski 2006, doi 10.1007/s11031-006-9051-8).
+2. Knappe Spiele machen mehr Spaß als klare Siege, der Grund ist Spannung; 69 % wollten das knapp gewonnene Spiel noch einmal (Abuhamdeh, Csikszentmihalyi, Jalal 2014; 72 Studierende, ein Spiel).
+3. Selbst Gebautes ist mehr wert, aber nur wenn es gelingt; zerstört oder unfertig verschwindet die Wirkung (Norton, Mochon, Ariely 2012).
+4. „Fast geschafft“ weckt Lust auf noch eine Runde, aber auch Frust; Befunde gemischt. Nur echt, nie gestellt.
+5. Höhepunkt und Ende prägen die Erinnerung an die Schwierigkeit; beim Spaß uneinheitlich (Gutwin u. a., CHI 2016).
+**Grenzen:** kein gestelltes „fast gewonnen“, keine gekaufte Rettung mitten in der Runde, keine Strafe fürs Aufhören.
+
+**Hochwasser ○ (Ausarbeitung):** Gemeinsamer See unter beiden Nestern, die Wassermenge ist für beide zusammen fest: Was ich zustopfe, drückt beim Gegner hoch. Drei Schübe, jeder vorher sicht- und hörbar. Eine leere Kammer opfern und fluten kauft Zeit. Wer mehr Kammern verloren hat, hat weniger zu halten und trägt schneller. Zum Schluss lebendes Floß mit Königin und letzter Brut, dann läuft das Wasser ab und die gerettete Brut wird einzeln gezeigt.
+**Belagerung ○ (Ausarbeitung):** Bauen (90 s, gleiche Punkte) · Spähen (Angreifer sieht drei Kammern, der Verteidiger weiß welche) · Sturm (Verteidiger löst Fallen selbst aus) · Tausch · zweite Runde, jeder darf genau eine Sache ändern. Das Nest bleibt erhalten, bekommt einen Namen und eine Chronik; der Schluss zeigt immer, was gehalten hat.
+**Vorhandene ○:** Splitterraub: Trägerin mit mehr Splittern ist langsamer und leuchtet · Urei: Riss mit letztem gemeinsamen Ruck · Kronenjagd: Wer führt, wird überall sichtbar.
+**Vier neue Ideen ○:** Das schlafende Ungeheuer (schnell; Beute stehlen, Lärm wächst, aufhören oder gierig werden) · Lebende Brücke (schnell; Ameisen in der Brücke fehlen im Kampf) · Der Gast (schlau; getarnter Eindringling im fremden Nest, am Verhalten erkennen) · Der Pakt (schlau; fünf Ernten, erst ankündigen, dann geheim teilen oder stehlen)
