@@ -172,7 +172,7 @@ function local(e, el=cv){ const r = el.getBoundingClientRect(); return ROT ? {x:
 cv.addEventListener('pointerdown', e => {
   if (!G) return;
   cv.setPointerCapture(e.pointerId);
-  const p = local(e); pts.set(e.pointerId,p); if (view === 'mitte'){ gesture = 'mitte'; if (mitteAn() && pts.size === 1) mitteTipp(p); return; }
+  const p = local(e); pts.set(e.pointerId,p); if (view === 'mitte'){ gesture = 'mitte'; if (mitteAn() && pts.size === 1) miRunter(p); return; }
   if (view === 'under'){
     if (revOn()){ gesture = 'rev'; if (pts.size === 1) revDown(p); else if (pts.size === 2) revPinch(); return; }
     moved = 0; gesture = 'utap'; lastU = p; markOn = true;
@@ -199,6 +199,7 @@ cv.addEventListener('pointermove', e => {
   const prev = pts.get(e.pointerId), p = local(e); pts.set(e.pointerId,p);
   moved += Math.hypot(p.x-prev.x,p.y-prev.y);
   if (gesture === 'utap' && moved > 10 && !G.demo && G.colonies[0].nest && markOn) gesture = 'umark';
+  if (gesture === 'mitte') return miZieh(p);
   if (gesture === 'rev') return revMove(p);
   if (gesture === 'utap') return;
   if (gesture === 'umark'){ const L = nestLayout(), n = Math.ceil(Math.hypot(p.x-lastU.x,p.y-lastU.y)/(L.ts*.4))+1;
@@ -219,6 +220,7 @@ function endPointer(e){
   if (!pts.has(e.pointerId)) return;
   const p = pts.get(e.pointerId);
   pts.delete(e.pointerId);
+  if (gesture === 'mitte') miHoch(p,e.type === 'pointerup');
   if (gesture === 'rev' && e.type === 'pointerup') revUp();
   if (gesture === 'utap' && moved < 14 && !G.demo) underTap(p.x,p.y);
   if ((gesture === 'tap' || gesture === 'pan') && moved < 12 && pts.size === 0 && e.type === 'pointerup' && !G.demo && zTipp(toWorld(p.x,p.y))) gesture = 'none';
