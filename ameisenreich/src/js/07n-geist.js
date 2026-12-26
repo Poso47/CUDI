@@ -28,15 +28,18 @@ const FUEHR = [null,
   {p:'cards', k:1, t:'Jede Karte ist eine Art. <b>Doppelte Karten</b> machen sie stärker. Mit dir kämpft nur, was im <b>Deck</b> liegt.'},
   {p:'home',  z:'.lr.sc', t:'Gut. Jetzt die <b>Schatzkammer</b>.'},
   {p:'shop',  z:'[data-ges]', k:1, t:'Jeden Tag liegt hier ein <b>Geschenk</b> für dich. Nimm es. Kaufen musst du nichts.'},
-  {p:'home',  z:'#btnPlay', t:'Mehr kann ich dir nicht vererben. Ab jetzt wird es ernst. Tippe auf <b>Spielen</b>.'},
+  {p:'home',  z:'#btnPlay', t:'Das reicht für den Anfang. Kommt etwas Neues, melde ich mich. Tippe auf <b>Spielen</b>.'},
 ];
 function fuehrSetz(n){ settings.fuehr = n < FUEHR.length ? n : 0; saveSettings(); fuehrZeig(); }
+const fuehrHtml = (t,k) => `<img src="${ASSETS.geist}" alt="Karminas Geist"><p>${t.replace(/\{name\}/g,esc(koenName()))}</p>${k ? '<button data-fw="w">Verstanden</button>' : ''}<button class="fx" data-fw="x" aria-label="Überspringen">×</button>`;
+function fuehrEl(){ let e = $('fuehr'); if (e){ e.hidden = false; return e; } e = document.createElement('div'); e.id = 'fuehr'; e.setAttribute('aria-live','polite'); $('menu').append(e);
+  e.addEventListener('click',v => { const b = v.target.closest('[data-fw]'); if (!b) return; if (e.dataset.neu){ nMerk(e.dataset.neu); return fuehrZeig(); } if (b.dataset.fw === 'x') return fuehrSetz(0); fuehrSetz(settings.fuehr+1); goPage('home',true); syncMenu(); }); return e; }
 function fuehrZeig(){
-  let e = $('fuehr'); document.querySelectorAll('.fzeig').forEach(q => q.classList.remove('fzeig')); let n = settings.fuehr | 0; const zu = $('menu').hidden || !FUEHR[n]; if (zu){ if (e) e.remove(); return; }
+  let e = $('fuehr'); document.querySelectorAll('.fzeig').forEach(q => q.classList.remove('fzeig')); let n = settings.fuehr | 0; if ($('menu').hidden || !FUEHR[n]) return neuZeig();
   const da = page(); if (da === FUEHR[n+1]?.p && da !== 'home') n++; else if (da === 'home' && FUEHR[n].p !== 'home') n++; else if (n === 5 && (da === 'map' || da === 'prep')) n = 0;   // wer selbst weitertippt, kommt auch weiter
-  if (n !== settings.fuehr){ settings.fuehr = FUEHR[n] ? n : 0; saveSettings(); if (!settings.fuehr){ if (e) e.remove(); return; } } const F = FUEHR[n]; if (F.p !== da){ if (e) e.hidden = true; return; }
-  if (!e){ e = document.createElement('div'); e.id = 'fuehr'; e.setAttribute('aria-live','polite'); $('menu').append(e); e.addEventListener('click',v => { const b = v.target.closest('[data-fw]'); if (!b) return; if (b.dataset.fw === 'x') return fuehrSetz(0); fuehrSetz(settings.fuehr+1); goPage('home',true); syncMenu(); }); }
-  e.hidden = false; e.className = 'f_'+F.p+(n === 5 ? ' los' : ''); setze(e,`<img src="${ASSETS.geist}" alt="Karminas Geist"><p>${F.t.replace(/\{name\}/g,esc(koenName()))}</p>${F.k ? '<button data-fw="w">Verstanden</button>' : ''}<button class="fx" data-fw="x" aria-label="Überspringen">×</button>`);
+  if (n !== settings.fuehr){ settings.fuehr = FUEHR[n] ? n : 0; saveSettings(); if (!settings.fuehr) return neuZeig(); } const F = FUEHR[n]; if (F.p !== da){ if (e) e.hidden = true; return; }
+  e = fuehrEl(); e.dataset.neu = '';
+  e.hidden = false; e.className = 'f_'+F.p+(n === 5 ? ' los' : ''); setze(e,fuehrHtml(F.t,F.k));
   if (F.z) for (const q of $('menu').querySelectorAll(F.z)) q.classList.add('fzeig');
 }
 PRUEF_FRUEH.push(['Daten','Name der Königin', () => { if (nameSauber('  <b>Ze\u202era</b> ') !== 'bZera/b') throw Error('Name wird nicht gesäubert: '+nameSauber('  <b>Ze\u202era</b> ')); if (nameSauber('x'.repeat(40)).length !== 14) throw Error('Name zu lang'); }]);

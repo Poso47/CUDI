@@ -9,6 +9,7 @@ film film-test.mjs $B
 start start-test.mjs
 geist geist-test.mjs
 lehre lehre-test.mjs
+neues neues-test.mjs
 laden laden-test.mjs
 hof hof-test.mjs $B
 bedien1 bedien-test.mjs 844 390

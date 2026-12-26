@@ -343,3 +343,7 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Geist, Namensfrage, Name in Geschichte und Duell statt Karmina (Fassung 32)
 - [x] Stein im Nest als ein ganzer Fels, mit der Erde vermischt (Nutzer 26.12.)
 - [ ] Baustelle: zweite Skizze `vorlagen/baustelle/baustelle2.jpg` gezeigt, Ja steht aus
+- [ ] Geist erklärt bis Level 50 jede Neuheit genau einmal und kurz (Nutzer 26.12.)
+- [ ] Baustelle: dritte Skizze, lebendiger (zweite abgelehnt: zu stumpf)
+- [x] Geist erklärt bis Level 50 jede Neuheit einmal (Fassung 34, `tools/neues-test.mjs`)
+- [ ] Baustelle: Futter einmassieren, drei Skizzen gezeigt, Auswahl offen

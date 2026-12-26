@@ -85,7 +85,7 @@ function revRender(c,L,tt){
     const r = chips.find(r => n.X+n.W2 > r[0] && n.X-n.W2 < r[2] && n.Y+n.f*.5 > r[1] && n.Y-n.h < r[3]); if (r){ const y = r[3]+n.h; if (y-n.Y > ts*.9+n.f) continue; n.Y = y; } nText(n.z1,n.X,n.z2 ? n.Y-n.f*.95 : n.Y,n.f,n.col); if (n.z2) nText(n.z2,n.X,n.Y,n.f*.82,'#fff'); }
   if (rtool.k === 'queen' && hoverT){ const r = ROOM.queen, p = placeAt(c,'queen',hoverT.x,hoverT.y), ok = revSpotOk(c,p); ctx.fillStyle = ok ? 'rgba(90,200,110,.35)' : 'rgba(230,80,60,.35)'; ctx.strokeStyle = ok ? '#5fd07a' : '#e8553f'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(ox+p.gx*ts+1,oy+p.gy*ts+1,r.w*ts-2,r.h*ts-2,6); ctx.fill(); ctx.stroke(); }
   // Zielhilfe des Tutorials
-  const T = !settings.tippZu && revTut(c); if (T && T.at){ const i = T.at(c); if (i >= 0){ const kq = QT.includes(i), a = kq ? {x:qx, y:oy+(q0.gy+1)*ts} : tileC(L,i), r = ts*((kq ? 1.35 : 1)+.12*Math.sin(tt*4)); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(a.x,a.y,r,0,6.283); ctx.stroke(); ctx.strokeStyle = '#efa63c'; ctx.beginPath(); ctx.arc(a.x,a.y,r+3,0,6.283); ctx.stroke(); } }
+  const T = !settings.tippZu && !nJetzt && revTut(c); if (T && T.at){ const i = T.at(c); if (i >= 0){ const kq = QT.includes(i), a = kq ? {x:qx, y:oy+(q0.gy+1)*ts} : tileC(L,i), r = ts*((kq ? 1.35 : 1)+.12*Math.sin(tt*4)); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(a.x,a.y,r,0,6.283); ctx.stroke(); ctx.strokeStyle = '#efa63c'; ctx.beginPath(); ctx.arc(a.x,a.y,r+3,0,6.283); ctx.stroke(); } }
 }
 // Am Anfang ist es dunkel, nur um die Königin ist Licht. Ist der Weg nach oben frei, wird es langsam hell und Tageslicht fällt durch den Schacht
 function dunkelheit(c,L,tt){
@@ -146,14 +146,15 @@ RTUT[13] = [
 RTUT[22] = [
   {t:'Im Winter wächst draußen nichts nach. Baue ein großes Futterlager und bring die Königin auf Tiefe 9 oder tiefer.', done:c => qDeep(c) >= 9 && zTiles(c,LAGER).length > 0},
 ];
-function revTut(c){ const l = G.opts.mode === 'story' && RTUT[G.opts.level]; if (!l) return null; const R = c.rev; R.tut = R.tut || 0; for (let k=l.length-1;k>R.tut;k--) if (l[k].stark && l[k].done(c)){ R.tut = k; break; }   // wer schon weiter ist, bekommt keine alten Schritte mehr gezeigt
+function revTut(c){ const l = G.opts.mode === 'story' && RTUT[G.opts.level]; if (!l || cards.won > G.opts.level) return null;   // jede Neuheit nur einmal, nicht beim Wiederholen
+  const R = c.rev; R.tut = R.tut || 0; for (let k=l.length-1;k>R.tut;k--) if (l[k].stark && l[k].done(c)){ R.tut = k; break; }   // wer schon weiter ist, bekommt keine alten Schritte mehr gezeigt
   while (R.tut < l.length && l[R.tut].done(c)){ R.tut++; if (R.tut === l.length) toast('Gut gemacht! Ab hier entscheidest du.','good'); } return l[R.tut] || null; }
 
 const SYMN = {dig:'Graben', bau:'Bauen', brut:'Brutstätte', up:'Nach oben', trail:'Duftspur', auto:'Immer voll halten', egg:'Ei legen', lager:'Futterlager', zieh:'Umziehen', duell:'Kämpfen', wache:'Wache', chit:'Chitin', star:'Aufwerten', tropfen:'Schwerpunkt', flag:'Angriff hier', plus:'Vergrößern', weg:'Auflösen', herz:'Füttern', duft:'Duftspur aus Blüten', food:'Futter', down:'Einziehen lassen'};
 const mitSym = t => t.replace(/\{(\w+)\}/g, (_,k) => `<span class="ts" role="img" aria-label="${SYMN[k]}">${sym(k)}</span>`);   // Symbole im Satz
 // ---------- Leiste und Anzeige ----------
 const tippKlapp = zu => { settings.tippZu = zu; saveSettings(); revHud(); };   // zusammengeklappt bleibt ein kleiner Knopf „Tipp“, er leuchtet bei einem neuen Schritt
-$('rtutX').addEventListener('click', () => { const R = G.colonies[0].rev; if (R) R.tutZu = R.tut; tippKlapp(true); }); $('rtutK').addEventListener('click', () => tippKlapp(false));
+$('rtutX').addEventListener('click', () => { if (nWeg()) return; const R = G.colonies[0].rev; if (R) R.tutZu = R.tut; tippKlapp(true); }); $('rtutK').addEventListener('click', () => tippKlapp(false));
 $('goals').addEventListener('click', () => { if (revOn()){ $('goals').classList.toggle('auf'); revHud(); } });
 function revHud(){
   const on = !!revOn(); $('app').classList.toggle('rev', on); $('app').classList.toggle('duel', duelOn()); $('rtut').hidden = $('rtutK').hidden = true; if (geistEl) return; $('rinfo').hidden = true; $('ralarm').hidden = true; meldOrt(on); if (!on) return;
@@ -161,7 +162,7 @@ function revHud(){
   $('ralarm').hidden = !(R.inv.length && view === 'surface' && !modal); if (R.inv.length) $('ralarm').querySelector('b').textContent = R.inv.length+(R.inv.length > 1 ? ' Feinde' : ' Feind')+' im Nest!';
   $('sPop').textContent = c.ants.length+(revCap(c) ? ' / '+revCap(c) : ''); $('sFood').textContent = Math.floor(c.food)+' / '+revStore(c); $('sFood').classList.toggle('full',c.food >= revStore(c)-1);
   const bv = $('btnView'), vn = view === 'under' ? 'Nach oben' : 'Ins Nest'; if (bv.title !== vn || !bv.querySelector('.sy')){ bv.querySelector('.sy')?.remove(); bv.insertAdjacentHTML('afterbegin',sym(view === 'under' ? 'up' : 'down')); bv.title = vn; bv.setAttribute('aria-label',vn); bv.querySelector('b').textContent = vn; }
-  const T = revTut(c), kn = T && T.knopf; document.querySelectorAll('#app .ruf').forEach(b => b.classList.remove('ruf')); bv.classList.toggle('ruf',kn === 'view'); if (T && !modal && settings.tippZu){ $('rtutK').hidden = false; $('rtutK').classList.toggle('neu',R.tutZu !== R.tut); } else if (T && !modal && (!rpan || T.at)){ $('rtut').hidden = false; if ($('rtutT')._t !== T.t){ $('rtutT')._t = T.t; $('rtutT').innerHTML = mitSym(T.t.replace(/\{name\}/g,esc(koenName()))); } $('rtut').classList.toggle('geist',geistDa()); }
+  const nN = nSpiel(), T = nN || revTut(c), kn = T && T.knopf; document.querySelectorAll('#app .ruf').forEach(b => b.classList.remove('ruf')); bv.classList.toggle('ruf',kn === 'view'); if (T && !nN && !modal && settings.tippZu){ $('rtutK').hidden = false; $('rtutK').classList.toggle('neu',R.tutZu !== R.tut); } else if (T && !modal && (!rpan || T.at)){ $('rtut').hidden = false; if ($('rtutT')._t !== T.t){ $('rtutT')._t = T.t; $('rtutT').innerHTML = mitSym(T.t.replace(/\{name\}/g,esc(koenName()))); } $('rtut').classList.toggle('geist',geistDa()); }
   const nx = waveAt(L,R.wave,R.wz) || (R.probeT && !R.wave ? {t:R.probeT} : null), boss = L.boss && !R.boss ? bossT(L,R)-G.t : null, nw = nx ? nx.t-G.t : 1e9;
   const alarm = R.inv.length ? R.inv.length+' im Nest' : boss !== null && boss < nw ? 'Boss '+fmtT(Math.max(0,boss)) : nx ? fmtT(Math.max(0,nw)) : '';
   const at = $('sAtt'); at.hidden = !alarm; at.querySelector('b').textContent = alarm; at.classList.toggle('a',R.inv.length > 0); at.title = R.inv.length ? 'Feinde im Nest' : boss !== null && boss < nw ? bossN(L)+' kommt' : 'Nächster Angriff';
@@ -240,7 +241,8 @@ function revSheet(){   // Info-Seite: nur zum Lesen, die Knöpfe sind im Feld
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && rpan && !modal){ rpan = null; revHud(); } });
 
-function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'none'}; rpan = null; begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; camStart(); hoverT = null; revHud(); if (!navigator.webdriver || /[?&#]geist/.test(location.href)) geistStart(); }
+function beginStory(i){ const d = STORY[i].deck || cards.deck.slice(); rtool = {k:'none'}; rpan = null; if (RTUT[i] && cards.won <= i) settings.tippZu = false;   // etwas Neues: der Geist meldet sich wieder
+  begin({mode:'story', level:i, species:'lasius', queen:STORY[i].deck ? 'fertile' : cards.queen, deck:d}); G.tut = null; camStart(); hoverT = null; revHud(); if (!navigator.webdriver || /[?&#]geist/.test(location.href)) geistStart(); }
 function revEnd(won){
   const i = G.opts.level, L = STORY[i], first = won && i >= cards.won, got = [], K = KAP[kapOf(i)], vl0 = cards.vl, lv0 = {}; for (const k in cards.c) lv0[k] = cardLv(k);
   let nk = 0; { dayRoll(); misLevel(G.colonies[0]); if (won){ misAdd('win',1); if (sterneVon().every(Boolean)) misAdd('stern',1); } saveNek(); }
