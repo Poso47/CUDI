@@ -141,16 +141,21 @@ if TEIL=='kaelte':   # 8 s. Schnee und Hunger, eine Ameise bricht zusammen, dann
     HM.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=0; HM.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=0
     # Blitz: verzweigte Bahn vom Himmel in die Krone und am Stamm herunter
     BM=glueh(stoff('blitz',.3,0,bump=0,fleck=0),'#dfe6ff',38); rb=random.Random(14)
-    def blitz(n,a,b,w,tief):
-        P=[V(a)]; N_=16 if tief==0 else 8
-        for i in range(1,N_+1): t=i/N_; st=(b-a).length*.045*(1 if i<N_ else 0); P.append(V(a).lerp(V(b),t)+V((rb.gauss(0,st),rb.gauss(0,st),rb.gauss(0,st*.5))))
-        for p,q in zip(P,P[1:]): _ro(n,[p,p.lerp(q,.5),q],lambda t:w,(1,1,1),6)
-        if tief<2:
-            for i in range(3,N_-1,3 if tief==0 else 4): d=(b-a).normalized()+V((rb.gauss(0,.7),rb.gauss(0,.4),rb.uniform(-.2,.3))); blitz(n,P[i],P[i]+d*(b-a).length*rb.uniform(.14,.30),w*.45,tief+1)
+    def zack(a,b,k,rauh):   # Halbieren und versetzen: große Schwünge und feine Zacken zugleich, nie gerade
+        P=[V(a),V(b)]; st=(V(b)-V(a)).length*rauh
+        for _ in range(k):
+            R=[P[0]]
+            for p,q in zip(P,P[1:]): R+=[p.lerp(q,rb.uniform(.36,.64))+V((rb.gauss(0,st),rb.gauss(0,st*.5),rb.gauss(0,st*.35))),q]
+            P=R; st*=.53
+        return P
+    def blitz(n,a,b,w,tief,spitz=0):
+        P=zack(a,b,6-tief,.085 if tief else .06); N_=len(P)-1; d_=[w*(1-(1-.12)*spitz*i/N_)*(.78+.44*rb.random()) for i in range(N_+1)]; _ro(n,P,d_,(1,1,1),6)
+        if tief<3:
+            for i in sorted(rb.sample(range(3,N_-1),(7,3,2)[tief])): d=(V(b)-V(a)).normalized()+V((rb.choice((-1,1))*rb.uniform(.35,1.0),rb.gauss(0,.3),rb.uniform(-.25,.15))); blitz(n,P[i],P[i]+d*(V(b)-V(a)).length*rb.uniform(.08,.34),w*rb.uniform(.22,.5),tief+1,1)
     ZIEL_B=V((2.9,-3.9,17.5)); BO=objekt(BM,lambda n:(blitz(n,V((9,-4,58)),ZIEL_B,.17,0),blitz(n,ZIEL_B,V((4.4,-6.0,.6)),.08,1)),'blitz'); BO.visible_shadow=False; BLI=leuchte('SUN',(6,-12,14),(0,-6,4),0,(.80,.88,1),.02); BLP=lampe(ZIEL_B+V((0,-3,0)),0,'#dfe6ff',.6)
     # Feuer: am Einschlag, am Stamm, am Fuß, wächst
     FW=[]
-    for i,(x,y,z,b_,h_,ab_) in enumerate(((4.9,-6.2,0,2.6,4.2,2.02),(8.4,-10.0,0,2.2,2.8,AST-BL1+.05),(10.2,-10.6,0,1.7,2.3,AST-BL1+.25),(6.9,-10.9,0,1.5,2.0,AST-BL1+.12))): feuer(x,y,b_,h_,i+60,11); FW.append((x,y,z,BL1+ab_))   # sitzt auf der Rinde, in der Krone und am Fuß
+    for i,(x,y,z,b_,h_,ab_) in enumerate(((4.9,-6.2,0,2.6,4.2,2.02),(8.4,-10.0,0,2.2,2.8,AST-BL1+.05),(10.2,-10.6,0,1.7,2.3,AST-BL1+.25),(6.9,-10.9,0,1.5,2.0,AST-BL1+.12))): feuer(x,y,b_,h_,i+60,11,True); FW.append((x,y,z,BL1+ab_))   # sitzt auf der Rinde, in der Krone und am Fuß
     FWA=Feuerwand(ZIEL_B,BL1+.03); DRA=Dunkelrauch([((3.6,-3.2,19.5),.2,1.7),((6.5,-4.0,21.0),.5,2.0),((3.8,-3.6,14.5),.45,1.5),((4.4,-3.8,9.5),1.0,1.4),((8.8,-9.2,1.8),AST-BL1+.25,1.1)],BL1,18)
     FLI=[lampe((5,-9.5,3),0,'#ff7a2a',.8),lampe((4.5,-10,17),0,'#ff7a2a',1.0),lampe((8.5,-12.5,1.8),0,'#ff7a2a',.5)]
     # brennender Ast stürzt herunter
@@ -161,7 +166,7 @@ if TEIL=='kaelte':   # 8 s. Schnee und Hunger, eine Ameise bricht zusammen, dann
         return p,Quaternion((.2,1,.1),w)@Quaternion((0,0,1),.5)
     LAGER=rechne(DAUER); x_=bei(KO,2.6)['B'].translation; spritz(2.6,(x_.x,x_.y,.06),40,(0,-.3,.4),'schnee',.9,(.5,1.1),(.012,.032))
     schweben('schnee',560,(-1,-13,5),(30,16,13),(-.9,-.1,-1.25),(.010,.026),.35,1.3); schweben('blatt',30,(0,-12,7),(26,14,14),(-1.0,-.2,-1.0),(.13,.22),1.0,1.2)
-    BEBEN+=[(BL1,.30,3.2),(AST,.26,4.5)]; spritz(BL1,ZIEL_B,220,(0,-2,1),'funke',11,(.4,1.2),(.014,.04)); spritz(BL1+.02,ZIEL_B,200,(0,-1,-1),'glut',6,(.9,2.4),(.02,.05)); brocken(BL1,ZIEL_B,40,(0,-2,1),4,(.06,.16),'holz')
+    BEBEN+=[(BL1,.30,3.2),(AST,.26,4.5)]; [spritz(BL1+d_,ZIEL_B+V((x_,0,z_)),n_,(vx,-2,vz),'funke',st,(.3,1.2),(.010,.04)) for d_,x_,z_,n_,vx,vz,st in((0,0,0,60,3.5,-1.5,6),(.03,.3,-.5,70,5,-4,5),(.07,-.2,.4,40,-3,3,8),(.13,.4,-1.2,60,2,-6,4))]; spritz(BL1+.02,ZIEL_B,200,(0,-1,-1),'glut',6,(.9,2.4),(.02,.05)); brocken(BL1,ZIEL_B,40,(0,-2,1),4,(.06,.16),'holz')
     q=ast(AST)[0]; brocken(AST,(q.x,q.y,.1),46,(0,-.6,1),3.2,(.05,.16),'holz'); spritz(AST,(q.x,q.y,.2),240,(0,-.6,2.6),'glut',4.4,(.6,1.9),(.014,.036)); spritz(AST,(q.x,q.y,.1),120,(0,0,1.6),'erde',3.6,(.6,1.2),(.02,.07))
     for i in range(130): z=ra.uniform(BL1+.3,8); spritz(z,(ra.uniform(3,7),ra.uniform(-8.5,-6),ra.choice((1,9,17,19))),2,(.2,-.2,1.6),'glut',.9,(.8,1.8),(.012,.03))
     kam=baue_kamera([dict(von=0,k=[(0,(-9.4,-17.4,.95),(-5.2,-11.4,.9),30),(1.6,(-5.6,-17.0,.85),(-2.6,-11.8,.85),31),(3.0,(-2.4,-16.6,.8),(-1.0,-12.2,.7),34),(4.75,(-.9,-16.2,.9),(-.6,-12.2,.75),37)],r=[(0,.03),(4.7,-.02)]),

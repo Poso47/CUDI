@@ -71,8 +71,8 @@ EIN=[   # r: Schräglage der Kamera
  dict(d=1.7,t=[(0,3.04),(.35,3.08),(.6,3.14),(1.7,3.95)],r=[(0,0),(.4,0),(1.7,.09)],k=[(0,(.1,-10.6,1.15),(.1,0,2.3),32),(.35,(.1,-10.5,1.12),(.1,0,2.3),32),(1.1,(1.0,-7.6,.8),(.35,0,2.15),29),(1.7,(1.7,-6.3,.65),(.5,0,2.15),27)]),
  dict(d=1.1,t=[(0,3.95),(1.1,4.42)],r=[(0,-.10),(1.1,-.20)],k=[(0,(-2.9,-5.4,.55),(.9,0,2.1),24),(1.1,(-1.9,-5.2,.35),(1.4,0,2.7),23)]),
  dict(d=3.1,t='schnitt',r=[(0,-.06),(.54,-.03),(.95,.10),(1.6,.02),(2.1,-.08),(3.1,0)],k=[(0,(-1.6,-7.8,1.0),(.25,-.2,2.25),30),(.54,(-1.5,-7.3,.9),(.1,-.2,2.2),30),(.95,(1.7,-7.0,.75),(-.05,-.3,2.2),30),(1.5,(2.0,-7.3,.8),(-.1,-.3,2.35),30),(1.95,(-.9,-7.6,.7),(-.3,-.3,2.3),30),(3.1,(-2.0,-7.7,.7),(-.9,-.3,2.0),30)]),
- dict(d=2.7,t='beine',r=[(0,.07),(.5,.03),(1.2,-.07),(1.6,-.04),(2.7,-.12)],k=[(0,(-.2,-7.8,.4),(-1.0,0,1.9),29),(.5,(-.9,-7.4,.42),(-1.2,0,1.75),29),(1.2,(-3.4,-7.3,.6),(-1.5,0,1.7),29),(1.6,(-3.9,-7.0,.65),(-1.7,0,1.6),29),(2.7,(-4.4,-7.0,1.3),(-2.3,0,1.35),28)]),
- dict(d=2.0,t=[(0,6.50),(.4,6.80),(2.0,7.80)],r=[(0,-.12),(.4,.16),(1.0,.10),(2.0,-.05)],k=[(0,(-4.6,-7.2,1.7),(-2.5,0,1.6),28),(.4,(-4.6,-7.0,1.1),(-2.2,0,1.2),28),(1.0,(-4.7,-6.7,.9),(-1.6,0,1.6),26),(2.0,(-4.6,-6.3,.75),(-.9,0,2.3),24)]),
+ dict(d=2.7,t='beine',r=[(0,.07),(.5,.03),(1.2,-.07),(1.6,-.04),(2.7,-.12)],k=[(0,(-.2,-7.8,.4),(-1.0,0,1.9),29),(.5,(-.9,-7.4,.42),(-1.2,0,1.75),29),(1.2,(-3.4,-7.3,.6),(-1.5,0,1.7),29),(1.6,(-2.6,-8.2,.9),(-1.7,0,1.7),28),(2.7,(-.7,-9.0,1.9),(-1.7,0,1.6),27)]),
+ dict(d=2.0,t=[(0,6.50),(.4,6.80),(2.0,7.80)],r=[(0,-.12),(.4,.16),(1.0,.10),(2.0,-.05)],k=[(0,(-.6,-8.9,2.2),(-1.7,0,1.5),28),(.4,(-.2,-8.5,1.3),(-1.5,0,1.2),28),(1.0,(.5,-8.3,1.0),(-1.1,0,1.6),27),(2.0,(1.3,-7.9,.8),(-.6,0,2.2),26)]),
  dict(d=2.4,t=[(0,7.66),(.55,RAMM-.02),(.85,RAMM+.02),(1.6,8.30),(2.4,8.85)],r=[(0,.24),(.55,.10),(.85,-.06),(2.4,0)],k=[(0,(-10.8,-6.4,5.6),(-3.4,0,3.5),24),(.55,(-7.4,-8.0,3.2),(-1.4,0,2.85),25),(.85,(-5.2,-9.0,2.0),(-.8,0,2.8),26),(1.6,(-1.4,-10.0,1.1),(-.2,0,2.7),27),(2.4,(.2,-10.2,.9),(.2,0,2.7),27)]),
  dict(d=3.0,t=[(0,8.85),(3.0,11.1)],r=[(0,.05),(1.5,-.05),(3.0,.04)],k=[(0,(.8,-8.8,.7),(-.3,0,2.75),24),(1.5,(-3.6,-9.0,.6),(-.9,0,2.65),24),(3.0,(-7.2,-8.0,.6),(-1.5,-.2,2.6),24)]),
  dict(d=3.2,t=[(0,11.1),(3.2,14.0)],r=[(0,-.05),(.9,.06),(1.8,-.05),(2.6,.06),(3.2,0)],k=[(0,(-8.6,-7.2,.6),(-3.5,-.4,2.25),24),(1.6,(-10.2,-7.0,.5),(-4.6,-.7,2.1),24),(3.2,(-12.6,-6.6,.45),(-6.4,-1.0,1.9),24)])]
@@ -255,36 +255,10 @@ def weichstoff(n,st,kante,dicht,leuchtend=True):   # Körper mit weichem Rand: v
 FEUERM=weichstoff('feuer',1.5,.30,.95); RAUCHM=weichstoff('rauch',0,.25,.5,False); FEUER=[]; RAUCH=[]; NR,NQ=22,14
 def koerper(name,m,n_v,F,col):
     me=bpy.data.meshes.new(name); me.from_pydata(np.zeros((n_v,3)).tolist(),[],F); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); a=me.color_attributes.new('c','FLOAT_COLOR','POINT'); a.data.foreach_set('color',np.asarray(col,np.float32).ravel()); me.materials.append(m); q=bpy.data.objects.new(name,me); sc.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False; return q
-def feuer(x,y,b,h,sa,n=13):
-    r=random.Random(sa); F=[]; col=[]; Z=[]
-    for k in range(n):
-        o_=len(col); d=r.gauss(0,.30); Z.append((d*b,r.uniform(-.28,.28)*b,h*r.uniform(.55,1.05)*(1-1.1*abs(d)),b*r.uniform(.12,.21),r.uniform(0,9),r.uniform(.8,1.35)))
-        for i in range(NR+1):
-            u=i/NR; c=mi(hx('#ffd050'),hx('#ff7a14'),min(1,u*2.2)) if u<.45 else mi(hx('#ff7a14'),hx('#c81e08'),(u-.45)/.55)
-            for q in range(NQ): col.append((*c,min(1,u*9+.15)*(1-u**3)))
-        for i in range(NR):
-            for q in range(NQ): F.append((o_+i*NQ+q,o_+i*NQ+(q+1)%NQ,o_+(i+1)*NQ+(q+1)%NQ,o_+(i+1)*NQ+q))
-    FEUER.append((koerper('feuer',FEUERM,len(col),F,col),V((x,y,0)),Z))
-def feuer_setzen(t):
-    u=np.linspace(0,1,NR+1)[:,None]; q=np.linspace(0,TAU,NQ,endpoint=False)[None,:]
-    for b,p,Z in FEUER:
-        W=[]
-        for dx,dy,h,r_,ph,tk in Z:
-            z=t*tk*6+ph; hh=h*(.84+.22*S(z*.9)+.12*S(z*2.3+1)); rad=r_*np.sin(np.minimum(1,u*.93+.07)*math.pi)**.75*(1-.45*u)*(1+.22*np.sin(u*11-z*1.7+q*2)+.12*np.sin(u*19-z*2.6-q*3)); sx=(np.sin(u*5.2-z*1.15)*.15+np.sin(u*9.5-z*1.8)*.07)*u*h+.10*h*u*u; sy=np.sin(u*4.6-z*1.05+2)*.12*u*h
-            W.append(np.stack([p.x+dx*(1-.35*u)+sx+rad*np.cos(q+u*2.2),p.y+dy*(1-.35*u)+sy+rad*np.sin(q+u*2.2),np.broadcast_to(hh*u-.06,rad.shape)],-1).reshape(-1,3))
-        b.data.vertices.foreach_set('co',np.concatenate(W).astype(np.float32).ravel()); b.data.update()
-for i,a in enumerate([(-6.0,8.9,2.6,3.1),(-.6,9.5,3.1,3.4),(5.9,9.1,2.7,3.3),(9.8,7.5,3.2,3.2),(-10.5,7.2,3.0,3.0),(2.2,10.5,3.6,3.4),(-5,11,3.6,3.6),(-13,11,3.4,3.4),(13.5,11,3.4,3.6),(-13.8,.2,3,3.2),(14,-1.6,3,3.2),(-13,-8.2,3.2,3.3),(-7.6,-14,3.4,3.4),(-1,-14.4,3.4,3.2),(5.6,-14.6,3.4,3.5),(12.4,-7.4,3.2,3.2)]): feuer(*a,i)
-# Rauch: aufquellende Ballen, die aus den Feuern steigen und sich drehen
-for i in range(5):
-    r=random.Random(i+70); n=Netz(RAUCHM); _ku(n,(0,0,0),1,(1,1,1),.42,1.7,34,i)
-    me=_fe(n,'rauch%d'%i); me.hide_render=True; me.visible_shadow=False; RAUCH.append(me)
 BALLEN=[]
-for k,(b,p,Z) in enumerate(FEUER):
-    for j in range(9):
-        r=random.Random(k*20+j); q=bpy.data.objects.new('ballen',RAUCH[(k+j)%5].data.copy()); sc.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False; g=mi(hx('#5a2414'),hx('#2a1420'),r.random()); a=q.data.color_attributes['c']; a.data.foreach_set('color',np.tile(np.array((*g,1),np.float32),len(q.data.vertices))); BALLEN.append((q,p,j/9,r.uniform(.85,1.2),r.uniform(0,9),max(z[2] for z in Z)))
-def rauch_setzen(t):
-    for q,p,ph,tk,sa,h in BALLEN:
-        u=(t*.17*tk+ph)%1; g=(.35+1.5*u)*(h/2.6)*min(1,u*7)*min(1,(1-u)*4); q.location=(p.x+.9*u*u*h+.3*S(sa+u*5),p.y+.3*S(sa*2+u*4),h*(.75+2.1*u)); q.scale=(g*1.1,g,g*.9); q.rotation_euler=(sa+t*.35,sa*2+t*.25,t*.3); q.hide_render=g<.03
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'feuerrauch.py')).read())   # Feuer und Rauch, gemeinsam für alle Filmteile
+for i,a in enumerate([(-6.0,8.9,2.6,3.1),(-.6,9.5,3.1,3.4),(5.9,9.1,2.7,3.3),(9.8,7.5,3.2,3.2),(-10.5,7.2,3.0,3.0),(2.2,10.5,3.6,3.4),(-5,11,3.6,3.6),(-13,11,3.4,3.4),(13.5,11,3.4,3.6),(-13.8,.2,3,3.2),(14,-1.6,3,3.2),(-13,-8.2,3.2,3.3),(-7.6,-14,3.4,3.4),(-1,-14.4,3.4,3.2),(5.6,-14.6,3.4,3.5),(12.4,-7.4,3.2,3.2)]): feuer(*a,i)
+fronten(); rauch_bauen()
 # ---------- Licht und Himmel
 def leuchte(art,p,ziel,st,c,g,w=None):
     l=bpy.data.lights.new('l',art); l.energy=st; l.color=hx(c) if isinstance(c,str) else c; q=bpy.data.objects.new('l',l); q.location=p; sc.collection.objects.link(q)
