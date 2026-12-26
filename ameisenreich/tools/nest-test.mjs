@@ -15,7 +15,7 @@ const r = await p.evaluate(() => { const o = {}; TM.karten = 1; tmLevel(8,2); sp
   // Nest zerstören, Angriff fällt aus, Nest kommt wieder
   const n2 = fnNest(c,w.k); n2.forEach(n => { n.hp = 1; hitNest({c,a:0},n,999); }); G.nests = G.nests.filter(n => !n.gone); T.length = 0; spawnWave(c,w); o.aus = T.some(t => /Kein Angriff/.test(t)) && !G.bugs.some(b => b.wave);
   c.hp = c.maxHp; for (const x of G.nestNeu) x.t = G.t+1; const alt = n2.map(n => n.x+','+n.y); dbgSkip(3); o.neu = fnNest(c,w.k).length > 0 && !alt.includes(fnNest(c,w.k)[0].x+','+fnNest(c,w.k)[0].y);
-  R.kraft = 1e9; FN.E = FN.E || [...Array(50)].map(() => [100,200]); o.fmax = fnFaktor(c); R.kraft = 0; c.ants = []; o.fmin = fnFaktor(c); return o; });
+  R.kraft = 1e9; o.fmax = fnFaktor(c); R.kraft = 0; c.ants = []; o.fmin = fnFaktor(c); return o; });
 console.log(JSON.stringify(r));
 ok(r.arten.every(k => r.nester.includes(k)),'jede angreifende Art hat ein Nest'); ok(r.start,'Trupp startet am Nest'); ok(r.marsch && !r.warnFrueh,'keine Warnung beim Aufbruch'); ok(r.fund && r.warn && r.dist <= 435,'Warnung erst, wenn der Hügel gefunden ist'); ok(r.pack,'Marsch und Nester werden gespeichert');
 ok(r.ziele === 'fbcq' || r.ziele === 'fbq','Reihenfolge Futter, Brut, Chitin, Königin: '+r.ziele); ok(r.frass > 0,'frisst am Lager'); ok(r.misch.f > r.misch.b && r.misch.q > 0,'manche halten sich nicht daran'); ok(r.aus,'zerstörtes Nest schickt niemanden'); ok(r.neu,'Nest entsteht woanders neu'); ok(r.fmax === 1.4 && r.fmin === .75,'Stärke passt sich an, mit Grenzen');

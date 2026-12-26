@@ -14,8 +14,8 @@ const fnNest = (c,k) => G.nests.filter(n => n.k === k && !n.gone).sort((a,b) => 
 // ---- Stärke nach Spieler: Kraft des Volks gegen die Kraft, die in diesem Level zu dieser Zeit üblich ist
 function fnKraft(c){ let s = 0; for (const a of c.ants) if (!a.dead && !a.gast) s += (a.task === 'kampf' || a.task === 'wache' ? 1 : .25)*a.maxHp*NATUR[a.sp].dmg*stF(a.sp); return s; }
 function fnMerk(c){ const R = c.rev; if (G.steps%300) return; const k = fnKraft(c); R.kraft = Math.max(k,(R.kraft || 0)*.96); }   // sinkt nur langsam: absichtlich klein bleiben bringt nichts
-const fnSoll = (l,t) => { const E = FN.E; if (!E) return 0; const i = Math.max(0,Math.min(E.length-1,l)), p = E[i], q = Math.max(0,Math.min(1,(t-240)/360)); return p[0]+(p[1]-p[0])*q; };
-function fnFaktor(c){ if (!fnAn()) return 1; const E = fnSoll(G.opts.level,G.t); return E ? Math.max(FN.f[0],Math.min(FN.f[1],Math.sqrt(Math.max(c.rev.kraft || 0,fnKraft(c))/E))) : 1; }
+const fnSoll = (l,t) => { const q = Math.max(0,Math.min(1,(t-240)/360)), a = 620+82*l, b = 3300+300*l; return a*Math.pow(b/a,q); };   // übliche Kraft nach 4 und nach 10 Minuten, gemessen mit revier-bot über Level 2 bis 50 (26.12.)
+function fnFaktor(c){ if (!fnAn()) return 1; return Math.max(FN.f[0],Math.min(FN.f[1],Math.sqrt(Math.max(c.rev.kraft || 0,fnKraft(c))/fnSoll(G.opts.level,G.t)))); }
 function fnZahl(c,w){ if (!fnAn() || G.opts.level < 2) return w.n; return Math.max(1,Math.round(w.n*fnFaktor(c)*(1-FN.glueck+2*FN.glueck*wuerfel(c.rev.wz || 1,c.rev.wave+170)))); }
 // ---- Der Trupp: verlässt das Nest einer nach dem anderen, sucht, findet
 const fnTempo = k => 1.5*.8*INSECTS[k].spd;
