@@ -822,3 +822,4 @@ h3.sec{margin:12px 0 6px;font:700 11px var(--f-body);letter-spacing:.08em;text-t
 .fzeig{animation:fzeig 1.1s ease-in-out infinite;} @keyframes fzeig{50%{transform:scale(1.05);}}
 @media (prefers-reduced-motion:reduce){.fzeig{animation:none;outline:4px solid #ffc93a;outline-offset:2px;}}
 #fuehr.f_shop{left:auto;right:max(10px,env(safe-area-inset-right));width:min(400px,calc(100% - 200px));}
+#fuehr.los{bottom:78px;}

@@ -290,7 +290,7 @@ Auftrag: Die ganze Welt auf das Niveau der Blender-Ameisen heben und aus Abkürz
 **C Bedienung und Einstieg**
 - [x] 20 Keine aufploppenden Kommentare, keine Namen im Nest
 - [x] 21 Anleitung klappt zu einem Knopf zusammen
-- [ ] 22 Eine kompakte Anleitung in Level 1 (Ja 26.12.): Graben, Bauen, Lager, Umzug, erster kleiner Angriff, dann kurz Karten und Laden. Level 2 und 3 werden echte Level, 50 bleiben
+- [x] 22 Eine kompakte Anleitung in Level 1 (Ja 26.12.): Graben, Bauen, Lager, Umzug, erster kleiner Angriff, dann kurz Karten und Laden. Level 2 und 3 werden echte Level, 50 bleiben
 - [ ] 23 Ruckeln und Ladezeit: Ursache finden und beheben
 
 **D Karten, Laden, Geschichte**
@@ -341,5 +341,5 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [x] Fassung 31 (26.12.): gemeinsam bauen, Reviere ab einem Block, zufällige Überfälle, natürliche Wege. Live-Fassung `1798241814-a845`
 - [x] Verletzungen eingeschaltet, Blutspur und Nachwachsen im Spiel (Fassung 32)
 - [x] Geist, Namensfrage, Name in Geschichte und Duell statt Karmina (Fassung 32)
-- [ ] Stein im Nest als ein ganzer Fels, mit der Erde vermischt (Nutzer 26.12.)
+- [x] Stein im Nest als ein ganzer Fels, mit der Erde vermischt (Nutzer 26.12.)
 - [ ] Baustelle: zweite Skizze `vorlagen/baustelle/baustelle2.jpg` gezeigt, Ja steht aus

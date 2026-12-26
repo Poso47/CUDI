@@ -36,7 +36,7 @@ function fuehrZeig(){
   const da = page(); if (da === FUEHR[n+1]?.p && da !== 'home') n++; else if (da === 'home' && FUEHR[n].p !== 'home') n++; else if (n === 5 && (da === 'map' || da === 'prep')) n = 0;   // wer selbst weitertippt, kommt auch weiter
   if (n !== settings.fuehr){ settings.fuehr = FUEHR[n] ? n : 0; saveSettings(); if (!settings.fuehr){ if (e) e.remove(); return; } } const F = FUEHR[n]; if (F.p !== da){ if (e) e.hidden = true; return; }
   if (!e){ e = document.createElement('div'); e.id = 'fuehr'; e.setAttribute('aria-live','polite'); $('menu').append(e); e.addEventListener('click',v => { const b = v.target.closest('[data-fw]'); if (!b) return; if (b.dataset.fw === 'x') return fuehrSetz(0); fuehrSetz(settings.fuehr+1); goPage('home',true); syncMenu(); }); }
-  e.hidden = false; e.className = 'f_'+F.p; setze(e,`<img src="${ASSETS.geist}" alt="Karminas Geist"><p>${F.t.replace(/\{name\}/g,esc(koenName()))}</p>${F.k ? '<button data-fw="w">Verstanden</button>' : ''}<button class="fx" data-fw="x" aria-label="Überspringen">×</button>`);
+  e.hidden = false; e.className = 'f_'+F.p+(n === 5 ? ' los' : ''); setze(e,`<img src="${ASSETS.geist}" alt="Karminas Geist"><p>${F.t.replace(/\{name\}/g,esc(koenName()))}</p>${F.k ? '<button data-fw="w">Verstanden</button>' : ''}<button class="fx" data-fw="x" aria-label="Überspringen">×</button>`);
   if (F.z) for (const q of $('menu').querySelectorAll(F.z)) q.classList.add('fzeig');
 }
 PRUEF_FRUEH.push(['Daten','Name der Königin', () => { if (nameSauber('  <b>Ze\u202era</b> ') !== 'bZera/b') throw Error('Name wird nicht gesäubert: '+nameSauber('  <b>Ze\u202era</b> ')); if (nameSauber('x'.repeat(40)).length !== 14) throw Error('Name zu lang'); }]);
