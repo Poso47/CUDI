@@ -76,11 +76,12 @@ def rechne(dauer,vorlauf=.8,nur=None):   # -> LAGER[figur][schritt]
 LAGER=[]
 def bei(i,t): return LAGER[i][max(0,min(len(LAGER[i])-1,int(round(t/DT))))]
 def abstand(p,a,b): d=b-a; u=max(0,min(1,(p-a).dot(d)/max(1e-9,d.length_squared))); return (p-a-d*u).length
-def trennen(i,t,namen,mitte,stoss,achse,tempo): m=bei(i,t)[namen[0]]@V(mitte); AB.append(dict(i=i,t=t,namen=namen,M={n:bei(i,t)[n].copy() for n in namen},m=m,v=V(stoss),a=V(achse).normalized(),w=tempo)); return m
+def trennen(i,t,namen,mitte,stoss,achse,tempo): m=bei(i,t)[namen[0]]@V(mitte); AB.append(dict(lm=V(mitte),i=i,t=t,namen=namen,M={n:bei(i,t)[n].copy() for n in namen},m=m,v=V(stoss),a=V(achse).normalized(),w=tempo)); return m
 def flug(d,n,t,b=.10):
     s=t-d['t']; p=d['m']+d['v']*s+V((0,0,-4.9*s*s)); w=d['w']*s
     if p.z<b: c=d['v'].z; s1=(c+math.sqrt(c*c+19.6*max(0,d['m'].z-b)))/9.8; r=s-s1; vh=1.7; p=d['m']+d['v']*s1+V((d['v'].x,d['v'].y,0))*.32*(1-math.exp(-3*r)); p.z=b+max(0,vh*r-4.9*r*r); w=d['w']*(s1+.18*(1-math.exp(-4*r)))
     return T_(p)@Matrix.Rotation(w,4,d['a'])@T_(-d['m'])@d['M'][n]
+def teil(d,t): return flug(d,d['namen'][0],t)@d['lm']   # Mitte eines fliegenden Gliedes
 # ---------- Teilchen
 TEILCH=[]; FARB=dict(funke=('#ffd890',26),glut=('#ff8a2a',14),saft=('#ff5a12',3.2),blau=('#5a7cff',2.6),erde=('#2a1a14',0),asche=('#ff9a4a',9),brocken=('#3a2418',0),holz=('#2a140c',0),pollen=('#ffe9a0',3.2),schnee=('#e6eeff',.35),harz=('#ffae38',5),blatt=('#6a4a1c',0),gruen=('#7fae3a',0))
 def spritz(t,p,n,v,art,streu=1.0,leben=(.35,.9),gr=(.012,.03)):
