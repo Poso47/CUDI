@@ -1,0 +1,6 @@
+import {createRequire} from 'module';import fs from 'fs';const {chromium}=createRequire(import.meta.url)('playwright');const [,,D,O,FT]=process.argv;
+const d=(f,t)=>`data:${t};base64,`+fs.readFileSync(f).toString('base64');const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('FEHLER',e.message));
+await p.setContent('<body></body>');await p.addScriptTag({path:new URL('wahl.js',import.meta.url).pathname});
+await p.evaluate(async([F,B0])=>{for(const w of[700,900]){const f=new FontFace('Grandstander',`url(${F[w]})`,{weight:w+''});await f.load();document.fonts.add(f);}window.B={};for(const k in B0){const i=new Image();i.src=B0[k];await i.decode();B[k]=i;}},[Object.fromEntries([700,900].map(w=>[w,d(`${FT}/grandstander-latin-${w}-normal.woff2`,'font/woff2')])),Object.fromEntries(['leer','alle','karmina','lavinia','nyxara'].map(k=>[k,d(`${D}/${k}.png`,'image/png')]))]);
+for(const [n,f] of[['1','eins'],['2','zwei'],['3','drei']])for(const w of[-1,0,1,2]){const u=await p.evaluate(([f,w])=>{const c=document.createElement('canvas');c.width=1600;c.height=738;const x=c.getContext('2d');x.scale(1.25,1.25);({eins,zwei,drei})[f](x,w);return c.toDataURL('image/jpeg',.92);},[f,w]);fs.writeFileSync(`${O}/${n}_${w+1}.jpg`,Buffer.from(u.split(',')[1],'base64'));}
+await b.close();

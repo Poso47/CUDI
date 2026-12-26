@@ -346,5 +346,11 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [ ] Geist erklärt bis Level 50 jede Neuheit genau einmal und kurz (Nutzer 26.12.)
 - [ ] Baustelle: dritte Skizze, lebendiger (zweite abgelehnt: zu stumpf)
 - [x] Geist erklärt bis Level 50 jede Neuheit einmal (Fassung 34, `tools/neues-test.mjs`)
-- [ ] Baustelle: Futter einmassieren, drei Skizzen gezeigt, Auswahl offen
-- [ ] Film in 3D: Probe Zweikampf gezeigt (`vorlagen/start/Zweikampf_Probe.mp4`), Ja steht aus, danach alle übrigen Szenen
+- [ ] Baustelle: Futter einmassieren, Nummer 1 gewählt, zweiter Durchgang und Einbau
+- [ ] Film in 3D: Probe Zweikampf gezeigt (`vorlagen/start/Zweikampf_Probe.mp4`), Aussehen ✔, Schlag muss treffen, mehr Wucht und Effekte, danach lückenlos jede Szene von Film 1 und Film 2
+- [ ] Teamwahl als angehaltener Film: drei Skizzen, Auswahl offen
+- [ ] Film 2: das Dreieck (dritte Königin mischt sich ein, die gewählte flüchtet), für alle drei Völker
+- [x] Klingen treffen jetzt Knie und Fühler wirklich (gemessen 0,06 und 0,01), Glied fällt erst bei Berührung, Einschlag, Funken, Trefferpause
+- [ ] Kampf neu: Karmina verliert mehrere Gliedmaßen und fällt gerade um, Lavinia greift ein, Karmina flüchtet. Dabei die Kamera weiter weg: zweiter Treffer lag über dem Bildrand, der Einschlagstern verdeckt die Klinge
+- [ ] Danach alle übrigen Szenen von Film 1 und 2 in 3D, dann einbauen
+- [ ] Baustellen: „jede knetet ihren eigenen Klumpen“ einbauen

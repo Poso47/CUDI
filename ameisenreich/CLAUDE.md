@@ -17,3 +17,4 @@
 - **Feste Arbeitsweise.** Vor jeder Aufgabe `.claude/skills/so-arbeiten/SKILL.md` lesen und den Ablauf samt Zählliste einhalten.
 - **Zweiter Durchgang gegen den KI-Look (Nutzer 26.12., gilt für das ganze Spiel).** Gefällt eine Skizze, wird sie vor dem Einbau noch einmal neu gezeichnet, sodass sie nicht nach KI aussieht. Prüfliste „Nicht nach KI“ in `LEITFADEN.md`. Erst diese Fassung wird eingebaut.
 - **Sparsam arbeiten (Nutzer 26.12.).** Abschnitt „Sparsam“ in `.claude/skills/so-arbeiten/SKILL.md` einhalten: große Dateien nur mit `grep` und Ausschnitt lesen, mehrere Änderungen sammeln, dann einmal bauen und einmal alles testen.
+- **Immer mit dem aktuellsten Stand arbeiten (Nutzer 26.12.).** Vor jeder Zeichnung, jedem Film und jedem Einbau prüfen, welche Fassung der Nutzer zuletzt bestätigt hat (Modelle, Bilder, Texte), und genau die verwenden. Nie eine ältere oder vereinfachte Fassung, ohne es zu sagen.
