@@ -3,7 +3,7 @@ const menuZu = () => G && G.demo && !$('menu').hidden;   // das Menü deckt alle
 function frame(t){
   const dt = Math.min(.1, (t-last)/1000); last = t;
   try {
-    const t0 = performance.now();
+    const t0 = performance.now(); if (chipNeu) chipMess();
     if (duelOn()) duelTick();
     else if (G && !G.over && !modal && !geistEl && speed > 0 && !menuZu()){
       acc += dt*speed*TEMPO; let n = 0;

@@ -9,11 +9,11 @@ function levelUp(c){
 }
 function rpgHud(){
   const g = G, c = g.colonies[0];
-  $('sLv').textContent = 'Stufe '+c.lv;
+  txt('sLv','Stufe '+c.lv);
   $('sXp').firstElementChild.style.width = (c.lv >= LV_MAX ? 100 : Math.min(100, c.xp/xpNeed(c.lv)*100))+'%';
   $('sLvBtn').title = c.lv >= LV_MAX ? 'Höchststufe erreicht' : Math.floor(c.xp)+' / '+xpNeed(c.lv)+' Erfahrung bis Stufe '+(c.lv+1);
-  $('sTp').hidden = !c.tp || g.demo; $('sTp').textContent = c.tp;
-  $('talHint').textContent = c.tp ? c.tp+' Punkt'+(c.tp > 1 ? 'e' : '')+' frei' : 'Stufe '+c.lv;
+  $('sTp').hidden = !c.tp || g.demo; txt('sTp',c.tp);
+  txt('talHint',c.tp ? c.tp+' Punkt'+(c.tp > 1 ? 'e' : '')+' frei' : 'Stufe '+c.lv);
   $('btnTal').classList.toggle('has', c.tp > 0 && !g.demo);
   $('btnTal').disabled = g.demo;
   renderAbil();

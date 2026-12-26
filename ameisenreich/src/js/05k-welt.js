@@ -88,4 +88,6 @@ function kwSp(art,c,n = 0){   // kleines Bild 96 x 96, Mitte 48, Halbmesser 30: 
   return KSP[k] = q; }
 const kwLeg = (x,art,c,n,a,b,r,t = 0) => { const i = kwSp(art,c,n), w = r*3.2; if (!t) return x.drawImage(i,a-w/2,b-w/2,w,w); x.save(); x.translate(a,b); x.rotate(t); x.drawImage(i,-w/2,-w/2,w,w); x.restore(); };
 // Dunkler Rand um ein fertiges Tier, wie bei der Königin
-function randUm(c,s){ const [e,z] = mkCv(c.width,c.height); z.drawImage(c,0,0); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#170a08'; z.fillRect(0,0,e.width,e.height); const [f,u] = mkCv(c.width,c.height); for (let i=0;i<10;i++) u.drawImage(e,Math.cos(i*.6283)*s,Math.sin(i*.6283)*s); u.drawImage(c,0,0); return f; }
+// Zwei Hilfsflächen werden immer wieder benutzt, statt für jedes Bild neue anzulegen
+const HILF = {}; function hilfCv(k,w,h){ w = Math.max(1,Math.round(w)); h = Math.max(1,Math.round(h)); let q = HILF[k]; if (!q){ q = HILF[k] = mkCv(w,h); return q; } const c = q[0]; if (c.width !== w) c.width = w; else q[1].reset ? q[1].reset() : c.width = w; if (c.height !== h) c.height = h; return q; }
+function randUm(c,s){ const [e,z] = hilfCv('rand',c.width,c.height); z.drawImage(c,0,0); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#170a08'; z.fillRect(0,0,e.width,e.height); const [f,u] = mkCv(c.width,c.height); for (let i=0;i<10;i++) u.drawImage(e,Math.cos(i*.6283)*s,Math.sin(i*.6283)*s); u.drawImage(c,0,0); return f; }

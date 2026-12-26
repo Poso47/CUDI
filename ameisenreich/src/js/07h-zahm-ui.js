@@ -5,7 +5,7 @@ let zZu = null;   // weggetipptes Tier
 const zSchritte = ph => `<span class="zs" role="img" data-n aria-label="${['Schwächen','Füttern','Zum Nest führen'][ph-1]}, Schritt ${ph} von 3">${['duell','herz','duft'].map((k,i) => `<i class="${i+1 < ph ? 'zsf' : i+1 === ph ? 'zsa' : ''}">${sym(k)}</i>`).join('<u></u>')}</span>`;
 const zUhr = (t,wort) => `<span class="${t < 11 ? 'eil' : ''}" role="img" data-n aria-label="${wort} ${t} Sekunden">${sym('uhr')}${t}</span>`, ZLIEB = {}, zLieb = k => ZLIEB[k] || (ZLIEB[k] = futterBild(k,0,0).toDataURL());
 function zahmHud(){   // dieselben Bausteine wie das Feld im Nest: links das Tier, in der Mitte der Stand als Symbole, rechts der eine Knopf, der jetzt dran ist
-  const an = zAn(), el = $('zpan'); $('sDuftW').hidden = !an; if (an) $('sDuft').textContent = zz().duft;
+  const an = zAn(), el = $('zpan'); $('sDuftW').hidden = !an; if (an) txt('sDuft',zz().duft);
   const w = an ? zWild() : null, da = w && w.z.seen && w.z.ph < 4 && view === 'surface' && !modal && !G.over && zZu !== w; el.hidden = !da; if (!da) return;
   const z = w.z, sp = z.sp, c = G.colonies[0], m = zMag(sp), h = Math.max(0,w.hp/w.maxHp), hi = zHi(z); let t = '', b = '';
   if (z.ph === 1){ const gn = h <= hi, r = Math.max(0,Math.ceil((ZT.kampf[z.r]-z.kt)/TEMPO));

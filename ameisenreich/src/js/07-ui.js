@@ -5,19 +5,17 @@ function updateHud(force){
   const c = g.colonies[0], S = season();
   const n = {worker:0,soldier:0,scout:0,nurse:0,digger:0,honey:0}; for (const a of c.ants) n[a.type]++;
   const cap = storeCap(c);
-  $('sFood').textContent = Math.floor(c.food)+' / '+cap;
+  const rev = revOn(); if (!rev) txt('sFood',Math.floor(c.food)+' / '+cap);   // im Revier schreibt revHud diese Zahlen
   renderBuildBar();
-  if (c.mat) $('sMat').textContent = c.rev ? Math.floor(c.mat.chit) : Math.floor(c.mat.soil)+' · '+Math.floor(c.mat.chit);
+  if (c.mat) txt('sMat',c.rev ? Math.floor(c.mat.chit) : Math.floor(c.mat.soil)+' · '+Math.floor(c.mat.chit));
   tutCheck();
-  $('sFood').classList.toggle('full', c.food >= cap-1);
-  $('sPop').textContent = c.ants.length+' / '+capOf(c);
-  $('sCaste').textContent = n.worker+' · '+n.soldier+' · '+n.scout;
-  const ex = c.n.nurse+c.n.digger+c.n.honey; if (ex) $('sCaste').textContent += ' +'+ex;
+  if (!rev){ $('sFood').classList.toggle('full', c.food >= cap-1); txt('sPop',c.ants.length+' / '+capOf(c)); }
+  const ex = c.n.nurse+c.n.digger+c.n.honey; txt('sCaste',n.worker+' · '+n.soldier+' · '+n.scout+(ex ? ' +'+ex : ''));
   $('sCaste').title = 'Ammen '+c.n.nurse+' · Gräberinnen '+c.n.digger+' · Honigtöpfe '+c.n.honey;
   const q = $('sQueen'); q.firstElementChild.style.width = Math.max(0,c.hp/c.maxHp*100)+'%'; q.classList.toggle('low', c.hp/c.maxHp < .35);
-  $('sTime').textContent = fmtT(g.t);
-  $('sYear').textContent = g.seasons ? 'Jahr '+(Math.floor(g.t/(SEASON_LEN*4))+1) : 'Wetter';
-  $('sSeason').textContent = g.seasons ? S.n+(g.rain.on ? ' · Regen' : '') : (g.rain.on ? 'Regen' : 'Trocken');
+  txt('sTime',fmtT(g.t));
+  txt('sYear',g.seasons ? 'Jahr '+(Math.floor(g.t/(SEASON_LEN*4))+1) : 'Wetter');
+  txt('sSeason',g.seasons ? S.n+(g.rain.on ? ' · Regen' : '') : (g.rain.on ? 'Regen' : 'Trocken'));
   $('sSeason').style.color = S.winter ? '#cfe0f2' : g.rain.on ? 'var(--rain)' : '';
   $('sSeasonBar').hidden = !g.seasons;
   $('sSeasonBar').firstElementChild.style.width = ((g.t % SEASON_LEN)/SEASON_LEN*100)+'%';
@@ -26,15 +24,15 @@ function updateHud(force){
     const lock = TYPES[t].lv && c.lv < TYPES[t].lv;
     b.disabled = g.demo || c.food < cost || !c.alive || lock;
     b.classList.toggle('locked', !!lock);
-    b.querySelector('small').textContent = lock ? 'ab Stufe '+TYPES[t].lv : cost+' Futter';
+    txt(b.querySelector('small'),lock ? 'ab Stufe '+TYPES[t].lv : cost+' Futter');
     b.title = TYPES[t].d || '';
     const k = c.queue.filter(x => x === t).length;
-    b.querySelector('.q').textContent = k ? k : '';
+    txt(b.querySelector('.q'),k ? k : '');
   });
   const affordable = UPS.filter(u => c.up[u.k] < 3 && upCost(u,c.up[u.k]) <= c.food).length;
-  $('resHint').textContent = affordable ? affordable+' bezahlbar' : 'Anpassungen';
+  txt('resHint',affordable ? affordable+' bezahlbar' : 'Anpassungen');
   if (!g.demo){
-    $('goalsTitle').textContent = g.cfg.title || 'Ziele';
+    txt('goalsTitle',g.cfg.title || 'Ziele');
     const html = goalInfo().map((s,i) => `<li class="${s.done?'done':''}" title="${s.label}"><span class="gz">${sym(s.done ? 'ok' : ZSYM[g.goals[i].k] || 'ziel')}</span><span class="gl">${s.label}</span><span class="gn">${s.time ? fmtT(s.cur)+' / '+fmtT(s.tgt) : Math.floor(s.cur)+' / '+s.tgt}</span></li>`).join('');
     if ($('goalsList').innerHTML !== html) $('goalsList').innerHTML = html;
   }
@@ -131,7 +129,7 @@ function toast(msg,kind,ms=4200){
   while (box.children.length > 4) toastWeg(box.firstChild); el.seit = performance.now();
   el.uhr = setTimeout(() => toastWeg(el), ms);
 }
-function meldOrt(rev){ const o = $(rev ? 'meldO' : 'toastO'), b = $('toasts'); if (b.parentNode !== o) o.appendChild(b); if (rev) $('app').classList.toggle('knapp', o.offsetWidth < 190); }   // im Spiel stehen Meldungen in der Holzleiste oben, nie im Bild
+function meldOrt(rev){ const o = $(rev ? 'meldO' : 'toastO'), b = $('toasts'); if (b.parentNode !== o) o.appendChild(b); if (rev && !meldOrt.ro){ const f = () => { if (o.offsetWidth) $('app').classList.toggle('knapp',o.offsetWidth < 190); }; if (window.ResizeObserver) (meldOrt.ro = new ResizeObserver(f)).observe(o); else f(); } }   // im Spiel stehen Meldungen in der Holzleiste oben, nie im Bild
 function toastWeg(el){ clearTimeout(el.uhr); el.remove(); }
 const toastsWeg = () => { for (const o of [...$('toasts').children]) toastWeg(o); };
 const HINTS = {
@@ -286,6 +284,9 @@ function bindSeg(id,key){
 bindSeg('optDiff','diff'); bindSeg('optSize','size'); bindSeg('optSeasons','seasons');
 function applyGfx(){ TOON = {}; for (const k in SPR) delete SPR[k]; SPIDER = null; BEETLE = null; underKey = null; resize(); if (G){ for (const c of G.colonies) c.spr = null; G.bgKey = -1; } }
 const GOAL_TXT = {level:g => 'Volk-Stufe '+g.v+' erreichen', gather:g => g.v+' Futter sammeln', chambers:g => g.v+' Kammern im Bau haben', pop:g => g.v+' Ameisen im Volk', spider:() => 'Eine Wolfsspinne erlegen', conquer:g => (g.v ? g.v+' Insektennester' : 'Alle Insektennester')+' zerstören', survive:() => 'Ein ganzes Jahr überstehen', bugs:g => g.v+' Käfer oder Ameisenlöwen erlegen', kills:g => g.v+' Insekten besiegen', stock:g => g.v+' Futter auf Vorrat haben', research:g => g.v+' Forschungsstufen erreichen'};
+// Bilder einer Seite erst malen, wenn sie offen ist, und dann eines je Bildschirmbild: So hält weder der Start noch das Blättern an
+function bilderNach(){ const e = document.querySelector('#menu .pg:not([hidden]) [data-male]'); if (!e || $('menu').hidden) return void (bilderNach.an = 0); const [a,k] = e.dataset.male.split('.'); e.removeAttribute('data-male'); try { if (a === 'bio') e.style.backgroundImage = `url(${biomBild(k)})`; else e.src = antPic(k,1); } catch(x){ dbgError(x,'fenster'); } requestAnimationFrame(bilderNach); }
+const bilderAn = () => { if (!bilderNach.an){ bilderNach.an = 1; requestAnimationFrame(bilderNach); } };
 function syncMenu(){
   renderAch();
   for (const [id,key] of [['optDiff','diff'],['optSize','size'],['optSeasons','seasons']])
@@ -296,13 +297,14 @@ function syncMenu(){
   if (!BIOMES[settings.biome]) settings.biome = 'forest';
   const SHAPE = {std:'', big:'Großkopf', slim:'Langbein'};
   $('speciesList').innerHTML = SP_KEYS.map(k => { const s = SPECIES[k];
-    return `<button class="sp" data-sp="${k}" aria-pressed="${settings.species === k}"><b><img class="spb" src="${antPic(k,1)}" alt="">${s.n}</b><i>${s.latin}</i><span class="tag2">Heimat: ${BIOMES[s.home].n}${SHAPE[s.shape] ? ' · '+SHAPE[s.shape] : ''}</span></button>`; }).join('');
+    return `<button class="sp" data-sp="${k}" aria-pressed="${settings.species === k}"><b><img class="spb" ${ANTPIC[k+1] ? `src="${ANTPIC[k+1]}"` : `data-male="art.${k}"`} alt="">${s.n}</b><i>${s.latin}</i><span class="tag2">Heimat: ${BIOMES[s.home].n}${SHAPE[s.shape] ? ' · '+SHAPE[s.shape] : ''}</span></button>`; }).join('');
   { const s = SPECIES[settings.species]; $('spDesc').textContent = s.n+': '+s.d+' Heimat '+BIOMES[s.home].n+' (+10 % Tempo dort).'; }
   $('queenList').innerHTML = Q_KEYS.map(k => { const q = QUEENS[k];
     return `<button class="sp" data-q="${k}" aria-pressed="${settings.queen === k}"><b><span class="sw" style="background:${q.c};color:${q.c}"></span>${q.n}</b></button>`; }).join('');
   $('qDesc').textContent = QUEENS[settings.queen].n+': '+QUEENS[settings.queen].d;
-  $('biomeList').innerHTML = BIOME_KEYS.map(k => { const b = BIOMES[k], src = biomBild(k);
-    return `<button class="bio" data-bio="${k}" aria-pressed="${settings.biome === k}" title="${b.d}" style="background-image:url(${src})"><span>${b.n}</span></button>`; }).join('');
+  $('biomeList').innerHTML = BIOME_KEYS.map(k => { const b = BIOMES[k];
+    return `<button class="bio" data-bio="${k}" aria-pressed="${settings.biome === k}" title="${b.d}" ${BIO_P[k] ? `style="background-image:url(${BIO_P[k]})"` : `data-male="bio.${k}"`}><span>${b.n}</span></button>`; }).join('');
+  bilderAn();
   const best = store.get('ameisenreich.best2.'+settings.diff+'.'+settings.size);
   $('best').textContent = best ? 'Schnellster Sieg mit diesen Regeln: '+fmtT(best) : '';
   const sv = store.get(SAVE_KEY);

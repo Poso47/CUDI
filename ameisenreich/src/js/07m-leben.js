@@ -22,7 +22,7 @@ function lebSuch(t){   // was ist gerade zu sehen? Nur nach Änderungen und beim
       const a = e.offsetWidth, b = e.offsetHeight, f = Math.max(1,Math.max(r.width,r.height)/Math.max(a,b,1)), q = !!e.dataset.ql, k = lebKey(e); e.lw = Math.round(Math.max(24,Math.min(q ? 760 : 420,(q ? Math.min(a,b*1.442) : Math.min(a,b))*f*dp))); e.lt = t; if (k !== e.lk){ e.ln = k; LEB.offen = true; } if (q) LEB.nq++; L.push(e); } }
   if (t-LEB.aT > 2000){ LEB.aT = t; for (const e of LEB.A) if (!e.isConnected || !e.offsetParent && t-(e.lt || 0) > 4000){ LEB.A.delete(e); e.width = e.height = 1; e.lk = ''; e.lp = 0; } } }   // Speicher der verlassenen Seiten sofort freigeben
 function lebTick(t){
-  const dt = t-LEB.ft; LEB.ft = t; if (!LEB.arm && dt > 0 && dt < 250 && !TW.jobs.length && !document.hidden){ LEB.fi += (dt-LEB.fi)*.012; if (LEB.fi > 27) LEB.arm = true; }   // dauerhaft unter 37 Bildern je Sekunde: ab jetzt sparsam
+  const dt = t-LEB.ft; LEB.ft = t; if (!LEB.arm && dt > 0 && dt < 250 && !TW.jobs.length && !document.hidden){ LEB.fi += (dt-LEB.fi)*.012; if (LEB.fi > 22) LEB.arm = true; }   // dauerhaft unter 45 Bildern je Sekunde: ab jetzt sparsam
   if (LEB.neu || t-LEB.vT > 240) lebSuch(t); lebVor(); const L = LEB.L, lob = lobDa(); if (!L.length && !lob || !LEB.offen && t-LEB.t < LEB.takt) return;
   LEB.t = t; const t0 = performance.now(), tt = t/1000, still = sanft(), N = L.length; let offen = false, mb = 0; const da = {}; LEB.i = LEB.i < N ? LEB.i : 0;
   for (let j=0;j<N;j++){ const e = L[(LEB.i+j)%N], neu = e.lk !== e.ln && !!e.ln; if (j && performance.now()-t0 > 13){ LEB.i = (LEB.i+j)%N; offen = offen || L.some(o => o.ln && o.lk !== o.ln); break; }

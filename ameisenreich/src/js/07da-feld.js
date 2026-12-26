@@ -55,7 +55,7 @@ const feldName = () => ({queen:'Königin', duft:'Schwerpunkt', lager:'Futterlage
 let fbWer = '', fbT = 0, fbAb = -9, rcam = null;   // rcam: beim Schließen zurück an die alte Stelle, außer man hat selbst geschoben
 function revPan(c){ const el = $('rpan'); if (view !== 'under' || rtool.k !== 'none' || G.over) rpan = null; if (!rpan && rcam){ if (Math.abs(ncam.y-rcam.n) < .01) ncam.y = rcam.v; rcam = null; }
   const an = !!rpan && !modal; $('app').classList.toggle('feld',an); el.hidden = !an; if (!an){ fbWer = ''; $('rlang').hidden = true; return; } if (rhalt) return;
-  const k = rpan.k, wer = k+(rpan.sp || ''), neu = wer !== fbWer, auf = !fbWer; fbWer = wer; if (neu){ $('rlang').hidden = true; fbAb = performance.now()/1000; } $('rname').textContent = feldName();
+  const k = rpan.k, wer = k+(rpan.sp || ''), neu = wer !== fbWer, auf = !fbWer; fbWer = wer; if (neu){ $('rlang').hidden = true; fbAb = performance.now()/1000; } txt('rname',feldName());
   feldBreite(c); setze($('rpanB'),`<div class="ml" data-id="ml">${feldKopf(c)}</div><div class="ak" data-id="${wer}${k === 'rv' && !(isW(rpan.sp) || rvReady(c,rpan.sp)) ? '-bau' : ''}">${k === 'rv' ? tunArt(c,rpan.sp) : k === 'duft' ? tunDuft(c) : k === 'queen' ? tunKoen(c) : tunZone(c,k)}</div>`);
   if (neu){ plopp($('rpanB').querySelector('.ak')); if (auf) feldHinweis(); }
   if (neu){ const M = $('rpanB').querySelector('.ml'), w = M.querySelector('.wahl'); if (w){ const a = w.offsetLeft-40, b = w.offsetLeft+w.offsetWidth+44; if (a < M.scrollLeft) M.scrollLeft = a; else if (b > M.scrollLeft+M.clientWidth) M.scrollLeft = b-M.clientWidth; } feldBilder(performance.now(),true); }

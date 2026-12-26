@@ -2,7 +2,11 @@
 let VW = 800, VH = 600, DPR = Math.min(2, window.devicePixelRatio||1), QUAL = 1;
 // Schärfe: höchstens 2-fach, höchstens rund 3,2 Millionen Bildpunkte (große Tablets), und weniger, wenn das Gerät nicht mitkommt
 const dprNow = () => Math.max(1, Math.min(2, window.devicePixelRatio||1, Math.sqrt(3.2e6/(VW*VH)))*QUAL);
-let langsam = 0; function autoQual(){ if (document.hidden || !G || G.demo) return; langsam = DBG.fps < 34 ? langsam+1 : Math.max(0,langsam-1); if (langsam >= 5 && QUAL > .55 && DPR > 1){ QUAL *= .8; langsam = 0; resize(); } }
+// Bleibt es vorher und nachher genau bei 30 Bildern, begrenzt der Stromsparmodus. Dann hilft weniger Schärfe nicht, und die alte kommt zurück
+let langsam = 0, qualV = null; const fest30 = f => f > 29 && f < 31;
+function autoQual(){ if (document.hidden || !G || G.demo) return;
+  if (qualV){ if (qualV.zu) return; if (++qualV.n < 3) return; if (fest30(qualV.fps) && fest30(DBG.fps)){ QUAL = qualV.q; qualV = {zu:1}; resize(); return; } qualV = null; }
+  langsam = DBG.fps < 34 ? langsam+1 : Math.max(0,langsam-1); if (langsam >= 5 && QUAL > .55 && DPR > 1){ qualV = {q:QUAL,fps:DBG.fps,n:0}; QUAL = QUAL*(DBG.fps < 20 && QUAL > .7 ? .64 : .8); langsam = 0; resize(); } }
 setInterval(autoQual, 1000);
 // Querformat: Steht das Handy hochkant, wird das ganze Spiel gedreht (auch bei gesperrter Bildschirmdrehung)
 const ROT_Q = matchMedia('(orientation:portrait) and (pointer:coarse) and (max-width:700px)');
@@ -46,16 +50,19 @@ function updatePher(){
   }
   g.pherCtx.putImageData(g.pherImg,0,0);
 }
+// Weiche Schichten sind winzig klein. Die teure Glättung läuft darum nur auf einem Zwischenbild (n-fach), auf den Schirm reicht danach die einfache
+function weichBild(q,n,alt){ const w = q.width*n, h = q.height*n; if (!alt || alt.width !== w || alt.height !== h) alt = mkCv(w,h)[0]; const x = alt.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.globalCompositeOperation = 'copy'; x.drawImage(q,0,0,w,h); return alt; }
+function weichAuf(b,x,y,w,h){ const q = ctx.imageSmoothingQuality; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'low'; ctx.drawImage(b,x,y,w,h); ctx.imageSmoothingQuality = q || 'high'; }
 function updateFog(){
   const g = G, d = g.fogImg.data;
   for (let i=0, j=0; i<g.fog.length; i++, j+=4){ d[j]=12; d[j+1]=9; d[j+2]=7; d[j+3]=g.fog[i] ? 0 : 245; }
-  g.fogCtx.putImageData(g.fogImg,0,0);
+  g.fogCtx.putImageData(g.fogImg,0,0); g.fogW = weichBild(g.fogCv,8,g.fogW);
   g.fogDirty = false;
 }
 
 // Duftspuren als leuchtende Punktketten (nur sichtbarer Ausschnitt)
 const TRAIL_B = [[1.1,.22],[1.5,.34],[1.9,.48],[2.3,.62]];
-let TRC = null, TRD = null;
+let TRC = null, TRD = null, TRW = null;
 function drawTrails(x0,y0,x1,y1){ // weiche, dezente Duftbahn (Gitter → Bild, geglättet hochskaliert)
   const g = G, c = g.colonies[0], F = c.foodP, Hm = c.homeP, W = g.GW;
   const gx0 = Math.max(0,(x0/CELL|0)-1), gy0 = Math.max(0,(y0/CELL|0)-1), gx1 = Math.min(W-1,(x1/CELL|0)+1), gy1 = Math.min(g.GH-1,(y1/CELL|0)+1);
@@ -73,7 +80,7 @@ function drawTrails(x0,y0,x1,y1){ // weiche, dezente Duftbahn (Gitter → Bild, 
   for (const [st,n,m] of [[4,w,h],[w*4,h,w]]) for (let k=0;k<m;k++){ let o = st === 4 ? k*w*4+3 : k*4+3, v = 0, a = d[o]; for (let i=0;i<n;i++,o+=st){ const c = d[o], e = i < n-1 ? d[o+st] : c; if (!c && (v || e)){ const q = v ? o-st : o+st; d[o-3] = d[q-3]; d[o-2] = d[q-2]; d[o-1] = d[q-1]; } d[o] = (v+c*2+e)/4; v = c; } }   // Ränder weich
   TRC.getContext('2d').putImageData(TRD,0,0);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(TRC, gx0*CELL, gy0*CELL, w*CELL, h*CELL);
+  TRW = weichBild(TRC,4,TRW); weichAuf(TRW, gx0*CELL, gy0*CELL, w*CELL, h*CELL);
   // Lichtpunkte treiben über der Futterspur
   const S = duftLicht(), t = performance.now()/1000; let n = 0; ctx.globalCompositeOperation = 'lighter';
   for (let y=0;y<h && n<70;y++) for (let x=0;x<w;x++){ const u = gx0+x, v = gy0+y, z = hash2(u,v,71); if (z > .11) continue; const f = F[v*W+u]; if (f < .08 || f < Hm[v*W+u]*.4) continue; const p = .5+.5*Math.sin(t*1.7+z*900), r = (4+z*46)*(.7+.5*p); ctx.globalAlpha = Math.min(1,Math.sqrt(f)*1.2)*(.25+.65*p); ctx.drawImage(S[z*999%3|0],(u+.5)*CELL+Math.sin(t*.8+z*300)*4-r,(v+.5)*CELL-3-p*5-r,r*2,r*2); if (++n > 70) break; }
@@ -305,6 +312,8 @@ function drawBiomeAir(B, z){
   if (B.pools){ for (let i=0;i<5;i++){ const x = ((i*311 + tt*8) % (VW+400)) - 200, y = (i*173) % VH, r = 220+i*30;
       const gr = ctx.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,'rgba(170,210,190,.07)'); gr.addColorStop(1,'rgba(170,210,190,0)'); ctx.fillStyle = gr; ctx.fillRect(x-r,y-r,r*2,r*2); } }
 }
+let LFLECK = null; function lichtFleck(){ if (LFLECK) return LFLECK; const [c,x] = mkCv(160,160), g = x.createRadialGradient(80,80,0,80,80,80); g.addColorStop(0,'#000'); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0,0,160,160); return LFLECK = c; }   // einmal gemalt statt vierzehnmal je Bild
+const LGLOW = {}; function leuchtBild(a,b){ const k = a+b; if (LGLOW[k]) return LGLOW[k]; const [c,x] = mkCv(160,160), g = x.createRadialGradient(80,80,0,80,80,80); g.addColorStop(0,a); g.addColorStop(1,b); x.fillStyle = g; x.fillRect(0,0,160,160); return LGLOW[k] = c; }   // Lichtschein je Farbe, Stärke über globalAlpha
 function drawLighting(night){
   const g = G, z = cam.z, S = g.S || NEUTRAL, B = BIOMES[g.biome] || BIOMES.forest;
   // Abend- und Morgenrot
@@ -323,8 +332,7 @@ function drawLighting(night){
   const hole = (wx,wy,r,a) => {
     const sx = (wx-cam.x)*z/3, sy = (wy-cam.y)*z/3, rr = r*z/3;
     if (sx < -rr || sy < -rr || sx > lw+rr || sy > lh+rr) return;
-    const gr = L.createRadialGradient(sx,sy,0,sx,sy,rr); gr.addColorStop(0,`rgba(0,0,0,${a})`); gr.addColorStop(1,'rgba(0,0,0,0)');
-    L.fillStyle = gr; L.beginPath(); L.arc(sx,sy,rr,0,6.283); L.fill();
+    L.globalAlpha = a; L.drawImage(lichtFleck(),sx-rr,sy-rr,rr*2,rr*2); L.globalAlpha = 1;
   };
   for (const c of g.colonies) if (c.alive) hole(c.x,c.y,150,.9);
   const tt = performance.now()/1000;
@@ -340,26 +348,24 @@ function drawLighting(night){
     const wx = cam.x + ((i*271.3 + Math.sin(tt*.3+i)*60) % (VW/z)), wy = cam.y + ((i*157.9 + Math.cos(tt*.27+i*1.7)*50) % (VH/z));
     const on = .5+.5*Math.sin(tt*2.3+i*4.1); if (on > .3) hole(wx,wy,28,on*.8);
   }
-  ctx.imageSmoothingEnabled = true; ctx.drawImage(lightCv,0,0,VW,VH);
+  weichAuf(lightCv,0,0,VW,VH);
   // warmes Licht an den Nesteingängen, Glühwürmchen
   ctx.globalCompositeOperation = 'lighter';
   for (const c of g.colonies){
     if (!c.alive) continue;
     const sx = (c.x-cam.x)*z, sy = (c.y-cam.y)*z, r = 60*z;
-    const gr = ctx.createRadialGradient(sx,sy,0,sx,sy,r); gr.addColorStop(0,`rgba(255,170,70,${.35*night})`); gr.addColorStop(1,'rgba(255,140,40,0)');
-    ctx.fillStyle = gr; ctx.fillRect(sx-r,sy-r,r*2,r*2);
+    ctx.globalAlpha = Math.min(1,.35*night); ctx.drawImage(leuchtBild('rgb(255,170,70)','rgba(255,140,40,0)'),sx-r,sy-r,r*2,r*2);
   }
   for (const o of gl){ // farbiges Leuchten von Pilzen, Kristallen und Lava
     const sx = (o.x-cam.x)*z, sy = (o.y-cam.y)*z, r = o.r*z*.75*(1+.1*Math.sin(tt*2.2+o.y));
-    const gr = ctx.createRadialGradient(sx,sy,0,sx,sy,r); gr.addColorStop(0, o.c+hex2a(.2*glowK)); gr.addColorStop(1, o.c+'00');
-    ctx.fillStyle = gr; ctx.fillRect(sx-r,sy-r,r*2,r*2);
+    ctx.globalAlpha = Math.max(0,Math.min(1,.2*glowK)); ctx.drawImage(leuchtBild(o.c,o.c+'00'),sx-r,sy-r,r*2,r*2);
   }
   if (B.dapple) for (let i=0;i<14;i++){
     const wx = cam.x + ((i*331.7 + Math.sin(tt*.12+i)*40) % (VW/z)), wy = cam.y + ((i*211.3 + Math.cos(tt*.1+i*1.3)*30) % (VH/z));
     const sx = (wx-cam.x)*z, sy = (wy-cam.y)*z, r = (70+30*Math.sin(i*2.1))*z*.8;
-    const gr = ctx.createRadialGradient(sx,sy,0,sx,sy,r); gr.addColorStop(0,'rgba(255,240,170,.16)'); gr.addColorStop(1,'rgba(255,240,170,0)');
-    ctx.fillStyle = gr; ctx.fillRect(sx-r,sy-r,r*2,r*2);
+    ctx.globalAlpha = .16; ctx.drawImage(leuchtBild('rgb(255,240,170)','rgba(255,240,170,0)'),sx-r,sy-r,r*2,r*2);
   }
+  ctx.globalAlpha = 1;
   if (flies) for (let i=0;i<18;i++){
     const wx = cam.x + ((i*271.3 + Math.sin(tt*.3+i)*60) % (VW/z)), wy = cam.y + ((i*157.9 + Math.cos(tt*.27+i*1.7)*50) % (VH/z));
     const on = .5+.5*Math.sin(tt*2.3+i*4.1); if (on < .3) continue;
@@ -461,17 +467,17 @@ function render(){
   if (g.ev && g.ev.k === 'shoe') drawShoe(g.ev, 1);
   if (fogOn){
     if (g.fogDirty) updateFog();
-    ctx.drawImage(g.fogCv,0,0,g.FW*FC,g.FH*FC);
+    weichAuf(g.fogW || g.fogCv,0,0,g.FW*FC,g.FH*FC);
   }
   // Bildschirm: Licht, Wetter, Vignette
   ctx.setTransform(DPR,0,0,DPR,0,0);
   drawLighting(nightAmount());
   drawWeather(S, tt); gHimmel();
   if (!vignette){
-    vignette = ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.45,VW/2,VH/2,Math.hypot(VW,VH)*.6);
-    vignette.addColorStop(0,'rgba(0,0,0,0)'); vignette.addColorStop(1,'rgba(0,0,0,.38)');
+    const W = cv.width, H = cv.height, [c,x] = mkCv(W,H), v = x.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.hypot(W,H)*.6);   // genau so groß wie die Zeichenfläche: 1:1 aufgelegt ist es am schnellsten
+    v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.38)'); x.fillStyle = v; x.fillRect(0,0,W,H); vignette = c;   // einmal gemalt, danach nur noch aufgelegt
   }
-  ctx.fillStyle = vignette; ctx.fillRect(0,0,VW,VH);
+  ctx.drawImage(vignette,0,0,VW,VH);
 }
 
 function drawWeather(S, tt){

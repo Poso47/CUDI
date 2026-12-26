@@ -70,7 +70,7 @@ function pcBeute(me,z,o,A,D){   // unser Raubzug o trifft auf seine Verteidigung
 // ---------- Anzeige ----------
 const splZahl = l => [0,1,2].map(k => l.filter(i => i%3 === k).length);
 function raubHud(){
-  const el = $('raubH'), an = raubAn() && !!G.spl; el.hidden = !an; $('app').classList.toggle('raub',an); $('btnDuel').querySelector('b').textContent = an ? 'Rauben' : 'Angreifen'; if (!an) return; const z = l => splZahl(l).map((n,i) => n ? `<i>${splB(i)}${n > 1 ? '<u>2</u>' : ''}</i>` : '<i class="leer"></i>').join(''), r = Math.max(0,RAUB.dauer-G.t);
+  const el = $('raubH'), an = raubAn() && !!G.spl; el.hidden = !an; $('app').classList.toggle('raub',an); txt($('btnDuel').querySelector('b'),an ? 'Rauben' : 'Angreifen'); if (!an) return; const z = l => splZahl(l).map((n,i) => n ? `<i>${splB(i)}${n > 1 ? '<u>2</u>' : ''}</i>` : '<i class="leer"></i>').join(''), r = Math.max(0,RAUB.dauer-G.t);
   const h = `<span class="rk"><b>Du</b>${z(splHab())}</span><span class="ru ${r < 40 ? 'eng' : ''}">${fmtT(r)}</span><span class="rk">${z(DU.peer ? DU.peer.spl : [])}<b>${esc(DU.peer ? DU.peer.name : 'Gegner')}</b></span>`; if (el.innerHTML !== h && el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; }
 }
 const raubInfo = () => { const u = G.spl.find(s => s.u), an = G.splAn.filter(h => !h.da && h.s >= 0), w = DU.inc.find(w => !w.in); return (u ? '<span class="a">Räuberin mit Splitter! Halte sie auf.</span>' : '')+an.map(h => `<span class="g">${SPL[h.s%3][0]} unterwegs: ${Math.max(0,Math.ceil((h.at-G.t)/TEMPO))} s</span>`).join('')+(DU.lost ? '<span class="a">Verbindung unterbrochen</span>' : '')+(w ? `<span class="a">Räuber in ${Math.max(0,Math.ceil((w.at-G.t)/TEMPO))} s</span>` : ''); };
