@@ -385,7 +385,7 @@ Auftrag: Der Nutzer springt beim Testen gezielt an jede Stelle, ohne alles durch
 - [x] Film, Abschnitte vor dem Kampf: genauso detailliert in 3D wie der Kampf (Film 1 komplett gerechnet, 71 s, `assets/video/film1.mp4`, gezeigt 26.12., Ja offen)
 - [ ] Ameisen: alles mit ✔ fertig bauen und ins Spiel bringen
 - [x] Gegner-Nester: Familie, Größe, Trupp, Takt und Verhalten je Level und Volksstärke verschieden, immer schwerer (gebaut)
-- [ ] 20 Feinde mit eigenem Nest und eigener Angriffsart, Skizze ✔ (26.12.), wird gebaut
+- [x] 20 Feinde mit eigenem Nest und eigener Angriffsart, Skizze ✔ (26.12.), wird gebaut
 
 ## 26.12.: Alles lebt, Feinde wohnen draußen (Zweig `claude/ameisen-tun`)
 Auftrag: Jede Tätigkeit ist zu sehen, auch der Umzug der Königin. Angriffe kommen aus echten Nestern auf der Wiese und passen sich dem Spieler an.

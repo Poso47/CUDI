@@ -628,3 +628,4 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
   - Kronenjagd: Die Krone wird schwerer, je länger eine Seite sie hält; nach 50 s greifen die wilden Insekten die Trägerin an, statt ihr weiter zu helfen.
   - Schluss: Echter Abstand („Dir fehlten noch 12 Sekunden“), nur wenn es wirklich knapp war.
 - **Hochwasser und Belagerung, Skizzen gezeigt 26.12. ○:** `vorlagen/modi/hochwasser.jpg`, `vorlagen/modi/belagerung.jpg`, gezeichnet auf dem echten Nest des Spiels (`tools/entwurf-modi/tiefe.mjs`). Gebaut wird erst nach dem Ja.
+- **Hunger lässt kein Spiel stecken (26.12., Fehlerbehebung):** Ist das Lager fast leer, legt die Königin zuerst Sammlerinnen; bei weniger als fünf zieht sie eine aus eigener Kraft auf.
