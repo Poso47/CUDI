@@ -1,12 +1,51 @@
 {
- "erzeugt": "2026-12-26T01:35:41Z",
+ "erzeugt": "2026-12-26T03:39:12Z",
  "anzahl": 60,
- "bestaetigt": 12,
+ "bestaetigt": 11,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
+  {
+   "titel": "DR Congo floods kill at least 115 in Kinshasa",
+   "kurz": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
+   "link": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-26T03:09:00Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "DR Congo floods kill at least 115 in Kinshasa",
+     "link": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Ecuador floods and landslides kill at least 17",
+     "link": "https://www.dw.com/en/ecuador-floods-and-landslides-kill-at-least-17/a-80296630?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Xinhua",
+     "titel": "Three people are killed and several others are seriously injured when a helicopter crashes near Inoni Falaise, Democratic Republic of the…",
+     "link": "https://english.news.cn/20261224/d00086806a5445a99a83320bd7f7fba0/c.html",
+     "eigentuemer": "staatlich (China)",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
    "kurz": "The pontiff spoke of the darkness of ongoing conflicts, as well as that experienced by the lonely and the homeless.",
@@ -47,90 +86,12 @@
    ]
   },
   {
-   "titel": "Sale of Meta smart glasses banned in Netherlands",
-   "kurz": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
-   "link": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-24T16:40:54Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Sale of Meta smart glasses banned in Netherlands",
-     "link": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Meta ordered to stop selling smart glasses in the Netherlands",
-     "link": "https://www.dw.com/en/meta-ordered-to-stop-selling-smart-glasses-in-the-netherlands/a-80292881?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · CNN",
-     "titel": "The district court in Amsterdam , Netherlands , bans sales of Meta smart glasses in the country over privacy concerns and prohibits the…",
-     "link": "https://edition.cnn.com/2026/12/24/europe/dutch-court-meta-smart-glasses-intl",
-     "eigentuemer": "gehört Warner Bros. Discovery",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "At least 19 people killed in suicide bombing at Pakistan funeral",
-   "kurz": "Local media reports suggest the death toll from the explosion in the Khyber Pakhtunkhwa province may rise further.",
-   "link": "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-24T15:31:12Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "At least 19 people killed in suicide bombing at Pakistan funeral",
-     "link": "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "An unknown suicide bomber blows himself up at a funeral in Qambar Khel, Khyber Pakhtunkhwa , Pakistan , killing 27 people and injuring…",
-     "link": "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan",
-     "eigentuemer": "staatlich (Katar)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "At least 8 civilians are killed and 19 are injured, according to the United Nations , by a Pakistani airstrike in Afghanistan , which…",
-     "link": "https://www.reuters.com/world/asia-pacific/pakistani-airstrike-afghanistan-kills-12-taliban-government-says-2026-12-23/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
    "kurz": "Kyiv Mayor Vitaly Klitschko reported explosions in the city, urging residents to shelter.",
    "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T01:15:47Z",
+   "zeit": "2026-12-26T02:03:46Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -313,12 +274,12 @@
    ]
   },
   {
-   "titel": "DR Congo floods kill at least 115 in Kinshasa",
-   "kurz": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
-   "link": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+   "titel": "Sale of Meta smart glasses banned in Netherlands",
+   "kurz": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
+   "link": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-24T23:14:26Z",
+   "zeit": "2026-12-24T16:40:54Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -327,26 +288,26 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "DR Congo floods kill at least 115 in Kinshasa",
-     "link": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+     "titel": "Sale of Meta smart glasses banned in Netherlands",
+     "link": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Xinhua",
-     "titel": "Three people are killed and several others are seriously injured when a helicopter crashes near Inoni Falaise, Democratic Republic of the…",
-     "link": "https://english.news.cn/20261224/d00086806a5445a99a83320bd7f7fba0/c.html",
-     "eigentuemer": "staatlich (China)",
+     "quelle": "Wikipedia · CNN",
+     "titel": "The district court in Amsterdam , Netherlands , bans sales of Meta smart glasses in the country over privacy concerns and prohibits the…",
+     "link": "https://edition.cnn.com/2026/12/24/europe/dutch-court-meta-smart-glasses-intl",
+     "eigentuemer": "gehört Warner Bros. Discovery",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "The death toll from a landslide two days ago in San Gaban District , Puno , Peru , increases to 64 people.",
-   "kurz": "",
-   "link": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue",
+   "titel": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen , killing two people and…",
+   "kurz": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen , killing two people and injuring 10. (Al…",
+   "link": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port",
    "quelle": "Wikipedia · Al Jazeera",
    "sprache": "en",
    "zeit": "",
@@ -358,17 +319,17 @@
    "quellen": [
     {
      "quelle": "Wikipedia · Al Jazeera",
-     "titel": "The death toll from a landslide two days ago in San Gaban District , Puno , Peru , increases to 64 people.",
-     "link": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue",
+     "titel": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen , killing two people and…",
+     "link": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port",
      "eigentuemer": "staatlich (Katar)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · BBC News",
-     "titel": "At least 23 people are killed and several others are missing following a landslide in Puno Department , Peru . This comes five days after…",
-     "link": "https://www.bbc.com/news/articles/c8755641ylxeo",
-     "eigentuemer": "gehört BBC",
+     "quelle": "Wikipedia · Reuters",
+     "titel": "At least 17 people are killed and 30 are wounded by an attack in the Bani Al Harith district of Sanaa , in the Houthi-controlled territory…",
+     "link": "https://www.reuters.com/world/middle-east/attack-sanaa-kills-17-houthis-saudi-backed-yemeni-government-trade-blame-2026-12-22/",
+     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -441,6 +402,98 @@
      "eigentuemer": "staatlich (Frankreich)",
      "gruppe": 0,
      "zaehlt_nicht": "gleiche Nachrichtenagentur AFP"
+    }
+   ]
+  },
+  {
+   "titel": "Finnland meldet Luftraumverletzung durch Russland",
+   "kurz": "Erst vor zwei Tagen hat die finnische Luftwaffe offenbar einen russischen Marschflugkörper abgeschossen. Nun drang ein russisches Flugzeug in den Luftraum des…",
+   "link": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T03:51:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Finnland wirft Russland Luftraumverletzung vor",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1706878.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ukraine: Gleich nach der Waffenruhe fallen wieder Bomben",
+   "kurz": "Die kurze Waffenruhe in der Ukraine ist erst seit wenigen Stunden vorbei - und schon schlagen russische Raketen wieder in der Hauptstadt Kiew ein. Zuvor hatte…",
+   "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-106.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T03:50:56+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Ukraine: Gleich nach der Waffenruhe fallen wieder Bomben",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-106.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1706914.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T03:06:01+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1706914.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Cockroaches, memes and cricket: What got India talking in 2026",
+   "kurz": "Here are some of the memes, personalities and moments that defined the Indian internet this year.",
+   "link": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-26T02:46:24Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Cockroaches, memes and cricket: What got India talking in 2026",
+     "link": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
     }
    ]
   },
@@ -583,29 +636,6 @@
    ]
   },
   {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1706868.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-25T20:24:46+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1706868.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "EU: Sorgenvoller Blick auf viele Wahlen",
    "kurz": "In drei großen EU-Ländern wird 2027 gewählt - in Frankreich, Italien und Polen. In Brüssel stellt man sich darauf ein, dass EU-kritische Stimmen in den Wahlen…",
    "link": "https://www.tagesschau.de/ausland/europa/eu-wahlen-2027-100.html",
@@ -668,29 +698,6 @@
      "quelle": "Tagesschau",
      "titel": "Weihnachten: Papst Leo XIV. mahnt zu Menschlichkeit und Frieden",
      "link": "https://www.tagesschau.de/ausland/europa/vatikan-papst-weihnachtspredigt-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Finnland wirft Russland Luftraumverletzung vor",
-   "kurz": "Finnland wirft Russland Luftraumverletzung vor",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1706878.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-25T20:17:19+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Finnland wirft Russland Luftraumverletzung vor",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1706878.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1244,29 +1251,6 @@
      "titel": "\"Boxing Day\" - Premier League wieder mit vollem Programm",
      "link": "https://www.sportschau.de/fussball/premier-league/premier-league-2026-wieder-mit-vollem-weihnachtsprogramm,premier-league-boxing-day-100.html",
      "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Folgen von El Niño: Südamerika erwartet weitere Überschwemmungen",
-   "kurz": "Steigende Pegelstände, überflutete Straßen: In mehreren Ländern Südamerikas kämpfen die Menschen mit den Folgen verheerender Überschwemmungen. Es gibt…",
-   "link": "https://www.tagesschau.de/ausland/amerika/unwetter-suedamerika-el-nino-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-25T09:33:08+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Folgen von El Niño: Südamerika erwartet weitere Überschwemmungen",
-     "link": "https://www.tagesschau.de/ausland/amerika/unwetter-suedamerika-el-nino-100.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
