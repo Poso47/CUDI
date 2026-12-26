@@ -43,7 +43,7 @@ class KFx {
   schritt(dt){ this.beb *= Math.exp(-9*dt); this.l = this.l.filter(p => { p.t += dt; if (p.t > p.d) return false; if (p.a === 'staub'){ p.vx *= 1-4*dt; p.vy *= 1-4*dt; }
     if (p.h !== undefined && !p.liegt){ p.vh -= 700*dt; p.h += p.vh*dt; if (p.h <= 0){ p.h = 0; if (p.a === 'teil' && p.vh < -60){ p.vh *= -.35; p.vx *= .5; p.vy *= .5; p.vw *= .5; } else { p.liegt = 1; p.vx = p.vy = p.vw = 0; if (p.a === 'spritz') p.d = p.t+.5; } } }
     p.x += (p.vx || 0)*dt; p.y += (p.vy || 0)*dt; if (p.vw) p.w += p.vw*dt; return true; }); }
-  mal(x,unten){ for (const p of this.l){ const u = p.t/p.d, tief = p.liegt && p.a !== 'spritz' || p.a === 'riss' || p.a === 'ring'; if (!!tief !== !!unten) continue; const y = p.y-(p.h || 0)*.6; x.save();
+  mal(x,unten){ for (const p of this.l){ const u = p.t/p.d, tief = p.liegt && p.a !== 'spritz' || p.a === 'riss' || p.a === 'ring' || p.unten; if (!!tief !== !!unten) continue; const y = p.y-(p.h || 0)*.6; x.save(); if (p.a === 'eigen'){ p.mal(x,u,p); x.restore(); continue; }
     if (p.a === 'staub' || p.a === 'dampf'){ const r = p.r*(1+u*2), f = p.f || '214,184,132', g = x.createRadialGradient(p.x,y,r*.1,p.x,y,r); g.addColorStop(0,'rgba('+f+','+.5*(1-u)+')'); g.addColorStop(1,'rgba('+f+',0)'); x.fillStyle = g; x.beginPath(); x.arc(p.x,y,r,0,6.283); x.fill(); }
     else if (p.a === 'blut'){ x.globalAlpha = p.liegt ? .8*Math.min(1,(1-u)*3) : 1; x.fillStyle = '#7a1216'; x.beginPath(); x.ellipse(p.x,y,p.r*(p.liegt ? 1.5 : 1),p.r,0,0,6.283); x.fill(); }
     else if (p.a === 'teil'){ x.globalAlpha = Math.min(1,(1-u)*4); x.translate(p.x,y); x.rotate(p.w); kForm(x,p.art,p.r,p.f); }
@@ -109,7 +109,7 @@ class KTier {
 const KP = {max:navigator.deviceMemory && navigator.deviceMemory <= 3 ? 5 : 12, jetzt:0, ms:0, viel:1, fx:260, kante:460, an:true, bild:0}, KO = {};
 if (navigator.deviceMemory && navigator.deviceMemory <= 3){ KP.viel = .5; KP.fx = 110; KP.kante = 300; }
 function kOrt(id,t,k,X,scharf,frei,lim = 170,ox = 0,oy = 0){ const O = KO[id] || (KO[id] = {id,fx:new KFx(),t:-1,S:[]}); if (O.g !== G || t < O.t || t-O.t > 1.5){ O.g = G; O.fx.l = []; O.S = []; O.t = t; } O.dt = Math.min(.1,t-O.t); O.t = t; O.k = k; O.X = X; O.scharf = Math.min(4,scharf*k); O.frei = frei; O.lim = lim; O.ox = ox; O.oy = oy;   // k = Maß des Ortes je Kampfeinheit
-  if (KP.jetzt){ const m = KP.ms; KP.max = m > 6.5 ? Math.max(3,KP.max-1) : m < 3 && KP.bild%20 === 0 ? Math.min(16,KP.max+1) : KP.max; } KP.ms = 0; KP.jetzt = 0; KP.bild++; if (O.dt > 0) for (let i=0,n=Math.ceil(O.dt/.025);i<n;i++) O.fx.schritt(O.dt/n); return O; }
+  if (KP.jetzt){ const m = KP.ms; KP.max = m > 6.5 ? Math.max(3,KP.max-1) : m < 3 && KP.bild%20 === 0 ? Math.min(16,KP.max+1) : KP.max; } KP.ms = 0; KP.jetzt = 0; KP.bild++; if (O.dt > 0) for (let i=0,n=Math.ceil(O.dt/.025);i<n;i++) O.fx.schritt(O.dt*(O.S.length ? O.zt || 1 : 1)/n); return O; }
 
 // ---- Ereignisse aus dem Spiel. Schreiben nur in die Anzeige
 let KLETZT = null; function kHieb(a,z,t = G.t,schwer = 0){ if (!a || !KP.an) return; const d = kd(a); if (t-d.bt < .05 && d.bt <= t) return; d.v = d.bt; d.bt = t; d.n++; d.z = z || null; if (z){ KLETZT = z; const e = kd(z); e.tr = t; e.von = a; e.schwer = schwer; } }
@@ -124,7 +124,7 @@ function kMal(O,u,o){ const d = KD.get(u), t = O.t; if (!d || !KP.an) return fal
   if (!d.T){ if (!kampf) return false; d.T = new KTier(o.sp,o.st,o.w/k,ax,ay,o.an,u.wS ? -1 : 1); d.O = O; d.lt = t-O.dt; d.trs = d.tr < t-.2 ? d.tr : 0; d.los = -1; if (o.hov) d.T.h = d.T.hov = o.hov/k; }
   const T = d.T; d.o = o; T.wund = wundStufe(u); const dt = Math.min(.1,t-d.lt), n = Math.ceil(dt/.02); d.lt = t; d.ax = ax; d.ay = ay; for (let i=0;i<n;i++) kSchritt(O,u,d,T,ax,ay,o,dt/n,t-dt+dt*(i+1)/n);
   if (!kampf && Math.hypot(T.x-ax,T.y-ay) < 9 && Math.abs(kDreh(T.an-o.an)) < .16 && T.h < 3+(o.hov || 0)/k && T.roll > .97 && Math.abs(T.kopf) < .06 && Math.abs(T.heckH) < .08){ d.T = null; return false; }
-  const x = O.X, live = T.echt && (d.live || KP.jetzt < KP.max); d.live = live; const t0 = live ? performance.now() : 0; if (o.vor) o.vor(T.x*k+O.ox,T.y*k+O.oy); x.save(); x.translate(O.ox,O.oy); x.scale(k,k); T.schatten(x); T.mal(x,t,O.scharf,live ? null : (a,p,X) => o.ers(a,p,X,T.len)); x.restore(); if (live){ KP.jetzt++; KP.ms += performance.now()-t0; if (KP.jetzt > KP.max+2) d.live = false; }
+  const x = O.X, live = T.echt && (d.live || KP.jetzt < KP.max+(!o.fe && o.sp && NATUR[o.sp] && kSelten(o.sp) === 3 ? 3 : 0)); d.live = live; const t0 = live ? performance.now() : 0; if (o.vor) o.vor(T.x*k+O.ox,T.y*k+O.oy); x.save(); x.translate(O.ox,O.oy); x.scale(k,k); T.schatten(x); T.mal(x,t,O.scharf,live ? null : (a,p,X) => o.ers(a,p,X,T.len)); x.restore(); if (live){ KP.jetzt++; KP.ms += performance.now()-t0; if (KP.jetzt > KP.max+2) d.live = false; }
   o.x = T.x*k+O.ox; o.y = (T.y-T.h*.55)*k+O.oy; o.an = T.an; return true; }
 
 function kWucht(u,o){ if (o.fe) return (1+.13*((o.st || 1)-1))*(u.king ? 1.5 : 1); const sp = o.sp || '', m = isG(sp) ? zuMut(sp) : -1; return (1+.11*((o.st || 1)-1))*[1,1.06,1.25,1.4][kSelten(sp)]*(m === 1 || m === 6 ? 1.25 : m === 7 ? .8 : 1)*(u.king ? 1.5 : 1); }
@@ -200,9 +200,9 @@ let KAUS = null, KNEST = null;   // Ort draußen und Ort im Nest
 const KNK = .0053;   // Nest: Kampfmaß je Block
 // Feinde im Nest und draußen: welches Bild, wie breit
 // Wo der Besiegte liegen bleibt: dort, wo man ihn zuletzt gesehen hat
-function kKadaver(p,z){ const l = z && kLage(z), d = z && KD.get(z); if (l && l.id === 'aus'){ p.x = l.x; p.y = l.y; p.a = l.an; } if (d && d.sig){ p.ab = G.t+d.sig.dauer-.12; p.sig = d.sig; p.l += d.sig.dauer; } return p; }
-function kLiegt(L,z){ const l = z && kLage(z), d = z && KD.get(z); if (l && l.id === 'nest'){ const f = KNK/l.k; L.nx = kGrenz(l.x*f-(L.i%NW+.5),-1.4,1.4); L.ny = kGrenz(l.y*f-((L.i/NW|0)+.5),-1,1); L.an = l.an; } if (d && d.sig){ L.sig = d.sig; L.t = G.t+d.sig.dauer-.12; } return L; }
-function kNachSig(p,innen){ const s = p.sig, Z = s.Z, k = s.O.k; p.sig = null; if (s.weg || Z.halb || Z.platt) p.weg = 1; if (innen){ p.nx = Z.x*KNK-(p.i%NW+.5); p.ny = Z.y*KNK-((p.i/NW|0)+.5); p.an = Z.an; } else { p.x = Z.x*k; p.y = Z.y*k; p.a = Z.an; p.t = .85; } }
+function kKadaver(p,z){ const l = z && kLage(z), d = z && KD.get(z); if (l && l.id === 'aus'){ p.x = l.x; p.y = l.y; p.a = l.an; } if (d && d.sig){ p.ab = G.t+d.sig.ganz+.5; p.sig = d.sig; p.l += d.sig.ganz; } return p; }
+function kLiegt(L,z){ const l = z && kLage(z), d = z && KD.get(z); if (l && l.id === 'nest'){ const f = KNK/l.k; L.nx = kGrenz(l.x*f-(L.i%NW+.5),-1.4,1.4); L.ny = kGrenz(l.y*f-((L.i/NW|0)+.5),-1,1); L.an = l.an; } if (d && d.sig){ L.sig = d.sig; L.t = G.t+d.sig.ganz+.5; } return L; }
+function kNachSig(p,innen){ const s = p.sig, Z = s.Z, k = s.O.k; p.sig = null; if (!innen) p.ab = 0; if (s.weg || Z.halb || Z.platt) p.weg = 1; if (innen){ p.nx = Z.x*KNK-(p.i%NW+.5); p.ny = Z.y*KNK-((p.i/NW|0)+.5); p.an = Z.an; } else { p.x = Z.x*k; p.y = Z.y*k; p.a = Z.an; p.t = .85; } }
 function kFeindO(u,len,X){ const st = feindSt(u.T || 0); if (STREIF[u.k]){ const n = STREIF[u.k], w = len*(u.k === 'spider' ? 1.5 : 2); return ['',st,w,{fe:1,ers:(a,p,X,l) => twStreif(n,a,p,0,0,0,l,X)}]; } return [kTierSp(u),st,len*1.5,{fe:1}]; }
 function kKingO(K,w){ if (K && !(K.bild && IMG[K.bild]) && K.sp && twAn(K.sp)) return [K.sp,5,w,{fe:1,king:1}]; if (K && K.bild && IMG[K.bild]) return ['',5,w,{fe:1,king:1,ers:(a,p,X,l) => kingBild(K,0,0,0,l,0,a,p)}]; return null; }
 // Spielmodi mit eigener Rechnung oder Meldungen übers Netz: Dort gibt es nur „beißt gerade“. Daraus werden hier Hiebe im selben Takt. V = gemerkte Tiere, feind(u,o) = sind sie Gegner?

@@ -256,7 +256,7 @@ function fxDraw(layer){
   for (const p of g.fx){
     const u = p.t/p.l;
     if (layer === 0){
-      if (p.k !== 'corpse' || p.ab > g.t || p.weg) continue; if (p.sig){ kNachSig(p,false); if (p.weg) continue; }
+      if (p.k !== 'corpse' || p.ab > g.t && !(p.sig && p.sig.aus) || p.weg) continue; if (p.sig){ kNachSig(p,false); if (p.weg) continue; }
       ctx.globalAlpha = Math.min(1,(1-u)*3)*.9;
       if (p.bug || p.z){ if (p.bug) twFeind(p.bug,p.T,'tot',p.t/.9,p.x,p.y,p.a,p.len); else if (twAn(p.z)) twZeig(p.z,1,'tot',p.t/.9,p.x,p.y,p.a,p.len); continue; }
       const C0 = g.colonies.find(c => c.rev); if (C0 && twAn(p.sp) && twZeig(p.sp,stOf(C0,p.sp),'tot',p.t/.9,p.x,p.y,p.a,26*ANT_VIS*(istBild(p.sp) && !(isG(p.sp) && !isZ(p.sp) && !isK(p.sp)) ? zuGr(p.sp) : SPECIES[p.sp].sz*(TYPE_SZ[p.ty] || 1))*ART_K)) continue;
