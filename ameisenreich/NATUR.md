@@ -117,6 +117,6 @@ Gelesen wurden Suchauszüge, nicht jede Seite ganz.
 
 ## Von der Larve zur Ameise (Film 2)
 - Puppe mit freien Beinen und Fühlern (pupa exarata): https://en.wikipedia.org/wiki/Pupa
-- Augen, Kieferzähne und Teile des Hinterleibs werden kurz vor dem Schlüpfen dunkel (bei der Ameise Tapinoma sessile): https://darkwing.uoregon.edu/~rmss/hardpaper.pdf
-- Frisch geschlüpfte Arbeiterinnen sind heller (callow); die Seite zur Erhärtung des Panzers steht ebenfalls dort.
+- Frisch geschlüpfte Blattschneiderameisen (Atta sexdens) sind hell und brauchen etwa 3 bis 4 Wochen, bis sie ausgefärbt sind; die Zähne der Kiefer sind beim Schlüpfen schon dunkel: Schofield u. a. 2002, https://darkwing.uoregon.edu/~rmss/hardpaper.pdf
+- Dass zuerst die Augen und dann der Leib dunkel werden, ist **angelehnt, nicht belegt**.
 - **Erfunden für die Geschichte:** Eine Ameisenkönigin legt Eier, keine Larven. Dass Karmina die Larve direkt zur Welt bringt, ist der Wunsch der Geschichte. Auch das Nachdunkeln in Sekunden ist stark gerafft.
