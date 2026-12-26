@@ -95,22 +95,30 @@ sm=stoff('seide',.5,.5,.3,bump=.25,bs=40,fleck=.12); HU=lambda v,q,d=0:V((KOK.x+
 FAD=[]
 for i in range(150):
     n=Netz(sm); q0=RS.uniform(0,TAU); v0=RS.uniform(.0,.86) if i>14 else i/16; dv=RS.uniform(-.34,.34); L_=RS.uniform(2.6,6.0); c_=mi(hx('#fff0cc'),hx('#d8a868'),RS.random()); _ro(n,[HU(max(.02,min(.985,v0+dv*j/26+.02*S(j*.7+i))),q0+L_*j/26,.012*S(i*3.1)+.010*(i/150)) for j in range(27)],lambda t:.017*S(min(1,t*.96+.02)*math.pi)**.3+.003,c_,6); b=_fe(n,'faden'); FAD.append((b,24.9+1.0+4.1*(i/150)**.85))
-def schale(teil_):   # zwei Hälften mit ausgerissenem Rand
-    n=Netz(sm); NQ_,NV_=60,56; ix={}
-    riss=lambda v:-1.35+.30*S(v*13)+.16*S(v*29+1)
+# Aufgebissen wird nur eine Stelle: ein unregelmäßiges Loch zur Seite, ein Fetzen klappt heraus, der Rest bleibt stehen
+def fenster_k(v):   # Mitte und halbe Breite des Lochs auf Höhe v
+    return -.5+.16*S(v*7+1),.82*math.sqrt(max(0,1-((v-.33)/.36)**2))*(1+.16*S(v*27)+.10*S(v*51+2))
+def lochrand(te,v):
+    m_,h=fenster_k(v); return (m_+h,m_-h+TAU) if te==0 else (m_-h,m_+h)
+RI=V((C(-.5),S(-.5),0)); ANG=[V((KOK.x,KOK.y,.02)),V((KOK.x,KOK.y,.06))+RI*.30]
+def schale(te):
+    n=Netz(sm); NQ_,NV_=64,60; ix={}; v0,v1=(.015,.985) if te==0 else (.03,.66)
     for a in range(NV_+1):
-        for b_ in range(NQ_+1): v=.015+.97*a/NV_; r0=riss(v); q=(r0+b_/NQ_*(math.pi+.4*S(v*6))) if teil_==0 else (r0+(math.pi+.4*S(v*6))+b_/NQ_*(TAU-math.pi-.4*S(v*6))); p=HU(v,q,-.045); ix[a,b_]=_pt(n,p,hx('#7a4e28'))
+        for b_ in range(NQ_+1): v=v0+(v1-v0)*a/NV_; q0,q1=lochrand(te,v); ix[a,b_]=_pt(n,HU(v,q0+(q1-q0)*b_/NQ_,-.045),hx('#7a4e28'))
     for a in range(NV_):
         for b_ in range(NQ_): n.f.append((ix[a,b_],ix[a,b_+1],ix[a+1,b_+1],ix[a+1,b_]))
-    b=_fe(n,'schale%d'%teil_); so=b.modifiers.new('s','SOLIDIFY'); so.thickness=.03; b.rotation_mode='QUATERNION'; e=bpy.data.objects.new('gelenk%d'%teil_,None); e.location=(KOK.x,KOK.y,.05); sc.collection.objects.link(e); b.parent=e; b.matrix_parent_inverse=T_((KOK.x,KOK.y,.05)).inverted(); return b,e
+    b=_fe(n,'schale%d'%te); so=b.modifiers.new('s','SOLIDIFY'); so.thickness=.03; e=bpy.data.objects.new('gelenk%d'%te,None); e.location=ANG[te]; sc.collection.objects.link(e); b.parent=e; b.matrix_parent_inverse=T_(ANG[te]).inverted(); return b,e
 SCH=[schale(0),schale(1)]; HALB=[]
-for te,(b0,e0) in enumerate(SCH):   # gerissene Fäden halten an ihrer Hälfte, die Enden fransen aus
+for te,(b0,e0) in enumerate(SCH):   # gerissene Fäden, die Enden fransen aus
     n=Netz(sm)
-    for i in range(125):
-        v0=RS.uniform(.02,.96); dv=RS.uniform(-.13,.13); r0=-1.35+.30*S(v0*13)+.16*S(v0*29+1); w0=math.pi+.4*S(v0*6); a0,a1=(r0,r0+w0) if te==0 else (r0+w0,r0+TAU); a0-=RS.uniform(-.06,.14); a1+=RS.uniform(-.06,.14); P2=[]
-        for j in range(24): u=j/23; fr=max(0,abs(u-.5)*2-.88)/.12; P2.append(HU(max(.02,min(.985,v0+dv*(u-.5)*2)),a0+(a1-a0)*u,.012*S(i*3.1)+.05*fr*S(i*7.)+.004)+V((0,0,-.05*fr*abs(S(i*5.)))))
+    for i in range((190,60)[te]):
+        v0=RS.uniform(.02,.96) if te==0 else RS.uniform(.05,.64); dv=RS.uniform(-.13,.13); a0,a1=lochrand(te,v0)
+        if a1-a0<.25: continue
+        if te==0 and a1-a0<6: a0-=RS.uniform(-.10,.22); a1+=RS.uniform(-.10,.22)
+        P2=[]
+        for j_ in range(24): u=j_/23; fr=max(0,abs(u-.5)*2-.88)/.12*(1 if a1-a0<6 else 0); P2.append(HU(max(.02,min(.985,v0+dv*(u-.5)*2)),a0+(a1-a0)*u,.012*S(i*3.1)+.06*fr*S(i*7.)+.004)+V((0,0,-.07*fr*abs(S(i*5.)))))
         _ro(n,P2,lambda t:.017*S(min(1,t*.96+.02)*math.pi)**.3+.003,mi(hx('#fff0cc'),hx('#d8a868'),RS.random()),6)
-    b=_fe(n,'halb%d'%te); b.parent=e0; b.matrix_parent_inverse=T_((KOK.x,KOK.y,.05)).inverted(); HALB.append(b)
+    b=_fe(n,'halb%d'%te); b.parent=e0; b.matrix_parent_inverse=T_(ANG[te]).inverted(); HALB.append(b)
 # ---------- junge Königin, klein und gewöhnlich
 JK=figur('k_ameise',True); JM=bpy.data.objects.new('jung',None); sc.collection.objects.link(JM); JM.scale=(.52,)*3; JM.location=(KOK.x,KOK.y,0)
 for b in JK['kn'].values(): b.parent=JM
@@ -169,8 +177,8 @@ def lagen(t):
     A,B,f=kx(t); L=[(b,*mix(A[k_],B[k_],f)) for k_,b in KA['kn'].items()]; q=max(0,min(len(LAJ)-2,(t-T0J)/DT)); i=int(q); L+=[(b,*mix(LAJ[i][k_],LAJ[i+1][k_],q-i)) for k_,b in JK['kn'].items()]
     W,g=larve_glieder(t)
     for i,b in enumerate(LS): L.append((b,W[i+1],(W[i]-W[i+1]).to_track_quat('X','Z')))
-    L.append((LKO,W[0],(W[0]-W[1]).to_track_quat('X','Z'))); a=bahn([(0,0),(32.5,0),(32.7,.05),(33.1,.08),(33.5,.30),(34.2,.42),(60,.45)],t); z=.012*S(t*37)*(1 if 31.8<t<33.1 else 0)
-    for (b,e),sg in zip(SCH,(1,-1)): ax=Matrix.Rotation(sg*a*.95+z,4,V((C(-1.35),S(-1.35),0))).to_quaternion(); L.append((e,V(e.location),ax))
+    L.append((LKO,W[0],(W[0]-W[1]).to_track_quat('X','Z'))); a=bahn([(0,0),(32.5,0),(32.7,.06),(32.9,.05),(33.15,.22),(33.35,.18),(33.75,1.25),(34.05,1.92),(34.25,1.80),(60,1.84)],t); ne=bahn([(0,0),(32.6,0),(33.4,.05),(34.0,-.13),(34.6,-.10),(60,-.10)],t); z=.012*S(t*37)*(1 if 31.8<t<33.1 else 0)
+    ac_=V((-RI.y,RI.x,0)); L.append((SCH[0][1],ANG[0],Matrix.Rotation(ne+z,4,ac_).to_quaternion())); L.append((SCH[1][1],ANG[1],(Matrix.Rotation(a+z,4,ac_)@Rz(.22*min(1,a))).to_quaternion()))
     return L
 for e in(SCH[0][1],SCH[1][1]): e.rotation_mode='QUATERNION'
 for i in LISTE:
