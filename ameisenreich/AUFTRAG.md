@@ -423,7 +423,7 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 - [x] Alle Tests, Fassung 43 (60 von 60)
 
 ## 26.12.: Film 2 mit Wahl der Königinnenart
-- [ ] Skizzen: Wahlbild und Entwicklung im liegenden Kokon
-- [ ] Drei Königinnenarten vom Nutzer bestätigt
+- [x] Skizzen: Wahlbild im Kokon (Entwicklung von innen: Video folgt)
+- [x] Drei Königinnenarten vom Nutzer bestätigt: Mutter, Gräber, Sammler
 - [ ] Film: Einspinnen im Liegen, Entwicklung innen, Baby-Ameise frisst und wächst (für alle drei)
 - [ ] Wahl im Spiel einbauen, führt ins Tutorial, Testmenü, Tests
