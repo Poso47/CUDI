@@ -1,0 +1,6 @@
+import {createRequire} from 'module';import fs from 'fs';const {chromium}=createRequire(import.meta.url)('playwright');const [,,D,O,FT]=process.argv;
+const d=(f,t)=>`data:${t};base64,`+fs.readFileSync(f).toString('base64');const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('FEHLER',e.message));
+await p.setContent('<body></body>');for(const f of['wahl.js','neu.js'])await p.addScriptTag({path:new URL(f,import.meta.url).pathname});
+await p.evaluate(async([F,B0])=>{for(const w of[700,900]){const f=new FontFace('Grandstander',`url(${F[w]})`,{weight:w+''});await f.load();document.fonts.add(f);}window.B={};for(const k in B0){const i=new Image();i.src=B0[k];await i.decode();B[k]=i;}},[Object.fromEntries([700,900].map(w=>[w,d(`${FT}/grandstander-latin-${w}-normal.woff2`,'font/woff2')])),Object.fromEntries(['leer','alle','karmina','lavinia','nyxara'].map(k=>[k,d(`${D}/${k}.png`,'image/png')]))]);
+for(const [n,w,t] of[['0_angehalten',-1,-1],['1_karmina',0,-1],['2_angetippt',0,3],['3_lavinia',1,-1],['4_nyxara',2,-1]]){const u=await p.evaluate(([w,t])=>{const c=document.createElement('canvas');c.width=1920;c.height=885;const x=c.getContext('2d');x.scale(1.5,1.5);neu(x,w,t);return c.toDataURL('image/jpeg',.93);},[w,t]);fs.writeFileSync(`${O}/1_neu_${n}.jpg`,Buffer.from(u.split(',')[1],'base64'));}
+await b.close();
