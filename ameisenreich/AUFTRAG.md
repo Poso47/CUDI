@@ -454,3 +454,5 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 - [ ] Epische Tiere: stärkere Effekte. Legendäre: Signature-Move als Gnadenstoß, zufällig, erst Probe zeigen
 - [ ] Stufe, Mutation, Zucht, Kreuzung verändern Bewegung und Effekt sichtbar
 - [ ] Messen: Tempo auf schwachen Geräten, Test je Tiergruppe
+- [ ] Gnadenstöße dritte Fassung: zwölf verschiedene Abläufe, passend zur Fähigkeit, mit Wirkung im Spiel (erst zeigen)
+- [ ] Killcam: 3 je Seltenheit (12), eine frei, Rest ziehen, tauschen, beide Spieler sehen sie (erst Skizzen, dann Laden, Auswahl, Netz)
