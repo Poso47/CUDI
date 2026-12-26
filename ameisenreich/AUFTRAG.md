@@ -347,3 +347,4 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [ ] Baustelle: dritte Skizze, lebendiger (zweite abgelehnt: zu stumpf)
 - [x] Geist erklärt bis Level 50 jede Neuheit einmal (Fassung 34, `tools/neues-test.mjs`)
 - [ ] Baustelle: Futter einmassieren, drei Skizzen gezeigt, Auswahl offen
+- [ ] Film in 3D: Probe Zweikampf gezeigt (`vorlagen/start/Zweikampf_Probe.mp4`), Ja steht aus, danach alle übrigen Szenen
