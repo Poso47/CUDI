@@ -77,6 +77,7 @@ def gitter(name,m,nu,nq,farbe):   # Schlauch, dessen Punkte jedes Bild neu geset
 LB=gitter('larvenhaut',stoff('larve',.36,.65,.45,bump=.16,bs=26,fleck=.05),MU,MQ,hx('#f3d6a2')); LH=[(RS.uniform(.10,.93),RS.uniform(0,TAU),RS.uniform(.035,.075),RS.uniform(-.5,.5)) for _ in range(150)]
 n=Netz(stoff('borste',.5,.3,bump=0,fleck=0)); [n.f.append(tuple(_pt(n,(0,0,k_*.01),hx('#c98a4a')) for k_ in range(3))) for _ in LH]; LHA=_fe(n,'borsten')
 UU=np.linspace(0,1,MU); QQ=np.arange(MQ)/MQ*TAU; BEU=np.array([[noise.noise(V((u*7,C(q)*1.3,S(q)*1.3+3))) for q in QQ] for u in UU],np.float32)
+HAAR=[1]
 def larve_haut(W,g,t):   # Körper entlang der Rückenlinie, mit Falten, Bauchseite und wanderndem Schluck
     P=np.array([tuple(w) for w in W]); k=np.linspace(0,len(P)-1,MU); a=np.clip(k.astype(int),0,len(P)-2); f=(k-a)[:,None]; g0=lambda n_:P[np.clip(n_,0,len(P)-1)]; p0,p1,p2,p3=g0(a-1),g0(a),g0(a+1),g0(a+2); L=.5*(2*p1+(p2-p0)*f+(2*p0-5*p1+4*p2-p3)*f*f+(3*p1-p0-3*p2+p3)*f**3)
     T=np.gradient(L,axis=0); T/=np.maximum(1e-6,np.linalg.norm(T,axis=1))[:,None]; N_=np.zeros_like(L); u=np.array((0,0,1.)); u=np.array((1.,0,0)) if abs(T[0]@u)>.95 else u
@@ -86,7 +87,7 @@ def larve_haut(W,g,t):   # Körper entlang der Rückenlinie, mit Falten, Bauchse
     r_=r_*(1+.018*np.sin(t*4.4-UU*6)); R2=r_[:,None]*(1+.075*BEU); c_,s_=np.cos(QQ)[None,:],np.sin(QQ)[None,:]; X=L[:,None,:]+N_[:,None,:]*(R2*c_*np.where(c_<0,.86,1))[...,None]+B_[:,None,:]*(R2*s_*1.05)[...,None]; X[...,2]=np.maximum(.012,X[...,2])
     LB.data.vertices.foreach_set('co',X.astype(np.float32).ravel()); satt=min(1,max(0,(t-17.6)/6.6)); fal=np.abs(np.cos(math.pi*(SEG*UU+.12*np.sin(UU*9))))**7; inn=satt*np.exp(-((UU-.55)/.25)**2)[:,None]*np.clip(.62+.55*c_+.5*BEU,0,1)*.62; col=np.ones((MU,MQ,4),np.float32); A1,A2,A3=(np.array(hx(h)) for h in('#f6dfb2','#d99a58','#7a3216')); m_=(fal*.75)[:,None,None]; C_=(A1*(1-m_)+A2*m_)*(1-inn[...,None])+A3*inn[...,None]; col[...,:3]=C_; LB.data.color_attributes['c'].data.foreach_set('color',col.ravel()); LB.data.update()
     H_=[]
-    for uu,q,l,sc_ in LH: a=min(MU-2,int(uu*MU)); b_=int(q/TAU*MQ)%MQ; w=X[a,b_]; no=w-L[a]; no=no/max(1e-6,np.linalg.norm(no)); H_+=[w+T[a]*.004*g,w-T[a]*.004*g,w+(no+T[a]*sc_)*l*g]
+    for uu,q,l,sc_ in LH: a=min(MU-2,int(uu*MU)); b_=int(q/TAU*MQ)%MQ; w=X[a,b_]; no=w-L[a]; no=no/max(1e-6,np.linalg.norm(no)); H_+=[w+T[a]*.004*g,w-T[a]*.004*g,w+(no+T[a]*sc_)*l*g*HAAR[0]]
     LHA.data.vertices.foreach_set('co',np.array(H_,np.float32).ravel()); LHA.data.update()
 n=Netz(stoff('kopfl',.35,.4,.5,bump=.05,fleck=.05)); _ku(n,(.02,0,0),(.125,.118,.112),hx('#ffcf86'),0,2,26); _ku(n,(.085,0,-.045),(.052,.075,.045),hx('#d98a48'),.05,2,16); _ku(n,(.112,0,-.052),(.022,.045,.022),hx('#2a0c08'),0,2,12); LKO=_fe(n,'kopfl'); LKO.rotation_mode='QUATERNION'
 n=Netz(stoff('le',.06,0,1,bump=0,fleck=0)); [_ku(n,(.115,e*.072,.035),.030,(.012,.005,.01),n=18) for e in(-1,1)]; b=_fe(n,'augenl'); b.parent=LKO
@@ -326,16 +327,27 @@ AUG=[]
 for e in(-1,1): n=Netz(pa); _ku(n,(0,0,0),(1,.80,1.25),hx('#ffffff'),0,2,20); b=_fe(n,'puppenauge'); AUG.append((b,e)); PUP.append(b)
 def spline(P,m):
     k=np.linspace(0,len(P)-1,m); a=np.clip(k.astype(int),0,len(P)-2); f=(k-a)[:,None]; g0=lambda n_:P[np.clip(n_,0,len(P)-1)]; p0,p1,p2,p3=g0(a-1),g0(a),g0(a+1),g0(a+2); return .5*(2*p1+(p2-p0)*f+(2*p0-5*p1+4*p2-p3)*f*f+(3*p1-p0-3*p2+p3)*f**3)
+def larve_als_schlauch():   # die gerade gesetzte Larvenhaut, auf das Gitter der Puppe umgerechnet: so beginnt die Verwandlung genau in ihrer Gestalt
+    X=np.empty(MU*MQ*3,np.float32); LB.data.vertices.foreach_get('co',X); X=X.reshape(MU,MQ,3).astype(float); F=np.empty(MU*MQ*4,np.float32); LB.data.color_attributes['c'].data.foreach_get('color',F); F=F.reshape(MU,MQ,4)[...,:3].astype(float)
+    L=X.mean(1); n1=lambda a:a/np.maximum(1e-6,np.linalg.norm(a,axis=-1,keepdims=True)); N_=n1(X[:,0]-X[:,MQ//2]); B_=X[:,8]-X[:,23]; B_=n1(B_-N_*(B_*N_).sum(1,keepdims=True)); d=np.cos(PB)[:,None]*KRn[:,0]+np.sin(PB)[:,None]*KRn[:,1]
+    k=PU*(MU-1); a=np.clip(k.astype(int),0,MU-2); f=(k-a)[:,None]; Y=np.empty((MA,MB,3)); D=np.empty((MA,MB,3)); O=np.arange(MB)
+    def ring(i):
+        q=(np.arctan2(d@B_[i].T,d@N_[i].T).T%TAU)/TAU*MQ; j=q.astype(int)%MQ; h=(q-q.astype(int))[...,None]; ii=i[:,None]; return X[ii,j]*(1-h)+X[ii,(j+1)%MQ]*h,F[ii,j]*(1-h)+F[ii,(j+1)%MQ]*h
+    (Xa,Fa),(Xb,Fb)=ring(a),ring(a+1); g=f[...,None]; Y=Xa*(1-g)+Xb*g; D=Fa*(1-g)+Fb*g; m=(L[a]*(1-f)+L[a+1]*f)[:,None,:]; kap=np.sqrt(1-(1-np.clip(PU/.075,0,1))**2)[:,None,None]; return m+(Y-m)*kap,D
+KOPF_WEG=lambda t:sanft(.0,.11,(t-T_ENT-.02)/1.42)   # 0 bis 1: die Larve zieht den Kopf in die alte Haut
+RZ=WA(PU); AZ,_z=achse(PU,1.)
+def am_koerper(P,w,R):   # Knospen sitzen immer auf der Haut, auch solange der Kopf noch schmal ist
+    P=np.array(P,float); u=np.clip((1.90-P[:,2])/PL,0,1); u=np.full_like(u,u[0]); aw,_z=achse(u,w); q=np.interp(u,PU,R)/np.maximum(.02,np.interp(u,PU,RZ)); Q=P.copy(); Q[:,0]=aw-KOK.x+(P[:,0]-(np.interp(u,PU,AZ)-KOK.x))*q; Q[:,1]=P[:,1]*q; return Q
 WUNSCH=dict(mutter=('#b4543c','#f0a890'),graeber=('#7a5636','#b08a5c'),sammler=('#a8621c','#ffb52e'))[OPT.get('art','mutter')]
 def entwickeln(w,t):
-    X,R=koerper(w,t); X[:,:,0]+=.006*S(t*5); W=lgn(X); W[...,2]=np.maximum(W[...,2],.03); KOE.data.vertices.foreach_set('co',W.astype(np.float32).ravel())
-    reif=sanft(.72,1,w); A0=np.array(hx('#f3d6a2'))*(1-sanft(.1,.5,w))+np.array(hx('#fbf3df'))*sanft(.1,.5,w); Z1,Z2=(np.array(hx(q)) for q in WUNSCH); zi=np.where(PU>.53,1,0)[:,None]*(.35+.65*np.abs(np.sin((PU-.52)*TAU*4.75)))[:,None]; ziel=Z1*(1-zi)+Z2*zi; vor=np.clip(reif*1.9-PU*.9,0,1)[:,None]; col=np.ones((MA,MB,4),np.float32); col[...,:3]=(A0*(1-vor)+ziel*vor)[:,None,:]; KOE.data.color_attributes['c'].data.foreach_set('color',col.ravel()); KOE.data.update()
+    X,R=koerper(w,t); X[:,:,0]+=.006*S(t*5); W=lgn(X); W[...,2]=np.maximum(W[...,2],.03); alt=1-sanft(.03,.24,w); LX,LF=larve_als_schlauch() if alt>0 else (W,0); W=W*(1-alt)+LX*alt; KOE.data.vertices.foreach_set('co',W.astype(np.float32).ravel())
+    reif=sanft(.72,1,w); A0=np.array(hx('#f3d6a2'))*(1-sanft(.1,.5,w))+np.array(hx('#fbf3df'))*sanft(.1,.5,w); Z1,Z2=(np.array(hx(q)) for q in WUNSCH); zi=np.where(PU>.53,1,0)[:,None]*(.35+.65*np.abs(np.sin((PU-.52)*TAU*4.75)))[:,None]; ziel=Z1*(1-zi)+Z2*zi; vor=np.clip(reif*1.9-PU*.9,0,1)[:,None]; col=np.ones((MA,MB,4),np.float32); col[...,:3]=(A0*(1-vor)+ziel*vor)[:,None,:]*(1-alt)+LF*alt; KOE.data.color_attributes['c'].data.foreach_set('color',col.ravel()); KOE.data.update()
     for b,P,r0,r1,ab,bis in GL:
         g=sanft(ab,bis,w); b.hide_render=g<.02
         if g<.02: continue
-        L=spline(P,60); m=max(2,int(2+57*g)); L=L[:m+1]; L=np.stack([np.interp(np.linspace(0,1,26),np.linspace(0,1,len(L)),L[:,a]) for a in range(3)],1); L[:,0]+=KOK.x+.006*S(t*5); L[:,1]+=KOK.y; T=np.gradient(L,axis=0); T/=np.maximum(1e-6,np.linalg.norm(T,axis=1))[:,None]; N1=np.cross(T,np.array((1,.2,.1))); N1/=np.maximum(1e-6,np.linalg.norm(N1,axis=1))[:,None]; N2=np.cross(T,N1); u=np.linspace(0,1,26); rr=(r0+(r1-r0)*u)*(1.5-.5*g)*np.sqrt(np.clip((1-u)/.05+.02,0,1))*(1+.12*np.maximum(0,np.cos(u*TAU*3))**6); q=np.arange(10)/10*TAU; Y=L[:,None,:]+rr[:,None,None]*(np.cos(q)[None,:,None]*N1[:,None,:]+np.sin(q)[None,:,None]*N2[:,None,:]); Y=lgn(Y); Y[...,2]=np.maximum(Y[...,2],.02); b.data.vertices.foreach_set('co',Y.astype(np.float32).ravel()); c2=np.ones((260,4),np.float32); c2[:,:3]=A0*(1-reif)+Z1*reif; b.data.color_attributes['c'].data.foreach_set('color',c2.ravel()); b.data.update()
+        L=spline(am_koerper(P,w,R),60); m=max(2,int(2+57*g)); L=L[:m+1]; L=np.stack([np.interp(np.linspace(0,1,26),np.linspace(0,1,len(L)),L[:,a]) for a in range(3)],1); L[:,0]+=KOK.x+.006*S(t*5); L[:,1]+=KOK.y; T=np.gradient(L,axis=0); T/=np.maximum(1e-6,np.linalg.norm(T,axis=1))[:,None]; N1=np.cross(T,np.array((1,.2,.1))); N1/=np.maximum(1e-6,np.linalg.norm(N1,axis=1))[:,None]; N2=np.cross(T,N1); u=np.linspace(0,1,26); rr=(r0+(r1-r0)*u)*(1.5-.5*g)*np.sqrt(np.clip((1-u)/.05+.02,0,1))*(1+.12*np.maximum(0,np.cos(u*TAU*3))**6); q=np.arange(10)/10*TAU; Y=L[:,None,:]+rr[:,None,None]*(np.cos(q)[None,:,None]*N1[:,None,:]+np.sin(q)[None,:,None]*N2[:,None,:]); Y=lgn(Y); Y[...,2]=np.maximum(Y[...,2],.02); b.data.vertices.foreach_set('co',Y.astype(np.float32).ravel()); c2=np.ones((260,4),np.float32); c2[:,:3]=A0*(1-reif)+Z1*reif; b.data.color_attributes['c'].data.foreach_set('color',c2.ravel()); b.data.update()
     ag=sanft(.38,.62,w); PAF.default_value=sanft(.60,.74,w)
-    for b,e in AUG: b.hide_render=ag<.02; b.location=LG(V((KOK.x-.062+.006*S(t*5),KOK.y+e*.158,1.725))); b.rotation_mode='QUATERNION'; b.rotation_quaternion=KRO; b.scale=(.046*ag+.001,)*3
+    for b,e in AUG: b.hide_render=ag<.02; a_=am_koerper([(-.062,e*.158,1.725)],w,R)[0]; b.location=LG(V((KOK.x+a_[0]+.006*S(t*5),KOK.y+a_[1],a_[2]))); b.rotation_mode='QUATERNION'; b.rotation_quaternion=KRO; b.scale=(.046*ag+.001,)*3
 def faerb(m,ziel,f):   # Grundfarbe des Stoffes wandert zu einem Ton
     nt_=m.node_tree; b_=nt_.nodes['Principled BSDF']; l=b_.inputs['Base Color'].links[0]; q=nt_.nodes.new('ShaderNodeMix'); q.data_type='RGBA'; nt_.links.new(l.from_socket,q.inputs[6]); q.inputs[7].default_value=(*hx(ziel),1); q.inputs[0].default_value=f; nt_.links.new(q.outputs[2],b_.inputs['Base Color']); return q.inputs[0]
 PAF=faerb(pa,'#140806',0)
@@ -462,7 +474,7 @@ def larve_stand(t):
     W,g=larve_glieder(t); return W,g,W[0],(W[0]-W[1]).to_track_quat('X','Z')
 def lagen(t):
     A,B,f=kx(t); L=[(b,*mix(A[k_],B[k_],f)) for k_,b in KA['kn'].items()]; L+=[(b,*jlage(t,k_)) for k_,b in JK['kn'].items()]
-    W,g,K_,kq=larve_stand(t); L.append((LKO,K_,kq)); au=kiefer(t)
+    W,g,K_,kq=larve_stand(t); kw=KOPF_WEG(t) if t>=T_ENT else 0; K_=K_-kq@V((.34*kw*g,0,0)); g*=1-.35*kw; L.append((LKO,K_,kq)); au=kiefer(t)
     for b,e in KIL: L.append((b,K_+kq@(V((.095,e*.062,-.040))*g),kq@Rz(e*(.10+.62*au)).to_quaternion()))
     for (a_,_f),b_ in zip(STK,ALLE):
         if b_['t']>30:
@@ -492,14 +504,14 @@ for i in LISTE:
         if 'war' in o_: o_.hide_render=False; del o_['war']
     t=tz(i/FPS); t1=time.time(); g=max(0,glut(t)); sc.frame_set(5+i*3)
     for s_,v in GLUT: s_.default_value=v*g
-    A,_,_=kx(t); GLL.location=A['B']@V((.6,-.9,.9)); GLL.data.energy=70*g; _,_,lg,_,_=larve_lage(t); W,lg,_k,_q=larve_stand(t); LAL.location=W[4]+V((0,-.6,.5)); LAL.data.energy=(9*lg if t>8.6 else 0)*(1 if t<29 else max(0,1-(t-29))); larve_haut(W,lg,t); schleier(t); spinnfaden(t); FRL.data.energy=46 if 17<=t<24.9 else 26 if 24.9<=t<S_K3 else 40 if S_K3<=t<32.6 else 0; FRL.location=(FA if t<SCHNITT else FB if t<24.9 else KOK+V((0,0,.8)))+V((.9,-1.7,1.3))
+    A,_,_=kx(t); GLL.location=A['B']@V((.6,-.9,.9)); GLL.data.energy=70*g; _,_,lg,_,_=larve_lage(t); W,lg,_k,_q=larve_stand(t); LAL.location=W[4]+V((0,-.6,.5)); LAL.data.energy=(9*lg if t>8.6 else 0)*(1 if t<29 else max(0,1-(t-29))); kw=KOPF_WEG(t) if t>=T_ENT else 0; HAAR[0]=1-kw; larve_haut(W,lg,t); schleier(t); spinnfaden(t); FRL.data.energy=46 if 17<=t<24.9 else 26 if 24.9<=t<S_K3 else 40 if S_K3<=t<32.6 else 0; FRL.location=(FA if t<SCHNITT else FB if t<24.9 else KOK+V((0,0,.8)))+V((.9,-1.7,1.3))
     oeffne(t) if 8.2<t<12.7 or i==LISTE[0] else None; st_=zust(t); [setattr(b,'hide_render',st_>=0) for b in HEIL]
     for j,L in enumerate(FR): [setattr(b,'hide_render',not(st_==99 and j==4)) for b in L]
     for j,L in enumerate(ZU): [setattr(b,'hide_render',j!=st_) for b in L]
     for (a_,f_),b_ in zip(STK,ALLE):
         s_=t-b_['t']; k_=bahn([(.13,1),(.44,.94),(.50,.70),(.62,.66),(.68,.40),(.80,.36),(.88,.0),(9,0)],s_); a_.hide_render=f_.hide_render=not(.13<=s_<.88); a_.scale=(max(.001,k_),)*3
-    for b in [LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]: b.hide_render=not(8.3<=t<S_K3 or T_IN<=t<T_ENT)
-    LKO.scale=(lg,)*3; [setattr(b,'scale',(lg,)*3) for b,_e in KIL]
+    for b in [LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]: b.hide_render=not(8.3<=t<S_K3 or T_IN<=t<(T_ENT if b is LB else 31.4) and kw<1)
+    lg*=1-.35*kw; LKO.scale=(lg,)*3; [setattr(b,'scale',(lg,)*3) for b,_e in KIL]
     for b,vm,i_ in FAD: b.hide_render=not fad_da(vm,i_,t)
     puppe(t); [setattr(q_,'default_value',bahn([(0,.92),(35,.92),(T_F1,.80),(T_F2-.01,.66),(T_F2,.34),(T_ZU-.01,.22),(T_ZU,.12),(T_ZU+1.5,0),(60,0)],t)) for q_ in BLASS]
     for b,_e in SCH: b.hide_render=t<31.4
@@ -513,5 +525,5 @@ for i in LISTE:
         for o_ in sc.objects:
             if o_.name not in bleibt and o_.type in('MESH','LIGHT','CURVE') and not o_.hide_render: o_.hide_render=True; o_['war']=1
     for b in INN+INL: b.hide_render=not innen
-    if innen and t>=T_ENT: [setattr(b,'hide_render',True) for b in [LB,LHA,LKO]+list(LKO.children)+[b for b,_e in KIL]]
+    if innen and t>=T_ENT: LB.hide_render=True
     r.filepath=ziel; bpy.ops.render.render(write_still=True); print('BILD',i,round(t,2),round(time.time()-t1,1),flush=True)
