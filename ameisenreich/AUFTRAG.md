@@ -420,4 +420,4 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 - [x] Weiterbauen die ganze Partie, Angriff ab Minute 3, Heer aus dem eigenen Volk
 - [x] Lockkammern, verborgene Königin, Überraschungen nach dem Spähen
 - [x] Computer baut mit, Balance mit ganzen Partien gemessen
-- [ ] Alle Tests, Fassung 43
+- [x] Alle Tests, Fassung 43 (60 von 60)
