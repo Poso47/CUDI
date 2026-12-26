@@ -410,3 +410,6 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 - [x] Eroberung und Lange Nacht: entfallen (Nutzer 26.12.)
 - [x] Alle vier Modi auf Fehler prüfen, faire Suche, eigene oder Zufallskarten
 - [ ] Hochwasser und Belagerung: Skizzen, nach dem Ja bauen
+
+## Danach (Nutzer 26.12.)
+- [ ] Kampf-Animationen im ganzen Spiel, alle Tiergruppen und Gegner: erst bewegte Probe, dann Einbau. Beginn erst, wenn die aktuellen Aufgaben fertig sind

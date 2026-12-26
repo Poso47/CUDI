@@ -38,6 +38,7 @@ const fall=(a,b0,b1,w)=>{const x=ctx,E=(k,s)=>{const L=[],Rr=[];for(let i=0;i<=1
  for(let i=0;i<9;i++){const u=a+(i-4)*w*.32,v=b1-2-hash2(i,4,1)*9*(1-Math.abs(i-4)/6),r=3+hash2(i,1,7)*3.4;x.fillStyle=TO;x.beginPath();x.arc(u,v,r+1.5,0,7);x.fill();}for(let i=0;i<9;i++){const u=a+(i-4)*w*.32,v=b1-2-hash2(i,4,1)*9*(1-Math.abs(i-4)/6),r=3+hash2(i,1,7)*3.4;x.fillStyle='#d3f4ee';x.beginPath();x.arc(u,v,r,0,7);x.fill();}};
 const ohne=(R0,f)=>{ctx.save();const q=new Path2D();q.rect(-50,-50,1000,600);q.rect(...R0);ctx.clip(q,'evenodd');f();ctx.restore();};
 const KON=()=>[X(12.6),Y(9.25),X(15.6)-X(12.6),Y(12.4)-Y(9.25)];
+/*__FLUSS__ hier setzt fluss.mjs den Inhalt von fluss.js ein*/
 const F2=nr[0]==='w'?(()=>{ // gemeinsames Feld von oben
  const W=2400,H=1109,k=1688/W,x=ctx,N1=[265,640],N2=[2135,560];const o={W,k,x,N1,N2};
  o.wiese=(sites,dunkel)=>{Object.assign(G,{W,H,biome:'meadow',seasons:false,rocks:[]});G.sites=sites.map(([x,y])=>({x,y}));G.opts.seed=55;const bg=wieseScharf(1);o.bg=bg;x.setTransform(1,0,0,1,0,0);x.drawImage(bg,0,0,1688,780);if(dunkel){x.fillStyle='rgba(20,44,66,'+dunkel+')';x.fillRect(0,0,1688,780);}x.setTransform(k,0,0,k,0,0);};

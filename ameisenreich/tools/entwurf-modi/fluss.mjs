@@ -1,0 +1,6 @@
+// Bewegte Probe fürs Hochwasser. node fluss.mjs <Ordner> <fA|fB> [jedes wievielte Bild speichern]
+import {createRequire} from 'module'; import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url'; const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright'),D=path.dirname(fileURLToPath(import.meta.url)),[,,A,n,je='1']=process.argv;
+fs.mkdirSync(path.join(A,n),{recursive:true}); const js=fs.readFileSync(path.join(D,'tiefe.js'),'utf8').replace(/\/\*__FLUSS__.*\*\//,()=>fs.readFileSync(path.join(D,'fluss.js'),'utf8'));
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:844,height:390},deviceScaleFactor:2}); p.on('pageerror',e=>console.log(n,'FEHLER',e.stack)); await p.goto('file://'+path.join(D,'../../index.html')+'#ohnefilm&testmenue'); await p.waitForTimeout(1200);
+await p.evaluate(()=>{TM.stand=1;tmLevel(20,1);setView('under');camStart();}); await p.waitForTimeout(2600); await p.addScriptTag({path:path.join(D,'../entwurf-feindnest/nester.js')}); await p.addScriptTag({content:js});
+const N=await p.evaluate(n=>window.tiefe(n),n); for(let i=0;i<N;i++){const u=await p.evaluate(i=>{const u=__bild(i[0]);return i[1]?u:0;},[i,i%je===0]); if(u)fs.writeFileSync(path.join(A,n,String(i/je).padStart(4,'0')+'.jpg'),Buffer.from(u.split(',')[1],'base64'));} await b.close();
