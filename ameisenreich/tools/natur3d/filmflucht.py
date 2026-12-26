@@ -49,6 +49,22 @@ def wall_setzen(t):
         u=min(1,s/.45); p=V((LOCH+.9,.05,.2)).lerp(z,u)+V((0,0,1.5*u*(1-u)*(1+z.y%.7)))
         if zu and t>t1_: q=min(1,(t-t1_)/.35); p=z.lerp(inn,q)+V((0,0,.35*q*(1-q)*2))
         b.location=p; b.rotation_euler=(u*7*(z.x%1),u*5,0)
+# Der Umhang bleibt am Wall hängen, reißt ab und liegt danach halb verschüttet draußen (in der Höhle trägt sie keinen mehr)
+RISS=8.92; ABR={}
+def lage(k,t): q=t/DT; j=min(int(q),len(LAG)-2); return LAG[j][k].lerp(LAG[j+1][k],q-j)
+def umhang(t):
+    if t<RISS:
+        q=t/DT; j=min(int(q),len(LAG)-2); u=q-j; tuch_setzen(KA,LAG[j]['tuch']*(1-u)+LAG[j+1]['tuch']*u,t,LAG[j]['B'].inverted()@LAG[j]['H']); return
+    if not ABR:
+        q=RISS/DT; j=int(q); u=q-j; tuch_setzen(KA,LAG[j]['tuch']*(1-u)+LAG[j+1]['tuch']*u,RISS,LAG[j]['B'].inverted()@LAG[j]['H']); M=np.array(lage('B',RISS),np.float32)
+        for b,v,_ in KA['tuch']:
+            w=np.empty(len(b.data.vertices)*3,np.float32); b.data.vertices.foreach_get('co',w); ABR[b.name]=w.reshape(-1,3)@M[:3,:3].T+M[:3,3]; b.parent=None; b.matrix_world=Matrix()
+    G,ra=ellipse(KA); Q=np.array(lage('H',t)@G,np.float32); Qi=np.linalg.inv(Q)
+    for b,_,_ in KA['tuch']:
+        w=ABR[b.name].copy(); x,y=w[:,0],w[:,1]; e=np.clip((t-RISS-.10*np.clip(x-LOCH-.8,0,3)/3)/.62,0,1); e=e*e*(3-2*e); w[:,0]+=.22*e; w[:,1]=y*(1+.10*e); x,y=w[:,0],w[:,1]
+        ri=np.hypot((x-LOCH)/1.02,(y-.05)/.76); hoch=np.maximum(.07,np.where(ri<1.25,.52-.9*(1.25-ri),.56-.95*(ri-1.25)))+.045*np.sin(y*9+x*2.1)+.03*np.sin(x*6-y*3)+.05*np.sin(t*5+x*4)*(1-e)*e; w[:,2]=w[:,2]*(1-e)+np.maximum(.05,hoch+.12*(w[:,2]-w[:,2].mean())*.4)*e
+        p_=(w@Qi[:3,:3].T+Qi[:3,3])/ra; l=np.linalg.norm(p_,axis=1); d_=(l<1)&(e<.97); f=p_[d_]/np.maximum(l[d_],.05)[:,None]; w[d_]=(f*ra)@Q[:3,:3].T+Q[:3,3]
+        b.data.vertices.foreach_set('co',w.ravel()); b.data.update()
 # Feuer im Vordergrund und am Weg: die Kamera zieht daran vorbei
 for i,a in enumerate([(6.6,-3.7,1.1,1.0),(2.9,-3.9,1.3,.9),(-1.6,-4.1,1.0,.7),(4.4,2.3,1.3,1.7),(-.6,2.7,1.5,2.0),(-3.2,2.9,1.2,1.5)]): feuer(*a,i+40,9)
 # Glut, Funken, Erdbrocken
@@ -87,7 +103,7 @@ for i in LISTE:
     ziel=os.path.join(AUS,'%04d.png'%i)
     if os.path.exists(ziel): continue
     t=i/FPS; t1=time.time(); sc.frame_set(5+i*3); q=t/DT; j=min(int(q),len(LAG)-2); u=q-j
-    tuch_setzen(KA,LAG[j]['tuch']*(1-u)+LAG[j+1]['tuch']*u,t,LAG[j]['B'].inverted()@LAG[j]['H']); _,_,br,ab_=kamera(t); c.lens=br; c.dof.focus_distance=ab_; feuer_setzen(t+20); rauch_setzen(t+20); wall_setzen(t); BIS.hide_render=t>9.3
+    umhang(t); _,_,br,ab_=kamera(t); c.lens=br; c.dof.focus_distance=ab_; feuer_setzen(t+20); rauch_setzen(t+20); wall_setzen(t); BIS.hide_render=t>9.3
     for d in NEU+[d for d in TEILCH if d['a']=='asche']: p,q_,g=teilchen(d,t); d['b'].location=p; d['b'].rotation_quaternion=q_; d['b'].scale=g
     for n_,l in enumerate(FL): l.data.energy=(430+90*S(t*13+n_*2)+70*S(t*23+n_))
     r.filepath=ziel; bpy.ops.render.render(write_still=True); print('BILD',i,round(t,2),round(time.time()-t1,1),flush=True)
