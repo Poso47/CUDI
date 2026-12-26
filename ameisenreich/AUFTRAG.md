@@ -435,3 +435,13 @@ Auftrag: Film behält Ablauf und Look. Larve beißt sichtbar Stücke ab, Kokon w
 - [ ] Später, wenn das Spiel sitzt: Rüstungen und Nest-Designs für Sonnenjuwelen (erst Skizzen)
 - [x] Seite mit vier Paketen Sonnenjuwelen (bezahlen erst später)
 - [x] Fassung 44: alle 60 Testgruppen grün, Spiel aktualisiert (26.12.)
+
+## 26.12.: Nachprüfung aller Wünsche (Nutzer: „Alle meine Ideen umgesetzt und nichts vergessen?“)
+Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglichen, unsichere Punkte im Code nachgesehen. Offen:
+- [ ] Königinnenwahl im Kokon ins Spiel, neue Filmteile, Endfassung 60 Bilder
+- [ ] Kampf-Animationen im ganzen Spiel
+- [ ] Bienen, danach Spinnen als spielbare Völker, mit eigener Sicht der Geschichte und Film
+- [ ] Belohnung fürs Einladen von Freunden (Wunsch vom 23.12.)
+- [ ] Werbevideos für Sonnenjuwelen (Wunsch vom 25.12.), Bezahlen, eigener Server
+- [x] Fassung 45 aktualisiert: Seite „Sonnenjuwelen kaufen“, 60 von 60 Tests grün
+- [x] Neuer Flug in den Kokon gerendert (`vorlagen/film/im_kokon.mp4`)
