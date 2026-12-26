@@ -286,7 +286,7 @@ for i in LISTE:
     for q,F in((0,KA),(1,NY)): tuch_setzen(F,LAGER[j][q]['tuch']*(1-u)+LAGER[j+1][q]['tuch']*u,t,LAGER[j][q]['B'].inverted()@LAGER[j][q]['H'])
     _,_,br,ab_=kamera(e,s,t); c.lens=br; c.dof.focus_distance=ab_
     stg.hide_render=t<SCHNITT; stf.hide_render=t<FUEHL
-    for o_,m,z,k_ in STM: x_=1-(t-z)/.075 if t>=z-.004 else 0; o_.hide_render=x_<=0; o_.scale=(.35+1.2*(1-max(0,x_))**.5,)*3; m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=9*max(0,x_)
+    for o_,m,z,k_ in STM: x_=min(1,1-(t-z)/.075) if t>=z-.004 else 0; o_.hide_render=x_<=0; o_.scale=(.35+1.2*(1-max(0,x_))**.5,)*3; m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=9*max(0,x_)
     feuer_setzen(t); rauch_setzen(t)
     for n_,l in enumerate(FL): l.data.energy=(430+90*S(t*13+n_*2)+70*S(t*23+n_))
     BL.data.energy=sum(e_*math.exp(-(t-z)*17) for z,e_ in((3.10,1100),(3.45,300),(3.72,340),(4.05,300),(SCHNITT-.005,1500),(FUEHL-.005,700)) if t>=z)

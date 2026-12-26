@@ -354,3 +354,5 @@ Stand Fassung 27: eingebaut und geprüft, neuer Test `tools/laden-test.mjs`, Bil
 - [ ] Kampf neu: Karmina verliert mehrere Gliedmaßen und fällt gerade um, Lavinia greift ein, Karmina flüchtet. Dabei die Kamera weiter weg: zweiter Treffer lag über dem Bildrand, der Einschlagstern verdeckt die Klinge
 - [ ] Danach alle übrigen Szenen von Film 1 und 2 in 3D, dann einbauen
 - [ ] Baustellen: „jede knetet ihren eigenen Klumpen“ einbauen
+- [ ] Film 1, letzte Einstellung: Kamera kreist 2–3 Mal um alle drei und hält im Bild der Teamwahl
+- [ ] Mehr Kamera im ganzen Film
