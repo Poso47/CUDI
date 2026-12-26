@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-12-26T18:38:52Z",
+ "erzeugt": "2026-12-26T21:39:39Z",
  "anzahl": 60,
- "bestaetigt": 13,
+ "bestaetigt": 12,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
@@ -9,11 +9,11 @@
  "meldungen": [
   {
    "titel": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
-   "kurz": "The incident comes a day after at least 19 people died in a similar crush in southern Nigeria.",
+   "kurz": "The incident comes a day after at least 19 people died in similar incidents in southern Nigeria.",
    "link": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T18:18:43Z",
+   "zeit": "2026-12-26T20:45:16Z",
    "status": "bestätigt",
    "n_quellen": 4,
    "unabhaengig_n": 4,
@@ -30,7 +30,7 @@
     },
     {
      "quelle": "Wikipedia · AP",
-     "titel": "Twenty women are killed in a crowd crush in Bauchi State , Nigeria , amid food distribution . It is the second such event in the country in…",
+     "titel": "At least 21 people are killed and multiple others are injured in a crowd crush in Bauchi State , Nigeria , amid food distribution . It is…",
      "link": "https://apnews.com/article/nigeria-second-stampede-christmas-687c1dbfe11a9c975ba1b5fa7f575d1b",
      "eigentuemer": "gehört The Associated Press",
      "gruppe": 1,
@@ -49,6 +49,55 @@
      "titel": "Fifteen people are killed when an air ambulance helicopter of the South Sudan Air Force crashes in Tonj East County , Warrap State , South…",
      "link": "https://aviation-safety.net/wikibase/589119",
      "eigentuemer": "gehört Flight Safety Foundation",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Two women killed in Riyadh as Yemen fighting escalates",
+   "kurz": "In Saudi Arabia, two women were killed by falling shrapnel from an intercepted Houthi missile in Riyadh. Fighting between Houthis and government forces in…",
+   "link": "https://www.dw.com/en/two-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-26T17:20:00Z",
+   "status": "bestätigt",
+   "n_quellen": 4,
+   "unabhaengig_n": 4,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "aje.news"
+   ],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Two women killed in Riyadh as Yemen fighting escalates",
+     "link": "https://www.dw.com/en/two-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "Debris from an intercepted Houthi missile killed two women, an Egyptian and a Syrian , and injures 24 other people in Riyadh , Saudi Arabia…",
+     "link": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen , killing two people and…",
+     "link": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "Saudi Arabia intercepts four drones launched by the Houthis towards the Riyadh Governorate .",
+     "link": "https://aje.news/uocksi?update=5272238",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 3,
      "zaehlt_nicht": ""
     }
@@ -203,37 +252,6 @@
    ]
   },
   {
-   "titel": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-   "kurz": "Finland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.",
-   "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-26T16:48:08Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-     "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "A Finnish Air Force F/A-18 Hornet fighter jet shoots down a Russian Kh-101 cruise missile near Pihtipudas , Central Finland . (Al Jazeera)…",
-     "link": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile",
-     "eigentuemer": "staatlich (Katar)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
    "kurz": "Awami League activists erect barricades as police boost security ahead of the ex-PM's planned return.",
    "link": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
@@ -296,39 +314,6 @@
    ]
   },
   {
-   "titel": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
-   "kurz": "Health officials say Israeli fire has killed at least four people in Gaza. Meanwhile, strikes in Yemen have killed at least six people. And Hezbollah in…",
-   "link": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-26T12:13:16-05:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "aje.news"
-   ],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
-     "link": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "At least six Palestinians are killed by Israeli strikes in the previous 24 hours, according to Gaza 's health ministry .",
-     "link": "https://aje.news/uocksi?update=5271436",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Viele Tote bei Gefechten mit Boko Haram im Tschad",
    "kurz": "Bei einem Angriff der islamistischen Miliz Boko Haram im Tschad sind nach Militärangaben 56 Soldaten getötet worden. Bei den folgenden Gefechten nahe der…",
    "link": "https://www.tagesschau.de/ausland/afrika/boko-haram-tschad-102.html",
@@ -353,37 +338,6 @@
      "quelle": "Deutsche Welle",
      "titel": "Islamisten-Miliz Boko Haram tötet viele Soldaten im Tschad",
      "link": "https://www.dw.com/de/islamisten-miliz-boko-haram-tötet-viele-soldaten-im-tschad/a-80297793?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Weihnachts-Waffenruhe im Ukraine-Krieg offiziell zu Ende",
-   "kurz": "Im Krieg gegen die Ukraine ist die befristete Weihnachts-Waffenruhe am Abend ausgelaufen. Die Feuerpause brachte dem Hinterland der Ukraine weitgehende Ruhe…",
-   "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-104.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T06:53:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Weihnachts-Waffenruhe im Ukraine-Krieg offiziell zu Ende",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-104.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Kurze Waffenruhe im Ukraine-Krieg vorbei - Kyjiw unter Beschuss",
-     "link": "https://www.dw.com/de/kurze-waffenruhe-im-ukraine-krieg-vorbei-kyjiw-unter-beschuss/a-80297048?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -422,6 +376,39 @@
    ]
   },
   {
+   "titel": "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District , Azad…",
+   "kurz": "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District , Azad Kashmir , Pakistan .",
+   "link": "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html",
+   "quelle": "Wikipedia · UrduPoint",
+   "sprache": "en",
+   "zeit": "",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "urdupoint.com"
+   ],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · UrduPoint",
+     "titel": "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District , Azad…",
+     "link": "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "The death toll from a landslide two days ago in San Gaban District , Puno , Peru , increases to 64 people.",
+     "link": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "The Tokyo District Court in Japan sentences a former army officer to 18 months in prison , suspended for four years, for unlawfully…",
    "kurz": "The Tokyo District Court in Japan sentences a former army officer to 18 months in prison , suspended for four years, for unlawfully entering the Chinese…",
    "link": "https://www.rfi.fr/en/international-news/20261224-suspended-sentence-for-japanese-patriot-who-stormed-china-embassy",
@@ -453,6 +440,351 @@
    ]
   },
   {
+   "titel": "Erneut Proteste gegen Regierung in Israel",
+   "kurz": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf den Straßen, wieder gibt es Ausschreitungen und Auseinandersetzungen mit der Polizei…",
+   "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T22:00:34+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Israel: Erneut Proteste gegen Eisenkots Regierung erwartet",
+     "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-regierung-108.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau 20:00 Uhr",
+   "kurz": "Extremwetterereignisse in Südamerika durch Phänomen El Niño, Bilanz des Wetterdienstes zum Jahresende, Rückführung einer Syrerin und ihrer vierjährigen Tochter…",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707106.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:56:04+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau 20:00 Uhr",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707106.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1707124.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:52:13+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1707124.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Etwa 40 Tote bei Ansturm auf Lebensmittelspenden in Nigeria",
+   "kurz": "In Nigeria leiden viele Menschen Hunger. Die Verzweiflung ist groß: Zu Weihnachten endet das Gedränge bei Lebensmittelausgaben immer wieder tödlich. In diesem…",
+   "link": "https://www.tagesschau.de/ausland/afrika/nigeria-spendenausgabe-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:45:20+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Etwa 40 Tote bei Ansturm auf Lebensmittelspenden in Nigeria",
+     "link": "https://www.tagesschau.de/ausland/afrika/nigeria-spendenausgabe-102.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Versorgungslage angespannt: DRK bietet zusätzliche Blutspende-Termine",
+   "kurz": "Versorgungslage angespannt: DRK bietet zusätzliche Blutspende-Termine",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707116.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:44:50+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Versorgungslage angespannt: DRK bietet zusätzliche Blutspende-Termine",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707116.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Größter Ebola-Ausbruch in der Demokratischen Republik Kongo",
+   "kurz": "Größter Ebola-Ausbruch in der Demokratischen Republik Kongo",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707112.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:43:55+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Größter Ebola-Ausbruch in der Demokratischen Republik Kongo",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707112.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Finnland meldet erneut Verletzung seines Luftraums durch Russland",
+   "kurz": "Finnland meldet erneut Verletzung seines Luftraums durch Russland",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707108.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:42:43+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Finnland meldet Luftraumverletzung durch Russland",
+     "link": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Erneut gegenseitige Angriffe zwischen Russland und der Ukraine nach Waffenruhe",
+   "kurz": "Erneut gegenseitige Angriffe zwischen Russland und der Ukraine nach Waffenruhe",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:40:55+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Nach Ende der Waffenruhe: Russland greift erneut Kiew mit Raketen an",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bundespolizei schickt Frau mit Kind zurück nach Syrien",
+   "kurz": "Bundespolizei schickt Frau mit Kind zurück nach Syrien",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:39:56+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bundespolizei schickt Frau mit Kind zurück nach Syrien",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707102.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bilanz des Deutschen Wetterdienstes: zweitwärmster Sommer seit Aufzeichnungsbeginn",
+   "kurz": "Bilanz des Deutschen Wetterdienstes: zweitwärmster Sommer seit Aufzeichnungsbeginn",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:38:47+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bilanz des Deutschen Wetterdienstes: zweitwärmster Sommer seit Aufzeichnungsbeginn",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mehrere südamerikanische Länder leiden an den Folgen von El Niño",
+   "kurz": "Mehrere südamerikanische Länder leiden an den Folgen von El Niño",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707098.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:37:45+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Mehrere südamerikanische Länder leiden an den Folgen von El Niño",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707098.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau mit Gebärdensprache",
+   "kurz": "tagesschau mit Gebärdensprache",
+   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12450.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:34:35+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau mit Gebärdensprache",
+     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12450.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Watch: Landslide captured on CCTV in Indonesia",
+   "kurz": "The landslide in the Mandeh area caused power outages and damage to roads and vehicles.",
+   "link": "https://www.bbc.co.uk/news/videos/c32lldq57wppo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-26T20:33:37Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Watch: Landslide captured on CCTV in Indonesia",
+     "link": "https://www.bbc.co.uk/news/videos/c32lldq57wppo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Syrian mother and toddler daughter deported from Germany",
+   "kurz": "A woman and her four-year-old daughter had been detained at Munich Airport since November. The case has attracted national attention and even an intervention…",
+   "link": "https://www.dw.com/en/syrian-mother-and-toddler-daughter-deported-from-germany/a-80298655?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-26T20:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Syrian mother and toddler daughter deported from Germany",
+     "link": "https://www.dw.com/en/syrian-mother-and-toddler-daughter-deported-from-germany/a-80298655?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Selenskyj warnt vor neuen russischen Angriffen",
+   "kurz": "Kurz nach Ablauf der Waffenruhe hatte Russland die Ukraine erneut attackiert. Der ukrainische Präsident Selenskyj warnt nun vor weiteren massiven Angriffen in…",
+   "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T20:15:12+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Selenskyj warnt vor neuen russischen Angriffen",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
    "kurz": "Am Sonntag tagsüber im Südosten zunächst Regen, ansonsten viele Wolken, etwas Sonne, ein paar Schauer, im norddeutschen Tiefland ist es meist trocken.",
    "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
@@ -469,29 +801,6 @@
      "quelle": "Tagesschau",
      "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
      "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mehr als 7.000 Ebola-Tote in der DR Kongo",
-   "kurz": "Mehr als 7.000 Ebola-Tote in der DR Kongo",
-   "link": "https://www.tagesschau.de/video/video-1707068.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T19:08:28+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "DR Kongo: Zahl der Ebola-Toten steigt auf mehr als 7.000",
-     "link": "https://www.tagesschau.de/ausland/afrika/ebola-tote-dr-kongo-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -522,6 +831,75 @@
    ]
   },
   {
+   "titel": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+   "kurz": "The official claims Turkey told Khalil al-Hayya they had tracked secret messages indicating an Israeli plot to kill Hamas leaders there.",
+   "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-26T19:03:59Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+     "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nigeria: At least 20 women killed in second Christmas stampede",
+   "kurz": "At least 20 women were killed in a stampede during a Christmas food distribution in Nigeria's Bauchi State. This is the second deadly incident in Nigeria in…",
+   "link": "https://www.dw.com/en/nigeria-at-least-20-women-killed-in-second-christmas-stampede/a-80298943?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-26T19:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Nigeria: Christmas Day stampede leaves many dead",
+     "link": "https://www.dw.com/en/nigeria-christmas-day-stampede-leaves-many-dead/a-80296330?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mada Masr case puts press freedom on trial in Egypt",
+   "kurz": "A prison sentence for Lina Attalah, a court order to shut down the news portal Mada Masr and terrorism charges against an entire newsroom: Egyptian authorities…",
+   "link": "https://www.dw.com/en/mada-masr-case-puts-press-freedom-on-trial-in-egypt/a-80285705?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-26T18:59:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Mada Masr case puts press freedom on trial in Egypt",
+     "link": "https://www.dw.com/en/mada-masr-case-puts-press-freedom-on-trial-in-egypt/a-80285705?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Hezbollah protests hit airport again after Christmas pause in Beirut",
    "kurz": "Travellers once again have to drag their cases as roads are blocked in the worst showdown between Hezbollah and the government in years.",
    "link": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
@@ -545,29 +923,6 @@
    ]
   },
   {
-   "titel": "Wetterbilanz: Hitzesommer 2026 und die Folgen",
-   "kurz": "Wetterbilanz: Hitzesommer 2026 und die Folgen",
-   "link": "https://www.tagesschau.de/video/video-1707060.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T18:03:04+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wetterbilanz: Hitzesommer 2026 und die Folgen",
-     "link": "https://www.tagesschau.de/video/video-1707060.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Drohung gegen US-Botschaft: Machtprobe mit schwerbewaffneter Miliz im Irak",
    "kurz": "Die irakische Regierung will zahlreiche Milizen im Land entwaffnen. Der Konflikt mit einer der mächtigsten von ihnen spitzt sich zu. Die Kataib Hisbollah droht…",
    "link": "https://www.tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
@@ -584,29 +939,6 @@
      "quelle": "Tagesschau",
      "titel": "Drohung gegen US-Botschaft: Machtprobe mit schwerbewaffneter Miliz im Irak",
      "link": "https://www.tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Israel: Erneut Proteste gegen Eisenkots Regierung erwartet",
-   "kurz": "In Israel sind am Abend wieder Proteste gegen die Regierung von Premier Eisenkot geplant. In Tel Aviv wurden die Einsatzkräfte verstärkt. Ehemalige…",
-   "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-regierung-108.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T17:43:58+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Israel: Erneut Proteste gegen Eisenkots Regierung erwartet",
-     "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-regierung-108.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -660,29 +992,6 @@
    ]
   },
   {
-   "titel": "Two women killed in Riyadh as Yemen fighting escalates",
-   "kurz": "In Saudi Arabia, two women were killed by falling shrapnel from an intercepted Houthi missile in Riyadh. Fighting between Houthis and government forces in…",
-   "link": "https://www.dw.com/en/two-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T17:20:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Two women killed in Riyadh as Yemen fighting escalates",
-     "link": "https://www.dw.com/en/two-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Why are tensions high between the US and Cuba right now?",
    "kurz": "A series of economic sanctions and Trump's escalating threats of military action have pushed tensions with Cuba to a new high.",
    "link": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
@@ -706,12 +1015,12 @@
    ]
   },
   {
-   "titel": "Selenskyj warnt vor neuen russischen Angriffen",
-   "kurz": "Kurz nach Ablauf der Waffenruhe hatte Russland die Ukraine erneut attackiert. Der ukrainische Präsident Selenskyj warnt nun vor weiteren massiven Angriffen in…",
-   "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T16:56:28+01:00",
+   "titel": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+   "kurz": "Finland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.",
+   "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-26T16:48:08Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -719,10 +1028,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Selenskyj warnt vor neuen russischen Angriffen",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "BBC World",
+     "titel": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+     "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -745,52 +1054,6 @@
      "quelle": "Tagesschau",
      "titel": "Nach wochenlangem Kampf: Syrerin mit Tochter muss nach Damaskus zurück",
      "link": "https://www.tagesschau.de/inland/innenpolitik/abschiebung-syrien-106.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mada Masr case in Egypt puts independent journalism on trial",
-   "kurz": "A prison sentence for Lina Attalah, a court order to shut down the news portal Mada Masr and terrorism charges against an entire newsroom: Egyptian authorities…",
-   "link": "https://www.dw.com/en/mada-masr-case-in-egypt-puts-independent-journalism-on-trial/a-80285705?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T16:36:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Mada Masr case in Egypt puts independent journalism on trial",
-     "link": "https://www.dw.com/en/mada-masr-case-in-egypt-puts-independent-journalism-on-trial/a-80285705?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1707038.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T16:35:52+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1707038.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -844,29 +1107,6 @@
    ]
   },
   {
-   "titel": "Digitalminister Wildberger warnt vor Abhängigkeiten im Bereich KI",
-   "kurz": "Digitalminister Wildberger warnt vor Abhängigkeiten im Bereich KI",
-   "link": "https://www.tagesschau.de/video/video-1707016.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T15:49:11+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Iraq vows 'iron fist' response as militia threatens US embassy",
    "kurz": "Iraq has vowed a tough response after Iran-backed Kataeb Hezbollah threatened the US embassy in Baghdad and the business interests of Prime Minister Ali…",
    "link": "https://www.dw.com/en/iraq-vows-iron-fist-response-as-militia-threatens-us-embassy/a-80298358?maca=en-rss-en-all-1573-xml-mrss",
@@ -890,29 +1130,6 @@
    ]
   },
   {
-   "titel": "Starke Schneefälle in den Alpen: Straßensperrungen und Lawinengefahr",
-   "kurz": "Starke Schneefälle in den Alpen: Straßensperrungen und Lawinengefahr",
-   "link": "https://www.tagesschau.de/video/video-1707012.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T15:29:56+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Starke Schneefälle in den Alpen: Straßensperrungen und Lawinengefahr",
-     "link": "https://www.tagesschau.de/video/video-1707012.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
    "kurz": "In der Therme im brandenburgischen Bad Saarow in Brandenburg ist am Freitagabend ein 25-jähriger Mann aus Berlin durch mehrere Schüsse schwer verletzt worden…",
    "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
@@ -929,29 +1146,6 @@
      "quelle": "Tagesschau",
      "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
      "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Direkt nach Weihnachtswaffenruhe: Tote und Verletzte in der Ukraine",
-   "kurz": "Direkt nach Weihnachtswaffenruhe: Tote und Verletzte in der Ukraine",
-   "link": "https://www.tagesschau.de/video/video-1706998.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T14:34:07+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Direkt nach Weihnachtswaffenruhe: Tote und Verletzte in der Ukraine",
-     "link": "https://www.tagesschau.de/video/video-1706998.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1028,12 +1222,12 @@
    ]
   },
   {
-   "titel": "Finnland meldet Luftraumverletzung durch Russland",
-   "kurz": "Finnland meldet Luftraumverletzung durch Russland",
-   "link": "https://www.tagesschau.de/video/video-1706962.html",
+   "titel": "DR Kongo: Zahl der Ebola-Toten steigt auf mehr als 7.000",
+   "kurz": "Bei dem Ebola-Ausbruch in der Demokratischen Republik Kongo sind inzwischen mehr als 7.000 Menschen ums Leben gekommen. Fast 14.000 bestätigte Fälle wurden…",
+   "link": "https://www.tagesschau.de/ausland/afrika/ebola-tote-dr-kongo-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-26T12:39:32+01:00",
+   "zeit": "2026-12-26T13:10:16+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1042,31 +1236,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Finnland meldet Luftraumverletzung durch Russland",
-     "link": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zahl der Toten nach Überschwemmungen in Ecuador steigt auf 17",
-   "kurz": "Zahl der Toten nach Überschwemmungen in Ecuador steigt auf 17",
-   "link": "https://www.tagesschau.de/video/video-1706966.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T12:37:46+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Zahl der Toten nach Überschwemmungen in Ecuador steigt auf 17",
-     "link": "https://www.tagesschau.de/video/video-1706966.html",
+     "titel": "DR Kongo: Zahl der Ebola-Toten steigt auf mehr als 7.000",
+     "link": "https://www.tagesschau.de/ausland/afrika/ebola-tote-dr-kongo-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1097,12 +1268,12 @@
    ]
   },
   {
-   "titel": "Mann stirbt nach Schüssen - Täter auf der Flucht",
-   "kurz": "Ein Mann ist in der Region Hannover an Heiligabend auf offener Straße durch Schüsse getötet worden. Der Täter sei geflohen und werde gesucht, teilte die…",
-   "link": "https://www.tagesschau.de/inland/regional/niedersachsen/mann-in-laatzen-erschossen-leichnam-wird-heute-untersucht,laatzen-112.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T11:40:05+01:00",
+   "titel": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
+   "kurz": "Health officials say Israeli fire has killed at least four people in Gaza. Meanwhile, strikes in Yemen have killed at least six people. And Hezbollah in…",
+   "link": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-26T12:13:16-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1110,10 +1281,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Mann stirbt nach Schüssen - Täter auf der Flucht",
-     "link": "https://www.tagesschau.de/inland/regional/niedersachsen/mann-in-laatzen-erschossen-leichnam-wird-heute-untersucht,laatzen-112.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "NPR",
+     "titel": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
+     "link": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1206,29 +1377,6 @@
      "titel": "US-Kriegsschiff vor Kubas Küste gesichtet",
      "link": "https://www.dw.com/de/us-kriegsschiff-vor-kubas-küste-gesichtet/a-80297619?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nach Ende der Waffenruhe: Russland greift erneut Kiew mit Raketen an",
-   "kurz": "Kurz nach dem Ende der Waffenruhe in der Ukraine hat Russland erneut angegriffen. In Kiew starb mindestens ein Mensch, weitere wurden verletzt. Zuvor hatte es…",
-   "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T10:18:59+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nach Ende der Waffenruhe: Russland greift erneut Kiew mit Raketen an",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1390,144 +1538,6 @@
      "titel": "Edle Tropfen aus Fernost: Japans Winzer wollen klimaresistente Weine produzieren",
      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/japanischer-wein-export-100.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Neue Regierung in Nordzypern setzt auf Wiedervereinigung",
-   "kurz": "Nach der vorgezogenen Parlamentswahl in Nordzypern koalieren dort bisherige Oppositionskräfte. Dadurch könnte Bewegung in den jahrzehntelangen Konflikt um die…",
-   "link": "https://www.dw.com/de/neue-regierung-in-nordzypern-setzt-auf-wiedervereinigung/a-80297162?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-26T08:28:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Neue Regierung in Nordzypern setzt auf Wiedervereinigung",
-     "link": "https://www.dw.com/de/neue-regierung-in-nordzypern-setzt-auf-wiedervereinigung/a-80297162?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Österreich: Schneefall sorgt für Lawinengefahr und abgeschnittene Orte",
-   "kurz": "Bis zu einem Meter Neuschnee, dazu eine hohe Lawinengefahr - in Österreich sind deswegen einige Orte nicht mehr mit dem Auto zu erreichen. Am Dachstein wurden…",
-   "link": "https://www.tagesschau.de/ausland/europa/oesterreich-lawinen-schnee-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T08:21:56+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Österreich: Schneefall sorgt für Lawinengefahr und abgeschnittene Orte",
-     "link": "https://www.tagesschau.de/ausland/europa/oesterreich-lawinen-schnee-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Perspective: Another year, another chat with the man in the big red suit",
-   "kurz": "Santa comes in to Scott Simon's home like Frank Costanza, late to Festivus with the Airing of Grievances. What did Scott do wrong this year, and what's his…",
-   "link": "https://www.npr.org/2026/12/26/nx-s1-6077383/perspective-another-year-another-chat-with-the-man-in-the-big-red-suit",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-26T08:00:00-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Perspective: Another year, another chat with the man in the big red suit",
-     "link": "https://www.npr.org/2026/12/26/nx-s1-6077383/perspective-another-year-another-chat-with-the-man-in-the-big-red-suit",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Iran: Victims without justice one year after protests",
-   "kurz": "A year ago, Iranians rose up against the regime in mass protests which escalated into nationwide unrest and triggered a brutal government response.",
-   "link": "https://www.dw.com/en/iran-victims-without-justice-one-year-after-protests/a-80295560?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T07:40:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Iran: Victims without justice one year after protests",
-     "link": "https://www.dw.com/en/iran-victims-without-justice-one-year-after-protests/a-80295560?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Al Jazeera network banned from operating in Pakistan",
-   "kurz": "The broadcaster says the move, made in part because of its coverage of a militant attack, undermines press freedom.",
-   "link": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-26T07:05:51Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Al Jazeera network banned from operating in Pakistan",
-     "link": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Japan's defence minister admits failures over soldier's death",
-   "kurz": "The case of a young soldier allegedly beaten to death during a training session has shocked Japan.",
-   "link": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-26T05:10:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Japan's defence minister admits failures over soldier's death",
-     "link": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
