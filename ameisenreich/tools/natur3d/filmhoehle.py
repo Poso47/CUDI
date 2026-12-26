@@ -435,25 +435,25 @@ def fluss(L,x):   # weiche Kurve durch alle Punkte, ohne an ihnen stehen zu blei
     h=T(k+1)-T(k); q=(x-T(k))/h; m0=(P(1)-P(0))/(T(1)-T(0)) if k==0 else m(k); m1=m(k+1)
     return (2*q**3-3*q*q+1)*P(k)+(q**3-2*q*q+q)*h*m0+(3*q*q-2*q**3)*P(k+1)+(q**3-q*q)*h*m1
 # Zeit, Winkel (0 = von vorn), Abstand, Höhe, Blick x, Blick z, Brennweite, Neigung
-FLA=[(0,66,4.4,1.55,.0,.10,30,.10),(.9,36,3.5,.80,.0,.08,28,.02),(1.7,2,2.6,.02,.0,.10,25,-.10),(2.3,-20,2.1,-.16,.06,.10,23,-.20),(2.75,-20,1.65,.02,.08,.06,21,-.10),(3.0,-9,1.05,.05,.08,.03,18,.10),(3.2,0,.56,.02,.06,.0,15,.32)]
+FLA=[(0,66,4.4,1.55,.0,.10,30,.10),(.9,36,3.5,.80,.0,.08,28,.02),(1.7,2,2.6,.02,.0,.10,25,-.10),(2.3,-20,2.1,-.16,.06,.10,23,-.20),(2.75,-20,1.65,.02,.08,.06,21,-.10),(3.0,-9,1.15,.05,.08,.03,18,.10),(3.2,0,.80,.02,.06,.0,15,.32)]
 # Zeit, Ort x y z, Blick x y z, Brennweite, Neigung
-FLB=[(0,.0,-8.6,.30,.05,-6.0,.32,15,.32),(.45,.12,-6.4,.40,.25,-4.0,.26,15,.58),(.85,.55,-4.2,.32,.85,-1.6,.22,17,.34),(1.15,1.20,-2.35,.24,.92,-.4,.20,20,.10),(1.60,1.42,-1.22,.24,.80,-.24,.20,23,-.05),(2.0,1.02,-1.40,.32,.58,-.10,.26,22,-.06),(2.45,.26,-1.94,.46,.14,.0,.40,21,-.01),(2.89,.0,-2.12,.50,.0,.0,.42,20.5,0)]
+FLB=[(0,.0,-8.6,.30,.05,-6.0,.32,15,.32),(.45,.12,-6.4,.40,.25,-4.0,.26,15,.58),(.85,.55,-4.2,.32,.85,-1.6,.22,17,.34),(1.15,1.20,-2.35,.24,.92,-.4,.20,20,.10),(1.60,1.32,-1.02,.23,.74,-.22,.20,23,-.05),(2.0,1.02,-1.40,.32,.58,-.10,.26,22,-.06),(2.45,.26,-1.94,.46,.14,.0,.40,21,-.01),(2.89,.0,-2.12,.50,.0,.0,.42,20.5,0)]
 def flug(t):
     if t<T_IN:
         a,r_,h,bx,bz,br,ro=fluss(FLA,(t-29.5)/(T_IN-29.5)*FL_A); a=math.radians(a); p=KM+V((bx+S(a)*r_,-C(a)*r_,h)); z=KM+V((bx,0,bz))
     else: q=fluss(FLB,(t-T_IN)/(T_ENT-T_IN)*FL_B); p=KM+V(q[:3]); z=KM+V(q[3:6]); br,ro=q[6:]
     return p,(z-p).to_track_quat('-Z','Y')@Quaternion((0,0,1),float(ro)),float(br),(z-p).length
-TUN=[]; _z=__import__('random').Random(77); TM=lambda y:fluss([(k_[2],k_[1],k_[3]) for k_ in FLB[:4]],y); TW=lambda y:.80+.42*sanft(-3.6,-2.1,y)   # Mitte und Weite des Tunnels
+TUN=[]; _z=__import__('random').Random(77); TM=lambda y:fluss([(k_[2],k_[1],k_[3]) for k_ in FLB[:4]],y); TW=lambda y:.80+.42*sanft(-3.6,-2.1,y)+2.6*sanft(-2.35,-.6,y); TX=lambda y:1-sanft(-2.35,-.6,y)   # Mitte und Weite des Tunnels
 _n=Netz(_g); _x={}
-for a in range(61):   # Wand aus Seide: vorn dunkel, zur Kammer hin hell
+for a in range(69):   # Wand aus Seide: vorn dunkel, zur Kammer hin hell, hinter der Kammer geschlossen
     for b in range(49):
-        q=b/48*TAU; y=-9.2+7.05*a/60; m_=TM(y); w_=TW(y)*(1+.10*noise.noise(V((C(q)*2,S(q)*2,y*1.3)))); h=max(0,min(1,.06+.62*sanft(-8.8,-2.6,y)+.55*noise.noise(V((C(q)*4,S(q)*4,y*.9))))); _x[a,b]=_pt(_n,KM+V((m_[0]+C(q)*w_*1.12,y,m_[1]+S(q)*w_*.82)),mi(hx('#3a1608'),hx('#e79c40'),h))
-_n.f+=[(_x[a,b],_x[a,b+1],_x[a+1,b+1],_x[a+1,b]) for a in range(60) for b in range(48)]; TUN.append(_fe(_n,'tunnelwand'))
+        q=b/48*TAU; y=-9.2+7.05*a/44 if a<=44 else -2.15+3.4*min(1,(a-44)/16)+.3*max(0,a-60)/8; m_=TM(y); w_=TW(y)*(1+.10*noise.noise(V((C(q)*2,S(q)*2,y*1.3))))*min(1,(68.01-a)/8); h=max(0,min(1,.06+.62*sanft(-8.8,-2.6,y)-.22*sanft(-1.6,.6,y)+.55*noise.noise(V((C(q)*4,S(q)*4,y*.9))))); _x[a,b]=_pt(_n,KM+V((m_[0]*TX(y)+C(q)*w_*1.12,y,m_[1]+S(q)*w_*.82)),mi(hx('#3a1608'),hx('#e79c40'),h))
+_n.f+=[(_x[a,b],_x[a,b+1],_x[a+1,b+1],_x[a+1,b]) for a in range(68) for b in range(48)]; TUN.append(_fe(_n,'tunnelwand'))
 _n=Netz(sm)
-for i in range(1500):   # Fäden rundum, die sich leicht drehen und sich nach vorn öffnen
-    q0=_z.uniform(0,TAU); L_=_z.uniform(.6,2.2); y0=_z.uniform(-9.2,-2.05-L_); dr=_z.uniform(-1.1,1.1); f0=_z.choice((.97,.94,.90,.82,.66)) if i%7 else _z.uniform(.36,.6); dk=(.0035+.009*_z.random()**2.4)*(1 if f0>.62 else .7); P_=[]
+for i in range(2300):   # Fäden rundum, die sich leicht drehen und sich nach vorn öffnen
+    q0=_z.uniform(0,TAU); L_=_z.uniform(.6,2.2); y0=_z.uniform(-9.2,-2.05-L_) if i<1500 else _z.uniform(-2.9,-.5); dr=_z.uniform(-1.1,1.1); f0=_z.choice((.97,.94,.90,.82,.66)) if i%7 and i<1500 else _z.uniform(.36,.6) if i<1500 else _z.uniform(.93,.98); dk=(.0035+.009*_z.random()**2.4)*(1 if f0>.62 else .7); P_=[]
     for j_ in range(15):
-        u=j_/14; y=y0+L_*u; q=q0+dr*u; m_=TM(y); r_=TW(y)*(f0+.02*S(i*1.7+u*4)); P_.append(KM+V((m_[0]+C(q)*r_*1.12,y,m_[1]+S(q)*r_*.82)))
+        u=j_/14; y=y0+L_*u; q=q0+dr*u; m_=TM(y); r_=TW(y)*(f0+.02*S(i*1.7+u*4)); P_.append(KM+V((m_[0]*TX(y)+C(q)*r_*1.12,y,m_[1]+S(q)*r_*.82)))
     _ro(_n,P_,lambda t_,d_=dk:d_*(.3+.7*S(min(1,t_*.96+.02)*math.pi)**.4),mi(hx('#ffeccb'),hx('#d9954f'),_z.random()),5)
 TUN.append(_fe(_n,'seidentunnel')); [setattr(b,q_,False) for b in TUN for q_ in('visible_shadow','visible_diffuse','visible_glossy')]
 DEHN=[(0,8.3,1),(8.3,11.6,1.75),(11.6,29.5,1),(29.5,T_IN,FL_A/(T_IN-29.5)),(T_IN,T_ENT,FL_B/(T_ENT-T_IN)),(T_ENT,31.4,6.5),(31.4,ENDE,1)]; FILM=sum((b_-a_)*k_ for a_,b_,k_ in DEHN)
@@ -562,5 +562,5 @@ for i in LISTE:
     im_flug=29.5<=t<T_ENT; fz=(t-T_IN)/(T_ENT-T_IN)*FL_B if im_flug else 9
     for b in TUN: b.hide_render=not(0<=fz<1.6)
     TUN[2].location=kamera(t)[0]+V((.0,.75,.30)); TUN[2].data.energy=15*(1-sanft(.8,1.4,fz)) if 0<=fz<1.6 else 0
-    if im_flug: c.dof.aperture_fstop=4.5 if fz<0 else 3.2
+    if im_flug: c.dof.aperture_fstop=4.5 if fz<0 else 3.2; c.dof.focus_distance=max(.12,ab_-(.62 if fz<0 else 0))
     r.filepath=ziel; bpy.ops.render.render(write_still=True); print('BILD',i,round(t,2),round(time.time()-t1,1),flush=True)
