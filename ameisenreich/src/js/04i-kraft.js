@@ -90,6 +90,7 @@ function kTreffer(c,a,e,dmg){
 function kSieg(a){ if (a && ur(a.sp) === 'm1') a.lt = -99; }
 // ---------- Sie wird gebissen: Rückgabe = Schaden, der ankommt ----------
 function kGebissen(a,d){
+  if (a.gnk > G.t) return 0;
   const c = a.c, g = G, e = kVon; if (!isZ(a.sp)) return d;
   switch (ur(a.sp)){
     case 'w0': if (e && kBereit(a)){ a.kt = g.t; kk(c).ziel = {e, bis:g.t+5, fam:'w'}; for (const o of kArt(c,a,4,o => zFam(o) === 'w')) o.cd = 0; kFx(c,a,'ring',1,'#ff8ac0'); } break;
@@ -104,6 +105,31 @@ function kGebissen(a,d){
   }
   return d;
 }
+// ---------- Gnadenstoß der Legendären: Wirkung im Spiel. Die Szene dazu zeigt 05p-gnade.js, entschieden wird nur hier ----------
+const KGW = {weit:4, starr:3, halt:2, wolke:6, wolkeW:8, spiegel:4, ruhe:5, schutz:4, um:1.5, umW:14};
+function kgWirk(c,a,e){   // nach dem letzten Treffer. Rückgabe: 'doppelt' = doppeltes Futter, 'lager' = Beute sofort im Lager
+  if (!c || !c.rev || !a || a.dead || !NATUR[a.sp] || e.z) return ''; const art = kGnadeArt(a.sp); if (!art) return ''; const g = G, K = kk(c); if (g.t-(K.gnT ?? -99) < KGN.pause || rnd() > (kBoss(e) ? KGN.boss : KGN.anteil)) return ''; K.gnT = g.t;
+  const N = kNahe(c,a,KGW.weit).filter(o => o !== e), s = stF(a.sp); let r = '';
+  switch (art){
+    case 'parapo': for (const o of N) kStarr(o,KGW.starr); break;
+    case 'dino': for (const o of N) kStarr(o,KGW.halt); break;
+    case 'w4': r = 'doppelt'; break;
+    case 's4': r = 'lager'; break;
+    case 't4': K.wolke = {inn:a.inn ? {i:e.inn ? e.inn.i : a.inn.i} : null, x:e.x, y:e.y, a, b:g.t+KGW.wolke, d:KGW.wolkeW*s}; break;
+    case 'o4': a.hp = a.maxHp; kFx(c,a,'plus',1.2,'#ff6a7a'); break;
+    case 'h4': for (const o of N) kZurueck(c,o,6); break;
+    case 'z4': { const [p,q] = N; for (const o of [p,q]) if (o) kStarr(o,KGW.spiegel); if (q) K.spiegel = {p,q,a,b:g.t+KGW.spiegel}; } break;
+    case 'b4': a.uns = Math.max(a.uns || 0,g.t+KGW.ruhe); break;
+    case 'm4': for (const o of N) kKlein(o) ? kZurueck(c,o,8) : kStarr(o,KGW.halt); break;
+    case 'k4': a.gnk = g.t+KGW.schutz; break;
+    case 'g4': for (const o of N){ kStarr(o,KGW.um); kSchaden(c,a,o,KGW.umW*s); } break;
+  }
+  if (!kGnade(a,e,true)) kFx(c,a,'text',1.6,KGNS[art][0]); return r;
+}
+function kgTakt(c,dt){   // Giftwolke und Spiegelspiel wirken nach
+  const K = kk(c), W = K.wolke, S = K.spiegel, t = G.t; if (W){ if (t > W.b) K.wolke = null; else { for (const o of kNahe(c,W,2)) kSchaden(c,W.a,o,W.d*dt); if (t-(W.f ?? -9) > .7){ W.f = t; kFx(c,W,'gift',1,'#6ad0ff'); } } }
+  if (S){ if (t > S.b || S.p.hp <= 0 || S.q.hp <= 0) K.spiegel = null; else for (const [o,u] of [[S.p,S.q],[S.q,S.p]]) kSchaden(c,S.a,o,u.maxHp*(kBoss(u) ? .02 : .1)*dt); }
+}
 // ---------- Tod: Rucksack, letztes Opfer, Rückkehr ----------
 function kTote(c){
   vTote(c);
@@ -115,7 +141,7 @@ function kTote(c){
 // ---------- Auren und Pläne, alle 6 Schritte ----------
 function kVolk(c){
   if (G.steps%6 === 0) zuVolk(c);
-  const g = G, R = c.rev; if (c.kk && c.kk.g !== g) c.kk = null; const K = kk(c); if (K.fx.length) K.fx = K.fx.filter(f => g.t-f.t < f.d); if (g.steps%6) return;
+  const g = G, R = c.rev; if (c.kk && c.kk.g !== g) c.kk = null; const K = kk(c); if (K.fx.length) K.fx = K.fx.filter(f => g.t-f.t < f.d); if (g.steps%6) return; kgTakt(c,.2);
   const L = c.ants.filter(a => !a.dead && isZ(a.sp)), hat = sp => L.some(a => ur(a.sp) === sp && a.inn), rvU = u => c.rev.deck.find(d => ur(d) === u && rvReady(c,d)) || u; K.klima = false; K.riegel = null; K.bluete = null; K.schwarm = false; if (!L.length){ K.pf = null; return; }
   if (hat('t2') && rvReady(c,rvU('t2'))) K.klima = true;
   if (hat('w1')) K.riegel = rvTiles(c,rvU('w1'));

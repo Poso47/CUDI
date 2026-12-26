@@ -575,9 +575,9 @@ function invHit(c,a,u,dmg,neben){ if (!neben){ a.bisT = G.t; kHieb(a,u); }
   u.hitT = G.t; faNachTreffer(u); if (f.venom){ u.stun = Math.max(u.stun,.8); u.ven = 4; }
   if (u.hp <= 0 && !u.done){ u.done = true; invDead(c,u,a); }
 }
-function invDead(c,u,a){ if (a) kGnade(a,u); faBeuteTot(c,u); if (u.inn) leiche(c,{...u, sp:0},u);
-  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; kSieg(a); zuSieg(c,a,u,!!(u.king || u.boss)); const food = ((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0), ch = (I ? I.chit : 10)*(1+qE(c,'r','g'))+(u.chB || 0);
-  if (u.inn && c.nest.t[u.inn.i] === 0) beute(c,u.inn.i,food,ch); else { rein(c,food,0,'carcass'); c.mat.chit += ch; }
+function invDead(c,u,a){ const gw = kgWirk(c,a,u); faBeuteTot(c,u); if (u.inn) leiche(c,{...u, sp:0},u);
+  const I = INSECTS[u.k] || (INV_X[u.k].sp ? INV_X[u.k] : null); c.st.kills++; kSieg(a); zuSieg(c,a,u,!!(u.king || u.boss)); const food = (((I ? I.food : 60)+u.loot)*.6+(a && NATUR[a.sp].fx.prey || 0))*(gw === 'doppelt' ? 2 : 1), ch = (I ? I.chit : 10)*(1+qE(c,'r','g'))+(u.chB || 0);
+  if (u.inn && gw !== 'lager' && c.nest.t[u.inn.i] === 0) beute(c,u.inn.i,food,ch); else { rein(c,food,0,'carcass'); c.mat.chit += ch; }
   if (u.k === 'spider'){ G.spiderKills++; toast('Die Wolfsspinne ist besiegt!','good'); sfx('thud',.7); }
 }
 function invStep(c,u,dt){

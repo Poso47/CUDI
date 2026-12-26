@@ -71,9 +71,9 @@ function hitBug(att,b,dmg){ att.bisT = G.t; kHieb(att,b);
   b.lh = G.t; if (b.n) b.n.alarm = G.t; faNachTreffer(b);
   if (rnd() < .3) fxHit(b.x,b.y, arm > .4 ? '#cfe0ea' : '#fff1c9');
   if (I.beh === 'dead' && !faEcht(b) && b.play <= 0 && rnd() < .12) b.play = 3;
-  if (b.hp <= 0){ if (!b.z) kGnade(att,b); if (b.z) zVerloren(b); else zuSieg(c,att,b,!!(b.king || b.boss)); kSieg(att); faTod(b);
+  if (b.hp <= 0){ const gw = att.c === c ? kgWirk(c,att,b) : ''; if (b.z) zVerloren(b); else zuSieg(c,att,b,!!(b.king || b.boss)); kSieg(att); faTod(b);
     c.st.kills++; gainXp(c, 5+b.maxHp*.12*(1+arm)); if (c.mat) c.mat.chit += I.chit*(1+.15*b.T)*(1+qE(c,'r','g'));
-    dropCrumb(b.x,b.y,I.food+b.carry); fxDust(b.x,b.y,4,b.r); fxKadaver(b,b.z ? 26*ANT_VIS*1.35*zGr(b.z.sp) : bugSz(b.k,b.T)*(b.king ? 1.9 : 1)); if (I.chit >= 2.5 && c.isPlayer) fxText(b.x,b.y-14,'+'+Math.round(I.chit*(1+.15*b.T))+' Chitin','#9fe0d6');
+    { const n = (I.food+b.carry)*(gw === 'doppelt' ? 2 : 1); if (gw === 'lager') rein(c,n,0,'carcass'); else dropCrumb(b.x,b.y,n); } fxDust(b.x,b.y,4,b.r); fxKadaver(b,b.z ? 26*ANT_VIS*1.35*zGr(b.z.sp) : bugSz(b.k,b.T)*(b.king ? 1.9 : 1)); if (I.chit >= 2.5 && c.isPlayer) fxText(b.x,b.y-14,'+'+Math.round(I.chit*(1+.15*b.T))+' Chitin','#9fe0d6');
     vetUp(att);
   }
 }

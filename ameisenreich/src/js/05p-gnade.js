@@ -91,6 +91,7 @@ const KGNS = {
     'Sein Körper reißt alle Feinde um, auf die er fällt.']};
 const KGFAM = {ant:'parapo',w:'w4',t:'t4',s:'s4',o:'o4',h:'h4',z:'z4',b:'b4',m:'m4',k:'k4',g:'g4'};
 function kGnadeArt(sp){ if (!NATUR[sp] || kSelten(sp) < 3) return ''; const u = ur(sp); if (KGNS[u]) return u; if (isG(sp)){ const g = SPECIES[sp].zu; return [g.a,g.b].find(k => k && KGNS[k]) || KGFAM[zuFam(g.a)] || 'dino'; } return KGFAM[zuFam(sp)] || 'dino'; }
+const kgText = sp => { const a = kGnadeArt(sp); return a ? `<p><b>Gnadenstoß „${KGNS[a][0]}“:</b> ${KGNS[a][KGNS[a].length-1]}</p>` : ''; };   // steht auf jeder legendären Karte
 // Aufruf nach dem letzten Treffer. true = die Szene läuft, der Körper liegt erst danach da
 function kGnade(a,z,immer){ if (!KGNADE || !KP.an || !a || !z || !a.sp) return 0; const art = kGnadeArt(a.sp), d = KD.get(a), e = KD.get(z); if (!art || !d || !e || !d.T || !e.T || d.O !== e.O || d.sig || e.sig) return 0; const O = d.O, t = O.t; if (O.S.length || t-d.lt > .4 || t-e.lt > .4) return 0;
   if (!immer && (t-KGN.letzte < KGN.pause && t >= KGN.letzte || KZUF() > (z.king || z.boss ? KGN.boss : KGN.anteil))) return 0; KGN.letzte = t; const [n,dauer,f] = KGNS[art], ganz = dauer+1, A = d.T, Z = e.T; for (const T of [A,Z]) Object.assign(T,{zappel:0,rollZ:1,glueh:null,h:T.hov ? T.h : 0,vh:0});
