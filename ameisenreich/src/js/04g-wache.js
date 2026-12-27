@@ -37,7 +37,7 @@ function wHalt(o,dt){
   let h = o.fest, f = WA.griff; if (h && (h.dead || h.griff !== o)) h = o.fest = null;
   if (!h && !wStark(o) && !(INSECTS[o.k] && INSECTS[o.k].fly)){ let d = wReich(o); for (const a of wReihe(c)) if (a.kette && a.kette.length > 1 && !a.dead && wAb(a,o) < d){ d = wAb(a,o); h = a; } f = 1; if (h) steerTo(o,h.x,h.y,.4); }   // an der Reihe der Rasenameisen kommt keiner vorbei
   if (!h) return false; const kerf = !!INSECTS[o.k]; if (!kerf && !o.tr) o.cd = (o.cd || 0)-dt; o.a += Math.sin(G.t*16)*.05;
-  if (!(o.cd > 0)){ o.cd = 1.2; o.bisT = G.t; kHieb(o,h); if (o.tr) trBiss(o,h,f); else if (kerf) bite(o,h,INSECTS[o.k].dmg*(o.king ? G.cfg.story.king.dmg : 1)*f); else { h.hp -= wTeilen(h,TUNE.spiderBite*f); fxHit(h.x,h.y,'#e0573f'); if (h.hp <= 0) wTot(h); } }
+  if (!(o.cd > 0)){ o.cd = 1.2; o.bisT = G.t; kHieb(o,h); if (o.tr) trBiss(o,h,f); else if (kerf) bite(o,h,INSECTS[o.k].dmg*(o.king ? kingOf(G.cfg.story,c.rev).dmg : 1)*f); else { h.hp -= wTeilen(h,TUNE.spiderBite*f); fxHit(h.x,h.y,'#e0573f'); if (h.hp <= 0) wTot(h); } }
   return true;
 }
 

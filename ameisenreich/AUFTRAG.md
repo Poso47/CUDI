@@ -543,3 +543,6 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - Teilweise: Killcams (4 von 12 im Spiel), Thronpass (nur Anzeige), neuer Stil (nicht alle Seiten), Fähigkeiten „nicht nur eine Zahl“, Laden nach Fortschritt (Pakete ja, erste Seite kaum)
 - Fehlt: Freunde-Belohnung, neuer Film samt Königinnenwahl, Auswahl/Ziehen der Killcams, sechs lustige, echtes Bezahlen, Werbevideos, eigener Server
 - Später nach Plan: Bienen, Spinnen, Rüstungen, Nest-Designs
+- **Balance der Geschichte (27.12., läuft):** Testspieler `revier-bot.mjs gut - wache`, je Level 4 bis 8 Läufe. Neue Zahlen ○: 12 (weniger je Welle, Nester schwächer), 13 (Ameisenlöwe hält 2000 statt 2200, erste Welle später und leichter), 22, 24, 36 und 41 mit einer Blattlausherde mehr als Futterquelle, 24 mit schwächeren Wespennestern, 33 mit weniger Ohrwürmern unter dem Laub, Hirschkönig und Sandohrwurm etwas schwächer. Ziel: normale Level etwa 6 von 8, Prüfungen etwa 5 von 8 Siege.
+- [x] Absturz behoben: Level 48, wenn ein Boss eine Verteidigerin beißt (`04g-wache.js`)
+- [x] Absturz behoben: Raupe trägt eine Sammlerin weg, wurde für eine Räuberin gehalten (`04q-feindart.js`, Feld heißt jetzt `trag`)

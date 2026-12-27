@@ -84,7 +84,7 @@ function faHaelt(b,dt){ const a = b.halt; if (!a) return false; if (a.dead || !a
 function faFest(a,dt){   // Ameise: gepackt, geschleudert oder mit einer Raupe unterwegs. true = Schritt vergeben
   if (a.pack){ const o = a.pack.o; if (o.hp > 0 && !o.gone && o.halt === a) return true; a.pack = null; }
   if (a.wurf){ const w = a.wurf; if (G.t < w.bis){ if (!a.inn){ const x = a.x+w.vx*dt, y = a.y+w.vy*dt; if (!blocked(x,y)){ a.x = x; a.y = y; } a.a += 9*dt; } return true; } a.wurf = null; }
-  if (a.traegt){ const b = a.traegt, c = a.c; if (b.hp <= 0 || b.tr !== a || !b.tarn){ a.traegt = null; return false; } if (a.inn){ b.tr = null; a.traegt = null; return false; }
+  if (a.traegt){ const b = a.traegt, c = a.c; if (b.hp <= 0 || b.trag !== a || !b.tarn){ a.traegt = null; return false; } if (a.inn){ b.trag = null; a.traegt = null; return false; }
     steerTo(a,c.x,c.y,.35); move(a,revSpd(a)*.75*dt); b.x = a.x+Math.cos(a.a)*11; b.y = a.y+Math.sin(a.a)*11; b.a = a.a+1.57; if (faD(a,c) < NEST_R){ if (c.rev.kugel) return true; a.traegt = null; faRaupeRein(c,b); enter(a); } return true; }
   return false; }
 
@@ -140,8 +140,8 @@ const FAB = {
     if (b.tz && !L.includes(b.tz)) b.tz = null; if (!b.tz && (G.steps+(b.T|0))%60 === 0 && (G.graeb || []).length < 3){ const l = L.filter(f => !f.wer && faD(f,b.n) < 640 && !G.bugs.some(o => o !== b && o.tz === f)); b.tz = faNah(b,l,900); } if (!b.tz || b.tg) return false;
     if (faD(b,b.tz) < 7){ L.splice(L.indexOf(b.tz),1); b.tz = null; b.gr = 6; fxDust(b.x,b.y,5,8); return true; } faGeh(b,b.tz.x,b.tz.y,INSECTS.toten.spd,dt); return true; },
   grille(b,dt,c){ if (!b.wave || !c.rev.waveOn) return false; if (b.gr){ b.gr -= dt; b.hitA = G.t-.2; if (G.steps%8 === 0) fxDust(b.x,b.y,2,9); if (b.gr <= 0) faBeben(c,b); return true; } if (faD(b,c) < 250){ b.gr = 2; return true; } return false; },
-  raupe(b,dt,c){ if (!b.wave || !b.tarn) return false; if (b.tr){ if (b.tr.dead || b.tr.traegt !== b) b.tr = null; else return true; } const d = faD(b,c); if (c.rev.marsch && d < FN.fund) fnFund(c,b); if (d > 210) return false;
-    if ((G.steps+(b.x|0))%15 === 0){ const a = faNah(b,faDraussen(c,o => SAM(o) && !o.carry && !o.traegt),130); if (a){ b.tr = a; a.traegt = b; faText(b,'Brut gefunden!','#ffb8c8'); return true; } } if (d < NEST_R+6 && !c.rev.kugel){ faRaupeRein(c,b); return true; } faGeh(b,c.x,c.y,faTempo(b),dt); return true; },
+  raupe(b,dt,c){ if (!b.wave || !b.tarn) return false; if (b.trag){ if (b.trag.dead || b.trag.traegt !== b) b.trag = null; else return true; } const d = faD(b,c); if (c.rev.marsch && d < FN.fund) fnFund(c,b); if (d > 210) return false;
+    if ((G.steps+(b.x|0))%15 === 0){ const a = faNah(b,faDraussen(c,o => SAM(o) && !o.carry && !o.traegt),130); if (a){ b.trag = a; a.traegt = b; faText(b,'Brut gefunden!','#ffb8c8'); return true; } } if (d < NEST_R+6 && !c.rev.kugel){ faRaupeRein(c,b); return true; } faGeh(b,c.x,c.y,faTempo(b),dt); return true; },
   libelle(b,dt,c){ if (!b.wave) return false; if (b.geht) return faHeim(b,dt); const R = c.rev, sp = faTempo(b); if (!R.waveOn) return false; if (b.jT === undefined) b.jT = G.t+70;
     if (b.beute){ const n = fnNest(b,'libelle')[0]; b.carry = Math.max(b.carry,1); if (n && faD(b,n) > 30 || !n && faD(b,c) < 520) faGeh(b,n ? n.x : b.x*2-c.x,n ? n.y : b.y*2-c.y,sp,dt); else { if (n) n.loot += b.carry; b.carry = 0; b.beute = 0; b.zug2 = (b.zug2 || 0)+1; if (b.zug2 > 1) b.hp = -1; } return true; }
     if (b.sturz){ const a = b.sturz; if (a.dead || a.inn){ b.sturz = null; return true; } b.sT -= dt; if (faSaeure(a.x,a.y,80)){ b.sturz = null; b.cd = 5; b.hp -= 7; faText(a,'Vertrieben!','#d9ff8a'); fxHit(b.x,b.y,'#d9ff8a'); return true; } faGeh(b,a.x,a.y,sp*(b.sT < .5 ? 1.5 : .9),dt,.35);
@@ -170,7 +170,7 @@ function faRein(c,b,i){ invade(c,b.k,b.T,b.hp,b.maxHp,b.wave,false); const u = c
 
 // ---- Raupe und Raubwanze: getarnt im Nest, bis du sie antippst
 function faRaupeRein(c,b){ const l = brutOrte(c), z = l.length ? l : zTiles(c,BRUT).filter(i => c.nest.t[i] === 0); faRein(c,b,z.length ? z[(rnd()*z.length)|0] : undefined); }
-function faEnttarnt(o,tipp){ if (!o.tarn) return; o.tarn = 0; o.ent = 1; if (o.tr){ o.tr.traegt = null; o.tr = null; } faText(o,'Enttarnt!','#ffe9a0'); if (!o.inn) fxRing(o.x,o.y,'#ffd37a'); if (tipp) sfx('good',.35); }
+function faEnttarnt(o,tipp){ if (!o.tarn) return; o.tarn = 0; o.ent = 1; if (o.trag){ o.trag.traegt = null; o.trag = null; } faText(o,'Enttarnt!','#ffe9a0'); if (!o.inn) fxRing(o.x,o.y,'#ffd37a'); if (tipp) sfx('good',.35); }
 const faBeissbar = (c,u) => c.ants.filter(a => a.inn && !a.dead && tdist(a.inn.i,u.inn.i) <= 1).filter((a,i,l) => kBeissbar(u,a,l)).filter((a,i,l) => !NATUR[a.sp].fx.warn || l.every(o => NATUR[o.sp].fx.warn));   // Schutzkräfte der Ameisen gelten auch gegen besondere Angriffe
 const FAI = {
   earwig:(c,u,dt) => !!u.halt && faHaelt(u,dt),
