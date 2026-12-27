@@ -25,7 +25,7 @@ function resize(){
 new ResizeObserver(resize).observe(cv);
 
 function clampCam(){
-  const g = G;
+  const g = G; if (g.uw) return elKamera();
   const minZ = Math.min(VW/g.W, VH/g.H);
   cam.z = Math.max(minZ, Math.min(3, cam.z));
   const vw = VW/cam.z, vh = VH/cam.z;
@@ -65,7 +65,7 @@ const TRAIL_B = [[1.1,.22],[1.5,.34],[1.9,.48],[2.3,.62]];
 let TRC = null, TRD = null, TRW = null;
 function drawTrails(x0,y0,x1,y1){ // weiche, dezente Duftbahn (Gitter → Bild, geglättet hochskaliert)
   const g = G, c = g.colonies[0], F = c.foodP, Hm = c.homeP, W = g.GW;
-  const gx0 = Math.max(0,(x0/CELL|0)-1), gy0 = Math.max(0,(y0/CELL|0)-1), gx1 = Math.min(W-1,(x1/CELL|0)+1), gy1 = Math.min(g.GH-1,(y1/CELL|0)+1);
+  const gx0 = Math.max(0,((x0-g.x0)/CELL|0)-1), gy0 = Math.max(0,((y0-g.y0)/CELL|0)-1), gx1 = Math.min(W-1,((x1-g.x0)/CELL|0)+1), gy1 = Math.min(g.GH-1,((y1-g.y0)/CELL|0)+1);
   const w = gx1-gx0+1, h = gy1-gy0+1; if (w < 1 || h < 1) return;
   if (!TRC || TRC.width !== w || TRC.height !== h){ TRC = document.createElement('canvas'); TRC.width = w; TRC.height = h; TRD = TRC.getContext('2d').createImageData(w,h); }
   const d = TRD.data; let any = false;
@@ -80,10 +80,10 @@ function drawTrails(x0,y0,x1,y1){ // weiche, dezente Duftbahn (Gitter → Bild, 
   for (const [st,n,m] of [[4,w,h],[w*4,h,w]]) for (let k=0;k<m;k++){ let o = st === 4 ? k*w*4+3 : k*4+3, v = 0, a = d[o]; for (let i=0;i<n;i++,o+=st){ const c = d[o], e = i < n-1 ? d[o+st] : c; if (!c && (v || e)){ const q = v ? o-st : o+st; d[o-3] = d[q-3]; d[o-2] = d[q-2]; d[o-1] = d[q-1]; } d[o] = (v+c*2+e)/4; v = c; } }   // Ränder weich
   TRC.getContext('2d').putImageData(TRD,0,0);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-  TRW = weichBild(TRC,4,TRW); weichAuf(TRW, gx0*CELL, gy0*CELL, w*CELL, h*CELL);
+  TRW = weichBild(TRC,4,TRW); weichAuf(TRW, g.x0+gx0*CELL, g.y0+gy0*CELL, w*CELL, h*CELL);
   // Lichtpunkte treiben über der Futterspur
   const S = duftLicht(), t = performance.now()/1000; let n = 0; ctx.globalCompositeOperation = 'lighter';
-  for (let y=0;y<h && n<70;y++) for (let x=0;x<w;x++){ const u = gx0+x, v = gy0+y, z = hash2(u,v,71); if (z > .11) continue; const f = F[v*W+u]; if (f < .08 || f < Hm[v*W+u]*.4) continue; const p = .5+.5*Math.sin(t*1.7+z*900), r = (4+z*46)*(.7+.5*p); ctx.globalAlpha = Math.min(1,Math.sqrt(f)*1.2)*(.25+.65*p); ctx.drawImage(S[z*999%3|0],(u+.5)*CELL+Math.sin(t*.8+z*300)*4-r,(v+.5)*CELL-3-p*5-r,r*2,r*2); if (++n > 70) break; }
+  for (let y=0;y<h && n<70;y++) for (let x=0;x<w;x++){ const u = gx0+x, v = gy0+y, z = hash2(u,v,71); if (z > .11) continue; const f = F[v*W+u]; if (f < .08 || f < Hm[v*W+u]*.4) continue; const p = .5+.5*Math.sin(t*1.7+z*900), r = (4+z*46)*(.7+.5*p); ctx.globalAlpha = Math.min(1,Math.sqrt(f)*1.2)*(.25+.65*p); ctx.drawImage(S[z*999%3|0],g.x0+(u+.5)*CELL+Math.sin(t*.8+z*300)*4-r,g.y0+(v+.5)*CELL-3-p*5-r,r*2,r*2); if (++n > 70) break; }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
 }
 let DLI = null;
@@ -389,7 +389,7 @@ function render(){
   if (g.shake > 0){ shx = (Math.random()-.5)*g.shake*14; shy = (Math.random()-.5)*g.shake*14; } if (KAUS && KAUS.g === g){ const q = kBeben(KAUS); shx += q[0]*.25*z; shy += q[1]*.25*z; }
   ctx.setTransform(DPR*z,0,0,DPR*z,(-cam.x*z+shx)*DPR,(-cam.y*z+shy)*DPR);
   ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingEnabled = true; ctx.drawImage(g.bg,0,0,g.W,g.H);
+  ctx.imageSmoothingEnabled = true; if (g.uw) elLand(); else ctx.drawImage(g.bg,0,0,g.W,g.H);
   const x0 = cam.x-30, y0 = cam.y-30, x1 = cam.x+VW/z+30, y1 = cam.y+VH/z+30;
   const inView = (x,y) => x>x0 && x<x1 && y>y0 && y<y1;
   const fogOn = !g.demo;
@@ -712,6 +712,7 @@ function drawFlag(c){
 
 function renderMini(){
   if (!G.bg) return;   // direkt nach dem Start ist die Wiese noch nicht gemalt
+  if (G.uw) return elMini();
   const g = G, mw = mini.width, mh = mini.height, sx = mw/g.W, sy = mh/g.H;
   mctx.setTransform(1,0,0,1,0,0);
   mctx.imageSmoothingEnabled = true;

@@ -69,7 +69,7 @@ function faSag(k,t,art = 'danger',gap = 40){ const S = G.faS || (G.faS = {}); if
 const faGeh = (b,x,y,spd,dt,q = .2) => { steerTo(b,x,y,q); wander(b,.15); b.ph += spd*dt*.3; b.idle = false; bugMove(b,spd*dt); };
 function faHeim(b,dt){   // zurück ins eigene Nest oder über den Rand, dort ist sie weg
   const n = fnNest(b,b.k)[0], c = faVolk(), sp = faTempo(b)*1.1; if (n){ if (faD(b,n) < 26){ n.loot += b.carry || 0; b.carry = 0; b.hp = -1; } else faGeh(b,n.x,n.y,sp,dt); }
-  else if (faD(b,c) > 560 || b.x < 34 || b.y < 34 || b.x > G.W-34 || b.y > G.H-34) b.hp = -1; else faGeh(b,b.x*2-c.x,b.y*2-c.y,sp,dt); return true; }
+  else if (faD(b,c) > 560 || !drin(b.x,b.y,34)) b.hp = -1; else faGeh(b,b.x*2-c.x,b.y*2-c.y,sp,dt); return true; }
 const faDraussen = (c,f) => c.ants.filter(a => !a.inn && !a.dead && !a.pack && !a.wurf && f(a)), SAM = a => a.task === 'sammeln' || a.task === 'spaehen';
 const faNah = (o,l,r) => { let b = null, d = r; for (const a of l){ const q = faD(a,o); if (q < d){ d = q; b = a; } } return b; };
 const faSaeure = (x,y,r) => faVolk().ants.some(a => !a.inn && !a.dead && NATUR[a.sp].fx.acid && Math.hypot(a.x-x,a.y-y) < r);

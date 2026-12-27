@@ -1,7 +1,8 @@
-const gi = (x,y) => ((y/CELL)|0)*G.GW + ((x/CELL)|0);
-function blocked(x,y){ if (x<1||y<1||x>=G.W-1||y>=G.H-1) return true; return G.obst[gi(x,y)] === 1; }
+// g.x0, g.y0: linke obere Ecke des Spielfelds. Nur in der endlosen Welt ungleich 0, dort wächst das Feld mit
+const gi = (x,y) => (((y-G.y0)/CELL)|0)*G.GW + (((x-G.x0)/CELL)|0), drin = (x,y,r) => x > G.x0+r && y > G.y0+r && x < G.x0+G.W-r && y < G.y0+G.H-r;
+function blocked(x,y){ if (!drin(x,y,1)) return true; return G.obst[gi(x,y)] === 1; }
 function blockedR(x,y,r){ return blocked(x,y)||blocked(x+r,y)||blocked(x-r,y)||blocked(x,y+r)||blocked(x,y-r); }
-function sample(grid,x,y){ if (x<0||y<0||x>=G.W||y>=G.H) return 0; return grid[gi(x,y)]; }
+function sample(grid,x,y){ if (!drin(x,y,0)) return 0; return grid[gi(x,y)]; }
 function angDiff(a,b){ let d = b-a; while (d>Math.PI) d -= Math.PI*2; while (d<-Math.PI) d += Math.PI*2; return d; }
 function steerTo(a,tx,ty,rate){ const d = angDiff(a.a, Math.atan2(ty-a.y,tx-a.x)); a.a += Math.max(-rate,Math.min(rate,d)); }
 function wander(a,amt){ a.a += (rnd()-.5)*amt; }
@@ -25,7 +26,7 @@ function deposit(grid,a,decay){
 function move(e,dist){
   if (G.nassF && G.nassF[gi(e.x,e.y)] && !zuFlug(e)) dist *= .45;   // im Wasser kommen alle nur langsam voran
   const nx = e.x+Math.cos(e.a)*dist, ny = e.y+Math.sin(e.a)*dist;
-  if (blocked(nx,ny) && !(zuFlug(e) && nx > 1 && ny > 1 && nx < G.W-1 && ny < G.H-1)){ e.a += (rnd()<.5?1:-1)*(.9+rnd()*1.3); return; }
+  if (blocked(nx,ny) && !(zuFlug(e) && drin(nx,ny,1))){ e.stk = G.t; e.a += (rnd()<.5?1:-1)*(.9+rnd()*1.3); return; }
   e.x = nx; e.y = ny;
 }
 function nearFood(x,y,range){
@@ -42,12 +43,12 @@ function buildHash(){
   for (const b of g.buckets) b.length = 0;
   for (const c of g.colonies) for (const a of c.ants){
     if (a.inn) continue;   // unter der Erde
-    const gx = Math.min(g.HW-1,(a.x/HC)|0), gy = Math.min(g.HH-1,(a.y/HC)|0);
+    const gx = Math.min(g.HW-1,((a.x-g.x0)/HC)|0), gy = Math.min(g.HH-1,((a.y-g.y0)/HC)|0);
     g.buckets[gy*g.HW+gx].push(a);
   }
 }
 function nearestEnemy(a,range,anyColony){
-  const g = G, rc = Math.ceil(range/HC), cx = (a.x/HC)|0, cy = (a.y/HC)|0;
+  const g = G, rc = Math.ceil(range/HC), cx = ((a.x-g.x0)/HC)|0, cy = ((a.y-g.y0)/HC)|0;
   let best = null, bd = range*range;
   for (let gy=Math.max(0,cy-rc); gy<=Math.min(g.HH-1,cy+rc); gy++)
     for (let gx=Math.max(0,cx-rc); gx<=Math.min(g.HW-1,cx+rc); gx++)
@@ -80,7 +81,7 @@ function dropCrumb(x,y,amt){
   else if (!blocked(x,y)) makeFood(x,y,'carcass',amt+3);
 }
 function reveal(x,y,r){
-  const g = G, cx = (x/FC)|0, cy = (y/FC)|0;
+  const g = G, cx = ((x-g.x0)/FC)|0, cy = ((y-g.y0)/FC)|0;
   for (let gy=Math.max(0,cy-r); gy<=Math.min(g.FH-1,cy+r); gy++)
     for (let gx=Math.max(0,cx-r); gx<=Math.min(g.FW-1,cx+r); gx++){
       if ((gx-cx)**2+(gy-cy)**2 > r*r) continue;
@@ -88,7 +89,7 @@ function reveal(x,y,r){
       if (!g.fog[i]){ g.fog[i] = 1; g.fogDirty = true; }
     }
 }
-const seen = (x,y) => { const g = G; const gx = (x/FC)|0, gy = (y/FC)|0; return gx>=0&&gy>=0&&gx<g.FW&&gy<g.FH && g.fog[gy*g.FW+gx] === 1; };
+const seen = (x,y) => { const g = G; const gx = Math.floor((x-g.x0)/FC), gy = Math.floor((y-g.y0)/FC); return gx>=0&&gy>=0&&gx<g.FW&&gy<g.FH && g.fog[gy*g.FW+gx] === 1; };
 function addFood(c,amt){ c.food = Math.min(storeCap(c), c.food+amt); }
 
 // ---------- simulation ----------
@@ -115,9 +116,9 @@ function step(dt){
     }
   }
   if (g.t >= g.nextFood){
-    g.nextFood = g.t + (16+rnd()*10)*(g.cfg.story ? 1.7 : 1)/Math.max(.5,S.food || 1)/TUNE.foodRate/(g.uw ? 2 : 1);   // Unendlichkeit: die Hälfte wächst in Reichweite des Hügels nach, die andere irgendwo in der Welt
-    if (S.food > 0 && g.foods.filter(f => !f.regen).length < (g.cfg.story ? Math.round(g.W*g.H/360000)+(g.uw ? 14 : 5) : Math.round(g.W*g.H/200000)+8)){
-      const nah = g.uw && rnd() < .5 ? 900 : 1e9, p = findFree(rnd, nah < 1e9 ? 160 : 40, (x,y) => g.colonies.every(c => { const d = Math.hypot(x-c.x,y-c.y); return d > (g.cfg.story ? 330 : 210) && d < nah; }));
+    g.nextFood = g.t + (16+rnd()*10)*(g.cfg.story ? 1.7 : 1)/Math.max(.5,S.food || 1)/TUNE.foodRate/(g.uw ? 3 : 1);   // Unendlichkeit: Futter wächst rund um den Hügel nach. Weiter draußen liegt welches, sobald man neues Land betritt
+    if (S.food > 0 && g.foods.filter(f => !f.regen && !(g.uw && Math.hypot(f.x-g.opts.hx,f.y-g.opts.hy) > 1200)).length < (g.uw ? 30 : g.cfg.story ? Math.round(g.W*g.H/360000)+5 : Math.round(g.W*g.H/200000)+8)){
+      const nah = g.uw ? 1200 : 1e9, p = findFree(rnd, g.uw ? 160 : 40, (x,y) => g.colonies.every(c => { const d = Math.hypot(x-c.x,y-c.y); return d > (g.cfg.story ? 330 : 210) && d < nah; }));
       const kinds = S.i === 2 && g.seasons ? ['berry','berry','crumb','leaf','fruit','fruit'] : ['sugar','crumb','berry','leaf','sugar','fruit'];
       if (p) makeFood(p.x,p.y, kinds[(rnd()*kinds.length)|0]);
     }

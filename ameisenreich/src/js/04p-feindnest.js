@@ -29,7 +29,7 @@ function fnTrupp(c,w){   // false = aus keinem Nest, dann wie früher vom Rand
   const VOR = {brech:0, masse:1, dieb:2, stoer:3}, v = q => VOR[FAT[q.k].r] ?? 1; if (S.vorn) l.sort((a,b) => v(a)-v(b));   // Panzer laufen vorn
   let m = 0; const zwei = S.seiten && l.reduce((s,q) => s+q.n,0) > 3;
   for (const q of l){ const n = !q.o ? edgeSpot(c) : q.o.length > 1 && rnd() < .35 ? q.o[1] : q.o[0], a0 = Math.atan2(n.y-c.y,n.x-c.x), dreh = rnd() < .5 ? -1 : 1, V = [];
-    for (const s of zwei ? [dreh,-dreh] : [dreh]){ const w2 = a0+s*(zwei ? .7+rnd()*.9 : .35+rnd()*.75), P = {x:c.x+Math.cos(w2)*(FN.fund+60), y:c.y+Math.sin(w2)*(FN.fund+60)}; V.push(P.x > 60 && P.y > 60 && P.x < G.W-60 && P.y < G.H-60 && !blockedR(P.x,P.y,20) ? P : null); }
+    for (const s of zwei ? [dreh,-dreh] : [dreh]){ const w2 = a0+s*(zwei ? .7+rnd()*.9 : .35+rnd()*.75), P = {x:c.x+Math.cos(w2)*(FN.fund+60), y:c.y+Math.sin(w2)*(FN.fund+60)}; V.push(drin(P.x,P.y,60) && !blockedR(P.x,P.y,20) ? P : null); }
     const schein = S.schein && FAT[q.k].r === 'masse' ? Math.floor(q.n*.18) : 0, N = q.n+schein;
     for (let i=0;i<N;i++){ const b = faAus(n,q.k,q.T,0), via = V[i%V.length]; b.raus = G.t+(m++)*FN.raus+(S.spaet && i >= N/2 ? 16 : 0); b.via = via && {x:via.x+(rnd()-.5)*60, y:via.y+(rnd()-.5)*60}; if (i >= q.n) b.schein = 1; } }
   R.tn = m; R.feig = 0; R.sold0 = c.ants.filter(a => a.task === 'kampf' || a.task === 'wache').length; R.marsch = true; return true;

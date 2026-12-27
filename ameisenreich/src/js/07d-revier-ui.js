@@ -181,7 +181,7 @@ function revHud(){
   const alarm = R.inv.length ? R.inv.length+' im Nest' : fn && R.waveOn && fnDa() ? fnDa()+' kommen' : boss !== null && boss < nw ? 'Boss '+fmtT(Math.max(0,boss)) : nx ? fmtT(Math.max(0,nw)) : '';
   const at = $('sAtt'); at.hidden = !alarm; txt(at.querySelector('b'),alarm); at.classList.toggle('a',R.inv.length > 0); at.title = R.inv.length ? 'Feinde im Nest' : boss !== null && boss < nw ? bossN(L)+' kommt' : 'Nächster Angriff';
   $('app').querySelector('.stat-mat').hidden = !abChit(); revZeit(); zahmHud(); raubHud();
-  const h = (elAn() ? '<span>'+elZeit(G.t)+'</span><span>Erkundet: '+elErk(G)+' %</span>' : '')+(duelOn() ? duelInfo() : '')+(heatOn() ? '<span class="a">'+(frostOn() ? 'Schneesturm' : 'Hitze')+'</span>' : '')+(R0gb() >= 1 ? '<span class="a">Hochwasser</span>' : ''); weg('rinfo',!h); if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
+  const h = (elAn() ? '<span>'+elZeit(G.t)+'</span>' : '')+(duelOn() ? duelInfo() : '')+(heatOn() ? '<span class="a">'+(frostOn() ? 'Schneesturm' : 'Hitze')+'</span>' : '')+(R0gb() >= 1 ? '<span class="a">Hochwasser</span>' : ''); weg('rinfo',!h); if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
   chipNeu = true;
   revBar(c); revPan(c); let b = null;   // der Knopf, der als Nächstes dran ist, pulsiert
   if (T && rpan && T.feld){ const [w,ra] = T.feld, an = !w || (w === 'koen' ? rpan.k === 'queen' || rpan.k === 'duft' : rpan.sp === w); b = an ? $('rpanB').querySelector(`[data-ra="${ra}"]:not([aria-pressed="true"])`) : $('rpanB').querySelector(`.md[data-id="${w}"]`); }

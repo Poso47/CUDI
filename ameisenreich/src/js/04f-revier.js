@@ -367,7 +367,7 @@ function amble(u,tiles,k,c){   // im Revier umherlaufen
 }
 const enter = a => { if (a.c.rev && a.c.rev.kugel) return; a.inn = {i:ENT0(), j:ENT0(), t:1}; a.x = a.c.x; a.y = a.c.y; a.state = 0; };
 function trailDir(c){   // Richtung der stärksten Futterspur am Ausgang, sonst zufällig
-  let b = -1, bv = .05; const o = rnd()*6.283; for (let k=0;k<16;k++){ const w = o+k*.3927; let v = 0; for (const r of [26,40,54]){ const x = ((c.x+Math.cos(w)*r)/CELL)|0, y = ((c.y+Math.sin(w)*r)/CELL)|0; v += c.foodP[y*G.GW+x] || 0; } v *= .6+rnd()*.6; if (v > bv){ bv = v; b = w; } } return b < 0 ? o : b; }
+  let b = -1, bv = .05; const o = rnd()*6.283; for (let k=0;k<16;k++){ const w = o+k*.3927; let v = 0; for (const r of [26,40,54]){ v += c.foodP[gi(c.x+Math.cos(w)*r,c.y+Math.sin(w)*r)] || 0; } v *= .6+rnd()*.6; if (v > bv){ bv = v; b = w; } } return b < 0 ? o : b; }
 const leave = a => { if (faTorZu(a)) return; a.inn = null; a.a = a.task === 'sammeln' ? trailDir(a.c) : rnd()*6.283; a.x = a.c.x+Math.cos(a.a)*8; a.y = a.c.y+Math.sin(a.a)*8; a.state = 0; a.str = 1; };
 // Mittagshitze (Wüste, Vulkan): nur Arten mit fx.heat sammeln weiter
 const hitzeOn = () => { const H = G.cfg.story && G.cfg.story.heat; return !!H && G.t%H.every > H.every-H.dur; }, heatOn = () => hitzeOn() || frostOn(), wetterFest = F => !!F.fx.heat && !frostOn();   // frostOn: 04m-gebiete.js
@@ -398,7 +398,7 @@ function revAntStep(a,dt){
   if (!foe && a.tu && a.carry && tuHalt(a)) return;   // draußen: erst packen, dann los
   if (!foe) schlendern(a,dt);
   if (foe && foe.wave){ steerTo(a, a.x*2-foe.x, a.y*2-foe.y, .5); if (a.carry && Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); return move(a,spd*1.25*dt); }
-  if (a.task === 'sammeln' || a.task === 'spaehen'){ if (a.task === 'sammeln' || (a.carry && a.state)) workerAI(a); else scoutAI(a); }
+  if (a.task === 'sammeln' || a.task === 'spaehen'){ if (a.task === 'sammeln' || (a.carry && a.state)) workerAI(a); else scoutAI(a); if (G.uw) elLeine(a); }
   else if (a.task === 'kampf'){
     if (!kampfLos(c) && !nearBug(a,85)){ steerTo(a,c.x,c.y,.4); if (Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); return move(a,spd*dt); }
     if (R.inv.length && Math.hypot(c.x-a.x,c.y-a.y) < 300){ steerTo(a,c.x,c.y,.4); if (Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); }
@@ -411,6 +411,7 @@ function revAntStep(a,dt){
       soldierAI(a, revDmg(a)*(f.first && !a.bit ? f.first : 1)); if ((f.wolke || f.lad) && a.cd === .6) a.cd = f.wolke || f.lad; if (nearBug(a,10)) a.bit = true; else if (!nearBug(a,80)) a.bit = false;
     }
   } else { steerTo(a,c.x,c.y,.3); if (Math.hypot(c.x-a.x,c.y-a.y) < NEST_R) return enter(a); }
+  if (a.wg > G.t && G.uw && !NATUR[a.sp].fx.flug && zSchritt(a,zWeg('nest',a.c.x,a.c.y),spd*dt*(G.nassF[gi(a.x,a.y)] ? .45 : 1))) return;
   (NATUR[a.sp].fx.flug || NATUR[a.sp].fx.sprung ? frei2 : move)(a,spd*dt*(a.task === 'sammeln' || a.task === 'spaehen' ? a.tm || 1 : 1));
 }
 function dropBrood(c,a){
@@ -656,7 +657,7 @@ function revColony(c,dt){ if (elAn()) elTakt();
   if (duel) duelStep(c,dt);
   gStep(c,dt); R.maxDeep = Math.max(R.maxDeep, qDeep(c));
 }
-function edgeSpot(c){ for (let k=0;k<60;k++){ const a = rnd()*6.283, x = c.x+Math.cos(a)*430, y = c.y+Math.sin(a)*430; if (x > 40 && y > 40 && x < G.W-40 && y < G.H-40 && !blockedR(x,y,20)) return {x,y}; } return {x:Math.min(G.W-60,c.x+400), y:c.y}; }
+function edgeSpot(c){ for (let k=0;k<60;k++){ const a = rnd()*6.283, x = c.x+Math.cos(a)*430, y = c.y+Math.sin(a)*430; if (drin(x,y,40) && !blockedR(x,y,20)) return {x,y}; } return {x:Math.min(G.x0+G.W-60,c.x+400), y:c.y}; }
 function spawnWave(c,w){ if (elAn()) w = elWelle(c,w);
   if (!w.fest && fnTrupp(c,w)) return;   // fest: sofort vom Rand, nur im Testmenü
   const p = edgeSpot(c), R = c.rev; R.waveOn = true; R.warned = false;

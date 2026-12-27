@@ -81,7 +81,7 @@ function newGame(opts, saved){
   const pQ = demo ? Q_KEYS[(RQ()*Q_KEYS.length)|0] : (QUEENS[opts.queen] ? opts.queen : 'fertile');
   const biome = BIOMES[cfg.biome] ? cfg.biome : 'forest';
   const g = G = {
-    W, H, GW:Math.ceil(W/CELL), GH:Math.ceil(H/CELL), FW:Math.ceil(W/FC), FH:Math.ceil(H/FC),
+    x0:0, y0:0, W, H, GW:Math.ceil(W/CELL), GH:Math.ceil(H/CELL), FW:Math.ceil(W/FC), FH:Math.ceil(H/FC),
     HW:Math.ceil(W/HC), HH:Math.ceil(H/HC), demo, opts, cfg, seasons:cfg.seasons, spidersOn:cfg.spiders,
     goals:cfg.goals, goalDone:cfg.goals.map(() => false), spiderKills:0, bugKills:0, stat:{vets:0, events:0}, fx:[], ev:null, nextEv:200+Math.random()*120, seasonIdx:0, minHp:1, S:NEUTRAL, biome, glows:[],
     colonies:[], foods:[], spiders:[], nests:[], bugs:[], nestKills:0, insMax:0, nextNest:150, rocks:[], t:0, steps:0, over:false,
@@ -116,8 +116,8 @@ function newGame(opts, saved){
         if (cx*cx+cy*cy < r2) g.obst[gy*g.GW+gx] = 1;
       }
   }
-  for (let x=0;x<g.GW;x++){ g.obst[x]=1; g.obst[(g.GH-1)*g.GW+x]=1; }
-  for (let y=0;y<g.GH;y++){ g.obst[y*g.GW]=1; g.obst[y*g.GW+g.GW-1]=1; }
+  if (!el) for (let x=0;x<g.GW;x++){ g.obst[x]=1; g.obst[(g.GH-1)*g.GW+x]=1; }
+  if (!el) for (let y=0;y<g.GH;y++){ g.obst[y*g.GW]=1; g.obst[y*g.GW+g.GW-1]=1; }
 
   const st = cfg.story, d0 = st ? opts.level < 1 ? 210 : 250 : 210, far = st ? 420 : 300;   // Futter liegt nicht vor der Tür
   for (const c of g.colonies){
@@ -159,10 +159,10 @@ function newGame(opts, saved){
   }
   if (demo) g.fog.fill(1); else reveal(g.colonies[0].x, g.colonies[0].y, 7);
 
-  g.pherCv = document.createElement('canvas'); g.pherCv.width = g.GW; g.pherCv.height = g.GH;
+  if (!el){ g.pherCv = document.createElement('canvas'); g.pherCv.width = g.GW; g.pherCv.height = g.GH;
   g.pherCtx = g.pherCv.getContext('2d'); g.pherImg = g.pherCtx.createImageData(g.GW, g.GH);
   g.fogCv = document.createElement('canvas'); g.fogCv.width = g.FW; g.fogCv.height = g.FH;
-  g.fogCtx = g.fogCv.getContext('2d'); g.fogImg = g.fogCtx.createImageData(g.FW, g.FH);
+  g.fogCtx = g.fogCv.getContext('2d'); g.fogImg = g.fogCtx.createImageData(g.FW, g.FH); }
 
   const p = g.colonies[0];
   if (demo){ cam.z = Math.max(.7, Math.min(VW/W, VH/H)*1.6); cam.x = W/2 - VW/cam.z/2; cam.y = H/2 - VH/cam.z/2; }
@@ -206,7 +206,7 @@ function clearWay(x0,y0,x1,y1){ const n = Math.ceil(Math.hypot(x1-x0,y1-y0)/8); 
 function findFree(R, tries, test){
   const g = G;
   for (let i=0;i<tries;i++){
-    const x = 60+R()*(g.W-120), y = 60+R()*(g.H-120);
+    const x = g.x0+60+R()*(g.W-120), y = g.y0+60+R()*(g.H-120);
     if (blockedR(x,y,22) || g.nassF && g.nassF[gi(x,y)]) continue;
     if (test && !test(x,y)) continue;
     if (g.foods.some(f => Math.hypot(f.x-x,f.y-y) < 70)) continue;
@@ -235,7 +235,7 @@ function serialize(){
   return {v:SAVE_VER, ins:packInsects(), opts:g.opts, t:g.t, steps:g.steps, rain:g.rain, nextSpider:g.nextSpider, nextFood:g.nextFood,
     spiderKills:g.spiderKills, bugKills:g.bugKills||0, stat:g.stat, goalDone:g.goalDone, minHp:g.minHp, cam:{...cam},
     label:(g.cfg.title || '')+' · '+(BIOMES[g.biome] || BIOMES.forest).n+' · '+SPECIES[g.colonies[0].spKey].n, savedAt:Date.now(),
-    fog:Array.from(g.fog).join(''),
+    fog:Array.from(g.fog).join(''), feld:g.uw ? [g.x0,g.y0,g.W,g.H] : undefined, heimat:g.heimat,
     foods:g.foods.map(f => ({x:r1(f.x),y:r1(f.y),kind:f.kind,amount:r1(f.amount),max:f.max,regen:f.regen,seed:f.seed,r:r1(f.r),laub:f.laub > 0 ? r1(f.laub) : undefined,feind:f.feind || undefined})),
     spiders:g.spiders.map(s => ({kind:s.kind,x:r1(s.x),y:r1(s.y),a:r1(s.a),hp:s.hp,maxHp:s.maxHp,cd:0,ph:0,big:s.big && r1(s.big),boss:s.boss})), nextBeetle:g.nextBeetle,
     colonies:g.colonies.map(c => ({food:r1(c.food), hp:r1(c.hp), maxHp:c.maxHp, lastHit:c.lastHit, queue:c.queue, hatchT:c.hatchT,
@@ -247,6 +247,7 @@ function restoreState(d){
   const g = G;
   Object.assign(g, {t:d.t, steps:d.steps, rain:d.rain, nextSpider:d.nextSpider, nextFood:d.nextFood, nextBeetle:d.nextBeetle ?? 999,
     spiderKills:d.spiderKills, bugKills:d.bugKills||0, stat:d.stat||{vets:0,events:0}, goalDone:d.goalDone, minHp:d.minHp});
+  if (d.feld && g.uw) elFeld(...d.feld);
   for (let i=0;i<g.fog.length;i++) g.fog[i] = d.fog.charCodeAt(i) === 49 ? 1 : 0;
   g.foods = d.foods.map(f => ({...f}));
   g.spiders = d.spiders.map(s => ({...s, lastBy:null}));
@@ -271,7 +272,7 @@ function restoreState(d){
 const SAVE_VER = 2, SAVE_BAK = SAVE_KEY+'.sicherung', SAVE_BAD = SAVE_KEY+'.defekt';
 const SAVE_UP = {1:d => ({...d, v:2})};   // Version 1 → 2: Reviere kamen dazu, alte Felder unverändert
 function saveGame(){
-  if (!G || G.demo || G.over || G.opts.mode === 'duel') return;
+  if (!G || G.demo || G.over || G.opts.mode === 'duel') return; elFoto();
   if (!store.set(elAn() ? EL.key : SAVE_KEY, serialize()) && !store.warn){ store.warn = true; toast('Dein Fortschritt kann auf diesem Gerät gerade nicht gespeichert werden. Der Speicher ist voll oder gesperrt.','danger',9000); }
 }
 function tryLoad(d){

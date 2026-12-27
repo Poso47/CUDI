@@ -26,8 +26,9 @@ function vDraussen(a,spd,dt){
     const E = a.erbe; if (E){ if (a.carry || g.t-E.t > 45){ if (a.carry) a.erbe = null; else { a.erbe = null; if (E.amt) K.erbe = (K.erbe || []).concat(E); } return false; }
       if (E.amt && Math.hypot(E.x-a.x,E.y-a.y) < 12){ a.carry = E.amt; a.ck = E.ck; a.state = 1; a.str = 1; a.ak = 1; a.fo = E.f; a.erbe = null; fxText(a.x,a.y-12,'Übernommen!','#ffe58a'); return false; }
       if (!E.amt && (!E.f || E.f.amount < 1 || nearFood(a.x,a.y,34))){ a.erbe = null; return false; }
+      if (g.uw && !(a.stk > g.t-2)){ steerTo(a,E.x,E.y,.4); move(a,spd*1.15*dt); return true; }   // endlose Welt: geradeaus, die Wegekarte nur, wenn etwas im Weg ist
       if (!zSchritt(a,zWeg('erbe'+a.no%5,E.x,E.y),spd*1.15*dt)) a.erbe = null; return true; } }
-  if (ur(a.sp) === 'cata' && a.task === 'sammeln' && K.sonne && K.sonne.bis > g.t){ a.uns = g.t+.3; const f = K.sonne.f; if (!a.carry && a.state === 0 && f && f.amount >= 1 && !nearFood(a.x,a.y,34)){ zSchritt(a,zWeg('sonne',f.x,f.y),spd*dt); return true; } }
+  if (ur(a.sp) === 'cata' && a.task === 'sammeln' && K.sonne && K.sonne.bis > g.t){ a.uns = g.t+.3; const f = K.sonne.f; if (!a.carry && a.state === 0 && f && f.amount >= 1 && !(g.uw && (a.fern || Math.hypot(f.x-c.x,f.y-c.y) > elReich(c)*.75)) && !nearFood(a.x,a.y,34)){ zSchritt(a,zWeg('sonne',f.x,f.y),spd*dt); return true; } }
   return false;
 }
 // ---------- Im Nest ----------

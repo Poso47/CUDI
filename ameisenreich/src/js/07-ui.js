@@ -243,7 +243,7 @@ function paint(a,b){
   const d = Math.hypot(b.x-a.x,b.y-a.y), n = Math.max(1, Math.ceil(d/4));
   for (let i=0;i<=n;i++){
     const x = a.x+(b.x-a.x)*i/n, y = a.y+(b.y-a.y)*i/n;
-    const cx = (x/CELL)|0, cy = (y/CELL)|0, r = tool === 'erase' ? 3 : 1;
+    const cx = Math.floor((x-g.x0)/CELL), cy = Math.floor((y-g.y0)/CELL), r = tool === 'erase' ? 3 : 1;
     for (let gy=cy-r; gy<=cy+r; gy++) for (let gx=cx-r; gx<=cx+r; gx++){
       if (gx<0||gy<0||gx>=g.GW||gy>=g.GH) continue;
       const k = gy*g.GW+gx;
@@ -261,7 +261,7 @@ function tapAt(w){
 mini.addEventListener('pointerdown', e => {
   if (!G) return;
   const jump = ev => { const q = local(ev,mini), r = boxOf(mini);
-    cam.x = q.x/r.width*G.W - VW/cam.z/2; cam.y = q.y/r.height*G.H - VH/cam.z/2; clampCam(); };
+    if (G.uw) return elSprung(q.x/r.width,q.y/r.height); cam.x = q.x/r.width*G.W - VW/cam.z/2; cam.y = q.y/r.height*G.H - VH/cam.z/2; clampCam(); };
   jump(e); mini.setPointerCapture(e.pointerId);
   const mv = ev => jump(ev), up = () => { mini.removeEventListener('pointermove',mv); mini.removeEventListener('pointerup',up); };
   mini.addEventListener('pointermove',mv); mini.addEventListener('pointerup',up);

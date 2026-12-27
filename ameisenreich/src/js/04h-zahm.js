@@ -16,10 +16,10 @@ const zRar = () => { const r = rnd(); return r < .78 ? 0 : r < .95 ? 1 : r < .99
 
 // Wegekarte auf der Oberfläche: Abstand jedes Feldes zum Ziel, um Steine herum
 function zWeg(key,x,y){
-  const g = G, C = g.zweg || (g.zweg = {}), k = key+'.'+((x/CELL)|0)+'.'+((y/CELL)|0); if (C[key] && C[key].k === k) return C[key].d;
+  const g = G, C = g.zweg || (g.zweg = {}); let k = key+'.'+((x/CELL)|0)+'.'+((y/CELL)|0); if (g.uw && key.startsWith('erbe')) key = k = 'erbe'+((x/CELL)|0)+'.'+((y/CELL)|0); if (C[key] && C[key].k === k) return C[key].d; const ende = !g.uw ? 1e9 : key.startsWith('erbe') ? 1500 : 9000; if (g.uw){ const A = Object.keys(C).filter(q => q !== 'nest'); if (A.length > 7) delete C[A[0]]; }   // endlose Welt: jedes Ziel behält seine Karte, die älteste fliegt raus
   const W = g.GW, H = g.GH, d = new Int32Array(W*H).fill(-1), B = [[]], s = gi(x,y); d[s] = 0; B[0].push(s);
   const eng = i => g.obst[i-1] || g.obst[i+1] || g.obst[i-W] || g.obst[i+W];
-  for (let q=0;q<B.length;q++){ const L = B[q]; if (!L) continue; for (const i of L){ if (d[i] !== q) continue; const cx = i%W, cy = (i/W)|0;
+  for (let q=0;q<B.length && q < ende;q++){ const L = B[q]; if (!L) continue; for (const i of L){ if (d[i] !== q) continue; const cx = i%W, cy = (i/W)|0;
     for (let dy=-1;dy<2;dy++) for (let dx=-1;dx<2;dx++){ if (!dx && !dy) continue; const nx = cx+dx, ny = cy+dy; if (nx < 1 || ny < 1 || nx >= W-1 || ny >= H-1) continue; const n = ny*W+nx; if (g.obst[n] || (dx && dy && (g.obst[cy*W+nx] || g.obst[ny*W+cx]))) continue;
       const v = q+(dx && dy ? 14 : 10)+(eng(n) ? 12 : 0); if (d[n] < 0 || v < d[n]){ d[n] = v; (B[v] = B[v] || []).push(n); } } } B[q] = null; }
   C[key] = {k,d}; return d;
@@ -28,11 +28,11 @@ const zDist = (d,x,y) => { const v = d[gi(x,y)]; return v < 0 ? -1 : v*CELL/10; 
 function zSchritt(o,d,dist){   // ein Stück entlang der Wegekarte
   const W = G.GW, i = gi(o.x,o.y); let b = -1, bv = d[i] < 0 ? 1e9 : d[i];
   for (const n of [i-1,i+1,i-W,i+W,i-W-1,i-W+1,i+W-1,i+W+1]) if (d[n] >= 0 && d[n] < bv && !(n%W !== i%W && ((n/W)|0) !== ((i/W)|0) && (G.obst[((i/W)|0)*W+n%W] || G.obst[((n/W)|0)*W+i%W]))){ bv = d[n]; b = n; }
-  if (b < 0) return false; const tx = (b%W+.5)*CELL, ty = (((b/W)|0)+.5)*CELL, w = Math.atan2(ty-o.y,tx-o.x); o.a += Math.max(-.35,Math.min(.35,angDiff(o.a,w)));
+  if (b < 0) return false; const tx = G.x0+(b%W+.5)*CELL, ty = G.y0+(((b/W)|0)+.5)*CELL, w = Math.atan2(ty-o.y,tx-o.x); o.a += Math.max(-.35,Math.min(.35,angDiff(o.a,w)));
   const nx = o.x+Math.cos(w)*dist, ny = o.y+Math.sin(w)*dist; if (!blocked(nx,ny)){ o.x = nx; o.y = ny; } else { o.x = tx; o.y = ty; } return true;
 }
 function frei2(a,dist){   // fliegen und springen: Steine zählen nicht, nur der Kartenrand
-  a.x = Math.max(6,Math.min(G.W-6,a.x+Math.cos(a.a)*dist)); a.y = Math.max(6,Math.min(G.H-6,a.y+Math.sin(a.a)*dist)); if (a.x < 8 || a.y < 8 || a.x > G.W-8 || a.y > G.H-8) a.a += 1.6; }
+  a.x = Math.max(G.x0+6,Math.min(G.x0+G.W-6,a.x+Math.cos(a.a)*dist)); a.y = Math.max(G.y0+6,Math.min(G.y0+G.H-6,a.y+Math.sin(a.a)*dist)); if (!drin(a.x,a.y,8)) a.a += 1.6; }
 
 // ---------- Fähigkeiten der gezähmten Arten ----------
 const nahBrut = (c,i) => queenTiles(c).some(q => tdist(q,i) < 4) || zTiles(c,BRUT).some(q => tdist(q,i) < 4);

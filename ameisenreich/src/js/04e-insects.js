@@ -92,11 +92,11 @@ function hitNest(a,n,dmg){ a.bisT = G.t; kHieb(a,n);
 function buildBugHash(){
   const g = G; if (!g.bugBk) g.bugBk = Array.from({length:g.HW*g.HH}, () => []);
   for (const b of g.bugBk) b.length = 0;
-  for (const b of g.bugs) if (!(b.raus > g.t)) g.bugBk[Math.max(0,Math.min(g.HH-1,(b.y/HC)|0))*g.HW + Math.max(0,Math.min(g.HW-1,(b.x/HC)|0))].push(b);
+  for (const b of g.bugs) if (!(b.raus > g.t)) g.bugBk[Math.max(0,Math.min(g.HH-1,((b.y-g.y0)/HC)|0))*g.HW + Math.max(0,Math.min(g.HW-1,((b.x-g.x0)/HC)|0))].push(b);
 }
 function nearBug(a,range){
   const g = G; if (!g.bugs.length || !g.bugBk) return null;
-  const rc = Math.ceil(range/HC), cx = (a.x/HC)|0, cy = (a.y/HC)|0; let best = null, bd = range;
+  const rc = Math.ceil(range/HC), cx = ((a.x-g.x0)/HC)|0, cy = ((a.y-g.y0)/HC)|0; let best = null, bd = range;
   for (let gy=Math.max(0,cy-rc); gy<=Math.min(g.HH-1,cy+rc); gy++) for (let gx=Math.max(0,cx-rc); gx<=Math.min(g.HW-1,cx+rc); gx++)
     for (const b of g.bugBk[gy*g.HW+gx]){ if (b.hp <= 0 || faZu(b) || (b.z && (b.z.ph !== 1 || !(a.c && a.c.rally)))) continue; const d = Math.hypot(b.x-a.x,b.y-a.y)-b.r; if (d < bd){ bd = d; best = b; } }
   return best;
@@ -111,7 +111,7 @@ function bite(b,t,dmg){ b.bisT = G.t; kHieb(b,t);
 function bugMove(b,dist){
   if (!INSECTS[b.k].fly) return move(b,dist);
   b.x += Math.cos(b.a)*dist; b.y += Math.sin(b.a)*dist;
-  if (b.x < 20 || b.y < 20 || b.x > G.W-20 || b.y > G.H-20){ b.x = Math.max(20,Math.min(G.W-20,b.x)); b.y = Math.max(20,Math.min(G.H-20,b.y)); b.a += 2; }
+  if (!drin(b.x,b.y,20)){ b.x = Math.max(G.x0+20,Math.min(G.x0+G.W-20,b.x)); b.y = Math.max(G.y0+20,Math.min(G.y0+G.H-20,b.y)); b.a += 2; }
 }
 function bugStep(b,dt,i){
   const g = G, I = INSECTS[b.k], n = b.n, beh = I.beh, winter = g.S && g.S.winter && g.biome !== 'cave';
@@ -165,7 +165,7 @@ function bugStep(b,dt,i){
       }
     }
   } else if (b.raid > 0 && (n || b.wave)){   // Überfall auf den Bau des Spielers
-    b.raid -= dt; const p = g.colonies[0]; if (b.wave && p.rev && fnSuch(b,dt,spd)) return;
+    b.raid -= dt; const p = g.colonies[0]; if (g.uw && b.wave && p.rev && elUmweg(b,p,spd*dt)) return; if (b.wave && p.rev && fnSuch(b,dt,spd)) return;
     if (!p.alive) b.raid = 0;
     const d = Math.hypot(p.x-b.x,p.y-b.y);
     if (d < NEST_R+6 && p.rev){ invade(p,b.k,b.T,b.hp,b.maxHp,b.wave,b.king); b.hp = -1; return; }
@@ -190,7 +190,7 @@ function insectStep(dt){
   buildBugHash();
   const T = insT(), S = g.S, winter = S && S.winter && g.biome !== 'cave';
   for (const n of g.nests){
-    const I = INSECTS[n.k];
+    const I = INSECTS[n.k]; if (n.ruht) continue;   // endlose Welt: weit weg von allen Ameisen steht das Leben still
     if (!winter && nestBugs(n) < nestCap(n)){ n.bt += dt; if (n.bt >= I.breed*TUNE.insBreed){ n.bt = 0;
       if (T > n.T){ n.T++; const m = nestHp(n.k,n.T); n.hp += m-n.maxHp; n.maxHp = m; }   // die nächste Brut wird stärker
       addBug(n); } }
@@ -202,7 +202,7 @@ function insectStep(dt){
     }
     if (!n.known && !g.demo && g.steps%15 === 0 && seen(n.x,n.y)){ n.known = true; toast('Nest entdeckt: '+I.pl+'. '+I.d, I.dmg > 4 ? 'danger' : 'rain'); }
   }
-  for (let i=0;i<g.bugs.length;i++) if (g.bugs[i].hp > 0) bugStep(g.bugs[i],dt,i);
+  for (let i=0;i<g.bugs.length;i++) if (g.bugs[i].hp > 0 && !(g.bugs[i].n && g.bugs[i].n.ruht && !(g.bugs[i].raid > 0))) bugStep(g.bugs[i],dt,i);
   fnStep(); if (g.nests.some(n => n.gone)) g.nests = g.nests.filter(n => !n.gone);
   if (g.bugs.some(b => b.hp <= 0)) g.bugs = g.bugs.filter(b => b.hp > 0);
   if (g.insMax && !winter && g.t >= g.nextNest){   // neue Nester im Lauf des Spiels
