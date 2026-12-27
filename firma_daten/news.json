@@ -1,12 +1,59 @@
 {
- "erzeugt": "2026-12-27T09:39:07Z",
+ "erzeugt": "2026-12-27T12:50:04Z",
  "anzahl": 60,
- "bestaetigt": 16,
+ "bestaetigt": 17,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
+  {
+   "titel": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
+   "kurz": "The deaths are the first in the Saudi capital as a consequence of fighting with the Iran-backed rebel group since October.",
+   "link": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T12:01:12Z",
+   "status": "bestätigt",
+   "n_quellen": 4,
+   "unabhaengig_n": 4,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
+     "link": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "2 women killed in Riyadh as Yemen fighting escalates",
+     "link": "https://www.dw.com/en/2-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "Debris from an intercepted Houthi missile killed two women, an Egyptian and a Syrian , and injures 24 other people in Riyadh , Saudi Arabia…",
+     "link": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen , killing two people and…",
+     "link": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
    "kurz": "The incident comes a day after at least 19 people died in similar incidents in southern Nigeria.",
@@ -55,90 +102,12 @@
    ]
   },
   {
-   "titel": "2 women killed in Riyadh as Yemen fighting escalates",
-   "kurz": "In Saudi Arabia, two women were killed by falling shrapnel from an intercepted Houthi missile in Riyadh. Fighting between Houthis and government forces in…",
-   "link": "https://www.dw.com/en/2-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T17:20:00Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "2 women killed in Riyadh as Yemen fighting escalates",
-     "link": "https://www.dw.com/en/2-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "Debris from an intercepted Houthi missile killed two women, an Egyptian and a Syrian , and injures 24 other people in Riyadh , Saudi Arabia…",
-     "link": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen , killing two people and…",
-     "link": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port",
-     "eigentuemer": "staatlich (Katar)",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
-   "kurz": "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations.",
-   "link": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-26T15:19:58Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
-     "link": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Boko Haram attack kills 56 Chadian soldiers, army says",
-     "link": "https://www.dw.com/en/boko-haram-attack-kills-56-chadian-soldiers-army-says/a-80297108?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Boko Haram attack kills dozens of Chadian soldiers",
-     "link": "https://www.npr.org/2026/12/26/g-s1-161168/boko-haram-attack-kills-dozens-of-chadian-soldiers",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Spekulationen über Militäreinsatz: US-Luftwaffe verlegt Tankflugzeuge nahe Kuba",
-   "kurz": "Mehre Tankflugzeuge, ein Kriegsschiff und Drohungen - die US-Regierung erhöht den Druck auf Kuba. Planen die USA einen Angriff? Von den US-Demokraten kommen…",
+   "kurz": "Tankflugzeuge, ein Kriegsschiff und Drohungen - die US-Regierung erhöht den Druck auf Kuba. Planen die USA einen Angriff? Von den US-Demokraten kommen warnende…",
    "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-angriff-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T09:56:13+01:00",
+   "zeit": "2026-12-27T13:00:07+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -147,8 +116,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Spekulationen über möglichen Militäreinsatz der USA in Kuba",
-     "link": "https://www.tagesschau.de/video/video-1707192.html",
+     "titel": "Spekulationen über einen möglichen Militäreinsatz der USA in Kuba",
+     "link": "https://www.tagesschau.de/video/video-1707246.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -164,12 +133,43 @@
    ]
   },
   {
+   "titel": "Anhänger von Israels Ex-Premier Netanjahu protestieren gegen neue Regierung",
+   "kurz": "Anhänger von Israels Ex-Premier Netanjahu protestieren gegen neue Regierung",
+   "link": "https://www.tagesschau.de/video/video-1707240.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T12:57:39+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Erneut Proteste gegen Regierung in Israel",
+     "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Wieder Krawalle bei Protesten gegen Regierung in Israel",
+     "link": "https://www.dw.com/de/wieder-krawalle-bei-protesten-gegen-regierung-in-israel/a-80300665?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Israels Militär meldet Tod von ranghohem Hisbollah-Mitglied",
    "kurz": "Israels Militär meldet Tod von ranghohem Hisbollah-Mitglied",
    "link": "https://www.tagesschau.de/video/video-1707160.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T09:24:00Z",
+   "zeit": "2026-12-27T11:11:58+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -189,6 +189,68 @@
      "titel": "Israel tötet ranghohen Hisbollah-Kommandeur im Libanon",
      "link": "https://www.dw.com/de/israel-tötet-ranghohen-hisbollah-kommandeur-im-libanon/a-80300070?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Israel hits east Lebanon after strike kills Hezbollah leader",
+   "kurz": "Israel has carried out airstrikes in Lebanon's eastern Bekaa Valley after telling residents to evacuate. The attacks come a day after an Israeli strike killed…",
+   "link": "https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-27T10:53:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Israel kills Hezbollah chief of staff in strike south of Beirut",
+     "link": "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "An Israeli Air Force airstrike just south of Beirut , Lebanon , kills Mohammad Ali Sharf , Hezbollah 's chief of staff. (Reuters)",
+     "link": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Serbia votes for president in shadow of factory blasts",
+   "kurz": "Radomir Saicic, a prominent figure in the student protest movement, is widely seen as the frontrunner for the presidency.",
+   "link": "https://www.dw.com/en/serbia-votes-for-president-in-shadow-of-factory-blasts/a-80299723?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-27T09:46:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Serbia votes for president in shadow of factory blasts",
+     "link": "https://www.dw.com/en/serbia-votes-for-president-in-shadow-of-factory-blasts/a-80299723?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Serbia votes in presidential election in the wake of deadly factory blasts",
+     "link": "https://www.npr.org/2026/12/27/nx-s1-6093184/serbia-presidential-election-factory-blasts",
+     "eigentuemer": "gehört NPR",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -220,37 +282,6 @@
      "titel": "Israel: Pro-Netanyahu protesters clash with police in Tel Aviv",
      "link": "https://www.dw.com/en/israel-pro-netanyahu-protesters-clash-with-police-in-tel-aviv/a-80299682?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Israel kills Hezbollah chief of staff in strike south of Beirut",
-   "kurz": "In the first such strike under Prime Minister Gadi Eisenkot, Israel struck Hezbollah's Abu Issa in the south of Beirut. Hezbollah confirmed his death early…",
-   "link": "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-27T06:17:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Israel kills Hezbollah chief of staff in strike south of Beirut",
-     "link": "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "An Israeli Air Force airstrike just south of Beirut , Lebanon , kills Hezbollah 's chief of staff. (Reuters)",
-     "link": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/",
-     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -538,12 +569,12 @@
    ]
   },
   {
-   "titel": "Ausschreitungen bei Protesten in Israel gegen neue Regierung",
-   "kurz": "Ausschreitungen bei Protesten in Israel gegen neue Regierung",
-   "link": "https://www.tagesschau.de/video/video-1707190.html",
+   "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
+   "kurz": "In der Therme im brandenburgischen Bad Saarow in Brandenburg ist am Freitagabend ein 25-jähriger Mann aus Berlin durch mehrere Schüsse schwer verletzt worden…",
+   "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T10:37:45+01:00",
+   "zeit": "2026-12-27T13:38:43+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -552,8 +583,169 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Erneut Proteste gegen Regierung in Israel",
-     "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
+     "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
+     "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Andreas Herz, ARD Wien, zzt. Belgrad, zur Präsidentschaftswahl in Serbien",
+   "kurz": "Andreas Herz, ARD Wien, zzt. Belgrad, zur Präsidentschaftswahl in Serbien",
+   "link": "https://www.tagesschau.de/video/video-1707244.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T13:00:03+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Andreas Herz, ARD Wien, zzt. Belgrad, zur Präsidentschaftswahl in Serbien",
+     "link": "https://www.tagesschau.de/video/video-1707244.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Saarländische Ministerpräsidentin Rehlinger zweifelt an Entlastung durch Spritpreisdeckel",
+   "kurz": "Saarländische Ministerpräsidentin Rehlinger zweifelt an Entlastung durch Spritpreisdeckel",
+   "link": "https://www.tagesschau.de/video/video-1707250.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T12:57:29+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Saarländische Ministerpräsidentin Rehlinger zweifelt an Entlastung durch Spritpreisdeckel",
+     "link": "https://www.tagesschau.de/video/video-1707194.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Hezbollah's top military commander killed in Israeli air strike",
+   "kurz": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+   "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T12:36:21Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Hezbollah's top military commander killed in Israeli air strike",
+     "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Silvester: Ärztepräsident dringt auf Böllerverbote auf Landesebene",
+   "kurz": "Bundesweit gibt es wohl vorerst kein Böllerverbot zu Silvester. Unter anderem die Bundesärztekammer fordert deswegen, dass Bundesländer eigene Verbote erlassen…",
+   "link": "https://www.tagesschau.de/inland/boellerverbot-bundesaerztekammer-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T12:02:27+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Silvester: Ärztepräsident dringt auf Böllerverbote auf Landesebene",
+     "link": "https://www.tagesschau.de/inland/boellerverbot-bundesaerztekammer-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kaffeekapseln ohne Plastik: Wirklich besser für die Umwelt?",
+   "kurz": "Immer mehr Kaffeehersteller ersetzen Plastikkapseln durch biologisch abbaubare Alternativen. Doch die Verpackung macht nur etwa zehn Prozent des…",
+   "link": "https://www.dw.com/de/kaffeekapseln-ohne-plastik-wirklich-besser-für-die-umwelt/a-80279326?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-27T11:39:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Kaffeekapseln ohne Plastik: Wirklich besser für die Umwelt?",
+     "link": "https://www.dw.com/de/kaffeekapseln-ohne-plastik-wirklich-besser-für-die-umwelt/a-80279326?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Einbrecher stehlen eine Tonne Silvester-Feuerwerk",
+   "kurz": "Einbrecher haben im Landkreis Wittenberg etwa eine Tonne Pyrotechnik aus einem Lagercontainer eines Supermarkts gestohlen. Dank Zeugen konnten die Täter - samt…",
+   "link": "https://www.mdr.de/nachrichten/sachsen-anhalt/dessau/wittenberg/supermarkt-container,feuerwerk-einbruch-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T10:48:42+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Einbrecher stehlen eine Tonne Silvester-Feuerwerk",
+     "link": "https://www.mdr.de/nachrichten/sachsen-anhalt/dessau/wittenberg/supermarkt-container,feuerwerk-einbruch-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Frisia III\" Nordstrand, Basilika Honduras, Frauen auf Rädern in Lahore",
+   "kurz": "\"Frisia III\" Nordstrand, Basilika Honduras, Frauen auf Rädern in Lahore",
+   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10652.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T10:45:02+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "\"Frisia III\" Nordstrand, Basilika Honduras, Frauen auf Rädern in Lahore",
+     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10652.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -600,29 +792,6 @@
      "quelle": "Tagesschau",
      "titel": "tagesschau in 100 Sekunden",
      "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1707198.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Saarländische Ministerpräsidentin Rehlinger zweifelt an Entlastung durch Spritpreisdeckel",
-   "kurz": "Saarländische Ministerpräsidentin Rehlinger zweifelt an Entlastung durch Spritpreisdeckel",
-   "link": "https://www.tagesschau.de/video/video-1707194.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-27T09:50:59+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Saarländische Ministerpräsidentin Rehlinger zweifelt an Entlastung durch Spritpreisdeckel",
-     "link": "https://www.tagesschau.de/video/video-1707194.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -814,12 +983,12 @@
    ]
   },
   {
-   "titel": "Hezbollah's top military commander killed in Israeli air strike",
-   "kurz": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
-   "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
+   "titel": "Dementia symptoms can cause a psychiatric crisis. Healthcare systems aren't prepared",
+   "kurz": "Dementia causes memory problems, but can also include psychiatric symptoms that endanger the patient or others. Healthcare systems aren't prepared to treat…",
+   "link": "https://www.npr.org/2026/12/27/nx-s1-6035816/dementia-psychiatric-crisis-suicide-alzheimers-aging-montana",
+   "quelle": "NPR",
    "sprache": "en",
-   "zeit": "2026-12-27T06:48:17Z",
+   "zeit": "2026-12-27T07:00:00-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -827,10 +996,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "Hezbollah's top military commander killed in Israeli air strike",
-     "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "quelle": "NPR",
+     "titel": "Dementia symptoms can cause a psychiatric crisis. Healthcare systems aren't prepared",
+     "link": "https://www.npr.org/2026/12/27/nx-s1-6035816/dementia-psychiatric-crisis-suicide-alzheimers-aging-montana",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -907,7 +1076,7 @@
   },
   {
    "titel": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
-   "kurz": "Nach dem Wahlsieg der Studentischen Liste stehen die Zeichen in Serbien auf Reform. Heute wählt das Land nun einen neuen Staatspräsidenten. Auch hier ist der…",
+   "kurz": "Nach dem Wahlsieg der Studentischen Liste stehen die Zeichen in Serbien auf Reform. Heute wählt das Land nun den Vucic-Nachfolger. Auch hier ist der Kandidat…",
    "link": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
@@ -923,6 +1092,75 @@
      "titel": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
      "link": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Get stronger in 2027. Sign up for our 5-day Guide to Building Strength",
+   "kurz": "Over the course of a week, we'll send you the essentials of gaining muscle and strength, based on the latest research and interviews with some of the leading…",
+   "link": "https://www.npr.org/2026/12/27/g-s1-160746/get-stronger-in-2027-sign-up-for-our-5-day-guide-to-building-strength",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-27T05:01:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Get stronger in 2027. Sign up for our 5-day Guide to Building Strength",
+     "link": "https://www.npr.org/2026/12/27/g-s1-160746/get-stronger-in-2027-sign-up-for-our-5-day-guide-to-building-strength",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Quiz: It's our good news in global health exam! Please, no peeking at your phone!",
+   "kurz": "It was a tough year for global health: the Ebola outbreak, the measles resurgence, the impact of the foreign aid upheaval. But there was good news, too. We…",
+   "link": "https://www.npr.org/2026/12/27/g-s1-160423/quiz-global-health-good-news",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-27T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Quiz: It's our good news in global health exam! Please, no peeking at your phone!",
+     "link": "https://www.npr.org/2026/12/27/g-s1-160423/quiz-global-health-good-news",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The president is now in charge of picking the head of the Copyright Office",
+   "kurz": "Some copyright insiders worry that the change might politicize the usually even-handed office, during a time when there are a number of legal questions and…",
+   "link": "https://www.npr.org/2026/12/27/nx-s1-6082775/the-president-is-now-in-charge-of-picking-the-head-of-the-copyright-office",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-27T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "The president is now in charge of picking the head of the Copyright Office",
+     "link": "https://www.npr.org/2026/12/27/nx-s1-6082775/the-president-is-now-in-charge-of-picking-the-head-of-the-copyright-office",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -969,29 +1207,6 @@
      "titel": "Cuba's president vows 'no surrender' as US tensions rise",
      "link": "https://www.dw.com/en/cuba-s-president-vows-no-surrender-as-us-tensions-rise/a-80299523?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Serbia votes in presidential election in the wake of deadly factory blasts",
-   "kurz": "The presidential vote is seen as important for Serbia's student movement as it assumes control over the country's administration after toppling the government…",
-   "link": "https://www.npr.org/2026/12/27/nx-s1-6093184/serbia-presidential-election-factory-blasts",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-27T02:31:29-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Serbia votes in presidential election in the wake of deadly factory blasts",
-     "link": "https://www.npr.org/2026/12/27/nx-s1-6093184/serbia-presidential-election-factory-blasts",
-     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1113,31 +1328,8 @@
    ]
   },
   {
-   "titel": "Bilanz des Deutschen Wetterdienstes: zweitwärmster Sommer seit Aufzeichnungsbeginn",
-   "kurz": "Bilanz des Deutschen Wetterdienstes: zweitwärmster Sommer seit Aufzeichnungsbeginn",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:38:47+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Bilanz des Deutschen Wetterdienstes: zweitwärmster Sommer seit Aufzeichnungsbeginn",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mehrere südamerikanische Länder leiden an den Folgen von El Niño",
-   "kurz": "Mehrere südamerikanische Länder leiden an den Folgen von El Niño",
+   "titel": "Mehrere südamerikanische Länder leiden unter den Folgen von El Niño",
+   "kurz": "Mehrere südamerikanische Länder leiden unter den Folgen von El Niño",
    "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707098.html",
    "quelle": "Tagesschau",
    "sprache": "de",
@@ -1150,7 +1342,7 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Mehrere südamerikanische Länder leiden an den Folgen von El Niño",
+     "titel": "Mehrere südamerikanische Länder leiden unter den Folgen von El Niño",
      "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707098.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
@@ -1360,190 +1552,6 @@
      "titel": "Nor'easter could disrupt travel as millions head home after Christmas",
      "link": "https://www.npr.org/2026/12/26/nx-s1-6092745/post-christmas-noreaster-winter-storm",
      "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Drohung gegen US-Botschaft: Machtprobe mit schwerbewaffneter Miliz im Irak",
-   "kurz": "Die irakische Regierung will zahlreiche Milizen im Land entwaffnen. Der Konflikt mit einer der mächtigsten von ihnen spitzt sich zu. Die Kataib Hisbollah droht…",
-   "link": "https://www.tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T18:01:02+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Drohung gegen US-Botschaft: Machtprobe mit schwerbewaffneter Miliz im Irak",
-     "link": "https://www.tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Diese Änderungen kommen 2027 auf Versicherte zu",
-   "kurz": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T17:33:47+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Diese Änderungen kommen 2027 auf Versicherte zu",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Die AfD in Deutschland und die rechte Welle in Europa",
-   "kurz": "Die AfD in Deutschland ist nicht allein: In zahlreichen europäischen Ländern sind Parteien am rechten Rand auf dem Vormarsch oder regieren sogar. Was erklärt…",
-   "link": "https://www.dw.com/de/die-afd-in-deutschland-und-die-rechte-welle-in-europa/a-80242827?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-26T17:22:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Die AfD in Deutschland und die rechte Welle in Europa",
-     "link": "https://www.dw.com/de/die-afd-in-deutschland-und-die-rechte-welle-in-europa/a-80242827?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Why are tensions high between the US and Cuba right now?",
-   "kurz": "A series of economic sanctions and Trump's escalating threats of military action have pushed tensions with Cuba to a new high.",
-   "link": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-26T17:10:46Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Why are tensions high between the US and Cuba right now?",
-     "link": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-   "kurz": "Finland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.",
-   "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-26T16:48:08Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-     "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nach wochenlangem Kampf: Syrerin mit Tochter muss nach Damaskus zurück",
-   "kurz": "Wochenlang hat eine Syrerin mit ihrem Kind dafür gekämpft, zu ihrem Ehemann nach Deutschland einzureisen - vergeblich. Die Bundespolizei hat die beiden in…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/abschiebung-syrien-106.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T16:45:43+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nach wochenlangem Kampf: Syrerin mit Tochter muss nach Damaskus zurück",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/abschiebung-syrien-106.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Russians snap up new homes built on Ukraine 'graveyard'",
-   "kurz": "Russia is constructing high-rises in the occupied Ukrainian city of Mariupol on the sites of buildings destroyed in the invasion. Who's buying these…",
-   "link": "https://www.dw.com/en/russians-snap-up-new-homes-built-on-ukraine-graveyard/a-78360176?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T16:03:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Russians snap up new homes built on Ukraine 'graveyard'",
-     "link": "https://www.dw.com/en/russians-snap-up-new-homes-built-on-ukraine-graveyard/a-78360176?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Fact check: Did you fall for these viral fakes in 2026?",
-   "kurz": "From election interference and AI-generated fakes to wartime propaganda and heat wave myths, DW Fact Check debunked more than 100 viral falsehoods in 2026…",
-   "link": "https://www.dw.com/en/fact-check-did-you-fall-for-these-viral-fakes-in-2026/a-80270048?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T15:50:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Fact check: Did you fall for these viral fakes in 2026?",
-     "link": "https://www.dw.com/en/fact-check-did-you-fall-for-these-viral-fakes-in-2026/a-80270048?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
