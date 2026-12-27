@@ -1,0 +1,4 @@
+// node tools/entwurf-3d/wiese.mjs <Ordner> [weit,nah]
+import {createRequire} from 'module'; import {fileURLToPath} from 'url'; import fs from 'fs'; const {chromium} = createRequire('/opt/node22/lib/node_modules/')('playwright'), D = fileURLToPath(new URL('../..',import.meta.url)), [O,B = 'weit,nah'] = process.argv.slice(2);
+const b = await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}), p = await b.newPage(); p.on('pageerror',e => console.log('FEHL',e.message)); await p.goto('file://'+D+'index.html#ohnefilm&testmenue'); await p.waitForTimeout(900); await p.addScriptTag({path:D+'tools/entwurf-3d/wiese.js'});
+for (const k of B.split(',')){ const r = await p.evaluate(k => { try { return WIESE(k); } catch(e){ return 'FEHL '+e.stack.slice(0,500); } },k); r.startsWith('FEHL') ? console.log(r) : fs.writeFileSync(`${O}/${k}.png`,Buffer.from(r.split(',')[1],'base64')); } await b.close();
