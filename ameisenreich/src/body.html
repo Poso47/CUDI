@@ -58,13 +58,13 @@
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Karten</h2><span id="cardsH" class="cnt"></span><button class="back" data-go="queen" id="cardsQ">Königin</button></header>
         <div class="two"><div class="kam"><i class="twand t-wand_karten"></i><i class="trah t-kammer"></i><div class="scroll"><div class="dkr"><i class="tu t-schnur"></i><div class="dkl"><b>Dein Deck</b><div class="seg" id="cardArt" role="group" aria-label="Sammlung"><button data-ca="ameise" aria-pressed="true">Ameisen</button><button data-ca="tier" aria-pressed="false">Insekten</button><button data-ca="eigen" aria-pressed="false" hidden>Eigene</button></div></div><div id="cardDeck"></div></div><div id="larven" hidden></div><div id="grWahl" class="grw" role="group" aria-label="Kartengruppen"></div><div class="kgrid" id="cardGrid"></div></div></div><div class="side" id="cardInfo"></div></div>
       </section>
-      <section class="pg" data-p="zucht" hidden>
-        <header class="ph"><button class="back" data-back>Zurück</button><div class="seg" id="zuTabs" role="group" aria-label="Kammer"><button data-zt="zucht">Zucht</button><button data-zt="mut">Mutation</button><button data-zt="kreuz">Kreuzung</button><button data-zt="erbe">Erbstücke</button></div><div id="zuErb" aria-label="Dein Erbgut"></div></header>
-        <div id="zuInhalt"></div>
+      <section class="pg tp" data-p="zucht" hidden><i class="twand t-wand_aufg"></i><i class="trah t-rahmen"></i>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Zucht</h2><div class="stab" id="zuTabs" role="group" aria-label="Kammer"><button data-zt="zucht">Zucht<i class="tu t-tab_aus"></i></button><button data-zt="mut">Mutation<i class="tu t-tab_aus"></i></button><button data-zt="kreuz">Kreuzung<i class="tu t-tab_aus"></i></button><button data-zt="erbe">Erbstücke<i class="tu t-tab_aus"></i></button></div><div id="zuErb" class="sterb" aria-label="Dein Erbgut"></div></header>
+        <div class="scroll" id="zuInhalt"></div>
       </section>
-      <section class="pg" data-p="queen" hidden>
+      <section class="pg tp" data-p="queen" hidden><i class="twand t-wand_aufg"></i><i class="trah t-rahmen"></i>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Deine Königin</h2><nav class="ktab"><button data-kt="queen" aria-pressed="true">Königinnen<i class="tu t-tab_an"></i></button><button data-kt="killcam" aria-pressed="false">Killcams<i class="tu t-tab_aus"></i></button></nav></header>
-        <div class="two"><div class="scroll"><div class="kgrid kq" id="queenGrid"></div></div><div class="side" id="queenInfo"></div></div>
+        <div class="scroll"><div class="bu eig"><div class="w" id="queenInfo" style="--x:8;--y:0;--w:334;--h:328;--hx:48;--hy:0;--hw:334;--hh:328"></div><div class="w v86" id="queenGrid" style="--x:356;--y:0;--w:486;--h:330;--hx:7;--hy:396;--hw:486;--hh:330"></div><div class="w t-tafel" id="queenMehr" style="--x:350;--y:0;--w:492;--h:326;--hx:5;--hy:336;--hw:420;--hh:350" hidden></div></div></div>
       </section>
       <section class="pg tp" data-p="killcam" hidden><i class="twand t-wand_karten"></i><i class="trah t-rahmen"></i>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Killcams</h2><nav class="ktab"><button data-kt="queen" aria-pressed="false">Königinnen<i class="tu t-tab_aus"></i></button><button data-kt="killcam" aria-pressed="true">Killcams<i class="tu t-tab_an"></i></button></nav></header>
@@ -91,39 +91,13 @@
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Duell-Deck</h2><span class="cnt" id="ddN"></span></header>
         <div class="scroll"><div class="slots" id="ddNow"></div><p class="warn" id="ddWarn"></p><p class="lbl" id="ddL"></p><div class="strip" id="ddStrip"></div></div>
       </section>
-      <section class="pg" data-p="more" hidden>
+      <section class="pg tp" data-p="more" hidden><i class="twand t-wand_aufg"></i><i class="trah t-rahmen"></i>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Mehr</h2></header>
-        <nav class="tiles big"><button data-go="free"><b>Freies Spiel</b><small>Eigene Regeln, jede Welt</small></button><button data-go="ach"><b>Erfolge</b><small id="achCount"></small></button><button data-go="help"><b>Anleitung</b><small>Alles zum Nachlesen</small></button><button id="btnFilm"><b>Film ansehen</b><small>Das Bernsteinherz</small></button><button data-go="freunde"><b>Freunde einladen</b><small>Nektar für euch beide</small></button><button id="btnFehler"><b>Fehlerbericht</b><small id="fehlerN">Kopieren und schicken</small></button></nav>
-        <p class="nenn">Filmmusik: „Echoes Of Home“, „The Long Dark“ und „Goliath“ von Scott Buckley (scottbuckley.com.au), Lizenz CC BY 4.0, gekürzt und neu geschnitten</p>
+        <div class="scroll"><nav class="bu eig" id="mehrB"><button class="w arm r" data-go="free"><b>Freies Spiel</b><small>Eigene Regeln, jede Welt</small></button><button class="w arm l" data-go="ach"><b>Erfolge</b><small id="achCount"></small></button><button class="w arm r" data-go="freunde"><b>Freunde einladen</b><small>Nektar für euch beide</small></button><button class="w arm l" id="btnFilm"><b>Film ansehen</b><small>Das Bernsteinherz</small></button><button class="w arm r" data-go="help"><b>Anleitung</b><small>Alles zum Nachlesen</small></button><button class="w arm l" id="btnFehler"><b>Fehlerbericht</b><small id="fehlerN">Kopieren und schicken</small></button></nav></div>
       </section>
-      <section class="pg" data-p="free" hidden>
-        <header class="ph"><button class="back" data-back>Zurück</button><h2>Freies Spiel</h2><button class="pick" data-go="setup" data-pick></button><button class="go" id="btnStart">Kolonie gründen</button></header>
-        <div class="scroll"><div class="opt"><span>Insektennester</span>
-            <div class="seg" id="optDiff">
-              <button data-v="easy" aria-pressed="false">Leicht · 3</button>
-              <button data-v="normal" aria-pressed="true">Normal · 5</button>
-              <button data-v="hard" aria-pressed="false">Schwer · 8</button>
-            </div>
-          </div>
-          <div class="opt"><span>Revier</span>
-            <div class="seg" id="optSize">
-              <button data-v="small" aria-pressed="false">Klein</button>
-              <button data-v="medium" aria-pressed="true">Mittel</button>
-              <button data-v="large" aria-pressed="false">Groß</button>
-            </div>
-          </div>
-          <div class="opt col"><span>Welt</span>
-            <div class="biomes" id="biomeList"></div>
-          </div>
-          <div class="opt"><span>Jahreszeiten</span>
-            <div class="seg" id="optSeasons">
-              <button data-v="on" aria-pressed="true">Mit Winter</button>
-              <button data-v="off" aria-pressed="false">Ewiger Sommer</button>
-            </div>
-          </div>
-          
-          <div class="best" id="best"></div>
-        </div>
+      <section class="pg tp" data-p="free" hidden><i class="twand t-wand_aufg"></i><i class="trah t-rahmen"></i>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Freies Spiel</h2></header>
+        <div class="scroll"><div class="bu eig"><div class="w v76" id="biomeList" role="group" aria-label="Welt" style="--x:4;--y:0;--w:560;--h:330;--hx:3;--hy:8;--hw:560;--hh:330"></div><div class="w" style="--x:576;--y:0;--w:262;--h:330;--hx:84;--hy:290;--hw:262;--hh:330"><button class="w" data-go="setup" data-pick style="--x:0;--y:0;--w:262;--h:102"></button><span class="tt" style="--x:131;--y:114;--g:14.5">Insektennester</span><div class="w seig" id="optDiff" role="group" aria-label="Insektennester" style="--x:0;--y:122;--w:262;--h:36"><button class="w" data-v="easy" aria-pressed="false" style="--x:0.0;--y:0;--w:84.0;--h:36"><i class="tu t-brett_holz2"></i><i class="tu t-brett_gelb"></i><b>3</b></button><button class="w" data-v="normal" aria-pressed="true" style="--x:89.0;--y:0;--w:84.0;--h:36"><i class="tu t-brett_holz2"></i><i class="tu t-brett_gelb"></i><b>5</b></button><button class="w" data-v="hard" aria-pressed="false" style="--x:178.0;--y:0;--w:84.0;--h:36"><i class="tu t-brett_holz2"></i><i class="tu t-brett_gelb"></i><b>8</b></button></div><span class="tt" style="--x:131;--y:168;--g:14.5">Revier</span><div class="w seig" id="optSize" role="group" aria-label="Revier" style="--x:0;--y:176;--w:262;--h:36"><button class="w" data-v="small" aria-pressed="false" style="--x:0.0;--y:0;--w:84.0;--h:36"><i class="tu t-brett_holz2"></i><i class="tu t-brett_gelb"></i><b>Klein</b></button><button class="w" data-v="medium" aria-pressed="true" style="--x:89.0;--y:0;--w:84.0;--h:36"><i class="tu t-brett_holz2"></i><i class="tu t-brett_gelb"></i><b>Mittel</b></button><button class="w" data-v="large" aria-pressed="false" style="--x:178.0;--y:0;--w:84.0;--h:36"><i class="tu t-brett_holz2"></i><i class="tu t-brett_gelb"></i><b>Groß</b></button></div><div class="w seig" id="optSeasons" role="group" aria-label="Jahreszeiten" style="--x:0;--y:222;--w:262;--h:36"><button class="w" data-v="on" aria-pressed="true" style="--x:0.0;--y:0;--w:128.5;--h:36"><i class="tu t-brett_holz2"></i><i class="tu t-brett_gelb"></i><b>Mit Winter</b></button><button class="w" data-v="off" aria-pressed="false" style="--x:133.5;--y:0;--w:128.5;--h:36"><i class="tu t-brett_holz2"></i><i class="tu t-brett_gelb"></i><b>Immer Sommer</b></button></div><button class="w" id="btnStart" style="--x:0;--y:266;--w:262;--h:60"><i class="tu t-brett_gelb" style="--x:0;--y:0;--w:262;--h:60"></i><span class="tt du" style="--x:131;--y:26;--g:23">Kolonie gründen</span></button></div></div></div>
       </section>
       <section class="pg" data-p="setup" hidden>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Art und Königin</h2></header>
@@ -198,7 +172,7 @@
           <p>7 Welten mit eigenen Pflanzen, Licht und Gefahren. 20 Ameisenarten mit Stärken und Schwächen – in ihrer Heimatwelt laufen sie 10 % schneller. Die Königin gibt dem ganzen Volk einen zusätzlichen Bonus.</p>
           <h3>Tasten</h3>
           <p>Leertaste Pause · 1/2/3 Tempo · A/S/D Arbeiterin/Soldatin/Späherin · F Forschung · T Entwicklung · 4–0 Fähigkeiten · B Bau · M Ton · F2 Debug</p>
-        </div>
+        <p class="nenn">Filmmusik: „Echoes Of Home“, „The Long Dark“ und „Goliath“ von Scott Buckley (scottbuckley.com.au), Lizenz CC BY 4.0, gekürzt und neu geschnitten</p></div>
       </section>
     </div>
 

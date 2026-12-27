@@ -304,15 +304,10 @@ function syncMenu(){
   $('queenList').innerHTML = Q_KEYS.map(k => { const q = QUEENS[k];
     return `<button class="sp" data-q="${k}" aria-pressed="${settings.queen === k}"><b><span class="sw" style="background:${q.c};color:${q.c}"></span>${q.n}</b></button>`; }).join('');
   $('qDesc').textContent = QUEENS[settings.queen].n+': '+QUEENS[settings.queen].d;
-  $('biomeList').innerHTML = BIOME_KEYS.map(k => { const b = BIOMES[k];
-    return `<button class="bio" data-bio="${k}" aria-pressed="${settings.biome === k}" title="${b.d}" ${BIO_P[k] ? `style="background-image:url(${BIO_P[k]})"` : `data-male="bio.${k}"`}><span>${b.n}</span></button>`; }).join('');
-  bilderAn();
-  const best = store.get('ameisenreich.best2.'+settings.diff+'.'+settings.size);
-  $('best').textContent = best ? 'Schnellster Sieg mit diesen Regeln: '+fmtT(best) : '';
+  frSeite(); bilderAn();
   const sv = store.get(SAVE_KEY);
   $('btnContinue').hidden = !sv;
   $('btnPlay').classList.toggle('ghost', !!sv);
-  document.querySelectorAll('[data-pick]').forEach(b => { b.innerHTML = '<small>Dein Volk</small><b>'+SPECIES[settings.species].n+' · '+QUEENS[settings.queen].n+'</b>'; });
   if (sv) $('contInfo').textContent = sv.label+' · '+fmtT(sv.t);
 }
 $('speciesList').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b){ settings.species = b.dataset.sp; saveSettings(); syncMenu(); } });

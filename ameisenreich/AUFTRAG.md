@@ -551,3 +551,4 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - [x] Giftwolken von zwei Fähigkeiten getrennt (`K.giftw`, `K.wolke`)
 - [x] Komplettes Durchspielen (27.12., `tools/durchspiel.mjs`): ein Spielstand, nur verdiente Karten. Gefunden und behoben: Level mit Angriffsziel (Nest, Ameisenlöwe, Laufkäfer) ließen sich mit reinen Wachen starten und waren dann nicht zu gewinnen, jetzt steht der Grund auf der Deckseite. Danach Level 6, 23, 26, 31 nachgestellt. Offen beim Nutzer: Nektar-Tempo.
 - [x] Freunde einladen und Startgeschenk (27.12.). Test `freunde-test.mjs`, Fehlerliste `fehler-test.mjs`. Offen: Verbindung auf zwei echten Handys.
+- [x] Mehr, Königin, Zucht (alle vier Kammern samt Larven, Ergebnis, Mutationsliste) und Freies Spiel im getuschten Stil (27.12., `07q-seiten.js`, Prüfbilder `tools/seiten-bilder.mjs`). Offen: Seite „Dein Volk“ im freien Spiel und die Anleitung haben noch den alten Stil.
