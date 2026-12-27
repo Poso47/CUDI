@@ -514,7 +514,7 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - [ ] Üben gegen den Computer zählt voll für EXP, Tagesaufgabe und Erfolge
 **B. Spielerisch**
 - [ ] (N) Richtzeiten: Level 49 30 Min., 5 26 Min., 30 und 18 bis 22 Min. weitere acht Level. Für Handy lang, Level 5 so früh besonders
-- [ ] Belagerung startet mit dem eigenen Nest und den Fallen vom letzten Mal: Vorteil für Erfahrene, gegen „Nest komplett selbst“. ✔ Entschieden (Nutzer 27.12.: „Jaa“): beide starten jedes Mal mit leerem Nest, ohne Fallen. Bauen nach den Videos, danach Bauzeit und Computergegner neu messen
+- [x] Belagerung: beide starten jedes Mal mit leerem Nest, ohne Fallen (27.12.). Auch der Computer baut Revier für Revier. Gemessen: Nest nach 2 bis 3 Min. gegraben, nach 5 Min. etwa 55 Tiere, Bauzeit passt
 - [ ] Urei und Kronenjagd: Nest kaum angreifbar, Verteidigung bauen lohnt sich nicht
 - [ ] Duell verlassen: keine Niederlage, der andere wartet 60 s und gewinnt erst nach etwa 3 Min.; kein Wiedereinstieg
 - [ ] Niederlage: nur zwei verschiedene Tipps
