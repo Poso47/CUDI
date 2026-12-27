@@ -457,3 +457,11 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 - [ ] Gnadenstöße dritte Fassung: zwölf verschiedene Abläufe, passend zur Fähigkeit, mit Wirkung im Spiel (erst zeigen)
 - [ ] Killcam: 3 je Seltenheit (12), eine frei, Rest ziehen, tauschen, beide Spieler sehen sie (erst Skizzen, dann Laden, Auswahl, Netz)
 - [ ] Killcam: danach sechs lustige (je zwei bei Selten, Episch, Legendär), nur zum Ziehen
+
+## Ameise abschließen (Reihenfolge ✔ Nutzer 27.12.: „Jaa passt so, mach in der Reihenfolge weiter“)
+- [ ] 1 Film: Sammlerin fertig rechnen, schneiden, KI-Look prüfen, Nutzer zeigen, danach 60 Bilder
+- [ ] 2 Königinnenwahl im Kokon mit dem Film ins Testspiel (Fassung 46)
+- [ ] 3 Balance: alle Level und Modi mit dem Testspieler, Level 12 und 24 zuerst
+- [ ] 4 Komplett durchspielen: Film, Tutorial, bis 50, alle Modi
+- [ ] 5 Belohnung für eingeladene Freunde, erst Skizze
+- [ ] 6 Killcams: acht in 3D, sechs lustige, Auswahl und Ziehen (jede erst zeigen)
