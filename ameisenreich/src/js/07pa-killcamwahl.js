@@ -1,28 +1,28 @@
 // ---------- Killcams ansehen, auswählen, ziehen (Vorlage: vorlagen/killcam/auswahl.jpg) ----------
 // Alle zwölf hängen als Plakate da. Auch gesperrte lassen sich in voller Länge ansehen, sie stecken in den Juwelen
 let kcSel = null;
-const kcR = k => KCR.indexOf(k)/3|0, kcHat = k => cards.kc.includes(k), kcFehlt = () => KCR.filter(k => !kcHat(k)), kcOffen = () => aufAb('du',cards.won), KCQ = [.6,.27,.1,.03];
-// Chance je Seltenheit unter denen, die noch fehlen. min: mindestens diese Seltenheit, solange davon noch eine fehlt. Doppelte gibt es nie
-function kcVert(min = 0){ const F = kcFehlt(), m = F.some(k => kcR(k) >= min) ? min : 0, q = KCQ.map((w,r) => r >= m && F.some(k => kcR(k) === r) ? w : 0), s = q.reduce((a,b) => a+b,0); return q.map(w => s ? w/s : 0); }
-const kcChance = P => kcOffen() && kcFehlt().length ? P.kc || 0 : 0;
-function kcZieh(P){ if (Math.random() >= kcChance(P)) return null; const q = kcVert(P.km); let y = Math.random(), r = 0; while (r < 3 && (y -= q[r]) >= 0) r++; while (!q[r]) r--; const L = kcFehlt().filter(k => kcR(k) === r); return L[Math.random()*L.length|0]; }
+const kcR = k => KCR.indexOf(k)/3|0, kcHat = k => cards.kc.includes(k), kcFehlt = () => KCR.filter(k => !kcHat(k)), kcOffen = () => aufAb('du',cards.won), KCQ = [.0005,.0002,.00007,.00002];   // Chance je Karte im Paket, fest nach Seltenheit: legendär ist überall am seltensten
+// Chance je Seltenheit in einem Paket. Hat man eine Seltenheit voll, fällt nur ihre Chance weg, die anderen steigen nicht. Höchstens eine je Paket, nie doppelt
+const kcVert = P => KCQ.map((w,r) => kcOffen() && kcFehlt().some(k => kcR(k) === r) ? w*P.n : 0), kcChance = P => kcVert(P).reduce((a,b) => a+b,0);
+function kcZieh(P,y = Math.random()){ const q = kcVert(P); for (const r of [3,2,1,0]) if ((y -= q[r]) < 0){ const L = kcFehlt().filter(k => kcR(k) === r); return L[Math.random()*L.length|0]; } return null; }
+const kcProz = w => (w*100).toLocaleString('de-DE',{maximumSignificantDigits:2})+'\u00a0%';
 const kcBild = (k,css = '') => `<i class="tu t-kc_${k} kcb" style="${css}" aria-hidden="true"></i>`;
 function kcImPaket(P,kopf){   // Abschnitt im Infofenster eines Juwels
-  if (!kcChance(P)) return ''; const q = kcVert(P.km);
-  return kopf('#ff8f7a','Killcams',P.kc === 1 ? 'eine neue ist sicher dabei' : proz(P.kc)+' je Paket',cards.kc.length+' von '+KCR.length+' hast du')+`<p>So erledigt deine Königin die andere im Duell. Du ziehst nur, was dir noch fehlt: ${q.map((w,r) => w ? RKL[r]+' '+proz(Math.round(w*1000)/1000) : '').filter(Boolean).join(', ')}. Antippen zeigt sie dir.</p><div class="kcz">${kcFehlt().filter(k => q[kcR(k)]).reverse().map(k => `<button data-kv="${k}" style="--rc:${RFA[kcR(k)]}">${kcBild(k)}<b>${K3.SZ[k].n}</b></button>`).join('')}</div>`;
+  if (!kcChance(P)) return ''; const q = kcVert(P);
+  return kopf('#ff8f7a','Killcams','sehr selten',cards.kc.length+' von '+KCR.length+' hast du')+`<p>So erledigt deine Königin die andere im Duell. Jede Karte im Paket ist ein Versuch. Antippen zeigt dir die Killcam.</p><div class="ta"><small>Seltenheit</small><small>in diesem Paket</small><small>hast du</small>${[3,2,1,0].map(r => `<b style="--f:${RFA[r]}">${RAR[r].n}</b><span>${q[r] ? kcProz(q[r]) : 'alle da'}</span><span>${KCR.filter(k => kcR(k) === r && kcHat(k)).length} von 3</span>`).join('')}</div><div class="kcz">${kcFehlt().reverse().map(k => `<button data-kv="${k}" class="s${kcR(k)}" style="--rc:${RFA[kcR(k)]}">${kcBild(k)}<b>${K3.SZ[k].n}</b><small>${RAR[kcR(k)].n}</small></button>`).join('')}</div>`;
 }
 function kcSchau(k,melde){   // Vorschau: die eigene Königin siegt, ausgewachsen
   const q = cards.queen, o = q === 'gather' ? 'warrior' : 'gather', n = KCS.bilder; kcSpiel(k,{q:o,st:5,e:''},{q,st:5,e:qeVon(q) || ''},() => { if (KCS.bilder === n && melde) melde('Die Vorschau läuft auf diesem Gerät gerade nicht.'); });
 }
 function kcGewonnen(w){   // Schritt beim Öffnen: die gezogene Killcam groß
   const k = w.x.kc, r = kcR(k); $('wabe').className = 'overlay wz1 r'+r; $('wbW').className = 'twand t-wand_'+['karten','blau','lila','gold'][r]; $('wbT').textContent = 'Neue Killcam!'; $('wbOk').textContent = 'Weiter';
-  $('wbGrid').innerHTML = `<button class="kcg gr" data-kv="${k}" style="--rc:${RFA[r]}" aria-label="${K3.SZ[k].n} ansehen">${kcBild(k)}<i class="kcp"></i></button><p><b>${K3.SZ[k].n}</b>${RAR[r].n}. Auswählen kannst du sie bei deiner Königin.</p>`;
+  $('wbGrid').innerHTML = `<button class="kcg gr s${r}" data-kv="${k}" style="--rc:${RFA[r]}" aria-label="${K3.SZ[k].n} ansehen">${kcBild(k)}<i class="kcp"></i></button><p><b>${K3.SZ[k].n}</b>${RAR[r].n}. Auswählen kannst du sie bei deiner Königin.</p>`;
 }
 function renderKillcam(){
   if (!KCR.includes(kcSel)) kcSel = cards.ka; const k = kcSel, hat = kcHat(k), r = kcR(k), an = cards.ka === k, auf = kcOffen();
   const knopf = hat ? an ? ['','So siegt deine Königin','gruen'] : ['data-kw','So soll meine Königin siegen','gelb'] : auf ? ['data-kj','In Juwelen ziehen','gelb'] : ['','Ab Level '+AUFAB.du+' in Juwelen','grau'];
-  setze($('kcL'),`<div class="bu"><div class="w kcl" data-id="gross" style="${tuP(16,2,404,326)}"><button class="kcg" data-kv="${k}" style="--rc:${RFA[r]}" aria-label="${K3.SZ[k].n} ansehen">${kcBild(k)}<i class="kcp"></i><span><b>${K3.SZ[k].n}</b><small>${RAR[r].n}</small></span></button><button class="kcw" ${knopf[0] || 'disabled'}>${preis(knopf[1],0,0,372,52,20,knopf[2])}</button></div>
-  <div class="w kcr" data-id="alle" style="${tuP(432,2,396,326)}">${KCR.map((q,i) => `<button data-ks="${q}" class="${kcHat(q) ? '' : 'zu'}" aria-pressed="${q === k}" aria-label="${K3.SZ[q].n}, ${RAR[kcR(q)].n}${kcHat(q) ? '' : ', noch nicht gezogen'}" style="--rc:${RFA[kcR(q)]};--d:${[-.8,.6,-.4,.9,-.6][i%5]}deg">${kcBild(q)}<b>${K3.SZ[q].n}</b>${kcHat(q) ? q === cards.ka ? '<i class="kch"></i>' : '' : '<i class="tu t-schloss kcs"></i>'}</button>`).join('')}</div></div>`);
+  setze($('kcL'),`<div class="bu"><div class="w kcl" data-id="gross" style="${tuP(16,2,404,326)}"><button class="kcg s${r}" data-kv="${k}" style="--rc:${RFA[r]}" aria-label="${K3.SZ[k].n} ansehen">${kcBild(k)}<i class="kcp"></i><span><b>${K3.SZ[k].n}</b><small>${RAR[r].n}</small></span></button><button class="kcw" ${knopf[0] || 'disabled'}>${preis(knopf[1],0,0,372,52,20,knopf[2])}</button></div>
+  <div class="w kcr" data-id="alle" style="${tuP(432,2,396,326)}">${KCR.map((q,i) => `<button data-ks="${q}" class="s${kcR(q)}${kcHat(q) ? '' : ' zu'}" aria-pressed="${q === k}" aria-label="${K3.SZ[q].n}, ${RAR[kcR(q)].n}${kcHat(q) ? '' : ', noch nicht gezogen'}" style="--rc:${RFA[kcR(q)]};--d:${[-.8,.6,-.4,.9,-.6][i%5]}deg">${kcBild(q)}<b>${K3.SZ[q].n}</b>${kcHat(q) ? q === cards.ka ? '<i class="kch"></i>' : '' : '<i class="tu t-schloss kcs"></i>'}</button>`).join('')}</div></div>`);
 }
 const kcHinweis = t => { const L = $('kcL'); L.querySelector('.hinT')?.remove(); const x = document.createElement('p'); x.className = 'hinT'; x.textContent = t; L.appendChild(x); setTimeout(() => x.remove(),2600); };
 $('kcL').addEventListener('click', e => { const s = e.target.closest('[data-ks]'), v = e.target.closest('[data-kv]');
