@@ -561,3 +561,4 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - [ ] Alle Arten, Gegner und Gezähmte als leichte 3D-Modelle
 - [ ] Nest in 3D mit Graben, Bauen, Revieren
 - [ ] Alle Modi, Ersatz für Geräte ohne WebGL
+- [ ] GANZ AM ENDE: Aussehen vom Futter neu gestalten (Nutzer 27.12.: gefällt ihm nicht), Skizzen zuerst
