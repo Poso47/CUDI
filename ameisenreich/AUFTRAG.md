@@ -466,3 +466,34 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 - [ ] 3 Balance: alle Level und Modi mit dem Testspieler, Level 12 und 24 zuerst
 - [ ] 4 Komplett durchspielen: Film, Tutorial, bis 50, alle Modi
 - [ ] 5 Belohnung für eingeladene Freunde, erst Skizze
+
+## Check-up Ameisen (Nutzer 27.12.: „nur scannen und auflisten, nachdem wir mit den Videos fertig sind machen wir uns daran“). NICHT vor den Videos beginnen
+Schnellscan aus Code und Bildern des letzten Rundgangs (Fassung 45, 844 × 390), nichts davon nachgespielt.
+**Fehlt im Spiel**
+- [ ] Königinnenwahl im Kokon samt neuem Film (gebaut, nicht veröffentlicht)
+- [ ] Killcams: 4 von 12 in 3D im Spiel, 7 bestätigte einbauen, dazu Thron; Auswahl und Ziehen; sechs lustige
+- [ ] Belohnung für eingeladene Freunde; Bezahlen, eigener Server; Werbevideos; Rüstungen und Nest-Designs (später)
+- [ ] Einstellung „weniger Blut“ (Frage offen); Finger halten ruft Hilfe (Vorschlag, nie gebaut)
+**Fähigkeiten**
+- [ ] Feuerameise: wirkt nur bei Regen, in Gebieten ohne Regen also nie
+- [ ] Gegen die eigene Regel „nicht nur eine Zahl höher“: Rossameise, Türsteherameise, Bulldoggenameise, Treiberameise prüfen
+- [ ] Zu ähnlich: Tarnung/Unsichtbar (s1, s3, h2, m2, Schattenkönigin), Vierfachschlag (odonto, m0), Umkehren/Zögern der Feinde (w1, s2, z0, k1)
+- [ ] Doppelte Namen: Pilzgarten (Königin und Blattschneiderin), Alarmduft (Königin und Wespe)
+- [ ] Königinnen: sieben geben nur „etwas schneller/mehr“, Wirkung sichtbar machen; Sammelnde und brutrettende Kräfte in den kurzen Modi prüfen
+**Modi und Zeit**
+- [ ] Normales Duell hat kein Zeitlimit
+- [ ] Splitterraub, Urei, Kronenjagd bis 10 Minuten, Hochwasser 3+3+2, Belagerung 5 Minuten Aufbau: gegeneinander messen
+- [ ] Langes Level 49 (letzte Welle bei Spielzeit 1070, sonst 350 bis 760); Level 12 und 24 Balance
+- [ ] Alle Modi mit schwachem, gleichem und starkem Gegner sowie kleinem und großem Deck durchspielen
+**Ansicht und Überlappung**
+- [ ] Nest: schwarze Ameisen stehen als Knäuel übereinander und auf der Königin
+- [ ] Bauen: Hinweis liegt über der Baustelle, Leiste und Ameisen verdecken Bauplätze
+- [ ] Sprechblase unten verdeckt das Nest
+- [ ] Traumkarten: Name läuft rechts aus dem Bild, „Nicht nötig“ unverständlich
+- [ ] Duell: Regeltext eingeklemmt, leerer Balken unter dem Gegner, Knöpfe dicht gedrängt
+- [ ] Karten: Deckkarten und Namen sehr klein; große leere Fläche in der Mitte
+**Bedienung und Stil**
+- [ ] Alter Kachelstil: Level vorbereiten, Duell-Deck, Königin, Zucht, Mutation, Kreuzung, Mehr, Anleitung, Freies Spiel, Art und Königin, Karte der Welt, Siegfenster
+- [ ] Königin im Nest: viel Text, Bauen/Brut/Schwerpunkt in getrennten Leisten; Deck an drei Orten mit drei Bedienungen
+- [ ] Freies Spiel nutzt noch das alte Artensystem
+- [ ] Anleitung ist eine Textwand
