@@ -736,3 +736,4 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
   4. **Umzug:** drei Orte mit Vor- und Nachteil. Königin (eine Stufe jünger), zehn Beste und fünf Eier kommen mit, Karten bleiben immer.
   5. **Eigenes Volk:** jedes Jahr ein Weg aus drei, jeder mit Vor- und Nachteil, dazu Wappen, Hügel, Name.
   6. **Fortschritt:** Chronik als wachsende Wurzel, Rekorde für Jahre, Volk, Nester.
+- **„Meine Welt“: immer zufällig erzeugt, in allen Modi ✔ (Nutzer 27.12.: „Eine immer per Zufall generierte Welt, das soll generell immer so sein bei allen Modusse“):** Unendlichkeit ist die eigene Welt des Spielers, bei jeder Gründung neu erzeugt (Lage der Gebiete, Nester, Futter, Gefahren, Ereignisse). Auch Geschichte, freies Spiel und alle Duelle bekommen jedes Mal eine neu erzeugte Karte. Im Duell bekommen beide dieselbe, damit es fair bleibt ○. Die feste Karte in Skizze 2 ist nur ein Beispiel.

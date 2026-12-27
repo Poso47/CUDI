@@ -553,3 +553,4 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - [x] Freunde einladen und Startgeschenk (27.12.). Test `freunde-test.mjs`, Fehlerliste `fehler-test.mjs`. Offen: Verbindung auf zwei echten Handys.
 - [x] Mehr, Königin, Zucht (alle vier Kammern samt Larven, Ergebnis, Mutationsliste) und Freies Spiel im getuschten Stil (27.12., `07q-seiten.js`, Prüfbilder `tools/seiten-bilder.mjs`). Offen: Seite „Dein Volk“ im freien Spiel und die Anleitung haben noch den alten Stil.
 - [ ] Unendlichkeit (Einzelspieler, 27.12.): Skizzen und Plan zeigen, nach dem Ja bauen. Openworld später.
+- [ ] Zufällig erzeugte Welt in allen Modi (27.12.): prüfen, wo Karten noch fest sind, und umstellen. Im Duell dieselbe für beide.
