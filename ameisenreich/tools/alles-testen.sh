@@ -37,6 +37,7 @@ killcam killcam-test.mjs
 kcwahl killcamwahl-test.mjs
 freunde freunde-test.mjs
 endlos endlos-test.mjs
+probe3d probe3d-test.mjs
 fehler fehler-test.mjs"
 geraete=$(for t in A B C D E F; do echo "geraete$t geraete-test.mjs $t"; done; for t in 1/3 2/3 3/3; do echo "geraeteG${t%/3} geraete-test.mjs G $t"; done)
 rundgang=$(for t in neu mitte ende tiere; do echo "rund_$t rundgang.mjs $B $t"; done)
