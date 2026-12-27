@@ -463,7 +463,7 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 - [ ] 0 ZUERST Killcams, der Film rechnet nebenher: acht in 3D, dann sechs lustige als Skizzen, Auswahl und Ziehen (jede erst zeigen)
 - [ ] 1 Film: Sammlerin fertig rechnen, schneiden, KI-Look prüfen, Nutzer zeigen, danach 60 Bilder
 - [ ] 2 Königinnenwahl im Kokon mit dem Film ins Testspiel (Fassung 46)
-- [ ] 3 Balance: alle Level und Modi mit dem Testspieler, Level 12 und 24 zuerst
+- [x] 3 Balance (27.12.): alle Level und Modi mit dem Testspieler, Level 12 und 24 zuerst
 - [ ] 4 Komplett durchspielen: Film, Tutorial, bis 50, alle Modi
 - [ ] 5 Belohnung für eingeladene Freunde, erst Skizze
 
@@ -503,7 +503,7 @@ Schnellscan aus Code und Bildern des letzten Rundgangs (Fassung 45, 844 × 390),
 ### Tiefer Scan (Nutzer 27.12.: „noch intensiveren scann … Jede Zeile … Vergleich mit meinem Plan … aussehen auch … Shop auch“)
 Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen; 528 Ansichten bei 844×390 und 667×375 automatisch vermessen. (N) = im laufenden Spiel nachgewiesen, sonst aus dem Code. Noch nicht Zeile für Zeile gelesen: Zeichendateien 03, 05*, 06*, style.css, 04b/c/d, Teile von 04-sim, 04h, 04n, 07-ui, 07d, 07i, 07j, 07k, 07gc/07gd/07ge, 08*.
 **A. Echte Fehler (zuerst)**
-- [ ] (N) Level 48 mit mehreren Bossen und Dinoponera (oder Rasenameisen) im Deck: Rechenfehler, `story.king.dmg` in 04g-wache.js:40, `kingOf` nutzen. Alle Level mit `kings` prüfen
+- [x] (N) Level 48 mit mehreren Bossen und Dinoponera (oder Rasenameisen) im Deck: Rechenfehler, `story.king.dmg` in 04g-wache.js:40, `kingOf` nutzen. Alle Level mit `kings` prüfen
 - [ ] Bombardierkäfer-Fähigkeit b3: `break` steht im Kommentar, sie bekommt dazu den Schutz von k0 (04i-kraft.js)
 - [ ] `K.wolke`: Giftwolke des Gnadenstoßes und Stinkwolke k1 überschreiben sich
 - [ ] (N) Ewiger Thron verspricht „mutierte Art 100 %“. Bei 24 vollen Zuchtplätzen kommt keine, nur Erbgut
@@ -546,3 +546,6 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - **Balance der Geschichte (27.12., läuft):** Testspieler `revier-bot.mjs gut - wache`, je Level 4 bis 8 Läufe. Neue Zahlen ○: 12 (weniger je Welle, Nester schwächer), 13 (Ameisenlöwe hält 2000 statt 2200, erste Welle später und leichter), 22, 24, 36 und 41 mit einer Blattlausherde mehr als Futterquelle, 24 mit schwächeren Wespennestern, 33 mit weniger Ohrwürmern unter dem Laub, Hirschkönig und Sandohrwurm etwas schwächer. Ziel: normale Level etwa 6 von 8, Prüfungen etwa 5 von 8 Siege.
 - [x] Absturz behoben: Level 48, wenn ein Boss eine Verteidigerin beißt (`04g-wache.js`)
 - [x] Absturz behoben: Raupe trägt eine Sammlerin weg, wurde für eine Räuberin gehalten (`04q-feindart.js`, Feld heißt jetzt `trag`)
+- **Balance fertig (27.12.):** zusätzlich Level 4, 25, 27 bis 32, 34, 35, 38 bis 40, 44 leichter. Letzte Messung dieser Level: 60 von 84 Siege, danach 27/34/44 noch einmal nachgestellt (5, 7, 6 von 8).
+- **Duell-Modi (27.12., neuer Testspieler `tools/duell-bot.mjs`):** Normales Duell und Splitterraub bauen jetzt schneller auf, `DUEL_MEHR` ○: graben und brüten 1,7-fach, Ernte 1,8-fach, für beide gleich. Vorher war bei Splitterraub in 10 Minuten kein Angriff möglich. Jetzt gegen den Computer auf Level 45: Duell 14 bis 16 Min., 2 Siege, 2 Niederlagen; Splitterraub 10 Min., 2 Siege, 2 Unentschieden; Hochwasser 8 Min., 16 zu 19 Larven. Urei 13:11, Kronenjagd 12:12. Belagerung: nur die Bauzeit gemessen, nicht der Sieganteil.
+- [x] Giftwolken von zwei Fähigkeiten getrennt (`K.giftw`, `K.wolke`)

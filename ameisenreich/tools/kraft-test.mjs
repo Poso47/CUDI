@@ -68,7 +68,7 @@ T.lasius = x => { const c = x.c, l = c.ants.filter(a => a.sp === 'lasius'); retu
 const GN = {
   parapo:(x,a,u) => u.every(o => o.stun === 3), dino:(x,a,u) => u.every(o => o.stun === 2),
   w4:(x,a,u,v) => { const n = x.mit.beute, m = x.ohne.beute; return n > m*1.8 && n < m*2.2 || x.sag([n,m]); },
-  t4:(x,a,u) => { a.cd = 999; a.hp = a.maxHp = 1e6; const h = u.map(o => o.hp); x.lauf(61); const d = u.map((o,i) => h[i]-o.hp); x.lauf(200); const e = u[0].hp; x.lauf(60); return d.every(q => q > 5) && u[0].hp === e && !kk(x.c).wolke || x.sag([d,e-u[0].hp,kk(x.c).wolke && kk(x.c).wolke.b-G.t,u[0].ven,x.c.ants.map(q => q.sp+q.task)]); },
+  t4:(x,a,u) => { a.cd = 999; a.hp = a.maxHp = 1e6; const h = u.map(o => o.hp); x.lauf(61); const d = u.map((o,i) => h[i]-o.hp); x.lauf(260); const e = u[0].hp; x.lauf(60); return d.every(q => q > 5) && u[0].hp === e && !kk(x.c).giftw || x.sag([d,e-u[0].hp,kk(x.c).giftw && kk(x.c).giftw.b-G.t,u[0].ven,x.c.ants.map(q => q.sp+q.task)]); },
   s4:x => x.mit.lager > x.ohne.lager+4 || x.sag([x.mit,x.ohne]), o4:(x,a) => a.hp === a.maxHp, h4:(x,a,u,v) => u.every((o,i) => x.ent(o) < v.weg[i]) || x.sag([v.weg,u.map(x.ent)]),
   z4:(x,a,u) => { a.cd = 999; const h = u.map(o => o.hp); x.lauf(130); const g = u.filter((o,i) => o.hp < h[i]-50).length; return g === 2 || x.sag(u.map((o,i) => h[i]-o.hp)); },
   b4:(x,a) => { const j = kUns(a); const e = a.uns-G.t; return j && e > 4.9 && e <= 5; }, m4:(x,a,u,v) => u.every((o,i) => x.ent(o) < v.weg[i]),

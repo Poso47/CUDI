@@ -115,7 +115,7 @@ function kgWirk(c,a,e){   // nach dem letzten Treffer. Rückgabe: 'doppelt' = do
     case 'dino': for (const o of N) kStarr(o,KGW.halt); break;
     case 'w4': r = 'doppelt'; break;
     case 's4': r = 'lager'; break;
-    case 't4': K.wolke = {inn:a.inn ? {i:e.inn ? e.inn.i : a.inn.i} : null, x:e.x, y:e.y, a, b:g.t+KGW.wolke, d:KGW.wolkeW*s}; break;
+    case 't4': K.giftw = {inn:a.inn ? {i:e.inn ? e.inn.i : a.inn.i} : null, x:e.x, y:e.y, a, b:g.t+KGW.wolke, d:KGW.wolkeW*s}; break;
     case 'o4': a.hp = a.maxHp; kFx(c,a,'plus',1.2,'#ff6a7a'); break;
     case 'h4': for (const o of N) kZurueck(c,o,6); break;
     case 'z4': { const [p,q] = N; for (const o of [p,q]) if (o) kStarr(o,KGW.spiegel); if (q) K.spiegel = {p,q,a,b:g.t+KGW.spiegel}; } break;
@@ -127,7 +127,7 @@ function kgWirk(c,a,e){   // nach dem letzten Treffer. Rückgabe: 'doppelt' = do
   if (!kGnade(a,e,true)) kFx(c,a,'text',1.6,KGNS[art][0]); return r;
 }
 function kgTakt(c,dt){   // Giftwolke und Spiegelspiel wirken nach
-  const K = kk(c), W = K.wolke, S = K.spiegel, t = G.t; if (W){ if (t > W.b) K.wolke = null; else { for (const o of kNahe(c,W,2)) kSchaden(c,W.a,o,W.d*dt); if (t-(W.f ?? -9) > .7){ W.f = t; kFx(c,W,'gift',1,'#6ad0ff'); } } }
+  const K = kk(c), W = K.giftw, S = K.spiegel, t = G.t; if (W){ if (t > W.b) K.giftw = null; else { for (const o of kNahe(c,W,2)) kSchaden(c,W.a,o,W.d*dt); if (t-(W.f ?? -9) > .7){ W.f = t; kFx(c,W,'gift',1,'#6ad0ff'); } } }
   if (S){ if (t > S.b || S.p.hp <= 0 || S.q.hp <= 0) K.spiegel = null; else for (const [o,u] of [[S.p,S.q],[S.q,S.p]]) kSchaden(c,S.a,o,u.maxHp*(kBoss(u) ? .02 : .1)*dt); }
 }
 // ---------- Tod: Rucksack, letztes Opfer, Rückkehr ----------

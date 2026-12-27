@@ -4,7 +4,7 @@
 // Dort sinkt das Land, trocken bleibt nur der Hügel in der Mitte. Wessen Königin ertrinkt oder fällt, verliert. Leben beide, zählen die geretteten Larven.
 const FL = {bau:117, angriff:234, ende:312, marsch:9, bauen:4, brut:3, lauf:1.5, ernte:3, eile:1.55, futter:240, chit:20, K:4, ein:.21, koen:42, nass:4, qhp:430, larve:16, zaeh:2.2, platz:22};
 const flutAn = () => DU.mo === 4 && mitteAn(), flutPh = () => G.t < FL.bau ? 1 : G.t < FL.angriff ? 2 : 3, flutZeit = () => flutAn() && G.t >= FL.angriff;
-const feldAn = () => DU.mo > 1 && (DU.mo < 4 || flutZeit()), flutMehr = k => flutAn() ? FL[k] : belBaut() ? BL.mehr[k] : 1;   // schneller graben, brüten, laufen
+const feldAn = () => DU.mo > 1 && (DU.mo < 4 || flutZeit()), flutMehr = k => flutAn() ? FL[k] : belBaut() ? BL.mehr[k] : duelOn() && DU.mo < 2 ? DUEL_MEHR[k] : 1;   // schneller graben, brüten, laufen
 const FLN = ['','Aufbauen','Angreifen','Hochwasser'];
 function flutStart(c){ const N = NW*FL.K*NH*FL.K; c.food += FL.futter; c.rev.qf = c.food; c.mat.chit += FL.chit; c.maxHp = c.hp = Math.round(c.maxHp*FL.zaeh); G.fl = {M:new Float32Array(N), O:new Uint8Array(N), ver:-1, nass:new Float32Array(NW*NH), ph:1, weg:0, nr:0, los:0, raus:false, wx:[]}; Object.assign(DU.me,{rs:[], rest:0}); G.rain.next = 1e9; }
 // ---------- Wasser im eigenen Nest: fallen, sonst in der Reihe ausgleichen ----------
