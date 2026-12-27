@@ -208,7 +208,7 @@ const AUFAB = {ka:2, sc:2, au:2, du:7, zucht:28, mut:32, kreuz:36, erbe:40}, BAL
 const GRUND = ['lasius','flavus'], decktSatt = d => { for (const k of GRUND) if (!d.some(q => !isZ(q) && NATUR[q].auf.includes(NATUR[k].auf[0]))) d.unshift(k); return d; };   // jedes Deck hat eine Arbeiterin und eine Sammlerin
 const KCR = ['kopfab','schleif','keule','flucht','saug','kreisel','blick','schatten','tiefe','haut','knochen','thron'];   // alle zwölf in 3D (K3.SZ), je drei nach Seltenheit: gewöhnlich, selten, episch, legendär
 const KC_BESITZ = KCR;
-const CARDS0 = () => ({auf:[], c:{lasius:1,flavus:1}, won:0, vl:1, exp:0, st:{}, rang:1, pe:0, pl:0, deck:['lasius','flavus'], queen:'fertile', kq:['fertile'], duel:{}, lar:[], fam:[], zu:[], zl:null, erb:[0,0,0,0], zf:{}, ze:{}, mb:[], mz:0, qe:{}, kc:['kopfab'], ka:'kopfab'});
+const CARDS0 = () => ({auf:[], c:{lasius:1,flavus:1}, won:0, vl:1, exp:0, st:{}, rang:1, pe:0, pl:0, deck:['lasius','flavus'], queen:'fertile', kq:['fertile'], duel:{}, lar:[], fam:[], zu:[], zl:null, erb:[0,0,0,0], zf:{}, ze:{}, mb:[], wm:[], mz:0, qe:{}, kc:['kopfab'], ka:'kopfab'});
 const KQ_ALT = {fertile:0, armor:3, gather:5, warrior:6, scent:8, shadow:10, frost:12};   // Freischaltung bis Fassung 15
 function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden geparkt statt gelöscht
   if (!s || typeof s !== 'object' || Array.isArray(s) || ('c' in s && (!s.c || typeof s.c !== 'object'))) return null;

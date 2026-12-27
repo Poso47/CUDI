@@ -16,8 +16,9 @@ const duel10 = () => rvn() >= 10, duelWahl = () => settings.duelN === 10 && duel
 // Karten im Duell: eigene oder Zufallskarten. Zufallskarten richten sich nach dem Fortschritt der weniger weiten Seite:
 // beide bekommen gleich seltene Arten in derselben Stufe und dieselbe Königin, nur welche Arten es sind, ist Zufall.
 const duelKa = () => settings.duelKa ? 1 : 0, rangBei = w => STORY.slice(0,w).reduce((m,L) => Math.max(m,L.rang || 1),1);
+const duelMitte = () => DU.mo > 1 && DU.mo < 5;   // Urei, Kronenjagd, Hochwasser: Verteidigerinnen verlassen ihr Nest nicht und können nicht aufs Feld
 function zufallDeck(n,w,gem,eigen){   // gem = gemeinsame Zahl (Seltenheit, Königin), eigen = Zahl dieser Seite (Arten)
-  const A = mulberry32(gem*31+7), B = mulberry32(eigen*17+3), rm = w < 14 ? 1 : w < 30 ? 2 : 3, st = Math.max(1,LVR.filter(q => q <= rangBei(w)).length), F = Object.keys(NATUR).filter(k => !isG(k) && !isZ(k) && (w >= 14 || !isW(k))), D = [], zieh = (f,r) => { for (let q=r;q>=0;q--){ const L = F.filter(k => !D.includes(k) && NATUR[k].r === q && f(k)); if (L.length) return D.push(L[B()*L.length|0]); } const L = F.filter(k => !D.includes(k) && f(k)); if (L.length) D.push(L[B()*L.length|0]); };
+  const A = mulberry32(gem*31+7), B = mulberry32(eigen*17+3), rm = w < 14 ? 1 : w < 30 ? 2 : 3, st = Math.max(1,LVR.filter(q => q <= rangBei(w)).length), F = Object.keys(NATUR).filter(k => !isG(k) && !isZ(k) && (w >= 14 && !duelMitte() || !isW(k))), D = [], zieh = (f,r) => { for (let q=r;q>=0;q--){ const L = F.filter(k => !D.includes(k) && NATUR[k].r === q && f(k)); if (L.length) return D.push(L[B()*L.length|0]); } const L = F.filter(k => !D.includes(k) && f(k)); if (L.length) D.push(L[B()*L.length|0]); };
   const auf = t => k => NATUR[k].auf.includes(t), kamp = k => duelCan(k) && mitteCan(k), P = [auf('sammeln'),auf('graben'),kamp]; if (n > 5) P.push(kamp,auf('sammeln')); while (P.length < n) P.push(() => true);
   for (const f of P){ const q = A(); zieh(f,q < .5 ? 0 : q < .82 ? Math.min(1,rm) : q < .95 ? Math.min(2,rm) : rm); }
   const Q = Q_KEYS.filter(k => RQ[k].ab <= Math.max(3,w)); return {deck:D, lv:D.map(() => st), kq:Q[A()*Q.length|0] || 'fertile', qe:'', zu:[]}; }
@@ -251,7 +252,7 @@ $('btnDuel').addEventListener('click', () => duelOn() && openSend());
 $('dsBody').addEventListener('click', e => { const b = e.target.closest('[data-ds]'); if (!b || b.disabled || !duelOn()) return; const d = b.dataset.ds;
   if (d === 'go') return duelSend(); if (d === 'quit'){ if (DU.quit) return duelEnd('lose'); DU.quit = true; } else DU.pick[b.dataset.sp] = Math.max(0, Math.min(rvPop(G.colonies[0],b.dataset.sp), (DU.pick[b.dataset.sp] || 0)+(+d))); renderSend(); });
 
-const ddWarn = d => !deckOk(d) ? 'Dein Duell-Deck braucht eine Art, die sammelt, und eine, die gräbt.' : !d.some(duelCan) ? 'Ohne kämpfende Art kannst du nicht angreifen.' : '';
+const ddWarn = d => !deckOk(d) ? 'Dein Duell-Deck braucht eine Art, die sammelt, und eine, die gräbt.' : !d.some(k => duelCan(k) && (!duelMitte() || mitteCan(k))) ? 'Ohne kämpfende Art kannst du nicht angreifen.' : duelMitte() && d.some(isW) ? 'Verteidigerinnen bleiben im Nest. Sie können hier nicht aufs Feld.' : '';
 function renderDDeck(){   // Seite „Duell-Deck“: gleiche Bedienung wie das Deck vor einem Level
   if (page() !== 'ddeck') return; const n = DU.n, d = duelDeck(), full = d.length >= n, Q = cards.queen, rest = Object.keys(NATUR).filter(k => cards.c[k] && !d.includes(k));
   $('ddN').textContent = d.length+' von '+n+' Karten'; $('ddWarn').textContent = ddWarn(d); $('ddNow').className = 'slots'+(n > 5 ? ' eng' : ''); $('ddNow').style.setProperty('--n', Math.ceil(n/2));

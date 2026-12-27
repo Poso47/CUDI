@@ -28,7 +28,7 @@ const R = await p.evaluate(() => {
   return A;
 });
 // Kaufen mit echten Tippern
-await p.evaluate(() => { cards.vl = 40; NEK.n = 5000; NEK.sj = 10; for (const [k] of sjGrund()) NEK.sjg[k] = 1; saveNek(); saveCards(); showMenu(); goPage('shop'); }); await p.waitForTimeout(500);
+await p.evaluate(() => { cards.vl = 40; NEK.n = 5000; NEK.sg = 1; NEK.sj = 10; for (const [k] of sjGrund()) NEK.sjg[k] = 1; saveNek(); saveCards(); showMenu(); goPage('shop'); }); await p.waitForTimeout(500);
 const tipp = async s => { await p.tap(s); await p.waitForTimeout(450); };
 await tipp('#shopTabs [data-st="waben"]'); await tipp('#shopL [data-pk="4"]'); await tipp('[data-buy="4"]'); const n = await p.evaluate(() => NEK.n); R.push([n === 2600,'Ewiger Thron kostet 2.400',n]); await tipp('.wbZu'); await tipp('#wbOk'); const al = await p.evaluate(() => document.querySelectorAll('.alle .pk').length); R.push([al >= 5,'Übersicht zeigt alle Karten',al]); await tipp('#wbOk'); R.push([await p.evaluate(() => document.getElementById('wabe').hidden),'Fenster schließt']);
 await tipp('#shopTabs [data-st="waben"]'); await tipp('#shopL [data-pk="1"]'); await tipp('#shopL [data-w="s"]'); R.push([await p.evaluate(() => NEK.sj === 1 && NEK.n === 2600),'Goldrausch kostet 9 Sonnenjuwelen']); await tipp('.wbZu'); await tipp('#wbOk'); await tipp('#wbOk'); await tipp('#shopL [data-pk="2"]'); await tipp('#shopL [data-w="s"]'); R.push([await p.evaluate(() => NEK.sj === 1 && /23 Sonnenjuwelen/.test(document.querySelector('.hinT')?.textContent)),'Zu wenig: nichts gekauft, Hinweis']); await tipp('[data-p="shop"] [data-back]'); R.push([await p.evaluate(() => page() === 'shop' && packSel === -1),'Pfeil schließt erst das Paket']);

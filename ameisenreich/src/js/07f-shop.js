@@ -5,7 +5,7 @@
 const FRW = ['AMEISE','HONIG','BLATT','LARVE','KRONE','WIESE','KIEFER','NEKTAR','WURZEL','STOLLEN','FARN','PILZ','SONNE','KAMMER','BLUETE','KOKON'];
 const frPruef = (w,z) => (w*7+(z/100|0)*3+(z/10%10|0)*7+z%10*9+4)%10;   // letzte Ziffer: fängt Tippfehler ab
 function frCode(t){ const m = /^([A-Z]+)(\d{4})$/.exec(String(t || '').slice(0,40).toUpperCase().replace(/Ü/g,'UE').replace(/[^A-Z0-9]/g,'')), w = m ? FRW.indexOf(m[1]) : -1; return w >= 0 && frPruef(w,m[2]/10|0) === m[2]%10 ? m[1]+' '+m[2] : ''; }
-const NEK0 = () => ({n:0, sj:0, sjg:{}, log:[], day:'', mis:[], cnt:{}, sold:[], done:0, got:false, lei:{}, ser:0, ges:'', gn:0, fc:'', fi:'', fv:'', fr:[], sg:0});
+const NEK0 = () => ({n:0, sj:0, sjg:{}, log:[], day:'', mis:[], cnt:{}, sold:[], done:0, got:false, lei:{}, ser:0, ges:'', gn:0, fc:'', fi:'', fv:'', fr:[], sg:0, zr:0});
 function cleanNek(s){
   if (!s || typeof s !== 'object' || Array.isArray(s) || ('n' in s && !Number.isFinite(s.n))) return null; const o = Object.assign(NEK0(), s);
   o.n = Math.max(0,Math.floor(o.n)); o.sj = Number.isFinite(o.sj) ? Math.max(0,Math.floor(o.sj)) : 0; if (!o.sjg || typeof o.sjg !== 'object' || Array.isArray(o.sjg)) o.sjg = {}; o.done = Number.isFinite(o.done) ? Math.max(0,o.done) : 0; for (const k of ['log','mis','sold','fr']) if (!Array.isArray(o[k])) o[k] = []; for (const k of ['cnt','lei']) if (!o[k] || typeof o[k] !== 'object' || Array.isArray(o[k])) o[k] = {}; for (const k in o.lei) if (!(MIS[k] && o.lei[k] > 0 && o.lei[k] < 1e6)) delete o.lei[k]; o.ser = Number.isFinite(o.ser) ? Math.max(0,Math.min(10,Math.floor(o.ser))) : 0; o.gn = Number.isFinite(o.gn) ? Math.max(0,Math.floor(o.gn)) : 0; if (typeof o.ges !== 'string') o.ges = ''; o.mis = o.mis.filter(m => m && MIS[m.k]); if (!o.mis.length) o.day = ''; o.fc = frCode(o.fc); o.fv = frCode(o.fv); o.fi = /^[a-z0-9]{8}$/.test(o.fi) ? o.fi : ''; if (!o.fi) o.fc = ''; o.sg = o.sg ? 1 : 0; o.fr = o.fr.filter(f => f && /^[a-z0-9]{8}$/.test(f.i)).slice(0,5).map(f => ({i:f.i, n:String(f.n || '').replace(/[^\p{L}\p{N} _.\-]/gu,'').slice(0,14) || 'Königin', d:f.d ? 1 : 0})); return o;
@@ -41,14 +41,17 @@ const nekT = store.teil('ameisenreich.nektar.v1', NEK, cleanNek, (n,b,a,m) => { 
 // Zweites Fenster oder zweiter Tab: Änderungen sofort übernehmen, sonst überschreibt das ältere Fenster Karten und Nektar
 addEventListener('storage', e => { const T = {'ameisenreich.karten.v1':cardT, 'ameisenreich.nektar.v1':nekT}[e.key]; if (T && T.pull() && !$('menu').hidden) try { syncMenu(); } catch(x){ dbgError(x,'fenster'); } });
 const today = () => { const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
+// Uhr vorgestellt? Dann ist der Tag nur geliehen: Neues gibt es erst wieder, wenn der echte Kalender dort angekommen ist. War die Uhr weit daneben, wird das einmal verziehen
+const tagZahl = s => { const m = /^(\d+)-(\d+)-(\d+)$/.exec(s); return m ? Date.UTC(m[1],m[2]-1,m[3])/864e5 : NaN; };
+function tagZurueck(){ const h = tagZahl(today()); if (!NEK.zr && Math.max(tagZahl(NEK.day) || 0,tagZahl(NEK.ges) || 0) > h+60){ NEK.zr = 1; NEK.day = NEK.ges = ''; } }
 const duelFree = () => aufAb('du',cards.won);
 function dayRoll(){   // neuer Tag: drei Aufgaben und drei Angebote, für den ganzen Tag gleich
-  const t = today(); if (NEK.day === t && NEK.mis.every(m => m.v)) return; let h = 7; for (const ch of t) h = (h*31+ch.charCodeAt(0))|0; const r = mulberry32(h);
+  const t = today(); tagZurueck(); if (tagZahl(NEK.day) >= tagZahl(t) && NEK.mis.length && NEK.mis.every(m => m.v)) return; let h = 7; for (const ch of t) h = (h*31+ch.charCodeAt(0))|0; const r = mulberry32(h);
   const pick = (l,n) => { l = l.slice(); const o = []; while (o.length < n && l.length) o.push(l.splice((r()*l.length)|0,1)[0]); return o; };
   if (NEK.day && NEK.mis.length) NEK.ser = misAll() ? Math.min(10,NEK.ser+1) : NEK.mis.some(m => NEK.cnt[m.k] > 0) ? Math.max(0,NEK.ser-2) : NEK.ser;   // geschafft: morgen schwerer. Gespielt, aber nicht geschafft: leichter. Nicht da: bleibt
   NEK.day = t; NEK.cnt = {}; NEK.got = false; const da = Object.keys(MIS).filter(k => !MIS[k].ab || MIS[k].ab()), S = da.filter(k => MIS[k].schwer), ns = cards.vl < 12 ? 0 : cards.vl < 30 ? 1 : 2, pf = pick(S,ns);
   NEK.mis = [...pf, ...pick(da.filter(k => !pf.includes(k) && (!ns || !MIS[k].schwer)),3-pf.length)].map(k => ({k, v:misZiel(k)}));
-  const own = q => Object.keys(cards.c).filter(k => NATUR[k] && !isG(k) && !isZ(k) && NATUR[k].r === q), offer = [...pick(own(1),1), ...pick(own(0),3)].slice(0,3);
+  const own = q => Object.keys(cards.c).filter(k => NATUR[k] && !isG(k) && !isZ(k) && NATUR[k].r === q && !lvInfo(k).max), offer = [...pick(own(1),1), ...pick(own(0),3)].slice(0,3);
   NEK.sold = offer.map(k => NATUR[k].r ? {k, n:2, p:110, out:false} : {k, n:5, p:90, out:false}); saveNek();
 }
 const misAdd = (k,n) => { if (n > 0) NEK.cnt[k] = (NEK.cnt[k] || 0)+n; };
@@ -71,14 +74,14 @@ const POTS = [[100,'0,99','Honigkuss'],[550,'4,99','Sonnenkelch'],[1200,'9,99','
 // Was im Juwel steckt, wächst mit dem Volkslevel. Alles Frühere bleibt drin. Selbst gekreuzte Arten gibt es nie zu kaufen
 const INHALT = [[1,'Ameisen'],[ZAB,'Insekten'],[AUFAB.zucht,'Erbgut'],[AUFAB.mut,'Mutationen']], inOffen = i => cards.vl >= INHALT[i][0], ZTEIL = .4;
 const packSp = (r,not) => inOffen(1) && Math.random() < ZTEIL && rollSp(r,not,'nur') || rollSp(r,not) || inOffen(1) && rollSp(r,not,'nur');
-function packMut(l){   // eine der gezogenen Arten kommt mutiert, als fertige eigene Linie
-  if (cards.zu.length >= ZU.max) return null; const L = l.map(x => x[0]).filter(zuRein), a = L[Math.random()*L.length|0]; if (!a) return null; const W = ZWERTE.map((k,i) => i).filter(i => ZWERTE[i] !== 'last' || NATUR[a].auf.includes('sammeln')), v = [0,1,2].map(() => W[Math.random()*W.length|0]);
-  const g = zuPruef({a, b:null, w:0, v, f:-1, m:zuMutWurf(true), r:NATUR[a].r, n:''}); if (!g) return null; const id = zuMeld(g); if (cards.zu.some(o => zuId(o) === id)) return null; cards.zu.push(g); if (!cards.mb.includes(g.m)) cards.mb.push(g.m); cards.c[id] = 1; return id;
+function packMut(l){   // eine der gezogenen Arten kommt mutiert, als fertige eigene Linie. Sind alle Zuchtplätze belegt, wartet sie (cards.wm)
+  const wart = cards.zu.length >= ZU.max; if (wart && cards.wm.length >= 20) return null; const L = l.map(x => x[0]).filter(zuRein), a = L[Math.random()*L.length|0]; if (!a) return null; const W = ZWERTE.map((k,i) => i).filter(i => ZWERTE[i] !== 'last' || NATUR[a].auf.includes('sammeln')), v = [0,1,2].map(() => W[Math.random()*W.length|0]);
+  const g = zuPruef({a, b:null, w:0, v, f:-1, m:zuMutWurf(true), r:NATUR[a].r, n:''}); if (!g) return null; const id = zuMeld(g); if ([...cards.zu,...cards.wm].some(o => zuId(o) === id)) return null; if (wart){ cards.wm.push(g); return id; } cards.zu.push(g); if (!cards.mb.includes(g.m)) cards.mb.push(g.m); cards.c[id] = 1; return id;
 }
 // Alles, was eine Karte gerade sein kann, je Seltenheit. Gleiche Regeln wie rollSp und rollPack: Leere Seltenheiten zählen zur nächsten darunter
 const packPool = () => [0,1,2,3].map(r => Object.keys(NATUR).filter(k => !isG(k) && NATUR[k].r === r && (inOffen(1) || !isZ(k)) && (!HAUPT.includes(k) || cards.c[k])));
 const packQ = (L = packPool()) => { const [s,e,l] = kartQ(cards.vl), q = [1-s-e-l,s,e,l]; for (const r of [3,2,1]) if (!L[r].length){ q[r-1] += q[r]; q[r] = 0; } return q; };
-function packExtra(P,l){ const x = {}, kc = kcZieh(P); if (kc){ cards.kc.push(kc); x.kc = kc; } if (inOffen(2)){ x.erb = P.eg.slice(); x.erb.forEach((n,i) => { cards.erb[i] += n; }); } if (inOffen(3) && Math.random() < P.mu){ const id = packMut(l); if (id) x.mut = id; else if (x.erb){ x.erb[1] += 5; cards.erb[1] += 5; } } return x; }
+function packExtra(P,l){ const x = {}, kc = kcZieh(P); if (kc){ cards.kc.push(kc); x.kc = kc; } if (inOffen(2)){ x.erb = P.eg.slice(); x.erb.forEach((n,i) => { cards.erb[i] += n; }); } if (inOffen(3) && Math.random() < P.mu){ const id = packMut(l); if (id){ x.mut = id; x.mw = !cards.c[id]; } else if (x.erb){ x.erb[1] += 5; cards.erb[1] += 5; } } return x; }
 function rollPack(P){
   const q = [0,0,0,0]; for (let i=0;i<P.n;i++) q[rollR(cards.vl)]++;
   while (q[2] < (P.e || 0) && q[0]){ q[0]--; q[2]++; cards.pe = 0; } while (q[1] < (P.r || 0) && q[0]){ q[0]--; q[1]++; }
@@ -93,7 +96,7 @@ function rollPack(P){
 function giveStacks(l, title, P, voll){ cardT.pull(); const lv0 = {}; for (const [k] of l) lv0[k] = cards.c[k] ? cardLv(k) : 0; for (const [k,n] of l) cards.c[k] = (cards.c[k] || 0)+n; const x = voll ? packExtra(P,l) : {}; saveCards(); openWabe(l, lv0, title, P, x); }
 function buyPack(i,sonne){ const P = PACK[i]; if (!P || !(sonne ? sonnen(-sjP(P.p), P.t) : nektar(-P.p, P.t))) return; giveStacks(rollPack(P), P.t, P, true); }
 // Geschenk der Königin: jeden Tag eine gewöhnliche Karte, jedes siebte Geschenk ist eine Funkenglut. Ein verpasster Tag kostet nichts
-const gesDa = () => NEK.ges !== today();
+const gesDa = () => !(tagZahl(NEK.ges) >= tagZahl(today()));
 function gesHol(){ nekT.pull(); if (!gesDa()) return; NEK.ges = today(); NEK.gn++; saveNek(); if (NEK.gn%7 === 0) giveStacks(rollPack(PACK[0]),'Geschenk der Königin',PACK[0],true); else { const k = rollSp(0); giveStacks([[k,1]],'Geschenk der Königin','geschenk'); } }
 // Öffnen in drei Schritten: Wabe antippen, die beste Karte groß, danach alle Karten in der Übersicht
 let wb = null;
@@ -106,7 +109,7 @@ function wbZeig(){
   $('wbT').textContent = z === 1 ? R.n+'!' : z ? 'Deine Karten' : t; $('wbOk').textContent = z ? z === 1 ? 'Weiter' : 'Fertig' : 'Öffnen'; const ant = '<i class="tu t-ant_rot wbA"></i><i class="tu t-ant_braun wbA um"></i>';
   if (!z) $('wbGrid').innerHTML = `<button class="wbZu" data-auf aria-label="Öffnen">${ges ? '<i class="tu t-geschenk jw"></i>' : juwel(P)}</button>${ant}<p>${l.reduce((n,y) => n+y[1],0)} ${l.reduce((n,y) => n+y[1],0) > 1 ? 'Karten' : 'Karte'}</p>`;
   else if (z === 1) $('wbGrid').innerHTML = ['pink','blau','lila','gold','blau','pink'].map((f,i) => `<i class="tu t-spitze_${f} splitt" style="--d:${[-106,-72,-38,38,72,106][i]}deg"></i>`).join('')+`<div class="gr">${pappe(best[0],138,{um:!sanft()})}</div><p><b>${SPECIES[best[0]].n}${best[1] > 1 ? ' ×'+best[1] : ''}</b>${wbNeu(best[0],lv0)}</p>`;
-  else $('wbGrid').innerHTML = `<div class="alle">${x.mut ? `<div>${pappe(x.mut,64)}<small><b>Mutation!</b> ${MUT[zuMut(x.mut)][0]}</small></div>` : ''}${l.slice().reverse().map(([k,n]) => `<div>${pappe(k,64,{um:!sanft() && k !== best[0]})}<small><b>×${n}</b>${wbNeu(k,lv0)}</small></div>`).join('')}${x.erb ? `<div class="eg"><i class="tu t-erbgut"></i><small><b>Erbgut</b>${x.erb.map((n,i) => n ? n+' '+['gewöhnlich','selten','episch','legendär'][i] : '').filter(Boolean).join('<br>')}</small></div>` : ''}</div>`;
+  else $('wbGrid').innerHTML = `<div class="alle">${x.mut ? `<div>${pappe(x.mut,64)}<small><b>Mutation!</b> ${x.mw ? 'Wartet auf einen freien Zuchtplatz' : MUT[zuMut(x.mut)][0]}</small></div>` : ''}${l.slice().reverse().map(([k,n]) => `<div>${pappe(k,64,{um:!sanft() && k !== best[0]})}<small><b>×${n}</b>${wbNeu(k,lv0)}</small></div>`).join('')}${x.erb ? `<div class="eg"><i class="tu t-erbgut"></i><small><b>Erbgut</b>${x.erb.map((n,i) => n ? n+' '+['gewöhnlich','selten','episch','legendär'][i] : '').filter(Boolean).join('<br>')}</small></div>` : ''}</div>`;
   const me = wb; [...$('wbGrid').querySelectorAll('.pk.um')].forEach((e,i) => setTimeout(() => { if (wb === me && e.isConnected) drehK([e],() => { e.classList.remove('um'); sfx('click',.3); }); },(z === 1 ? 520 : 260)+i*150));   // Rückseite zuerst, dann dreht sich jede Karte um
 }
 function wbWeiter(){ if (!wb) return; if (wb.z === 2){ $('wabe').hidden = true; wb = null; return renderStory(); } if (wb.z === 1 && wb.x.kc && !wb.k){ wb.k = 1; sfx('thud',.8); return wbZeig(); } wb.z++; if (wb.z === 1) sfx('thud',.4+.15*NATUR[wb.l[wb.l.length-1][0]].r); else sfx('click',.5); wbZeig(); }
@@ -181,7 +184,7 @@ function seiteInhalt(i){
     +kauf('n',nekP(P.p),14,96,17,'gelb',-1,NEK.n >= P.p)+kauf('s',sjPr(P.p),113,70,18,'sonne',1.6,NEK.sj >= sjP(P.p))+ding('data-pk="-1"',tuP(0,286,196,38),'',tuW('Zurück',98,19,16))+`<div class="ih">${info+kil+teil(3)+teil(2)+mut+teil(1)+teil(0)}</div></div>`;
 }
 function renderShop(){
-  dayRoll(); sjCheck(); startGeschenk(); $('shopN').innerHTML = `<span data-st="sonne">${SONNE}${tsd(NEK.sj)}</span><span>${TROPF}${tsd(NEK.n)}</span>`; zahlPop($('shopN'),NEK.n); document.querySelectorAll('#shopTabs button').forEach(b => { const an = b.dataset.st === (shopTab === 'sonne' ? 'nektar' : shopTab); b.setAttribute('aria-pressed',an); let i = b.querySelector('i'); if (!i) b.appendChild(i = document.createElement('i')); i.className = 'tu t-tab_'+(an ? 'an' : 'aus'); });
+  dayRoll(); sjCheck(); $('shopN').innerHTML = `<span data-st="sonne">${SONNE}${tsd(NEK.sj)}</span><span>${TROPF}${tsd(NEK.n)}</span>`; zahlPop($('shopN'),NEK.n); document.querySelectorAll('#shopTabs button').forEach(b => { const an = b.dataset.st === (shopTab === 'sonne' ? 'nektar' : shopTab); b.setAttribute('aria-pressed',an); let i = b.querySelector('i'); if (!i) b.appendChild(i = document.createElement('i')); i.className = 'tu t-tab_'+(an ? 'an' : 'aus'); });
   document.querySelector('.shopw').dataset.tab = shopTab === 'sonne' ? 'nektar' : shopTab; $('shopW').className = 'twand t-wand_'+{fenster:'pink', waben:'lila', wunsch:'blau', nektar:'gold', sonne:'gold'}[shopTab]; const alt = $('shopL').querySelector('.wg'), y = alt ? alt.scrollTop : 0;
   $('shopL').innerHTML = PACK[packSel] ? seiteInhalt(packSel) : {fenster:seiteFenster, waben:seiteWaben, wunsch:seiteWunsch, nektar:seiteNektar, sonne:seiteSonne}[shopTab](); if (y && $('shopL').querySelector('.wg')) $('shopL').querySelector('.wg').scrollTop = y;
   { const h = $('shopL').querySelector('.ih'); if (h){ const u = h.offsetWidth/618, m = $('shopL').getBoundingClientRect().bottom-h.getBoundingClientRect().top; if (m > 332*u) h.style.height = Math.floor(m)+'px'; } }   // auf hohen Bildschirmen reicht die Liste bis nach unten
@@ -206,7 +209,7 @@ $('shopL').addEventListener('click', e => { const b = e.target.closest('[data-bu
   if (D.buy){ const P = PACK[+D.buy], s = D.w === 's', fehlt = s ? sjP(P.p)-NEK.sj : P.p-NEK.n; if (fehlt > 0) return toastShop(s ? fehlt > 1 ? `Es fehlen ${tsd(fehlt)} Sonnenjuwelen.` : 'Es fehlt ein Sonnenjuwel.' : `Es fehlen ${tsd(fehlt)} Nektar.`); packSel = -1; buyPack(+D.buy,s); return renderShop(); }
   if (D.pk){ packSel = +D.pk; sfx('click',.3); $('shopL').scrollTop = 0; return renderShop(); } if (D.eu){ euroSel = D.eu; return renderShop(); } if (D.wu){ wunsch = D.wu; sfx('click',.3); return renderShop(); }
   if (D.wk){ const k = D.wk, p = WUNSCH[NATUR[k].r]; cardT.pull(); if (!cards.c[k] || lvInfo(k).max || !nektar(-p,'Traumkarte '+SPECIES[k].n)) return renderShop(); giveStacks([[k,1]],'Traumkarte'); return renderShop(); }
-  nekT.pull(); const i = +D.off, o = NEK.sold[i]; if (!o || o.out) return renderShop(); if (NEK.n < o.p) return toastShop('Es fehlen '+tsd(o.p-NEK.n)+' Nektar.'); if (!nektar(-o.p, o.n+' × '+SPECIES[o.k].n)) return; NEK.sold[i].out = true; saveNek(); giveStacks([[o.k,o.n]], 'Angebot des Tages'); renderShop(); });
+  nekT.pull(); const i = +D.off, o = NEK.sold[i]; if (!o || o.out) return renderShop(); if (lvInfo(o.k).max) return toastShop('Diese Art hat schon ihre höchste Stufe.'); if (NEK.n < o.p) return toastShop('Es fehlen '+tsd(o.p-NEK.n)+' Nektar.'); if (!nektar(-o.p, o.n+' × '+SPECIES[o.k].n)) return; NEK.sold[i].out = true; saveNek(); giveStacks([[o.k,o.n]], 'Angebot des Tages'); renderShop(); });
 function toastShop(t){ let x = $('shopL').querySelector('.hinT'); if (!x){ x = document.createElement('p'); x.className = 'hinT'; $('shopL').appendChild(x); } x.textContent = t; clearTimeout(toastShop.t); toastShop.t = setTimeout(() => x.remove(),2200); }
 $('packB').addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (!b) return; packSel = -1; euroSel = null; renderShop(); });
 $('questB').addEventListener('click', e => { if (!e.target.closest('#misGet')) return; nekT.pull(); if (!misAll() || NEK.got) return renderShop(); NEK.got = true; NEK.done++; nektar(DAY_N, 'Alle Tagesaufgaben'); expPlus(EXPT.aufgabe*3); if (NEK.done%7 === 0) nektar(WEEK_N, 'Siebter voller Tag'); sfx('thud',.5); renderShop(); });

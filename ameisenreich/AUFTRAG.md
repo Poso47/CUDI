@@ -506,11 +506,11 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - [x] (N) Level 48 mit mehreren Bossen und Dinoponera (oder Rasenameisen) im Deck: Rechenfehler, `story.king.dmg` in 04g-wache.js:40, `kingOf` nutzen. Alle Level mit `kings` prüfen
 - [ ] Bombardierkäfer-Fähigkeit b3: `break` steht im Kommentar, sie bekommt dazu den Schutz von k0 (04i-kraft.js)
 - [x] `K.wolke`: Giftwolke des Gnadenstoßes und Stinkwolke k1 überschreiben sich **Behoben 27.12.**
-- [ ] (N) Ewiger Thron verspricht „mutierte Art 100 %“. Bei 24 vollen Zuchtplätzen kommt keine, nur Erbgut
-- [ ] (N) Uhr vorstellen gibt sofort neue Tagesgeschenke (5 Tage = 5 Geschenke), Aufgaben und Angebote
-- [ ] (N) Tagesangebot verkauft Karten, die schon höchste Stufe haben
-- [ ] (N) Zufallsdeck enthält ab Fortschritt 14 oft Verteidigerinnen (42 % der Decks auf Fortschritt 40), in Urei, Kronenjagd und Hochwasser können sie nicht aufs Feld. Beim eigenen Deck keine Warnung
-- [ ] Erbgut tauschen geht mit einem Tipp ohne Nachfrage (07k), Verlust aus Versehen möglich
+- [x] (N) Ewiger Thron verspricht „mutierte Art 100 %“. Bei 24 vollen Zuchtplätzen kommt keine, nur Erbgut **Behoben 27.12.: Sie wartet (`cards.wm`) und zieht ein, sobald ein Platz frei ist.**
+- [x] (N) Uhr vorstellen gibt sofort neue Tagesgeschenke (5 Tage = 5 Geschenke), Aufgaben und Angebote **Behoben 27.12.: Wer vorstellt, leiht den Tag nur, danach gibt es nichts, bis der echte Kalender dort ist. Ganz sicher erst mit Server.**
+- [x] (N) Tagesangebot verkauft Karten, die schon höchste Stufe haben **Behoben 27.12.**
+- [x] (N) Zufallsdeck enthält ab Fortschritt 14 oft Verteidigerinnen (42 % der Decks auf Fortschritt 40), in Urei, Kronenjagd und Hochwasser können sie nicht aufs Feld. Beim eigenen Deck keine Warnung **Behoben 27.12., eigenes Deck mit Hinweis.**
+- [x] Erbgut tauschen geht mit einem Tipp ohne Nachfrage (07k), Verlust aus Versehen möglich **Behoben 27.12.: zweiter Tipp nötig.**
 - [ ] Üben gegen den Computer zählt voll für EXP, Tagesaufgabe und Erfolge
 **B. Spielerisch**
 - [ ] (N) Richtzeiten: Level 49 30 Min., 5 26 Min., 30 und 18 bis 22 Min. weitere acht Level. Für Handy lang, Level 5 so früh besonders
@@ -521,7 +521,7 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 **C. Laden**
 - [ ] „Juwelen“ (Pakete) und „Sonnenjuwelen“ (Währung) verwechselbar; auf der Kaufseite heißen die Pakete noch „Waben“; in der Lobby liegen noch Waben in der Schatzkammer
 - [ ] Sonnenjuwelen bei gleichem Preis etwas schlechter als Nektar (4,99 €: Wert 500 statt 550; 49,99 €: 6800 statt 7000)
-- [ ] (N) Nektar bei 667×375: Knopf „Sonnenjuwelen“ liegt auf „Nektarozean“
+- [x] (N) Nektar bei 667×375: Knopf „Sonnenjuwelen“ liegt auf „Nektarozean“ **Nachgesehen 27.12.: überlappt nicht mehr sichtbar.**
 - [ ] Traumkarten: Name läuft rechts hinaus, „Nicht nötig“ unklar, leerer rosa Strich; Kartennamen 6,6 bis 8 px
 - [ ] Info-Fenster „Chancen“ ist eine Textwand, besser Tabelle oder Bilder
 - [ ] Text verspricht „dazu trägt dein Volk Gold“ zum Thronpass, dafür keine Spielfunktion gefunden
@@ -550,3 +550,4 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - **Duell-Modi (27.12., neuer Testspieler `tools/duell-bot.mjs`):** Normales Duell und Splitterraub bauen jetzt schneller auf, `DUEL_MEHR` ○: graben und brüten 1,7-fach, Ernte 1,8-fach, für beide gleich. Vorher war bei Splitterraub in 10 Minuten kein Angriff möglich. Jetzt gegen den Computer auf Level 45: Duell 14 bis 16 Min., 2 Siege, 2 Niederlagen; Splitterraub 10 Min., 2 Siege, 2 Unentschieden; Hochwasser 8 Min., 16 zu 19 Larven. Urei 13:11, Kronenjagd 12:12. Belagerung: nur die Bauzeit gemessen, nicht der Sieganteil.
 - [x] Giftwolken von zwei Fähigkeiten getrennt (`K.giftw`, `K.wolke`)
 - [x] Komplettes Durchspielen (27.12., `tools/durchspiel.mjs`): ein Spielstand, nur verdiente Karten. Gefunden und behoben: Level mit Angriffsziel (Nest, Ameisenlöwe, Laufkäfer) ließen sich mit reinen Wachen starten und waren dann nicht zu gewinnen, jetzt steht der Grund auf der Deckseite. Danach Level 6, 23, 26, 31 nachgestellt. Offen beim Nutzer: Nektar-Tempo.
+- [x] Freunde einladen und Startgeschenk (27.12.). Test `freunde-test.mjs`, Fehlerliste `fehler-test.mjs`. Offen: Verbindung auf zwei echten Handys.

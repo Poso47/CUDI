@@ -1,7 +1,7 @@
 // ---------- Bereich vor dem Spiel: eine Seite je Aufgabe, immer nur ein Hauptknopf ----------
 let pgStack = [], cardSel = null, kapSel = null;
 const page = () => $('menu').dataset.pg;
-function goPage(p, fresh){ if (p !== page()){ seiteAuf(p); packSel = -1; } if (!fresh && p !== page()) pgStack.push(page()); $('menu').dataset.pg = p; if (p !== 'map') kapSel = null; if (p === 'queen') queenSel = null; if (p === 'cards' && !fresh) cardSel = null;
+function goPage(p, fresh){ if (p === 'shop' || p === 'home') startGeschenk(); if (p !== page()){ seiteAuf(p); packSel = -1; } if (!fresh && p !== page()) pgStack.push(page()); $('menu').dataset.pg = p; if (p !== 'map') kapSel = null; if (p === 'queen') queenSel = null; if (p === 'cards' && !fresh) cardSel = null;
   document.querySelectorAll('#menu .pg').forEach(s => { s.hidden = s.dataset.p !== p; }); if (!fresh) syncMenu(); renderDuel(); renderDDeck(); if (p === 'zucht') renderZucht(); if (p === 'killcam') renderKillcam(); if (p === 'freunde'){ frEin = 0; renderFreunde(); } fuehrZeig(); }
 $('menu').addEventListener('click', e => { const g = e.target.closest('[data-go]'), b = e.target.closest('[data-back]'), k = e.target.closest('[data-kap]');
   if (g){ if (g.id === 'btnPlay'){ settings.story = Math.min(cards.won,STORY.length-1); saveSettings(); } goPage(g.dataset.go); } else if (b){ if (page() === 'shop' && packSel >= 0){ packSel = -1; return renderShop(); } const p = pgStack.pop() || 'home'; goPage(p,true); syncMenu(); } else if (k && !k.disabled){ kapSel = kapNow()+(+k.dataset.kap); const K = KAP[kapSel]; settings.story = Math.min(K.bis, Math.max(K.von, Math.min(cards.won,STORY.length-1))); saveSettings(); renderStory(); } });
