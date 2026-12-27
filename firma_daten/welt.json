@@ -1,12 +1,86 @@
 {
- "erzeugt": "2026-12-27T06:34:59Z",
- "anzahl": 5,
+ "erzeugt": "2026-12-27T18:28:38Z",
+ "anzahl": 8,
  "nur_ausland": 0,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Rückführung von Syrerin und vierjähriger Tochter sorgt in Deutschland für Kritik",
+   "kurz": "Deutschland hat eine Syrerin und ihre vierjährige Tochter nach Damaskus zurückgeschickt. Zuvor hatten die beiden sechs Wochen im Transitbereich des Flughafens…",
+   "link": "https://www.derstandard.at/story/3000000355985/rueckfuehrung-von-syrerin-und-vierjaehriger-tochter-sorgt-in-deutschland-fuer-kritik?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-27T12:06:46Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Rückführung von Syrerin und vierjähriger Tochter sorgt in Deutschland für Kritik"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Rückführung von Syrerin und vierjähriger Tochter sorgt in Deutschland für Kritik",
+     "link": "https://www.derstandard.at/story/3000000355985/rueckfuehrung-von-syrerin-und-vierjaehriger-tochter-sorgt-in-deutschland-fuer-kritik?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "My secret tip for getting into the Christmas spirit? Listen to some German kosmische musik | John Harris",
+   "kurz": "At this time of year, it’s important to keep the world’s sense of all-consuming dread at bay. Let these songs help you with that Different people inevitably…",
+   "link": "https://www.theguardian.com/commentisfree/2026/dec/27/secret-tip-christmas-spirit-german-kosmische-music",
+   "sprache": "en",
+   "zeit": "2026-12-27T12:00:49Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): My secret tip for getting into the Christmas spirit? Listen to some German kosmische musik | John Harris"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "My secret tip for getting into the Christmas spirit? Listen to some German kosmische musik | John Harris",
+     "link": "https://www.theguardian.com/commentisfree/2026/dec/27/secret-tip-christmas-spirit-german-kosmische-music",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "La Alemania del Este honra a Jutta Müller, la leyenda que la convirtió en la mayor potencia del patinaje artístico",
    "kurz": "La entrenadora levantó en la ciudad de Chemnitz una de las escuelas más exitosas de la historia del deporte",
@@ -123,6 +197,43 @@
    ]
   },
   {
+   "titel": "Angela Merkels Porträt nur noch kurze Zeit im Berliner Bode-Museum",
+   "kurz": "Die Besuchszahlen im Museum haben sich seit der Enthüllung im heurigen Juni verdoppelt. Ein Diskurs über \"Herrscherporträts\" erfasste zuletzt auch Österreich",
+   "link": "https://www.derstandard.at/story/3000000355970/angela-merkels-portraet-nur-noch-kurze-zeit-im-berliner-bode-museum?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-27T09:35:11Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Österreich"
+   ],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Angela Merkels Porträt nur noch kurze Zeit im Berliner Bode-Museum"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "Angela Merkels Porträt nur noch kurze Zeit im Berliner Bode-Museum",
+     "link": "https://www.derstandard.at/story/3000000355970/angela-merkels-portraet-nur-noch-kurze-zeit-im-berliner-bode-museum?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "España ya no vende casas solo a jubilados británicos o alemanes",
    "kurz": "Los extranjeros compran más vivienda que nunca, pero el perfil del comprador está cambiando: marroquíes, holandeses, rumanos, italianos y polacos ganan peso",
    "link": "https://elpais.com/economia/vivienda/2026-12-27/espana-ya-no-vende-casas-solo-a-jubilados-britanicos-o-alemanes.html",
@@ -216,18 +327,6 @@
   }
  ],
  "wikidata_cache": {
-  "Vor Van": {
-   "keine_treffer": true
-  },
-  "Yalta Conference": {
-   "keine_treffer": true
-  },
-  "Third Ukrainian": {
-   "keine_treffer": true
-  },
-  "Kerch Bridge": {
-   "keine_treffer": true
-  },
   "Windkraftbetrüger Hendrik": {
    "keine_treffer": true
   },
@@ -1471,6 +1570,18 @@
      "beendet": null
     }
    ]
+  },
+  "John Harris": {
+   "keine_treffer": true
+  },
+  "Angela Merkels": {
+   "keine_treffer": true
+  },
+  "Merkels Porträt": {
+   "keine_treffer": true
+  },
+  "Berliner Bode": {
+   "keine_treffer": true
   }
  }
 }
