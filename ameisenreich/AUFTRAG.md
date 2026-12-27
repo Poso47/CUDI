@@ -470,7 +470,7 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 ## Check-up Ameisen (Nutzer 27.12.: „nur scannen und auflisten, nachdem wir mit den Videos fertig sind machen wir uns daran“). NICHT vor den Videos beginnen
 Schnellscan aus Code und Bildern des letzten Rundgangs (Fassung 45, 844 × 390), nichts davon nachgespielt.
 **Fehlt im Spiel**
-- [ ] Königinnenwahl im Kokon samt neuem Film (gebaut, geht mit Fassung 46 ins Testspiel)
+- [x] Königinnenwahl im Kokon samt neuem Film (Fassung 46, 27.12.)
 - [x] Alle zwölf Killcams in 3D im Spiel (27.12.), im Testmenü einzeln abspielbar; Computergegner nutzen alle
 - [x] Killcams: Auswahlseite, Vorschau aller zwölf, Ziehen aus Juwelen (27.12.)
 - [ ] Killcams: sechs lustige (Skizzen auf sein Wort); kleine Bewegungsreste laut LEITFADEN
