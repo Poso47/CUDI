@@ -28,6 +28,8 @@ Zahlen aus dem Code gezogen, nicht geschätzt. Ein Punkt gilt erst als fertig, w
 - [ ] Duftspuren, Angriffsfahne, Sammelpunkt, Kraftbereiche, Beschriftungen, Lebensbalken
 - [ ] Wetter und Zeit: Tag, Nacht, vier Jahreszeiten, Regen, Hitze, Schneesturm, Laubfall, Hochwasser
 
+- [ ] Veränderliche Umwelt: Blitz, Ast, Feuer, Asche, Nachwachsen (in der Probe) und die bestätigten Ideen 1 bis 23 aus `LEITFADEN.md`
+
 ## C. Lebewesen
 - [ ] 25 Ameisenarten (20 und 5 Verteidigerinnen), 5 Stufen
 - [ ] 50 gezähmte Insekten (10 Familien × 5), 5 Stufen
