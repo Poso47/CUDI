@@ -60,8 +60,8 @@ const misDone = m => (NEK.cnt[m.k] || 0) >= m.v, misN = () => NEK.mis.filter(mis
 // ---------- Juwelen ----------
 // n Karten in höchstens s Stapeln gleicher Karten, r/e = garantierte seltene/epische, eg = Erbgut je Seltenheit (ab Zucht), mu = Chance auf eine mutierte Art (ab Mutation)
 const PACK = [
-  {t:'Funkenglut', n:3, s:2, m:3, p:60, f:'bern', eg:[1,0,0,0], mu:.01, kc:.04}, {t:'Goldrausch', n:10, s:3, m:4, p:180, r:1, f:'gold', eg:[3,1,0,0], mu:.04, kc:.12}, {t:'Rubinsturm', n:30, s:5, p:480, r:5, f:'rubin', eg:[6,3,0,0], mu:.12, kc:.35},
-  {t:'Kronjuwel', n:80, s:7, p:1120, r:14, e:1, f:'krone', eg:[10,6,2,0], mu:.35, kc:1}, {t:'Ewiger Thron', n:200, s:9, p:2400, r:36, e:2, f:'ewig', eg:[20,12,5,1], mu:1, kc:1, km:2},
+  {t:'Funkenglut', n:3, s:2, m:3, p:60, f:'bern', eg:[1,0,0,0], mu:.01, kc:.003}, {t:'Goldrausch', n:10, s:3, m:4, p:180, r:1, f:'gold', eg:[3,1,0,0], mu:.04, kc:.01}, {t:'Rubinsturm', n:30, s:5, p:480, r:5, f:'rubin', eg:[6,3,0,0], mu:.12, kc:.03},
+  {t:'Kronjuwel', n:80, s:7, p:1120, r:14, e:1, f:'krone', eg:[10,6,2,0], mu:.35, kc:.07}, {t:'Ewiger Thron', n:200, s:9, p:2400, r:36, e:2, f:'ewig', eg:[20,12,5,1], mu:1, kc:.15},
 ];
 const POTS = [[100,'0,99','Honigkuss'],[550,'4,99','Sonnenkelch'],[1200,'9,99','Königskrug'],[2600,'19,99','Goldquelle'],[7000,'49,99','Nektarozean']], WUNSCH = [0,55,1500,6000];   // geplante Aufladung, noch ohne Bezahlung
 // Was im Juwel steckt, wächst mit dem Volkslevel. Alles Frühere bleibt drin. Selbst gekreuzte Arten gibt es nie zu kaufen

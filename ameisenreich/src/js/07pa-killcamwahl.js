@@ -1,7 +1,7 @@
 // ---------- Killcams ansehen, auswählen, ziehen (Vorlage: vorlagen/killcam/auswahl.jpg) ----------
 // Alle zwölf hängen als Plakate da. Auch gesperrte lassen sich in voller Länge ansehen, sie stecken in den Juwelen
 let kcSel = null;
-const kcR = k => KCR.indexOf(k)/3|0, kcHat = k => cards.kc.includes(k), kcFehlt = () => KCR.filter(k => !kcHat(k)), kcOffen = () => aufAb('du',cards.won), KCQ = [.5,.3,.15,.05];
+const kcR = k => KCR.indexOf(k)/3|0, kcHat = k => cards.kc.includes(k), kcFehlt = () => KCR.filter(k => !kcHat(k)), kcOffen = () => aufAb('du',cards.won), KCQ = [.6,.27,.1,.03];
 // Chance je Seltenheit unter denen, die noch fehlen. min: mindestens diese Seltenheit, solange davon noch eine fehlt. Doppelte gibt es nie
 function kcVert(min = 0){ const F = kcFehlt(), m = F.some(k => kcR(k) >= min) ? min : 0, q = KCQ.map((w,r) => r >= m && F.some(k => kcR(k) === r) ? w : 0), s = q.reduce((a,b) => a+b,0); return q.map(w => s ? w/s : 0); }
 const kcChance = P => kcOffen() && kcFehlt().length ? P.kc || 0 : 0;
