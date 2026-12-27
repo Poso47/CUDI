@@ -105,7 +105,7 @@ const STORY = [
    story:'Zwei Nester im Laub. Feuerwanzen sind friedlich, Ohrwürmer nicht: Schicke die Fahne erst los, wenn du mindestens 12 Kriegerinnen hast. Dein Deck wählst du ab jetzt selbst.'},
   {n:'Regenzeit', ants:{lasius:4,flavus:4}, rainEvery:50, goals:[{k:'waves',v:5},{k:'gather',v:500}], wabe:1, waves:[{t:180,k:'roach',n:5,T:0},{t:290,k:'earwig',n:7,T:1},{t:400,k:'roach',n:12,T:1},{t:510,k:'earwig',n:10,T:1},{t:640,k:'bombard',n:6,T:1}],
    story:'Regen wäscht jede Spur weg. Schaben stehlen dein Lager leer, danach kommen Bombardierkäfer mit kochend heißem Spray.'},
-  {n:'Prüfung: Die Wolfsspinne', ants:{lasius:4,flavus:4}, goals:[{k:'spider',v:1}], gibt:'pogono', wabe:1, rang:2, boss:500, waves:[{t:200,k:'earwig',n:6,T:0},{t:340,k:'earwig',n:10,T:1}],
+  {n:'Prüfung: Die Wolfsspinne', ants:{lasius:4,flavus:4}, goals:[{k:'spider',v:1}], gibt:'pogono', wabe:1, rang:2, boss:540, waves:[{t:200,k:'earwig',n:6,T:0},{t:340,k:'earwig',n:8,T:1}],
    story:'Sie baut kein Netz, sie jagt zu Fuß. Heute Nacht kommt sie in dein Nest. Baue so, dass sie die Königin nie erreicht.'},
   // Kapitel 2. herd = Marienkäfer an den Blattläusen, pits = Sandtrichter, lion = Prüfung, again = nach der letzten Welle geht es alle x Sekunden stärker weiter
   {n:'Blütenmeer', aphids:1, ants:{lasius:4,flavus:4}, goals:[{k:'rv',v:2},{k:'waves',v:3}], wabe:1, waves:[{t:230,k:'earwig',n:6,T:0},{t:360,k:'locust',n:12,T:0},{t:490,k:'earwig',n:12,T:1}],
@@ -141,7 +141,7 @@ const STORY = [
    story:'Ihr Fangschlag ist schneller als jede Flucht. Stelle ihr viele Wachen in enge Gänge, damit sie nie zur Königin kommt.'},
   {n:'Nebelmoor', aphids:1, ants:{lasius:4,flavus:4}, rainEvery:45, nests:['roach','earwig'], goals:[{k:'kills',v:45},{k:'conquer'}], wabe:1, again:140, waves:[{t:220,k:'roach',n:11,T:1},{t:370,k:'bombard',n:4,T:1},{t:520,k:'earwig',n:10,T:1}],
    story:'Im Sumpf regnet es fast immer, und jede Spur verschwindet. Die Feuerameise läuft im Regen so schnell wie sonst und beißt dabei härter.'},
-  {n:'Winter im Moor', aphids:2, ants:{lasius:4,flavus:4}, seasons:true, goals:[{k:'survive',v:SEASON_LEN*4+5}], wabe:1, waves:[{t:130,k:'roach',n:16,T:1},{t:210,k:'earwig',n:19,T:1},{t:290,k:'roach',n:26,T:2}],
+  {n:'Winter im Moor', aphids:2, ants:{lasius:4,flavus:4}, seasons:true, goals:[{k:'survive',v:SEASON_LEN*4+5}], wabe:1, waves:[{t:140,k:'roach',n:14,T:1},{t:230,k:'earwig',n:14,T:1},{t:330,k:'roach',n:20,T:1}],
    story:'Ein ganzes Jahr im Moor. Im Winter wächst draußen nichts nach. Wer im Herbst kein volles Lager hat, hungert.'},
   {n:'Wespenzeit', nestX:.52, aphids:1, ants:{lasius:4,flavus:4}, nests:['wasp','wasp'], goals:[{k:'conquer'}], wabe:1, again:140, waves:[{t:250,k:'wasp',n:6,T:1},{t:400,k:'earwig',n:8,T:1},{t:550,k:'wasp',n:10,T:1}],
    story:'Zwei Wespennester hängen über dem Moor. Sie fliegen über jedes Hindernis und überfallen dein Nest.'},
@@ -199,7 +199,7 @@ const welleFest = (L,k) => { const W = L.waves || []; const N = n => Math.max(1,
 const bossT = (L,R) => R && R.bT ? R.bT : L.boss*REV.wt, bossN = (L,R) => L.king || L.kings ? kingOf(L,R).n : 'Wolfsspinne';
 const PLATZ = [6,13,17,25,35,45], rvn = () => 4+PLATZ.filter(n => cards.vl >= n).length, platzAb = () => PLATZ[rvn()-4];   // Plätze im Deck: 4 am Anfang, je einer mehr ab diesen Volksleveln, höchstens 10
 // pace = Lauftempo in der Geschichte, wt = Streckung aller Angriffszeiten, wn = Zahl der Angreifer
-const REV = {pace:.68, wt:1.35, wn:.72, crawl:.34, qbite:3, home:1.6, cold:.6, ambush:1.4, upkeep:.006, tile:15, queenHp:170, eggT:1.76, load:4, bossHp:2300, lionHp:2000, bossDmg:13};
+const REV = {pace:.68, wt:1.35, wn:.72, crawl:.34, qbite:3, home:1.6, cold:.6, ambush:1.4, upkeep:.006, tile:15, queenHp:170, eggT:1.76, load:4, bossHp:1840, lionHp:2000, bossDmg:11.4};
 const rcol = ['#ffd84a','#66d0ff','#ff8f6b','#b6f07a','#e59bff','#2fd6b0','#ffffff','#ff5a86','#4f86ff','#9a74ff'];
 const spCol = a => isW(a.sp) ? SPECIES[a.sp].col : rcol[a.c.rev.deck.indexOf(a.sp)] || a.c.color;   // Hinterleib in der Farbe des Reviers
 // Bereiche außerhalb der Level und ab welchem Level sie aufgehen. Bis dahin sind sie Erde (06e-erde.js). BALD: noch nicht gebaut, bleibt auch danach zu
