@@ -1,7 +1,7 @@
 // ---------- Feindnester: jeder Trupp kommt aus einem Nest, sucht den Hügel und hat eigene Ziele ----------
 // Zerstörte Nester entstehen später an anderer Stelle neu. Gewarnt wird erst, wenn die Feinde den Hügel gefunden haben.
 const FN = {max:3, kap:.5, neu:[170,290], fund:430, raus:.16, glueck:.15, f:[.75,1.4]};
-const fnAn = () => !!(G && G.cfg.story && G.opts.mode === 'story' && !G.demo);
+const fnAn = () => !!(G && G.cfg.story && (G.opts.mode === 'story' || elAn()) && !G.demo);
 // Wer in diesem Level draußen wohnt, würfelt fnBesetzung (04q-feindart.js). n.zu = zählt nicht als Ziel und überfällt nicht zusätzlich
 function fnStart(g,R){
   const L = g.cfg.story; if (g.opts.mode !== 'story' || g.demo || !L.waves) return;
@@ -9,7 +9,7 @@ function fnStart(g,R){
   for (const k of g.fnP) if (INSECTS[k].nest && g.nests.length < max && !g.nests.some(n => n.k === k)) fnSetz(k,R);
 }
 function fnSetz(k,R){ const p = nestSpot(R); if (!p) return null; const n = addNest(k,p.x,p.y,Math.min(insT(),fnStufe(G.opts.level).T-1),true); return n; }
-function fnWeg(n){ if (fnAn()) (G.nestNeu = G.nestNeu || []).push({k:n.k, zu:n.zu ? 1 : 0, t:G.t+FN.neu[0]+rnd()*(FN.neu[1]-FN.neu[0])}); }
+function fnWeg(n){ if (fnAn()) (G.nestNeu = G.nestNeu || []).push({k:n.k, zu:n.zu ? 1 : 0, t:G.t+(FN.neu[0]+rnd()*(FN.neu[1]-FN.neu[0]))*(elAn() ? 5 : 1)}); }
 function fnStep(){ const l = G.nestNeu; if (!l || !l.length || G.steps%60) return; for (const w of l.slice()) if (G.t >= w.t){ l.splice(l.indexOf(w),1); const n = fnSetz(w.k,rnd); if (n) n.zu = true; else { w.t = G.t+30; l.push(w); } } }
 const fnNest = (c,k) => G.nests.filter(n => n.k === k && !n.gone).sort((a,b) => Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y));
 // ---- Stärke nach Spieler: Kraft des Volks gegen die Kraft, die in diesem Level zu dieser Zeit üblich ist

@@ -173,7 +173,7 @@ function chipMess(){ chipNeu = false; if (!revOn()) return;
 function revHud(){
   const on = !!revOn(); $('app').classList.toggle('rev', on); $('app').classList.toggle('duel', duelOn()); const weg = (k,v = true) => { const e = $(k); if (e.hidden !== v) e.hidden = v; }; if (geistEl || !on){ weg('rtut'); weg('rtutK'); if (geistEl) return; weg('rinfo'); weg('ralarm'); } meldOrt(on); if (!on) return;
   const c = G.colonies[0], R = c.rev, L = G.cfg.story;
-  weg('ralarm',!(R.inv.length && view === 'surface' && !modal)); if (R.inv.length) $('ralarm').querySelector('b').textContent = R.inv.length+(R.inv.length > 1 ? ' Feinde' : ' Feind')+' im Nest!';
+  if (elAn()) weg('goals'); weg('ralarm',!(R.inv.length && view === 'surface' && !modal)); if (R.inv.length) $('ralarm').querySelector('b').textContent = R.inv.length+(R.inv.length > 1 ? ' Feinde' : ' Feind')+' im Nest!';
   txt('sPop',c.ants.length+(revCap(c) ? ' / '+revCap(c) : '')); txt('sFood',Math.floor(c.food)+' / '+revStore(c)); $('sFood').classList.toggle('full',c.food >= revStore(c)-1);
   const bv = $('btnView'), vn = view === 'under' ? 'Nach oben' : 'Ins Nest'; if (bv.title !== vn || !bv.querySelector('.sy')){ bv.querySelector('.sy')?.remove(); bv.insertAdjacentHTML('afterbegin',sym(view === 'under' ? 'up' : 'down')); bv.title = vn; bv.setAttribute('aria-label',vn); bv.querySelector('b').textContent = vn; }
   const nN = nSpiel(), T = nN || revTut(c), kn = T && T.knopf; const klein = T && !nN && !modal && settings.tippZu, gross = !klein && T && !modal && (!rpan || T.at); weg('rtutK',!klein); weg('rtut',!gross); if (klein){ $('rtutK').classList.toggle('neu',R.tutZu !== R.tut); } else if (gross){ if ($('rtutT')._t !== T.t){ $('rtutT')._t = T.t; $('rtutT').innerHTML = mitSym(T.t.replace(/\{name\}/g,esc(koenName()))); } $('rtut').classList.toggle('geist',geistDa()); }
@@ -181,7 +181,7 @@ function revHud(){
   const alarm = R.inv.length ? R.inv.length+' im Nest' : fn && R.waveOn && fnDa() ? fnDa()+' kommen' : boss !== null && boss < nw ? 'Boss '+fmtT(Math.max(0,boss)) : nx ? fmtT(Math.max(0,nw)) : '';
   const at = $('sAtt'); at.hidden = !alarm; txt(at.querySelector('b'),alarm); at.classList.toggle('a',R.inv.length > 0); at.title = R.inv.length ? 'Feinde im Nest' : boss !== null && boss < nw ? bossN(L)+' kommt' : 'Nächster Angriff';
   $('app').querySelector('.stat-mat').hidden = !abChit(); revZeit(); zahmHud(); raubHud();
-  const h = (duelOn() ? duelInfo() : '')+(heatOn() ? '<span class="a">'+(frostOn() ? 'Schneesturm' : 'Hitze')+'</span>' : '')+(R0gb() >= 1 ? '<span class="a">Hochwasser</span>' : ''); weg('rinfo',!h); if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
+  const h = (elAn() ? '<span>'+elZeit(G.t)+'</span><span>Erkundet: '+elErk(G)+' %</span>' : '')+(duelOn() ? duelInfo() : '')+(heatOn() ? '<span class="a">'+(frostOn() ? 'Schneesturm' : 'Hitze')+'</span>' : '')+(R0gb() >= 1 ? '<span class="a">Hochwasser</span>' : ''); weg('rinfo',!h); if ($('rinfo').innerHTML !== h) $('rinfo').innerHTML = h;
   chipNeu = true;
   revBar(c); revPan(c); let b = null;   // der Knopf, der als Nächstes dran ist, pulsiert
   if (T && rpan && T.feld){ const [w,ra] = T.feld, an = !w || (w === 'koen' ? rpan.k === 'queen' || rpan.k === 'duft' : rpan.sp === w); b = an ? $('rpanB').querySelector(`[data-ra="${ra}"]:not([aria-pressed="true"])`) : $('rpanB').querySelector(`.md[data-id="${w}"]`); }

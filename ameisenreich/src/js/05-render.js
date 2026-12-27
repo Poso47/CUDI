@@ -468,8 +468,7 @@ function render(){
   }
   if (g.ev && g.ev.k === 'shoe') drawShoe(g.ev, 1);
   if (fogOn){
-    if (g.fogDirty) updateFog();
-    weichAuf(g.fogW || g.fogCv,0,0,g.FW*FC,g.FH*FC);
+    if (g.uw){ elWasser(tt,inView); elNebel(); } else { if (g.fogDirty) updateFog(); weichAuf(g.fogW || g.fogCv,0,0,g.FW*FC,g.FH*FC); }
   }
   // Bildschirm: Licht, Wetter, Vignette
   ctx.setTransform(DPR,0,0,DPR,0,0);

@@ -41,7 +41,7 @@ function zuBiss(a,d){   // sie wird gebissen. Rückgabe: Schaden, der ankommt
   } finally { kxIn = false; } return d; }
 function zuSieg(c,a,o,boss){   // ein Feind ist besiegt: Erbgut (ab der Zucht) und Mutationen
   if (a && isG(a.sp)){ const m = zuMut(a.sp); if (m === 13) a.uns = G.t+4; const f = m === 3 ? 3 : m === 15 ? 5 : 0; if (f && c.rev) o.inn && c.nest.t[o.inn.i] === 0 ? beute(c,o.inn.i,f,0) : rein(c,f,0,'carcass'); }
-  if (!c.isPlayer || !c.rev || G.demo || G.opts.mode !== 'story' || cards.vl < AUFAB.zucht) return; const gold = a && isG(a.sp) && zuMut(a.sp) === 15 ? 2 : 1, T = Math.max(0,Math.min(3,(o.T || 0)));
+  if (!c.isPlayer || !c.rev || G.demo || G.opts.mode !== 'story' && !elAn() || cards.vl < AUFAB.zucht) return; const gold = a && isG(a.sp) && zuMut(a.sp) === 15 ? 2 : 1, T = Math.max(0,Math.min(3,(o.T || 0)));
   if (!boss && rnd() >= ZU.fund*gold) return; let x = rnd()*100, r = 0; const W = ZU.tier[boss ? 3 : T]; while (r < 3 && x >= W[r]) x -= W[r++]; if (boss) r = Math.max(1,r); const E = c.st.erb || (c.st.erb = [0,0,0,0]); E[r]++; kFx(c,o.inn || o.x !== undefined ? o : a || o,'text',1.6,'+1 Erbgut '+RAR[r].s); }
 function zuVolk(c){   // alle 6 Schritte: Kräfte, die von selbst losgehen, Licht und Tarnung
   if (kxIn || !c.rev) return; const R = c.rev; if (!R.deck.some(isG)) return; kxIn = true; try { for (const a of c.ants){ if (a.dead || !isG(a.sp) || a.tot > G.t) continue; const K = NATUR[a.sp].kr, m = zuMut(a.sp);

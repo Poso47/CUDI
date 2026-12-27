@@ -58,7 +58,7 @@ const wachsMal = (x,n,a,W,px,py,w,um) => { const c = wachs(n,a,W); x.save(); x.t
 const BSP = {}, buschB = (W,n) => { const id = W.b[0]+W.b[1]+n; if (BSP[id]) return BSP[id]; const [c,x] = mkCv(110,96); x.translate(52,78); KW.zeug.buschel(x,0,0,1.6,mulberry32(n*31+7),W.b[0],W.b[1],W.b[2]); return BSP[id] = c; };
 const buschMal = (x,W,n,a,b,s) => x.drawImage(buschB(W,n),a-52*.19*s,b-78*.19*s,110*.19*s,96*.19*s);
 
-function renderBackground(){
+function renderBackground(){ if (G.uw){ elBoden(G); G.bgKey = G.seasons ? season().i : 1; return; }
   const g = G, si = g.seasons ? season().i : 1, seed = (g.opts.seed|0) || 7, t0 = performance.now(), R = mulberry32(seed*31+5), SCL = pxScale(), B = BIOMES[g.biome] || BIOMES.forest, W = weltVon(BIOMES[g.biome] ? g.biome : 'forest',si), Z = KW.zeug, GW = g.W, GH = g.H;
   if (!g.bg || g.bg.scl !== SCL){ g.bg = document.createElement('canvas'); g.bg.width = Math.ceil(GW*SCL); g.bg.height = Math.ceil(GH*SCL); g.bg.scl = SCL; }
   const x = g.bg.getContext('2d'); x.setTransform(SCL,0,0,SCL,0,0); x.imageSmoothingQuality = 'high'; x.lineJoin = x.lineCap = 'round'; g.glows = [];   // nie willReadFrequently: sonst liegt die Wiese im Arbeitsspeicher und wird in jedem Bild neu übertragen

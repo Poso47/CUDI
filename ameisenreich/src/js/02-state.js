@@ -54,6 +54,7 @@ function buildConfig(opts){
     const L = opts.mode === 'duel' ? DUEL_L : STORY[opts.level];
     return {story:L, size:L.size || 'small', nests:L.nests || [], seasons:!!L.seasons, spiders:false, firstSpider:9999, rainEvery:L.rainEvery ?? 170, goals:L.goals, title:opts.mode === 'duel' ? 'Duell' : 'Kapitel '+(kapOf(opts.level)+1)+' · '+(opts.level+1-KAP[kapOf(opts.level)].von)+' · '+L.n, biome:KAP[kapOf(opts.level)].biome};
   }
+  if (opts.mode === 'endlos') return elKonfig(opts);
   if (opts.mode === 'campaign'){
     const L = LEVELS[opts.level];
     return {size:L.size, nests:L.nests, seasons:!!L.seasons, spiders:L.spiders !== false, firstSpider:L.firstSpider ?? 100,
@@ -89,16 +90,17 @@ function newGame(opts, saved){
   g.obst = new Uint8Array(g.GW*g.GH);
   g.fog = new Uint8Array(g.FW*g.FH);
   g.buckets = Array.from({length:g.HW*g.HH}, () => []);
+  const el = opts.mode === 'endlos'; if (el) elVorbau(g); else EL.w = null;   // die große Welt nur im Speicher halten, solange sie gebraucht wird
 
   const n = 1 + rivals.length;
   const spots = n === 1 ? [cfg.nests && !cfg.nests.length ? [.3,.5] : demo ? [.5,.5] : [.2,.5]] : n === 2 ? [[.14,.5],[.86,.5]] : n === 3 ? [[.14,.5],[.86,.24],[.86,.76]] : [[.14,.5],[.86,.24],[.86,.76],[.5,.14]];
   spots.forEach(([fx,fy],i) => {
-    const x = W*fx + (R()-.5)*W*.05, y = H*fy + (R()-.5)*H*.06;
+    const x = el ? opts.hx : W*fx + (R()-.5)*W*.05, y = el ? opts.hy : H*fy + (R()-.5)*H*.06;
     const r = i ? rivals[i-1] : null;
     g.colonies.push(makeColony(i, x, y, {isPlayer:i === 0 && !demo, ai:demo || i > 0, sp:r ? r.sp : pSp, q:r ? r.q : pQ, lvl:r ? r.lvl : 1, aggressive:!!(r && r.aggressive)}));
   });
 
-  const nr = Math.round(W*H/95000);
+  const nr = el ? 0 : Math.round(W*H/95000);
   for (let i=0;i<nr;i++){
     const x = R()*W, y = R()*H, r = 16+R()*40;
     const pts = []; const k = 7+(R()*5|0);
@@ -145,7 +147,7 @@ function newGame(opts, saved){
   list.forEach((k,i) => { const p = old[i] || nestSpot(RN); if (p) addNest(k || pickInsect(RN), p.x, p.y, insT()); });
   for (const o of old.slice(list.length)) addNest(pickInsect(RN), o.x, o.y, insT());
   g.nestGoal = g.nests.length; g.insMax = cfg.nests ? (cfg.goals.some(q => q.k === 'kills') ? cfg.nests.length : 0) : cfg.max;
-  if (cfg.story) fnStart(g,RN);
+  if (el) elNester(g,RN); else if (cfg.story) fnStart(g,RN);
   g.sites = [...g.colonies, ...g.nests].map(o => ({x:o.x, y:o.y}));
   g.bg = null; g.bgKey = -1; if (!g.demo) renderBackground();   // hinter dem Menü sieht man sie nicht: dann erst rechnen, wenn sie gebraucht wird
 
@@ -205,7 +207,7 @@ function findFree(R, tries, test){
   const g = G;
   for (let i=0;i<tries;i++){
     const x = 60+R()*(g.W-120), y = 60+R()*(g.H-120);
-    if (blockedR(x,y,22)) continue;
+    if (blockedR(x,y,22) || g.nassF && g.nassF[gi(x,y)]) continue;
     if (test && !test(x,y)) continue;
     if (g.foods.some(f => Math.hypot(f.x-x,f.y-y) < 70)) continue;
     return {x,y};
@@ -270,15 +272,15 @@ const SAVE_VER = 2, SAVE_BAK = SAVE_KEY+'.sicherung', SAVE_BAD = SAVE_KEY+'.defe
 const SAVE_UP = {1:d => ({...d, v:2})};   // Version 1 → 2: Reviere kamen dazu, alte Felder unverändert
 function saveGame(){
   if (!G || G.demo || G.over || G.opts.mode === 'duel') return;
-  if (!store.set(SAVE_KEY, serialize()) && !store.warn){ store.warn = true; toast('Dein Fortschritt kann auf diesem Gerät gerade nicht gespeichert werden. Der Speicher ist voll oder gesperrt.','danger',9000); }
+  if (!store.set(elAn() ? EL.key : SAVE_KEY, serialize()) && !store.warn){ store.warn = true; toast('Dein Fortschritt kann auf diesem Gerät gerade nicht gespeichert werden. Der Speicher ist voll oder gesperrt.','danger',9000); }
 }
 function tryLoad(d){
   if (!d || !(d.v <= SAVE_VER)) return false;   // neuere Stände nicht anfassen
   while (d.v < SAVE_VER) d = SAVE_UP[d.v](d);
   try { newGame(d.opts, d); return true; } catch(e){ dbgError(e,'laden'); return false; }
 }
-function loadGame(){
-  const d = store.get(SAVE_KEY);
+function loadGame(key = SAVE_KEY){
+  const SAVE_BAK = key+'.sicherung', SAVE_BAD = key+'.defekt', d = store.get(key);
   if (tryLoad(d)){ store.set(SAVE_BAK, d); return true; }
   if (d) store.set(SAVE_BAD, d);
   const b = store.get(SAVE_BAK);

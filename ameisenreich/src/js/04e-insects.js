@@ -26,7 +26,7 @@ const INSECTS = {
 const INS_KEYS = Object.keys(INSECTS), T_MAX = 5;
 const insT = () => {   // Bedrohungsstufe: wächst mit deiner Volk-Stufe, dem Level und der Schwierigkeit
   const g = G, c = g.colonies[0], o = g.opts;
-  return Math.max(0, Math.min(T_MAX, Math.floor((c.lv-1)/3.2 + (o.mode === 'campaign' ? o.level/9 : o.mode === 'story' ? (kapOf(o.level) > 3 ? 2 : kapOf(o.level) > 0 ? 1 : 0) : ({easy:-.5, normal:0, hard:1})[o.diff] || 0))));
+  return Math.max(0, Math.min(T_MAX, Math.floor((c.lv-1)/3.2 + (o.mode === 'campaign' ? o.level/9 : o.mode === 'story' || o.mode === 'endlos' ? (kapOf(o.level) > 3 ? 2 : kapOf(o.level) > 0 ? 1 : 0) : ({easy:-.5, normal:0, hard:1})[o.diff] || 0))));
 };
 const bugArm = (k,T) => { const a = INSECTS[k].arm; return a < .15 ? a : Math.min(.85, a+.035*T); };
 const bugHp = (k,T) => Math.round(INSECTS[k].hp*(1+.2*T)*TUNE.insHp), bugSz = (k,T) => INSECTS[k].sz*(1+.05*T);

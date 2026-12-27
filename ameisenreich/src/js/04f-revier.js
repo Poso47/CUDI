@@ -257,9 +257,9 @@ const giveCard = k => { const neu = !cards.c[k]; cards.c[k] = (cards.c[k] || 0)+
 function revStart(c, L, deck){
   c.rev = {deck, task:{}, auto:{}, q:[], brood:[], inv:[], eggT:0, wave:0, wz:1+Math.floor(Math.random()*9999), waveOk:0, boss:false, mv:1, maxDeep:0, lv:{}, ups:{}, drop:[]};
   for (const sp of deck) c.rev.task[sp] = NATUR[sp].auf[0];
-  c.nest.rv = new Uint8Array(NW*NH); c.nest.fit = new Uint8Array(NW*NH); c.nest.pr = {}; const duel0 = G.opts.mode === 'duel'; c.food = duel0 ? 60 : 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((duel0 ? REV.queenHp*2*(1+.06*(cards.rang-1)) : REV.queenHp)); c.mat = {soil:0, chit:duel0 ? 12 : Math.round(Math.max(0,G.opts.level-6)*1.2)};   // Startpaket zum Aufwerten, wächst mit dem Level
+  c.nest.rv = new Uint8Array(NW*NH); c.nest.fit = new Uint8Array(NW*NH); c.nest.pr = {}; const duel0 = G.opts.mode === 'duel'; c.food = duel0 ? 60 : 60+15*kapOf(G.opts.level); c.maxHp = c.hp = Math.round((duel0 ? REV.queenHp*2*(1+.06*(cards.rang-1)) : REV.queenHp)); c.mat = {soil:0, chit:duel0 ? 12 : L.allein ? 0 : Math.round(Math.max(0,G.opts.level-6)*1.2)};   // Startpaket zum Aufwerten, wächst mit dem Level
   c.rev.qf = c.food; c.qe = c.isPlayer && !G.demo && !G.opts.zl ? qeVon(c.qKey) : '';
-  const kp = duel0 ? 0 : kapOf(G.opts.level); GRUND.forEach((sp,j) => { const t = NATUR[sp].auf[0], w = deck.includes(sp) ? sp : deck.find(k => NATUR[k].auf.includes(t)) || sp; for (let i=0;i<(L.ants[sp] || 0)+((kp+1-j)>>1);i++) revAnt(c,w,ENT0()); });   // Anfangsvolk: Arbeiterinnen und Sammlerinnen
+  const kp = duel0 || L.allein ? 0 : kapOf(G.opts.level); GRUND.forEach((sp,j) => { const t = NATUR[sp].auf[0], w = deck.includes(sp) ? sp : deck.find(k => NATUR[k].auf.includes(t)) || sp; for (let i=0;i<(L.ants[sp] || 0)+((kp+1-j)>>1);i++) revAnt(c,w,ENT0()); });   // Anfangsvolk: Arbeiterinnen und Sammlerinnen
   if (L.allein && !duel0) alleinStart(c);
   const g = G, k0 = kapOf(g.opts.level), near = (a,b,w=0) => findFree(rnd, 300, (x,y) => { const d = Math.hypot(x-c.x,y-c.y); if (w && g.foods.some(f => Math.hypot(f.x-c.x,f.y-c.y) < 450 && Math.min(Math.hypot(f.x-x,f.y-y), Math.hypot((f.x+c.x)/2-x,(f.y+c.y)/2-y)) < w)) return false; return d > a && d < b && g.spiders.every(s => Math.hypot(s.x-x,s.y-y) > 130); });
   for (let i=0;i<(L.aphids || 0);i++){ const p = near(240,400); if (p){ makeFood(p.x,p.y,'aphid',90); reveal(p.x,p.y,3); } }
@@ -606,7 +606,7 @@ function invStep(c,u,dt){
   if (kSperre(c,u,dt)) return; if (rb){ if (go(u,Z,k*(splKraft(2) ? RAUB.seide : 1))) raubDa(c,u); } else go(u,Z,k);
 }
 // ---------- Volk ----------
-function revColony(c,dt){
+function revColony(c,dt){ if (elAn()) elTakt();
   const g = G, R = c.rev, n = c.n; for (const k in n) n[k] = 0; for (const a of c.ants) n[a.type]++; if (g.steps%30 === 0) qWachs(c); kVolk(c); vVolk(c,dt);
   nimm(c, c.ants.length*REV.upkeep*(g.S.winter ? 2.5 : 1)*dt); rein(c, dt*c.ants.reduce((s,a) => s+(NATUR[a.sp].fx.aphid || 0), 0), 0, 'aphid');
   for (const d of R.drop.slice()) if (!d.a && g.t-d.t > 60){ R.drop.splice(R.drop.indexOf(d),1); rein(c,d.f,0,'carcass'); c.mat.chit += d.ch; }   // niemand da, der trägt: die Sammlerinnen nehmen es im Vorbeigehen mit
@@ -657,7 +657,7 @@ function revColony(c,dt){
   gStep(c,dt); R.maxDeep = Math.max(R.maxDeep, qDeep(c));
 }
 function edgeSpot(c){ for (let k=0;k<60;k++){ const a = rnd()*6.283, x = c.x+Math.cos(a)*430, y = c.y+Math.sin(a)*430; if (x > 40 && y > 40 && x < G.W-40 && y < G.H-40 && !blockedR(x,y,20)) return {x,y}; } return {x:Math.min(G.W-60,c.x+400), y:c.y}; }
-function spawnWave(c,w){
+function spawnWave(c,w){ if (elAn()) w = elWelle(c,w);
   if (!w.fest && fnTrupp(c,w)) return;   // fest: sofort vom Rand, nur im Testmenü
   const p = edgeSpot(c), R = c.rev; R.waveOn = true; R.warned = false;
   for (let i=0;i<w.n;i++){ const b = addBug({k:w.k, T:w.T, x:p.x, y:p.y}); b.x += (rnd()-.5)*50; b.y += (rnd()-.5)*50; if (blocked(b.x,b.y)){ b.x = p.x; b.y = p.y; } b.n = null; b.od = 9999; b.raid = 9999; b.wave = true; }

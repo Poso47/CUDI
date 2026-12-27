@@ -23,6 +23,7 @@ function deposit(grid,a,decay){
   a.str *= decay;
 }
 function move(e,dist){
+  if (G.nassF && G.nassF[gi(e.x,e.y)] && !zuFlug(e)) dist *= .45;   // im Wasser kommen alle nur langsam voran
   const nx = e.x+Math.cos(e.a)*dist, ny = e.y+Math.sin(e.a)*dist;
   if (blocked(nx,ny) && !(zuFlug(e) && nx > 1 && ny > 1 && nx < G.W-1 && ny < G.H-1)){ e.a += (rnd()<.5?1:-1)*(.9+rnd()*1.3); return; }
   e.x = nx; e.y = ny;
@@ -114,9 +115,9 @@ function step(dt){
     }
   }
   if (g.t >= g.nextFood){
-    g.nextFood = g.t + (16+rnd()*10)*(g.cfg.story ? 1.7 : 1)/Math.max(.5,S.food || 1)/TUNE.foodRate;
-    if (S.food > 0 && g.foods.filter(f => !f.regen).length < (g.cfg.story ? Math.round(g.W*g.H/360000)+5 : Math.round(g.W*g.H/200000)+8)){
-      const p = findFree(rnd, 40, (x,y) => g.colonies.every(c => Math.hypot(x-c.x,y-c.y) > (g.cfg.story ? 330 : 210)));
+    g.nextFood = g.t + (16+rnd()*10)*(g.cfg.story ? 1.7 : 1)/Math.max(.5,S.food || 1)/TUNE.foodRate/(g.uw ? 2 : 1);   // Unendlichkeit: die Hälfte wächst in Reichweite des Hügels nach, die andere irgendwo in der Welt
+    if (S.food > 0 && g.foods.filter(f => !f.regen).length < (g.cfg.story ? Math.round(g.W*g.H/360000)+(g.uw ? 14 : 5) : Math.round(g.W*g.H/200000)+8)){
+      const nah = g.uw && rnd() < .5 ? 900 : 1e9, p = findFree(rnd, nah < 1e9 ? 160 : 40, (x,y) => g.colonies.every(c => { const d = Math.hypot(x-c.x,y-c.y); return d > (g.cfg.story ? 330 : 210) && d < nah; }));
       const kinds = S.i === 2 && g.seasons ? ['berry','berry','crumb','leaf','fruit','fruit'] : ['sugar','crumb','berry','leaf','sugar','fruit'];
       if (p) makeFood(p.x,p.y, kinds[(rnd()*kinds.length)|0]);
     }
@@ -164,7 +165,7 @@ function step(dt){
   for (const f of g.foods) if (!f.regen) f.r = 4+Math.sqrt(Math.max(f.amount,1))*.8;
 
   if (!g.demo && g.steps % 8 === 0){
-    const weit = qE(g.colonies[0],'k','h'); for (const a of g.colonies[0].ants) reveal(a.x,a.y, Math.round((a.type === 'scout' ? 4+CA(a.c,'scout','sight') : 2)*(1+weit)));
+    const weit = qE(g.colonies[0],'k','h'); for (const a of g.colonies[0].ants) if (!a.inn || !g.uw) reveal(a.x,a.y, g.uw && a.task !== 'spaehen' ? 1 : Math.round((a.type === 'scout' ? 4+CA(a.c,'scout','sight') : 2)*(1+weit)));
   }
   for (const c of g.colonies) if (c.alive && c.hp <= 0) killColony(c);
   if (!g.over){

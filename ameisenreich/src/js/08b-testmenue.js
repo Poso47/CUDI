@@ -7,7 +7,7 @@ const tmAn = () => TESTMENUE && (!navigator.webdriver || /[?&#]testmenue/.test(l
 const tmKopie = o => JSON.parse(JSON.stringify(o)), tmFuell = (o,n) => { for (const k in o) delete o[k]; Object.assign(o,tmKopie(n)); };
 function tmSichern(){   // nur beim ersten Test, danach bleibt die Sicherung unangetastet
   if (TM.alt) return; if (G && !G.demo && !duelOn()) saveGame();
-  TM.alt = {cards:tmKopie(cards), settings:tmKopie(settings), nek:tmKopie(NEK), tat:tmKopie(TAT), ach:tmKopie(achDone), spiel:store.get(SAVE_KEY), bak:store.get(SAVE_BAK)};
+  TM.alt = {cards:tmKopie(cards), settings:tmKopie(settings), nek:tmKopie(NEK), tat:tmKopie(TAT), ach:tmKopie(achDone), el:store.get(EL.key), elw:store.get(EL.wkey), spiel:store.get(SAVE_KEY), bak:store.get(SAVE_BAK)};
   if (!store.set(TKEY,TM.alt)) toast('Achtung: Die Sicherung hält nur, solange das Spiel offen ist.','danger');
 }
 function tmZurueck(){
@@ -15,6 +15,7 @@ function tmZurueck(){
   tmFuell(cards,A.cards); tmFuell(settings,A.settings); tmFuell(NEK,A.nek); tmFuell(TAT,A.tat); tmFuell(achDone,A.ach);
   saveCards(); saveSettings(); saveNek(); tatT.save(); store.set('ameisenreich.ach',achDone);
   TM.alt = null; $('end').hidden = true; showMenu();   // erst das Menü zeigen: es speichert nichts mehr aus dem Test
+  if (A.el) store.set(EL.key,A.el); else store.del(EL.key); if (A.elw) store.set(EL.wkey,A.elw); else store.del(EL.wkey);
   if (A.spiel) store.set(SAVE_KEY,A.spiel); else store.del(SAVE_KEY); if (A.bak) store.set(SAVE_BAK,A.bak); else store.del(SAVE_BAK);
   store.del(TKEY); syncMenu(); tmKnopf(); toast('Dein eigener Spielstand ist wieder da.','good');
 }
@@ -50,7 +51,7 @@ function tmLevel(i,gross = TM.stand){
   tmZu(); $('end').hidden = true; beginStory(i); if (gross){ tmNest(G.colonies[0],gross); settings.tippZu = true; camStart(); revHud(); } saveGame(); tmKnopf();
 }
 // ---- Ereignisse. Passt das laufende Level nicht, startet ein passendes mit großem Nest
-const tmL = f => STORY.findIndex(f), tmSpielt = () => !!(G && !G.demo && !G.over && G.opts.mode === 'story' && G.colonies[0].rev);
+const tmL = f => STORY.findIndex(f), tmSpielt = () => !!(G && !G.demo && !G.over && (G.opts.mode === 'story' || elAn()) && G.colonies[0].rev);
 function tmIn(f,ok = () => true,gross = 2){ tmSichern(); const da = tmSpielt() && ok(G.cfg.story,G.opts.level) && !G.colonies[0].rev.solo; if (!da){ const i = tmL(ok); const k = TM.karten; TM.karten = 1; try { tmLevel(i,gross); } finally { TM.karten = k; } } tmZu(); f(G.colonies[0],G.cfg.story,G.colonies[0].rev); revHud(); }
 function tmZeig(x,y){ setView('surface'); reveal(x,y,5); cam.x = x-VW/cam.z/2; cam.y = y-VH/cam.z/2; clampCam(); }
 const tmNah = (c,a,b) => findFree(rnd,300,(x,y) => { const d = Math.hypot(x-c.x,y-c.y); return d > a && d < b; }) || edgeSpot(c);
@@ -101,6 +102,7 @@ function tmArena(sp,gn){ tmSichern(); tmZu(); const S = KSCHAU, A = Object.keys(
     const O = kOrt('schau',t,1,x,z,null,190), q = kBeben(O); x.setTransform(z,0,0,z,W/2+q[0]*z,H*.52+q[1]*z); if (!tot) for (const i of [0,1]){ const u = U[i]; u.cd -= dt; if (u.cd <= 0){ u.cd = i ? 1.15 : .8; kHieb(u,U[1-i],t); if (!i && ++neu === 4 && S.gn && kGnade(U[0],U[1],true)){ tot = 1; tz = t+4.6; } else if (!i && neu === 3) U[1].hp = 45; } } if (tot && t > tz) start(); if (!tot && neu > 9) { neu = 0; U[1].hp = 100; }
     kWirk(O,1); const [a,b] = U; kZeig(O,a,a.sp,S.st,a.x,a.y,a.an,a.w) || twZeig(a.sp,S.st,'ruhe',t*.3,a.x,a.y,a.an,a.w,x); if (!tot) kZeig(O,b,b.Q[0],b.Q[1],b.x,b.y,b.an,b.Q[2],b.Q[3]) || b.Q[3].ers && (x.save(),x.translate(b.x,b.y),x.rotate(b.an),b.Q[3].ers('ruhe',0,x,b.Q[2]),x.restore()) || twZeig(b.Q[0],b.Q[1],'ruhe',t*.3,b.x,b.y,b.an,b.Q[2],x); kWirk(O,0); }; requestAnimationFrame(bild); }
 function tmFreunde(n){ frMein(); NEK.fv = ''; NEK.fr = ['Mira','Jonas','Leyla','Wüstenkönigin','Max'].slice(0,n).map((q,i) => ({i:'testtes'+i, n:q, d:n === 2 && i ? 0 : 1})); saveNek(); showMenu('more'); goPage('freunde'); }
+const tmEndlos = gross => () => { tmSichern(); if (TM.karten || !elFrei()) tmStand(20); tmZu(); $('end').hidden = true; elStart(elNeuNr()); if (gross){ tmNest(G.colonies[0],gross); camStart(); revHud(); saveGame(); } tmKnopf(); }, tmEl = f => { if (!elAn() || G.over) tmEndlos(2)(); tmZu(); f(); };
 const TMENUE = {
   ereignis:['Im Level', () => [
     ['Zeit und Vorrat',[['1 Minute vor',() => tmVor(60)],['5 Minuten vor',() => tmVor(300)],['Lager voll',() => tmIn(c => { c.food = revStore(c); c.rev.qf = Math.max(c.rev.qf,60); })],['Lager leer',() => tmIn(c => { c.food = c.rev.qf = 0; })],['+50 Chitin',() => tmIn(c => { c.mat.chit += 50; })],['Karte aufdecken',() => tmIn(() => { G.fog.fill(1); G.fogDirty = true; setView('surface'); })]]],
@@ -115,6 +117,10 @@ const TMENUE = {
     ['Verletzungen',[['Alle Stufen gemischt',() => tmHp()],['Alle leicht',() => tmHp(.6)],['Alle schwer',() => tmHp(.16)]]],
     ['Wetter und Gebiete',[['Regen',() => tmIn(() => { G.rain.on = true; G.rain.end = G.t+30; setView('surface'); })],['Hitze',() => tmLevel(tmL(L => !!L.heat),2)],['Laubfall',() => tmWetter('laub','lt')],['Hochwasser',() => tmWetter('flut','ft')],['Schneesturm',() => tmWetter('frost','rt')],['Spinnennetze',() => tmIn(c => { const q = qMap(c); let n = 0; for (let i=0;i<q.length && n<8;i+=3) if (q[i] > 1 && c.nest.t[i] === 0){ gNetz(c,i); n++; } setView('under'); },L => !!L.netze)]]],
     ['Level beenden',[['Gewinnen',() => tmEnde(true)],['Verlieren',() => tmEnde(false)]]],
+  ]],
+  endlos:['Unendlich', () => [
+    ['Welt',[['Neue Welt',tmEndlos(0)],['Neue Welt, großes Nest',tmEndlos(2)],['Seite „Deine Welt“',tmSeite(20,() => goPage('endlos'))]]],
+    ['Im Spiel',[['Welt aufdecken',() => tmEl(() => { G.fog.fill(1); G.fogDirty = true; setView('surface'); })],['Ein Jahr weiter',() => tmEl(() => tmVor(SEASON_LEN*4))],['Königin fällt',() => tmEl(() => { G.colonies[0].hp = 0; endGame(false); })]]],
   ]],
   zahm:['Tiere', () => [
     ['Wildes Tier in der Nähe',RAR.map((r,i) => [r.n,() => tmTier(i,1)])], ['Schon erschöpft: füttern',RAR.map((r,i) => [r.n,() => tmTier(i,2)])], ['Vertraut dir: Duftspur legen',RAR.map((r,i) => [r.n,() => tmTier(i,3)])],

@@ -4,7 +4,8 @@
 const ZAB = 20, LAB = 25;   // ab diesen Leveln
 const ZT = {zone:[.34,.24,.16,.10], futter:[3,6,10,16], dauer:[20,15,11,8], reakt:[5,4,3.2,2.6], jaeger:[0,1,2,3], kampf:[60,60,60,60], ruhe:100, stueck:260, takt:[70,60], bleibt:260, lump:6};
 const LT = {futter:[20,40,75,120], level:[1,1,2,3], max:3, takt:[170,90]};
-const zAn = () => !!(G && G.opts.mode === 'story' && G.cfg.story && G.opts.level+1 >= ZAB && G.colonies[0].rev), lAn = () => zAn() && G.opts.level+1 >= LAB;
+const zLv = () => elAn() ? cards.won : G.opts.level;   // in der Unendlichkeit zählt, was man schon freigeschaltet hat
+const zAn = () => !!(G && (G.opts.mode === 'story' || elAn()) && G.cfg.story && zLv()+1 >= ZAB && G.colonies[0].rev), lAn = () => zAn() && zLv()+1 >= LAB;
 const zGross = sp => ({'groß':1, riesig:1})[NATUR[sp].gr] || 0, zGr = sp => ({klein:.95, mittel:1.25, 'groß':1.65, riesig:2.1})[NATUR[sp].gr];
 const zBedarf = sp => ZT.futter[NATUR[sp].r]+2*zGross(sp), zMag = sp => ZFAM[SPECIES[sp].zahm].mag;
 const ZCHIT = {r:[0,2,4,7], gr:{'groß':1, riesig:3}}, zChit = sp => isZ(sp) ? ZCHIT.r[NATUR[sp].r]+(ZCHIT.gr[NATUR[sp].gr] || 0) : 0;   // Chitin beim Einzug: je seltener und größer, desto mehr

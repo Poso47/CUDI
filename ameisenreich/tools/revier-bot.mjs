@@ -7,14 +7,14 @@ const jobs = []; for (const st of styles.split(',')) for (const l of lv === 'all
 const b = await chromium.launch(), out = []; let bad = 0;
 const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.newPage({viewport:{width:900,height:700}}); p.on('pageerror', e => { bad++; console.log('FEHLER', e.message); });
   await p.goto('file://'+page0); await p.waitForTimeout(500);
-  try { out.push({...j, ...await p.evaluate(({st,l,seed,wache,tier,queen}) => {
+  try { out.push({...j, ...await p.evaluate(({st,l,seed,wache,tier,queen,endlos}) => {
     const mem = {}, LOG = []; store.set = (k,v) => { mem[k] = v; }; store.get = k => mem[k] ?? null; speed = 0;
     for (const k of ['lasius','flavus','rufa','campo']) cards.c[k] = 1; cards.won = l; cards.rang = 1+KAP.filter(k => k.bis < l).length; if (cards.rang > 2){ cards.c.pogono = cards.c.cata = 1; } for (const k in cards.c) cards.c[k] = 1+Math.floor(Math.max(0,l-3)*.28);   // Karten, die ein Spieler bis hier im Mittel doppelt hat
     const deck = STORY[l].deck || (l > 12 ? ['lasius','flavus','rufa','campo','cata'] : l > 5 ? ['lasius','flavus','rufa','campo'] : ['lasius','flavus','rufa','campo']);
     if (l > 30){ cards.vl = l; for (const k of ['solen','odonto','dorylus']){ cards.c[k] = cards.c.pogono; deck.push(k); } if (l > 36){ cards.c.eciton = 3; deck.push('eciton'); } }   // Level 32 bis 50: 8 bis 9 Karten
     if (tier) for (const k of tier.split(',')){ cards.c[k] = 1; deck.splice(deck.indexOf('cata') >= 0 ? deck.indexOf('cata') : deck.length,1,k); }   // TIER=w0,z0: gezähmte Arten mitnehmen
     if (wache && !STORY[l].deck) for (const k of ['tetra','crema','mega','explo','dino']) if (deck.length < rvn()){ cards.c[k] = 1; deck.push(k); }
-    newGame({mode:'story', level:l, species:'lasius', queen, deck, seed}); setView('under');
+    if (endlos){ cards.vl = Math.max(cards.vl,l); cards.deck = deck; cards.queen = queen; elStart(seed); speed = 0; } else newGame({mode:'story', level:l, species:'lasius', queen, deck, seed}); setView('under');
     const c = G.colonies[0], N = c.nest, R = c.rev, path = [];
     const F = deck.filter(isR), use = deck.filter(s => st !== 'ohne' || !F.includes(s)), cx = NW>>1;
     if (st !== 'kurz'){   // Gang nach unten zu neuer Kammer
@@ -32,7 +32,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
     if (F.length && deck.includes('campo')) setTask(c,'campo',[8,9,11,15,17,18,19,21,23,25,26,28,30].includes(l) ? 'kampf' : 'wache');
     if (STORY[l].goals.some(g => ['conquer','lion','bugs','spider'].includes(g.k))) for (const k of F) if (k !== 'campo' && NATUR[k].auf[0] !== 'kampf' && NATUR[k].auf.includes('kampf')) setTask(c,k,'kampf');
     let nextT = 0;
-    while (!G.over && G.t < 1700){
+    while (!G.over && G.t < (endlos || 1700)){
       AR.step(30);
       { const kt = [240,600][path.kr = path.kr || 0]; if (kt && G.t >= kt){ (path.kw = path.kw || []).push(Math.round(R.kraft || 0)); path.kr++; } }
       if (R.solo){ R.sawQ = true; if (c.ants.length) for (const i of schacht(c)) revMark(c,i,1); continue; }   // Level 1 beginnt eingegraben
@@ -54,7 +54,7 @@ const work = async () => { for (let j; (j = jobs.shift());){ const p = await b.n
       if (G.t >= (path.lt || 0)){ path.lt = G.t+30; LOG.push(Math.round(G.t)+':'+use.map(s => rvPop(c,s)+'/'+rvCap(c,s)).join(' ')+' F'+Math.round(c.food)+' B'+R.brood.length+' q'+R.q.length+' W'+pathLen(c)+' H'+Math.round(c.hp)+' E'+R.inv.length+'+'+G.bugs.filter(b=>b.wave).length+' k'+c.st.kills+' t'+c.st.lost+' n'+G.nests.map(n=>n.k[0]+Math.round(n.hp)+'b'+nestBugs(n)).join(',')+G.spiders.map(s=>' P'+Math.round(s.hp)+'@'+Math.round(Math.hypot(s.x-c.x,s.y-c.y))).join('')+(c.rally?' ZIEL '+c.ants.filter(a=>a.task==='kampf'&&!a.inn&&Math.hypot(a.x-c.rally.x,a.y-c.rally.y)<90).length:'')); } const kst = k => Math.sqrt(NATUR[k].hp*Math.max(1,NATUR[k].dmg)), w = Math.round(c.ants.reduce((s,a) => s+(a.task === 'kampf' ? Math.max(1,kst(a.sp)/kst('rufa')) : 0),0)); const lion = G.spiders.find(s => s.big), pit = G.spiders.filter(s => s.kind === 'pit').sort((a,b) => Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0], lb = G.bugs.find(b => b.herd && b.hp > 0), tg = G.nests[0] || (lb && w >= 4 ? lb : null) || (pit && w >= (lion ? 9 : 8) ? pit : w >= 10 && G.spiders.find(s => s.kind === 'beetle') || null); c.rally = tg && (w >= 10 || tg !== G.nests[0]) && !R.inv.length && !(l > 12 && (R.waveOn || (waveAt(STORY[l],R.wave) || {t:1e9}).t-G.t < 20)) ? {x:tg.x, y:tg.y, col:null} : null;
     }
     return {log:LOG, win:G.over && c.alive && c.hp > 0, t:Math.round(G.t), hp:Math.round(G.minHp*100), weg:pathLen(c), volk:c.ants.length, futter:Math.round(c.st.gathered), geb:c.st.born, tot:c.st.lost, kills:c.st.kills, wellen:R.waveOk, kraft:(path.kw || []).join('/'), nest:G.nestKills, ziele:goalInfo().map(g => Math.floor(g.cur)+'/'+g.tgt).join(' '), err:DBG.errors.length ? DBG.errors[0].msg.slice(0,200) : ''};
-  }, {...j,tier:process.env.TIER || '',queen:process.env.KOENIGIN || 'fertile'})}); const o = out[out.length-1]; if (process.env.LAUF) fs.appendFileSync(process.env.LAUF,JSON.stringify({...o,log:0})+'\n'); } catch(e){ bad++; console.log('FEHLER L'+(j.l+1)+' '+j.seed+' '+String(e.message).slice(0,160)); } await p.close(); } };
+  }, {...j,tier:process.env.TIER || '',queen:process.env.KOENIGIN || 'fertile', endlos:+process.env.ENDLOS || 0})}); const o = out[out.length-1]; if (process.env.LAUF) fs.appendFileSync(process.env.LAUF,JSON.stringify({...o,log:0})+'\n'); } catch(e){ bad++; console.log('FEHLER L'+(j.l+1)+' '+j.seed+' '+String(e.message).slice(0,160)); } await p.close(); } };
 await Promise.all([1,2,3,4].map(work)); await b.close();
 for (const st of styles.split(',')) for (let l=0;l<50;l++){ const r = out.filter(o => o.st === st && o.l === l); if (!r.length) continue; const m = k => r.map(x => x[k]).join(','); console.log(`${st.padEnd(5)} L${l+1} Sieg ${r.filter(x => x.win).length}/${r.length} Zeit ${m('t')} minKönigin% ${m('hp')} Weg ${m('weg')} Volk ${m('volk')} Futter ${m('futter')} geb ${m('geb')} tot ${m('tot')} besiegt ${m('kills')} Kraft ${m('kraft')} Nester ${m('nest')} Ziele ${r.map(x => x.ziele).join(' | ')} ${r.map(x => x.err).filter(Boolean)[0] || ''}`); }
 if (process.argv[5] && process.argv[5] !== '-') for (const o of out) console.log(o.st,o.l+1,o.seed,'\n  '+o.log.join('\n  '));
