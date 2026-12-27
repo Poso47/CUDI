@@ -344,6 +344,7 @@ let RAU; const ton = (k,C,ziel,ab = 0,o) => { const s = o || SZ[k], D = (o ? o.d
   saug:(t,l,d = .5) => rau(t,'bandpass',380,1250,7,[[d*.75,1.5*l],[d,.001]],.8),
   schluck:(t,l) => { osz(t,'sine',240,88,[[.03,.7*l],[.17,.001]]); osz(t+.15,'sine',120,210,[[.02,.45*l],[.1,.001]]); rau(t+.02,'bandpass',620,260,6,[[.02,1.1*l],[.14,.001]]); },
   atem:(t,l,d = .8) => { rau(t,'bandpass',240,420,2.4,[[d*.55,1*l],[d,.001]],.6); osz(t,'sawtooth',46,38,[[d*.5,.3*l],[d,.001]],240); },
+  schrei:(t,l,d = .7) => { for (let i=0;i<Math.ceil(d*22);i++){ const u = i/(d*22), f = 1150+900*Math.sin(u*Math.PI)+260*H(i,31); osz(t+d*u,'sawtooth',f,f*.82,[[.008,.2*l*(1-u*.6)],[.055,.001]],3200); rau(t+d*u,'bandpass',f*1.6,f,3,[[.006,.5*l*(1-u*.6)],[.05,.001]]); } },
   grollen:(t,l,d = .8) => rau(t,'lowpass',90,230,1.2,[[d*.85,2.2*l],[d,.001]],.7),
   kruemel:(t,l) => { for (let i=0;i<22;i++) rau(t+.75*Math.pow(H(i,20),1.6),'bandpass',800+2600*H(i,21),500,2,[[.001,l*.6*H(i,22)],[.02+.03*H(i,23),.001]]); },
   lauf:(t,l,d = .6) => { const n = Math.ceil(d*15); for (let i=0;i<n;i++) rau(t+d*i/n,'bandpass',1000+700*H(i,24),500,1.5,[[.002,.35*l*(.5+i/n)],[.03,.001]]); }};
