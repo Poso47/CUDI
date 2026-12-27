@@ -67,3 +67,9 @@ Zahlen aus dem Code gezogen, nicht geschätzt. Ein Punkt gilt erst als fertig, w
 
 ## Reihenfolge ○
 1. Probe. 2. Draußen (Wiese, dann alle Landschaften und Wasser). 3. Tiere. 4. Nest. 5. Modi. 6. Menüs und Karten.
+
+## Biome im Nest (Auftrag 27.12.)
+- [ ] Skizzen bestätigt: 4 Kämpferinnen, Königin, Lager, Brutstätte, Gang (`vorlagen/nest3d/`)
+- [ ] in die Probe eingebaut, Bilder je Sekunde auf dem Handy geprüft
+- [ ] 7 weitere Kämpferinnen · 50 gezähmte Arten · 6 Kreuzungen · 16 Mutationen
+- [ ] je 5 Stufen · 15 Betten der Königinnen · Hügel und Eingang je Königin · Feindnester
