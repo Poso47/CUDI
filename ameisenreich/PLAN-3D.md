@@ -69,7 +69,76 @@ Zahlen aus dem Code gezogen, nicht geschätzt. Ein Punkt gilt erst als fertig, w
 1. Probe. 2. Draußen (Wiese, dann alle Landschaften und Wasser). 3. Tiere. 4. Nest. 5. Modi. 6. Menüs und Karten.
 
 ## Biome im Nest (Auftrag 27.12.)
-- [ ] Skizzen bestätigt: 4 Kämpferinnen, Königin, Lager, Brutstätte, Gang (`vorlagen/nest3d/`)
-- [ ] in die Probe eingebaut, Bilder je Sekunde auf dem Handy geprüft
-- [ ] 7 weitere Kämpferinnen · 50 gezähmte Arten · 6 Kreuzungen · 16 Mutationen
-- [ ] je 5 Stufen · 15 Betten der Königinnen · Hügel und Eingang je Königin · Feindnester
+Bauweise (`tools/entwurf-3d/raum.js`): geformte Höhle mit Boden, Rand aus dem Material des Bioms, Auslaufen in die Erde, Bewegung je Stufe. Skizze ○ `vorlagen/nest3d2/reviere.mp4`.
+- [ ] Bauweise bestätigt · [ ] in die Probe eingebaut und auf dem Handy gemessen
+- [ ] Königin, Lager, Brutstätte und Gang in derselben Bauweise · [ ] Hügel und Eingang, 15 Betten, Feindnester
+- [ ] 16 Mutationen: ein Merkmal wächst durch den Raum
+
+67 Räume mit ihren bestätigten Stufen ([x] = Skizze in der neuen Bauweise fertig):
+- [ ] Feuerameise: Krümelhügel → Hügel wächst → harte Kruste → dicke Platten → Hügel füllt den Raum
+- [ ] Gemeine Wespe: Papiernest → zweite Hülle → Muschelmuster → Waben in Etagen → Nest füllt den Raum
+- [ ] Schildkrötenameise: lebende Tür → Tür mit Rand → Rückenplatten → Seitenplatten → Raum wird zum Panzer
+- [ ] Hirschkäfer: Eiche mit Baumsaft → Saft fließt stärker → erster Bernstein → Adern aus Bernstein → Bernsteinhalle
+- [ ] Wanderameise: Biwak → Ameisenketten → lebende Brücke → lebende Säulen → Wände aus Schwestern
+- [ ] Orchideenmantis: Orchideenwand → Blüten gehen auf → Riesenblüten → Blätter schließen ein → in einer Riesenblüte
+- [ ] Patronenameise: Brettwurzeln → Wurzeln verflechten → Wurzeltor treibt aus → Herz des Urwaldbaums → Herz blüht auf
+- [ ] Blaue Rucksacktermite: kleine Kristalle → Kristallader → Druse öffnet sich → Kristallsäulen → Raum wird zur Druse
+- [ ] Tarantulafalke: Wüstenhöhle → Sandsteinwellen → Felsbogen → Wüstenrosen → Schlucht im Abendrot
+- [ ] Nashornschabe: Eukalyptusrinde → Rinde schält sich → bunte Rinde → Regenbogenstämme → unter den Wipfeln
+- [ ] Riesenohrwurm: Vulkansäulen → Risse glühen → Lavaadern → Lavafall → im Vulkankrater
+- [ ] Riesenweta: Silberfarn → Farnspiralen → Riesenspirale → Riesenfarne → Leuchthöhle
+- [ ] Picasso-Wanze: Hibiskusblüten → Blüten wachsen → Riesenblüten → erstes Mosaik → Raum ist Mosaik
+- [ ] Fühlerkäfer: fremdes Nest → erste Pilze → Pilzgarten → Riesenpilze → Pilzpalast
+- [ ] Teufelsblume: Savannenbusch → Baum keimt → Baum wächst → Affenbrotbaum → Baum blüht am Abend
+- [ ] Teuflischer Eisenkäfer: Eichenrinde → Rinde wird Stein → Erzadern → Achatscheibe → versteinerter Baum
+- [ ] Giraffen-Hirschkäfer: Würgefeige → dicke Wurzeln → Wurzelbrücke → Wurzelbögen → Wurzelkathedrale
+- [ ] Glutwespe (Kreuzung): verkohltes Papier → Glut bricht auf → Flammen steigen → kleine Sonne → Nest wird zur Sonne
+- [ ] Schattenfächer (Kreuzung): Nachtlaub → Augen öffnen sich → Nachtfalter → das große Auge → Mondfinsternis
+- [x] Rote Waldameise: Nadelhügel → Hügel wächst → Hügel über den Zweigen → hoher Nadelbau → Hügel füllt den Raum
+- [x] Rossameise: Holzgänge → erste Säule → zwei Säulen → drei Säulen → Säulenhalle
+- [ ] Feldwespe: kleine Wabe → Wabe wächst → große Wabe → schwere Wabe → Riesenwabe
+- [ ] Bodentermite: zerfressenes Holz → Stumpf wächst → breiter Stumpf → dicker Stumpf → Riesenstumpf
+- [ ] Nasentermite: Kartonwand → Kartonnest → Nest wächst → großes Nest → Nest füllt den Raum
+- [ ] Deutsche Schabe: Holzritzen → erster Baumpilz → zwei Pilze → drei Pilze → Pilzwand
+- [ ] Waldschabe: Buchenlaub → größeres Laub → Laub deckt zu → dichtes Laubdach → Riesenlaub
+- [ ] Gemeiner Ohrwurm: Steinfugen → größere Steine → Moospolster → Steinblöcke → Felswand mit Moos
+- [ ] Gebüsch-Ohrwurm: dichtes Gebüsch → erste Rosen → mehr Rosen → große Rosen → Rosenbusch
+- [ ] Grashüpfer: Wiesengras → Margeriten → Blumen wachsen → hohe Blumen → Blumenwald
+- [ ] Heupferd: hohe Stauden → eine Brennnessel → zwei Nesseln → drei Nesseln → Nesselwald
+- [ ] Feuerwanze: Lindenblätter → Blätter wachsen → ein großes Blatt → zwei große Blätter → Riesenblätter
+- [ ] Streifenwanze: Doldenblüten → große Dolde → zwei Dolden → drei Dolden → Doldendach
+- [ ] Großer Bombardierkäfer: Kreidefels → ein Ammonit → zwei Ammoniten → drei Ammoniten → Fossilienwand
+- [ ] Kleiner Bombardierkäfer: Ackerschollen → erster Mohn → Kornblume dazu → hoher Mohn → Mohnfeld
+- [ ] Europäische Mantis: Trockenrasen → erster Lavendel → Lavendel wächst → hoher Lavendel → Lavendelfeld
+- [ ] Chinesische Mantis: Ginkgolaub → Laub wächst → großes Ginkgoblatt → zwei große Blätter → Riesenlaub
+- [ ] Staubkäfer: Flugsand → Silbergras → zwei Büschel → hohes Gras → Dünengras
+- [ ] Totenkäfer: Tropfsteinhöhle → Zapfen wachsen → große Zapfen → dichte Zapfen → Zapfen treffen sich
+- [ ] Balkenschröter: Buchenholz → Pilzring → zwei Ringe → drei Ringe → großes Ringmuster
+- [ ] Kopfhornschröter: Fraßgänge → Gangmuster → Muster wächst → zwei Muster → Musterwand
+- [x] Weberameise: Blätterwand → zwei Blätter gebogen → mit Seide genäht → Blattkugel → großer Blattpalast
+- [x] Treiberameise: rote Erde → Erdtor → zwei Erdschichten → Ameisen bauen mit → lebendes Erdtor
+- [ ] Goldene Dornameise: goldener Sand → Sandring mit Zacken → zwei Ringe → Zackenkranz → goldene Dornenkrone
+- [ ] Schnappkieferameise: morsches Holz → Holz splittert → Splitter wachsen → Holz wird zur Falle → Falle schnappt zu
+- [ ] Hornisse: hohle Eiche → zwei Etagen → drei Etagen → vier Etagen → Etagenturm
+- [ ] Kompasstermite: schmale Burg → zwei Türme → drei Türme → vier Türme → Turmstadt
+- [ ] Fauchschabe: Rinde am Stamm → Rindenschild → zwei Lagen → drei Lagen → Panzer aus Rinde
+- [ ] Zweipunkt-Ohrwurm: Bergschiefer → Schieferstufen → höhere Stufen → Schiefertreppe → Schlucht aus Stufen
+- [ ] Blaue Ödlandschrecke: steiniger Boden → Steinfächer → Fächer wächst → blauer Innenfächer → großer Doppelfächer
+- [ ] Ritterwanze: warmer Fels → Fels reißt auf → Spalt blüht → Spalt wird breit → blühende Schlucht
+- [ ] Afrikanischer Bombardier: Trockenschlamm → Schlammhügel → Hügel spuckt → drei Vulkane → Vulkane brechen aus
+- [ ] Geistermantis: welke Blätter → ein Geisterblatt → drei Blätter → Blattmantel → Mantel deckt alles
+- [ ] Blauer Wüstenkäfer: Kaktusholz → Kugelkaktus → Kaktus wächst → drei blaue Blüten → Riesenkaktus
+- [ ] Speerspringer (Kreuzung): Speergras → Speere wachsen → mehr Speere → Speerwall → Speere kreuzen sich
+- [ ] Bulldoggenameise: Kieshügel → Kies ballt sich → Kiefer aus Stein → Augen gehen auf → Steinkopf erwacht
+- [ ] Riesenhornisse: Nest an Wurzeln → Nest ballt sich → erste Flügel → vier Flügel → Nest erwacht
+- [ ] Kriegstermite: Burg mit Kammern → Pilzgarten → Garten quillt auf → Pilze schießen hoch → Garten lebt
+- [ ] Grüne Bananenschabe: Bananenblätter → Blütenknospe → Knospe öffnet sich → Blüte geht auf → volle Bananenblüte
+- [ ] Sandohrwurm: Strandsand → Sand hebt sich → Sandwelle → zwei Wellen → Welle bricht
+- [ ] Wüstenheuschrecke: Wanderdünen → erste Schwestern → Schwarm sammelt sich → Schwarm kreist → Wirbel aus Flügeln
+- [ ] Rote Mordwanze: Distelhang → Ranken wachsen → Ranken krümmen sich → Ranken greifen → Ranken fangen
+- [ ] Asiatischer Bombardier: Uferschlamm → Knospe am Wasser → Seerose öffnet sich → Seerose blüht → Riesenseerose
+- [ ] Juwelen-Rüsselkäfer: Blätterdach → Blätter richten sich auf → Federn wachsen → Federrad → Pfauenrad
+- [ ] Regenbogen-Hirschkäfer: weißes Holz → ein Regenbogenpilz → zwei Pilze → Pilze schwingen → voller Regenbogen
+- [ ] Kristallzange (Kreuzung): Kristalle im Stein → erste Kristallbögen → Zange formt sich → Zange wächst hoch → Zange schließt sich
+- [ ] Geweihameise (Kreuzung): Jahresringe → Geweih sprießt → Äste verzweigen sich → Geweih treibt aus → Geweihbaum blüht
+- [ ] Maskenpanzer (Kreuzung): Augensteine → zwei Augen → Augen erwachen → Gesicht aus Stein → Maske lebt
