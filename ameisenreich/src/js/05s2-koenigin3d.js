@@ -55,6 +55,7 @@ const kronen = {
  stars:(g,n) => { if (n > 3){ gitter(g,(u,v) => { const a = v*TAU; return [Math.cos(a)*28,u > .5 ? 6+8*Math.abs(Math.sin(a*3)) : -6,Math.sin(a)*24]; },1,36,'#dfe6ff'); gitter(g,(u,v) => { const a = v*TAU; return [Math.cos(a)*24,u > .5 ? -6 : 6+8*Math.abs(Math.sin(a*3)),Math.sin(a)*20]; },1,36,'#9aa8dc'); for (let i=0;i<4;i++) kegel(g,[0,34,0],[Math.sin(i*1.571)*20,34+Math.cos(i*1.571)*20,0],5,'#fff2b0',4); } }};
 const fl2 = (g,P,c) => gitter(g,(u,v) => { const [x,o,b,z] = D3.glatt(P,u); return [x,o+(b-o)*v,z]; },18,6,c,[0,0,1,1]);
 const FERT = {};
+D3.alt.push(() => { for (const k in FERT) delete FERT[k]; });
 const bauen = (q,st) => { const id = q+st; if (FERT[id]) return FERT[id]; const A = QA[q], s4 = L => Array.isArray(L) ? L[0]+(L[1]-L[0])*(st-1)/4 : L, c = A.c, F = {id,q,st,A,T:{}}, T = F.T, ld = (g,d = 1) => D3.laden(fest(g,d));
  // Hinterleib, Ursprung an der Taille
  const L = s4(A.L), Hh = s4(A.H), Pr = A.rund ? PROR : PROF, hi = neu(); leib(hi,Pr.map((h,i) => [-L*i/10+4,h*Hh-Hh*.1*(i/10),-h*Hh-Hh*.1*(i/10),h*Hh*.93]),'#ffffff',30,28,[0,0,1,1]); T.hinten = ld(hi); T.hintenBild = D3.tex(muster(q,st,A)); F.L = L; F.H = Hh; const oben = (t,k = 1) => { const h = D3.glatt(Pr.map(v => [v]),t)[0]*Hh; return [-L*t+4,h*k-Hh*.1*t,0]; }, za = neu();

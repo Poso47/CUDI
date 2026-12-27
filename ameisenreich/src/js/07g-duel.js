@@ -225,6 +225,7 @@ function duelEnd(how){   // how: win, lose, weg
   $('endStars').innerHTML = ''; endZahlen(c.st.gathered,c.st.born,c.st.kills,c.nest.dug); if (G.mi && G.mi.bel && how !== 'weg') belZahlen();
   if (how === 'weg' || DU.flucht) duelClose(DU.flucht ? '' : 'Die Verbindung ging verloren.');
   $('btnMenu').hidden = false; $('btnAgain').textContent = how === 'weg' || DU.flucht ? 'Neues Duell' : 'Revanche'; endAction = () => { $('end').hidden = true; showMenu('duel'); }; const hw = (how === 'win' || how === 'lose') && hofSagt(how === 'win' ? 'sieg' : 'niederlage',2500); const g0 = G; const p0 = DU.peer, kc = p0 && !(G.fl && G.fl.ertr) && (how === 'win' && p0.hp <= 0 ? {k:cards.ka, v:{q:p0.kq,st:p0.qs,e:p0.qe}, w:{q:c.qKey,st:qSt(c),e:c.qe || ''}} : how === 'lose' && c.hp <= 0 ? {k:p0.kc, v:{q:c.qKey,st:qSt(c),e:c.qe || ''}, w:{q:p0.kq,st:p0.qs,e:p0.qe}} : null);   // immer die Killcam der Siegerin, auch wenn die andere Seite sie nicht besitzt
+  if (kc) kcBau(kc.k,kc.v,kc.w);   // 3D-Killcam schon in der Pause davor aufbauen
   setTimeout(() => { if (G !== g0) return; const fertig = () => { if (G !== g0) return; hofStill(); $('end').hidden = false; }; if (kc){ hofStill(); kcSpiel(kc.k,kc.v,kc.w,fertig); } else fertig(); }, kc ? 900 : hw ? 2400 : 700);
 }
 

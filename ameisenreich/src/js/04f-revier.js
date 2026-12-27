@@ -206,7 +206,8 @@ const spCol = a => isW(a.sp) ? SPECIES[a.sp].col : rcol[a.c.rev.deck.indexOf(a.s
 const AUFAB = {ka:2, sc:2, au:2, du:7, zucht:28, mut:32, kreuz:36, erbe:40}, BALD = [], AUFV = {zucht:1, mut:1, erbe:1}, AUFN = {zucht:'Zucht', mut:'Mutation', erbe:'Erstes Erbstück der Königin'},   // AUFV: öffnet das Volkslevel, alles andere öffnet die Geschichte
   aufAb = (k,won) => (AUFV[k] ? cards.vl : won+1) >= AUFAB[k] && !BALD.includes(k), PRUEF_FRUEH = [];
 const GRUND = ['lasius','flavus'], decktSatt = d => { for (const k of GRUND) if (!d.some(q => !isZ(q) && NATUR[q].auf.includes(NATUR[k].auf[0]))) d.unshift(k); return d; };   // jedes Deck hat eine Arbeiterin und eine Sammlerin
-const KCR = ['kopfab','schleif','keule','flucht','saug','kreisel','blick','schatten','tiefe','haut','knochen','thron'];   // je drei gewöhnlich, selten, episch, legendär
+const KCR = ['kopfab','schleif','keule','flucht'];   // spielbar: die in 3D fertigen (K3.SZ). Jede andere wird als „Kopf ab“ gespielt
+const KC_BESITZ = [...KCR,'saug','kreisel','blick','schatten','tiefe','haut','knochen','thron'];   // bleiben in alten Ständen erhalten
 const CARDS0 = () => ({auf:[], c:{lasius:1,flavus:1}, won:0, vl:1, exp:0, st:{}, rang:1, pe:0, pl:0, deck:['lasius','flavus'], queen:'fertile', kq:['fertile'], duel:{}, lar:[], fam:[], zu:[], zl:null, erb:[0,0,0,0], zf:{}, ze:{}, mb:[], mz:0, qe:{}, kc:['kopfab'], ka:'kopfab'});
 const KQ_ALT = {fertile:0, armor:3, gather:5, warrior:6, scent:8, shadow:10, frost:12};   // Freischaltung bis Fassung 15
 function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden geparkt statt gelöscht
@@ -218,7 +219,7 @@ function cleanCards(s){   // Unbekannte Arten (aus einer neueren Fassung) werden
   o.pe = z(o.pe,0,1e6,0); o.pl = z(o.pl,0,1e6,0); o.kq = Array.isArray(s.kq) ? [...new Set(['fertile',...s.kq])].filter(k => RQ[k]) : Object.keys(KQ_ALT).filter(k => KQ_ALT[k] <= o.won); if (!RQ[o.queen] || !(RQ[o.queen].ab <= o.vl || o.kq.includes(o.queen))) o.queen = 'fertile';
   { const E = o.qe && typeof o.qe === 'object' && !Array.isArray(o.qe) ? o.qe : {}; o.qe = {}; for (const k in E) if (Object.hasOwn(RQ,k)){ const v = qeSauber(E[k]); if (v) o.qe[k] = v; } }
   o.auf = Object.keys(AUFAB).filter(k => (AUFV[k] ? o.vl : o.won+1) >= AUFAB[k] && !BALD.includes(k) && (!Array.isArray(s.auf) || s.auf.includes(k)));   // auf: schon aufgebrochen. Alte Stände haben alles offen, was sie schon kannten
-  o.kc = [...new Set(['kopfab',...(Array.isArray(o.kc) ? o.kc : [])])].filter(k => KCR.includes(k)); if (!o.kc.includes(o.ka)) o.ka = 'kopfab';   // Killcams: „Kopf ab“ gehört jedem von Anfang an
+  o.kc = [...new Set(['kopfab',...(Array.isArray(o.kc) ? o.kc : [])])].filter(k => KC_BESITZ.includes(k)); if (!o.kc.includes(o.ka)) o.ka = 'kopfab';   // Killcams: „Kopf ab“ gehört jedem von Anfang an
   o.fam = [...new Set(Array.isArray(o.fam) ? o.fam : [])].filter(f => ZFAM[f]);
   o.deck = [...new Set(Array.isArray(o.deck) ? o.deck : [])].filter(k => o.c[k]); decktSatt(o.deck);
   const D = o.duel && typeof o.duel === 'object' ? o.duel : {}; o.lar = (Array.isArray(o.lar) ? o.lar : []).filter(l => l && NATUR[l.sp]).slice(0,3).map(l => ({sp:l.sp, r:NATUR[l.sp].r, f:z(l.f,0,999,0), lv:z(l.lv,0,9,0)})); o.duel = {}; for (const n of [5,10]) if (Array.isArray(D[n])) o.duel[n] = [...new Set(D[n])].filter(k => o.c[k]).slice(0,n); return o;   // eigenes Deck fürs Duell, je Größe eins
