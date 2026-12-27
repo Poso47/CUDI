@@ -459,6 +459,7 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 - [ ] Killcam: danach sechs lustige (je zwei bei Selten, Episch, Legendär), nur zum Ziehen
 
 ## Ameise abschließen (Reihenfolge Nutzer 27.12., geändert: „mach die killcams jetzt zu erst wenn du eh am Film machen bist“)
+- [ ] Danach Punkt 2 und der Rest (Nutzer 27.12.: „Dann 2. und den Rest“)
 - [ ] 0 ZUERST Killcams, der Film rechnet nebenher: acht in 3D, dann sechs lustige als Skizzen, Auswahl und Ziehen (jede erst zeigen)
 - [ ] 1 Film: Sammlerin fertig rechnen, schneiden, KI-Look prüfen, Nutzer zeigen, danach 60 Bilder
 - [ ] 2 Königinnenwahl im Kokon mit dem Film ins Testspiel (Fassung 46)
