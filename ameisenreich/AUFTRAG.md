@@ -554,3 +554,10 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - [x] Mehr, Königin, Zucht (alle vier Kammern samt Larven, Ergebnis, Mutationsliste) und Freies Spiel im getuschten Stil (27.12., `07q-seiten.js`, Prüfbilder `tools/seiten-bilder.mjs`). Offen: Seite „Dein Volk“ im freien Spiel und die Anleitung haben noch den alten Stil.
 - [ ] Unendlichkeit (27.12., Skizzen ✔). Reihenfolge: a) ✔ Generator ohne KI-Look ins Spiel, b) ✔ Welt gründen, erkunden, Nestbau, speichern (Fassung 52), c) Tochternester und 22 Karten, d) Ereignisse, e) ✔ Königin tot = Neustart in derselben Welt, f) Chronik und Test. Danach Zufallswelt in Geschichte, freiem Spiel und Duellen. Openworld später.
 - [ ] Zufällig erzeugte Welt in allen Modi (27.12.): prüfen, wo Karten noch fest sind, und umstellen. Im Duell dieselbe für beide. Gemessen (je 4 Starts, Level 5, Level 20, freies Spiel, Duell): Steine, Futter, Insektennester, Erde schon jedes Mal neu. Noch fest: Nest immer links in der Mitte (nur leicht verschoben), Kartengröße, ein Biom je Karte, keine echte Landschaft (Bach, Hügel, Wald). Erde im Duell bei beiden verschieden (`02-state.js:193`, eigener Zufall statt `opts.seed`).
+
+## 3D-Umbau (27.12.)
+- [ ] Spielbare 3D-Probe im Testmenü: Wiese und Nest, freie Kamera, Aktionen, Bilder pro Sekunde
+- [ ] Nach seinem Ja: Draußen im Spiel auf 3D (erst Wiese, dann alle Landschaften, Wasser, Meer)
+- [ ] Alle Arten, Gegner und Gezähmte als leichte 3D-Modelle
+- [ ] Nest in 3D mit Graben, Bauen, Revieren
+- [ ] Alle Modi, Ersatz für Geräte ohne WebGL
