@@ -123,3 +123,4 @@ Gelesen wurden Suchauszüge, nicht jede Seite ganz.
 
 ### Kokon oder nackte Puppe (Film 2)
 Nicht jede Ameise spinnt einen Kokon. Urameisen (Ponerinae) fast immer, Schuppenameisen (Formicinae) meistens, Knotenameisen (Myrmicinae) nie. Quellen: Canadian Entomologist „Naked and cocoon pupae of ants“, https://pmc.ncbi.nlm.nih.gov/articles/PMC3854126 , Greer & Moreau 2022. Im Film mit Kokon, liegend. **Erfunden:** Der Kokon wird durchscheinend, damit man die Entwicklung sieht, und die geschlüpfte Ameise wächst noch.
+- Übers Wasser (27.12.): Treiberameisen, lebende Brücken und der Preis an fehlenden Sammlerinnen: https://www.princeton.edu/news/2015/11/30/ants-build-living-bridges-their-bodies-speak-volumes-about-group-intelligence · Mangrovenameise *Polyrhachis sokolova*, schwimmt, Nest im Gezeitenschlamm mit Luftkammern: https://en.wikipedia.org/wiki/Polyrhachis_sokolova · Das Blattboot ist erfunden.

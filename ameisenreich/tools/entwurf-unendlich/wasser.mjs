@@ -1,0 +1,4 @@
+// node tools/entwurf-unendlich/wasser.mjs <Ordner> : Skizzen, wie Ameisen übers Wasser kommen (Brücke, Floß, Blattboot, Eis)
+import {createRequire} from 'module'; import {fileURLToPath} from 'url'; import fs from 'fs'; const {chromium} = createRequire('/opt/node22/lib/node_modules/')('playwright'), D = fileURLToPath(new URL('../..',import.meta.url)), O = process.argv[2];
+const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror',e => console.log('FEHL',e.message)); await p.goto('file://'+D+'index.html#ohnefilm&testmenue'); await p.waitForTimeout(1500); await p.addScriptTag({path:D+'tools/entwurf-unendlich/wasser.js'});
+for (const k of ['bruecke','floss','boot','eis']){ const r = await p.evaluate(async k => { try { return await WASSER(k); } catch(e){ return 'FEHL '+e.stack.slice(0,400); } },k); if (r.startsWith('FEHL')) console.log(k,r); else fs.writeFileSync(`${O}/${k}.png`,Buffer.from(r.split(',')[1],'base64')); } await b.close();
