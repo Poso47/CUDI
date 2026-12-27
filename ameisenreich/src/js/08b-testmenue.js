@@ -100,6 +100,7 @@ function tmArena(sp,gn){ tmSichern(); tmZu(); const S = KSCHAU, A = Object.keys(
   const bild = () => { if (!S.an || !w.isConnected) return; requestAnimationFrame(bild); const j = performance.now(), dt = Math.min(.05,(j-t0)/1000); t0 = j; t += dt; const D = Math.min(2,devicePixelRatio || 1), W = Math.round(w.clientWidth*D), H = Math.round(w.clientHeight*D); if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; } const z = Math.min(W/1000,H/560); x.setTransform(1,0,0,1,0,0); x.imageSmoothingQuality = 'high'; if (IMG.m_mitte){ const q = Math.max(W/900,H/500); x.drawImage(IMG.m_mitte,900,300,W/q,H/q,0,0,W,H); } else { x.fillStyle = '#b98a54'; x.fillRect(0,0,W,H); }
     const O = kOrt('schau',t,1,x,z,null,190), q = kBeben(O); x.setTransform(z,0,0,z,W/2+q[0]*z,H*.52+q[1]*z); if (!tot) for (const i of [0,1]){ const u = U[i]; u.cd -= dt; if (u.cd <= 0){ u.cd = i ? 1.15 : .8; kHieb(u,U[1-i],t); if (!i && ++neu === 4 && S.gn && kGnade(U[0],U[1],true)){ tot = 1; tz = t+4.6; } else if (!i && neu === 3) U[1].hp = 45; } } if (tot && t > tz) start(); if (!tot && neu > 9) { neu = 0; U[1].hp = 100; }
     kWirk(O,1); const [a,b] = U; kZeig(O,a,a.sp,S.st,a.x,a.y,a.an,a.w) || twZeig(a.sp,S.st,'ruhe',t*.3,a.x,a.y,a.an,a.w,x); if (!tot) kZeig(O,b,b.Q[0],b.Q[1],b.x,b.y,b.an,b.Q[2],b.Q[3]) || b.Q[3].ers && (x.save(),x.translate(b.x,b.y),x.rotate(b.an),b.Q[3].ers('ruhe',0,x,b.Q[2]),x.restore()) || twZeig(b.Q[0],b.Q[1],'ruhe',t*.3,b.x,b.y,b.an,b.Q[2],x); kWirk(O,0); }; requestAnimationFrame(bild); }
+function tmFreunde(n){ frMein(); NEK.fv = ''; NEK.fr = ['Mira','Jonas','Leyla','Wüstenkönigin','Max'].slice(0,n).map((q,i) => ({i:'testtes'+i, n:q, d:n === 2 && i ? 0 : 1})); saveNek(); showMenu('more'); goPage('freunde'); }
 const TMENUE = {
   ereignis:['Im Level', () => [
     ['Zeit und Vorrat',[['1 Minute vor',() => tmVor(60)],['5 Minuten vor',() => tmVor(300)],['Lager voll',() => tmIn(c => { c.food = revStore(c); c.rev.qf = Math.max(c.rev.qf,60); })],['Lager leer',() => tmIn(c => { c.food = c.rev.qf = 0; })],['+50 Chitin',() => tmIn(c => { c.mat.chit += 50; })],['Karte aufdecken',() => tmIn(() => { G.fog.fill(1); G.fogDirty = true; setView('surface'); })]]],
@@ -126,6 +127,7 @@ const TMENUE = {
     ['Duell gegen den Computer',[['Normales Duell',tmDuell(0)],['Splitterraub',tmDuell(1)],['Urei',tmDuell(2)],['Kronenjagd',tmDuell(3)]]],
     ['Hochwasser gegen den Computer',[['Von vorn',tmFlut(0)],['Ab Angreifen',tmFlut(FL.bau)],['Ab Hochwasser',tmFlut(FL.angriff-6)],['Schluss auf dem Hügel',tmFlut(FL.ende-22)]]],
     ['Belagerung gegen den Computer',[['Von vorn',tmBel(0)],['Ich stürme',tmBel(1)],['Ich verteidige',tmBel(2)],['Eine Sache ändern',tmBel(3)],['Schluss',tmBel(4)]]],
+    ['Freunde einladen',[['Leer',() => tmFreunde(0)],['Zwei Freunde',() => tmFreunde(2)],['Alle fünf',() => tmFreunde(5)]]],
     ['Raum bricht auf',[['Karten','ka'],['Schatzkammer','sc'],['Aufgaben','au'],['Duell','du']].map(([n,k]) => [n,tmRaum(k)])],
   ]],
   film:['Film', () => [

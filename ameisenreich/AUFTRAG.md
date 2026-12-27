@@ -441,7 +441,7 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 - [ ] Königinnenwahl im Kokon ins Spiel, neue Filmteile, Endfassung 60 Bilder
 - [ ] Kampf-Animationen im ganzen Spiel
 - [ ] Bienen, danach Spinnen als spielbare Völker, mit eigener Sicht der Geschichte und Film
-- [ ] Belohnung fürs Einladen von Freunden (Wunsch vom 23.12.)
+- [x] Belohnung fürs Einladen von Freunden (Wunsch vom 23.12.)
 - [ ] Werbevideos für Sonnenjuwelen (Wunsch vom 25.12.), Bezahlen, eigener Server
 - [x] Fassung 45 aktualisiert: Seite „Sonnenjuwelen kaufen“, 60 von 60 Tests grün
 - [x] Neuer Flug in den Kokon gerendert (`vorlagen/film/im_kokon.mp4`)
@@ -465,7 +465,7 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 - [ ] 2 Königinnenwahl im Kokon mit dem Film ins Testspiel (Fassung 46)
 - [x] 3 Balance (27.12.): alle Level und Modi mit dem Testspieler, Level 12 und 24 zuerst
 - [ ] 4 Komplett durchspielen: Film, Tutorial, bis 50, alle Modi
-- [ ] 5 Belohnung für eingeladene Freunde, erst Skizze
+- [x] 5 Belohnung für eingeladene Freunde, erst Skizze
 
 ## Check-up Ameisen (Nutzer 27.12.: „nur scannen und auflisten, nachdem wir mit den Videos fertig sind machen wir uns daran“). NICHT vor den Videos beginnen
 Schnellscan aus Code und Bildern des letzten Rundgangs (Fassung 45, 844 × 390), nichts davon nachgespielt.
@@ -474,7 +474,7 @@ Schnellscan aus Code und Bildern des letzten Rundgangs (Fassung 45, 844 × 390),
 - [x] Alle zwölf Killcams in 3D im Spiel (27.12.), im Testmenü einzeln abspielbar; Computergegner nutzen alle
 - [x] Killcams: Auswahlseite, Vorschau aller zwölf, Ziehen aus Juwelen (27.12.)
 - [ ] Killcams: sechs lustige (Skizzen auf sein Wort); kleine Bewegungsreste laut LEITFADEN
-- [ ] Belohnung für eingeladene Freunde; Bezahlen, eigener Server; Werbevideos; Rüstungen und Nest-Designs (später)
+- [ ] Bezahlen, eigener Server (dann Einladungen dort prüfen); Werbevideos; Rüstungen und Nest-Designs (später)
 - [ ] Einstellung „weniger Blut“ (Frage offen); Finger halten ruft Hilfe (Vorschlag, nie gebaut)
 **Fähigkeiten**
 - [ ] Feuerameise: wirkt nur bei Regen, in Gebieten ohne Regen also nie
