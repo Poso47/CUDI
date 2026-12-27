@@ -1,12 +1,67 @@
 {
- "erzeugt": "2026-12-27T12:50:04Z",
+ "erzeugt": "2026-12-27T15:39:06Z",
  "anzahl": 60,
- "bestaetigt": 17,
+ "bestaetigt": 16,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
+  {
+   "titel": "Funeral taking place for Hezbollah commander killed in Israeli strike",
+   "kurz": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+   "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T12:53:59Z",
+   "status": "bestätigt",
+   "n_quellen": 5,
+   "unabhaengig_n": 5,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Funeral taking place for Hezbollah commander killed in Israeli strike",
+     "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Israel kills Hezbollah chief of staff in strike south of Beirut",
+     "link": "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Israel kills Hezbollah military chief in major attack in Lebanon",
+     "link": "https://www.npr.org/2026/12/27/g-s1-161208/israel-kills-hezbollah-military-chief-in-major-attack-in-lebanon",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "An Israeli Air Force airstrike just south of Beirut , Lebanon , kills Mohammad Ali Sharf , Hezbollah 's chief of staff. (Reuters)",
+     "link": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · ASN",
+     "titel": "Fifteen people are killed when an air ambulance helicopter of the South Sudan Air Force crashes in Tonj East County , Warrap State , South…",
+     "link": "https://aviation-safety.net/wikibase/589119",
+     "eigentuemer": "gehört Flight Safety Foundation",
+     "gruppe": 4,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
    "kurz": "The deaths are the first in the Saudi capital as a consequence of fighting with the Iran-backed rebel group since October.",
@@ -62,8 +117,8 @@
    "sprache": "en",
    "zeit": "2026-12-26T20:45:16Z",
    "status": "bestätigt",
-   "n_quellen": 4,
-   "unabhaengig_n": 4,
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -90,21 +145,13 @@
      "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 2,
      "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · ASN",
-     "titel": "Fifteen people are killed when an air ambulance helicopter of the South Sudan Air Force crashes in Tonj East County , Warrap State , South…",
-     "link": "https://aviation-safety.net/wikibase/589119",
-     "eigentuemer": "gehört Flight Safety Foundation",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Spekulationen über Militäreinsatz: US-Luftwaffe verlegt Tankflugzeuge nahe Kuba",
-   "kurz": "Tankflugzeuge, ein Kriegsschiff und Drohungen - die US-Regierung erhöht den Druck auf Kuba. Planen die USA einen Angriff? Von den US-Demokraten kommen warnende…",
-   "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-angriff-100.html",
+   "titel": "Spekulationen über einen möglichen Militäreinsatz der USA in Kuba",
+   "kurz": "Spekulationen über einen möglichen Militäreinsatz der USA in Kuba",
+   "link": "https://www.tagesschau.de/video/video-1707246.html",
    "quelle": "Tagesschau",
    "sprache": "de",
    "zeit": "2026-12-27T13:00:07+01:00",
@@ -116,8 +163,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Spekulationen über einen möglichen Militäreinsatz der USA in Kuba",
-     "link": "https://www.tagesschau.de/video/video-1707246.html",
+     "titel": "Spekulationen über Militäreinsatz: US-Luftwaffe verlegt Tankflugzeuge nahe Kuba",
+     "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-angriff-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -189,37 +236,6 @@
      "titel": "Israel tötet ranghohen Hisbollah-Kommandeur im Libanon",
      "link": "https://www.dw.com/de/israel-tötet-ranghohen-hisbollah-kommandeur-im-libanon/a-80300070?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Israel hits east Lebanon after strike kills Hezbollah leader",
-   "kurz": "Israel has carried out airstrikes in Lebanon's eastern Bekaa Valley after telling residents to evacuate. The attacks come a day after an Israeli strike killed…",
-   "link": "https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-27T10:53:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Israel kills Hezbollah chief of staff in strike south of Beirut",
-     "link": "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "An Israeli Air Force airstrike just south of Beirut , Lebanon , kills Mohammad Ali Sharf , Hezbollah 's chief of staff. (Reuters)",
-     "link": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/",
-     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -412,37 +428,6 @@
    ]
   },
   {
-   "titel": "Viele Tote bei Gefechten mit Boko Haram im Tschad",
-   "kurz": "Bei einem Angriff der islamistischen Miliz Boko Haram im Tschad sind nach Militärangaben 56 Soldaten getötet worden. Bei den folgenden Gefechten nahe der…",
-   "link": "https://www.tagesschau.de/ausland/afrika/boko-haram-tschad-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T11:42:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Viele Tote bei Gefechten mit Boko Haram im Tschad",
-     "link": "https://www.tagesschau.de/ausland/afrika/boko-haram-tschad-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Islamisten-Miliz Boko Haram tötet viele Soldaten im Tschad",
-     "link": "https://www.dw.com/de/islamisten-miliz-boko-haram-tötet-viele-soldaten-im-tschad/a-80297793?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "The Democratic Republic of the Congo 's health ministry reports that the death toll has surpassed 7,000 people, confirming 7,021 deaths…",
    "kurz": "The Democratic Republic of the Congo 's health ministry reports that the death toll has surpassed 7,000 people, confirming 7,021 deaths among the 13,946…",
    "link": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo",
@@ -569,6 +554,213 @@
    ]
   },
   {
+   "titel": "Mindestens vier Tote bei russischen Angriffen in der Ukraine",
+   "kurz": "Bei erneuten Angriffen sind in der Ukraine mindestens vier Menschen ums Leben gekommen. Die Ukraine setzte Präsident Selenskyj zufolge erstmals eine selbst…",
+   "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-224.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T16:19:49+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Mindestens vier Tote bei russischen Angriffen in der Ukraine",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-224.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Noch schnell tanken vor dem Jahreswechsel?",
+   "kurz": "Zum Ende des Jahres laufen der \"Tankrabatt\" und die 12-Uhr-Regel aus. Der neue Spritpreisdeckel greift aber erst ab dem 6. Januar. Was bedeutet das für die…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T15:45:22+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Noch schnell tanken vor dem Jahreswechsel?",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "More than 20 killed in crush at Cameroon stadium before Tiakola concert",
+   "kurz": "People started pushing at the entrance of the venue, resulting in some falling and being trampled on, witnesses say.",
+   "link": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T15:37:15Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "More than 20 killed in crush at Cameroon stadium before Tiakola concert",
+     "link": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Darts-WM London, \"Frisia III\" Nordstrand, Basilika Honduras",
+   "kurz": "Darts-WM London, \"Frisia III\" Nordstrand, Basilika Honduras",
+   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10652.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T15:19:25+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Darts-WM London, \"Frisia III\" Nordstrand, Basilika Honduras",
+     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10652.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Record Himalayan snow and rain raises threat of avalanches and landslides",
+   "kurz": "At least 10 people have died in the region in the past 48 hours, with experts linking El Niño to the heavier precipitation.",
+   "link": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T15:04:29Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Record Himalayan snow and rain raises threat of avalanches and landslides",
+     "link": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mehr als 20 Tote bei Massenpanik in Kamerun",
+   "kurz": "Deutlich mehr Menschen als erwartet wollten das Konzert des französischen Rappers Tiakola in Kameruns Hauptstadt Jaunde sehen. Inmitten des Besucheransturms…",
+   "link": "https://www.dw.com/de/mehr-als-20-tote-bei-massenpanik-in-kamerun/a-80300939?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-27T15:01:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Mehr als 20 Tote bei Massenpanik in Kamerun",
+     "link": "https://www.dw.com/de/mehr-als-20-tote-bei-massenpanik-in-kamerun/a-80300939?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Konjunkturumfrage: Jeder vierte Industriebetrieb streicht Stellen",
+   "kurz": "Deutschlands Industrie droht weiterhin Stellenabbau: Hohe Energiekosten und Bürokratie belasten sie. Investitionen wandern ins Ausland. KI und Start-ups sorgen…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/dihk-stellenabbau-2027-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T14:59:27+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Konjunkturumfrage: Jeder vierte Industriebetrieb streicht Stellen",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/dihk-stellenabbau-2027-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nordrhein-Westfalen: Polizei findet nach Explosion Sprengstoff in Wohnhaus",
+   "kurz": "Nach einer Explosion im nordrhein-westfälischen Jülich hat die Polizei Sprengstoff in einem Wohnhaus gefunden. Der 18-jährige Sohn wird vermisst, die…",
+   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/explosion-in-juelich-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T14:09:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Nordrhein-Westfalen: Polizei findet nach Explosion Sprengstoff in Wohnhaus",
+     "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/explosion-in-juelich-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany news: Police probe homophobic attack at Berlin bar",
+   "kurz": "After a street attack this week, Berlin police are investigating a second homophobic hate crime. Meanwhile, police probing a blast at a property in North…",
+   "link": "https://www.dw.com/en/germany-news-police-probe-homophobic-attack-at-berlin-bar/live-80300799?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-27T13:53:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Germany news: Police probe homophobic attack at Berlin bar",
+     "link": "https://www.dw.com/en/germany-news-police-probe-homophobic-attack-at-berlin-bar/live-80300799?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
    "kurz": "In der Therme im brandenburgischen Bad Saarow in Brandenburg ist am Freitagabend ein 25-jähriger Mann aus Berlin durch mehrere Schüsse schwer verletzt worden…",
    "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
@@ -586,6 +778,52 @@
      "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
      "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "El Niño-linked heatwave in Bolivia kills 13, president says",
+   "kurz": "President Rodrigo Paz says he's \"deeply saddened\" by the deaths, as temperatures reached 40C.",
+   "link": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T13:34:38Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "El Niño-linked heatwave in Bolivia kills 13, president says",
+     "link": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kashmir: Srinagar sees heaviest snowfall in decades",
+   "kurz": "Victims were recorded in two separate incidents related to the extreme weather in Srinagar. This comes at a time when tourists flock to the region for New…",
+   "link": "https://www.dw.com/en/kashmir-srinagar-sees-heaviest-snowfall-in-decades/a-80300816?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-27T13:33:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Kashmir: Srinagar sees heaviest snowfall in decades",
+     "link": "https://www.dw.com/en/kashmir-srinagar-sees-heaviest-snowfall-in-decades/a-80300816?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -632,29 +870,6 @@
      "titel": "Saarländische Ministerpräsidentin Rehlinger zweifelt an Entlastung durch Spritpreisdeckel",
      "link": "https://www.tagesschau.de/video/video-1707194.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Hezbollah's top military commander killed in Israeli air strike",
-   "kurz": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
-   "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-27T12:36:21Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Hezbollah's top military commander killed in Israeli air strike",
-     "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -724,29 +939,6 @@
      "titel": "Einbrecher stehlen eine Tonne Silvester-Feuerwerk",
      "link": "https://www.mdr.de/nachrichten/sachsen-anhalt/dessau/wittenberg/supermarkt-container,feuerwerk-einbruch-100.html",
      "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "\"Frisia III\" Nordstrand, Basilika Honduras, Frauen auf Rädern in Lahore",
-   "kurz": "\"Frisia III\" Nordstrand, Basilika Honduras, Frauen auf Rädern in Lahore",
-   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10652.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-27T10:45:02+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "\"Frisia III\" Nordstrand, Basilika Honduras, Frauen auf Rädern in Lahore",
-     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10652.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -914,12 +1106,12 @@
    ]
   },
   {
-   "titel": "Nine people killed in crush at Cameroon stadium before Tiakola concert",
-   "kurz": "People started pushing at the entrance of the venue, resulting in some falling and being trampled on.",
-   "link": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+   "titel": "Police use stun grenades and water cannon on Tel Aviv protesters",
+   "kurz": "Former Israeli Prime Minister Benjamin Netanyahu said rallies would continue until Gadi Eisenkot's new government was ousted.",
+   "link": "https://www.bbc.co.uk/news/videos/cqvgge7yl0x4o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-27T07:26:19Z",
+   "zeit": "2026-12-27T07:58:57Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -928,8 +1120,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Nine people killed in crush at Cameroon stadium before Tiakola concert",
-     "link": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+     "titel": "Police use stun grenades and water cannon on Tel Aviv protesters",
+     "link": "https://www.bbc.co.uk/news/videos/cqvgge7yl0x4o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1368,190 +1560,6 @@
      "titel": "tagesschau mit Gebärdensprache",
      "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12450.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Watch: Landslide captured on CCTV in Indonesia",
-   "kurz": "The landslide in the Mandeh area caused power outages and damage to roads and vehicles.",
-   "link": "https://www.bbc.co.uk/news/videos/c32lldq57wppo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-26T20:33:37Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Watch: Landslide captured on CCTV in Indonesia",
-     "link": "https://www.bbc.co.uk/news/videos/c32lldq57wppo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany deports Syrian mother, child stuck at Munich Airport for weeks",
-   "kurz": "A woman and her four-year-old daughter had been detained at Munich Airport since November. The case has attracted national attention and even an intervention…",
-   "link": "https://www.dw.com/en/germany-deports-syrian-mother-child-stuck-at-munich-airport-for-weeks/a-80298655?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Germany deports Syrian mother, child stuck at Munich Airport for weeks",
-     "link": "https://www.dw.com/en/germany-deports-syrian-mother-child-stuck-at-munich-airport-for-weeks/a-80298655?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Selenskyj warnt vor neuen russischen Angriffen",
-   "kurz": "Kurz nach Ablauf der Waffenruhe hatte Russland die Ukraine erneut attackiert. Der ukrainische Präsident Selenskyj warnt nun vor weiteren massiven Angriffen in…",
-   "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:15:12+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Selenskyj warnt vor neuen russischen Angriffen",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Syrerin mit Kind nach längerem Transit in München zurückgeführt",
-   "kurz": "Syrerin mit Kind nach längerem Transit in München zurückgeführt",
-   "link": "https://www.tagesschau.de/video/video-1707066.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T19:04:43+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Syrerin mit Kind nach längerem Transit in München zurückgeführt",
-     "link": "https://www.tagesschau.de/video/video-1707066.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
-   "kurz": "The official claims Turkey told Khalil al-Hayya they had tracked secret messages indicating an Israeli plot to kill Hamas leaders there.",
-   "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-26T19:03:59Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
-     "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nigeria: At least 20 women killed in second Christmas stampede",
-   "kurz": "At least 20 women were killed in a stampede during a Christmas food distribution in Nigeria's Bauchi State. This is the second deadly incident in Nigeria in…",
-   "link": "https://www.dw.com/en/nigeria-at-least-20-women-killed-in-second-christmas-stampede/a-80298943?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T19:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Nigeria: At least 20 women killed in second Christmas stampede",
-     "link": "https://www.dw.com/en/nigeria-at-least-20-women-killed-in-second-christmas-stampede/a-80298943?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mada Masr case puts press freedom on trial in Egypt",
-   "kurz": "A prison sentence for Lina Attalah, a court order to shut down the news portal Mada Masr and terrorism charges against an entire newsroom: Egyptian authorities…",
-   "link": "https://www.dw.com/en/mada-masr-case-puts-press-freedom-on-trial-in-egypt/a-80285705?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T18:59:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Mada Masr case puts press freedom on trial in Egypt",
-     "link": "https://www.dw.com/en/mada-masr-case-puts-press-freedom-on-trial-in-egypt/a-80285705?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nor'easter could disrupt travel as millions head home after Christmas",
-   "kurz": "The storm is set to arrive nearly three days after storms brought heavy rain and blizzard-like conditions to parts of the country.",
-   "link": "https://www.npr.org/2026/12/26/nx-s1-6092745/post-christmas-noreaster-winter-storm",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-26T18:30:51-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Nor'easter could disrupt travel as millions head home after Christmas",
-     "link": "https://www.npr.org/2026/12/26/nx-s1-6092745/post-christmas-noreaster-winter-storm",
-     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
