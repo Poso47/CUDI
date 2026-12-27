@@ -1,27 +1,29 @@
 {
- "erzeugt": "2026-12-27T00:44:29Z",
- "anzahl": 3,
+ "erzeugt": "2026-12-27T06:34:59Z",
+ "anzahl": 5,
  "nur_ausland": 0,
- "hinweise": [],
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Criança é deportada com a mãe da Alemanha após drama em aeroporto",
-   "kurz": "",
-   "link": "https://www.terra.com.br/noticias/crianca-e-deportada-com-a-mae-da-alemanha-apos-drama-em-aeroporto,1a826c9c302e0f91d2e0ae82d514a1e35ow520ir.html",
-   "sprache": "pt",
-   "zeit": "2026-12-26T23:00:00Z",
+   "titel": "La Alemania del Este honra a Jutta Müller, la leyenda que la convirtió en la mayor potencia del patinaje artístico",
+   "kurz": "La entrenadora levantó en la ciudad de Chemnitz una de las escuelas más exitosas de la historia del deporte",
+   "link": "https://elpais.com/deportes/2026-12-27/la-alemania-del-este-honra-a-jutta-muller-la-leyenda-que-la-convirtio-en-la-mayor-potencia-del-patinaje-artistico.html",
+   "sprache": "es",
+   "zeit": "2026-12-27T04:30:01Z",
    "ausland_quellen": 1,
    "laender": [
-    "Brazil"
+    "Spanien"
    ],
    "laender_einig": [
-    "Brazil"
+    "Spanien"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "terra.com.br (Brazil): Criança é deportada com a mãe da Alemanha após drama em aeroporto"
+    "El País (Spanien): La Alemania del Este honra a Jutta Müller, la leyenda que la convirtió en la mayor potencia del patinaje artístico"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -31,13 +33,52 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "terra.com.br",
-     "land": "Brazil",
-     "art": "unbekannt",
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "Criança é deportada com a mãe da Alemanha após drama em aeroporto",
-     "link": "https://www.terra.com.br/noticias/crianca-e-deportada-com-a-mae-da-alemanha-apos-drama-em-aeroporto,1a826c9c302e0f91d2e0ae82d514a1e35ow520ir.html",
-     "eigentuemer": "gehört Telefônica Vivo und Telefónica",
+     "titel": "La Alemania del Este honra a Jutta Müller, la leyenda que la convirtió en la mayor potencia del patinaje artístico",
+     "link": "https://elpais.com/deportes/2026-12-27/la-alemania-del-este-honra-a-jutta-muller-la-leyenda-que-la-convirtio-en-la-mayor-potencia-del-patinaje-artistico.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Seis pensadores que marcaron el año 2026",
+   "kurz": "Tres economistas —el Nobel turco Daron Acemoglu; la italoestadounidense Mariana Mazzucato y la alemana Isabella Weber —, una gran ensayista — la canadiense…",
+   "link": "https://elpais.com/ideas/2026-12-27/seis-pensadores-que-marcaron-el-ano-2026.html",
+   "sprache": "es",
+   "zeit": "2026-12-27T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Türkei"
+   ],
+   "zusammenfassung": [
+    "El País (Spanien): Seis pensadores que marcaron el año 2026"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Seis pensadores que marcaron el año 2026",
+     "link": "https://elpais.com/ideas/2026-12-27/seis-pensadores-que-marcaron-el-ano-2026.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
@@ -82,6 +123,43 @@
    ]
   },
   {
+   "titel": "España ya no vende casas solo a jubilados británicos o alemanes",
+   "kurz": "Los extranjeros compran más vivienda que nunca, pero el perfil del comprador está cambiando: marroquíes, holandeses, rumanos, italianos y polacos ganan peso",
+   "link": "https://elpais.com/economia/vivienda/2026-12-27/espana-ya-no-vende-casas-solo-a-jubilados-britanicos-o-alemanes.html",
+   "sprache": "es",
+   "zeit": "2026-12-27T04:45:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Spanien"
+   ],
+   "zusammenfassung": [
+    "El País (Spanien): España ya no vende casas solo a jubilados británicos o alemanes"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "España ya no vende casas solo a jubilados británicos o alemanes",
+     "link": "https://elpais.com/economia/vivienda/2026-12-27/espana-ya-no-vende-casas-solo-a-jubilados-britanicos-o-alemanes.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Stocker: Österreich könnte sich zu einer \"besseren Zweiten Republik\" entwickeln",
    "kurz": "Stocker will \"zeigen, dass es eine Alternative zur Kickl-FPÖ gibt\". Der Bundeskanzler glaubt an eine Einigung bei der Messenger-Überwachung. Das…",
    "link": "https://www.derstandard.at/story/3000000355908/stocker-zweite-republik-verbessern-statt-zerst246ren?ref=rss",
@@ -119,11 +197,25 @@
    ]
   }
  ],
- "verbindungen": [],
+ "verbindungen": [
+  {
+   "name": "Jutta Müller",
+   "wikidata": "https://www.wikidata.org/wiki/Q273224",
+   "beschreibung": "German figure skating coach (1928–2023)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Partei",
+     "wert": "Sozialistische Einheitspartei Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49750",
+     "beendet": null
+    }
+   ],
+   "themen": [
+    "La Alemania del Este honra a Jutta Müller, la leyenda que la convirtió en la mayor potencia del patinaje artístico"
+   ]
+  }
+ ],
  "wikidata_cache": {
-  "Jewish Airmen": {
-   "keine_treffer": true
-  },
   "Vor Van": {
    "keine_treffer": true
   },
@@ -1363,6 +1455,19 @@
      "eigenschaft": "Arbeitgeber",
      "wert": "Deutscher Fußball-Bund",
      "link": "https://www.wikidata.org/wiki/Q154191",
+     "beendet": null
+    }
+   ]
+  },
+  "Jutta Müller": {
+   "name": "Jutta Müller",
+   "wikidata": "https://www.wikidata.org/wiki/Q273224",
+   "beschreibung": "German figure skating coach (1928–2023)",
+   "verbindungen": [
+    {
+     "eigenschaft": "Partei",
+     "wert": "Sozialistische Einheitspartei Deutschlands",
+     "link": "https://www.wikidata.org/wiki/Q49750",
      "beendet": null
     }
    ]
