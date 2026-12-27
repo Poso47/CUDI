@@ -25,6 +25,12 @@
 - **○ Die gewählte Königin ist die spielbare:** Sie verliert die Krone und wird mit den Stufen wieder mächtig (passt zu „die Königin soll sich im Laufe des Spiels verbessern“).
 - Solange Bienen und Spinnen noch nicht gebaut sind, darf die Teamwahl nur anbieten, was wirklich spielbar ist.
 
+## Der Anfang ✔ (Nutzer 27.12., gilt vor allem Älteren in dieser Datei)
+1. **Warum Frieden:** Die drei Völker waren Feinde. Dann kam ein Winter, der nicht aufhörte. Nur um den Weltenbaum blieb es warm, dort schlug das Bernsteinherz, und es wurde schwächer. Ameisen pflegen die Wurzeln, Bienen füttern es mit Nektar, Spinnen halten es mit Seide. Sie brauchen einander. Schwur: Keine rührt das Herz je allein an.
+2. **Wie es zerbricht:** Sturmnacht. Im Herzen bewegt sich etwas, der erste Riss kommt von innen. Der Blitz setzt den Baum in Brand. Die Ameisen graben es frei (es verliert den Halt), die Bienen schlagen gegen das Feuer (und fachen es an), die Spinnen ziehen die Fäden fest (der Riss springt auf). Es fällt und zerspringt. Alle wollten helfen.
+3. **Warum Krieg:** Im Rauch sieht jede Königin nur die anderen am Herzen. Das Licht geht aus, der Winter kommt zurück. Die Splitter wärmen noch, reichen aber nicht für alle.
+Was sich im Herzen bewegte (drei Larven), bleibt bis Level 50 ein Rätsel.
+
 ## Kern ○
 Unter dem Weltenbaum lag das Bernsteinherz. Es hielt das Land warm und gehörte allen drei Völkern. In einer Nacht zerbrach es. Jedes Volk sah nur einen Teil und beschuldigte ein anderes:
 
