@@ -505,7 +505,7 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 **A. Echte Fehler (zuerst)**
 - [x] (N) Level 48 mit mehreren Bossen und Dinoponera (oder Rasenameisen) im Deck: Rechenfehler, `story.king.dmg` in 04g-wache.js:40, `kingOf` nutzen. Alle Level mit `kings` prüfen
 - [ ] Bombardierkäfer-Fähigkeit b3: `break` steht im Kommentar, sie bekommt dazu den Schutz von k0 (04i-kraft.js)
-- [ ] `K.wolke`: Giftwolke des Gnadenstoßes und Stinkwolke k1 überschreiben sich
+- [x] `K.wolke`: Giftwolke des Gnadenstoßes und Stinkwolke k1 überschreiben sich **Behoben 27.12.**
 - [ ] (N) Ewiger Thron verspricht „mutierte Art 100 %“. Bei 24 vollen Zuchtplätzen kommt keine, nur Erbgut
 - [ ] (N) Uhr vorstellen gibt sofort neue Tagesgeschenke (5 Tage = 5 Geschenke), Aufgaben und Angebote
 - [ ] (N) Tagesangebot verkauft Karten, die schon höchste Stufe haben
@@ -549,3 +549,4 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - **Balance fertig (27.12.):** zusätzlich Level 4, 25, 27 bis 32, 34, 35, 38 bis 40, 44 leichter. Letzte Messung dieser Level: 60 von 84 Siege, danach 27/34/44 noch einmal nachgestellt (5, 7, 6 von 8).
 - **Duell-Modi (27.12., neuer Testspieler `tools/duell-bot.mjs`):** Normales Duell und Splitterraub bauen jetzt schneller auf, `DUEL_MEHR` ○: graben und brüten 1,7-fach, Ernte 1,8-fach, für beide gleich. Vorher war bei Splitterraub in 10 Minuten kein Angriff möglich. Jetzt gegen den Computer auf Level 45: Duell 14 bis 16 Min., 2 Siege, 2 Niederlagen; Splitterraub 10 Min., 2 Siege, 2 Unentschieden; Hochwasser 8 Min., 16 zu 19 Larven. Urei 13:11, Kronenjagd 12:12. Belagerung: nur die Bauzeit gemessen, nicht der Sieganteil.
 - [x] Giftwolken von zwei Fähigkeiten getrennt (`K.giftw`, `K.wolke`)
+- [ ] Komplettes Durchspielen (27.12., `tools/durchspiel.mjs`): ein Spielstand, nur verdiente Karten. Gefunden und behoben: Level mit Angriffsziel (Nest, Ameisenlöwe, Laufkäfer) ließen sich mit reinen Wachen starten und waren dann nicht zu gewinnen, jetzt steht der Grund auf der Deckseite. Offen: Auswertung der drei Läufe danach, Level nachstellen, Nektar-Tempo dem Nutzer zeigen.
