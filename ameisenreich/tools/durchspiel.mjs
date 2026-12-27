@@ -7,7 +7,7 @@ const b = await chromium.launch(), ctx = await b.newContext({viewport:{width:844
 await p.addInitScript(() => { const N = Date.now.bind(Date), D = Date; window.__tag = 0; const X = class extends D { constructor(...a){ a.length ? super(...a) : super(N()+window.__tag*864e5); } }; X.now = () => N()+window.__tag*864e5; window.Date = X; });
 await p.goto('file://'+D+'index.html#ohnefilm'); await p.waitForTimeout(1500);
 const klick = async s => { const r = await p.evaluate(s => { const e = document.querySelector(s); if (!e) return 'fehlt'; if (e.disabled) return 'gesperrt'; const r = e.getBoundingClientRect(); if (!r.width) return 'unsichtbar'; e.click(); return ''; },s); if (r) F('Knopf '+s+' '+r); await p.waitForTimeout(250); return !r; };
-const start = Date.now(); let blockiert = 0;
+const start = Date.now(); let blockiert = 0, tage = 0;
 for (let l=0;l<+BIS;l++){
   if (l && l%TAG === 0) await p.evaluate(() => { window.__tag++; });
   let ok = false; const V = [];
@@ -21,10 +21,11 @@ for (let l=0;l<+BIS;l++){
     if (!await klick('#btnNext')) break; const fix = await p.evaluate(l => !!STORY[l].deck,l); if (!fix && !await klick('#btnStory')){ sag('  Warnung: '+await p.evaluate(() => document.getElementById('prepWarn').textContent)); break; }
     const r = await p.evaluate(`(async () => { const warte = t => new Promise(r => setTimeout(r,t)), LOG = [], st = 'gut', l = ${l}, deck = G.opts.deck.slice(); let z = 0; if (!G || G.opts.level !== l) return {f:'falsches Level'}; speed = 0; setView('under'); ${K} } await warte(60); return {sieg:cards.won > l, over:G.over, t:Math.round(G.t), v:G.colonies[0].ants.length, tot:G.colonies[0].st.lost, err:DBG.errors.map(e => e.msg.slice(0,160))}; })()`).catch(x => ({f:x.message.slice(0,300)}));
     if (r.f) F('Level '+(l+1)+' '+r.f); for (const x of new Set(r.err || [])) F('Level '+(l+1)+' '+x); await p.evaluate(() => { DBG.errors.length = 0; }); V.push((r.sieg ? 'Sieg ' : r.over ? 'tot ' : 'Zeit um ')+r.t); ok = !!r.sieg;
+    if (ok && await p.evaluate(() => { dayRoll(); misTick(); return misAll() && !NEK.got; })){ await p.evaluate(() => { document.getElementById('end').hidden = true; showMenu('quests'); renderShop(); }); await p.waitForTimeout(150); tage++; await klick('#misGet'); }
     if (v === 0 || ok) V.info = vor; if (ok){ await p.waitForTimeout(2700); const t = await p.evaluate(() => { const s = [...document.querySelectorAll('#end *')].map(e => e.childElementCount ? '' : e.textContent.trim()).filter(Boolean), m = s.filter(x => /undefined|NaN|null|\[object/.test(x)); return {auf:!document.getElementById('end').hidden, m, neu:(document.getElementById('endExp').textContent || '').slice(0,150)}; }); if (!t.auf) F('Level '+(l+1)+': Endfenster fehlt'); if (t.m.length) F('Level '+(l+1)+': Text kaputt '+t.m); V.neu = t.neu; }
     else await p.evaluate(() => { G.over = true; });
   }
   const i = V.info || {}; sag(`L${l+1} ${ok ? '' : 'NICHT GESCHAFFT '}[${V.join(', ')}] Volk ${i.vl} Rang ${i.rang} Karten ${i.karten} Nektar ${i.nek} Sonne ${i.sj} Juwelen ${i.k || '-'} Königinnen ${i.q} | ${i.deck}`);
   if (!ok){ blockiert++; await p.evaluate(l => { cards.won = l+1; if (STORY[l].rang) cards.rang = Math.max(cards.rang,STORY[l].rang); if (STORY[l].gibt) for (const k of [].concat(STORY[l].gibt)) giveCard(k); saveCards(); },l); }
 }
-await p.reload(); await p.waitForTimeout(1200); const s = await p.evaluate(() => ({won:cards.won, vl:cards.vl, k:Object.keys(cards.c).length, sj:NEK.sj})); sag('Nach Neuladen: '+JSON.stringify(s)); sag(`Fertig in ${Math.round((Date.now()-start)/1000)} s, ${blockiert} Level nicht geschafft, ${bad} Fehler`); await b.close();
+await p.reload(); await p.waitForTimeout(1200); const s = await p.evaluate(() => ({won:cards.won, vl:cards.vl, k:Object.keys(cards.c).length, sj:NEK.sj})); sag('Nach Neuladen: '+JSON.stringify(s)); sag(`Fertig in ${Math.round((Date.now()-start)/1000)} s, ${blockiert} Level nicht geschafft, ${tage} Tagesaufgaben abgeholt, ${bad} Fehler`); await b.close();

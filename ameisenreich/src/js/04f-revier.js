@@ -147,7 +147,7 @@ const STORY = [
    story:'Zwei Wespennester hängen über dem Moor. Sie fliegen über jedes Hindernis und überfallen dein Nest.'},
   {n:'Prüfung: Die Wespen-Königin', aphids:1, ants:{lasius:4,flavus:4}, goals:[{k:'boss',v:1}], gibt:'odonto', wabe:1, rang:6, boss:560, king:{n:'Die Wespen-Königin',k:'wasp',T:2,hp:3900,dmg:3,ek:'wasp',en:16,every:45}, waves:[{t:210,k:'wasp',n:12,T:1},{t:360,k:'wasp',n:21,T:2}],
    story:'Sie ruft ihre Schwestern, solange sie lebt. Lange Gänge halten den Schwarm auf, denn im Nest können Wespen nicht fliegen.'},
-  {n:'Glut', nestX:.6, ants:{lasius:4,flavus:4}, heat:{every:85,dur:32}, nests:['bombard','bombard'], goals:[{k:'conquer'}], wabe:1, again:140, waves:[{t:250,k:'bombard',n:4,T:1},{t:400,k:'locust',n:18,T:1},{t:550,k:'bombard',n:7,T:1}],
+  {n:'Glut', nestX:.6, ants:{lasius:4,flavus:4}, heat:{every:85,dur:32}, nests:['bombard','bombard'], goals:[{k:'conquer'}], wabe:1, again:170, waves:[{t:250,k:'bombard',n:3,T:1},{t:400,k:'locust',n:18,T:1},{t:550,k:'bombard',n:5,T:1}],
    story:'Zwischen Lavaspalten brüten Bombardierkäfer. Ihr Spray trifft mehrere Ameisen zugleich, braucht aber Zeit zum Nachladen.'},
   {n:'Feuerprobe', nestX:0.44, ants:{lasius:4,flavus:4}, heat:{every:85,dur:32}, nests:['ironclad','termite','bombard'], goals:[{k:'conquer'}], wabe:1, again:150, waves:[{t:250,k:'termite',n:10,T:1},{t:400,k:'bombard',n:3,T:1},{t:550,k:'termite',n:16,T:1}],
    story:'Panzerkäfer, Termiten und Bombardierkäfer: dicke Schale, große Zahl, heiße Waffen. Alle drei Nester müssen fallen.'},
@@ -157,7 +157,7 @@ const STORY = [
    story:'In der Pilzhöhle ist es immer dunkel. Nur Leuchtpilze und Kristalle zeigen dir den Weg zu drei Nestern.'},
   {n:'Das Heer der Tiefe', aphids:1, ants:{lasius:4,flavus:4}, goals:[{k:'waves',v:6},{k:'kills',v:110}], wabe:1, waves:[{t:200,k:'termite',n:24,T:4},{t:310,k:'termite',n:34,T:4},{t:420,k:'termite',n:45,T:4},{t:530,k:'earwig',n:31,T:4},{t:640,k:'termite',n:58,T:4},{t:760,k:'termite',n:72,T:5}],
    story:'Aus der Tiefe marschiert das größte Termitenheer der Geschichte. Heute zählt nur dein Nest: jeder Gang, jede Engstelle, jede Wache.'},
-  {n:'Prüfung: Die Herrscherin der Tiefe', aphids:1, ants:{lasius:4,flavus:4}, nestX:3, nests:['termite','termite'], goals:[{k:'conquer'}], gibt:'myrmecia', wabe:1, rang:8, again:140, waves:[{t:230,k:'termite',n:21,T:2},{t:370,k:'stag',n:4,T:2},{t:510,k:'termite',n:35,T:2}],
+  {n:'Prüfung: Die Herrscherin der Tiefe', aphids:1, ants:{lasius:4,flavus:4}, nestX:3, nests:['termite','termite'], goals:[{k:'conquer'}], gibt:'myrmecia', wabe:1, rang:8, again:160, waves:[{t:230,k:'termite',n:21,T:2},{t:370,k:'stag',n:4,T:2},{t:510,k:'termite',n:30,T:2}],
    story:'Die Termitenkönigin verlässt ihre Burg nie. Zwei Festungen schützen sie. Reiße beide ein, dann gehört die Tiefe dir.'},  // Kapitel 8 bis 11: je Gebiet eine eigene Regel (04m-gebiete.js). kings = mehrere Anführer nacheinander, art = Eigenheit des Anführers, sp/bild = sein Aussehen
   {n:'Goldenes Laub', aphids:1, ants:{lasius:4,flavus:4}, laub:{t:70,every:75,n:3,feind:.2}, goals:[{k:'laub',v:6},{k:'gather',v:900}], wabe:1, again:140, waves:[{t:230,k:'earwig',n:14,T:2},{t:370,k:'locust',n:25,T:2},{t:510,k:'earwig',n:19,T:2}]},
   {n:'Unter den Blättern', ants:{lasius:4,flavus:4}, laub:{t:50,every:60,n:3,feind:.6,wer:2,T:1}, goals:[{k:'laub',v:10},{k:'kills',v:60}], wabe:1, again:140, waves:[{t:250,k:'roach',n:17,T:2},{t:390,k:'earwig',n:17,T:2},{t:530,k:'roach',n:24,T:2}]},
