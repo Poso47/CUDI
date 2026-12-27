@@ -19,13 +19,15 @@ def wind(Z_,a,b,db):
 def fertig(Z_,name):
     s=np.abs(Z_).max(1); w=int(.004*R); h=np.sqrt(np.convolve(s**2,np.ones(w)/w,'same')); g=np.minimum(1,.80/np.maximum(np.maximum(h*1.25,s*.92),1e-6)); k=np.hanning(int(.03*R)); g=np.convolve(np.minimum.reduce([np.roll(g,d) for d in range(-600,601,60)]),k/k.sum(),'same'); y=np.clip(Z_*g[:,None],-.89,.89)
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(R),'-ac','2','-i','-','-b:a','80k','-map_metadata','-1',os.path.join(AUS,name)],input=y.astype(np.float32).tobytes()); print(name,round(len(y)/R,2),'s, leiser gemacht höchstens',round(20*np.log10(g.min()),1),'dB')
-BRUCH=19.54; SCHLACHT=43.42; ENDE1=71.46; S0,S1=74.0,92.668     # S0..S1 = Schleife der Teamwahl (SCHL), genau 16 Schläge von Goliath
-# ---------- Film 1: warm bis zum Riss, dann nichts, Kälte, Trommeln, Schlacht
+GF=230.5; BRUCH=38.51; NACHT,FEUER,RUHE,KLAGE,HUNGER,MARSCH=19.875,27.09,39.6,45.29,52.79,59.21; SCHLACHT=65.21; ENDE1=93.25; S0,S1=95.79,114.458     # S0..S1 = Schleife der Teamwahl (SCHL), genau 16 Schläge von Goliath
+# ---------- Film 1: Wind und eine kleine warme Melodie, Nacht, Feuer, Bruch, Stille, Verdacht, Hunger, Schlacht
 A=np.zeros((int((S1+2)*R),2))
-leg(A,0,ECH,54.0,BRUCH+.02,[(0,-60),(.05,-12),(1.6,-1.5),(12,0),(16,1),(BRUCH,1.5),(BRUCH+.02,-60)])
-hall(A,BRUCH,ECH[int((54+BRUCH-1.4)*R):int((54+BRUCH)*R)],3.2,-7); wumms(A,BRUCH+.08,-7); wumms(A,BRUCH+.95,-14,44)
-wind(A,BRUCH+.6,31.5,-33); leg(A,21.6,DUN,0,11.0,[(0,-40),(1.4,2),(6.5,4),(8.4,2),(11,-40)])
-leg(A,29.2,GOL,29.2+4.58,ENDE1+1.6-29.2,[(0,-40),(1.2,1),(5.5,4),(8,10),(SCHLACHT-29.2-.5,11),(SCHLACHT-29.2-.04,1.5),(26,2),(ENDE1-29.2-.4,3),(ENDE1-29.2+1.5,-50)]); wumms(A,SCHLACHT,-9)
+wind(A,0,9.5,-34); leg(A,1.0,ECH,54.0,NACHT+.9-1.0,[(0,-60),(1.5,-14),(6,-5),(12.3,-1),(15.6,1),(17.6,0),(NACHT+.9-1.0,-60)])
+wind(A,NACHT-.6,FEUER+1,-30); leg(A,NACHT-.5,DUN,0,FEUER+.6-NACHT+.5,[(0,-40),(1.2,1),(5.5,4),(FEUER-NACHT+.3,2),(FEUER-NACHT+1.1,-50)]); [wumms(A,NACHT+q,d,46,1.4) for q,d in((3.05,-19),(3.85,-16),(4.6,-12))]
+wumms(A,FEUER,-8); leg(A,FEUER,GOL,GF,BRUCH-FEUER+.02,[(0,-14),(.6,-3),(6,0),(10.2,3),(BRUCH-FEUER,4),(BRUCH-FEUER+.02,-60)])
+hall(A,BRUCH,GOL[int((GF+BRUCH-FEUER-1.4)*R):int((GF+BRUCH-FEUER)*R)],3.4,-8,900); wumms(A,BRUCH+.05,-6); wumms(A,BRUCH+.95,-14,44)
+wind(A,BRUCH+.8,KLAGE+1.5,-33); leg(A,RUHE+.8,DUN,8,KLAGE+3-RUHE-.8,[(0,-40),(1.6,-1),(5,2),(KLAGE-RUHE,-2),(KLAGE+3-RUHE-.8,-46)])
+wind(A,HUNGER-.8,MARSCH+1,-31); v=21.79; leg(A,KLAGE,GOL,KLAGE-v+4.58,ENDE1+1.6-KLAGE,[(0,-40),(1.2,-3),(6.5,-1),(8,-5),(12,1),(MARSCH-KLAGE,4),(MARSCH-KLAGE+3,10),(SCHLACHT-KLAGE-.5,11),(SCHLACHT-KLAGE-.04,1.5),(SCHLACHT-KLAGE+12,2),(ENDE1-KLAGE-.4,3),(ENDE1-KLAGE+1.5,-50)]); wumms(A,SCHLACHT,-9)
 # Schleife: 18,7 s gespannte Ruhe, das Ende blendet in das Stück vor dem Anfang
 n=int((S1-S0)*R); v=int(.35*R); q0=int(209.778*R); L=GOL[q0:q0+n].copy(); u=np.linspace(0,1,v)[:,None]; L[-v:]=L[-v:]*np.sqrt(1-u)+GOL[q0-v:q0]*np.sqrt(u); L*=10**(1/20); i=int(S0*R); A[i:i+n]+=L; t=L[:int(2*R)]*np.linspace(1,0,int(2*R))[:,None]; A[i+n:i+n+len(t)]+=t[:len(A)-i-n]
 fertig(A,'film1.mp3')

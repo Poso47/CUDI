@@ -243,7 +243,7 @@ const zeichne=(x,n,t)=>{const F=TEILE[n];let i=0,a=0;while(i<F.length-1&&t>=a+F[
 const STIMMUNG={teil1:[[[131,196,262,330],0,.02],[[147,220,294,370],0,.02],[[110,131,165],1.2,.05],[[98,117,147],0,.12],[[82,123,164],1.6,.03],[[82,98,123],2.6,.05],[[73,110,147],3.4,.06],[[65,98,131,156],4,.06],[[62,93,110],1,.14]],
  teil2:[[[82,123,147],4,.05],[[82,123,147],4,.08],[[73,87,110],4,.05],[[62,93,110],2,.1],[[73,87,110],3,.14],[[65,82,98],2,.08],[[55,82],0,.03],[[62,93,110],.8,.02],[[55,82],0,.02],[[62,73,93],.6,.02],[[98,123,147],0,.02],[[131,165,196,247],1.1,.02]]};
 // Musik von Scott Buckley (CC BY 4.0), geschnitten mit tools/filmmusik.py: „Echoes Of Home“ (friedlich), „The Long Dark“ (Kälte, Trauer), „Goliath“ (Krieg). film1 = Teil 1, dahinter eine nahtlose Schleife für die Teamwahl, film2 = Kampf, Flucht, Höhle. Die erzeugten Klänge bleiben der Ersatz
-const MUS={b:{},l:0},SCHL=[74,92.668];let mus=null;
+const MUS={b:{},l:0},SCHL=[95.79,114.46];let mus=null;
 const musLaden=()=>{if(MUS.l||!AUD.ctx)return;MUS.l=1;for(const k of['film1','film2','film3']){const d=ASSETS['mus_'+k];if(!d)continue;try{const s=atob(d.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);AUD.ctx.decodeAudioData(u.buffer,b=>{if(MUS.l)MUS.b[k]=b;},()=>{});}catch(e){dbgError(e,'filmmusik');}}};
 const musAus=(d=.4)=>{if(!mus)return;const {q,g}=mus,t=AUD.ctx.currentTime;mus=null;try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,d/3);q.stop(t+d*1.6);}catch(e){}};
 const musAn=(k,ab,schl,ein)=>{musAus(ein);const A=AUD.ctx,t=A.currentTime,q=A.createBufferSource(),g=A.createGain();q.buffer=MUS.b[k];if(schl){q.loop=true;q.loopStart=schl[1];q.loopEnd=schl[2];}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.85,t+ein);q.connect(g);g.connect(AUD.master);q.start(t,ab);mus={k,schl:!!schl,q,g,t0:t-ab};};
@@ -280,16 +280,16 @@ const vidStoss=n=>{const v=VID[n];if(!v||v.tot||!v.paused)return;try{const q=v.p
 const vidAus=()=>{for(const n in VID){const v=VID[n];if(v.pause){v.pause();}}};
 const vidWeg=()=>{for(const n in VID){const v=VID[n];if(v.pause){v.onerror=null;v.pause();v.removeAttribute('src');v.load();}delete VID[n];}};
 // Texte zum 3D-Film: [Text, von, bis, Lage]
-const VS={teil1:[0,9,15.5,21.92,29.92,37.42,43.42,55.71],teil2:[0,19.21,30.21],teil3:[0]},vt=(n,L)=>L.map(([i,t,a,b,o])=>[t,VS[n][i]+a,VS[n][i]+b,o]);
+const VS={teil1:[0.00,6.58,13.38,19.88,26.29,37.29,45.29,52.79,59.21,65.21,77.50],teil2:[0,19.21,30.21],teil3:[0]},vt=(n,L)=>L.map(([i,t,a,b,o])=>[t,VS[n][i]+a,VS[n][i]+b,o]);
 // Sprungstellen des Testmenüs im 3D-Film, Reihenfolge wie TFILM
-const VSPR={teil1:[...VS.teil1,64.4],teil2:[0,2.8,5.9,10.6,21.3,25.2,32.8,35.4,44.28,49.67,57.58,62.25],teil3:[0,10,13.2,15.6,19.2,22.8]};
+const VSPR={teil1:[...VS.teil1,86.19],teil2:[0,2.8,5.9,10.6,21.3,25.2,32.8,35.4,44.28,49.67,57.58,62.25],teil3:[0,10,13.2,15.6,19.2,22.8]};
 // Was gesprochen wird, steht in Sprechblasen (07ia, 07ib). Hier nur die Erzählstimme, nie gleichzeitig mit einer Blase
-const VTEXT={teil1:vt('teil1',[[0,'Unter dem Weltenbaum lebten drei Völker.',.4,2.8],[0,'Ein Herz aus Bernstein hielt ihren Bund am Leben.',6.5,8.95],[2,'Bis zu dieser einen Nacht.',.5,3.5],
- [3,'Erst kam die Kälte. Dann der Hunger. Dann das Feuer.',4.75,7.85],[6,'Aus Schwestern wurden Feinde.',0,1.5]]),
+const VTEXT={teil1:vt('teil1',[[0,'Der Winter hörte nicht auf.',.3,2.6],[0,'Warm blieb es nur beim Bernsteinherzen.',4.1,6.4],[1,'Allein hielt es keiner am Leben.',.2,2.2],
+ [3,'Bis zu dieser einen Nacht.',.3,1.75],[3,'Im Herzen regte sich etwas.',2.1,4.4],[4,'Alle wollten helfen.',9.15,10.9],[7,'Ein Splitter wärmt vier. Es froren Tausende.',.4,3.3],[8,'Aus Verbündeten wurden Feinde.',0,1.7]]),
  teil2:vt('teil2',[[1,'Allein. Tief unter der Erde.',8.3,10.9],[2,'Mit letzter Kraft gebärt sie ein Kind.',8.6,12.4],[2,'Das Einzige, was die Kleine nährt,',19.9,22.9],[2,'ist ihre eigene Mutter.',23.1,26.7]]),
  teil3:vt('teil3',[[0,'Von Karmina bleibt nur der Panzer.',18.6,21.6],[0,'Kein Volk. Keine Krone.',22.6,24.5]])};
 // Geräusche zum 3D-Film: [Teilstück, Sekunde, Art, Stärke], Zeiten aus den gemessenen Treffern in tools/natur3d
-const VHALL={teil1:vt('teil1',[[2,'riss',4.04,0,.9],[2,'rumms',4.12,0,1],[3,'rumms',6.2,0,.9],[7,'klinge',1.3,0,1],[7,'rumms',3.03,0,.7],[7,'klinge',4.15,0,1],[7,'schlag',5.82,0,1.1],[7,'rumms',6.74,0,1],[7,'klinge',7.86,0,.9],[7,'rumms',8.84,0,1.2],[7,'schlag',10.66,0,1],[7,'klinge',12.64,0,1.2],[7,'rumms',12.7,0,1]]),
+const VHALL={teil1:vt('teil1',[[3,'riss',3.85,0,.6],[3,'riss',4.6,0,.9],[3,'rumms',4.62,0,.5],[4,'rumms',.8,0,1.2],[4,'riss',3.45,0,.6],[4,'riss',4.25,0,.6],[4,'riss',7.75,0,.7],[4,'riss',8.55,0,.8],[4,'riss',9.55,0,1],[5,'riss',.3,0,.9],[5,'rumms',1.22,0,1.2],[5,'riss',1.24,0,1],[10,'klinge',1.3,0,1],[10,'rumms',3.03,0,.7],[10,'klinge',4.15,0,1],[10,'schlag',5.82,0,1.1],[10,'rumms',6.74,0,1],[10,'klinge',7.86,0,.9],[10,'rumms',8.84,0,1.2],[10,'schlag',10.66,0,1],[10,'klinge',12.64,0,1.2],[10,'rumms',12.7,0,1]]),
  teil2:vt('teil2',[[0,'klinge',.5,0,.9],[0,'klinge',3.34,0,1],[0,'riss',3.4,0,1],[0,'riss',4.28,0,.7],[0,'klinge',6.24,0,1],[0,'riss',6.3,0,1],[0,'klinge',7.38,0,1],[0,'riss',7.44,0,1.1],[0,'rumms',8.65,0,.9],[0,'schlag',11.17,0,1.3],[0,'rumms',12.4,0,1],[0,'schlag',14.5,0,.8]])};
 const vidBild=(x,v,dt)=>{const vor=an.t;if(v.currentTime===an.vt){an.vh+=dt;if(an.vh>9){v.pause();an.vid=null;an.t=0;return;}}else an.vh=0;an.vt=an.t=v.currentTime;const k=cv.width/W;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(v,0,0,cv.width,cv.height);x.setTransform(k,0,0,k,0,0);text(x,an.t,VTEXT[an.z]||[]);FBLASE.zeichne(x,an.z,an.t);if(an.t-vor<.5)for(const [a,h,,st] of VHALL[an.z]||[])if(h<=an.t&&h>vor)hall(a,st);};
 // Teamwahl im angehaltenen 3D-Bild

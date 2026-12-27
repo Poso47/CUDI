@@ -3,8 +3,8 @@
 # Ausgabe: {dauer, bilder:[{t, k:{Name:[Mund x,Mund y,links,oben,rechts,unten,Abstand]}}]}, alles 0..1 des Bildes, y nach unten, 10 Bilder je Sekunde
 import sys,os,json,time
 ZIEL,WAS=sys.argv[1],sys.argv[2]; HIER=os.path.dirname(os.path.abspath(__file__)); TMP=ZIEL+'_tmp'; os.makedirs(TMP,exist_ok=True); RATE_=10; G=dict(__name__='spur')
-teil=WAS.split(':')[1] if ':' in WAS else ''; datei=dict(anfang='filmanfang',kreis='filmkreis',rettung='filmrettung',flucht='filmflucht',hoehle='filmhoehle')[WAS.split(':')[0]]+'.py'
-sys.argv=[datei,TMP]+(['teil='+teil] if teil else [])+['kerne=1','fps=24']; G['__file__']=os.path.join(HIER,datei); src=open(os.path.join(HIER,datei)).read()
+teil=WAS.split(':')[1] if ':' in WAS else ''; datei=dict(neu='filmneu',anfang='filmanfang',kreis='filmkreis',rettung='filmrettung',flucht='filmflucht',hoehle='filmhoehle')[WAS.split(':')[0]]+'.py'
+sys.argv=[datei,TMP]+([('akt=' if WAS[:3]=='neu' else 'teil=')+teil] if teil else [])+['kerne=1','fps=24']; G['__file__']=os.path.join(HIER,datei); src=open(os.path.join(HIER,datei)).read()
 import numpy as np
 def punkte(obs,M=None):   # alle Punkte der Netze im Raum ihres Elternknochens
     L=[]
@@ -41,6 +41,7 @@ def spur_anfang(name,dauer,zeit,kamera,*a,**k):
             A=G['LAGER'][i]; M=A[min(len(A)-1,int(t/G['DT']))][MK[i][0]]; g=sp.g; M=np.array(M); s_=np.linalg.norm(M[:3,0]); M=M.copy(); M[:3,:3]*=g/s_; R[n]=wurf(M,(p,q,br),MK[i])
         return R
     lauf(dauer,f)
+if datei=='filmneu.py': G['spur_anfang']=spur_anfang; exec(compile(src,datei,'exec'),G)
 if datei=='filmanfang.py':
     G['spur_anfang']=spur_anfang; src=src.replace("exec(open(D_+'/filmanfang_baum.py').read());","exec(open(D_+'/filmanfang_baum.py').read()); rechnen=spur_anfang;",1); exec(compile(src,datei,'exec'),G)
 elif datei in('filmkreis.py','filmrettung.py'):

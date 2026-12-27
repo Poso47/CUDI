@@ -6,26 +6,47 @@ import fs from 'fs';
 import path from 'path';
 import url from 'url';
 const pw = createRequire(import.meta.url)('playwright'), D = process.argv[2], WZ = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)),'..'), W = 1280, H = 590;
-const SZ = {teil1:[['anfang_baum',0],['anfang_bund',9],['anfang_herz',15.5],['anfang_kaelte',21.92],['anfang_anklage',29.92],['anfang_marsch',37.42],['anfang_schlacht',43.42],['kreis',55.71]],teil2:[['rettung',0],['flucht',19.21],['hoehle',30.21]],teil3:[['hoehle',-914/24]]};
+const SZ = {teil1:[['neu_1',0],['neu_2',6.5833],['neu_3',13.375],['neu_4',19.875],['neu_5',26.2917],['neu_6',37.2917],['anfang_anklage',45.2917],['neu_7',52.7917],['anfang_marsch',59.2083],['anfang_schlacht',65.2083],['kreis',77.5]],teil2:[['rettung',0],['flucht',19.21],['hoehle',30.21]],teil3:[['hoehle',-914/24]]};
 // [von, bis, Figur im Bild (Name aus kopfspur oder Anfang davon), Art der Blase, Text mit | als Zeilenumbruch, 'r' = Blase muss rechts vom Mund stehen]. Art: K Karmina, L Lavinia, N Nyxara, a Ameise, b Biene, s Spinne
 const DIALOG = {teil1:[
- [2.9,4.7,'leitbiene','b','Verzeiht.|Ihr hängt im Weg.'],[4.8,6.4,'faden','s','Ich hing zuerst.'],
- [9.4,11.0,'Karmina','K','Wir tragen euch.|Alle.'],[11.4,13.2,'Lavinia','L','Und wir versüßen|Euch das Leben!'],[13.4,15.4,'Nyxara','N','Ich halte uns zusammen.|Mit Seide.'],
- [20.4,21.9,'Karmina','K','Wer war das?'],
- [23.5,25.1,'helferin','a','Steh auf.|Gleich gibt es Essen.'],[25.1,26.55,'schwache','a','Das hast du|gestern gesagt.'],
- [30.0,31.75,'Karmina','K','Die Bienen|waren es!'],[32.45,34.0,'Lavinia','L','Wir? Fragt doch|die Spinnen!'],[34.0,34.8,'Nyxara','N','Nein.'],[34.95,37.2,'Nyxara','N','Ameisen graben.|Bäume fallen um.'],
- [38.4,40.2,'ameise','a','Für Karmina!|Und fürs Essen!'],[40.55,41.95,'spinne','s','Ameisen schreien|immer.'],[42.0,43.35,'biene','b','Dann summen wir|lauter!'],
- [45.0,46.6,'ameiseA','a','Gib das Essen her!'],[46.65,48.05,'spinneA','s','Du bist|das Essen.'],
- [48.25,49.55,'ameiseB','a','Mein Bein!'],[49.6,51.2,'spinneB','s','Du hast|noch fünf.'],
- [52.95,54.6,'Karmina','K','Genug. Das machen|wir selbst.','r'],
- [55.4,56.9,'Karmina','K','Wer zuckt, verliert!'],[57.0,58.45,'Nyxara','N','Ich zucke nie.'],[59.95,61.4,'Karmina','K','Spring ruhig.|Ich warte.'],[62.25,63.65,'Nyxara','N','Der Baum stand|im Weg.'],
- [64.7,66.25,'Karmina','K','Du auch.'],[68.8,71.35,'Lavinia','L','Haltung, meine Damen!|Man stirbt aufrecht.']],
+ [0.70,2.20,'ameise0','a','Komm mir|nicht zu nah.'],
+ [2.30,3.70,'spinne0','s','Ich bin satt.|Noch.'],
+ [8.93,10.33,'biene0','b','Iss. Sonst|frieren wir alle.'],
+ [10.88,12.58,'spinne','s','Das hält.|Ein Leben lang.'],
+ [13.78,15.28,'Karmina','K','Ich traue|euch nicht.'],
+ [15.88,16.98,'Lavinia','L','Wir Euch auch nicht.'],
+ [17.12,18.52,'Karmina','K','Keine rührt es|allein an.'],
+ [18.62,19.68,'Nyxara','N','Nie.'],
+ [29.29,30.79,'ameise','a','Grabt! Holt es|da raus!'],
+ [31.24,32.69,'biene','b','Fächelt!|Pustet es aus!'],
+ [33.89,35.29,'spinne','s','Zieht!|Fester!'],
+ [43.79,45.19,'Karmina','K','Was habt ihr|getan?'],
+ [45.37,47.12,'Karmina','K','Die Bienen|waren es!'],
+ [47.82,49.37,'Lavinia','L','Wir? Fragt doch|die Spinnen!'],
+ [49.37,50.17,'Nyxara','N','Nein.'],
+ [50.32,52.57,'Nyxara','N','Ameisen graben.|Bäume fallen um.'],
+ [56.29,57.49,'ameise2','a','Das ist unserer.'],
+ [57.64,58.99,'spinne0','s','Nicht mehr lange.'],
+ [60.19,61.99,'ameise','a','Für Karmina!|Und fürs Essen!'],
+ [62.34,63.74,'spinne','s','Ameisen schreien|immer.'],
+ [63.79,65.14,'biene','b','Dann summen wir|lauter!'],
+ [66.79,68.39,'ameiseA','a','Gib das Essen her!'],
+ [68.44,69.84,'spinneA','s','Du bist|das Essen.'],
+ [70.04,71.34,'ameiseB','a','Mein Bein!'],
+ [71.39,72.99,'spinneB','s','Du hast|noch fünf.'],
+ [74.74,76.39,'Karmina','K','Genug. Das machen|wir selbst.','r'],
+ [77.19,78.69,'Karmina','K','Wer zuckt, verliert!'],
+ [78.79,80.24,'Nyxara','N','Ich zucke nie.'],
+ [81.74,83.19,'Karmina','K','Spring ruhig.|Ich warte.'],
+ [84.04,85.44,'Nyxara','N','Der Baum stand|im Weg.'],
+ [86.49,88.04,'Karmina','K','Du auch.'],
+ [90.59,93.14,'Lavinia','L','Haltung, meine Damen!|Man stirbt aufrecht.']],
  teil2:[[.75,2.5,'Karmina','K','Keinen Schritt zurück.'],[4.5,6.15,'Nyxara','N','Fühler ab.|Ich zähle mit.','r'],[7.65,9.0,'Karmina','K','Ich habe noch drei!'],[9.1,10.65,'Nyxara','N','Gleich nicht mehr.'],
  [11.4,13.3,'Lavinia','L','Eine Königin fällt|nicht im Dreck!'],[13.4,14.9,'Nyxara','N','Du störst.'],[16.3,18.8,'Karmina','K','Ich hole mir|die Beine zurück.'],
  [19.45,21.35,'Karmina','K','Ich fliehe nicht.|Ich gehe schnell.'],[23.3,24.85,'Karmina','K','Mein letzter Bissen.|Meiner.'],
  [34.4,36.4,'Karmina','K','Noch nicht.|Erst du.'],[44.7,46.7,'Karmina','K','Da bist du ja.|Klein und hungrig.'],[46.9,49.2,'Karmina','K','Ich habe nur noch mich.|Also iss.']],
  teil3:[[24.7,26.8,'Junge','j','Und wer|bin ich?']]};
-const TREFFER = {teil1:[57.01,58.74,59.86,61.53,62.45,63.57,64.55,66.37,68.35],teil2:[.5,3.34,4.28,6.24,7.38,8.65,11.17,12.4,14.5],teil3:[]};
+const TREFFER = {teil1:[78.80,80.53,81.65,83.32,84.24,85.36,86.34,88.16,90.14],teil2:[.5,3.34,4.28,6.24,7.38,8.65,11.17,12.4,14.5],teil3:[]};
 const B = await pw.chromium.launch(), p = await B.newPage(), schrift = fs.readFileSync(path.join(WZ,'assets/fonts/grandstander-latin-700-normal.woff2')).toString('base64');
 const breit = await p.evaluate(async ([s,T]) => { const f = new FontFace('Gr','url(data:font/woff2;base64,'+s+')',{weight:'700'}); document.fonts.add(await f.load()); const x = document.createElement('canvas').getContext('2d'); x.font = '700 37px Gr'; return T.map(t => Math.max(...t.split('|').map(q => x.measureText(q).width))); },[schrift,Object.values(DIALOG).flat().map(d => d[4])]); await B.close();
 const roh = {}, lade = n => roh[n] ||= JSON.parse(fs.readFileSync(path.join(D,n+'.json')));
