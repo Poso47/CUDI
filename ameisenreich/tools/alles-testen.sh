@@ -33,7 +33,8 @@ zucht zucht-test.mjs
 kampf1 kampf-test.mjs 1
 kampf2 kampf-test.mjs 2
 kampf3 kampf-test.mjs 3
-killcam killcam-test.mjs"
+killcam killcam-test.mjs
+kcwahl killcamwahl-test.mjs"
 geraete=$(for t in A B C D E F; do echo "geraete$t geraete-test.mjs $t"; done; for t in 1/3 2/3 3/3; do echo "geraeteG${t%/3} geraete-test.mjs G $t"; done)
 rundgang=$(for t in neu mitte ende tiere; do echo "rund_$t rundgang.mjs $B $t"; done)
 duell="$(for t in 1 2 3 4 5; do echo "raub$t raub-test.mjs $t"; done)

@@ -57,6 +57,7 @@ const NLOB = [
   ...Object.keys(CARDS_NEU()).map(k => ({k:'c_'+k, p:'cards', z:'.lr.ka', da:() => !!cards.c[k], t:() => `Neue Karte: <b>${spName(k).replace(/\u00ad/g,'')}</b>. ${nSatz(NATUR[k].kann)}`})),
   ...PLATZ.map((n,i) => ({k:'p_'+n, p:'cards', z:'.lr.ka', da:() => cards.vl >= n, t:`Dein Deck hat jetzt <b>${5+i} Plätze</b>. Nimm eine Art mehr mit.`})),
   {k:'du', z:'.lr.du', p:'duel', da:() => cards.auf.includes('du'), t:'Das <b>Duell</b> ist offen. Dort wartet kein Käfer, sondern eine andere Königin. Fair ist da niemand.'},
+  {k:'kc', p:'killcam', z:'.lq', da:() => cards.auf.includes('du'), t:'Besiegst du im Duell eine Königin, sieht man, wie deine sie erledigt. Alle zwölf <b>Killcams</b> kannst du dir bei deiner Königin ansehen.'},
   {k:'zahm', p:'cards', z:'.lr.ka', da:() => Object.keys(cards.c).some(isZ), t:'Dein erstes <b>gezähmtes Insekt</b>. Es steht jetzt im Insektenbuch bei den Karten. Fünfzig Felder, viel Spaß.'},
   {k:'larve', p:'cards', z:'.lr.ka', da:() => cards.lar.length > 0, t:'Du ziehst eine <b>unbekannte Larve</b> auf. Fütter sie und gewinne Level. Was sie wird, verrate ich nicht.'},
   {k:'zucht', p:'zucht', z:'.lr.ka', da:() => cards.vl >= AUFAB.zucht, t:'Bei den Karten ist die <b>Zucht</b> offen. Drei Generationen, dann hast du deine eigene Linie. Besiegte Feinde bringen das Erbgut dafür.'},

@@ -8,6 +8,7 @@ const kcMass = c => { const w = KCS.breite[Math.min(KCS.stufe,3)]; if (c.width !
 // Aufbau (Kontext, Königinnen, Standplan, erstes Bild) in Stücken, schon während der Pause vor der Killcam. Liefert true, wenn 3D bereit ist
 function kcBau(k,v,w){
   k = kcName(k); const id = [k,v.q,v.st,w.q,w.st].join(); if (KCS.bau && KCS.bau.id === id) return KCS.bau.p;
+  if (!KCS.bau && KCS.da.size > 5){ KCS.da.clear(); D3.neustart(); }   // nie, solange noch ein Aufbau läuft
   const p = (async () => { const luft = () => new Promise(r => setTimeout(r,0)), m = performance.now();
     try { if (D3.weg()) D3.neustart(); const c = document.createElement('canvas'); kcMass(c); await luft(); if (!D3.start(c.width,c.height)) return false; await luft(); Q3.bauen(v.q,v.st); await luft(); Q3.bauen(w.q,w.st); await luft(); K3.uhr(K3.SZ[k]); const g = K3.planer(k,v,w); while (!g.next().done) await luft(); await luft(); K3.zeig(k,0,c,v,w,0); D3.gl().finish(); KCS.bauMs = performance.now()-m; return true; }
     catch(x){ dbgError(x,'killcam-3d'); return false; } })();
@@ -16,7 +17,7 @@ function kcBau(k,v,w){
 function kcSpiel(k,opfer,siegerin,fertig){
   k = kcName(k); if (KCS.an) KCS.an(); const e = document.createElement('div'), c = document.createElement('canvas'), b = document.createElement('button'), s = K3.SZ[k], ruhig = sanft() ? 1 : 0, neu = performance.now(); let t0 = 0, aus = 0, still = null, D = 0, vor = 0, fenster = [], zahl = 0, nochmal = 0, uhr = 0;
   e.id = 'kcam'; e.setAttribute('role','img'); e.setAttribute('aria-label','Killcam: '+s.n); c.width = 1280; c.height = 590; b.textContent = 'Weiter'; e.append(c,b); document.body.append(e);
-  const ende = () => { if (aus) return; aus = 1; KCS.an = 0; clearTimeout(uhr); if (still) try { still(); } catch(x){} e.classList.add('weg'); setTimeout(() => e.remove(),260); if (KCS.da.size > 5){ KCS.da.clear(); D3.neustart(); } if (fertig) fertig(); }; KCS.an = ende;
+  const ende = () => { if (aus) return; aus = 1; KCS.an = 0; clearTimeout(uhr); if (still) try { still(); } catch(x){} e.classList.add('weg'); setTimeout(() => e.remove(),260); if (fertig) fertig(); }; KCS.an = ende;
   const auf = p => { p.preventDefault(); p.stopPropagation(); if (performance.now()-neu > 500) ende(); }; e.addEventListener('pointerup',auf); b.addEventListener('click',auf);
   // Bildabstand mitteln (ohne den größten Ausreißer): zu langsam -> eine Stufe tiefer. Die Uhr bleibt echt
   const tempo = j => { if (vor) fenster.push(j-vor); vor = j; const sum = fenster.reduce((a,v) => a+v,0); if (fenster.length < 8 || sum < 1000) return; const mittel = (sum-Math.max(...fenster))/(fenster.length-1); fenster = []; if (mittel > KCS.grenze && KCS.stufe < 6){ KCS.stufe++; vor = 0; } };

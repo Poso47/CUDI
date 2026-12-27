@@ -63,8 +63,12 @@
         <div id="zuInhalt"></div>
       </section>
       <section class="pg" data-p="queen" hidden>
-        <header class="ph"><button class="back" data-back>Zurück</button><h2>Deine Königin</h2></header>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Deine Königin</h2><nav class="ktab"><button data-kt="queen" aria-pressed="true">Königinnen<i class="tu t-tab_an"></i></button><button data-kt="killcam" aria-pressed="false">Killcams<i class="tu t-tab_aus"></i></button></nav></header>
         <div class="two"><div class="scroll"><div class="kgrid kq" id="queenGrid"></div></div><div class="side" id="queenInfo"></div></div>
+      </section>
+      <section class="pg tp" data-p="killcam" hidden><i class="twand t-wand_karten"></i><i class="trah t-rahmen"></i>
+        <header class="ph"><button class="back" data-back>Zurück</button><h2>Killcams</h2><nav class="ktab"><button data-kt="queen" aria-pressed="false">Königinnen<i class="tu t-tab_aus"></i></button><button data-kt="killcam" aria-pressed="true">Killcams<i class="tu t-tab_an"></i></button></nav></header>
+        <div class="scroll" id="kcL"></div>
       </section>
       <section class="pg tp shopw" data-p="shop" hidden><i class="twand t-wand_pink" id="shopW"></i><i class="trah t-rahmen"></i>
         <header class="ph"><button class="back" data-back>Zurück</button><h2>Schatzkammer</h2><nav id="shopTabs"><button data-st="fenster">Schätze</button><button data-st="waben">Juwelen</button><button data-st="wunsch">Traumkarten</button><button data-st="nektar">Nektar</button></nav><button class="nkb" id="shopN" data-st="nektar" aria-label="Nektar"></button></header>

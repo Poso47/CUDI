@@ -60,8 +60,8 @@ const misDone = m => (NEK.cnt[m.k] || 0) >= m.v, misN = () => NEK.mis.filter(mis
 // ---------- Juwelen ----------
 // n Karten in höchstens s Stapeln gleicher Karten, r/e = garantierte seltene/epische, eg = Erbgut je Seltenheit (ab Zucht), mu = Chance auf eine mutierte Art (ab Mutation)
 const PACK = [
-  {t:'Funkenglut', n:3, s:2, m:3, p:60, f:'bern', eg:[1,0,0,0], mu:.01}, {t:'Goldrausch', n:10, s:3, m:4, p:180, r:1, f:'gold', eg:[3,1,0,0], mu:.04}, {t:'Rubinsturm', n:30, s:5, p:480, r:5, f:'rubin', eg:[6,3,0,0], mu:.12},
-  {t:'Kronjuwel', n:80, s:7, p:1120, r:14, e:1, f:'krone', eg:[10,6,2,0], mu:.35}, {t:'Ewiger Thron', n:200, s:9, p:2400, r:36, e:2, f:'ewig', eg:[20,12,5,1], mu:1},
+  {t:'Funkenglut', n:3, s:2, m:3, p:60, f:'bern', eg:[1,0,0,0], mu:.01, kc:.04}, {t:'Goldrausch', n:10, s:3, m:4, p:180, r:1, f:'gold', eg:[3,1,0,0], mu:.04, kc:.12}, {t:'Rubinsturm', n:30, s:5, p:480, r:5, f:'rubin', eg:[6,3,0,0], mu:.12, kc:.35},
+  {t:'Kronjuwel', n:80, s:7, p:1120, r:14, e:1, f:'krone', eg:[10,6,2,0], mu:.35, kc:1}, {t:'Ewiger Thron', n:200, s:9, p:2400, r:36, e:2, f:'ewig', eg:[20,12,5,1], mu:1, kc:1, km:2},
 ];
 const POTS = [[100,'0,99','Honigkuss'],[550,'4,99','Sonnenkelch'],[1200,'9,99','Königskrug'],[2600,'19,99','Goldquelle'],[7000,'49,99','Nektarozean']], WUNSCH = [0,55,1500,6000];   // geplante Aufladung, noch ohne Bezahlung
 // Was im Juwel steckt, wächst mit dem Volkslevel. Alles Frühere bleibt drin. Selbst gekreuzte Arten gibt es nie zu kaufen
@@ -74,7 +74,7 @@ function packMut(l){   // eine der gezogenen Arten kommt mutiert, als fertige ei
 // Alles, was eine Karte gerade sein kann, je Seltenheit. Gleiche Regeln wie rollSp und rollPack: Leere Seltenheiten zählen zur nächsten darunter
 const packPool = () => [0,1,2,3].map(r => Object.keys(NATUR).filter(k => !isG(k) && NATUR[k].r === r && (inOffen(1) || !isZ(k)) && (!HAUPT.includes(k) || cards.c[k])));
 const packQ = (L = packPool()) => { const [s,e,l] = kartQ(cards.vl), q = [1-s-e-l,s,e,l]; for (const r of [3,2,1]) if (!L[r].length){ q[r-1] += q[r]; q[r] = 0; } return q; };
-function packExtra(P,l){ const x = {}; if (inOffen(2)){ x.erb = P.eg.slice(); x.erb.forEach((n,i) => { cards.erb[i] += n; }); } if (inOffen(3) && Math.random() < P.mu){ const id = packMut(l); if (id) x.mut = id; else if (x.erb){ x.erb[1] += 5; cards.erb[1] += 5; } } return x; }
+function packExtra(P,l){ const x = {}, kc = kcZieh(P); if (kc){ cards.kc.push(kc); x.kc = kc; } if (inOffen(2)){ x.erb = P.eg.slice(); x.erb.forEach((n,i) => { cards.erb[i] += n; }); } if (inOffen(3) && Math.random() < P.mu){ const id = packMut(l); if (id) x.mut = id; else if (x.erb){ x.erb[1] += 5; cards.erb[1] += 5; } } return x; }
 function rollPack(P){
   const q = [0,0,0,0]; for (let i=0;i<P.n;i++) q[rollR(cards.vl)]++;
   while (q[2] < (P.e || 0) && q[0]){ q[0]--; q[2]++; cards.pe = 0; } while (q[1] < (P.r || 0) && q[0]){ q[0]--; q[1]++; }
@@ -97,6 +97,7 @@ function openWabe(l, lv0, t, wabe, x = {}){ wb = {l, lv0, t, x, z:0, P:wabe && w
 const wbNeu = (k,lv0) => !lv0[k] ? 'neu in deiner Sammlung' : cardLv(k) > lv0[k] ? 'jetzt Stufe '+cardLv(k) : lvInfo(k).max ? 'höchste Stufe für deinen Rang' : 'noch '+lvInfo(k).noch+' bis Stufe\u00a0'+(cardLv(k)+1);
 const juwel = (P,st = '') => `<i class="tu t-j${PACK.indexOf(P)+1} jw" style="${st}" aria-hidden="true"></i>`;
 function wbZeig(){
+  if (wb.k && wb.z === 1) return kcGewonnen(wb);
   const {l,lv0,t,z,P,x,ges} = wb, best = l[l.length-1], r = NATUR[best[0]].r, R = RAR[r]; $('wabe').className = 'overlay wz'+z+' r'+(z ? r : 0); $('wbW').className = 'twand t-wand_'+(z ? ['karten','blau','lila','gold'][r] : 'pink');
   $('wbT').textContent = z === 1 ? R.n+'!' : z ? 'Deine Karten' : t; $('wbOk').textContent = z ? z === 1 ? 'Weiter' : 'Fertig' : 'Öffnen'; const ant = '<i class="tu t-ant_rot wbA"></i><i class="tu t-ant_braun wbA um"></i>';
   if (!z) $('wbGrid').innerHTML = `<button class="wbZu" data-auf aria-label="Öffnen">${ges ? '<i class="tu t-geschenk jw"></i>' : juwel(P)}</button>${ant}<p>${l.reduce((n,y) => n+y[1],0)} ${l.reduce((n,y) => n+y[1],0) > 1 ? 'Karten' : 'Karte'}</p>`;
@@ -104,7 +105,7 @@ function wbZeig(){
   else $('wbGrid').innerHTML = `<div class="alle">${x.mut ? `<div>${pappe(x.mut,64)}<small><b>Mutation!</b> ${MUT[zuMut(x.mut)][0]}</small></div>` : ''}${l.slice().reverse().map(([k,n]) => `<div>${pappe(k,64,{um:!sanft() && k !== best[0]})}<small><b>×${n}</b>${wbNeu(k,lv0)}</small></div>`).join('')}${x.erb ? `<div class="eg"><i class="tu t-erbgut"></i><small><b>Erbgut</b>${x.erb.map((n,i) => n ? n+' '+['gewöhnlich','selten','episch','legendär'][i] : '').filter(Boolean).join('<br>')}</small></div>` : ''}</div>`;
   const me = wb; [...$('wbGrid').querySelectorAll('.pk.um')].forEach((e,i) => setTimeout(() => { if (wb === me && e.isConnected) drehK([e],() => { e.classList.remove('um'); sfx('click',.3); }); },(z === 1 ? 520 : 260)+i*150));   // Rückseite zuerst, dann dreht sich jede Karte um
 }
-function wbWeiter(){ if (!wb) return; if (wb.z === 2){ $('wabe').hidden = true; wb = null; return renderStory(); } wb.z++; if (wb.z === 1) sfx('thud',.4+.15*NATUR[wb.l[wb.l.length-1][0]].r); else sfx('click',.5); wbZeig(); }
+function wbWeiter(){ if (!wb) return; if (wb.z === 2){ $('wabe').hidden = true; wb = null; return renderStory(); } if (wb.z === 1 && wb.x.kc && !wb.k){ wb.k = 1; sfx('thud',.8); return wbZeig(); } wb.z++; if (wb.z === 1) sfx('thud',.4+.15*NATUR[wb.l[wb.l.length-1][0]].r); else sfx('click',.5); wbZeig(); }
 $('wbGrid').addEventListener('click', e => { if (e.target.closest('[data-auf]')) wbWeiter(); });
 $('wbOk').addEventListener('click', wbWeiter);
 
@@ -168,11 +169,12 @@ function seiteInhalt(i){
   const P = PACK[i], L = packPool(), Q = packQ(L), eg = inOffen(2) ? P.eg.reduce((a,b) => a+b,0) : 0, M = inOffen(3), da = r => L[r].filter(k => cards.c[k]).length, kopf = (f,t,a,b = '') => `<h3 style="--f:${f}">${t}<small>${a}</small><small>${b}</small></h3>`;
   const teil = r => L[r].length ? kopf(RFA[r],RAR[r].n,proz(Q[r])+' je Karte',da(r)+' von '+L[r].length+' entdeckt')+`<div class="gi">${L[r].slice().sort((a,b) => !!cards.c[a]-!!cards.c[b]).map(k => `<div>${pappe(k,67)}${cards.c[k] ? '' : '<span class="ne"><i class="tu t-rabatt"></i><b>neu</b></span>'}</div>`).join('')}</div>` : '';
   const garant = [L[2].length ? `Spätestens nach ${225-cards.pe} weiteren Karten kommt eine epische` : '', L[3].length ? `nach ${750-cards.pl} eine legendäre` : ''].filter(Boolean).join(', ');
-  const info = kopf('#ffd24a','Das steckt drin','')+`<p>${PTEXT[i]} ${P.n} Karten von höchstens ${P.m || P.s} Arten. Gleiche Karten heben die Stufe.${inOffen(1) ? ' Im Schnitt sind vier von zehn Arten Insekten.' : ''}</p><div class="ta"><small>Seltenheit</small><small>je Karte</small><small>mindestens eine im Paket</small>${[3,2,1,0].filter(r => L[r].length).map(r => `<b style="--f:${RFA[r]}">${RAR[r].n}</b><span>${proz(Q[r])}</span>${packW(P,r,Q[r])}`).join('')}${M ? `<b style="--f:#9df0a0">Mutierte Art</b><span>–</span>${P.mu === 1 ? '<span class="si">sicher</span>' : `<span>${proz(P.mu)}</span>`}` : ''}${eg ? `<b style="--f:#8fe8dc">Erbgut</b><span class="zw">${P.eg.map((n,j) => n ? n+' '+RKL[j] : '').filter(Boolean).join(', ')}</span>` : ''}</div>${garant ? `<p>${garant}.</p>` : ''}`;
+  const info = kopf('#ffd24a','Das steckt drin','')+`<p>${PTEXT[i]} ${P.n} Karten von höchstens ${P.m || P.s} Arten. Gleiche Karten heben die Stufe.${inOffen(1) ? ' Im Schnitt sind vier von zehn Arten Insekten.' : ''}</p><div class="ta"><small>Seltenheit</small><small>je Karte</small><small>mindestens eine im Paket</small>${[3,2,1,0].filter(r => L[r].length).map(r => `<b style="--f:${RFA[r]}">${RAR[r].n}</b><span>${proz(Q[r])}</span>${packW(P,r,Q[r])}`).join('')}${M ? `<b style="--f:#9df0a0">Mutierte Art</b><span>–</span>${P.mu === 1 ? '<span class="si">sicher</span>' : `<span>${proz(P.mu)}</span>`}` : ''}${kcChance(P) ? `<b style="--f:#ff8f7a">Neue Killcam</b><span>–</span>${P.kc === 1 ? '<span class="si">sicher</span>' : `<span>${proz(P.kc)}</span>`}` : ''}${eg ? `<b style="--f:#8fe8dc">Erbgut</b><span class="zw">${P.eg.map((n,j) => n ? n+' '+RKL[j] : '').filter(Boolean).join(', ')}</span>` : ''}</div>${garant ? `<p>${garant}.</p>` : ''}`;
   const mut = M ? kopf('#9df0a0','Mutationen','',P.mu === 1 ? 'eine ist sicher dabei' : proz(P.mu)+' je Paket')+`<div class="mu">${MUT.map((m,j) => `<span style="--f:${RFA[j>>2]}">${m[0]}</span>`).join('')}</div>` : '';
   const kauf = (w,t,x,b,g,f,d,ok) => `<button class="w kf${ok ? '' : ' zu'}" data-buy="${i}" data-w="${w}" aria-label="${w === 's' ? sjP(P.p)+' Sonnenjuwelen' : P.p+' Nektar'} bezahlen" style="${tuP(x,240,b,44)}">${preis(t,0,3,b,37,g,ok ? f : w === 's' ? 'sonne' : 'grau',d)}</button>`;
-  return '<div class="bu">'+tuB('stufe_hoch2',2,136,192,190)+tuB('j'+(i+1),16,2,166,146)+tuW(P.t,98,166,24,'go2')+tuW(P.n+' Karten',98,188,16)+tuW(sicher(P) || 'bis zu '+P.m+' Arten',98,205,13,'kl gr2')+(eg ? tuB('erbgut',44,214,20,24)+tuW('+'+eg+' Erbgut',108,227,14.5) : '')
-    +kauf('n',nekP(P.p),14,96,17,'gelb',-1,NEK.n >= P.p)+kauf('s',sjPr(P.p),113,70,18,'sonne',1.6,NEK.sj >= sjP(P.p))+ding('data-pk="-1"',tuP(0,286,196,38),'',tuW('Zurück',98,19,16))+`<div class="ih">${info+teil(3)+teil(2)+mut+teil(1)+teil(0)}</div></div>`;
+  const kil = kcImPaket(P,kopf);
+  return '<div class="bu pin">'+tuB('stufe_hoch2',2,136,192,190)+tuB('j'+(i+1),16,2,166,146)+tuW(P.t,98,166,24,'go2')+tuW(P.n+' Karten',98,188,16)+tuW(sicher(P) || 'bis zu '+P.m+' Arten',98,205,13,'kl gr2')+(eg ? tuB('erbgut',44,214,20,24)+tuW('+'+eg+' Erbgut',108,227,14.5) : '')
+    +kauf('n',nekP(P.p),14,96,17,'gelb',-1,NEK.n >= P.p)+kauf('s',sjPr(P.p),113,70,18,'sonne',1.6,NEK.sj >= sjP(P.p))+ding('data-pk="-1"',tuP(0,286,196,38),'',tuW('Zurück',98,19,16))+`<div class="ih">${info+kil+teil(3)+teil(2)+mut+teil(1)+teil(0)}</div></div>`;
 }
 function renderShop(){
   dayRoll(); sjCheck(); $('shopN').innerHTML = `<span data-st="sonne">${SONNE}${tsd(NEK.sj)}</span><span>${TROPF}${tsd(NEK.n)}</span>`; zahlPop($('shopN'),NEK.n); document.querySelectorAll('#shopTabs button').forEach(b => { const an = b.dataset.st === (shopTab === 'sonne' ? 'nektar' : shopTab); b.setAttribute('aria-pressed',an); let i = b.querySelector('i'); if (!i) b.appendChild(i = document.createElement('i')); i.className = 'tu t-tab_'+(an ? 'an' : 'aus'); });
