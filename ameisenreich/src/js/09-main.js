@@ -1,6 +1,7 @@
 let last = performance.now(), acc = 0, fpsAcc = 0, fpsN = 0;
 const menuZu = () => G && G.demo && !$('menu').hidden;   // das Menü deckt alles ab: dann nichts dahinter rechnen und malen
 function frame(t){
+  if (W3.stand()){ last = t; requestAnimationFrame(frame); return; }
   const dt = Math.min(.1, (t-last)/1000); last = t;
   try {
     const t0 = performance.now(); if (chipNeu) chipMess();
@@ -29,4 +30,5 @@ requestAnimationFrame(frame);
 $('btnFilm').onclick = () => FILM.start({fertig:() => showMenu()});
 $('btnFehler').onclick = () => dbgCopy(dbgReport(),'Fehlerbericht');
 // Allererster Start: Film, Teamwahl, Flucht, dann das erste Level. Wer schon gespielt hat, sieht ihn nur auf Wunsch. Automatische Prüfungen starten ohne Film
-if (!settings.film && !cards.won && !store.get(SAVE_KEY) && !/[?&#](debug|ohnefilm)/.test(location.href) && (!navigator.webdriver || /[?&#]film/.test(location.href))) FILM.start({erst:1, fertig:() => { beginStory(0); $('menu').hidden = true; }});
+if (W3.selbst()) W3.auf(true);
+else if (!settings.film && !cards.won && !store.get(SAVE_KEY) && !/[?&#](debug|ohnefilm)/.test(location.href) && (!navigator.webdriver || /[?&#]film/.test(location.href))) FILM.start({erst:1, fertig:() => { beginStory(0); $('menu').hidden = true; }});
