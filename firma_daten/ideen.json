@@ -1,10 +1,322 @@
 {
- "erzeugt": "2026-12-26T11:45:59Z",
+ "erzeugt": "2026-12-27T05:26:29Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 47,
- "neu": 4,
+ "anzahl": 54,
+ "neu": 11,
  "ideen": [
+  {
+   "id": "idee-66a31f0c",
+   "bereich": "fakten",
+   "titel": "Hintergründe zu Fitness und Ernährung",
+   "thema": "Ernährungsumstellungen im Fitness-Alltag",
+   "begruendung": "Stützt sich auf den Google-Trend zu Terry Crews und Berichten über seine Ernährungsumstellung in seiner Fitness-Routine.",
+   "quelle": {
+    "name": "terry crews",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Ernährungsumstellungen im Fitness-Alltag",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-27T05:24:56Z",
+   "recherche": [
+    {
+     "text": "Wer seine Ernährung beim Muskelaufbau an den Positionen der Fachgesellschaft ausrichten und die Empfehlungen aus Fitnessforen damit abgleichen möchte, findet hier die verlässlichste Grundlage.",
+     "status": "einzeln",
+     "datum": "2026-12-23",
+     "quellen": [
+      {
+       "quelle": "buchtipp.de",
+       "url": "https://www.buchtipp.de/buchempfehlungen/beste-buecher-sporternaehrung-muskelaufbau/",
+       "datum": "2026-12-23"
+      }
+     ]
+    },
+    {
+     "text": "Stärker, schlanker, fitter – wie Eiweiß Ihre Fitness und Gesundheit revolutioniert von Matthias Riedl (GU, 2025, 175 Seiten) stammt von dem Ernährungsmediziner, den viele aus der NDR-Sendung „Die Ernä",
+     "status": "einzeln",
+     "datum": "2026-12-23",
+     "quellen": [
+      {
+       "quelle": "buchtipp.de",
+       "url": "https://www.buchtipp.de/buchempfehlungen/beste-buecher-sporternaehrung-muskelaufbau/",
+       "datum": "2026-12-23"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-7368a4a1",
+   "bereich": "fakten",
+   "titel": "Das Phänomen der Pufferzonen erklärt",
+   "thema": "Was es mit Pufferzonen und entsprechenden Schutzmechanismen auf sich hat",
+   "begruendung": "Baut auf den Google-Trends in Deutschland zu Pufferzonen sowie der Meldung über Schutz und Risiken auf.",
+   "quelle": {
+    "name": "sogenannte pufferzonen",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Was es mit Pufferzonen und entsprechenden Schutzmechanismen auf sich hat",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-27T05:24:56Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-76ed7843",
+   "bereich": "fakten",
+   "titel": "Hintergründe zum Film-Universum von Doomsday",
+   "thema": "Veränderungen im Superhelden-Filmfranchise und Rollenwechsel",
+   "begruendung": "Stützt sich auf die Google-Trends und Diskussionen rund um 'Avengers: Doomsday' und Kommentare zu Veröffentlichungen.",
+   "quelle": {
+    "name": "jonathan majors comments on doomsday",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Veränderungen im Superhelden-Filmfranchise und Rollenwechsel",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-27T05:24:56Z"
+  },
+  {
+   "id": "idee-e7614c45",
+   "bereich": "story",
+   "titel": "Weihnachtsstress und Familientraditionen",
+   "thema": "Wie Familien mit ungewöhnlichen Traditionen durch die Festtage kommen",
+   "begruendung": "Greift die Stimmung und den Trend um Kate Hudsons familiäre Weihnachtstraditionen auf.",
+   "quelle": {
+    "name": "kate hudson",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Wie Familien mit ungewöhnlichen Traditionen durch die Festtage kommen",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-27T05:24:56Z"
+  },
+  {
+   "id": "idee-11e44a0b",
+   "bereich": "story",
+   "titel": "Wenn der Feiertags-Roadtrip zur Geduldsprobe wird",
+   "thema": "Die typische Stimmung bei langen Fahrten und Sport-Events an Feiertagen",
+   "begruendung": "Basiert auf der Sport-Vorschau und Reise-Stimmung rund um das Event Vikings gegen Commanders.",
+   "quelle": {
+    "name": "vikings – commanders",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Die typische Stimmung bei langen Fahrten und Sport-Events an Feiertagen",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-27T05:24:56Z"
+  },
+  {
+   "id": "idee-d21b1639",
+   "bereich": "reportage",
+   "titel": "Das Chaos des winterlichen Reiseverkehrs",
+   "thema": "Die Herausforderungen, wenn das Wetter Urlaubs- und Reisepläne durchkreuzt",
+   "begruendung": "Stützt sich auf die bestätigten Berichte von BBC World über die Störungen des Feiertagsreiseverkehrs durch Stürme in den US.",
+   "quelle": {
+    "name": "US storm continues to disrupt holiday travel",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die Herausforderungen, wenn das Wetter Urlaubs- und Reisepläne durchkreuzt",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-27T05:24:56Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-3919beb8",
+   "bereich": "erklaer",
+   "titel": "Wie Sport-Statistiken nach Spieltagen entstehen",
+   "thema": "Die Auswertung von Basketball-Spielen und Spielberichten",
+   "begruendung": "Bezieht sich auf die ESPN-Spielberichte und Google-Trends zu den Begegnungen wie Magic gegen Raptors.",
+   "quelle": {
+    "name": "magic – raptors",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Auswertung von Basketball-Spielen und Spielberichten"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-27T05:24:56Z"
+  },
+  {
+   "id": "idee-413ee4ae",
+   "bereich": "erklaer",
+   "titel": "Wie Spielanalysen im Football funktionieren",
+   "thema": "Der Ablauf und die Vorschau auf wichtige Begegnungen in Profiligen",
+   "begruendung": "Stützt sich auf die Berichterstattung und Trend-Suche zum Spiel Commanders gegen Vikings.",
+   "quelle": {
+    "name": "vikings – commanders",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Der Ablauf und die Vorschau auf wichtige Begegnungen in Profiligen"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-27T05:24:56Z"
+  },
+  {
+   "id": "idee-693e23df",
+   "bereich": "reportage",
+   "titel": "Sicherheitslage in der Region Tschad",
+   "thema": "Aktuelle Gefechte und Verluste an der Grenze zu Niger",
+   "begruendung": "Basierend auf den übereinstimmenden bestätigten Meldungen von BBC World und Tagesschau über Gefechte mit Boko Haram.",
+   "quelle": {
+    "name": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Aktuelle Gefechte und Verluste an der Grenze zu Niger",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-27T05:24:56Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-cd500eee",
+   "bereich": "reportage",
+   "titel": "Auswirkungen von Unwettern in Ecuador",
+   "thema": "Überschwemmungen und Erdrutsche fordern Todesopfer",
+   "begruendung": "Stützt sich auf die bestätigten Berichte von der Deutschen Welle über die Opferzahlen durch Naturkatastrophen in Ecuador.",
+   "quelle": {
+    "name": "Ecuador floods and landslides kill at least 17",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Deutsche Welle (en)",
+     "Wikipedia · Reuters",
+     "Wikipedia · AFP"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Überschwemmungen und Erdrutsche fordern Todesopfer",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-27T05:24:56Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-809ad545",
+   "bereich": "reportage",
+   "titel": "Gesundheitskrisen in der Demokratischen Republik Kongo",
+   "thema": "Aktuelle offizielle Zahlen des Gesundheitsministeriums zu Todesfällen",
+   "begruendung": "Basiert auf den offiziellen Berichten und Bestätigungen der WHO/Al Jazeera über die Gesamtzahl der Todesfälle.",
+   "quelle": {
+    "name": "The Democratic Republic of the Congo 's health ministry reports that the death toll has surpassed 7,000 people, confirming 7,021 deaths…",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · Al Jazeera",
+     "Wikipedia · Xinhua"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Aktuelle offizielle Zahlen des Gesundheitsministeriums zu Todesfällen",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-27T05:24:56Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-2466eaa1",
    "bereich": "reportage",
@@ -616,32 +928,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-52c47f0e",
-   "bereich": "reportage",
-   "titel": "Weihnachtswaffenruhe in Ukraine und Russland",
-   "thema": "Inkrafttreten einer zweitägigen Weihnachtswaffenruhe nach schwerem Bombardement.",
-   "begruendung": "Stützt sich auf die bestätigte Nachricht 'Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment'.",
-   "quelle": {
-    "name": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Inkrafttreten einer zweitägigen Weihnachtswaffenruhe nach schwerem Bombardement.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-24T12:34:13Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-93c9469f",
    "bereich": "ranking",
    "titel": "Größte Auslegerbrücken im Überblick",
@@ -902,85 +1188,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-23T12:25:00Z"
-  },
-  {
-   "id": "idee-a751e0da",
-   "bereich": "reportage",
-   "titel": "Goldminen-Unglück im Sudan fordert zahlreiche Menschenleben",
-   "thema": "Berichterstattung über den tragischen Einsturz einer Goldmine im Nahr Atbara District.",
-   "begruendung": "Bestätigt durch Berichte von Quellen wie Wikipedia und dem Middle East Monitor über Tote und Verletzte bei dem Grubenunglück.",
-   "quelle": {
-    "name": "Forty-three people are killed and 47 others are injured in a gold mine collapse in Nahr Atbara District , Kassala State , Sudan .",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · Middle East Monitor",
-     "Wikipedia · SABC News",
-     "Wikipedia · SA News"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Berichterstattung über den tragischen Einsturz einer Goldmine im Nahr Atbara District.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-23T12:25:00Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-ddbba1c1",
-   "bereich": "reportage",
-   "titel": "Politischer Wechsel im philippinischen Kongress",
-   "thema": "Die Bestätigung des neuen Vizepräsidenten nach einem Amtsenthebungsverfahren.",
-   "begruendung": "Bestätigt durch Reuters und Wikipedia über die Bestätigung von Senator Tito Sotto als Vizepräsident.",
-   "quelle": {
-    "name": "The Philippine Congress confirms senator Tito Sotto as vice president , succeeding Sara Duterte who was convicted by impeachment and…",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · Reuters",
-     "Wikipedia · Rappler"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die Bestätigung des neuen Vizepräsidenten nach einem Amtsenthebungsverfahren.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-23T12:25:00Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-a63fb417",
-   "bereich": "reportage",
-   "titel": "Grenzschließungen in Nigeria nach Ausweisungen",
-   "thema": "Nigeria reagiert auf den Zustrom von Personen, die aus Niger ausgewiesen wurden.",
-   "begruendung": "Bestätigt durch Meldungen von BBC World über die Grenzschließungen an den Übergängen.",
-   "quelle": {
-    "name": "Nigeria shuts border crossings after influx of Arabs expelled from Niger",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Wikipedia · AP"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Nigeria reagiert auf den Zustrom von Personen, die aus Niger ausgewiesen wurden.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-23T12:25:00Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-daa30094",
