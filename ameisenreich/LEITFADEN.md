@@ -705,3 +705,4 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 - **Schattenspiel in 3D ✔ (Nutzer 27.12.: „Jaa passt so“):** `vorlagen/killcam/drei_schatten.mp4`, damit sieben von zwölf bestätigt.
 - **In die Tiefe in 3D ✔ (Nutzer 27.12.: „Auch gut“):** acht von zwölf bestätigt. „Bis auf die Knochen“ gezeigt ○.
 - **Blutkreisel, zweite Fassung: nochmal ändern ✔ Auftrag (Nutzer 27.12.: „Die Ameise muss demoliert sein am Ende und das Tanzen muss provokanter sein“):** Die Verliererin ist nach dem Aufprall sichtbar zerstört, die Siegerin tanzt auf ihr einen spöttischen Siegestanz im Takt. „Gehäutet“ gezeigt ○.
+- **Bis auf die Knochen ✔ (Nutzer: „ist super“),** neun von zwölf bestätigt. **Gehäutet: ✔ Auftrag** „nochmal präziser“ (Griffe, Schnitt, Beine nicht durch den Leib) und „am Ende, nachdem die Ameise den Umhang angezogen hat, deutlich arroganter“.
