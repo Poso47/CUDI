@@ -470,8 +470,9 @@ Alle 146 längeren Nachrichten im Original gelesen und mit dieser Liste verglich
 ## Check-up Ameisen (Nutzer 27.12.: „nur scannen und auflisten, nachdem wir mit den Videos fertig sind machen wir uns daran“). NICHT vor den Videos beginnen
 Schnellscan aus Code und Bildern des letzten Rundgangs (Fassung 45, 844 × 390), nichts davon nachgespielt.
 **Fehlt im Spiel**
-- [ ] Königinnenwahl im Kokon samt neuem Film (gebaut, nicht veröffentlicht)
-- [ ] Killcams: 4 von 12 in 3D im Spiel, 7 bestätigte einbauen, dazu Thron; Auswahl und Ziehen; sechs lustige
+- [ ] Königinnenwahl im Kokon samt neuem Film (gebaut, geht mit Fassung 46 ins Testspiel)
+- [x] Alle zwölf Killcams in 3D im Spiel (27.12.), im Testmenü einzeln abspielbar; Computergegner nutzen alle
+- [ ] Killcams: Auswahlseite und Ziehen (Frage offen); sechs lustige (Skizzen auf sein Wort); kleine Bewegungsreste laut LEITFADEN
 - [ ] Belohnung für eingeladene Freunde; Bezahlen, eigener Server; Werbevideos; Rüstungen und Nest-Designs (später)
 - [ ] Einstellung „weniger Blut“ (Frage offen); Finger halten ruft Hilfe (Vorschlag, nie gebaut)
 **Fähigkeiten**

@@ -284,8 +284,8 @@ const VS={teil1:[0.00,6.58,13.38,19.88,26.29,37.29,45.29,52.79,59.21,65.21,77.50
 // Sprungstellen des Testmenüs im 3D-Film, Reihenfolge wie TFILM
 const VSPR={teil1:[...VS.teil1,86.19],teil2:[0,2.8,5.9,10.6,21.3,25.2,32.8,35.4,44.28,49.67,57.58,62.25],teil3:[0,10,13.2,15.6,19.2,22.8]};
 // Was gesprochen wird, steht in Sprechblasen (07ia, 07ib). Hier nur die Erzählstimme, nie gleichzeitig mit einer Blase
-const VTEXT={teil1:vt('teil1',[[0,'Der Winter hörte nicht auf.',.3,2.6],[0,'Warm blieb es nur beim Bernsteinherzen.',4.1,6.4],[1,'Allein hielt es keiner am Leben.',.2,2.2],
- [3,'Bis zu dieser einen Nacht.',.3,1.75],[3,'Im Herzen regte sich etwas.',2.1,4.4],[4,'Alle wollten helfen.',9.15,10.9],[7,'Ein Splitter wärmt vier. Es froren Tausende.',.4,3.3],[8,'Aus Verbündeten wurden Feinde.',0,1.7]]),
+const VTEXT={teil1:vt('teil1',[[0,'Der Winter hörte nicht auf.',.15,1.95],[0,'Warm blieb es nur beim Bernsteinherzen.',4.7,6.5],[1,'Allein hielt es keiner am Leben.',.08,1.82],
+ [3,'Bis zu dieser einen Nacht.',.3,1.75],[3,'Im Herzen regte sich etwas.',2.1,4.4],[4,'Alle wollten helfen.',9.15,10.9],[7,'Ein Splitter wärmt vier. Es froren Tausende.',.4,3.3],[8,'Aus Verbündeten wurden Feinde.',-.31,1.05]]),
  teil2:vt('teil2',[[1,'Allein. Tief unter der Erde.',8.3,10.9],[2,'Mit letzter Kraft gebärt sie ein Kind.',8.6,12.4],[2,'Das Einzige, was die Kleine nährt,',19.9,22.9],[2,'ist ihre eigene Mutter.',23.1,26.7]]),
  teil3:vt('teil3',[[0,'Von Karmina bleibt nur der Panzer.',18.6,21.6],[0,'Kein Volk. Keine Krone.',22.6,24.5]])};
 // Geräusche zum 3D-Film: [Teilstück, Sekunde, Art, Stärke], Zeiten aus den gemessenen Treffern in tools/natur3d

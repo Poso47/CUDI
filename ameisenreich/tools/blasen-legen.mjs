@@ -9,9 +9,9 @@ const pw = createRequire(import.meta.url)('playwright'), D = process.argv[2], WZ
 const SZ = {teil1:[['neu_1',0],['neu_2',6.5833],['neu_3',13.375],['neu_4',19.875],['neu_5',26.2917],['neu_6',37.2917],['anfang_anklage',45.2917],['neu_7',52.7917],['anfang_marsch',59.2083],['anfang_schlacht',65.2083],['kreis',77.5]],teil2:[['rettung',0],['flucht',19.21],['hoehle',30.21]],teil3:[['hoehle',-914/24]]};
 // [von, bis, Figur im Bild (Name aus kopfspur oder Anfang davon), Art der Blase, Text mit | als Zeilenumbruch, 'r' = Blase muss rechts vom Mund stehen]. Art: K Karmina, L Lavinia, N Nyxara, a Ameise, b Biene, s Spinne
 const DIALOG = {teil1:[
- [0.70,2.20,'ameise0','a','Komm mir|nicht zu nah.'],
- [2.30,3.70,'spinne0','s','Ich bin satt.|Noch.'],
- [7.7,9.1,'biene0','b','Iss. Sonst|frieren wir alle.'],
+ [2,3.4,'ameise0','a','Komm mir|nicht zu nah.'],
+ [3.45,4.65,'spinne0','s','Ich bin satt.|Noch.'],
+ [8.4,10.1,'biene0','b','Iss. Sonst|frieren wir alle.'],
  [10.88,12.58,'spinne','s','Das hält.|Ein Leben lang.'],
  [13.78,15.28,'Karmina','K','Ich traue|euch nicht.'],
  [15.88,16.98,'Lavinia','L','Wir Euch auch nicht.'],
@@ -19,7 +19,7 @@ const DIALOG = {teil1:[
  [18.75,19.8,'Nyxara','N','Nie.'],
  [28.95,30.4,'ameise0','a','Grabt! Holt es|da raus!'],
  [31.24,32.69,'biene','b','Fächelt!|Pustet es aus!'],
- [33.89,35.29,'spinne','s','Zieht!|Fester!'],
+ [33.89,35.29,'spinne','s','Zieht.|Fester.'],
  [43.79,45.19,'Karmina','K','Was habt ihr|getan?'],
  [45.37,47.12,'Karmina','K','Die Bienen|waren es!'],
  [47.82,49.37,'Lavinia','L','Wir? Fragt doch|die Spinnen!'],

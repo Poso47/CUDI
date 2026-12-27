@@ -29,7 +29,7 @@ await Promise.all([[844,390],[568,320],[1280,800]].map(async ([w,h]) => {
   const w3 = w === 844 ? 1 : w === 568 ? 2 : 0, KQ = ['fertile','digger','gather'][w3], K3 = await p.$$('#filmWahl button'); await K3[(w3+1)%3].tap(); await p.waitForTimeout(300); await K3[w3].tap(); await p.waitForTimeout(700); await bild('kokon_wahl');
   ok(await p.evaluate(i => FILM.an().kw === i && KWAHL.V.every(v => RQ[v.q] && RQ[v.q].f === v.f && RQ[v.q].kann === v.d && QUEENS[v.q].n === v.n && QUEENS[v.q].r === 0),w3), n+'Umentscheiden geht, Namen und Kräfte stimmen mit dem Spiel überein');
   ok(await p.evaluate(() => { const q = $('filmNimm').getBoundingClientRect(); return q.width > 0 && q.left >= 0 && q.right <= innerWidth+1 && q.bottom <= innerHeight+1 && q.height >= 40; }), n+'Knopf der Königinnenwahl im Bild');
-  await p.tap('#filmNimm'); await p.waitForTimeout(1500);
+  await p.tap('#filmNimm'); await p.waitForTimeout(900); await p.evaluate(() => { if (FILM.an() && FILM.an().z === 'teil3' && FILM.video()) FILM.zeit(FILM.video().duration-.6); }); await p.waitForFunction(() => !FILM.an() && G && G.opts.mode === 'story',null,{timeout:15000}).catch(() => {}); await p.waitForTimeout(600);
   ok(await p.evaluate(k => cards.queen === k && qFree(k) && G && G.opts.queen === k,KQ), n+'die gewählte Königin regiert ab Level 1');
   ok(await p.evaluate(() => !FILM.an() && $('film').hidden && G && G.opts.mode === 'story' && G.opts.level === 0 && $('menu').hidden), n+'danach startet Level 1'); await bild('level1'); ok(await p.evaluate(() => !FILM.musik()), n+'Musik ist im Level aus');
   await p.goto('about:blank'); await p.goto(basis+'?film'); await p.waitForTimeout(1200);
