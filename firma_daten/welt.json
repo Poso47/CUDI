@@ -1,29 +1,27 @@
 {
- "erzeugt": "2026-12-26T18:28:02Z",
- "anzahl": 4,
+ "erzeugt": "2026-12-27T00:44:29Z",
+ "anzahl": 3,
  "nur_ausland": 0,
- "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
- ],
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "El lado más desconocido de Jürgen Klopp: las búsquedas en internet por sus dientes y las miles de selfies que se hizo",
-   "kurz": "El entrenador de Alemania dio detalles de su vida en el podcast futbolero de uno de sus mejores amigos",
-   "link": "https://www.lanacion.com.ar/deportes/futbol/el-lado-mas-desconocido-de-jurgen-klopp-las-busquedas-en-internet-por-sus-dientes-y-las-miles-de-nid26122026/",
-   "sprache": "es",
-   "zeit": "2026-12-26T14:40:08Z",
+   "titel": "Criança é deportada com a mãe da Alemanha após drama em aeroporto",
+   "kurz": "",
+   "link": "https://www.terra.com.br/noticias/crianca-e-deportada-com-a-mae-da-alemanha-apos-drama-em-aeroporto,1a826c9c302e0f91d2e0ae82d514a1e35ow520ir.html",
+   "sprache": "pt",
+   "zeit": "2026-12-26T23:00:00Z",
    "ausland_quellen": 1,
    "laender": [
-    "Argentinien"
+    "Brazil"
    ],
    "laender_einig": [
-    "Argentinien"
+    "Brazil"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "La Nación (Argentinien): El lado más desconocido de Jürgen Klopp: las búsquedas en internet por sus dientes y las miles de selfies que se hizo"
+    "terra.com.br (Brazil): Criança é deportada com a mãe da Alemanha após drama em aeroporto"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -33,13 +31,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "La Nación",
-     "land": "Argentinien",
-     "art": "privat",
+     "quelle": "terra.com.br",
+     "land": "Brazil",
+     "art": "unbekannt",
      "beteiligt": false,
-     "titel": "El lado más desconocido de Jürgen Klopp: las búsquedas en internet por sus dientes y las miles de selfies que se hizo",
-     "link": "https://www.lanacion.com.ar/deportes/futbol/el-lado-mas-desconocido-de-jurgen-klopp-las-busquedas-en-internet-por-sus-dientes-y-las-miles-de-nid26122026/",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Criança é deportada com a mãe da Alemanha após drama em aeroporto",
+     "link": "https://www.terra.com.br/noticias/crianca-e-deportada-com-a-mae-da-alemanha-apos-drama-em-aeroporto,1a826c9c302e0f91d2e0ae82d514a1e35ow520ir.html",
+     "eigentuemer": "gehört Telefônica Vivo und Telefónica",
      "zaehlt_nicht": ""
     }
    ]
@@ -84,43 +82,6 @@
    ]
   },
   {
-   "titel": "Kindergeld, Altersvorsorge, Mindestlohn, digitale Brieftasche: Das ändert sich 2027 in Deutschland",
-   "kurz": "Das neue Jahr bringt viele neue Gesetze und Regelungen mit sich. Worauf müssen sich die Bürger einstellen?",
-   "link": "https://www.nzz.ch/international/kindergeld-altersvorsorge-mindestlohn-digitale-brieftasche-das-aendert-sich-2027-in-deutschland-ld.10093310",
-   "sprache": "de",
-   "zeit": "2026-12-26T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Kindergeld, Altersvorsorge, Mindestlohn, digitale Brieftasche: Das ändert sich 2027 in Deutschland"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Kindergeld, Altersvorsorge, Mindestlohn, digitale Brieftasche: Das ändert sich 2027 in Deutschland",
-     "link": "https://www.nzz.ch/international/kindergeld-altersvorsorge-mindestlohn-digitale-brieftasche-das-aendert-sich-2027-in-deutschland-ld.10093310",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Stocker: Österreich könnte sich zu einer \"besseren Zweiten Republik\" entwickeln",
    "kurz": "Stocker will \"zeigen, dass es eine Alternative zur Kickl-FPÖ gibt\". Der Bundeskanzler glaubt an eine Einigung bei der Messenger-Überwachung. Das…",
    "link": "https://www.derstandard.at/story/3000000355908/stocker-zweite-republik-verbessern-statt-zerst246ren?ref=rss",
@@ -158,48 +119,7 @@
    ]
   }
  ],
- "verbindungen": [
-  {
-   "name": "Jürgen Klopp",
-   "wikidata": "https://www.wikidata.org/wiki/Q83106",
-   "beschreibung": "German association football manager",
-   "verbindungen": [
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "1. FSV Mainz 05",
-     "link": "https://www.wikidata.org/wiki/Q105254",
-     "beendet": "2008"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Borussia Dortmund",
-     "link": "https://www.wikidata.org/wiki/Q41420",
-     "beendet": "2015"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "FC Liverpool",
-     "link": "https://www.wikidata.org/wiki/Q1130849",
-     "beendet": "2024"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Red Bull GmbH",
-     "link": "https://www.wikidata.org/wiki/Q698639",
-     "beendet": "2026"
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Deutscher Fußball-Bund",
-     "link": "https://www.wikidata.org/wiki/Q154191",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "El lado más desconocido de Jürgen Klopp: las búsquedas en internet por sus dientes y las miles de selfies que se hizo"
-   ]
-  }
- ],
+ "verbindungen": [],
  "wikidata_cache": {
   "Jewish Airmen": {
    "keine_treffer": true
