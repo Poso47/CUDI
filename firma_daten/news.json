@@ -1,12 +1,116 @@
 {
- "erzeugt": "2026-12-26T21:39:39Z",
+ "erzeugt": "2026-12-27T00:51:09Z",
  "anzahl": 60,
- "bestaetigt": 12,
- "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
- ],
+ "bestaetigt": 25,
+ "hinweise": [],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
+  {
+   "titel": "Erstmals seit Monaten wieder israelischer Luftangriff nahe Beirut",
+   "kurz": "Der Luftangriff fand nur wenige Kilometer südlich der libanesischen Hauptstadt Beirut statt. Laut israelischer Armee galt er dem Stabschef der Hisbollah. Noch…",
+   "link": "https://www.tagesschau.de/ausland/asien/israel-hisbollah-libanon-110.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T00:53:19+01:00",
+   "status": "bestätigt",
+   "n_quellen": 5,
+   "unabhaengig_n": 5,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "badische-zeitung.de",
+    "rundschau-online.de",
+    "fnp.de"
+   ],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Erstmals seit Monaten wieder israelischer Luftangriff nahe Beirut",
+     "link": "https://www.tagesschau.de/ausland/asien/israel-hisbollah-libanon-110.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "welt.de",
+     "titel": "Erstmals seit Monaten greift Israel wieder nahe Beirut an",
+     "link": "https://www.welt.de/newsticker/dpa_nt/afxline/topthemen/article6b301f06a11b8fcd31849ef4/erstmals-seit-monaten-greift-israel-wieder-nahe-beirut-an.html",
+     "eigentuemer": "gehört Axel Springer SE",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "badische-zeitung.de",
+     "titel": "Erstmals seit Monaten greift Israel wieder nahe Beirut an",
+     "link": "https://www.badische-zeitung.de/erstmals-seit-monaten-greift-israel-wieder-nahe-beirut-an",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "rundschau-online.de",
+     "titel": "Erstmals seit Monaten greift Israel wieder nahe Beirut an",
+     "link": "https://www.rundschau-online.de:443/politik/israel-hochrangiges-hisbollah-mitglied-im-libanon-getoetet-1448697",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "fnp.de",
+     "titel": "Erstmals seit Monaten greift Israel wieder nahe Beirut an",
+     "link": "https://www.fnp.de/politik/erstmals-seit-monaten-greift-israel-wieder-nahe-beirut-an-zr-94654774.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 4,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Israel targets Hezbollah chief of staff Bilal Abu Issa in airstrike near Beirut",
+   "kurz": "",
+   "link": "https://nypost.com/2026/12/26/world-news/israel-targets-hezbollah-chief-of-staff-bilal-abu-issa-in-airstrike-near-beirut/",
+   "quelle": "nypost.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "bestätigt",
+   "n_quellen": 4,
+   "unabhaengig_n": 4,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "nypost.com",
+     "titel": "Israel targets Hezbollah chief of staff Bilal Abu Issa in airstrike near Beirut",
+     "link": "https://nypost.com/2026/12/26/world-news/israel-targets-hezbollah-chief-of-staff-bilal-abu-issa-in-airstrike-near-beirut/",
+     "eigentuemer": "gehört News Corp",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "nbcnews.com",
+     "titel": "Israel says it targets Hezbollah official in the first strike near the Lebanese capital in months",
+     "link": "https://www.nbcnews.com/world/middle-east/idf-targets-hezbollah-official-rcna616520",
+     "eigentuemer": "gehört NBCUniversal und NBCUniversal Television Group",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "An Israeli Air Force airstrike just south of Beirut , Lebanon , kills Hezbollah 's chief of staff. (Reuters)",
+     "link": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "Five people are killed after airstrikes against two vehicles targeting Kata'ib Hezbollah militants in Jurf al-Sakhar , Iraq .",
+     "link": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
    "kurz": "The incident comes a day after at least 19 people died in similar incidents in southern Nigeria.",
@@ -55,9 +159,9 @@
    ]
   },
   {
-   "titel": "Two women killed in Riyadh as Yemen fighting escalates",
+   "titel": "2 women killed in Riyadh as Yemen fighting escalates",
    "kurz": "In Saudi Arabia, two women were killed by falling shrapnel from an intercepted Houthi missile in Riyadh. Fighting between Houthis and government forces in…",
-   "link": "https://www.dw.com/en/two-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
+   "link": "https://www.dw.com/en/2-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
    "zeit": "2026-12-26T17:20:00Z",
@@ -71,8 +175,8 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Two women killed in Riyadh as Yemen fighting escalates",
-     "link": "https://www.dw.com/en/two-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "2 women killed in Riyadh as Yemen fighting escalates",
+     "link": "https://www.dw.com/en/2-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -95,10 +199,93 @@
     },
     {
      "quelle": "Wikipedia · Al Jazeera",
-     "titel": "Saudi Arabia intercepts four drones launched by the Houthis towards the Riyadh Governorate .",
-     "link": "https://aje.news/uocksi?update=5272238",
+     "titel": "Houthi-led government spokesman Yahya Saree says that Saudi warplanes have launched 156 airstrikes and missile attacks in the past 24…",
+     "link": "https://aje.news/uocksi?update=5272045",
      "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 3,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Erneut Proteste gegen Regierung in Israel",
+   "kurz": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf den Straßen, wieder gibt es Ausschreitungen und Auseinandersetzungen mit der Polizei…",
+   "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:22:40+01:00",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "badische-zeitung.de",
+    "rundschau-online.de"
+   ],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Israel: Erneut Proteste gegen Eisenkots Regierung erwartet",
+     "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-regierung-108.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "badische-zeitung.de",
+     "titel": "Ausschreitungen bei Protesten gegen Regierung in Israel",
+     "link": "https://www.badische-zeitung.de/ausschreitungen-bei-protesten-gegen-regierung-in-israel",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "rundschau-online.de",
+     "titel": "Ausschreitungen bei Protesten gegen Regierung in Israel",
+     "link": "https://www.rundschau-online.de:443/politik/polizei-stockt-einsatzkraefte-vor-protest-in-tel-aviv-auf-1448690",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+   "kurz": "Police say Mpisane, a fitness influencer and reality TV star, had been stabbed.",
+   "link": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:00:00Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "Punch (Nigeria)"
+   ],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+     "link": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "punchng.com",
+     "titel": "Sbahle Mpisane stabbed to death in Johannesburg",
+     "link": "https://punchng.com/south-african-fitness-influencer-sbahle-mpisane-stabbed-to-death-in-johannesburg/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "Nine illegal miners are found shot and killed in Johannesburg , South Africa , with reports of a shootout with police.",
+     "link": "https://apnews.com/article/south-africa-shooting-illegal-mining-police-5dd6d081df64953a8c7dd7f1cd19139e",
+     "eigentuemer": "gehört The Associated Press",
+     "gruppe": 2,
      "zaehlt_nicht": ""
     }
    ]
@@ -216,6 +403,342 @@
      "link": "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount",
      "eigentuemer": "gehört Agence France-Presse",
      "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Harry Potter fans and critics give their verdicts on new TV show",
+   "kurz": "After years of waiting, the first two episodes of the new Harry Potter TV show are finally here.",
+   "link": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "aol.com"
+   ],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Harry Potter fans and critics give their verdicts on new TV show",
+     "link": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "aol.com",
+     "titel": "J . K . Rowling reaction to HBO Harry Potter draws pushback from film fans",
+     "link": "https://www.aol.com/articles/j-k-rowlings-reaction-hbos-213200000.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Israel latest anti - government protest turns violent as new leader warns against incitement",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/israeli-leader-warns-against-immediate-193607000.html",
+   "quelle": "aol.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "aol.com"
+   ],
+   "quellen": [
+    {
+     "quelle": "aol.com",
+     "titel": "Israel latest anti - government protest turns violent as new leader warns against incitement",
+     "link": "https://www.aol.com/articles/israeli-leader-warns-against-immediate-193607000.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "nbcnews.com",
+     "titel": "Israel latest anti - government protest turns violent as new leader warns against incitement",
+     "link": "https://www.nbcnews.com/world/israel/israel-anti-government-protests-rcna616510",
+     "eigentuemer": "gehört NBCUniversal und NBCUniversal Television Group",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Polizei - News Hamm - Heessen , 26 . 12 . 26 : Wohnungen und Friseursalon in Heessen Ziel von Einbrechern",
+   "kurz": "",
+   "link": "https://www.news.de/lokales/860297656/blaulicht-news-polizei-einsatz-hamm-heessen-26-12-26-diebstahl-heute/1/",
+   "quelle": "news.de",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "news.de",
+    "wa.de"
+   ],
+   "quellen": [
+    {
+     "quelle": "news.de",
+     "titel": "Polizei - News Hamm - Mitte , 26 . 12 . 26 : Einbrecher wirft Scheibe am Sanitätshaus ein und flüchtet",
+     "link": "https://www.news.de/lokales/860297671/blaulicht-news-polizei-einsatz-hamm-mitte-26-12-26-diebstahl-heute/1/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "wa.de",
+     "titel": "Einbrecher schlägt Scheibe ein und flüchtet auf Fahrrad",
+     "link": "https://www.wa.de/hamm/einbrecher-schlaegt-scheibe-ein-und-fluechtet-auf-fahrrad-94654827.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Russlands Elite wagt bei Putin - Treffen den Aufstand",
+   "kurz": "",
+   "link": "https://www.wa.de/wirtschaft/kreml-treffen-oligarchen-rechnen-mit-zwei-weiteren-kriegsjahren-zr-94654778.html",
+   "quelle": "wa.de",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "wa.de",
+    "fnp.de"
+   ],
+   "quellen": [
+    {
+     "quelle": "wa.de",
+     "titel": "Russlands Elite wagt bei Putin - Treffen den Aufstand",
+     "link": "https://www.wa.de/wirtschaft/kreml-treffen-oligarchen-rechnen-mit-zwei-weiteren-kriegsjahren-zr-94654778.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "fnp.de",
+     "titel": "Russlands Elite wagt bei Putin - Treffen den Aufstand",
+     "link": "https://www.fnp.de/wirtschaft/kreml-treffen-oligarchen-rechnen-mit-zwei-weiteren-kriegsjahren-zr-94654778.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Der Zahnarzt , der als erster Mensch ein permanentes Kunstherz bekam",
+   "kurz": "",
+   "link": "https://www.wa.de/leben/wissen/der-zahnarzt-der-als-erster-mensch-ein-permanentes-kunstherz-bekam-zr-94654798.html",
+   "quelle": "wa.de",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "wa.de",
+    "fnp.de"
+   ],
+   "quellen": [
+    {
+     "quelle": "wa.de",
+     "titel": "Der Zahnarzt , der als erster Mensch ein permanentes Kunstherz bekam",
+     "link": "https://www.wa.de/leben/wissen/der-zahnarzt-der-als-erster-mensch-ein-permanentes-kunstherz-bekam-zr-94654798.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "fnp.de",
+     "titel": "Der Zahnarzt , der als erster Mensch ein permanentes Kunstherz bekam",
+     "link": "https://www.fnp.de/welt/der-zahnarzt-der-als-erster-mensch-ein-permanentes-kunstherz-bekam-zr-94654798.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Trumps Kuba - Strategie : Das fatale Déjà - vu der US - Geschichte",
+   "kurz": "",
+   "link": "https://www.wa.de/politik/trumps-kuba-strategie-das-fatale-deja-vu-der-us-geschichte-zr-94654799.html",
+   "quelle": "wa.de",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "wa.de",
+    "fnp.de"
+   ],
+   "quellen": [
+    {
+     "quelle": "wa.de",
+     "titel": "Trumps Kuba - Strategie : Das fatale Déjà - vu der US - Geschichte",
+     "link": "https://www.wa.de/politik/trumps-kuba-strategie-das-fatale-deja-vu-der-us-geschichte-zr-94654799.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "fnp.de",
+     "titel": "Trumps Kuba - Strategie : Das fatale Déjà - vu der US - Geschichte",
+     "link": "https://www.fnp.de/politik/trumps-kuba-strategie-das-fatale-deja-vu-der-us-geschichte-zr-94654799.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Putins Wirtschaft unter Druck : Russlands Stahlgigant in Not",
+   "kurz": "",
+   "link": "https://www.wa.de/wirtschaft/putin-russland-wirtschaft-industriekrise-stahlkonzern-tmk-schulden-zr-94654786.html",
+   "quelle": "wa.de",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "wa.de",
+    "fnp.de"
+   ],
+   "quellen": [
+    {
+     "quelle": "wa.de",
+     "titel": "Putins Wirtschaft unter Druck : Russlands Stahlgigant in Not",
+     "link": "https://www.wa.de/wirtschaft/putin-russland-wirtschaft-industriekrise-stahlkonzern-tmk-schulden-zr-94654786.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "fnp.de",
+     "titel": "Putins Wirtschaft unter Druck : Russlands Stahlgigant in Not",
+     "link": "https://www.fnp.de/wirtschaft/putin-russland-wirtschaft-industriekrise-stahlkonzern-tmk-schulden-zr-94654786.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "OSZE : Vorsitz bis 2030 für vier Staaten geregelt",
+   "kurz": "",
+   "link": "https://www.bernerzeitung.ch/osze-vorsitz-bis-2030-fuer-vier-staaten-geregelt-280806515640",
+   "quelle": "bernerzeitung.ch",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "bernerzeitung.ch",
+    "derbund.ch"
+   ],
+   "quellen": [
+    {
+     "quelle": "bernerzeitung.ch",
+     "titel": "OSZE : Vorsitz bis 2030 für vier Staaten geregelt",
+     "link": "https://www.bernerzeitung.ch/osze-vorsitz-bis-2030-fuer-vier-staaten-geregelt-280806515640",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "derbund.ch",
+     "titel": "OSZE : Vorsitz bis 2030 für vier Staaten geregelt",
+     "link": "https://www.derbund.ch/osze-vorsitz-bis-2030-fuer-vier-staaten-geregelt-280806515640",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Erneut gegenseitige Angriffe zwischen Russland und der Ukraine nach Waffenruhe",
+   "kurz": "Erneut gegenseitige Angriffe zwischen Russland und der Ukraine nach Waffenruhe",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:00:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "tt.com"
+   ],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Nach Ende der Waffenruhe: Russland greift erneut Kiew mit Raketen an",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "tt.com",
+     "titel": "Russen und Ukrainer berichten über gegenseitige Angriffe | Tiroler Tageszeitung – Aktuelle Nachrichten auf tt . com",
+     "link": "https://www.tt.com/artikel/30949895/russen-und-ukrainer-berichten-ueber-gegenseitige-angriffe",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Two people killed , four police officers injured in mob attack",
+   "kurz": "",
+   "link": "https://www.standardmedia.co.ke/crime-and-justice/article/2001564940/two-people-killed-four-police-officers-injured-in-mob-attack",
+   "quelle": "standardmedia.co.ke",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:00:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "standardmedia.co.ke"
+   ],
+   "quellen": [
+    {
+     "quelle": "standardmedia.co.ke",
+     "titel": "Two people killed , four police officers injured in mob attack",
+     "link": "https://www.standardmedia.co.ke/crime-and-justice/article/2001564940/two-people-killed-four-police-officers-injured-in-mob-attack",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "Three people are killed and seven others are injured in a car bombing in Mezzeh , Damascus , Syria .",
+     "link": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
@@ -345,37 +868,6 @@
    ]
   },
   {
-   "titel": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
-   "kurz": "Police say Mpisane, a fitness influencer and reality TV star, had been stabbed.",
-   "link": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-25T19:26:38Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
-     "link": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "Nine illegal miners are found shot and killed in Johannesburg , South Africa , with reports of a shootout with police.",
-     "link": "https://apnews.com/article/south-africa-shooting-illegal-mining-police-5dd6d081df64953a8c7dd7f1cd19139e",
-     "eigentuemer": "gehört The Associated Press",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District , Azad…",
    "kurz": "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District , Azad Kashmir , Pakistan .",
    "link": "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html",
@@ -440,288 +932,12 @@
    ]
   },
   {
-   "titel": "Erneut Proteste gegen Regierung in Israel",
-   "kurz": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf den Straßen, wieder gibt es Ausschreitungen und Auseinandersetzungen mit der Polizei…",
-   "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T22:00:34+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Israel: Erneut Proteste gegen Eisenkots Regierung erwartet",
-     "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-regierung-108.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau 20:00 Uhr",
-   "kurz": "Extremwetterereignisse in Südamerika durch Phänomen El Niño, Bilanz des Wetterdienstes zum Jahresende, Rückführung einer Syrerin und ihrer vierjährigen Tochter…",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707106.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:56:04+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau 20:00 Uhr",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707106.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1707124.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:52:13+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1707124.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Etwa 40 Tote bei Ansturm auf Lebensmittelspenden in Nigeria",
-   "kurz": "In Nigeria leiden viele Menschen Hunger. Die Verzweiflung ist groß: Zu Weihnachten endet das Gedränge bei Lebensmittelausgaben immer wieder tödlich. In diesem…",
-   "link": "https://www.tagesschau.de/ausland/afrika/nigeria-spendenausgabe-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:45:20+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Etwa 40 Tote bei Ansturm auf Lebensmittelspenden in Nigeria",
-     "link": "https://www.tagesschau.de/ausland/afrika/nigeria-spendenausgabe-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Versorgungslage angespannt: DRK bietet zusätzliche Blutspende-Termine",
-   "kurz": "Versorgungslage angespannt: DRK bietet zusätzliche Blutspende-Termine",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707116.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:44:50+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Versorgungslage angespannt: DRK bietet zusätzliche Blutspende-Termine",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707116.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Größter Ebola-Ausbruch in der Demokratischen Republik Kongo",
-   "kurz": "Größter Ebola-Ausbruch in der Demokratischen Republik Kongo",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707112.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:43:55+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Größter Ebola-Ausbruch in der Demokratischen Republik Kongo",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707112.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Finnland meldet erneut Verletzung seines Luftraums durch Russland",
-   "kurz": "Finnland meldet erneut Verletzung seines Luftraums durch Russland",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707108.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:42:43+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Finnland meldet Luftraumverletzung durch Russland",
-     "link": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Erneut gegenseitige Angriffe zwischen Russland und der Ukraine nach Waffenruhe",
-   "kurz": "Erneut gegenseitige Angriffe zwischen Russland und der Ukraine nach Waffenruhe",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707104.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:40:55+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nach Ende der Waffenruhe: Russland greift erneut Kiew mit Raketen an",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bundespolizei schickt Frau mit Kind zurück nach Syrien",
-   "kurz": "Bundespolizei schickt Frau mit Kind zurück nach Syrien",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:39:56+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Bundespolizei schickt Frau mit Kind zurück nach Syrien",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bilanz des Deutschen Wetterdienstes: zweitwärmster Sommer seit Aufzeichnungsbeginn",
-   "kurz": "Bilanz des Deutschen Wetterdienstes: zweitwärmster Sommer seit Aufzeichnungsbeginn",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:38:47+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Bilanz des Deutschen Wetterdienstes: zweitwärmster Sommer seit Aufzeichnungsbeginn",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mehrere südamerikanische Länder leiden an den Folgen von El Niño",
-   "kurz": "Mehrere südamerikanische Länder leiden an den Folgen von El Niño",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707098.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:37:45+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Mehrere südamerikanische Länder leiden an den Folgen von El Niño",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707098.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau mit Gebärdensprache",
-   "kurz": "tagesschau mit Gebärdensprache",
-   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12450.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:34:35+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau mit Gebärdensprache",
-     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12450.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Watch: Landslide captured on CCTV in Indonesia",
-   "kurz": "The landslide in the Mandeh area caused power outages and damage to roads and vehicles.",
-   "link": "https://www.bbc.co.uk/news/videos/c32lldq57wppo?at_medium=RSS&at_campaign=rss",
+   "titel": "Scores reported injured as Pro-Netanyahu protesters clash with Israeli police",
+   "kurz": "Riot police use stun grenades as hundreds of demonstrators break through barricades onto Tel Aviv's main highway.",
+   "link": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T20:33:37Z",
+   "zeit": "2026-12-27T00:40:13Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -730,8 +946,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Watch: Landslide captured on CCTV in Indonesia",
-     "link": "https://www.bbc.co.uk/news/videos/c32lldq57wppo?at_medium=RSS&at_campaign=rss",
+     "titel": "Scores reported injured as Pro-Netanyahu protesters clash with Israeli police",
+     "link": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -739,104 +955,12 @@
    ]
   },
   {
-   "titel": "Syrian mother and toddler daughter deported from Germany",
-   "kurz": "A woman and her four-year-old daughter had been detained at Munich Airport since November. The case has attracted national attention and even an intervention…",
-   "link": "https://www.dw.com/en/syrian-mother-and-toddler-daughter-deported-from-germany/a-80298655?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Syrian mother and toddler daughter deported from Germany",
-     "link": "https://www.dw.com/en/syrian-mother-and-toddler-daughter-deported-from-germany/a-80298655?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Selenskyj warnt vor neuen russischen Angriffen",
-   "kurz": "Kurz nach Ablauf der Waffenruhe hatte Russland die Ukraine erneut attackiert. Der ukrainische Präsident Selenskyj warnt nun vor weiteren massiven Angriffen in…",
-   "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T20:15:12+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Selenskyj warnt vor neuen russischen Angriffen",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Am Sonntag tagsüber im Südosten zunächst Regen, ansonsten viele Wolken, etwas Sonne, ein paar Schauer, im norddeutschen Tiefland ist es meist trocken.",
-   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T19:15:46+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Syrerin mit Kind nach längerem Transit in München zurückgeführt",
-   "kurz": "Syrerin mit Kind nach längerem Transit in München zurückgeführt",
-   "link": "https://www.tagesschau.de/video/video-1707066.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T19:04:43+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Syrerin mit Kind nach längerem Transit in München zurückgeführt",
-     "link": "https://www.tagesschau.de/video/video-1707066.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
-   "kurz": "The official claims Turkey told Khalil al-Hayya they had tracked secret messages indicating an Israeli plot to kill Hamas leaders there.",
-   "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+   "titel": "Hezbollah's top military commander targeted in air strike, Israel says",
+   "kurz": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+   "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T19:03:59Z",
+   "zeit": "2026-12-27T00:38:41Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -845,8 +969,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
-     "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+     "titel": "Hezbollah's top military commander targeted in air strike, Israel says",
+     "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -854,58 +978,12 @@
    ]
   },
   {
-   "titel": "Nigeria: At least 20 women killed in second Christmas stampede",
-   "kurz": "At least 20 women were killed in a stampede during a Christmas food distribution in Nigeria's Bauchi State. This is the second deadly incident in Nigeria in…",
-   "link": "https://www.dw.com/en/nigeria-at-least-20-women-killed-in-second-christmas-stampede/a-80298943?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T19:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Nigeria: Christmas Day stampede leaves many dead",
-     "link": "https://www.dw.com/en/nigeria-christmas-day-stampede-leaves-many-dead/a-80296330?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mada Masr case puts press freedom on trial in Egypt",
-   "kurz": "A prison sentence for Lina Attalah, a court order to shut down the news portal Mada Masr and terrorism charges against an entire newsroom: Egyptian authorities…",
-   "link": "https://www.dw.com/en/mada-masr-case-puts-press-freedom-on-trial-in-egypt/a-80285705?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-26T18:59:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Mada Masr case puts press freedom on trial in Egypt",
-     "link": "https://www.dw.com/en/mada-masr-case-puts-press-freedom-on-trial-in-egypt/a-80285705?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Hezbollah protests hit airport again after Christmas pause in Beirut",
-   "kurz": "Travellers once again have to drag their cases as roads are blocked in the worst showdown between Hezbollah and the government in years.",
-   "link": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
+   "titel": "Party people - Nigerians find ways to enjoy 'Detty December' despite economic woes",
+   "kurz": "How do Nigerians enjoy the month-long season of parties without spending money they cannot afford?",
+   "link": "https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T18:27:47Z",
+   "zeit": "2026-12-27T00:03:03Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -914,8 +992,8 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Hezbollah protests hit airport again after Christmas pause in Beirut",
-     "link": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
+     "titel": "Party people - Nigerians find ways to enjoy 'Detty December' despite economic woes",
+     "link": "https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -923,81 +1001,12 @@
    ]
   },
   {
-   "titel": "Drohung gegen US-Botschaft: Machtprobe mit schwerbewaffneter Miliz im Irak",
-   "kurz": "Die irakische Regierung will zahlreiche Milizen im Land entwaffnen. Der Konflikt mit einer der mächtigsten von ihnen spitzt sich zu. Die Kataib Hisbollah droht…",
-   "link": "https://www.tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T18:01:02+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Drohung gegen US-Botschaft: Machtprobe mit schwerbewaffneter Miliz im Irak",
-     "link": "https://www.tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Diese Änderungen kommen 2027 auf Versicherte zu",
-   "kurz": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T17:33:47+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Diese Änderungen kommen 2027 auf Versicherte zu",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Die AfD in Deutschland und die rechte Welle in Europa",
-   "kurz": "Die AfD in Deutschland ist nicht allein: In zahlreichen europäischen Ländern sind Parteien am rechten Rand auf dem Vormarsch oder regieren sogar. Was erklärt…",
-   "link": "https://www.dw.com/de/die-afd-in-deutschland-und-die-rechte-welle-in-europa/a-80242827?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-26T17:22:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Die AfD in Deutschland und die rechte Welle in Europa",
-     "link": "https://www.dw.com/de/die-afd-in-deutschland-und-die-rechte-welle-in-europa/a-80242827?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Why are tensions high between the US and Cuba right now?",
-   "kurz": "A series of economic sanctions and Trump's escalating threats of military action have pushed tensions with Cuba to a new high.",
-   "link": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
+   "titel": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
+   "kurz": "",
+   "link": "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+   "quelle": "theguardian.com",
    "sprache": "en",
-   "zeit": "2026-12-26T17:10:46Z",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1005,22 +1014,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "Why are tensions high between the US and Cuba right now?",
-     "link": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "quelle": "theguardian.com",
+     "titel": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
+     "link": "https://www.theguardian.com/us-news/2026/dec/26/cuba-trump-attack-us-lawmakers",
+     "eigentuemer": "gehört Guardian Media Group",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-   "kurz": "Finland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.",
-   "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
+   "titel": "Ludwig Christmas special review – not even David Suchet can save this weak , will - this - do festive aside",
+   "kurz": "",
+   "link": "https://www.theguardian.com/tv-and-radio/2026/dec/26/ludwig-christmas-special-review-not-even-david-suchet-can-save-it",
+   "quelle": "theguardian.com",
    "sprache": "en",
-   "zeit": "2026-12-26T16:48:08Z",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1028,45 +1037,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-     "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "quelle": "theguardian.com",
+     "titel": "Ludwig Christmas special review – not even David Suchet can save this weak , will - this - do festive aside",
+     "link": "https://www.theguardian.com/tv-and-radio/2026/dec/26/ludwig-christmas-special-review-not-even-david-suchet-can-save-it",
+     "eigentuemer": "gehört Guardian Media Group",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Nach wochenlangem Kampf: Syrerin mit Tochter muss nach Damaskus zurück",
-   "kurz": "Wochenlang hat eine Syrerin mit ihrem Kind dafür gekämpft, zu ihrem Ehemann nach Deutschland einzureisen - vergeblich. Die Bundespolizei hat die beiden in…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/abschiebung-syrien-106.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T16:45:43+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nach wochenlangem Kampf: Syrerin mit Tochter muss nach Damaskus zurück",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/abschiebung-syrien-106.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Russians snap up new homes built on Ukraine 'graveyard'",
-   "kurz": "Russia is constructing high-rises in the occupied Ukrainian city of Mariupol on the sites of buildings destroyed in the invasion. Who's buying these…",
-   "link": "https://www.dw.com/en/russians-snap-up-new-homes-built-on-ukraine-graveyard/a-78360176?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "Three people die in ICE custody in December , marking grim record",
+   "kurz": "",
+   "link": "https://www.theguardian.com/us-news/2026/dec/26/ice-custody-three-people-die-four-days",
+   "quelle": "theguardian.com",
    "sprache": "en",
-   "zeit": "2026-12-26T16:03:00Z",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1074,22 +1060,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Russians snap up new homes built on Ukraine 'graveyard'",
-     "link": "https://www.dw.com/en/russians-snap-up-new-homes-built-on-ukraine-graveyard/a-78360176?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "theguardian.com",
+     "titel": "Three people die in ICE custody in December , marking grim record",
+     "link": "https://www.theguardian.com/us-news/2026/dec/26/ice-custody-three-people-die-four-days",
+     "eigentuemer": "gehört Guardian Media Group",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Fact check: Did you fall for these viral fakes in 2026?",
-   "kurz": "From election interference and AI-generated fakes to wartime propaganda and heat wave myths, DW Fact Check debunked more than 100 viral falsehoods in 2026…",
-   "link": "https://www.dw.com/en/fact-check-did-you-fall-for-these-viral-fakes-in-2026/a-80270048?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "K - pop hags rejoice ! SHINee , T - ara and Brown Eyed Girls are back",
+   "kurz": "",
+   "link": "https://ohnotheydidnt.livejournal.com/133298734.html&nodraft=1/",
+   "quelle": "ohnotheydidnt.livejournal.com",
    "sprache": "en",
-   "zeit": "2026-12-26T15:50:00Z",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1097,22 +1083,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Fact check: Did you fall for these viral fakes in 2026?",
-     "link": "https://www.dw.com/en/fact-check-did-you-fall-for-these-viral-fakes-in-2026/a-80270048?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "ohnotheydidnt.livejournal.com",
+     "titel": "K - pop hags rejoice ! SHINee , T - ara and Brown Eyed Girls are back",
+     "link": "https://ohnotheydidnt.livejournal.com/133298734.html",
+     "eigentuemer": "gehört Rambler&Co und Sberbank",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Iraq vows 'iron fist' response as militia threatens US embassy",
-   "kurz": "Iraq has vowed a tough response after Iran-backed Kataeb Hezbollah threatened the US embassy in Baghdad and the business interests of Prime Minister Ali…",
-   "link": "https://www.dw.com/en/iraq-vows-iron-fist-response-as-militia-threatens-us-embassy/a-80298358?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "Brandi Glanville blasts ex Eddie Cibrian , says she done trying to keep the family together",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/brandi-glanville-blasts-ex-eddie-221919000.html",
+   "quelle": "aol.com",
    "sprache": "en",
-   "zeit": "2026-12-26T15:45:00Z",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1120,68 +1106,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Iraq vows 'iron fist' response as militia threatens US embassy",
-     "link": "https://www.dw.com/en/iraq-vows-iron-fist-response-as-militia-threatens-us-embassy/a-80298358?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "aol.com",
+     "titel": "Brandi Glanville blasts ex Eddie Cibrian , says she done trying to keep the family together",
+     "link": "https://www.aol.com/articles/brandi-glanville-blasts-ex-eddie-221919000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
-   "kurz": "In der Therme im brandenburgischen Bad Saarow in Brandenburg ist am Freitagabend ein 25-jähriger Mann aus Berlin durch mehrere Schüsse schwer verletzt worden…",
-   "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T14:34:54+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
-     "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Islamistischer Gefährder in Berlin wieder frei",
-   "kurz": "Vergangenes Wochenende hatte ein islamistischer Gefährder in Berlin gegen seine Auflagen verstoßen und einen Weihnachtsmarkt betreten. Er wurde vorsorglich…",
-   "link": "https://www.tagesschau.de/inland/regional/berlin/islamistischer-gefaehrder-berlin-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T14:26:46+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Islamistischer Gefährder in Berlin wieder frei",
-     "link": "https://www.tagesschau.de/inland/regional/berlin/islamistischer-gefaehrder-berlin-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "North Korea's Kim opens ski resort in tourism drive",
-   "kurz": "Under heavy international sanctions, Pyongyang is courting Chinese and Russian tourists for much-needed foreign currency as it strengthens ties with Beijing…",
-   "link": "https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "Warm - Weather European Islands For A Budget - Friendly Vacation , According To Research",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/warm-weather-european-islands-budget-193500000.html",
+   "quelle": "aol.com",
    "sprache": "en",
-   "zeit": "2026-12-26T13:47:00Z",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1189,91 +1129,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "North Korea's Kim opens ski resort in tourism drive",
-     "link": "https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "aol.com",
+     "titel": "Warm - Weather European Islands For A Budget - Friendly Vacation , According To Research",
+     "link": "https://www.aol.com/articles/warm-weather-european-islands-budget-193500000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Proteste vor Rückkehr von Ex-Regierungschefin Hasina nach Bangladesch",
-   "kurz": "Trotz eines Todesurteils will Bangladeschs gestürzte Regierungschefin Sheikh Hasina aus dem indischen Exil zurückkehren. Tausende ihrer Anhänger demonstrieren…",
-   "link": "https://www.dw.com/de/proteste-vor-rückkehr-von-ex-regierungschefin-hasina-nach-bangladesch/a-80298168?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-26T13:42:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Proteste vor Rückkehr von Ex-Regierungschefin Hasina nach Bangladesch",
-     "link": "https://www.dw.com/de/proteste-vor-rückkehr-von-ex-regierungschefin-hasina-nach-bangladesch/a-80298168?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "DR Kongo: Zahl der Ebola-Toten steigt auf mehr als 7.000",
-   "kurz": "Bei dem Ebola-Ausbruch in der Demokratischen Republik Kongo sind inzwischen mehr als 7.000 Menschen ums Leben gekommen. Fast 14.000 bestätigte Fälle wurden…",
-   "link": "https://www.tagesschau.de/ausland/afrika/ebola-tote-dr-kongo-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T13:10:16+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "DR Kongo: Zahl der Ebola-Toten steigt auf mehr als 7.000",
-     "link": "https://www.tagesschau.de/ausland/afrika/ebola-tote-dr-kongo-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sorgen vor Militäreinsatz: US-Drohungen inmitten der Krise in Kuba",
-   "kurz": "Kommt es zu einem Militärschlag gegen Kuba? Präsident Trump deutete dies wiederholt an. Nun wurde vor der Küste ein Schiff der US-Marine gesichtet - das nährt…",
-   "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-kriegsschiff-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T12:27:32+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Sorgen vor Militäreinsatz: US-Drohungen inmitten der Krise in Kuba",
-     "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-kriegsschiff-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
-   "kurz": "Health officials say Israeli fire has killed at least four people in Gaza. Meanwhile, strikes in Yemen have killed at least six people. And Hezbollah in…",
-   "link": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
-   "quelle": "NPR",
+   "titel": "23 - Year - Old Illinois Man Dies from Rare Tick - Borne Illness That Has No Vaccine",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/23-old-illinois-man-dies-210108000.html",
+   "quelle": "aol.com",
    "sprache": "en",
-   "zeit": "2026-12-26T12:13:16-05:00",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1281,22 +1152,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NPR",
-     "titel": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
-     "link": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
-     "eigentuemer": "gehört NPR",
+     "quelle": "aol.com",
+     "titel": "17 - Year - Old Boy Diagnosed with Extremely Rare Cancer After Getting a Headache on Fiji Vacation with Family",
+     "link": "https://www.aol.com/articles/17-old-boy-diagnosed-extremely-220000000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Far right in power: How Europe's parties compare to AfD",
-   "kurz": "The AfD in Germany is not alone: In many European countries, parties far to the right of the political spectrum are on the rise or even in government. What…",
-   "link": "https://www.dw.com/en/far-right-in-power-how-europe-s-parties-compare-to-afd/a-80272507?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "Vance issues cryptic message using Trump 2013 post about wars of life as Cuba tensions rise",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/vance-issues-cryptic-message-using-214517000.html",
+   "quelle": "aol.com",
    "sprache": "en",
-   "zeit": "2026-12-26T10:58:00Z",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1304,22 +1175,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Far right in power: How Europe's parties compare to AfD",
-     "link": "https://www.dw.com/en/far-right-in-power-how-europe-s-parties-compare-to-afd/a-80272507?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "aol.com",
+     "titel": "Vance issues cryptic message using Trump 2013 post about wars of life as Cuba tensions rise",
+     "link": "https://www.aol.com/articles/vance-issues-cryptic-message-using-214517000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "DR Congo: Ebola outbreak death toll tops 7,000",
-   "kurz": "Medical experts are concerned about a lack of surveillance and access to care in North Kivu province.",
-   "link": "https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7-000/a-80297642?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "Lawmakers warn against military action in Cuba",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/lawmakers-warn-against-military-action-184016000.html",
+   "quelle": "aol.com",
    "sprache": "en",
-   "zeit": "2026-12-26T10:48:00Z",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1327,22 +1198,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "DR Congo: Ebola outbreak death toll tops 7,000",
-     "link": "https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7-000/a-80297642?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "aol.com",
+     "titel": "Lawmakers warn against military action in Cuba",
+     "link": "https://www.aol.com/articles/lawmakers-warn-against-military-action-184016000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Germany news: Avalanche warnings in place in Bavarian Alps",
-   "kurz": "Several ski resorts in Germany have issued warnings about avalanche danger levels because of heavy snowfall. Germany is also struggling to revive its…",
-   "link": "https://www.dw.com/en/germany-news-avalanche-warnings-in-place-in-bavarian-alps/live-80297313?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "Do Backyard Birds Actually Recognize You As The Person Who Fills Their Feeder Every Day ?",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/backyard-birds-actually-recognize-person-164500000.html",
+   "quelle": "aol.com",
    "sprache": "en",
-   "zeit": "2026-12-26T10:47:00Z",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1350,45 +1221,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Germany news: Avalanche warnings in place in Bavarian Alps",
-     "link": "https://www.dw.com/en/germany-news-avalanche-warnings-in-place-in-bavarian-alps/live-80297313?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "aol.com",
+     "titel": "Do Backyard Birds Actually Recognize You As The Person Who Fills Their Feeder Every Day ?",
+     "link": "https://www.aol.com/articles/backyard-birds-actually-recognize-person-164500000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "US-Kriegsschiff vor Kubas Küste gesichtet",
-   "kurz": "US-Präsident Trump will in den kommenden Wochen über einen Militäreinsatz gegen den Karibikstaat entscheiden. Während Havanna seine Verteidigungsvorbereitungen…",
-   "link": "https://www.dw.com/de/us-kriegsschiff-vor-kubas-küste-gesichtet/a-80297619?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-26T10:36:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "US-Kriegsschiff vor Kubas Küste gesichtet",
-     "link": "https://www.dw.com/de/us-kriegsschiff-vor-kubas-küste-gesichtet/a-80297619?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "From flying docs to studious shepherds: 12 of our favorite Global South photos",
-   "kurz": "In this age of video, the still photograph still exerts tremendous power. Here are highlights of our 2026 photo coverage from our global health and development…",
-   "link": "https://www.npr.org/2026/12/26/g-s1-158451/photos-photography-global-ebola-nuns",
-   "quelle": "NPR",
+   "titel": "Jeremy Clarkson beer brand claims it is being dropped by pubs for being too popular",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/jeremy-clarkson-beer-brand-claims-200537000.html",
+   "quelle": "aol.com",
    "sprache": "en",
-   "zeit": "2026-12-26T10:10:21-05:00",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1396,22 +1244,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NPR",
-     "titel": "From flying docs to studious shepherds: 12 of our favorite Global South photos",
-     "link": "https://www.npr.org/2026/12/26/g-s1-158451/photos-photography-global-ebola-nuns",
-     "eigentuemer": "gehört NPR",
+     "quelle": "aol.com",
+     "titel": "Jeremy Clarkson beer brand claims it is being dropped by pubs for being too popular",
+     "link": "https://www.aol.com/articles/jeremy-clarkson-beer-brand-claims-200537000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Sudan: Rival armies clash near Ethiopian border, both claim victory",
-   "kurz": "Sudan's army accused the Rapid Support Forces (RSF) paramilitaries of attacking from Ethiopian territory. Artillery fire also hit Ethiopian towns, injuring…",
-   "link": "https://www.dw.com/en/sudan-rival-armies-clash-near-ethiopian-border-both-claim-victory/a-80296295?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "A nasty noreaster may become a bomb cyclone as it batters holiday travelers on the I - 95",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/nasty-noreaster-may-become-bomb-223548000.html",
+   "quelle": "aol.com",
    "sprache": "en",
-   "zeit": "2026-12-26T10:10:00Z",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1419,22 +1267,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Sudan: Rival armies clash near Ethiopian border, both claim victory",
-     "link": "https://www.dw.com/en/sudan-rival-armies-clash-near-ethiopian-border-both-claim-victory/a-80296295?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "aol.com",
+     "titel": "A nasty noreaster may become a bomb cyclone as it batters holiday travelers on the I - 95",
+     "link": "https://www.aol.com/articles/nasty-noreaster-may-become-bomb-223548000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Mindestens 17 Tote durch Erdrutsche nach Starkregen in Ecuador",
-   "kurz": "In Ecuador haben starke Regenfälle zu mehreren Erdrutschen geführt. Dabei sind nach offiziellen Angaben mindestens 17 Menschen gestorben. Mehrere…",
-   "link": "https://www.tagesschau.de/ausland/amerika/ecuador-el-nino-104.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T10:03:27+01:00",
+   "titel": "For Fluffy Scrambled Eggs , Reach For This Ingredient Instead Of Heavy Cream",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/fluffy-scrambled-eggs-reach-ingredient-190300000.html",
+   "quelle": "aol.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1442,22 +1290,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Mindestens 17 Tote durch Erdrutsche nach Starkregen in Ecuador",
-     "link": "https://www.tagesschau.de/ausland/amerika/ecuador-el-nino-104.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "aol.com",
+     "titel": "For Fluffy Scrambled Eggs , Reach For This Ingredient Instead Of Heavy Cream",
+     "link": "https://www.aol.com/articles/fluffy-scrambled-eggs-reach-ingredient-190300000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "LGBTQ+ in der Türkei unter Druck: Bilanz des Jahres 2026",
-   "kurz": "Razzien, Verbote, Ermittlungen: 2026 hat sich der Druck auf queere Menschen in der Türkei weiter verstärkt. Mit gemischten Gefühlen blickt die Community auf…",
-   "link": "https://www.dw.com/de/lgbtq-in-der-türkei-unter-druck-bilanz-des-jahres-2026/a-80032985?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-26T10:02:00Z",
+   "titel": "Tiger Woods warned hell be abused if he competes on PGA Tour Champions",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/tiger-woods-warned-hell-abused-202542000.html",
+   "quelle": "aol.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1465,22 +1313,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Deutsche Welle",
-     "titel": "LGBTQ+ in der Türkei unter Druck: Bilanz des Jahres 2026",
-     "link": "https://www.dw.com/de/lgbtq-in-der-türkei-unter-druck-bilanz-des-jahres-2026/a-80032985?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "aol.com",
+     "titel": "Tiger Woods warned hell be abused if he competes on PGA Tour Champions",
+     "link": "https://www.aol.com/articles/tiger-woods-warned-hell-abused-202542000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Sydney Hobart Yacht Race, Gedenken an Tsunami, Gebet in Varanasi",
-   "kurz": "Sydney Hobart Yacht Race, Gedenken an Tsunami, Gebet in Varanasi",
-   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10650.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T09:47:28+01:00",
+   "titel": "Bengals put starting RB Chase Brown on inactive list for key game against the Colts",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/bengals-put-starting-rb-chase-205342000.html",
+   "quelle": "aol.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1488,22 +1336,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Sydney Hobart Yacht Race, Gedenken an Tsunami, Gebet in Varanasi",
-     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10650.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "aol.com",
+     "titel": "Bengals put starting RB Chase Brown on inactive list for key game against the Colts",
+     "link": "https://www.aol.com/articles/bengals-put-starting-rb-chase-205342000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Fracking-Boom wird zum Risiko für Argentiniens Umwelt",
-   "kurz": "Argentinien setzt zunehmend auf den Export von Flüssiggas, gewonnen durch Fracking. Auch Deutschland soll bald zu den Abnehmern zählen. Doch der Sandabbau…",
-   "link": "https://www.tagesschau.de/ausland/amerika/argentinien-umwelt-fracking-lng-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T08:49:44+01:00",
+   "titel": "Which Country Eats The Most Rice ?",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/country-eats-most-rice-223500000.html",
+   "quelle": "aol.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1511,22 +1359,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Fracking-Boom wird zum Risiko für Argentiniens Umwelt",
-     "link": "https://www.tagesschau.de/ausland/amerika/argentinien-umwelt-fracking-lng-100.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "aol.com",
+     "titel": "Which Country Eats The Most Rice ?",
+     "link": "https://www.aol.com/articles/country-eats-most-rice-223500000.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Edle Tropfen aus Fernost: Japans Winzer wollen klimaresistente Weine produzieren",
-   "kurz": "Ramen, Sushi, Matcha: Japanische Ess- und Trinkkultur ist weltweit verbreitet. Nun versuchen sich Winzer in dem ostasiatischen Land mit Wein aus besonders…",
-   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/japanischer-wein-export-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-26T08:31:31+01:00",
+   "titel": "Historic department store closes after 170 years",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/historic-department-store-closes-170-173700000.html",
+   "quelle": "aol.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1534,10 +1382,355 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Edle Tropfen aus Fernost: Japans Winzer wollen klimaresistente Weine produzieren",
-     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/japanischer-wein-export-100.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "aol.com",
+     "titel": "Historic department store closes after 170 years",
+     "link": "https://www.aol.com/articles/historic-department-store-closes-170-173700000.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Khloé Kardashian Welcomes 2 New Members to Her Family",
+   "kurz": "",
+   "link": "https://www.aol.com/articles/khlo-kardashian-welcomes-2-members-181145000.html",
+   "quelle": "aol.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "aol.com",
+     "titel": "Khloé Kardashian Welcomes 2 New Members to Her Family",
+     "link": "https://www.aol.com/articles/khlo-kardashian-welcomes-2-members-181145000.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Lycra - clad Maria Menounos gets an unexpected makeover at 48 – see fan reaction",
+   "kurz": "",
+   "link": "https://www.hellomagazine.com/us/943036/maria-menounos-gets-unexpected-makeover/",
+   "quelle": "hellomagazine.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "hellomagazine.com",
+     "titel": "Lycra - clad Maria Menounos gets an unexpected makeover at 48 – see fan reaction",
+     "link": "https://www.hellomagazine.com/us/943036/maria-menounos-gets-unexpected-makeover/",
+     "eigentuemer": "gehört Hola",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Khloe Kardashian expands her family by two in surprise new reveal : Something is clearly wrong with me",
+   "kurz": "",
+   "link": "https://www.hellomagazine.com/us/943035/khloe-kardashian-expands-family-in-new-reveal-post-with-honest-confession/",
+   "quelle": "hellomagazine.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "hellomagazine.com",
+     "titel": "Khloe Kardashian expands her family by two in surprise new reveal : Something is clearly wrong with me",
+     "link": "https://www.hellomagazine.com/us/943035/khloe-kardashian-expands-family-in-new-reveal-post-with-honest-confession/",
+     "eigentuemer": "gehört Hola",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Melissa Joan Hart , 50 , stuns in figure - hugging party dress in photo alongside towering sons",
+   "kurz": "",
+   "link": "https://www.hellomagazine.com/us/943037/melissa-joan-hart-50-stuns-figure-hugging-party-dress-photo-alongside-towering-sons/",
+   "quelle": "hellomagazine.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "hellomagazine.com",
+     "titel": "Melissa Joan Hart , 50 , stuns in figure - hugging party dress in photo alongside towering sons",
+     "link": "https://www.hellomagazine.com/us/943037/melissa-joan-hart-50-stuns-figure-hugging-party-dress-photo-alongside-towering-sons/",
+     "eigentuemer": "gehört Hola",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Anna Duggar shocking new look four years after husband Josh Duggar sentencing",
+   "kurz": "",
+   "link": "https://www.hellomagazine.com/us/943038/anna-duggar-shocking-new-look-four-years-after-josh-duggar-sentencing/",
+   "quelle": "hellomagazine.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "hellomagazine.com",
+     "titel": "Anna Duggar shocking new look four years after husband Josh Duggar sentencing",
+     "link": "https://www.hellomagazine.com/us/943038/anna-duggar-shocking-new-look-four-years-after-josh-duggar-sentencing/",
+     "eigentuemer": "gehört Hola",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "10 unforgettable 1980s NFL quarterbacks who ruled Sunday afternoons see what they look like today",
+   "kurz": "",
+   "link": "https://www.hellomagazine.com/us/943033/1980s-nfl-quarterbacks-what-do-they-look-like-today/",
+   "quelle": "hellomagazine.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "hellomagazine.com",
+     "titel": "10 unforgettable 1980s NFL quarterbacks who ruled Sunday afternoons see what they look like today",
+     "link": "https://www.hellomagazine.com/us/943033/1980s-nfl-quarterbacks-what-do-they-look-like-today/",
+     "eigentuemer": "gehört Hola",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Baby Jesus stolen from SoHo church on Christmas Day as councilwoman demands bias probe",
+   "kurz": "",
+   "link": "https://nypost.com/2026/12/26/us-news/baby-jesus-stolen-from-soho-church-on-christmas-day-as-councilwoman-demands-bias-probe/",
+   "quelle": "nypost.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "nypost.com",
+     "titel": "Baby Jesus stolen from SoHo church on Christmas Day as councilwoman demands bias probe",
+     "link": "https://nypost.com/2026/12/26/us-news/baby-jesus-stolen-from-soho-church-on-christmas-day-as-councilwoman-demands-bias-probe/",
+     "eigentuemer": "gehört News Corp",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Army vet reunited with missing mom she didnt know was alive after 18 months apart in Christmas miracle",
+   "kurz": "",
+   "link": "https://nypost.com/2026/12/26/us-news/army-vet-reunited-with-missing-mom-she-didnt-know-was-alive-after-18-months-apart-in-christmas-miracle/",
+   "quelle": "nypost.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "nypost.com",
+     "titel": "Army vet reunited with missing mom she didnt know was alive after 18 months apart in Christmas miracle",
+     "link": "https://nypost.com/2026/12/26/us-news/army-vet-reunited-with-missing-mom-she-didnt-know-was-alive-after-18-months-apart-in-christmas-miracle/",
+     "eigentuemer": "gehört News Corp",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Final Boxing Day bell rings out for Winnipeg Advance Electronics store",
+   "kurz": "",
+   "link": "https://www.cbc.ca/news/canada/manitoba/final-boxing-day-advance-electronics-9.7475095",
+   "quelle": "cbc.ca",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "cbc.ca",
+     "titel": "Final Boxing Day bell rings out for Winnipeg Advance Electronics store",
+     "link": "https://www.cbc.ca/news/canada/manitoba/final-boxing-day-advance-electronics-9.7475095",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "NIA again recovers large explosive materials in Lanjhi IED blast of 2021 in Jharkhand",
+   "kurz": "",
+   "link": "https://www.thehindu.com/news/national/jharkhand/nia-again-recovers-large-explosive-materials-in-lanjhi-ied-blast-of-2021-in-jharkhand/article71859788.ece",
+   "quelle": "thehindu.com",
+   "sprache": "en",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "thehindu.com",
+     "titel": "NIA again recovers large explosive materials in Lanjhi IED blast of 2021 in Jharkhand",
+     "link": "https://www.thehindu.com/news/national/jharkhand/nia-again-recovers-large-explosive-materials-in-lanjhi-ied-blast-of-2021-in-jharkhand/article71859788.ece",
+     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Über 3 Millionen Downloads bei CHIP : Windows - Klassiker bekommt frisches Update",
+   "kurz": "",
+   "link": "https://www.chip.de/news/software/ueber-3-millionen-downloads-bei-chip-windows-klassiker-bekommt-frisches-update_f1ccf9f1-bbdb-421e-87e1-8130014d5ffd.html",
+   "quelle": "chip.de",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "chip.de",
+     "titel": "Über 3 Millionen Downloads bei CHIP : Windows - Klassiker bekommt frisches Update",
+     "link": "https://www.chip.de/news/software/ueber-3-millionen-downloads-bei-chip-windows-klassiker-bekommt-frisches-update_f1ccf9f1-bbdb-421e-87e1-8130014d5ffd.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Einigung auf OSZE - Vorsitz - Lösung – auch Österreich beteiligt",
+   "kurz": "",
+   "link": "https://kurier.at/politik/ausland/osze-vorsitz-oesterreich-georgien/403215504",
+   "quelle": "kurier.at",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "kurier.at",
+     "titel": "Einigung auf OSZE - Vorsitz - Lösung – auch Österreich beteiligt",
+     "link": "https://kurier.at/politik/ausland/osze-vorsitz-oesterreich-georgien/403215504",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Pierce Brosnan + Keely Shaye : Seit 1995 ziehen sie auf dem roten Teppich alle in ihren Bann",
+   "kurz": "",
+   "link": "https://www.gala.de/beauty-fashion/fashion/pierce-brosnan---keely-shaye--seit-1995-ziehen-sie-auf-dem-roten-teppich-alle-in-ihren-bann-24341648.html",
+   "quelle": "gala.de",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "gala.de",
+     "titel": "Pierce Brosnan + Keely Shaye : Seit 1995 ziehen sie auf dem roten Teppich alle in ihren Bann",
+     "link": "https://www.gala.de/beauty-fashion/fashion/pierce-brosnan---keely-shaye--seit-1995-ziehen-sie-auf-dem-roten-teppich-alle-in-ihren-bann-24341648.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Prinz William : Die traurige Geschichte hinter seinem berühmten Namen",
+   "kurz": "",
+   "link": "https://www.gala.de/royals/briten/prinz-william--die-traurige-geschichte-hinter-seinem-beruehmten-namen-22918772.html",
+   "quelle": "gala.de",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "gala.de",
+     "titel": "Prinz William : Die traurige Geschichte hinter seinem berühmten Namen",
+     "link": "https://www.gala.de/royals/briten/prinz-william--die-traurige-geschichte-hinter-seinem-beruehmten-namen-22918772.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Polarluft rollt an : Erst 13 Grad , dann Schnee – in dieser Nacht kippt das Wetter",
+   "kurz": "",
+   "link": "https://www.berliner-zeitung.de:443/article/13-grad-am-mittwoch-schnee-an-silvester-eine-nacht-dreht-das-wetter-10736109",
+   "quelle": "berliner-zeitung.de",
+   "sprache": "de",
+   "zeit": "2026-12-26T23:30:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "berliner-zeitung.de",
+     "titel": "Polarluft rollt an : Erst 13 Grad , dann Schnee – in dieser Nacht kippt das Wetter",
+     "link": "https://www.berliner-zeitung.de:443/article/13-grad-am-mittwoch-schnee-an-silvester-eine-nacht-dreht-das-wetter-10736109",
+     "eigentuemer": "gehört Holger Friedrich und DuMont Mediengruppe",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
