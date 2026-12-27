@@ -15,6 +15,10 @@ def winter(warm=True,nacht=False,schnee=500,himmel=None):   # Schnee ringsum; nu
                 if o_.name.startswith('wurzel'): g=tuple(f[i][:3]*np.array((2.3,1.6,1.0))); s_=mi(tuple(f[i][:3]),hx('#dfe8f6'),.55)
                 f[i][:3]=mi(g,s_,w)
             a.data.foreach_set('color',f.ravel())
+    if not nacht:   # verschneite Hügel im Dunst
+        for o_ in bpy.data.objects:
+            if o_.type=='MESH' and o_.name.startswith('ferne'):
+                a=o_.data.color_attributes[0]; f=np.empty(len(a.data)*4,np.float32); a.data.foreach_get('color',f); f=f.reshape(-1,4); h=f[:,:3].mean(1,keepdims=True); h=(h-h.min())/max(1e-6,h.max()-h.min()); f[:,:3]=np.array(hx('#76859c'))*(1-h)+np.array(hx('#c2ccda'))*h; a.data.foreach_set('color',f.ravel())
     GN={}
     for o_ in list(bpy.data.objects):
         if not o_.name.startswith('kl') or o_.name.startswith('kiesel'): continue
