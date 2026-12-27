@@ -481,7 +481,7 @@ Schnellscan aus Code und Bildern des letzten Rundgangs (Fassung 45, 844 × 390),
 - [ ] Doppelte Namen: Pilzgarten (Königin und Blattschneiderin), Alarmduft (Königin und Wespe)
 - [ ] Königinnen: sieben geben nur „etwas schneller/mehr“, Wirkung sichtbar machen; Sammelnde und brutrettende Kräfte in den kurzen Modi prüfen
 **Modi und Zeit**
-- [ ] Normales Duell hat kein Zeitlimit
+- [ ] Normales Duell: ab Minute 10 schwächt Dürre beide Königinnen, Ende spätestens etwa Minute 16. Nirgends angesagt (Berichtigung: ein Zeitlimit gibt es also)
 - [ ] Splitterraub, Urei, Kronenjagd bis 10 Minuten, Hochwasser 3+3+2, Belagerung 5 Minuten Aufbau: gegeneinander messen
 - [ ] Langes Level 49 (letzte Welle bei Spielzeit 1070, sonst 350 bis 760); Level 12 und 24 Balance
 - [ ] Alle Modi mit schwachem, gleichem und starkem Gegner sowie kleinem und großem Deck durchspielen
@@ -497,3 +497,47 @@ Schnellscan aus Code und Bildern des letzten Rundgangs (Fassung 45, 844 × 390),
 - [ ] Königin im Nest: viel Text, Bauen/Brut/Schwerpunkt in getrennten Leisten; Deck an drei Orten mit drei Bedienungen
 - [ ] Freies Spiel nutzt noch das alte Artensystem
 - [ ] Anleitung ist eine Textwand
+
+### Tiefer Scan (Nutzer 27.12.: „noch intensiveren scann … Jede Zeile … Vergleich mit meinem Plan … aussehen auch … Shop auch“)
+Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen; 528 Ansichten bei 844×390 und 667×375 automatisch vermessen. (N) = im laufenden Spiel nachgewiesen, sonst aus dem Code. Noch nicht Zeile für Zeile gelesen: Zeichendateien 03, 05*, 06*, style.css, 04b/c/d, Teile von 04-sim, 04h, 04n, 07-ui, 07d, 07i, 07j, 07k, 07gc/07gd/07ge, 08*.
+**A. Echte Fehler (zuerst)**
+- [ ] (N) Level 48 mit mehreren Bossen und Dinoponera (oder Rasenameisen) im Deck: Rechenfehler, `story.king.dmg` in 04g-wache.js:40, `kingOf` nutzen. Alle Level mit `kings` prüfen
+- [ ] Bombardierkäfer-Fähigkeit b3: `break` steht im Kommentar, sie bekommt dazu den Schutz von k0 (04i-kraft.js)
+- [ ] `K.wolke`: Giftwolke des Gnadenstoßes und Stinkwolke k1 überschreiben sich
+- [ ] (N) Ewiger Thron verspricht „mutierte Art 100 %“. Bei 24 vollen Zuchtplätzen kommt keine, nur Erbgut
+- [ ] (N) Uhr vorstellen gibt sofort neue Tagesgeschenke (5 Tage = 5 Geschenke), Aufgaben und Angebote
+- [ ] (N) Tagesangebot verkauft Karten, die schon höchste Stufe haben
+- [ ] (N) Zufallsdeck enthält ab Fortschritt 14 oft Verteidigerinnen (42 % der Decks auf Fortschritt 40), in Urei, Kronenjagd und Hochwasser können sie nicht aufs Feld. Beim eigenen Deck keine Warnung
+- [ ] Erbgut tauschen geht mit einem Tipp ohne Nachfrage (07k), Verlust aus Versehen möglich
+- [ ] Üben gegen den Computer zählt voll für EXP, Tagesaufgabe und Erfolge
+**B. Spielerisch**
+- [ ] (N) Richtzeiten: Level 49 30 Min., 5 26 Min., 30 und 18 bis 22 Min. weitere acht Level. Für Handy lang, Level 5 so früh besonders
+- [ ] Belagerung startet mit dem eigenen Nest und den Fallen vom letzten Mal: Vorteil für Erfahrene, gegen „Nest komplett selbst“ → Frage an den Nutzer
+- [ ] Urei und Kronenjagd: Nest kaum angreifbar, Verteidigung bauen lohnt sich nicht
+- [ ] Duell verlassen: keine Niederlage, der andere wartet 60 s und gewinnt erst nach etwa 3 Min.; kein Wiedereinstieg
+- [ ] Niederlage: nur zwei verschiedene Tipps
+**C. Laden**
+- [ ] „Juwelen“ (Pakete) und „Sonnenjuwelen“ (Währung) verwechselbar; auf der Kaufseite heißen die Pakete noch „Waben“; in der Lobby liegen noch Waben in der Schatzkammer
+- [ ] Sonnenjuwelen bei gleichem Preis etwas schlechter als Nektar (4,99 €: Wert 500 statt 550; 49,99 €: 6800 statt 7000)
+- [ ] (N) Nektar bei 667×375: Knopf „Sonnenjuwelen“ liegt auf „Nektarozean“
+- [ ] Traumkarten: Name läuft rechts hinaus, „Nicht nötig“ unklar, leerer rosa Strich; Kartennamen 6,6 bis 8 px
+- [ ] Info-Fenster „Chancen“ ist eine Textwand, besser Tabelle oder Bilder
+- [ ] Text verspricht „dazu trägt dein Volk Gold“ zum Thronpass, dafür keine Spielfunktion gefunden
+- [ ] Erste Seite sieht für Neue und Fortgeschrittene fast gleich aus
+**D. Aussehen und Bedienung**
+- [ ] (N) Schrift: Kartennamen 6 bis 8 px in Karten, Traumkarten, Laden. Knöpfe unter 36 px: Pause, Tempo, Menü, Ameisen/Insekten, Freies Spiel, Königinnenstufen
+- [ ] Zwei Stile nebeneinander: Lobby, Laden, Karten, Duell neu; Zucht, Kreuzung, Königin, Mehr, Freies Spiel alte Kacheln (auf kleinem Bild erneut bestätigt)
+- [ ] „Halte ein Symbol gedrückt“ liegt groß über Königin und Baustelle; Handlungen sind nur Symbole ohne Wort
+- [ ] Karten: viel leere Sandfläche, Karten der zweiten Reihe angeschnitten; Duellseite auf kleinem Handy unten gedrängt
+**E. Technik und Veröffentlichung**
+- [ ] Spielstand nur im Browser, kein Sicherungscode: Gerätewechsel oder Löschen verliert alles, später auch Gekauftes
+- [ ] Duell über fremde öffentliche Vermittler ohne Garantie, kein Ausweichserver (viele Mobilnetze scheitern), jedes Gerät meldet seine Werte selbst (Schummeln leicht), Nachrichten ab 8000 Zeichen fallen still weg
+- [ ] Viele Ameisen: quadratische Schleifen; Nachholen bis 90 Schritte je Bild kann schwache Handys einfrieren
+- [ ] Etwa 16 MB je Start neu, Filme nicht offline; ältere Handys ohne `:has`, `color-mix`, `inset` ohne Ersatz
+- [ ] Vor Veröffentlichung: Testmenü aus, Impressum, Datenschutz, Altersfreigabe (Zufallspakete, Blut), Kaufregeln für Minderjährige, Beschreibung in manifest veraltet
+- [ ] Toter Code in 03, 04f, 04q, 05*, 07-ui, 07gb, 08b entfernen; leere `catch` melden lassen
+**F. Vergleich mit den Wünschen**
+- Drin: 20 Arten, 5 Verteidigerinnen, 15 Königinnen, 50 zähmbare Insekten, 20 Feinde, 50 Level, Zucht, Mutation, Kreuzung, Erbstücke, sechs Modi, eigene/Zufallskarten, passende Gegner, Geist bis Level 50, Regen fließt nach Nestform, Feinde fressen Brut, Info je Paket, zweite Währung, Gnadenstöße
+- Teilweise: Killcams (4 von 12 im Spiel), Thronpass (nur Anzeige), neuer Stil (nicht alle Seiten), Fähigkeiten „nicht nur eine Zahl“, Laden nach Fortschritt (Pakete ja, erste Seite kaum)
+- Fehlt: Freunde-Belohnung, neuer Film samt Königinnenwahl, Auswahl/Ziehen der Killcams, sechs lustige, echtes Bezahlen, Werbevideos, eigener Server
+- Später nach Plan: Bienen, Spinnen, Rüstungen, Nest-Designs
