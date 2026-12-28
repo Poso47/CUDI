@@ -1016,3 +1016,13 @@ Maß sind der neue Mondgarten ✔ und der neue Nadelhügel ✔ (`vorlagen/nest3d
   - Sonnenkönigin (Goldener Morgen): Bernsteinsonne geht unter und wieder auf, Blüten öffnen sich.
   - Sternenkönigin (Sternenschutz): offene Riesendruse, schwebender Thron; Sternbild einer Ameise, Sterne sinken als Schild auf den Hofstaat.
   - Gelernt: Randstücke müssen in kleinen Stufen mitschrumpfen, sonst verdecken sie die Königin. Königin und Rückwand nie im selben Ton.
+
+**Alle 3D-Reviere vergleichen und verbessern ✔ Auftrag (Nutzer 28.12.: „vergleiche mal alles an den revieren die du mir schon gegben hast, ich will das du dir bewusst bist das es alles 3D modelle sind und die reviere auch also musst du es besser machen und präzieser alles plazieren … bei manchen triffst du die Richtung und bei manchen macht alles wieder keinen sinn und sieh nicht gut aus und das muster wiederholt sich“):**
+  - Räume sind echte 3D-Räume, keine Bühnenbilder: Dinge stehen in der Tiefe, berühren Boden, Wand oder Decke wirklich, nichts schwebt, steckt ineinander oder verdeckt das Tier.
+  - Jedes Ding hat einen Grund, an genau dieser Stelle zu stehen.
+  - Der Aufbau darf sich nicht wiederholen (Tier mittig auf Podest, Wahrzeichen dahinter, Reihe Ameisen davor, Kranz am Rand).
+  - Maß sind seine Zusagen und Ablehnungen. Die elf Königinnensäle haben damit kein Ja.
+  - **Vergleich aller 68 Räume (28.12.), drei Fehler:** 1. Kamera fast auf Bodenhöhe, Boden kaum zu sehen. 2. Alle Tiere stehen in einem schmalen Streifen vorn und verdecken sich. 3. Wahrzeichen hängen als Bild an der Rückwand statt im Raum zu stehen (Dornenrad, Achat, Wabe, Lava, Holzscheiben, Maske, Gemälde, Bernstein).
+  - **Lösung ○:** Schrägsicht von oben (Auge 300 hoch), Tiere über die ganze Raumtiefe, Wahrzeichen als begehbarer Ort. Erst fünf Vorlagen mit fünf verschiedenen Bauarten: Ring (Dornameise), See mit Inseln (Riesenohrwurm), hängend (Feldwespe), Stufenbecken (Eisenkäfer), Irrgarten (Balkenschröter). Danach alle anderen.
+  - **Erste drei Orte ○ (28.12., `vorlagen/reviere_neu/drei_orte.mp4`, `vorher_jetzt.jpg`, Code `raum-ort.js`):** Dornenkranz (Dornameise), Lavasee mit Trittsteinen und Felszange (Riesenohrwurm), gespaltener Achat (Eisenkäfer). Eigene Note 9 bis 9,5. Hängende Wabe (Feldwespe) und Irrgarten (Balkenschröter) erst 8,5, werden überarbeitet und noch nicht gezeigt.
+  - Bauweise: `ORT(alt, neu, Größe, Mitte, {fest, leben, platz})`. `platz` gibt jedem Tier seinen Ort auf, in oder hinter dem Wahrzeichen. Gezeigt werden rund 15 bis 18 statt 24 Tiere, damit sie sich nicht verdecken. Nur Stufe 5 ist geprüft.
