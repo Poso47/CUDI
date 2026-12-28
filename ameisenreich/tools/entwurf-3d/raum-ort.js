@@ -1,7 +1,29 @@
 // Reviere als begehbare Orte statt Bühnenbild: Schrägsicht, Wahrzeichen steht im Raum, Tiere sind darauf, darin und dahinter. Jeder Ort mit eigenem Grundriss
+// k: Muster der bewegten Teile · f: feste Teile nach Ort und Größe · von: Punkt im alten Raum · zu: neuer Ort · Drehung · g: Größe
+window.HIN3 = (() => { const b = z => -112-z*.35, L = {}, set = (a,k,f,o) => { L[a] = [{k,von:o.von,...o},...(f ? [{f,von:o.von,...o}] : [])]; };
+  set('zangenring',/^se/,null,{von:[-36,20,-95],zu:[-20,b(-100)+62,-100],ry:.62,rx:-.12,g:.98});
+  set('steinmaske',/^(ma|au|de)/,null,{von:[40,0,-85],zu:[26,b(-104)+58,-96],rx:-.5,ry:.3,rz:.05,g:.84});
+  set('fluegel',/^(f\d|ko|au|li|~rhh)/,null,{von:[-22,0,-85],zu:[-10,-40,-82],rx:-.62,g:.68});
+  set('fossil',/^(am|pl)/,null,{von:[60,30,-180],zu:[52,b(-104)+62,-104],ry:-.5,rx:-.15,g:1.5});
+  set('nase',/^(ne|na|bl)/,null,{von:[-53,40,-91],zu:[-44,-8,-92],ry:.3,g:.86});
+  set('orchidee',/^(b\d|li|fp)/,null,{von:[0,50,-80],zu:[6,b(-98)+16,-104],rx:-1.02,g:1.12});
+  set('papier',/^(hi|et|pf|ha|hb)/,null,{von:[-30,100,-90],zu:[-22,66,-88],g:.72});
+  set('regenbogen',/^~gr/,null,{von:[0,40,-140],zu:[0,-52,-104],rx:.34,g:.86});
+  set('bernstein',/^(gr|be|fl|le|bl)/,null,{von:[34,-60,-95],zu:[30,b(-100)+4,-100],ry:-.22,g:.78});
+  set('bluete',/^(d\d|c\d|kn)/,null,{von:[-14,100,-80],zu:[0,b(-100)-2,-100],rz:Math.PI,g:1.12});
+  set('eiche',/^(e\d|sa)/,null,{von:[-30,110,-80],zu:[-26,70,-84],g:.8});
+  set('frass',/^(~hg|ru)/,(x,y,z,r) => r > 100,{von:[38,-100,-80],zu:[34,b(-92)-2,-92],ry:-.3,g:.7});
+  set('orgel',/^s\d/,null,{von:[0,122,-45],zu:[0,104,-62],g:.94});
+  set('tafel',/^[tk]/,null,{von:[0,100,-120],zu:[0,54,-100],g:.98});
+  set('rosen',/^(r|\+)/,(x,y,z,r) => r > 48,{von:[0,120,-90],zu:[0,82,-90],g:.9});
+  set('treib',/^~trkr/,(x,y,z,r) => r > 150,{von:[-40,-100,-60],zu:[-34,-96,-70],g:.8});
+  set('gipfel',null,(x,y,z,r) => r > 150,{von:[34,-100,-110],zu:[34,-92,-112],g:.82}); L.gipfel.shift();
+  set('zz',null,null,{von:[0,0,0],zu:[0,0,0]}); delete L.zz;
+  L.geweihbaum = [[8,44,-131,14,-98,16,1.15,-1.2,68],[-75,-10,-184,-86,-150,10,1.2,-1.1,40],[88,-20,-183,104,-152,14,1.1,-1.15,44]].map(([x,y,z,X,Zz,dy,g,rx,r]) => ({f:(a,b2,c,R) => Math.hypot(a-x,b2-y) < 26 && R > 30,von:[x,y,z],zu:[X,b(Zz)+dy,Zz],rx,g}));
+  return L; })();
 (() => {
   const {V,M,neu,kugel,rohr,stein,gitter,dazu,kegel} = D3, {TAU,kl,wei,mix,puls,zz,leg,teil,volk,pl,gruppe,buschel} = BAU3D;
-  const ORT = (art,neuArt,gr,x0,o) => { RAUM_ART[neuArt+'V'] = {...RAUM_ART[art+'V'],schraeg:{y:330,zy:-30},steig:74,...o}; WACHS(neuArt,gr,x0,o.dichte || 1,{platz:o.platz}); };
+  const ORT = (art,neuArt,gr,x0,o) => { RAUM_ART[neuArt+'V'] = {...RAUM_ART[art+'V'],schraeg:{y:300,zy:-31},steig:74,...o}; WACHS(neuArt,gr,x0,o.dichte || 1,{platz:o.platz}); };
   // ruhige Wand ohne Wandbild: w = [Fuge, dunkel, mittel, hell], dazu der Boden des alten Raums
   const ruhig = (art,w,rand) => (x,y,TT,h) => { if (TT <= 0 || y-h.boden(x) < 62) return RAUM_ART[art+'V'].stoff(x,y,TT,h); const [d,n] = BAU3D.zell(x/46+.3*Math.sin(y/40),y/30,.75); return [d < .07 ? -7 : 5*n+3*h.sn(x/9,y/9,4),d < .07 ? w[0] : n > .66 ? w[3] : n > .33 ? w[2] : w[1]]; };
   const zeit = h => h.t-20, gs = h => kl(h.w ? (h.w.xr-h.w.xl)/420 : 1,.5,1.1);
@@ -113,4 +135,38 @@
         volk(h,'g0',[{x:0,z:0}]); h.ruck = .9*puls(3.9,4.1,5.1,5.4,z)*(.5+.5*Math.sin(z*26)); },
       platz:(h,{zahl,q}) => { const f = um(h), U = [[-.12,-84,0,1],[-.55,-116,.2],[.3,-98,3.0],[-.62,-66,-.3],[.24,-30,2.9],[-.36,-26,.2],[.68,-112,-1.5],[-.88,-24,.4],[.88,-32,2.8],[-.16,-112,1.4],[.44,-176,.2],[-.45,-172,3.1],[.56,-26,3.2],[-.9,-94,1.3],[.72,-68,2.6],[.2,-146,.1],[.88,-160,1.6],[-.82,-178,-.1],[0,-24,.1],[.46,-74,-.4]];
         return U.slice(0,zahl).map(([u,Q,ry,sch],i) => { const [x] = f([u,Q]); return {x:x+(sch ? 46*(h.k5 || 0) : 0),z:Q,q:q*(.92+.12*zz(i,3)),ry,ko:sch ? 0 : false,...(i%4 === 2 ? {akt:'grab',takt:.3,pause:.35} : {})}; }); }}); }
+
+  // ---- GLUTWESPE: drei Nestkugeln aus verkohltem Papier, innen glüht es. Beim Ereignis heben sich die Schalen ab und schließen sich wieder
+  { const T = teil('og'), SCH = ['#6b2a16','#8c3a18','#4a1d14','#b3561f'], KU = [[34,62,-104,56,0],[-138,27,-58,24,1],[164,30,-140,27,2],[-92,22,-158,20,3]];
+    const BR = [0,.2,.31,.52,.63,.86,1], LG = [-1.35,-.72,-.12,.5,1.12];
+    const schale = (i,j,sd) => { const g = neu(), n = 5-(j === 3 ? 1 : 0), i2 = i%n, br = .9+.5*zz(i,j+sd), a0 = (i2+zz(i,j+4)*.35)/n*TAU+j*1.3+sd, a1 = a0+TAU/n*br*.86, b1 = LG[j+1]+.05, b0 = LG[j]-.1; gitter(g,(u,v) => { const dick = u < .5, U = dick ? u*2 : 2-u*2, w = v, riss = .16*Math.abs(Math.sin(w*7+i*2+sd))+.1*Math.sin(w*17+i), b = mix(b1,b0-riss*(.5+.5*zz(i,3)),U), a = mix(a0,a1,w)+.05*Math.sin(U*5+i), R = (dick ? 1.03 : .96)+.055*U+.018*Math.sin(w*9+j); return [Math.cos(b)*Math.cos(a)*R,Math.sin(b)*R,Math.cos(b)*Math.sin(a)*R]; },22,26,(u,v) => { const U = u < .5 ? u*2 : 2-u*2; return U > .93 ? '#ffb347' : u >= .5 ? '#ff8a24' : U > .84 ? '#d8661f' : (U*6+.35*Math.sin(v*11+i))%1 < .3 ? SCH[(i+j)%3] : (U*6+.35*Math.sin(v*11+i))%1 > .8 ? SCH[3] : SCH[(i+j+1)%3]; }); return g; };
+    ORT('glut','glutO','mittel',30,{dichte:.8,stoff:(x,y,TT,h) => { const q = RAUM_ART.glutV.stoff(x,y,TT,h); if (TT <= 0) return q; const un = y-h.boden(x) < 74, [d,n] = BAU3D.zell(x/38+.4*Math.sin(y/22),y/(un ? 17 : 34),.8); return d < .075 ? [-6,un ? (h.sn(x/40,y/30,3) > .42 ? '#ff9130' : '#8a3214') : '#1c100f'] : [5*n,un ? (n > .6 ? '#4b2c24' : '#3d241f') : n > .6 ? '#38231f' : n > .3 ? '#30201d' : '#291a18']; },
+      fest:(h,D) => { const S = h.sam(D,{linie:1.7}); gruppe(h,20,-90,30,190,80,4,(x,y,z,k,q) => { const g = neu(); stein(g,[0,1,0],q(3,8),['#4a2f28','#2c1b19','#6a4034'][k%3],k,.7); pl(S,g,M.ort(x,y,z)); }); S.ab(); },
+      leben:h => { const z = zeit(h), s = gs(h), auf = wei(3.5,4.7,z)*(1-wei(6,7.6,z)); KU.forEach(([x,y,Q,r,sd],n) => { if (n >= [1,2,2,3,4][h.st-1]) return; const R = r*s, B = M.kette(M.ort(x*s+(n ? 0 : 0),h.bodY(x*s,Q)+y*s,Q),M.ry(.12*Math.sin(h.t*.3+n)+n),M.rz(.06*(n%2 ? 1 : -1)));
+          leg(h,T(h,'ke',() => { const g = neu(); kugel(g,[0,0,0],[.86,.86,.86],(u,v) => { const w = Math.sin(v*TAU*4+u*9)+Math.sin(u*17+v*12); return w > .9 ? '#fff0a8' : w > -.3 ? '#ffc948' : '#ff9a2e'; },22,30); return g; }),M.kette(B,M.gr(R*(1+.02*Math.sin(h.t*2+n)+.05*auf))),{linie:.8,hell:.4,ohneSch:1});
+          for (let j=0;j<4;j++) for (let i=0;i<(j === 3 ? 4 : 5);i++){ if (j === 2 && i === (sd+1)%5 || j === 1 && i === (sd+3)%5) continue; const nn = j === 3 ? 4 : 5, a = (i+zz(i,j+4)*.35+.45)/nn*TAU+j*1.3+n%2, b = (LG[j]+LG[j+1])/2, o = kl(auf*1.5-.5*zz(i,j+2),0,1), d = R*(.03+.02*Math.sin(h.t*1.3+i+j)+.62*o); leg(h,T(h,'s'+j+i+(n%2),() => schale(i,j,n%2)),M.kette(B,M.ort(Math.cos(b)*Math.cos(a)*d,Math.sin(b)*d*.7,Math.cos(b)*Math.sin(a)*d),M.gr(R)),{linie:1.7}); } });
+        // Glutzungen auf der großen Kugel: gebogenes brennendes Papier
+        for (let i=0;i<5;i++){ const s2 = s*(.8+.3*Math.sin(h.t*3+i*2)), a = (i-2)*.36; leg(h,T(h,'zu'+i,() => { const g = neu(); gitter(g,(u,v) => { const w = v*TAU, q = 7*Math.sin(Math.PI*Math.pow(u*.94+.05,.6)); return [Math.cos(w)*q+7*Math.sin(u*3+i),u*30,Math.sin(w)*q*.6]; },12,10,(u,v) => u > .72 ? '#e8501a' : u > .35 ? '#ff8f2a' : '#ffd25a'); return g; }),M.kette(M.ort((34+Math.sin(a)*50)*s,h.bodY(34*s,-104)+(62+Math.cos(a)*52)*s,-100+i%2*6),M.rz(-a*.8),M.gr(s2)),{linie:1.3,hell:.25,ohneSch:1}); }
+        h.lichter = [[34*s,-40,-90,200,'#ff9a3a',.6+.35*auf]]; volk(h,'glut',[{x:0,z:0}]); }}); }
+
+  // ---- BLAUE RUCKSACKTERMITE: die Kristallbrücke. Ein umgestürzter Riesenkristall liegt quer im Raum, das Volk zieht darüber
+  { const T = teil('oz'), KR = ['#a8d4f6','#4f93dc','#2c62b8','#1f4a96','#74b2ec','#2a58a8'], kris = (l,r,sd) => { const g = neu(); gitter(g,(u,v) => { const e = Math.floor(v*6+.0001), f = v*6-e, a = e/6*TAU+sd, b = (e+1)/6*TAU+sd, R = r*(u < .1 ? .82+1.8*u : u < .8 ? 1-.1*(u-.1) : .93*(1-(u-.8)/.2)); return [l*u,mix(Math.cos(a),Math.cos(b),f)*R,mix(Math.sin(a),Math.sin(b),f)*R*(1+.12*Math.sin(sd))]; },20,24,(u,v) => { const e = Math.floor(v*6+.0001)%6, f = v*6-Math.floor(v*6+.0001); return u > .8 ? KR[(e+1)%6 === 1 ? 0 : (e+4)%6] : f < .06 ? '#d8eeff' : (u*7+f*1.6+e*.37)%1 < .05 ? '#86bdf0' : (u*4+f*.7+e*.61)%1 > .82 ? KR[(e+4)%6] : KR[e]; }); return g; };
+    const A = h => { const s = gs(h); return [[-150*s,h.bodY(-150*s,-46)+14*s,-46],[156*s,h.bodY(156*s,-138)+74*s,-138]]; }, oben = (h,u,d = 25) => { const [a,b] = A(h); return [mix(a[0],b[0],u),mix(a[1],b[1],u)+d*gs(h)*(1-.12*u),mix(a[2],b[2],u)]; };
+    ORT('druse','druseO','klein',0,{dichte:.75,stoff:ruhig('druse',['#182552','#24397a','#2b4489','#335099']),
+      fest:(h,D) => { const S = h.sam(D,{linie:1.7}), s = gs(h), [a,b] = A(h); pl(S,kris(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])*1.12,27*s,.5),M.achse(a,V.sub(b,a)));
+        // Stütze hinten und Splitterfelder, aus denen neue Säulen wachsen
+        for (const [x,z,l,n,m2,r] of [[118,-150,84,.16,.1,15],[146,-128,54,-.3,.2,11],[96,-134,42,.45,-.1,9],[-150,-150,86,.24,.1,14],[-124,-162,58,-.18,0,10],[-168,-128,44,.42,.2,8],[20,-176,64,-.12,.1,11],[186,-60,40,-.28,.1,9],[172,-44,24,.3,.2,6]]) if (Math.abs(x*s) < h.w.xr-16) pl(S,kris(l*s,r*s,x),M.ort(x*s,h.bodY(x*s,z)-4,z),M.rx(m2),M.rz(1.57-n));
+        gruppe(h,0,-80,34,180,70,4,(x,y,z,k,q) => { const g = neu(); stein(g,[0,1,0],q(2,6),KR[k%6],k,.6); pl(S,g,M.ort(x,y,z)); }); S.ab(); },
+      leben:h => { const z = zeit(h), s = gs(h), [a,b] = A(h); for (let i=0;i<9;i++){ const u = .16+.085*i, k = wei(3.5+.16*i,4.1+.16*i,z)*(1-wei(6.4+.1*i,7.2+.1*i,z)), l = (12+10*zz(i,3)+46*k*(1+.12*Math.sin(z*9+i)*(1-k)))*s, P = oben(h,u,16), v = i%2 ? 1 : -1; leg(h,T(h,'w'+i%5,() => kris(1,.2,i%5)),M.kette(M.ort(P[0],P[1],P[2]+v*13*s),M.rx(v*(.75+.2*zz(i,6))),M.rz(1.57+.5*(zz(i,8)-.5)),M.gr(l)),{linie:1.4}); }
+        volk(h,'t4',[{x:0,z:0}]); },
+      platz:(h,{zahl,q,xl,xr}) => { const L = [], W = Array.from({length:14},(_,i) => { const u = .03+.8*i/13; return oben(h,u); }), n1 = Math.round(zahl*.4); for (let i=0;i<n1;i++) L.push({weg:W,n:[-.2,1,.12],q:q*.95,tempo:.028,o:(i+.3*zz(i,3))/n1,ko:false}); return L.concat(h.w.streu(h,zahl-n1)); }}); }
+
+  // ---- PICASSO-WANZE: die Mosaikschlange. Eine geschwungene Mauer aus bunten Scherben windet sich durch den Raum, die Muster wandern
+  { const T = teil('om'), F = ['#1f8f86','#f2c230','#e0502e','#f6efd8','#2f6fc0','#17344f','#e88fa0','#7cc04a'], P0 = [[-168,-62],[-128,-104],[-82,-92],[-52,-54],[-6,-48],[26,-88],[58,-138],[108,-142],[140,-104],[170,-84]];
+    const linie = (h,u) => { const s = gs(h), q = Math.min(P0.length-1.001,Math.max(0,u)*(P0.length-1)), i = Math.floor(q), f = q-i, p = k => P0[kl(k,0,P0.length-1)], c = d => { const a = p(i-1)[d], b = p(i)[d], e = p(i+1)[d], g = p(i+2)[d]; return .5*(2*b+(e-a)*f+(2*a-5*b+4*e-g)*f*f+(3*b-a-3*e+g)*f*f*f); }; return [c(0)*s,c(1)]; }, hoch = u => 30+16*Math.sin(u*9+.6)+16*u;
+    const mauer = (h,ver) => { const g = neu(), s = gs(h); gitter(g,(u,v) => { const uu = kl((u-.02)/.96,0,1), e = Math.sqrt(kl(Math.min(u,1-u)/.03,0,1)), [x,z] = linie(h,uu), [x1,z1] = linie(h,Math.max(0,uu-.01)), [x2,z2] = linie(h,Math.min(1,uu+.01)), l = Math.hypot(x2-x1,z2-z1) || 1, a = v*Math.PI, d = 13*s*e*Math.cos(a), H = hoch(uu)*s*(.3+.7*e); return [x-(z2-z1)/l*d,h.bodY(x,z)-5+H*Math.pow(Math.sin(a),.5),z+(x2-x1)/l*d]; },330,44,(u,v) => { const X = u*31, Y = v*5.4, [d,n] = BAU3D.zell(X,Y,.72), kr = Math.hypot((u*7)%1-.5,(v-.5)*1.7), w = Math.floor(n*97), auge = kr < .13, ring = kr < .24, k = Math.floor(u*7)+ver; return d < .1 ? '#e9dfc4' : auge ? '#17344f' : ring ? F[(k*3+1)%8] : kr < .34 ? F[(k*5+3)%8] : F[[0,4,0,5,0,7,3][w%7]]; }); return g; };
+    ORT('mosaik','mosaikO','klein',6,{dichte:.85,stoff:ruhig('mosaik',['#0f2a33','#173e48','#1c4a54','#225862']),
+      fest:(h,D) => { const S = h.sam(D,{linie:1.4}); gruppe(h,0,-90,46,190,80,4,(x,y,z,k,q) => { const g = neu(); stein(g,[0,.4,0],q(2.5,5.5),F[k%8],k,.35); pl(S,g,M.ort(x,y,z)); }); S.ab(); },
+      leben:h => { const z = zeit(h), ver = z > 3.6 && z < 7.4 ? 1+Math.floor((z-3.6)/.63) : 0; leg(h,T(h,'ma'+ver,() => mauer(h,ver)),M.kette(M.ort(0,ver ? 2.2*Math.abs(Math.sin((z-3.6)/.63*Math.PI)) : 0,0)),{linie:1.9}); volk(h,'z4',[{x:0,z:0}]); },
+      platz:(h,{zahl,q}) => { const s = gs(h), L = [], n1 = Math.round(zahl*.35), W = Array.from({length:30},(_,i) => { const u = .04+.92*i/29, [x,z] = linie(h,u); return [x,h.bodY(x,z)-4+hoch(u)*s,z]; }); for (let i=0;i<n1;i++) L.push({weg:W,q:q*.92,tempo:.016,o:(i+.3*zz(i,3))/n1,ko:false}); return L.concat(h.w.streu(h,zahl-n1)); }}); }
 })();
