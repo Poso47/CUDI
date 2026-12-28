@@ -38,12 +38,12 @@
       for (let i=0;i<5;i++){ const p = (t*.17+i/5)%1, q = auf(h,1.5,.97); h.puff(q[0]+Math.sin(p*6+i*2)*(6+14*p),q[1]+4+p*58,q[2]+12,3+10*p,.3*Math.sin(Math.PI*Math.min(1,p*1.15+.05)),'#e8dcc4'); }
       const traeg = Q => { leg(h,teil(h,'tn',() => { const g = nadel(150,NF[2],8); return g; }),M.kette(Q,M.ry(Math.PI/2+.2),M.gr(1,1.9,1.9)),{linie:1.1}); };
       // Straßen am Hang: hinauf mit Nadel, hinunter leer, bei Alarm feuert jede von ihrem Platz
-      for (let i=0;i<6;i++){ const auf1 = i%3 !== 2, o = [.1,.62,.2,.7,.3,.78][i], A = [.3,.82,1.42,1.86,2.32,2.82][i], k = kp(.12*i), dran = k > 0 && k < 1 && true, lauf = z => (((auf1 ? z : -z)*.07+o)%1+1)%1, z = k >= 1 ? t-3.7 : dran ? 23.4+.12*i : t, p = lauf(z), u = .05+.72*p, a = A+.1*Math.sin(u*6+i), P = auf(h,a,u,2), Q = auf(h,a+.1*(Math.sin((u+.02)*6+i)-Math.sin(u*6+i)),Math.min(1,u+.02),2); let f = V.norm([Q[0]-P[0],Q[1]-P[1],Q[2]-P[2]]); if (!auf1) f = f.map(v => -v); const n = V.norm([Math.cos(a)*.62,.66,Math.sin(a)*.8+.2]), s = V.norm(V.cross(f,n)), n2 = V.cross(s,f), ein = Math.min(1,p*9,(1-p)*9), qg = .165*ein;
-        T3(h,P[0],P[2],{y:P[1],mat:[...f,0,...n2,0,...s,0,...P,1],q:qg,st:1+i%3,t:t+i,akt:dran ? 'kraft' : auf1 ? 'trag' : 'lauf',ph:dran ? k : t*1.5+o,last:traeg,fern:.6}); }
-      // vorn: Kriegerin (Stufe 5), Jägerin (Stufe 4), Gräberin (Stufe 2)
-      const k5 = kp(0), k4 = kp(.45), an = k => k > 0 && k < 1; T3(h,-92,-34,{q:.4,st:5,t,ry:-.32+.05*Math.sin(t*.5),kopf:an(k5) ? 0 : .3*Math.sin(t*.6),akt:an(k5) ? 'kraft' : 'ruhe',ph:k5});
-      const b4 = ((t*.19)%1-.2)/.28; T3(h,150,-26,{q:.29,st:4,t:t+2,ry:Math.PI+.35,kopf:an(k4) ? 0 : .3*Math.sin(t*.5+2),akt:an(k4) ? 'kraft' : b4 > 0 && b4 < 1 ? 'biss' : 'ruhe',ph:an(k4) ? k4 : b4});
-      T3(h,-196,-14,{q:.2,st:2,t:t+4,ry:Math.PI-.2,akt:'grab',ph:(t*.42)%1}); // wo die Säure aufschlägt, dampft es kurz
+      for (let j=0;j<12;j++){ const i = j%6, auf1 = i%3 !== 2, o = [.1,.62,.2,.7,.3,.78][i]+(j > 5 ? .5 : 0), A = [.3,.82,1.42,1.86,2.32,2.82][i], k = kp(.12*i), dran = k > 0 && k < 1 && true, lauf = z => (((auf1 ? z : -z)*.07+o)%1+1)%1, z = k >= 1 ? t-3.7 : dran ? 23.4+.12*i : t, p = lauf(z), u = .05+.72*p, a = A+.1*Math.sin(u*6+i), P = auf(h,a,u,2), Q = auf(h,a+.1*(Math.sin((u+.02)*6+i)-Math.sin(u*6+i)),Math.min(1,u+.02),2); let f = V.norm([Q[0]-P[0],Q[1]-P[1],Q[2]-P[2]]); if (!auf1) f = f.map(v => -v); const n = V.norm([Math.cos(a)*.62,.66,Math.sin(a)*.8+.2]), s = V.norm(V.cross(f,n)), n2 = V.cross(s,f), ein = Math.min(1,p*9,(1-p)*9), qg = .155*ein;
+        T3(h,P[0],P[2],{y:P[1],mat:[...f,0,...n2,0,...s,0,...P,1],q:qg,st:5,t:t+j*1.7,akt:dran ? 'kraft' : auf1 ? 'trag' : 'lauf',ph:dran ? k : t*1.5+o,last:traeg,fern:.6}); }
+      // volle Belegung: 16 Tiere auf 8 Blöcken, alle auf der Stufe des Reviers. Zwölf am Hang, vier vorn
+      const k5 = kp(0), k4 = kp(.45), an = k => k > 0 && k < 1; T3(h,-92,-30,{q:.31,st:5,t,ry:-.32+.05*Math.sin(t*.5),kopf:an(k5) ? 0 : .3*Math.sin(t*.6),akt:an(k5) ? 'kraft' : 'ruhe',ph:k5});
+      const b4 = ((t*.19)%1-.2)/.28; T3(h,150,-26,{q:.28,st:5,t:t+2,ry:Math.PI+.35,kopf:an(k4) ? 0 : .3*Math.sin(t*.5+2),akt:an(k4) ? 'kraft' : b4 > 0 && b4 < 1 ? 'biss' : 'ruhe',ph:an(k4) ? k4 : b4});
+      T3(h,-172,-62,{q:.25,st:5,t:t+7,ry:Math.PI-.9,neig:.2,akt:'ruhe'}); T3(h,-200,-12,{q:.24,st:5,t:t+4,ry:Math.PI-.2,akt:'grab',ph:(t*.42)%1}); // wo die Säure aufschlägt, dampft es kurz
       for (const [k0,x0,r] of [[0,44,1],[.45,54,-1]]) for (const s0 of [.47,.75]) for (let i=0;i<7;i++){ const p = (kp(k0)-s0-i*.012)/.26; if (p <= 0 || p >= 1) continue; const x = x0+r*(i*13-30), zz = -14-(i%3)*12; h.puff(x+4*Math.sin(p*5+i),h.bodY(x,zz)+3+p*34,zz,3+9*p,.55*(1-p),i%2 ? '#e6ea9a' : '#f1edc8'); }
       },
     kamera:() => ({hint:'#603820',sonne:[-.5,.5,.7]})};
