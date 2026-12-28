@@ -103,5 +103,5 @@ kraft:1,
     if (hp.salve !== undefined && A.kraft === 'saeure') [.29,.57].forEach((s0,n) => { for (let i=0;i<26;i++){ const u = (hp.salve-s0-i*.0032)/.23; if (u <= 0 || u >= 1) continue; const e = M.pkt(G,[-152,0,0]), d = M.ri(R,[1,0,0]), v = 1+.34*Math.sin(i*7.3+n), l = Math.hypot(d[0],d[2])*q || 1, w = .22*Math.sin(i*3.7+n*2), X = d[0]/l*q, Zz = d[2]/l*q, weit = 330*(o.fern || 1)*q*v*u, r = q*(1-.35*u), yy = e[1]+q*(150*u*(1.15+.25*Math.sin(i*5.1))-265*u*u); if (yy < (o.y ?? h.bodY(e[0],e[2]))+2) continue; leg(T('tr'+i%3,() => tropfG([9.5,6.5,4.4][i%3])),M.kette(M.ort(e[0]+(X*Math.cos(w)-Zz*Math.sin(w))*weit,yy,e[2]+(Zz*Math.cos(w)+X*Math.sin(w))*weit),M.ry(ry),M.gr(r)),{linie:1.1,hell:.3}); } });
     if (hp.krumen !== undefined) for (let i=0;i<7;i++){ const u = (hp.krumen-.36-i*.012)/.4; if (u <= 0 || u >= 1) continue; const e = M.pkt(B,[205+Math.sin(i*4)*16-40*u*(1+i%3*.4),6+q*0+95*u*(1-u)*(1.1+.4*Math.sin(i*3)),Math.sin(i*2.6)*46*u]); leg(T('kr'+i%2,() => { const g = neu(); D3.stein(g,[0,0,0],[8,5.5][i%2],['#8a5a3e','#6b4338'][i%2],i,.8); return g; }),M.kette(M.ort(...e),M.rz(u*9+i),M.gr(q)),{linie:1.1}); } };
     tier.akte = Object.keys(HALT); return tier; };
-  for (const k in ART) TIER3D[k] = ameise(k); TIER3D.ameisen = ART;
+  for (const k in ART) TIER3D[k] = ameise(k); TIER3D.ameisen = ART; TIER3D.halt = HALT;
 })();

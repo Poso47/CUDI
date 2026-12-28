@@ -10,6 +10,8 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 
 **Zweite Fassung der zehn Ameisenreviere (28.12., ○):** nach dem 2D-Stufenbild umgebaut, Dichte wie Mondgarten. Dornameise: goldene Dornenkrone in Sandstein. Schildkrötenameise: Panzerplatten und Nebentore. Schnappkieferameise: Splitterreihen von Decke und Boden schlagen zusammen. Wanderameise: Herbstlaubwand. Bulldoggenameise: warmer Kies. Patronenameise: Holzherz im Wurzelgeflecht, eine Blüte geht darauf auf (keine Augen in der Wand mehr). Feuerameise: Hügel füllt den Raum, das Hochwasser kommt erst beim Ereignis. Treiberameise: Torberg aus roten Schichten, Ameisenvorhang.
 
+**Wespen fertig in 3D (28.12., ○):** `tier-insekten.js`, `raum-wespen.js`, Film `vorlagen/nest3d2/wespen.mp4`. Gemeine Wespe: Papierstadt, Läden klappen auf, Köpfe schauen heraus. Feldwespe: Schirmwabe schließt sich zur Knospe. Hornisse: vier Etagen in der Eiche, Staffelstart. Riesenhornisse: Nest mit Augen und vier Flügeln hebt ab. Tarantulafalke: Schlucht im Abendrot, Felsfalten öffnen sich, der große Falke schaut heraus, Sand zieht durch.
+
 **Schon benutzte Ereignisse (nicht wiederholen):** Mond öffnet sich, Säuresalve, Zapfen kracht herunter, letztes Blatt wird zugenäht, Bogen bäumt sich auf, Floß im Seegang, Dornen reihum, Rolltür schließt, Kiefer schnappt zu, Rippen werden zur Brücke, Kopf hebt sich und beißt, Herzschlag treibt Wurzeln und der Baum schaut zurück.
 
 **NEU** = von Grund auf neue Idee · **UMBAU** = Thema bleibt, Bauform wird neu · **BLEIBT** = bestätigte Vorlage trägt, bekommt 3D-Form und Ereignis
