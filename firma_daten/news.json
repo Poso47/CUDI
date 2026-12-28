@@ -1,8 +1,10 @@
 {
- "erzeugt": "2026-12-27T21:39:39Z",
+ "erzeugt": "2026-12-28T00:51:03Z",
  "anzahl": 60,
- "bestaetigt": 17,
- "hinweise": [],
+ "bestaetigt": 12,
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
@@ -11,10 +13,10 @@
    "link": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-27T17:15:00Z",
+   "zeit": "2026-12-27T21:55:31Z",
    "status": "bestätigt",
-   "n_quellen": 6,
-   "unabhaengig_n": 6,
+   "n_quellen": 5,
+   "unabhaengig_n": 5,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -35,19 +37,11 @@
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "theguardian.com",
-     "titel": "At least 21 killed in stadium crush before French rapper Cameroon show | Cameroon",
-     "link": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
-     "eigentuemer": "gehört Guardian Media Group",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
      "quelle": "Wikipedia · Reuters",
      "titel": "A fire at a retirement home in Porto Belo , Santa Catarina , Brazil , kills 14 people and injures seven others.",
      "link": "https://www.reuters.com/world/americas/least-13-killed-7-injured-brazil-retirement-home-fire-afp-reports-2026-12-26/",
      "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 3,
+     "gruppe": 2,
      "zaehlt_nicht": ""
     },
     {
@@ -55,6 +49,14 @@
      "titel": "A Paraguayan Army official reports that storms and floods associated with El Niño have killed at least 28 people nationwide since December…",
      "link": "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount",
      "eigentuemer": "gehört Agence France-Presse",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "Three people are killed and seven others are injured in a car bombing in Mezzeh , Damascus , Syria .",
+     "link": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus",
+     "eigentuemer": "staatlich (Katar)",
      "gruppe": 4,
      "zaehlt_nicht": ""
     }
@@ -138,8 +140,8 @@
     },
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Serbia: Student List's Radomir Saicic set to win presidential election",
-     "link": "https://www.dw.com/en/serbia-student-list-s-radomir-saicic-set-to-win-presidential-election/a-80299723?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Serbia's student movement declares victory in presidential election",
+     "link": "https://www.dw.com/en/serbia-s-student-movement-declares-victory-in-presidential-election/a-80299723?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -210,47 +212,6 @@
    ]
   },
   {
-   "titel": "Sorge vor einem möglichen Militäreinsatz der USA in Kuba",
-   "kurz": "Sorge vor einem möglichen Militäreinsatz der USA in Kuba",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707392.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-27T20:25:19+01:00",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "spiegel.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Sorge vor einem möglichen Militäreinsatz der USA in Kuba",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707392.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Kuba sieht sich für möglichen US-Militäreinsatz gewappnet",
-     "link": "https://www.dw.com/de/kuba-sieht-sich-für-möglichen-us-militäreinsatz-gewappnet/a-80299737?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "spiegel.de",
-     "titel": "US - Politiker warnen vor möglichem Militäreinsatz gegen Kuba",
-     "link": "https://www.spiegel.de/ausland/us-politiker-warnen-vor-moeglichem-militaereinsatz-gegen-kuba-a-b450f5c6-f1f9-40f9-a11e-83166b0c9183",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
    "kurz": "On Sunday, Congo's Health Ministry said 14,001 cases have been recorded since the outbreak was declared in May, including 7,066 deaths.",
    "link": "https://www.npr.org/2026/12/27/g-s1-161236/number-of-confirmed-ebola-cases-in-congo-tops-14000-government-says",
@@ -290,43 +251,12 @@
    ]
   },
   {
-   "titel": "Wie hat dir der letzte Tatort mit Bibi und Moritz aus Wien gefallen ?",
-   "kurz": "",
-   "link": "https://web.de/magazine/unterhaltung/filme-serien-kino/tatort/letzte-tatort-bibi-moritz-wien-43080008",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T21:15:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "web.de",
-     "titel": "Wie hat dir der letzte Tatort mit Bibi und Moritz aus Wien gefallen ?",
-     "link": "https://web.de/magazine/unterhaltung/filme-serien-kino/tatort/letzte-tatort-bibi-moritz-wien-43080008",
-     "eigentuemer": "gehört Ionos und United Internet",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "t-online.de",
-     "titel": "ARD : Harald Krassnitzer und Adele Neuhauser über letzten Tatort aus Wien",
-     "link": "https://www.t-online.de/unterhaltung/stars/id_101584346/ard-harald-krassnitzer-und-adele-neuhauser-ueber-letzten-tatort-aus-wien.html",
-     "eigentuemer": "gehört Ströer",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mehr als 100 Verletzte nach gewaltsamen Protesten gegen die neue Regierung in Israel",
-   "kurz": "Mehr als 100 Verletzte nach gewaltsamen Protesten gegen die neue Regierung in Israel",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707394.html",
+   "titel": "Erneut Ausschreitungen bei Protesten gegen Israels neue Regierung",
+   "kurz": "Erneut Ausschreitungen bei Protesten gegen Israels neue Regierung",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1707428.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T20:27:32+01:00",
+   "zeit": "2026-12-27T23:33:59+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -335,8 +265,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Mehr als 100 Verletzte nach gewaltsamen Protesten gegen die neue Regierung in Israel",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707394.html",
+     "titel": "Erneut Ausschreitungen bei Protesten gegen Israels neue Regierung",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1707428.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -345,6 +275,37 @@
      "quelle": "Deutsche Welle",
      "titel": "Wieder Krawalle bei Protesten gegen Regierung in Israel",
      "link": "https://www.dw.com/de/wieder-krawalle-bei-protesten-gegen-regierung-in-israel/a-80300665?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Sorgen vor einer möglichen Invasion des US-Militärs in Kuba",
+   "kurz": "Sorgen vor einer möglichen Invasion des US-Militärs in Kuba",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1707426.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T23:29:46+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Sorgen vor einer möglichen Invasion des US-Militärs in Kuba",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1707426.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Kuba sieht sich für möglichen US-Militäreinsatz gewappnet",
+     "link": "https://www.dw.com/de/kuba-sieht-sich-für-möglichen-us-militäreinsatz-gewappnet/a-80299737?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -377,70 +338,6 @@
      "titel": "Mehr als 20 Tote bei Massenpanik in Kamerun",
      "link": "https://www.dw.com/de/mehr-als-20-tote-bei-massenpanik-in-kamerun/a-80300939?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ukrainekrieg : Selenskyj meldet Treffer mit neuer ballistischer Rakete in Russland",
-   "kurz": "",
-   "link": "https://www.spiegel.de/ausland/ukrainekrieg-selenskyj-meldet-treffer-mit-neuer-ballistischer-rakete-in-russland-a-f7fc82d5-503b-463e-af1a-3c6711797cca",
-   "quelle": "spiegel.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T18:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "spiegel.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "spiegel.de",
-     "titel": "Ukrainekrieg : Selenskyj meldet Treffer mit neuer ballistischer Rakete in Russland",
-     "link": "https://www.spiegel.de/ausland/ukrainekrieg-selenskyj-meldet-treffer-mit-neuer-ballistischer-rakete-in-russland-a-f7fc82d5-503b-463e-af1a-3c6711797cca",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "t-online.de",
-     "titel": "Ukraine : Neue ballistische Rakete FP - 7 trifft Ziel in Russland",
-     "link": "https://www.t-online.de/nachrichten/ausland/internationale-politik/id_101593882/ukraine-neue-ballistische-rakete-fp-7-trifft-ziel-in-russland.html",
-     "eigentuemer": "gehört Ströer",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Record Himalayan snow and rain raises threat of avalanches and landslides",
-   "kurz": "At least 12 people have died in the region in the past 48 hours, with experts linking El Niño to the heavier precipitation.",
-   "link": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-27T18:18:37Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Record Himalayan snow and rain raises threat of avalanches and landslides",
-     "link": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "economictimes.indiatimes.com",
-     "titel": "11 dead in J - K amid heavy rain and snow ; northern states record above - normal minimums",
-     "link": "https://economictimes.indiatimes.com/news/india/11-dead-in-j-k-amid-heavy-rain-and-snow-northern-states-record-above-normal-minimums/articleshow/137085651.cms",
-     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -571,65 +468,93 @@
    ]
   },
   {
-   "titel": "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District , Azad…",
-   "kurz": "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District , Azad Kashmir , Pakistan .",
-   "link": "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html",
-   "quelle": "Wikipedia · UrduPoint",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
+   "titel": "Saicic gewinnt laut Teilergebnis Serbiens Präsidentenwahl",
+   "kurz": "Vor zwei Monaten triumphierte die Studentenliste bei Serbiens Parlamentswahlen über Langzeitmachthaber Vucic. Nun hat ihr Kandidat offenbar auch die Wahl für…",
+   "link": "https://www.tagesschau.de/ausland/europa/serbien-praesident-wahl-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-28T00:36:34+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "urdupoint.com"
-   ],
+   "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Wikipedia · UrduPoint",
-     "titel": "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District , Azad…",
-     "link": "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Tagesschau",
+     "titel": "Präsidentschaftswahl in Serbien: Radomir Saicic gewinnt mit deutlichem Vorsprung",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1707422.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "The death toll from a landslide two days ago in San Gaban District , Puno , Peru , increases to 64 people.",
-     "link": "https://www.aljazeera.com/news/2026/12/25/peru-landslide-death-toll-climbs-to-64-as-rescue-operations-continue",
-     "eigentuemer": "staatlich (Katar)",
-     "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "The Tokyo District Court in Japan sentences a former army officer to 18 months in prison , suspended for four years, for unlawfully…",
-   "kurz": "The Tokyo District Court in Japan sentences a former army officer to 18 months in prison , suspended for four years, for unlawfully entering the Chinese…",
-   "link": "https://www.rfi.fr/en/international-news/20261224-suspended-sentence-for-japanese-patriot-who-stormed-china-embassy",
-   "quelle": "Wikipedia · AFP via RFI",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
+   "titel": "Der Winter nach der Flutkatastrophe in Nepal",
+   "kurz": "Der Winter nach der Flutkatastrophe in Nepal",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1707430.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T23:36:30+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Wikipedia · AFP via RFI",
-     "titel": "The Tokyo District Court in Japan sentences a former army officer to 18 months in prison , suspended for four years, for unlawfully…",
-     "link": "https://www.rfi.fr/en/international-news/20261224-suspended-sentence-for-japanese-patriot-who-stormed-china-embassy",
-     "eigentuemer": "gehört Radio France internationale und France Médias Monde",
+     "quelle": "Tagesschau",
+     "titel": "Der Winter nach der Flutkatastrophe in Nepal",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1707430.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
-    },
+    }
+   ]
+  },
+  {
+   "titel": "Andreas Herz, ARD Wien, zzt. Belgrad, zum Ergebnis der serbischen Präsidentschaftswahl",
+   "kurz": "Andreas Herz, ARD Wien, zzt. Belgrad, zum Ergebnis der serbischen Präsidentschaftswahl",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1707424.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T23:21:27+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
     {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "The Seoul High Court in South Korea increases Unification Church leader Hak Ja Han 's prison sentence from two years to 28 months for…",
-     "link": "https://www.reuters.com/world/asia-pacific/seoul-appeals-court-gives-2-years-4-months-jail-term-unification-church-leader-2026-12-24/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 1,
+     "quelle": "Tagesschau",
+     "titel": "Andreas Herz, ARD Wien, zzt. Belgrad, zum Ergebnis der serbischen Präsidentschaftswahl",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1707424.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Record Himalayan snow and rain raises threat of avalanches and landslides",
+   "kurz": "At least 12 people have died in the region in the past 48 hours, with experts linking El Niño to the heavier precipitation.",
+   "link": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T22:37:54Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Record Himalayan snow and rain raises threat of avalanches and landslides",
+     "link": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
@@ -652,236 +577,6 @@
      "titel": "Darts-WM: Schindler mit historischem Neundarter ins Achtelfinale",
      "link": "https://www.sportschau.de/darts/historischer-neundarter-schindler-laesst-ally-pally-beben,darts-wm-dritte-runde-schindler-ratajski-100.html",
      "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Saicic gewinnt laut Prognose Serbiens Präsidentenwahl",
-   "kurz": "Vor zwei Monaten triumphierte die Studentenliste bei Serbiens Parlamentswahlen über Langzeitmachthaber Vucic. Nun hat ihr Kandidat offenbar auch die Wahl für…",
-   "link": "https://www.tagesschau.de/ausland/europa/serbien-praesident-wahl-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-27T22:09:58+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Präsidentschaftswahlen in Serbien",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707396.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Attempted murder arrest after Newport man assaulted",
-   "kurz": "",
-   "link": "https://www.bbc.co.uk/news/articles/cmlyye1q5y51o",
-   "quelle": "bbc.co.uk",
-   "sprache": "en",
-   "zeit": "2026-12-27T21:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bbc.co.uk",
-     "titel": "Attempted murder arrest after Newport man assaulted",
-     "link": "https://www.bbc.co.uk/news/articles/cmlyye1q5y51o",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Michael Moritz Says AI Startups Will Face Funding Squeeze in 2027",
-   "kurz": "",
-   "link": "https://www.businessinsider.com/michael-moritz-ai-startups-funding-freeze-2027-2026-12",
-   "quelle": "businessinsider.com",
-   "sprache": "en",
-   "zeit": "2026-12-27T21:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "businessinsider.com",
-     "titel": "Michael Moritz Says AI Startups Will Face Funding Squeeze in 2027",
-     "link": "https://www.businessinsider.com/michael-moritz-ai-startups-funding-freeze-2027-2026-12",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Google Restricts Cryptography Prompts in Gemini",
-   "kurz": "",
-   "link": "https://www.businessinsider.com/google-gemini-cryptography-research-restrictions-anthropic-openai-math-2026-12",
-   "quelle": "businessinsider.com",
-   "sprache": "en",
-   "zeit": "2026-12-27T21:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "businessinsider.com",
-     "titel": "Google Restricts Cryptography Prompts in Gemini",
-     "link": "https://www.businessinsider.com/google-gemini-cryptography-research-restrictions-anthropic-openai-math-2026-12",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Weihnachtswunder für zwei Kälber – diese Nachrichten machen Hoffnung",
-   "kurz": "",
-   "link": "https://web.de/magazine/wissen/psychologie/polizei-rettet-frisch-geborene-kaelber-nachrichten-optimismus-43082482",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T21:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "web.de",
-     "titel": "Weihnachtswunder für zwei Kälber – diese Nachrichten machen Hoffnung",
-     "link": "https://web.de/magazine/wissen/psychologie/polizei-rettet-frisch-geborene-kaelber-nachrichten-optimismus-43082482",
-     "eigentuemer": "gehört Ionos und United Internet",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Airfryer - Nutzung : Welche Schadstoffe können ins Essen gelangen",
-   "kurz": "",
-   "link": "https://web.de/magazine/ratgeber/essen-trinken/airfryer-schadstoffe-essen-gelangen-43032390",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T21:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "web.de",
-     "titel": "Airfryer - Nutzung : Welche Schadstoffe können ins Essen gelangen",
-     "link": "https://web.de/magazine/ratgeber/essen-trinken/airfryer-schadstoffe-essen-gelangen-43032390",
-     "eigentuemer": "gehört Ionos und United Internet",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Marlene Dietrich blieb zeitlebens ihre eigene Erfindung",
-   "kurz": "",
-   "link": "https://web.de/magazine/unterhaltung/stars/marlene-dietrich-zeitlebens-eigene-erfindung-43089942",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T21:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "web.de",
-     "titel": "Marlene Dietrich blieb zeitlebens ihre eigene Erfindung",
-     "link": "https://web.de/magazine/unterhaltung/stars/marlene-dietrich-zeitlebens-eigene-erfindung-43089942",
-     "eigentuemer": "gehört Ionos und United Internet",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Was hat es eigentlich mit den Raunächten auf sich ?",
-   "kurz": "",
-   "link": "https://web.de/magazine/wissen/geschichte/raunaechten-43078836",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T21:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "web.de",
-     "titel": "Was hat es eigentlich mit den Raunächten auf sich ?",
-     "link": "https://web.de/magazine/wissen/geschichte/raunaechten-43078836",
-     "eigentuemer": "gehört Ionos und United Internet",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Die perfekte Mutter ? Schon im Mittelalter gab es kein Ideal",
-   "kurz": "",
-   "link": "https://web.de/magazine/ratgeber/kind-familie/perfekte-mutter-mittelalter-ideal-43084448",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T21:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "web.de",
-     "titel": "Die perfekte Mutter ? Schon im Mittelalter gab es kein Ideal",
-     "link": "https://web.de/magazine/ratgeber/kind-familie/perfekte-mutter-mittelalter-ideal-43084448",
-     "eigentuemer": "gehört Ionos und United Internet",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Neue Harry Potter - Serie : Handdarsteller von Voldemort enthüllt",
-   "kurz": "",
-   "link": "https://web.de/magazine/unterhaltung/filme-serien-kino/harry-potter-serie-handdarsteller-voldemort-enthuellt-43090582",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T21:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "web.de",
-     "titel": "Neue Harry Potter - Serie : Handdarsteller von Voldemort enthüllt",
-     "link": "https://web.de/magazine/unterhaltung/filme-serien-kino/harry-potter-serie-handdarsteller-voldemort-enthuellt-43090582",
-     "eigentuemer": "gehört Ionos und United Internet",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -980,29 +675,6 @@
    ]
   },
   {
-   "titel": "Nach Flutkatastrophe in Nepal warten immer noch Tausende auf Hilfe",
-   "kurz": "Nach Flutkatastrophe in Nepal warten immer noch Tausende auf Hilfe",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707400.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-27T20:32:46+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nach Flutkatastrophe in Nepal warten immer noch Tausende auf Hilfe",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707400.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Spritpreisdeckel soll am 6. Januar in Kraft treten",
    "kurz": "Spritpreisdeckel soll am 6. Januar in Kraft treten",
    "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707398.html",
@@ -1043,52 +715,6 @@
      "titel": "Mehr Geld fürs Parken: Warum auch Autofahrer profitieren",
      "link": "https://www.dw.com/de/mehr-geld-fürs-parken-warum-auch-autofahrer-profitieren/a-80255495?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Minnesota man arrested in suspected road - rage shooting that killed 19 - year - old",
-   "kurz": "",
-   "link": "https://www.theguardian.com/us-news/2026/dec/27/minnesota-road-rage-arrest-fatal-shooting",
-   "quelle": "theguardian.com",
-   "sprache": "en",
-   "zeit": "2026-12-27T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "theguardian.com",
-     "titel": "Minnesota man arrested in suspected road - rage shooting that killed 19 - year - old",
-     "link": "https://www.theguardian.com/us-news/2026/dec/27/minnesota-road-rage-arrest-fatal-shooting",
-     "eigentuemer": "gehört Guardian Media Group",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Caribbean countries offer to mediate talks between Cuba and the US",
-   "kurz": "",
-   "link": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
-   "quelle": "theguardian.com",
-   "sprache": "en",
-   "zeit": "2026-12-27T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "theguardian.com",
-     "titel": "Caribbean countries offer to mediate talks between Cuba and the US",
-     "link": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
-     "eigentuemer": "gehört Guardian Media Group",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1187,29 +813,6 @@
    ]
   },
   {
-   "titel": "Krieg gegen Iran : U . S . Air Force war offenbar schlecht vorbereitet",
-   "kurz": "",
-   "link": "https://www.spiegel.de/ausland/krieg-gegen-iran-u-s-air-force-war-offenbar-schlecht-vorbereitet-a-c0c37dd9-4b41-467b-a22b-83d0ebd443bb",
-   "quelle": "spiegel.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T19:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "spiegel.de",
-     "titel": "Krieg gegen Iran : U . S . Air Force war offenbar schlecht vorbereitet",
-     "link": "https://www.spiegel.de/ausland/krieg-gegen-iran-u-s-air-force-war-offenbar-schlecht-vorbereitet-a-c0c37dd9-4b41-467b-a22b-83d0ebd443bb",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Sicherheitsrat Israels berät: Eisenkot und Herzog verurteilen Gewalt",
    "kurz": "Nach erneuten Ausschreitungen in Tel Aviv verurteilen Premierminister Eisenkot und Staatspräsident Herzog die Gewalt. Der Nationale Sicherheitsrat prüft…",
    "link": "https://www.tagesschau.de/ausland/europa/eisenkot-herzog-sicherheitsrat-100.html",
@@ -1279,12 +882,35 @@
    ]
   },
   {
-   "titel": "I Wasnt Sure I Wanted Children . Now Im a Dad of 8 .",
-   "kurz": "",
-   "link": "https://www.businessinsider.com/large-family-eight-kids-thrift-shopping-parenting-2026-12",
-   "quelle": "businessinsider.com",
+   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+   "kurz": "Am Sonntag tagsüber im Südosten zunächst Regen, ansonsten viele Wolken, etwas Sonne, ein paar Schauer, im norddeutschen Tiefland ist es meist trocken.",
+   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T18:39:26+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ukraine strikes Russia with domestic ballistic missiles for first time",
+   "kurz": "Ukrainian President Volodymyr Zelenskyy said Sunday's attack was the first time Ukraine had struck Russia using only domestically-built missile and ballistic…",
+   "link": "https://www.dw.com/en/ukraine-strikes-russia-with-domestic-ballistic-missiles-for-first-time/a-80301714?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-27T19:00:00Z",
+   "zeit": "2026-12-27T17:38:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1292,22 +918,91 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "businessinsider.com",
-     "titel": "I Wasnt Sure I Wanted Children . Now Im a Dad of 8 .",
-     "link": "https://www.businessinsider.com/large-family-eight-kids-thrift-shopping-parenting-2026-12",
-     "eigentuemer": "gehört Axel Springer SE",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Ukraine: Zelenskyy warns of large Russian strikes before New Year",
+     "link": "https://www.dw.com/en/ukraine-zelenskyy-warns-of-large-russian-strikes-before-new-year/live-80297150?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Elon Musk Says SpaceX Will Donate More Shares to Trump Accounts Soon",
-   "kurz": "",
-   "link": "https://www.businessinsider.com/trump-accounts-elon-musk-spacex-shares-2026-12",
-   "quelle": "businessinsider.com",
+   "titel": "Weihnachtsgeschenke: Was tun, wenn das Präsent nicht gefällt?",
+   "kurz": "Der Pullover ist zu groß, das Küchengerät wird nicht gebraucht oder das gleiche Buch liegt schon im Regal: Nicht jedes Weihnachtsgeschenk ist ein Erfolg. Wie…",
+   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/weihnachten-geschenke-umtausch-rueckgabe-weiterverkauf-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T17:28:14+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Weihnachtsgeschenke: Was tun, wenn das Präsent nicht gefällt?",
+     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/weihnachten-geschenke-umtausch-rueckgabe-weiterverkauf-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Endlich Vierschanzentournee: Skispringerinnen schreiben Geschichte",
+   "kurz": "Die Skispringerinnen haben gekämpft, jetzt starten sie in ihre erste Vierschanzentournee und schreiben Geschichte. Es herrscht Vorfreude, aber noch keine…",
+   "link": "https://www.sportschau.de/wintersport/skispringen/endlich-vierschanzentournee-skispringerinnen-schreiben-geschichte,vierschanzentournee-vorschau-frauen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T16:58:05+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Endlich Vierschanzentournee: Skispringerinnen schreiben Geschichte",
+     "link": "https://www.sportschau.de/wintersport/skispringen/endlich-vierschanzentournee-skispringerinnen-schreiben-geschichte,vierschanzentournee-vorschau-frauen-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Felix Dserschinski: Die Rückkehr eines Symbols des \"Roten Terrors\"",
+   "kurz": "Der \"Eiserne Felix\" war einer der gefürchtetsten Männer der frühen Sowjetunion. Dserschinskis Geheimpolizei verfolgte, folterte und ermordete. Jetzt soll seine…",
+   "link": "https://www.tagesschau.de/ausland/europa/verehrung-von-felix-dserschinski-in-russland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T16:52:15+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Felix Dserschinski: Die Rückkehr eines Symbols des \"Roten Terrors\"",
+     "link": "https://www.tagesschau.de/ausland/europa/verehrung-von-felix-dserschinski-in-russland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Lawmakers warn Trump not to attack Cuba as US flexes its muscle",
+   "kurz": "The U.S. military is conducting exercises near Cuba, and Cuban President Miguel Díaz-Canel insists his country won't surrender. Relations between the U.S. and…",
+   "link": "https://www.npr.org/2026/12/27/nx-s1-6093325/lawmakers-warn-trump-not-to-attack-cuba-as-us-flexes-its-muscle",
+   "quelle": "NPR",
    "sprache": "en",
-   "zeit": "2026-12-27T19:00:00Z",
+   "zeit": "2026-12-27T16:12:10-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1315,22 +1010,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "businessinsider.com",
-     "titel": "Elon Musk Says SpaceX Will Donate More Shares to Trump Accounts Soon",
-     "link": "https://www.businessinsider.com/trump-accounts-elon-musk-spacex-shares-2026-12",
-     "eigentuemer": "gehört Axel Springer SE",
+     "quelle": "NPR",
+     "titel": "Lawmakers warn Trump not to attack Cuba as US flexes its muscle",
+     "link": "https://www.npr.org/2026/12/27/nx-s1-6093325/lawmakers-warn-trump-not-to-attack-cuba-as-us-flexes-its-muscle",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Trump stürzte US - Militär völlig unvorbereitet in den Iran - Krieg",
-   "kurz": "",
-   "link": "https://www.bild.de/politik/ausland-und-internationales/trump-stuerzte-us-militaer-voellig-unvorbereitet-in-den-iran-krieg-6b314b162ac8a45f3cc150d4",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "titel": "Historic Paris BHV department store closes after 170 years",
+   "kurz": "The closure of the famous store, which opened in 1856, follows years of difficulties and recent failed takeover bids.",
+   "link": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T16:09:39Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1338,22 +1033,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bild.de",
-     "titel": "Trump stürzte US - Militär völlig unvorbereitet in den Iran - Krieg",
-     "link": "https://www.bild.de/politik/ausland-und-internationales/trump-stuerzte-us-militaer-voellig-unvorbereitet-in-den-iran-krieg-6b314b162ac8a45f3cc150d4",
-     "eigentuemer": "gehört Axel Springer SE",
+     "quelle": "BBC World",
+     "titel": "Historic Paris BHV department store closes after 170 years",
+     "link": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Leon Windscheid bei RONZHEIMER : Warum Deutschland die Nerven verliert",
-   "kurz": "",
-   "link": "https://www.bild.de/politik/leon-windscheid-bei-ronzheimer-warum-deutschland-die-nerven-verliert-6b313d342ac8a45f3cc1501e",
-   "quelle": "bild.de",
+   "titel": "Noch schnell tanken vor dem Jahreswechsel?",
+   "kurz": "Zum Ende des Jahres laufen der \"Tankrabatt\" und die 12-Uhr-Regel aus. Der neue Spritpreisdeckel greift aber erst ab dem 6. Januar. Was bedeutet das für die…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
+   "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "zeit": "2026-12-27T15:45:22+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1361,22 +1056,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bild.de",
-     "titel": "Leon Windscheid bei RONZHEIMER : Warum Deutschland die Nerven verliert",
-     "link": "https://www.bild.de/politik/leon-windscheid-bei-ronzheimer-warum-deutschland-die-nerven-verliert-6b313d342ac8a45f3cc1501e",
-     "eigentuemer": "gehört Axel Springer SE",
+     "quelle": "Tagesschau",
+     "titel": "Noch schnell tanken vor dem Jahreswechsel?",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Aus Angst vor Ukraine - Drohnen : Putin - Soldaten verkleiden sich als Omas",
-   "kurz": "",
-   "link": "https://www.bild.de/politik/ausland-und-internationales/aus-angst-vor-ukraine-drohnen-putin-soldaten-verkleiden-sich-als-omas-6b31199d139fe8d845f75c9c",
-   "quelle": "bild.de",
+   "titel": "Darts-WM London, \"Frisia II\", Basilika Honduras",
+   "kurz": "Darts-WM London, \"Frisia II\", Basilika Honduras",
+   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10652.html",
+   "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "zeit": "2026-12-27T15:19:25+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1384,22 +1079,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bild.de",
-     "titel": "Aus Angst vor Ukraine - Drohnen : Putin - Soldaten verkleiden sich als Omas",
-     "link": "https://www.bild.de/politik/ausland-und-internationales/aus-angst-vor-ukraine-drohnen-putin-soldaten-verkleiden-sich-als-omas-6b31199d139fe8d845f75c9c",
-     "eigentuemer": "gehört Axel Springer SE",
+     "quelle": "Tagesschau",
+     "titel": "Darts-WM London, \"Frisia II\", Basilika Honduras",
+     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10652.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Björn Tielebein : Repost mit Spranger - Beleidigung empört SPD",
-   "kurz": "",
-   "link": "https://www.bild.de/politik/inland/bjoern-tielebein-repost-mit-spranger-beleidigung-empoert-spd-6b313f932ac8a45f3cc15062",
-   "quelle": "bild.de",
+   "titel": "Konjunkturumfrage: Jeder vierte Industriebetrieb streicht Stellen",
+   "kurz": "Deutschlands Industrie droht weiterhin Stellenabbau: Hohe Energiekosten und Bürokratie belasten sie. Investitionen wandern ins Ausland. KI und Start-ups sorgen…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/dihk-stellenabbau-2027-100.html",
+   "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "zeit": "2026-12-27T14:59:27+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1407,22 +1102,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bild.de",
-     "titel": "Björn Tielebein : Repost mit Spranger - Beleidigung empört SPD",
-     "link": "https://www.bild.de/politik/inland/bjoern-tielebein-repost-mit-spranger-beleidigung-empoert-spd-6b313f932ac8a45f3cc15062",
-     "eigentuemer": "gehört Axel Springer SE",
+     "quelle": "Tagesschau",
+     "titel": "Konjunkturumfrage: Jeder vierte Industriebetrieb streicht Stellen",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/dihk-stellenabbau-2027-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Michael Moritz übdf KI - Pleiten und seine düstere Prognose für Europa",
-   "kurz": "",
-   "link": "https://www.bild.de/politik/inland/michael-moritz-uebdf-ki-pleiten-und-seine-duestere-prognose-fuer-europa-6b2fe4741b54a1fbf4673902",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "titel": "Germany news: Police probe homophobic attack at Berlin bar",
+   "kurz": "After a street attack this week, Berlin police are investigating a second homophobic hate crime. Meanwhile, police probing a blast at a property in North…",
+   "link": "https://www.dw.com/en/germany-news-police-probe-homophobic-attack-at-berlin-bar/live-80300799?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-27T13:53:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1430,22 +1125,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bild.de",
-     "titel": "Michael Moritz übdf KI - Pleiten und seine düstere Prognose für Europa",
-     "link": "https://www.bild.de/politik/inland/michael-moritz-uebdf-ki-pleiten-und-seine-duestere-prognose-fuer-europa-6b2fe4741b54a1fbf4673902",
-     "eigentuemer": "gehört Axel Springer SE",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Germany news: Police probe homophobic attack at Berlin bar",
+     "link": "https://www.dw.com/en/germany-news-police-probe-homophobic-attack-at-berlin-bar/live-80300799?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Kuba - Krise : Caricom bietet Vermittlung zwischen united states und Havanna an",
-   "kurz": "",
-   "link": "https://www.bild.de/politik/ausland-und-internationales/kuba-krise-caricom-bietet-vermittlung-zwischen-usa-und-havanna-an-6b3143f7a11b8fcd3184ad2a",
-   "quelle": "bild.de",
+   "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
+   "kurz": "In der Therme im brandenburgischen Bad Saarow in Brandenburg ist am Freitagabend ein 25-jähriger Mann aus Berlin durch mehrere Schüsse schwer verletzt worden…",
+   "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
+   "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "zeit": "2026-12-27T13:38:43+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1453,22 +1148,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bild.de",
-     "titel": "Kuba - Krise : Caricom bietet Vermittlung zwischen united states und Havanna an",
-     "link": "https://www.bild.de/politik/ausland-und-internationales/kuba-krise-caricom-bietet-vermittlung-zwischen-usa-und-havanna-an-6b3143f7a11b8fcd3184ad2a",
-     "eigentuemer": "gehört Axel Springer SE",
+     "quelle": "Tagesschau",
+     "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
+     "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Mehrwertsteuer 2027 : Merz lässt Erhöhung offen",
-   "kurz": "",
-   "link": "https://www.bild.de/politik/inland/mehrwertsteuer-2027-merz-laesst-erhoehung-offen-6b312be75a25007e0a36d257",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "titel": "El Niño-linked heatwave in Bolivia kills 13, president says",
+   "kurz": "President Rodrigo Paz says he's \"deeply saddened\" by the deaths, as temperatures reached 40C.",
+   "link": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T13:34:38Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1476,22 +1171,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bild.de",
-     "titel": "Mehrwertsteuer 2027 : Merz lässt Erhöhung offen",
-     "link": "https://www.bild.de/politik/inland/mehrwertsteuer-2027-merz-laesst-erhoehung-offen-6b312be75a25007e0a36d257",
-     "eigentuemer": "gehört Axel Springer SE",
+     "quelle": "BBC World",
+     "titel": "El Niño-linked heatwave in Bolivia kills 13, president says",
+     "link": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Lieblingsbeispiel der Politik : Dachdecker - Chef will „ Rente mit 63 abschaffen | Politik",
-   "kurz": "",
-   "link": "https://www.bild.de/politik/inland/lieblingsbeispiel-der-politik-dachdecker-chef-will-rente-mit-63-abschaffen-6b3139312ac8a45f3cc14fba",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "titel": "Kashmir: Srinagar sees heaviest snowfall in decades",
+   "kurz": "Victims were recorded in two separate incidents related to the extreme weather in Srinagar. This comes at a time when tourists flock to the region for New…",
+   "link": "https://www.dw.com/en/kashmir-srinagar-sees-heaviest-snowfall-in-decades/a-80300816?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-27T13:33:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1499,22 +1194,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bild.de",
-     "titel": "Lieblingsbeispiel der Politik : Dachdecker - Chef will „ Rente mit 63 abschaffen | Politik",
-     "link": "https://www.bild.de/politik/inland/lieblingsbeispiel-der-politik-dachdecker-chef-will-rente-mit-63-abschaffen-6b3139312ac8a45f3cc14fba",
-     "eigentuemer": "gehört Axel Springer SE",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Kashmir: Srinagar sees heaviest snowfall in decades",
+     "link": "https://www.dw.com/en/kashmir-srinagar-sees-heaviest-snowfall-in-decades/a-80300816?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Nur noch wenige Tage auf Sendung : ARD schaltet bekannten TV - Sender endgültig ab",
-   "kurz": "",
-   "link": "https://www.chip.de/news/tv-streaming-sound/nur-noch-wenige-tage-auf-sendung-ard-schaltet-bekannten-tv-sender-endgueltig-ab_da92cb40-aab6-4aa5-a465-add5d83cfc9f.html",
-   "quelle": "chip.de",
+   "titel": "Silvester: Ärztepräsident dringt auf Böllerverbote auf Landesebene",
+   "kurz": "Bundesweit gibt es wohl vorerst kein Böllerverbot zu Silvester. Unter anderem die Bundesärztekammer fordert deswegen, dass Bundesländer eigene Verbote erlassen…",
+   "link": "https://www.tagesschau.de/inland/boellerverbot-bundesaerztekammer-100.html",
+   "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "zeit": "2026-12-27T12:02:27+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1522,22 +1217,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "chip.de",
-     "titel": "Nur noch wenige Tage auf Sendung : ARD schaltet bekannten TV - Sender endgültig ab",
-     "link": "https://www.chip.de/news/tv-streaming-sound/nur-noch-wenige-tage-auf-sendung-ard-schaltet-bekannten-tv-sender-endgueltig-ab_da92cb40-aab6-4aa5-a465-add5d83cfc9f.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Tagesschau",
+     "titel": "Silvester: Ärztepräsident dringt auf Böllerverbote auf Landesebene",
+     "link": "https://www.tagesschau.de/inland/boellerverbot-bundesaerztekammer-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Mehr Freiheit für Camper : EU - Änderung beim Führerschein öffnet neue Spielräume",
-   "kurz": "",
-   "link": "https://www.chip.de/news/hobby-freizeit/mehr-freiheit-fuer-camper-eu-aenderung-beim-fuehrerschein-oeffnet-neue-spielraeume_b888611b-13b4-47df-b19f-13e43560d9c6.html",
-   "quelle": "chip.de",
+   "titel": "Kaffeekapseln ohne Plastik: Wirklich besser für die Umwelt?",
+   "kurz": "Immer mehr Kaffeehersteller ersetzen Plastikkapseln durch biologisch abbaubare Alternativen. Doch die Verpackung macht nur etwa zehn Prozent des…",
+   "link": "https://www.dw.com/de/kaffeekapseln-ohne-plastik-wirklich-besser-für-die-umwelt/a-80279326?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
    "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "zeit": "2026-12-27T11:39:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1545,22 +1240,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "chip.de",
-     "titel": "Mehr Freiheit für Camper : EU - Änderung beim Führerschein öffnet neue Spielräume",
-     "link": "https://www.chip.de/news/hobby-freizeit/mehr-freiheit-fuer-camper-eu-aenderung-beim-fuehrerschein-oeffnet-neue-spielraeume_b888611b-13b4-47df-b19f-13e43560d9c6.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Deutsche Welle",
+     "titel": "Kaffeekapseln ohne Plastik: Wirklich besser für die Umwelt?",
+     "link": "https://www.dw.com/de/kaffeekapseln-ohne-plastik-wirklich-besser-für-die-umwelt/a-80279326?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Zu zerkratzt zum Schneiden ? So bekommt Ihr altes Holzbrett eine neue Aufgabe",
-   "kurz": "",
-   "link": "https://www.chip.de/news/haushalt-garten/zu-zerkratzt-zum-schneiden-so-bekommt-ihr-altes-holzbrett-eine-neue-aufgabe_897cd98f-1426-4880-8385-78ae55d7cbfc.html",
-   "quelle": "chip.de",
+   "titel": "Spekulationen über Militäreinsatz: US-Luftwaffe verlegt Tankflugzeuge nahe Kuba",
+   "kurz": "Tankflugzeuge, ein Kriegsschiff und Drohungen - die US-Regierung erhöht den Druck auf Kuba. Planen die USA einen Angriff? Von den US-Demokraten kommen warnende…",
+   "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-angriff-100.html",
+   "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "zeit": "2026-12-27T10:38:33+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1568,22 +1263,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "chip.de",
-     "titel": "Zu zerkratzt zum Schneiden ? So bekommt Ihr altes Holzbrett eine neue Aufgabe",
-     "link": "https://www.chip.de/news/haushalt-garten/zu-zerkratzt-zum-schneiden-so-bekommt-ihr-altes-holzbrett-eine-neue-aufgabe_897cd98f-1426-4880-8385-78ae55d7cbfc.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Tagesschau",
+     "titel": "Spekulationen über Militäreinsatz: US-Luftwaffe verlegt Tankflugzeuge nahe Kuba",
+     "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-angriff-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "McDonald lässt den McRib verschwinden : So machen Sie den Burger einfach selbst",
-   "kurz": "",
-   "link": "https://www.chip.de/news/supermaerkte-lebensmittel/mcdonald-s-laesst-den-mcrib-verschwinden-so-machen-sie-den-burger-einfach-selbst_4cfa764a-9262-4eaa-af3a-10aa0fd53c33.html",
-   "quelle": "chip.de",
+   "titel": "Krankenkassen halten Garantie für Facharzttermine für unzureichend",
+   "kurz": "Gesundheitsminister Linnemann will, dass Kassenpatienten schneller an Facharzttermine kommen - in dringenden Fällen innerhalb von sieben Werktagen. Dem…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+   "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "zeit": "2026-12-27T10:13:39+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1591,22 +1286,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "chip.de",
-     "titel": "McDonald lässt den McRib verschwinden : So machen Sie den Burger einfach selbst",
-     "link": "https://www.chip.de/news/supermaerkte-lebensmittel/mcdonald-s-laesst-den-mcrib-verschwinden-so-machen-sie-den-burger-einfach-selbst_4cfa764a-9262-4eaa-af3a-10aa0fd53c33.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Tagesschau",
+     "titel": "Krankenkassen halten Garantie für Facharzttermine für unzureichend",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Neue Regeln für Bargeld : Was sich beim Bezahlen 2027 ändert",
-   "kurz": "",
-   "link": "https://www.chip.de/news/geld-finanzen-recht/neue-regeln-fuer-bargeld-was-sich-beim-bezahlen-2027-aendert_f9b68757-ebf6-4d95-9ab8-c30645fb4943.html",
-   "quelle": "chip.de",
-   "sprache": "de",
-   "zeit": "2026-12-27T19:00:00Z",
+   "titel": "Beirut flights to resume after street protests stopped air travel",
+   "kurz": "Travellers were forced to drag luggage on foot amid worst showdown between Hezbollah and the government in years.",
+   "link": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T09:18:03Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1614,10 +1309,263 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "chip.de",
-     "titel": "Neue Regeln für Bargeld : Was sich beim Bezahlen 2027 ändert",
-     "link": "https://www.chip.de/news/geld-finanzen-recht/neue-regeln-fuer-bargeld-was-sich-beim-bezahlen-2027-aendert_f9b68757-ebf6-4d95-9ab8-c30645fb4943.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "BBC World",
+     "titel": "Beirut flights to resume after street protests stopped air travel",
+     "link": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Four killed in helicopter crash in Nepal",
+   "kurz": "A helicopter carrying equipment for a hydropower project crashed in Nepal's northern Dolakha district, killing all four people on board.",
+   "link": "https://www.dw.com/en/four-killed-in-helicopter-crash-in-nepal/a-80299941?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-27T09:12:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Four killed in helicopter crash in Nepal",
+     "link": "https://www.dw.com/en/four-killed-in-helicopter-crash-in-nepal/a-80299941?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bessere Versorgung bei Endometriose: Saarland möchte Modellregion werden",
+   "kurz": "Endometriose verursacht bei vielen Frauen chronische Schmerzen und viele weitere Symptome. Das Saarland möchte zur Modellregion für eine bessere Versorgung…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/endometriose-pilotregion-saarland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-27T08:45:16+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bessere Versorgung bei Endometriose: Saarland möchte Modellregion werden",
+     "link": "https://www.tagesschau.de/inland/gesellschaft/endometriose-pilotregion-saarland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+   "kurz": "UN ambassador Mike Waltz's remarks come as speculation grows that the US is considering taking military action against its Caribbean neighbour.",
+   "link": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T08:33:11Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+     "link": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Police use stun grenades and water cannon on Tel Aviv protesters",
+   "kurz": "Former Israeli Prime Minister Benjamin Netanyahu said rallies would continue until Gadi Eisenkot's new government was ousted.",
+   "link": "https://www.bbc.co.uk/news/videos/cqvgge7yl0x4o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T07:58:57Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Police use stun grenades and water cannon on Tel Aviv protesters",
+     "link": "https://www.bbc.co.uk/news/videos/cqvgge7yl0x4o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Mehr als Döner: 65 Jahre türkische Esskultur in Deutschland",
+   "kurz": "Einwanderer aus der Türkei haben Deutschlands Esskultur weit über den Döner hinaus bereichert. Viele ihrer Spezialitäten gehören längst zum Alltag. Doch wie…",
+   "link": "https://www.dw.com/de/mehr-als-döner-65-jahre-türkische-esskultur-in-deutschland/a-80119342?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-27T07:22:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Mehr als Döner: 65 Jahre türkische Esskultur in Deutschland",
+     "link": "https://www.dw.com/de/mehr-als-döner-65-jahre-türkische-esskultur-in-deutschland/a-80119342?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Golfstaaten: Immer mehr Frauen in Führungspositionen",
+   "kurz": "Trotz monatelanger Spannungen in der Region und der wirtschaftlichen Folgen des Iran-Krieges können Unternehmerinnen in den Golfstaaten auf ein erfolgreiches…",
+   "link": "https://www.dw.com/de/golfstaaten-immer-mehr-frauen-in-führungspositionen/a-80088657?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-27T07:03:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Golfstaaten: Immer mehr Frauen in Führungspositionen",
+     "link": "https://www.dw.com/de/golfstaaten-immer-mehr-frauen-in-führungspositionen/a-80088657?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Dementia symptoms can cause a psychiatric crisis. Healthcare systems aren't prepared",
+   "kurz": "Dementia causes memory problems, but can also include psychiatric symptoms that endanger the patient or others. Healthcare systems aren't prepared to treat…",
+   "link": "https://www.npr.org/2026/12/27/nx-s1-6035816/dementia-psychiatric-crisis-suicide-alzheimers-aging-montana",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-27T07:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Dementia symptoms can cause a psychiatric crisis. Healthcare systems aren't prepared",
+     "link": "https://www.npr.org/2026/12/27/nx-s1-6035816/dementia-psychiatric-crisis-suicide-alzheimers-aging-montana",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "India news: Texas couple held over child sexual abuse",
+   "kurz": "The American couple allegedly lured children to their Jaipur home and filmed sexually explicit videos that were circulated on Telegram. DW has the latest.",
+   "link": "https://www.dw.com/en/india-news-texas-couple-held-over-child-sexual-abuse/live-80296675?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-27T05:54:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "India news: Texas couple held over child sexual abuse",
+     "link": "https://www.dw.com/en/india-news-texas-couple-held-over-child-sexual-abuse/live-80296675?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Get stronger in 2027. Sign up for our 5-day Guide to Building Strength",
+   "kurz": "Over the course of a week, we'll send you the essentials of gaining muscle and strength, based on the latest research and interviews with some of the leading…",
+   "link": "https://www.npr.org/2026/12/27/g-s1-160746/get-stronger-in-2027-sign-up-for-our-5-day-guide-to-building-strength",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-27T05:01:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Get stronger in 2027. Sign up for our 5-day Guide to Building Strength",
+     "link": "https://www.npr.org/2026/12/27/g-s1-160746/get-stronger-in-2027-sign-up-for-our-5-day-guide-to-building-strength",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Quiz: It's our good news in global health exam! Please, no peeking at your phone!",
+   "kurz": "It was a tough year for global health: the Ebola outbreak, the measles resurgence, the impact of the foreign aid upheaval. But there was good news, too. We…",
+   "link": "https://www.npr.org/2026/12/27/g-s1-160423/quiz-global-health-good-news",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-27T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Quiz: It's our good news in global health exam! Please, no peeking at your phone!",
+     "link": "https://www.npr.org/2026/12/27/g-s1-160423/quiz-global-health-good-news",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The president is now in charge of picking the head of the Copyright Office",
+   "kurz": "Some copyright insiders worry that the change might politicize the usually even-handed office, during a time when there are a number of legal questions and…",
+   "link": "https://www.npr.org/2026/12/27/nx-s1-6082775/the-president-is-now-in-charge-of-picking-the-head-of-the-copyright-office",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-27T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "The president is now in charge of picking the head of the Copyright Office",
+     "link": "https://www.npr.org/2026/12/27/nx-s1-6082775/the-president-is-now-in-charge-of-picking-the-head-of-the-copyright-office",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
