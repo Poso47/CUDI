@@ -16,7 +16,7 @@ description: >
 4. **Natur nachschlagen.** Jede Art, jede Kraft hat ein echtes Vorbild mit Quelle in `NATUR.md`. Erfundenes als erfunden kennzeichnen. Die Natur ist aber nur Inspiration, keine Pflicht: Geht es um Geschichte und Spielgefühl, zählt zuerst der starke Spielgrund.
 5. **Skizzen zuerst**, in der Spielgrafik. Gebaut wird erst nach einem klaren Ja.
    **Dann zweiter Durchgang:** Gefällt die Skizze, dieselbe Szene noch einmal neu zeichnen, bis sie nicht mehr nach KI aussieht (Prüfliste „Nicht nach KI“ im Leitfaden). Nur diese Fassung wird eingebaut.
-6. **Jedes Bild selbst ansehen** und ausbessern, bevor der Nutzer es sieht.
+6. **Dreimal genau ansehen und jedes Mal neu urteilen** (Regel vom 28.12., gilt immer), alle Fassungen vergleichen, nur die beste zeigen. **Jedes Bild selbst ansehen** und ausbessern, bevor der Nutzer es sieht.
 7. **Ehrlich bewerten**, aus Sicht des Spielers. Unter 9,5 von 10 weiterarbeiten. Nicht einfach zustimmen.
 8. **Mitdenken heißt fragen.** Fehlt etwas aus dem Auftrag, gleich miterledigen. Eine eigene Idee nie einbauen, sondern in Abschnitt 7 des Leitfadens eintragen und im Bericht fragen.
    **Immer gleich das Beste geben (Regel vom 25.12.).** Mehrere Möglichkeiten zuerst selbst vergleichen und die beste liefern, nie eine schwächere mit dem Hinweis, es ginge noch besser. Wünscht der Nutzer eine Auswahl, ist jede davon auf bestem Stand und eine Empfehlung dabei.
