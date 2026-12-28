@@ -923,4 +923,41 @@ Mondgarten: Das Tier war nur grob nachgebaut ✗, es wird nach dem Schattenfäch
 
 **Zweites, ganz neues Revier für den Schattenfächer ✔ Auftrag (Nutzer 28.12.: „Mach noch mal eine ganz neue Idee mit der du die alte übertriffst die darf aber gar nicht so aussehen wie das was du mir gerade geschickt hast“, „Also beim Revier, nicht das Insekt“).** Gleiche Regeln, Tier unverändert. Idee ○ „Schattenbühne“: gefaltetes, trockenes Fächerpalmenblatt als Rückwand, rote Lampionblumen als Licht, die Schatten der vier Tiere leben auf dem Blatt und verschmelzen bei der Schreckstarre zu einem Riesen. Kein Mond, kein Violett, keine Blattranken.
 - **Zum Schluss jeder Zeichnung immer die Prüfliste „Nicht nach KI“ ✔**, auch nachträglich für Mondgarten und Nadelhügel.
-- Gebaut ○ (`vorlagen/nest3d2/schattenbuehne.mp4`, `raum-buehne.js`). „Nicht nach KI“-Durchgang ○: Mondgarten mit nachtgrünem Laub (nur das Tier ist violett) und von Hand verzogenem Auge; Nadelhügel mit schiefem Hügel, ungleichen Zweigen und Pilzen, Ameisen verschieden groß. Offen: Welches Revier bekommt der Schattenfächer, Schattenbühne oder Mondgarten? Das andere nicht wegwerfen, sondern nachfragen.
+- Gebaut ○ (`vorlagen/nest3d2/schattenbuehne.mp4`, `raum-buehne.js`). „Nicht nach KI“-Durchgang ○: Mondgarten mit nachtgrünem Laub (nur das Tier ist violett) und von Hand verzogenem Auge; Nadelhügel mit schiefem Hügel, ungleichen Zweigen und Pilzen, Ameisen verschieden groß. **✔ Nutzer 28.12.: „Neuer Mondgarten und nadelhügel behalten wir“.** Der Schattenfächer wohnt im Mondgarten. Die Schattenbühne hat er dabei nicht genannt: liegt als Vorlage ○ in Reserve, nicht einbauen, nicht löschen.
+
+## Bauregel 3D-Revier ✔ Auftrag (Nutzer 28.12.: „auf dieser Grundlage die wir jetzt gemacht haben musst du eine Ausführliche Regel mach woran sich alle Reviere jetzt halten werden bei der Erstellung von 3D und den ganzen Effekten sowie Animationen“)
+Maß sind der neue Mondgarten ✔ und der neue Nadelhügel ✔ (`vorlagen/nest3d2/`, `raum-mond.js`, `raum-nadel.js`). Gilt für alle 67 Reviere und später für Bienen und Spinnen. Fasst „Lebendiger Raum“ und die Prüfliste „Nicht nach KI“ in einen festen Ablauf. Er sagt, was besser werden soll, sonst wird durchgearbeitet.
+
+**A. Vor dem Zeichnen**
+1. Bestätigte Vorlage des Reviers und bestätigtes Aussehen des Tieres (`tierBild`, alle fünf Stufen) ansehen. Das Aussehen des Tieres bleibt.
+2. Volle Belegung ausrechnen (Größe der Art mal Blöcke). Jedes Tier bekommt einen eigenen Platz: vorn groß, hinten klein, dazu Hang, Ast, Wand oder Decke. Alle sind auf der Stufe des Reviers, aber leicht verschieden groß, gedreht und beschäftigt.
+3. Einen Satz schreiben: Was ist dieser Ort, und was kann nur hier passieren? Steht der Satz schon für ein anderes Revier, neue Idee.
+
+**B. Der Raum**
+4. **Blockhaft:** rechteckiger Raum aus Blöcken, Ecken leicht verwittert, damit Graben und Zuschütten sichtbar passt.
+5. **Rand:** wächst ungleich ins Erdreich. Wenige große Stücke, dazwischen freie Erde. Nichts schwebt, nichts reiht sich auf wie Perlen. Pflanzen hängen an einem Ast oder wurzeln.
+6. **Drei Ebenen:** hinten eine ruhige Wand in einer dunklen Farbe, in der Mitte das Wahrzeichen, vorn Boden, Streu und Tiere.
+7. **Ein Wahrzeichen**, groß, außermittig und schief (Hügel, Mond). Es füllt etwa ein Drittel bis die Hälfte des Raumes und ist der Ort, an dem die Tiere etwas tun. Dazu höchstens drei kleinere Dinge der Art.
+8. **Echte Stücke statt Muster:** Material wird aus vielen einzelnen Teilen gebaut (Nadeln, Blätter, Späne), jedes etwas anders lang, gedreht und gefärbt. Nie eine Fläche mit Tapete.
+9. **Farbe:** eine Leitfarbe, eine Gegenfarbe, der Rest dunkel und ruhig. **Das Tier hebt sich immer ab**, seine Farbe kommt im Raum sonst kaum vor.
+10. Keine Seite spiegelt die andere: Zweige, Pilze, Steine links und rechts in Zahl und Größe verschieden.
+
+**C. Bewegung**
+11. **Immer (leise):** zwei bis drei Dinge aus dem Material, langsam und nie im Gleichtakt (Laub wiegt, Harz tropft, Wärme steigt).
+12. **Oft (klein):** Die Tiere arbeiten, laufen, tragen, putzen, schauen. Jedes mit eigenem Takt, Füße am Boden oder am Hang. Nichts springt oder ruckt.
+13. **Selten (groß):** die Kraft der Art. Aufbau: Ankündigung (Raum verändert sich), Höhepunkt (alle Tiere machen mit, leicht versetzt wie eine Welle), Nachklang (Dampf, Staub, Falter fliegen weiter). Etwa vier Sekunden, danach ist alles wie vorher.
+14. Das große Ereignis gehört dem Raum und kommt **einmal** vor, nicht je Tier. Nie zwei Reviere zugleich.
+
+**D. Effekte nach Seltenheit**
+15. ● Gewöhnlich: Die Tiere selbst machen den Effekt (Säuresalve). ◆ Selten: Tiere und Wahrzeichen bewegen sich zusammen. ▲ Episch: Der ganze Raum reagiert, auch Licht oder Boden. ★ Legendär: Der Raum wird für einen Moment ein anderer Ort, etwas Übernatürliches schaut zurück (Mondauge).
+16. Effekte sind flach gezeichnete Dinge aus dem Material. Kein Leuchten, kein Strahlenkranz, keine Funkenwolke, keine Rohre.
+17. Feuer, Magma und Wasser sind erlaubt und richten im Nest nichts an. Schönheit darf der Physik trotzen.
+
+**E. Stufen und Größe**
+18. Stufe 1 bis 5 wächst mit der Größe des Raumes. Es kommen Dinge dazu und das Wahrzeichen wächst, nichts wird gestreckt.
+
+**F. Zum Schluss immer**
+19. „Nicht nach KI“ Punkt für Punkt: ungleiche Linie, flache Farbe, ein harter Schatten, nichts spiegelgleich, nichts glatt wie eine Schablone, nichts doppelt.
+20. Dreimal frisch ansehen: aus der Ferne (erkennt man Art und Leitfarbe?), am Höhepunkt (verdeckt nichts das Wichtigste, ragt nichts heraus?), im Film (ruckt oder springt etwas?). Unter 9 wird nicht gezeigt.
+21. Benutzte Ideen in `REVIERE-3D.md` abhaken, damit nichts nach demselben Muster entsteht.
+
