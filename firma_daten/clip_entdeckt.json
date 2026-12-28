@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-28T00:45:18Z",
+ "erzeugt": "2026-12-28T06:47:37Z",
  "anzahl": 13,
  "hinweise": [
   "Entdeckung Aufruf-Suche: nicht erreichbar (RuntimeError: YouTube-Suche nicht lesbar)",
@@ -8,7 +8,8 @@
   "Entdeckung Wikipedia-Personen: keine Daten erhalten",
   "Twitch-Top-Liste: ohne Anmeldung gibt es keine öffentliche Quelle – Twitch-Kanäle kommen über Grundliste, Reddit, Wikidata und Kampagnen.",
   "Sprachfokus de: 1 Treffer anderer Sprache nicht beobachtet.",
-  "Discord-Lese-Bot nicht eingerichtet (Secret CUDI_DISCORD_BOT_TOKEN fehlt) – siehe docs/discord-bot.md."
+  "Discord-Lese-Bot nicht eingerichtet (Secret CUDI_DISCORD_BOT_TOKEN fehlt) – siehe docs/discord-bot.md.",
+  "Flying Uwe: YouTube @FlyingUwe nicht erreichbar (HTTPError: 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?…)"
  ],
  "cache": {
   "oembed": {},
@@ -164,7 +165,9 @@
    "de:Riccardo Pizzuti": {},
    "de:Judith Lefeber": {},
    "de:Romy Schneider": {},
-   "de:Hape Kerkeling": {}
+   "de:Hape Kerkeling": {},
+   "de:Ina Müller": {},
+   "de:Adele Neuhauser": {}
   }
  },
  "creators": [
@@ -185,7 +188,7 @@
    "link": "https://www.twitch.tv/montanablack88",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [],
    "aufrufe_je_stunde": 0,
@@ -202,18 +205,18 @@
     "grundliste_de"
    ],
    "signal": {
-    "aufrufe_je_stunde": 93.4
+    "aufrufe_je_stunde": 55.8
    },
    "punkte": 15,
    "link": "https://www.twitch.tv/trymacs",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [
     "Twitch-Clips: 20 öffentliche Clips der letzten 24 h"
    ],
-   "aufrufe_je_stunde": 93.4,
+   "aufrufe_je_stunde": 55.8,
    "kanal_geprueft": true
   },
   {
@@ -227,18 +230,18 @@
     "grundliste_de"
    ],
    "signal": {
-    "aufrufe_je_stunde": 7.7
+    "aufrufe_je_stunde": 1.6
    },
    "punkte": 15,
    "link": "https://www.twitch.tv/papaplatte",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [
     "Twitch-Clips: 5 öffentliche Clips der letzten 24 h"
    ],
-   "aufrufe_je_stunde": 7.7,
+   "aufrufe_je_stunde": 1.6,
    "kanal_geprueft": true
   },
   {
@@ -258,7 +261,7 @@
    "link": "https://www.twitch.tv/knossi",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [],
    "aufrufe_je_stunde": 0,
@@ -281,7 +284,7 @@
    "link": "https://www.twitch.tv/handofblood",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [],
    "aufrufe_je_stunde": 0,
@@ -304,7 +307,7 @@
    "link": "https://www.twitch.tv/reved",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [],
    "aufrufe_je_stunde": 0,
@@ -327,7 +330,7 @@
    "link": "https://www.twitch.tv/gronkh",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [],
    "aufrufe_je_stunde": 0,
@@ -344,18 +347,18 @@
     "grundliste_de"
    ],
    "signal": {
-    "aufrufe_je_stunde": 17.8
+    "aufrufe_je_stunde": 28.0
    },
    "punkte": 15,
    "link": "https://www.twitch.tv/eliasn97",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [
     "Twitch-Clips: 20 öffentliche Clips der letzten 24 h"
    ],
-   "aufrufe_je_stunde": 17.8,
+   "aufrufe_je_stunde": 28.0,
    "kanal_geprueft": true
   },
   {
@@ -375,7 +378,7 @@
    "link": "https://www.twitch.tv/stegi",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [],
    "aufrufe_je_stunde": 0,
@@ -392,19 +395,17 @@
     "grundliste_de"
    ],
    "signal": {
-    "aufrufe_je_stunde": 0.5
+    "aufrufe_je_stunde": 0
    },
    "punkte": 15,
    "link": "https://www.twitch.tv/rewinside",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
-   "signale": [
-    "Twitch-Clips: 3 öffentliche Clips der letzten 24 h"
-   ],
-   "aufrufe_je_stunde": 0.5,
-   "kanal_geprueft": true
+   "signale": [],
+   "aufrufe_je_stunde": 0,
+   "kanal_geprueft": false
   },
   {
    "key": "twitch:sidneyeweka",
@@ -423,7 +424,7 @@
    "link": "https://www.twitch.tv/sidneyeweka",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [],
    "aufrufe_je_stunde": 0,
@@ -446,7 +447,7 @@
    "link": "https://www.twitch.tv/mckytv",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [],
    "aufrufe_je_stunde": 0,
@@ -469,7 +470,7 @@
    "link": "https://www.twitch.tv/staiy",
    "kanal_bestaetigt": true,
    "erste_sichtung": "2026-11-09T16:47:57Z",
-   "zuletzt": "2026-12-28T00:45:10Z",
+   "zuletzt": "2026-12-28T06:47:21Z",
    "erlaubnis": "unklar",
    "signale": [],
    "aufrufe_je_stunde": 0,
