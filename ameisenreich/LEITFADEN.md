@@ -910,3 +910,10 @@ Rückmeldung 28.12.: „Die Richtung ist gut und richtig, das ist noch kein Go.�
 Mondgarten: Das Tier war nur grob nachgebaut ✗, es wird nach dem Schattenfächer aus dem Spiel neu gebaut.
 
 **Jedes Tier gleich komplett in 3D, auch alle Ameisen ✔ (Nutzer 28.12.: „Du sollst auch direkt die Ameise auch so alles in 3D machen das wir alles was wir brauchen für jeden Modus jede Fähigkeit animiert auch ist“).** Zu jedem Tier gehören alle Bewegungen, die irgendein Modus braucht (Ruhe, Laufen, Tragen, Graben, Kampf, Treffer, Verletzung, Tod, Killcam), und seine eigene Fähigkeit, dazu alle fünf Stufen und sein Revier. Erst dann gilt es als fertig.
+
+**Aufstiegs-Animationen ✔ Auftrag, dran erst nach allen Revieren und Ameisen (Nutzer 28.12.: „Wir brauchen auch für jede Ameise eine Animation wie sie von einer Stufe in die andere wechselt, das soll wieder seltenheitsstufen abhängig sein kurze aber coole Animation, wieder 3 Stück je Seltenheitsstufe und je höher desto außergewöhnlicher und epischer“).**
+- Jede Ameise zeigt sichtbar den Wechsel von einer Stufe in die nächste, kurz und cool.
+- Drei verschiedene je Seltenheit (Gewöhnlich, Selten, Episch, Legendär), zusammen 12. Je seltener, desto außergewöhnlicher und epischer, keine zwei nach demselben Muster.
+- In 3D mit den fertigen Tieren aus `tier-ameisen.js`, das Aussehen vorher und nachher ist genau das bestätigte der beiden Stufen. Erst Vorschläge zeigen, dann bauen.
+
+**Schattenfächer: epischer, mit mehr Ausdruck und Charakter ✔ Auftrag (Nutzer 28.12.: „Der Schattenfächer muss noch epischer sein, es muss seiner Stufe auch gerecht sein. Mehr Ausdruck und mehr Charakter vom Schattenfächer bildlich darstellen“).** Das Aussehen (Farben, Form, Muster) bleibt das bestätigte. Umsetzung ○: aufrechte, lauernde Gottesanbeterinnen-Haltung, deutlich größer im Raum, eigener Schatten an der Wand, der ein Eigenleben hat, bei der Schreckstarre erstarrt der ganze Raum. Gilt sinngemäß für jedes Tier: Stufe 5 muss man an Haltung und Auftritt sofort erkennen.

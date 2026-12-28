@@ -562,3 +562,6 @@ Grundlage: Regeln, Modi, Laden, Speichern und Netz größtenteils selbst gelesen
 - [ ] Nest in 3D mit Graben, Bauen, Revieren
 - [ ] Alle Modi, Ersatz für Geräte ohne WebGL
 - [ ] GANZ AM ENDE: Aussehen vom Futter neu gestalten (Nutzer 27.12.: gefällt ihm nicht), Skizzen zuerst
+
+## Merkliste nach den Revieren und Ameisen in 3D
+- [ ] Aufstiegs-Animationen von Stufe zu Stufe: 3 je Seltenheit, zusammen 12 (Nutzer 28.12., Einzelheiten am Ende von `LEITFADEN.md`).
