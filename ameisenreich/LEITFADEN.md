@@ -905,3 +905,8 @@ Rückmeldung 28.12.: „Die Richtung ist gut und richtig, das ist noch kein Go.�
 **Das Aussehen der Insekten wird nie geändert, außer der Nutzer sagt es ✔ (Nutzer 28.12.: „Das Aussehen von den Insekten darf nicht geändert werden außer ich sage es“).** Gilt für Farbe, Form, Augen, Flügel, Muster und Größe, auch wenn nur Raum, Film oder Bedienung dran sind. Ideen dazu nur als Frage.
 
 **Mondgarten, dritte Fassung ○ (28.12.):** Rand ohne Streublätter, drei Ranken und drei Stauden mit Wurzel, freie Erdkante, Wurzeln halten den Mond, Boviste, flaches Moos. Tiere unverändert aus der zweiten Fassung (`tierBlatt` ist fest). Eigene Note 9 für den Raum. Wartet auf sein Urteil.
+
+**Insekt und Revier immer als Paar, beides fertig in 3D ✔ (Nutzer 28.12.: „mach nacheinander immer das jeweilige Insekt mit dem richtigem Revier in 3D alles fertig bevor du es mir zeigst“).** Der Reihe nach, ein Paar nach dem anderen. Das 3D-Tier wird nach dem bestätigten Aussehen im Spiel gebaut (gleiche Farben, Form und Merkmale), daneben gehalten und verglichen, nie frei erfunden. Gezeigt wird erst, wenn Tier und Revier beide fertig sind.
+Mondgarten: Das Tier war nur grob nachgebaut ✗, es wird nach dem Schattenfächer aus dem Spiel neu gebaut.
+
+**Jedes Tier gleich komplett in 3D, auch alle Ameisen ✔ (Nutzer 28.12.: „Du sollst auch direkt die Ameise auch so alles in 3D machen das wir alles was wir brauchen für jeden Modus jede Fähigkeit animiert auch ist“).** Zu jedem Tier gehören alle Bewegungen, die irgendein Modus braucht (Ruhe, Laufen, Tragen, Graben, Kampf, Treffer, Verletzung, Tod, Killcam), und seine eigene Fähigkeit, dazu alle fünf Stufen und sein Revier. Erst dann gilt es als fertig.
