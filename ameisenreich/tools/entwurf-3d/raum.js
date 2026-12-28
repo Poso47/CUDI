@@ -13,7 +13,7 @@ const RAUM3D = (art,st,t,W,H,blick = 0,auf = 1,text = '',macht) => {
   const boden = x => YB+(sn(x/60,3,4)-.5)*9, tief = (x,y) => { const d = innen(x,y); if (d <= 0) return Math.min(d,(y-boden(x))*.57); const p = Math.min(1,d/88), q = TI*Math.sqrt(1-(1-p)*(1-p)), u = (y-boden(x))/STEIG; return u <= 0 ? u*40 : Math.min(q,TI*u); };
   const bodY = (x,z) => boden(x)+STEIG*kl(-z/TI,0,1), nei = (x,y) => [(tief(x+5,y)-tief(x-5,y))/10,(tief(x,y+5)-tief(x,y-5))/10];
   // wie viel Biom hier ist: im Raum ganz, in der Erde und im Gang ausgefranst
-  const anteil = (x,y) => { const T = tief(x,y), g = RA0w ? kl((x-RA0w.xl)*RA0w.k/110+1,0,1) : kl((x+318)/120,0,1); return T > 0 ? g*1.25 : g*(1.1+T/(RA0w ? 58/RA0w.k : art === 'weber' ? 13 : 58))+(sn(Math.atan2(y+20,x-20)*4,2,3)-.5)*(art === 'weber' ? .15 : .55)*g; }, istBiom = (x,y) => anteil(x,y) > .08+sn(x/21,y/21,7)*.72+sn(x/7,y/7,8)*.2;
+  const anteil = (x,y) => { const T = tief(x,y), g = RA0w ? kl((x-RA0w.xl)*RA0w.k/110+1,0,1) : kl((x+318)/120,0,1); return T > 0 ? g*1.25 : g*(1.1+T/(RA0w ? 58/RA0w.k : art === 'weber' ? 13 : typeof RAUM_ART === 'object' && RAUM_ART[art] && RAUM_ART[art].reicht || 58))+(sn(Math.atan2(y+20,x-20)*4,2,3)-.5)*(art === 'weber' ? .15 : .55)*g; }, istBiom = (x,y) => anteil(x,y) > .08+sn(x/21,y/21,7)*.72+sn(x/7,y/7,8)*.2;
   const F0 = ['#7d4d2d','#6f4327','#603820'], F1 = ['#cc9a66','#c08a58','#b07c4c'];
   const net = (D,g,m,o = {}) => { if (g.i.length) D.push({m:laden(fest(g,0)),M:m || M.ein(),...TON,linie:1.8,zwei:1,...o}); };
   const sam = (D,o) => { let g = neu(); const ab = () => { net(D,g,null,o); g = neu(); }; return {dazu:(q,m) => { if ((g.v.length+q.v.length)/3 > 58000) ab(); dazu(g,q,m); },ab}; };
