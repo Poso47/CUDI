@@ -8,7 +8,7 @@ window.HIN3 = (() => { const b = z => -112-z*.35, L = {}, set = (a,k,f,o) => { L
   set('nase',/^(ne|na|bl)/,null,{von:[-53,40,-91],zu:[-44,-8,-92],ry:.3,g:.86});
   set('orchidee',/^(b\d|li|fp)/,null,{von:[0,50,-80],zu:[-20,b(-112)+12,-116],rx:-.92,g:.74});
   set('papier',/^(hi|et|pf|ha|hb)/,null,{von:[-30,100,-90],zu:[-22,66,-88],g:.72});
-  set('regenbogen',/^~gr/,null,{von:[0,40,-140],zu:[0,-52,-104],rx:.34,g:.86});
+  set('regenbogen',/^~gr/,null,{von:[0,40,-140],zu:[0,-22,-150],rx:.2,g:.8});
   set('bernstein',/^(gr|be|fl|le|bl)/,null,{von:[34,-60,-95],zu:[30,b(-100)+4,-100],ry:-.22,g:.78});
   set('bluete',/^(d\d|c\d|kn)/,null,{von:[-14,100,-80],zu:[0,b(-100)-2,-100],rz:Math.PI,g:1.12});
   set('eiche',/^(e\d|sa)/,null,{von:[-30,110,-80],zu:[-26,70,-84],g:.8});
@@ -31,6 +31,8 @@ window.HIN3 = (() => { const b = z => -112-z*.35, L = {}, set = (a,k,f,o) => { L
   set('weber',/^~(webl|wkette)/,(x,y,z,r) => z > -76 && x < 80 && r < 130,{von:[-45,-104,-45],zu:[-50,b(-100)+3,-98],g:.74});
   set('welle',/^~w[efk]/,null,{von:[38,-108,-84],zu:[30,b(-112)+2,-114],g:.74});
   set('pilz',/^p\d/,(x,y,z,r) => r > 60,{von:[-20,-108,-80],zu:[-20,b(-108)+2,-108],g:.76});
+  set('wiege',/^[fm]\d/,null,{von:[0,-108,-66],zu:[0,b(-114)+2,-116],g:.7});
+  set('speerwald',/^sp/,(x,y,z,r) => r > 36 && z > -135,{von:[0,-108,-112],zu:[6,b(-128)+2,-128],g:.68});
   set('zz',null,null,{von:[0,0,0],zu:[0,0,0]}); delete L.zz;
   L.geweihbaum = [[8,44,-131,14,-98,16,1.15,-1.2,68],[-75,-10,-184,-86,-150,10,1.2,-1.1,40],[88,-20,-183,104,-152,14,1.1,-1.15,44]].map(([x,y,z,X,Zz,dy,g,rx,r]) => ({f:(a,b2,c,R) => Math.hypot(a-x,b2-y) < 26 && R > 30,von:[x,y,z],zu:[X,b(Zz)+dy,Zz],rx,g}));
   return L; })();
