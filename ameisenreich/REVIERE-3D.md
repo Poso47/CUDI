@@ -35,12 +35,12 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ● | Streifenwanze | BLEIBT | Dolden als Sonnenschirme | Schirmwald | rot-schwarze Streifen wandern über die Schirme |
 | ● | Großer Bombardierkäfer | BLEIBT | Fossilienwand mit Ammoniten | Steinbruch | ein Ammonit dreht sich und stößt eine heiße Wolke aus |
 | ● | Kleiner Bombardierkäfer | UMBAU | Mohnkapseln als Kanonenreihe | flaches Feld | Kettenschuss: eine Kapsel nach der anderen platzt |
-| ● | Europäische Mantis | UMBAU | Lavendelfeld als Fechtboden, Halme wie Klingen | schmale Klinge | vier Sekunden Stille, dann ein Schlag: alle Blüten sind geschnitten |
-| ● | Chinesische Mantis | UMBAU | Ginkgofächer als Theaterbühne | Fächer | Fächer schlagen in schneller Folge auf und zu |
-| ● | Staubkäfer | NEU | Sanduhr im Nest | Sanduhr | Sand läuft durch, die Uhr dreht sich um |
-| ● | Totenkäfer | BLEIBT | Tropfsteinhöhle mit schwarzem See | gezacktes Maul | Nebel kriecht aus dem Boden, bis nur die Zapfen herausragen |
-| ● | Balkenschröter | UMBAU | Baumscheibe als Labyrinth | Scheibe | er schiebt eine ganze Wand des Labyrinths weiter |
-| ● | Kopfhornschröter | UMBAU | geschnitztes Tor, Fraßgänge als Runen | Torbogen | das Tor fährt quer zu und wieder auf |
+| ● | Europäische Mantis | ✅ 3D fertig ○ | Lavendelfeld als Fechtboden, Halme wie Klingen | schmale Klinge | vier Sekunden Stille, dann ein Schlag: alle Blüten sind geschnitten |
+| ● | Chinesische Mantis | ✅ 3D fertig ○ | Ginkgofächer als Theaterbühne | Fächer | Fächer schlagen in schneller Folge auf und zu |
+| ● | Staubkäfer | ✅ 3D fertig ○ | Sanduhr im Nest | Sanduhr | Sand läuft durch, die Uhr dreht sich um |
+| ● | Totenkäfer | ✅ 3D fertig ○ | Tropfsteinhöhle mit schwarzem See | gezacktes Maul | Nebel kriecht aus dem Boden, bis nur die Zapfen herausragen |
+| ● | Balkenschröter | ✅ 3D fertig ○ | Baumscheibe als Labyrinth | Scheibe | er schiebt eine ganze Wand des Labyrinths weiter |
+| ● | Kopfhornschröter | ✅ 3D fertig ○ | geschnitztes Tor, Fraßgänge als Runen | Torbogen | das Tor fährt quer zu und wieder auf |
 | ◆ | Weberameise | BLEIBT | Blattpalast mit Seide | Blatt | alle Nähte ziehen sich zusammen, der Palast atmet |
 | ◆ | Treiberameise | BLEIBT | lebendes Erdtor | rote Höhle | die Horde schwärmt in einer Spirale über Wände und Rand |
 | ◆ | Goldene Dornameise | BLEIBT | goldene Dornenkrone als Thronsaal | Krone | die Dornen fahren im Kreis aus wie eine Sonnenuhr |
@@ -53,10 +53,10 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ◆ | Blaue Ödlandschrecke | BLEIBT | Steinfächer mit blauem Inneren | Doppelfächer | blauer Schlag: grauer Stein klappt auf, alles ist blau |
 | ◆ | Ritterwanze | UMBAU | Ritterhalle: Blüten als Banner, Schoten als Rüstungen | Burgsaal | Banner entrollen sich, Gift tropft von den Lanzen |
 | ◆ | Afrikanischer Bombardier | BLEIBT | Schlammvulkane rundum | Kraterfeld | Rundumschuss: die Vulkane feuern reihum im Kreis |
-| ◆ | Geistermantis | BLEIBT | Mantel aus Geisterblättern | Kapuze | ein Blatt nach dem anderen dreht sich um und ist ein Gesicht |
-| ◆ | Hirschkäfer | BLEIBT | Bernsteinhalle | Halle aus Harz | im Bernstein bewegt sich ein Urtier, dann erstarrt es wieder |
-| ◆ | Blauer Wüstenkäfer | NEU | Vollmondwüste: blauer Kaktus blüht nur nachts, Tau perlt am Käfer | Düne | er stellt sich tot, der Kaktus welkt, dann blüht alles auf |
-| ◆ | Speerspringer | BLEIBT | Speerwall | gekreuzte Speere | Speere schnellen im Wechsel vor wie eine Phalanx |
+| ◆ | Geistermantis | ✅ 3D fertig ○ | Mantel aus Geisterblättern | Kapuze | ein Blatt nach dem anderen dreht sich um und ist ein Gesicht |
+| ◆ | Hirschkäfer | ✅ 3D fertig ○ | Bernsteinhalle | Halle aus Harz | im Bernstein bewegt sich ein Urtier, dann erstarrt es wieder |
+| ◆ | Blauer Wüstenkäfer | ✅ 3D fertig ○ | Vollmondwüste: blauer Kaktus blüht nur nachts, Tau perlt am Käfer | Düne | er stellt sich tot, der Kaktus welkt, dann blüht alles auf |
+| ◆ | Speerspringer | ✅ 3D fertig ○ | Speerwall | gekreuzte Speere | Speere schnellen im Wechsel vor wie eine Phalanx |
 | ▲ | Wanderameise | BLEIBT | Kathedrale ganz aus Schwestern | lebende Bögen | die Halle baut sich um: Säulen lösen sich, werden zur Brücke |
 | ▲ | Bulldoggenameise | BLEIBT | Steinkopf | Riesenkopf | der Kopf hebt sich aus der Erde, folgt dem Finger und beißt |
 | ▲ | Riesenhornisse | BLEIBT | Nest mit Flügeln und Augen | geflügelter Ball | das Nest hebt ab und schwebt einmal durch die Erde |
@@ -66,12 +66,12 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ▲ | Wüstenheuschrecke | BLEIBT | Wirbel aus Flügeln | Windhose | der Schwarm färbt sich gelb und frisst den Raumrand kahl, er wächst nach |
 | ▲ | Rote Mordwanze | BLEIBT | greifende Ranken | Dornenmaul | Ranken packen die Erde ringsum und saugen Farbe heraus |
 | ▲ | Asiatischer Bombardier | NEU | heiße Quelle mit Riesenseerose | Dampfkuppel | fünf Schüsse Dampf, Wolke, warmer Regen |
-| ▲ | Orchideenmantis | BLEIBT | Raum in einer Riesenblüte | Blütenkelch | die Blüte schließt sich um den Betrachter und öffnet sich |
-| ▲ | Juwelen-Rüsselkäfer | UMBAU | Pfauenrad aus Käferschuppen | Rad | die alte Hülle bleibt schimmernd stehen, dahinter steht ein neues Rad |
-| ▲ | Regenbogen-Hirschkäfer | BLEIBT | Regenbogen aus Pilzen | Bogen | der Regenbogen kippt auf den Kopf, alles hängt nach oben |
-| ▲ | Kristallzange | BLEIBT | Zange aus Kristall | Zangenring | Kristall zerspringt und setzt sich rückwärts wieder zusammen |
-| ▲ | Geweihameise | BLEIBT | blühender Geweihbaum | Geweih | das Geweih rammt durch die Decke und treibt draußen Blüten |
-| ▲ | Maskenpanzer | BLEIBT | lebende Steinmaske | Gesicht | die Maske klappt auf, darunter ist noch eine und noch eine |
+| ▲ | Orchideenmantis | ✅ 3D fertig ○ | Raum in einer Riesenblüte | Blütenkelch | die Blüte schließt sich um den Betrachter und öffnet sich |
+| ▲ | Juwelen-Rüsselkäfer | ✅ 3D fertig ○ | Pfauenrad aus Käferschuppen | Rad | die alte Hülle bleibt schimmernd stehen, dahinter steht ein neues Rad |
+| ▲ | Regenbogen-Hirschkäfer | ✅ 3D fertig ○ | Regenbogen aus Pilzen | Bogen | der Regenbogen kippt auf den Kopf, alles hängt nach oben |
+| ▲ | Kristallzange | ✅ 3D fertig ○ | Zange aus Kristall | Zangenring | Kristall zerspringt und setzt sich rückwärts wieder zusammen |
+| ▲ | Geweihameise | ✅ 3D fertig ○ | blühender Geweihbaum | Geweih | das Geweih rammt durch die Decke und treibt draußen Blüten |
+| ▲ | Maskenpanzer | ✅ 3D fertig ○ | lebende Steinmaske | Gesicht | die Maske klappt auf, darunter ist noch eine und noch eine |
 | ★ | Patronenameise | BLEIBT | Herz des Urwaldbaums | Herz | Herzschlag: bei jedem Schlag wachsen Wurzeln weit in die Erde |
 | ★ | Tarantulafalke | NEU | umgedrehte Wüste: Schlucht mit eigener Abendsonne, am Grund eine gelähmte Riesenspinne | Schlucht | Sandsturm zieht über die Erde, der Schatten des Falken deckt alles zu |
 | ★ | Blaue Rucksacktermite | ✅ 3D fertig ○ | Druse | aufgeschlagene Geode | der Kristall wächst bis zum Bersten, blaue Säulen brechen durch das Nest |
@@ -81,9 +81,9 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ★ | Picasso-Wanze | UMBAU | lebendes Gemälde aus Mosaik | schiefer Bilderrahmen | die Steine tauschen die Plätze, der Raum wird zu einem anderen Bild |
 | ★ | Fühlerkäfer | NEU | Spiegelnest: ein falscher Ameisenbau, in dem nichts echt ist | Trugbild eines Reviers | er ahmt das Nachbarrevier nach, dann fällt die Maske |
 | ★ | Teufelsblume | BLEIBT | blühender Affenbrotbaum am Abend | Baumkrone | Schreckbild: die Krone reißt vier bunte Arme hoch |
-| ★ | Teuflischer Eisenkäfer | UMBAU | Schmiede aus Erz und Achat, der Raum ist ein Amboss | Amboss | die Erde drückt den Raum zusammen, er gibt nicht nach und sprengt sie zurück |
-| ★ | Giraffen-Hirschkäfer | BLEIBT | Wurzelkathedrale | Kathedrale | zwei riesige Wurzelzangen heben das Dach ab, Himmelslicht fällt herein |
-| ★ | Glutwespe | BLEIBT | Sonne im Nest | drei Nestkugeln | die Sonne zerfällt in einen Schwarm, Feuerregen |
+| ★ | Teuflischer Eisenkäfer | ✅ 3D fertig ○ | Schmiede aus Erz und Achat, der Raum ist ein Amboss | Amboss | die Erde drückt den Raum zusammen, er gibt nicht nach und sprengt sie zurück |
+| ★ | Giraffen-Hirschkäfer | ✅ 3D fertig ○ | Wurzelkathedrale | Kathedrale | zwei riesige Wurzelzangen heben das Dach ab, Himmelslicht fällt herein |
+| ★ | Glutwespe | ✅ 3D fertig ○ | Sonne im Nest | drei Nestkugeln | die Sonne zerfällt in einen Schwarm, Feuerregen |
 | ★ | Schattenfächer | UMBAU | Mondfinsternis | Auge | Schreckstarre: alles hält an, überall öffnen sich Augen |
 
 ## Größe: ein großes Revier ist ein anderer Ort, keine gestreckte Vorlage
