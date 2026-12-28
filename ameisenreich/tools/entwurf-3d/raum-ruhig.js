@@ -65,4 +65,5 @@
   const WESPE3 = {hl:36,hr:11,hoch:16,steht:1,steil:-7,b:'#3b2820',k:'#a8683a',bein:'#6b4530',hf:u => (u*5%1) < .45 ? '#c98a45' : '#3b2820',plus:(g,w,H) => { for (const z of [-1,1]) for (const [r,l,b] of [[.55,48,9],[1.0,36,8]]) dazu(g,lappen(l,b,{f:(u,s) => s < .12 ? '#8a6a4c' : '#cbb28c',bi:.1,hohl:.03}),M.kette(M.ort(-2,H+6,z*4),M.ry(z*(Math.PI-r*.95)),M.rx(.4*Math.sin(w*2)*z),M.rz(.3+.4*Math.sin(w*2)))); }};
   const FAECH3 = {hl:30,hr:9,hoch:15,steht:1,b:'#6d5344',k:'#876b53',bein:'#5b463c',auge:'#e3d3ac',hf:u => (u*6%1) < .3 ? '#9a7d62' : '#6d5344',plus:(g,w,H) => { for (const z of [-1,1]){ rohr(g,[[9,H,z*6,2.4],[22,H+15,z*13,2.6],[33,H+4,z*9,2],[25,H-2,z*7,.6]],'#876b53',12,6,0); for (let i=0;i<3;i++) dazu(g,lappen(40-i*5,9,{f:['#7a5f4c','#876b53'][i&1],ader:'#4c3a33',bi:.15}),M.kette(M.ort(-4-i*3,H+5,z*3),M.ry(z*(Math.PI-.3-i*.35)),M.rz(.25))); } }};
   const BOMB3 = {hl:32,hr:16,hoch:13,steht:1,b:'#a8763c',k:'#8a5c30',bein:'#8f6a3c',hf:(u,v) => u > .2 && u < .62 && Math.abs(v-.25) < .13 ? '#4a3020' : (v*16|0)%4 === 0 ? '#8f6430' : '#b98a48'};
+  Object.assign(RAUM_TEIL,{bl,OHR3,WESPE3,FAECH3,BOMB3});
 })();
