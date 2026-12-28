@@ -82,7 +82,8 @@ const RQ = {
   stars:  {ab:50, f:'Sternenschutz',   w:[.10,.25],  kann:'Eine schwer verletzte Ameise bekommt einmal einen kleinen Schutz.', e:'% ihres Lebens', natur:'Nachtaktive Bulldoggenameisen finden mit dem schwachen Lichtmuster des Mondes nach Hause.'},
 };
 // Platz im Revier: je = Tiere pro Block, min = kleinstes Revier
-const GROESSE = {klein:{je:4, min:1}, mittel:{je:2, min:1}, 'groß':{je:1, min:2}, riesig:{je:.5, min:4}};
+// st = so viele Blöcke braucht das Revier für Stufe 1 bis 5
+const GROESSE = {klein:{je:4, min:1, st:[1,5,11,18,26]}, mittel:{je:2, min:1, st:[1,5,11,18,26]}, 'groß':{je:1, min:2, st:[2,7,14,22,32]}, riesig:{je:.5, min:4, st:[4,10,18,28,40]}};
 for (const k of ZAHM_KEYS) NATUR[k] = {...ZART[k], natur:ZART[k].natur || NATUR_G[ZFAM[ZART[k].zahm].ins]};   // gezähmte Insekten, 01b-zahm.js
 for (const k in NATUR) if (NATUR[k].gr) Object.assign(NATUR[k], GROESSE[NATUR[k].gr]);
 const isR = sp => !!(NATUR[sp] && NATUR[sp].gr);   // nur Kämpferinnen haben ein Revier
@@ -325,12 +326,13 @@ function openWithout(c,i){   // bleibt der Weg zur Königin offen, wenn Feld i z
   for (let k=0;k<N.t.length;k++) if (N.t[k] === 0) free++;
   N.t[i] = was; return ok && seenT.size === free;   // auch kein abgeschnittener Hohlraum
 }
+const fuellbar = (c,i) => !(c.nest.t[i] !== 0 || i === ENT0() || splBau(i) || queenTiles(c).includes(i) || roomAt(c,i%NW,(i/NW)|0) >= 0);
 function revMark(c,i,m){   // m: 1 graben, 2 zuschütten, 0 löschen
   const N = c.nest;
   if (m === 1 && !diggable(N.t[i])) return false;
-  if (m === 2 && (N.t[i] !== 0 || i === ENT0() || splBau(i) || queenTiles(c).includes(i) || roomAt(c,i%NW,(i/NW)|0) >= 0)) return false;
+  if (m === 2 && !fuellbar(c,i)) return false;
   if (N.mk[i] === m) return false;
-  N.mk[i] = m; if (!m)delete N.pr[i]; if (m === 2 && N.rv[i]) N.rv[i] = N.fit[i] = 0; c.rev.mv++; return true;
+  const z = m === 2 && N.fit[i] ? N.rv[i] : 0; N.mk[i] = m; if (!m)delete N.pr[i]; if (m === 2 && N.rv[i]) N.rv[i] = N.fit[i] = 0; c.rev.mv++; if (z && z <= 10) schrumpft(c,c.rev.deck[z-1]); return true;
 }
 const frei = (c,i) => c.nest.t[i] === 0 && i !== ENT0() && !splBau(i) && !queenTiles(c).includes(i) && flow(c,'ent',[ENT0()])[i] >= 0;   // Bauplatz: frei gegraben und erreichbar
 // Zwischen zwei Kämpferrevieren bleibt ein Block Erde, nur Reviere gekreuzter Arten dürfen ineinanderfließen
@@ -486,8 +488,18 @@ function tragen(a,k,dt){
 const zName = (c,id) => id === LAGER ? 'Futterlager' : id === BRUT ? 'Brutstätte' : SPECIES[c.rev.deck[id-1]].n;
 function fertig(c,i){ const id = c.nest.rv[i], n = zTiles(c,id).length, sp = id <= 10 && c.rev.deck[id-1]; sfx('click',.14); if (sp ? n === NATUR[sp].min : n === 1) toast((sp ? 'Revier fertig: ' : 'Fertig: ')+zName(c,id)+(sp ? '. Tippe es an, um Eier zu bestellen.' : '.'),'good'); }
 // Aufwerten: Chitin wird ins Revier getragen, danach verändern sich Raum und Tiere zusammen
+// Ein Revier braucht für jede Stufe eine Mindestgröße. Wer zuschüttet, verliert die Stufen, für die es zu klein wird
+const rvBl = (c,sp) => { const N = c.nest, id = rvId(c,sp); let n = 0; for (let i=0;i<N.rv.length;i++) if (N.rv[i] === id && N.fit[i]) n++; return n; };
+const aufBl = (c,sp) => isR(sp) && NATUR[sp].st ? NATUR[sp].st[stOf(c,sp)] || 0 : 0, aufEng = (c,sp) => rvBl(c,sp) < aufBl(c,sp);
+const stBei = (sp,n) => NATUR[sp].st.filter(k => k <= n).length;   // höchste Stufe, für die n Blöcke reichen, 0 = zu klein zum Wohnen
+function stVerlust(c,i){ const N = c.nest, id = N.fit[i] ? N.rv[i] : 0, sp = id && id <= 10 && c.rev.deck[id-1]; if (!sp || !isR(sp)) return null; const n = rvBl(c,sp), von = stOf(c,sp), nach = stBei(sp,n-1); return nach < Math.min(von,stBei(sp,n)) ? {sp, von, nach, n} : null; }
+function schrumpft(c,sp){
+  if (!isR(sp)) return; const n = rvBl(c,sp), v = stOf(c,sp), s = Math.max(1,Math.min(v,stBei(sp,n))), u = c.rev.ups[sp], f0 = 1+.24*(v-1);
+  if (u && n < NATUR[sp].st[v]){ c.mat.chit += u.n; delete c.rev.ups[sp]; for (const a of c.ants) if (a.job && a.job.k === 'auf' && a.job.sp === sp){ a.job = null; if (a.load === 'chit') a.load = null; } }
+  if (s === v) return; c.rev.lv[sp] = s; const f = (1+.24*(s-1))/f0; for (const a of c.ants) if (a.sp === sp){ a.maxHp *= f; a.hp *= f; }
+  if (c.rev.neu && c.rev.neu.sp === sp) c.rev.neu = null; c.rev.mv++; toast(SPECIES[sp].n+': zurück auf Stufe '+s+'.','rain'); }
 const aufGeht = (c,sp) => stOf(c,sp) < Math.min(5,cardLv(sp)), aufCost = (c,sp) => AUF[stOf(c,sp)-1];
-function aufwerten(c,sp){ if (!aufGeht(c,sp) || c.rev.ups[sp] || c.mat.chit < aufCost(c,sp) || !rvReady(c,sp)) return false; const n = aufCost(c,sp); c.mat.chit -= n; c.rev.ups[sp] = {n, weg:0, da:0}; return true; }
+function aufwerten(c,sp){ if (!aufGeht(c,sp) || aufEng(c,sp) || c.rev.ups[sp] || c.mat.chit < aufCost(c,sp) || !rvReady(c,sp)) return false; const n = aufCost(c,sp); c.mat.chit -= n; c.rev.ups[sp] = {n, weg:0, da:0}; return true; }
 function stufeAuf(c,sp){
   const v = stF(sp); delete c.rev.ups[sp]; c.rev.lv[sp] = stOf(c,sp)+1; const f = stF(sp)/v; for (const a of c.ants) if (a.sp === sp){ a.maxHp *= f; a.hp *= f; } c.rev.mv++;
   toast(SPECIES[sp].n+': Stufe '+stOf(c,sp)+'!','good'); sfx('thud',.4); c.rev.neu = {sp, t:G.t};

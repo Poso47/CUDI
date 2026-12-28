@@ -14,6 +14,8 @@ laden laden-test.mjs
 hof hof-test.mjs $B
 bedien1 bedien-test.mjs 844 390
 bedien2 bedien-test.mjs 568 320
+groesse1 groesse-test.mjs 844 390
+groesse2 groesse-test.mjs 568 320
 erde erde-test.mjs
 erb erb-test.mjs
 koenigin koenigin-test.mjs

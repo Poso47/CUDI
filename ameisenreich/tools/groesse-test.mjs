@@ -1,0 +1,37 @@
+// Größenregel der Reviere: Aufwerten braucht Blöcke, Zuschütten fragt nach und kostet Stufen. Aufruf: node tools/groesse-test.mjs [Breite Höhe Bilderordner]
+import { createRequire } from 'module'; import path from 'path'; import { fileURLToPath } from 'url';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const W = +process.argv[2] || 844, H = +process.argv[3] || 390, b = await chromium.launch();
+const p = await (await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true})).newPage(); p.setDefaultTimeout(6000);
+let ok = 0, bad = 0; const ist = (n,v) => { v ? ok++ : (bad++, console.log('FEHLER',n)); };
+p.on('pageerror', e => ist('Skript: '+e.message,false));
+await p.goto('file://'+path.join(path.dirname(fileURLToPath(import.meta.url)),'../index.html')); await p.waitForTimeout(700);
+await p.evaluate(() => { for (const k in NATUR) cards.c[k] = 900; cards.rang = 99; $('menu').hidden = true; closeModal(); rtool = {k:'none'}; rpan = null;
+  newGame({mode:'story',level:9,species:'lasius',queen:'fertile',deck:['lasius','flavus','rufa','campo','tetra'],seed:5}); setSpeed(1); setView('under');
+  const c = G.colonies[0], q = c.chambers[0], N = c.nest, Z = [];
+  const A = (x0,x1,y0,y1,z) => { for (let y=y0;y<y1;y++) for (let x=x0;x<x1;x++){ N.t[nIdx(x,y)] = 0; if (z) Z.push([nIdx(x,y),z]); } };
+  A(q.gx+2,q.gx+6,q.gy,q.gy+2,'lager'); A(q.gx-6,q.gx-3,q.gy,q.gy+2,'brut'); A(q.gx-3,q.gx,q.gy,q.gy+2,'rufa'); A(q.gx,q.gx+3,q.gy+2,q.gy+4);
+  N.ver++; c.rev.mv++; for (const [i,z] of Z) if (revBau(c,i,z,true)) N.fit[i] = 1; N.ver++; c.rev.mv++; c.food = 300; c.rev.qf = 0; c.mat.chit = 40; AR.step(30); ncam.ts = 40; ncam.x = q.gx+1; ncam.y = q.gy+2; });
+await p.waitForTimeout(400);
+const ev = f => p.evaluate(f), tap = async s => { await p.locator(s).first().scrollIntoViewIfNeeded().catch(() => p.locator(s).first().scrollIntoViewIfNeeded()); await p.waitForTimeout(80); await p.tap(s); await p.waitForTimeout(260); };
+const feld = async (dx,dy) => { const [x,y] = await p.evaluate(([dx,dy]) => { const c = G.colonies[0], q = c.chambers[0], L = nestLayout(), a = tileC(L,nIdx(q.gx+dx,q.gy+dy)), r = $('world').getBoundingClientRect(); return document.querySelector('.rot') ? [r.right-a.y,r.top+a.x] : [r.left+a.x,r.top+a.y]; },[dx,dy]); await p.touchscreen.tap(x,y); await p.waitForTimeout(320); };
+
+const bild = async n => process.argv[4] && p.screenshot({path:process.argv[4]+'/groesse_'+n+'.png'});
+ist('Zahlen je Größe', await ev(() => ZAHM_KEYS.concat('rufa','campo','myrmecia').filter(isR).every(k => NATUR[k].st.length === 5 && NATUR[k].st[0] === NATUR[k].min && NATUR[k].st.every((v,i,a) => !i || v > a[i-1]))));
+ist('6 Blöcke reichen für Stufe 2, nicht für 3', await ev(() => { const c = G.colonies[0]; return rvBl(c,'rufa') === 6 && !aufEng(c,'rufa') && stBei('rufa',6) === 2 && stBei('rufa',26) === 5 && stBei('campo',1) === 0; }));
+await ev(() => { const c = G.colonies[0]; stufeAuf(c,'rufa'); for (let i=0;i<4;i++) revAnt(c,'rufa',rvTiles(c,'rufa')[0]); c.mat.chit = 40; ncam.ts = 40; revHud(); });
+ist('Stufe 3 ist gesperrt', await ev(() => { const c = G.colonies[0]; return stOf(c,'rufa') === 2 && aufEng(c,'rufa') && !aufwerten(c,'rufa') && c.mat.chit === 40; }));
+await feld(-2,0); ist('Feld offen', await ev(() => rpan && rpan.sp === 'rufa')); ist('Knopf zeigt 6/11', await ev(() => /6\/11/.test($('rpanB').querySelector('[data-ra="auf"]').textContent))); await bild('knopf');
+await p.tap('[data-ra="auf"]',{force:true}); await p.waitForTimeout(260); ist('Sagt, was fehlt', await ev(() => /6 von 11 Blöcken/.test(document.body.textContent) && !G.colonies[0].rev.ups.rufa)); await tap('#rpanX');
+await tap('[data-rt="dig"]'); await tap('[data-rt="fill"]');
+await feld(-3,0); ist('Fünf Blöcke halten Stufe 2, keine Frage', await ev(() => !rfrag && rvBl(G.colonies[0],'rufa') === 5 && stOf(G.colonies[0],'rufa') === 2));
+await feld(-2,0); ist('Unter fünf wird gefragt', await ev(() => rfrag && rfrag.von === 2 && rfrag.nach === 1 && !$('bauwahl').hidden && rvBl(G.colonies[0],'rufa') === 5)); await bild('frage');
+ist('Frage passt ins Bild', await ev(() => { const e = $('bauwahl'); return e.scrollWidth <= e.clientWidth+1 && e.offsetLeft >= 0 && e.offsetLeft+e.offsetWidth <= $('app').clientWidth; }));
+await tap('[data-frag="nein"]'); ist('Behalten ändert nichts', await ev(() => !rfrag && rvBl(G.colonies[0],'rufa') === 5 && stOf(G.colonies[0],'rufa') === 2));
+const hp = await ev(() => { const a = G.colonies[0].ants.find(a => a.sp === 'rufa'); return a ? a.maxHp : 0; });
+await feld(-2,0); await tap('[data-frag="ja"]'); ist('Zuschütten senkt auf Stufe 1', await ev(() => !rfrag && rvBl(G.colonies[0],'rufa') === 4 && stOf(G.colonies[0],'rufa') === 1)); ist('Tiere mit', hp > 0 && await p.evaluate(h => G.colonies[0].ants.find(a => a.sp === 'rufa').maxHp < h, hp).catch(() => false));
+await ev(() => { for (const b of [-1,-2,-3]){ const c = G.colonies[0], q = c.chambers[0]; for (const d of [0,1]) if (stVerlust(c,nIdx(q.gx+b,q.gy+d)) === null) revMark(c,nIdx(q.gx+b,q.gy+d),2); } revHud(); });
+ist('Letzter Block bleibt ohne Ja stehen', await ev(() => rvBl(G.colonies[0],'rufa') === 1));
+ist('Laufende Aufwertung wird erstattet', await ev(() => { const c = G.colonies[0], N = c.nest, q = c.chambers[0], T = []; for (let y=0;y<2;y++) for (let x=0;x<3;x++){ const i = nIdx(q.gx+x,q.gy+2+y); N.t[i] = 0; if (revBau(c,i,'campo',true)){ N.fit[i] = 1; T.push(i); } } N.ver++; c.rev.mv++; for (const i of T.slice(0,0)) i; const n = rvBl(c,'campo'), m = c.mat.chit; NATUR.campo.st = [2,n,14,22,32]; if (!aufwerten(c,'campo')) return false; const weg = c.mat.chit < m; revMark(c,T[0],2); return weg && c.mat.chit === m && !c.rev.ups.campo; }));
+ist('Bauen und Schütten läuft weiter', await ev(() => { AR.step(300); return !DBG.errors.length && !G.over; }));
+console.log(`Größenregel ${W}×${H}: ${ok} gut, ${bad} FEHLER`); await b.close(); process.exit(bad ? 1 : 0);

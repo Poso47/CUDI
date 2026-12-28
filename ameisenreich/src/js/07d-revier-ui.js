@@ -133,7 +133,7 @@ const RTUT = {
   ],
 };
 RTUT[1] = [
-  {t:'Neu: Aufwerten. Besiegte Feinde lassen {chit} fallen. Tippe ein Revier an und dann {star}: Raum und Tiere verändern sich.', at:c => { const sp = c.rev.deck.find(k => isR(k) && rvReady(c,k)); return sp ? rvTiles(c,sp)[0] : -1; }, feld:['','auf'], done:c => Object.keys(c.rev.lv).length > 0 || Object.keys(c.rev.ups).length > 0 || !c.rev.deck.some(sp => aufGeht(c,sp))},
+  {t:'Neu: Aufwerten. Besiegte Feinde lassen {chit} fallen. Ist ein Revier groß genug, tippe es an und dann {star}: Raum und Tiere verändern sich.', at:c => { const sp = c.rev.deck.find(k => isR(k) && rvReady(c,k)); return sp ? rvTiles(c,sp)[0] : -1; }, feld:['','auf'], done:c => Object.keys(c.rev.lv).length > 0 || Object.keys(c.rev.ups).length > 0 || !c.rev.deck.some(sp => aufGeht(c,sp))},
 ];
 RTUT[4] = [
   {t:'Neu: der Schwerpunkt. Tippe die Königin an und dann {tropfen}. Sie verteilt drei Dufttropfen auf Futter, Graben, Brut und Schutz.', at:qTile, feld:['koen','duft'], done:c => Object.keys(DUFT0).some(k => duVon(c)[k] !== DUFT0[k]) || rpan && rpan.k === 'duft'},
@@ -216,7 +216,7 @@ function revDown(p){
   if (rdrag.on !== null) revPaint(t);
   rdrag.pan = rdrag.on === null && rtool.k !== 'queen';
 }
-function revPaint(t){ const c = G.colonies[0], i = nIdx(t.x,t.y); if (rtool.k === 'bau') revBau(c,i,rtool.z,rdrag.on); else if (rtool.k === 'dig'){ if (rdrag.on || c.nest.mk[i] === 1) revMark(c,i,rdrag.on ? 1 : 0); } else if (rtool.k === 'fill'){ if (rdrag.on || c.nest.mk[i] === 2) revMark(c,i,rdrag.on ? 2 : 0); } }
+function revPaint(t){ const c = G.colonies[0], i = nIdx(t.x,t.y); if (rtool.k === 'bau') revBau(c,i,rtool.z,rdrag.on); else if (rtool.k === 'dig'){ if (rdrag.on || c.nest.mk[i] === 1) revMark(c,i,rdrag.on ? 1 : 0); } else if (rtool.k === 'fill'){ if (rfrag) return; if (rdrag.on){ const f = c.nest.mk[i] !== 2 && fuellbar(c,i) && stVerlust(c,i); if (f){ rfrag = {...f,i,c}; rdrag.on = null; if (navigator.vibrate) try { navigator.vibrate(18); } catch(e){} revHud(); return; } } if (rdrag.on || c.nest.mk[i] === 2) revMark(c,i,rdrag.on ? 2 : 0); } }
 function revMove(p){
   if (rpinch){ if (pts.size < 2) return; const [a,b] = [...pts.values()], L = nestLayout(), mx = (a.x+b.x)/2, my = (a.y+b.y)/2; ncam.ts = Math.max(nestFit(), Math.min(CAMZ, rpinch.ts*Math.hypot(a.x-b.x,a.y-b.y)/rpinch.d)); ncam.x = rpinch.x-(mx-VW/2)/ncam.ts; ncam.y = rpinch.y-(my-VH*.46)/ncam.ts; return; }
   if (!rdrag) return; hoverT = nestPick(p.x,p.y); if (Math.hypot(p.x-rdrag.p.x,p.y-rdrag.p.y) > 8) rdrag.moved = true;
@@ -227,7 +227,7 @@ function revMove(p){
 function revUp(){
   if (rpinch){ if (!pts.size) rpinch = null; return; }
   const d = rdrag, c = G.colonies[0]; rdrag = null; if (!d || !d.t) return;
-  if (d.moved || d.on !== null) return;
+  if (d.moved || d.on !== null || rfrag) return;
   const {x,y} = d.t, i = nIdx(x,y);
   if (rpan && !(roomAt(c,x,y) === 0 || c.nest.rv[i])){ rpan = null; return revHud(); }
   if (rtool.k === 'queen'){ const e = moveQueen(c,x,y); toast(e || 'Die Königin zieht um.', e ? 'rain' : 'good'); if (!e) rtool = {k:'none'}; revHud(); return; }
@@ -248,7 +248,7 @@ function revSheet(){   // Info-Seite: nur zum Lesen, die Knöpfe sind im Feld
     h = T('Brut',`${z(0,.3)} Eier · ${z(.3,.7)} Larven · ${z(.7,9)} Puppen${B.some(b => b.hungry) ? ' · Larven hungern, es fehlt Futter' : ''}`)+T('Volk',`Platz für ${wCap(c)} Arbeiterinnen und Sammlerinnen, ${Math.ceil(wVoll(c))} belegt. Jeder Block schafft ${BAU.volk} Plätze mehr.`)+T('Auflösen','Geht nur, wenn keine Brut darin liegt.');
   } else { const sp = s.sp, N = NATUR[sp]; t = SPECIES[sp].n; sub = N.kann;
     h = `<div class="up rcard" style="border-color:${RAR[N.r].c}"><div class="rtop">${tierL(sp,stOf(c,sp))}<div>${rarTag(sp)}<p>${isW(sp) ? 'Verteidigerin, braucht kein Revier' : (isR(sp) ? 'Lebt in ihrem Revier' : 'Arbeitet im ganzen Nest')+' · Stufe '+stOf(c,sp)}</p></div></div></div>`+T('Aufgaben',N.auf.map(k => `<b>${TASKS[k].n}</b>: ${TASKS[k].d}.`).join('<br>'))
-      +(isZ(sp) ? T('Einzug',`Kostet ${broodCost(sp)} Futter${zChit(sp) ? ` und ${zChit(sp)} Chitin` : ''}. Es kommt von draußen und legt keine Eier.`) : '')+(isR(sp) ? T('Revier',`${N.min > 1 ? `Mindestens ${N.min} Blöcke.` : 'Ein Block reicht für den Anfang.'} ${N.je >= 1 ? N.je+(N.je > 1 ? ' Tiere' : ' Tier')+' je Block' : '1 Tier auf 2 Blöcken'}. Auflösen geht nur, wenn keine Tiere mehr darin leben.`) : '')+(abChit() && !isW(sp) && stOf(c,sp) < 5 ? T('Aufwerten',aufGeht(c,sp) ? `Stufe ${stOf(c,sp)+1} kostet ${aufCost(c,sp)} Chitin. Tiere und Revier verändern sich.` : `Stufe ${stOf(c,sp)+1} braucht eine höhere Kartenstufe (Karte: ${cardLv(sp)}).`) : '')
+      +(isZ(sp) ? T('Einzug',`Kostet ${broodCost(sp)} Futter${zChit(sp) ? ` und ${zChit(sp)} Chitin` : ''}. Es kommt von draußen und legt keine Eier.`) : '')+(isR(sp) ? T('Revier',`${N.min > 1 ? `Mindestens ${N.min} Blöcke.` : 'Ein Block reicht für den Anfang.'} ${N.je >= 1 ? N.je+(N.je > 1 ? ' Tiere' : ' Tier')+' je Block' : '1 Tier auf 2 Blöcken'}. Je größer das Revier, desto höher darf es steigen: Stufe 2 ab ${N.st[1]}, Stufe 3 ab ${N.st[2]}, Stufe 4 ab ${N.st[3]}, Stufe 5 ab ${N.st[4]} Blöcken. Wer zuschüttet, verliert Stufen. Auflösen geht nur, wenn keine Tiere mehr darin leben.`) : '')+(abChit() && !isW(sp) && stOf(c,sp) < 5 ? T('Aufwerten',aufGeht(c,sp) ? `Stufe ${stOf(c,sp)+1} kostet ${aufCost(c,sp)} Chitin. Dafür braucht das Revier ${aufBl(c,sp) || 0} Blöcke, jetzt sind es ${rvBl(c,sp)}. Tiere und Revier verändern sich.` : `Stufe ${stOf(c,sp)+1} braucht eine höhere Kartenstufe (Karte: ${cardLv(sp)}).`) : '')
       +`<div class="up nat"><h3>In der Natur</h3><i>${SPECIES[sp].latin}</i><p>${N.natur}</p></div>`; }
   $('rTitle').textContent = t; $('rSub').textContent = sub; $('rBody').innerHTML = h;
 }
