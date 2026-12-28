@@ -1,22 +1,22 @@
 {
- "erzeugt": "2026-12-28T00:51:03Z",
+ "erzeugt": "2026-12-28T03:41:26Z",
  "anzahl": 60,
- "bestaetigt": 12,
+ "bestaetigt": 13,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
-   "titel": "More than 20 killed in crush at Cameroon stadium before Tiakola concert",
-   "kurz": "People started pushing at the entrance of the venue, resulting in some falling and being trampled on, witnesses say.",
-   "link": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+   "titel": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+   "kurz": "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says.",
+   "link": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-27T21:55:31Z",
+   "zeit": "2026-12-28T01:13:42Z",
    "status": "bestätigt",
-   "n_quellen": 5,
-   "unabhaengig_n": 5,
+   "n_quellen": 6,
+   "unabhaengig_n": 6,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -53,61 +53,6 @@
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "Three people are killed and seven others are injured in a car bombing in Mezzeh , Damascus , Syria .",
-     "link": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus",
-     "eigentuemer": "staatlich (Katar)",
-     "gruppe": 4,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Funeral held for Hezbollah commander killed in Israeli strike",
-   "kurz": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
-   "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-27T17:51:10Z",
-   "status": "bestätigt",
-   "n_quellen": 5,
-   "unabhaengig_n": 5,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
-     "link": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Israel kills Hezbollah chief of staff in strike south of Beirut",
-     "link": "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Israel kills Hezbollah military chief in major attack in Lebanon",
-     "link": "https://www.npr.org/2026/12/27/g-s1-161208/israel-kills-hezbollah-military-chief-in-major-attack-in-lebanon",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "An Israeli Air Force airstrike just south of Beirut , Lebanon , kills Mohammad Ali Sharf , Hezbollah 's chief of staff. (Reuters)",
-     "link": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    },
-    {
      "quelle": "Wikipedia · ASN",
      "titel": "Fifteen people are killed when an air ambulance helicopter of the South Sudan Air Force crashes in Tonj East County , Warrap State , South…",
      "link": "https://aviation-safety.net/wikibase/589119",
@@ -123,7 +68,7 @@
    "link": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-27T21:08:48Z",
+   "zeit": "2026-12-28T03:10:33Z",
    "status": "bestätigt",
    "n_quellen": 4,
    "unabhaengig_n": 4,
@@ -159,6 +104,53 @@
      "titel": "Serbians vote to elect a president . There are three candidates on the ballot, with the Student List candidate Radomir Saičić facing both…",
      "link": "https://www.france24.com/en/europe/20261227-polls-open-in-serbian-presidential-vote-after-deadly-factory-blasts-overshadow-campaign",
      "eigentuemer": "staatlich (Frankreich)",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Funeral held for Hezbollah commander killed in Israeli strike",
+   "kurz": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+   "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T17:51:10Z",
+   "status": "bestätigt",
+   "n_quellen": 4,
+   "unabhaengig_n": 4,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
+     "link": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Israel kills Hezbollah chief of staff in strike south of Beirut",
+     "link": "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Israel kills Hezbollah military chief in major attack in Lebanon",
+     "link": "https://www.npr.org/2026/12/27/g-s1-161208/israel-kills-hezbollah-military-chief-in-major-attack-in-lebanon",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "An Israeli Air Force airstrike just south of Beirut , Lebanon , kills Mohammad Ali Sharf , Hezbollah 's chief of staff. (Reuters)",
+     "link": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/",
+     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 3,
      "zaehlt_nicht": ""
     }
@@ -212,12 +204,12 @@
    ]
   },
   {
-   "titel": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
-   "kurz": "On Sunday, Congo's Health Ministry said 14,001 cases have been recorded since the outbreak was declared in May, including 7,066 deaths.",
-   "link": "https://www.npr.org/2026/12/27/g-s1-161236/number-of-confirmed-ebola-cases-in-congo-tops-14000-government-says",
-   "quelle": "NPR",
+   "titel": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
+   "kurz": "Awami League activists erect barricades as police boost security ahead of the ex-PM's planned return.",
+   "link": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-27T14:07:38-05:00",
+   "zeit": "2026-12-28T02:53:00Z",
    "status": "bestätigt",
    "n_quellen": 3,
    "unabhaengig_n": 3,
@@ -225,26 +217,26 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NPR",
-     "titel": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
-     "link": "https://www.npr.org/2026/12/27/g-s1-161236/number-of-confirmed-ebola-cases-in-congo-tops-14000-government-says",
-     "eigentuemer": "gehört NPR",
+     "quelle": "BBC World",
+     "titel": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
+     "link": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "The Democratic Republic of the Congo 's health ministry reports that the death toll has surpassed 7,000 people, confirming 7,021 deaths…",
-     "link": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo",
-     "eigentuemer": "staatlich (Katar)",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Sheikh Hasina on her way to Bangladesh border — reports",
+     "link": "https://www.dw.com/en/sheikh-hasina-on-her-way-to-bangladesh-border-reports/a-80302475?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Xinhua",
-     "titel": "The toll from significant flooding in recent days across Kinshasa , Democratic Republic of the Congo , rises to 115 people killed and 12…",
-     "link": "https://english.news.cn/20261225/7b6a9830586d4c10b451ffe880f4228c/c.html",
-     "eigentuemer": "staatlich (China)",
+     "quelle": "Wikipedia · AFP",
+     "titel": "Bangladeshi chief prosecutor Aminul Islam says authorities will arrest former prime minister Sheikh Hasina if she returns from exile in…",
+     "link": "https://www.afp.com/en/hasina-will-be-arrested-immediately-if-she-returns-bangladesh-chief-prosecutor",
+     "eigentuemer": "gehört Agence France-Presse",
      "gruppe": 2,
      "zaehlt_nicht": ""
     }
@@ -313,6 +305,37 @@
    ]
   },
   {
+   "titel": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+   "kurz": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
+   "link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T23:05:52Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+     "link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Ukraine: Zelenskyy warns of large Russian strikes before New Year",
+     "link": "https://www.dw.com/en/ukraine-zelenskyy-warns-of-large-russian-strikes-before-new-year/live-80297150?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Kamerun: Mehr als 20 Tote bei Konzert in Kamerun",
    "kurz": "Tausende Menschen wollten in Kameruns Hauptstadt zu einem Rap-Konzert. Der Andrang wurde unterschätzt, es kam zu einer Massenpanik. Die Zahl der Toten und…",
    "link": "https://www.tagesschau.de/ausland/afrika/kamerun-konzert-jaunde-tote-100.html",
@@ -338,6 +361,37 @@
      "titel": "Mehr als 20 Tote bei Massenpanik in Kamerun",
      "link": "https://www.dw.com/de/mehr-als-20-tote-bei-massenpanik-in-kamerun/a-80300939?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
+   "kurz": "On Sunday, Congo's Health Ministry said 14,001 cases have been recorded since the outbreak was declared in May, including 7,066 deaths.",
+   "link": "https://www.npr.org/2026/12/27/g-s1-161236/number-of-confirmed-ebola-cases-in-congo-tops-14000-government-says",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-27T14:07:38-05:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
+     "link": "https://www.npr.org/2026/12/27/g-s1-161236/number-of-confirmed-ebola-cases-in-congo-tops-14000-government-says",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "The Democratic Republic of the Congo 's health ministry reports that the death toll has surpassed 7,000 people, confirming 7,021 deaths…",
+     "link": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo",
+     "eigentuemer": "staatlich (Katar)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -437,43 +491,35 @@
    ]
   },
   {
-   "titel": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
-   "kurz": "Awami League activists erect barricades as police boost security ahead of the ex-PM's planned return.",
-   "link": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
+   "titel": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+   "kurz": "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.",
+   "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-26T16:14:23Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
+   "zeit": "2026-12-28T03:37:58Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
-     "link": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
+     "titel": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+     "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "Bangladeshi chief prosecutor Aminul Islam says authorities will arrest former prime minister Sheikh Hasina if she returns from exile in…",
-     "link": "https://www.afp.com/en/hasina-will-be-arrested-immediately-if-she-returns-bangladesh-chief-prosecutor",
-     "eigentuemer": "gehört Agence France-Presse",
-     "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Saicic gewinnt laut Teilergebnis Serbiens Präsidentenwahl",
-   "kurz": "Vor zwei Monaten triumphierte die Studentenliste bei Serbiens Parlamentswahlen über Langzeitmachthaber Vucic. Nun hat ihr Kandidat offenbar auch die Wahl für…",
-   "link": "https://www.tagesschau.de/ausland/europa/serbien-praesident-wahl-100.html",
+   "titel": "Wirtschaft rechnet mit mehr Produktion, aber mit kaum mehr Jobs",
+   "kurz": "Das Institut der deutschen Wirtschaft hat 50 Verbände zu ihren Aussichten für das kommende Jahr befragt. Die Hälfte geht von einer höheren Produktion aus. Doch…",
+   "link": "https://www.tagesschau.de/wirtschaft/iw-konjunktur-zuversicht-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-28T00:36:34+01:00",
+   "zeit": "2026-12-28T03:17:21+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -482,8 +528,31 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Präsidentschaftswahl in Serbien: Radomir Saicic gewinnt mit deutlichem Vorsprung",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1707422.html",
+     "titel": "Wirtschaft rechnet mit mehr Produktion, aber mit kaum mehr Jobs",
+     "link": "https://www.tagesschau.de/wirtschaft/iw-konjunktur-zuversicht-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kandidat der Studentenliste Saičić gewinnt Präsidentenwahl in Serbien",
+   "kurz": "Im Oktober hatte die Studentenliste schon die Parlamentswahl in Serbien gewonnen, nun siegte ihr Kandidat Saičić bei der Präsidentschaftswahl. Nach vielen…",
+   "link": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-saicic-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-28T03:05:24+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Saicic gewinnt laut Teilergebnis Serbiens Präsidentenwahl",
+     "link": "https://www.tagesschau.de/ausland/europa/serbien-praesident-wahl-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -531,6 +600,29 @@
      "titel": "Andreas Herz, ARD Wien, zzt. Belgrad, zum Ergebnis der serbischen Präsidentschaftswahl",
      "link": "https://www.tagesschau.de/tagesthemen/video-1707424.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+   "kurz": "Donald Trump said the bill will damage the US relationship with China, but that he will still allow it to move forward without his signature.",
+   "link": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T22:57:46Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+     "link": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -899,29 +991,6 @@
      "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
      "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ukraine strikes Russia with domestic ballistic missiles for first time",
-   "kurz": "Ukrainian President Volodymyr Zelenskyy said Sunday's attack was the first time Ukraine had struck Russia using only domestically-built missile and ballistic…",
-   "link": "https://www.dw.com/en/ukraine-strikes-russia-with-domestic-ballistic-missiles-for-first-time/a-80301714?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-27T17:38:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Ukraine: Zelenskyy warns of large Russian strikes before New Year",
-     "link": "https://www.dw.com/en/ukraine-zelenskyy-warns-of-large-russian-strikes-before-new-year/live-80297150?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1497,75 +1566,6 @@
      "titel": "India news: Texas couple held over child sexual abuse",
      "link": "https://www.dw.com/en/india-news-texas-couple-held-over-child-sexual-abuse/live-80296675?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Get stronger in 2027. Sign up for our 5-day Guide to Building Strength",
-   "kurz": "Over the course of a week, we'll send you the essentials of gaining muscle and strength, based on the latest research and interviews with some of the leading…",
-   "link": "https://www.npr.org/2026/12/27/g-s1-160746/get-stronger-in-2027-sign-up-for-our-5-day-guide-to-building-strength",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-27T05:01:00-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Get stronger in 2027. Sign up for our 5-day Guide to Building Strength",
-     "link": "https://www.npr.org/2026/12/27/g-s1-160746/get-stronger-in-2027-sign-up-for-our-5-day-guide-to-building-strength",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Quiz: It's our good news in global health exam! Please, no peeking at your phone!",
-   "kurz": "It was a tough year for global health: the Ebola outbreak, the measles resurgence, the impact of the foreign aid upheaval. But there was good news, too. We…",
-   "link": "https://www.npr.org/2026/12/27/g-s1-160423/quiz-global-health-good-news",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-27T05:00:00-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Quiz: It's our good news in global health exam! Please, no peeking at your phone!",
-     "link": "https://www.npr.org/2026/12/27/g-s1-160423/quiz-global-health-good-news",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "The president is now in charge of picking the head of the Copyright Office",
-   "kurz": "Some copyright insiders worry that the change might politicize the usually even-handed office, during a time when there are a number of legal questions and…",
-   "link": "https://www.npr.org/2026/12/27/nx-s1-6082775/the-president-is-now-in-charge-of-picking-the-head-of-the-copyright-office",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-27T05:00:00-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "The president is now in charge of picking the head of the Copyright Office",
-     "link": "https://www.npr.org/2026/12/27/nx-s1-6082775/the-president-is-now-in-charge-of-picking-the-head-of-the-copyright-office",
-     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
