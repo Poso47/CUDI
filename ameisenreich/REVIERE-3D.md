@@ -6,6 +6,10 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 
 **Fertig in 3D:** Rote Waldameise ✔, Schattenfächer (Mondgarten) ✔
 
+**Gebaut am 28.12., Stufe 5, alle elf Ameisen mit Tier und Revier ○** (Filme in `vorlagen/nest3d2/`): Rossameise `saeulenhalle`, Weberameise `blattpalast`, Treiberameise `erdtor`, Feuerameise `floss`, Goldene Dornameise `dornenkrone`, Schildkrötenameise `tresor`, Schnappkieferameise `holzfalle`, Wanderameise `kathedrale`, Bulldoggenameise `steinkopf`, Patronenameise `urwaldherz`. Offen dabei: Stufen 1 bis 4 der Räume, Killcams mit den neuen Modellen.
+
+**Schon benutzte Ereignisse (nicht wiederholen):** Mond öffnet sich, Säuresalve, Zapfen kracht herunter, letztes Blatt wird zugenäht, Bogen bäumt sich auf, Floß im Seegang, Dornen reihum, Rolltür schließt, Kiefer schnappt zu, Rippen werden zur Brücke, Kopf hebt sich und beißt, Herzschlag treibt Wurzeln und der Baum schaut zurück.
+
 **NEU** = von Grund auf neue Idee · **UMBAU** = Thema bleibt, Bauform wird neu · **BLEIBT** = bestätigte Vorlage trägt, bekommt 3D-Form und Ereignis
 
 | | Insekt | | Was es in 3D wird | Umriss | Ereignis aus seiner Kraft |
