@@ -71,6 +71,7 @@ Zahlen aus dem Code gezogen, nicht geschätzt. Ein Punkt gilt erst als fertig, w
 ## Biome im Nest (Auftrag 27.12.)
 Bauweise (`tools/entwurf-3d/raum.js`): geformte Höhle mit Boden, Rand aus dem Material des Bioms, Auslaufen in die Erde, Bewegung je Stufe. Skizze ✔ `vorlagen/nest3d2/reviere.mp4`.
 - [x] Bauweise bestätigt (27.12.) · [ ] in die Probe eingebaut und auf dem Handy gemessen
+- [ ] Physik für alles, was sich bewegt oder gebaut wird: fünf Vorlagen (Fäden, Schüttgut, schwere Dinge, Pflanzen und Wetter, weiche Körper), jede mindestens 9 von 10, dann sparsam auf jedes Revier, Lager, Brutstätte, Tier, Wetter, Mutation und Kreuzung und in jedem Modus
 - [ ] Seide als eigener Baustein mit Physik (`tools/entwurf-3d/seide.js`): gebaut und in der Weberameise, wartet auf Ja ○; später Spinnen, Mutierte, Kreuzungen
 - [ ] Königin, Lager, Brutstätte und Gang in derselben Bauweise · [ ] Hügel und Eingang, 15 Betten, Feindnester
 - [ ] 16 Mutationen: ein Merkmal wächst durch den Raum
