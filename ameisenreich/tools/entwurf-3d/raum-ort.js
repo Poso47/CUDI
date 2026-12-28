@@ -35,6 +35,7 @@ window.HIN3 = (() => { const b = z => -112-z*.35, L = {}, set = (a,k,f,o) => { L
   set('speerwald',/^sp/,(x,y,z,r) => r > 36 && z > -135,{von:[0,-108,-112],zu:[6,b(-128)+2,-128],g:.68});
   set('zz',null,null,{von:[0,0,0],zu:[0,0,0]}); delete L.zz;
   L.geweihbaum = [[8,44,-131,14,-98,16,1.15,-1.2,68],[-75,-10,-184,-86,-150,10,1.2,-1.1,40],[88,-20,-183,104,-152,14,1.1,-1.15,44]].map(([x,y,z,X,Zz,dy,g,rx,r]) => ({f:(a,b2,c,R) => Math.hypot(a-x,b2-y) < 26 && R > 30,von:[x,y,z],zu:[X,b(Zz)+dy,Zz],rx,g}));
+  L.geweihbaum.push({f:(x,y,z,r) => x > 150 && y > 40 && r > 40,von:[184,66,-112],zu:[190,b(-70)+12,-70],rx:-1.1,g:.7});
   return L; })();
 (() => {
   const {V,M,neu,kugel,rohr,stein,gitter,dazu,kegel} = D3, {TAU,kl,wei,mix,puls,zz,leg,teil,volk,pl,gruppe,buschel} = BAU3D;
