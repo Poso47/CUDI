@@ -106,3 +106,5 @@ Auftrag ✔ (Nutzer 28.12.: „Bedenke auch das Reviere viel größer gemacht we
 | Schattenfächer | ein Auge | Mondfinsternis | Nachtwald mit Mondlauf, die Augen wandern mit dem Betrachter |
 
 Die übrigen 61 bekommen ihre Größen beim Entwurf der Gruppe.
+
+**Wachstum Stufe 1–5 (28.12., ○):** für alle 67 Reviere sowie Königin, Lager und Brutstätte gezeichnet, `vorlagen/wachsen/`. Umbenannt wegen doppelter Namen: Feuerwanze `runde` (war `herz`), Streifenwanze `dolde` (war `schirm`), Rote Mordwanze `maul` (war `dorn`).

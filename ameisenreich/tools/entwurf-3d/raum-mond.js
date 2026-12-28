@@ -2,7 +2,7 @@
 (() => {
   const {V,M,neu,leib,kugel,rohr,stein,gitter,dazu,fest,laden,farbe,glatt} = D3, TAU = Math.PI*2, {lappen,bl} = RAUM_TEIL;
   const kl = (x,a,b) => Math.min(b,Math.max(a,x)), wei = (a,b,x) => { x = kl((x-a)/(b-a),0,1); return x*x*(3-2*x); }, mix = (a,b,u) => a+(b-a)*u; const puls = (a,b,c,d,x) => wei(a,b,x)*(1-wei(c,d,x));
-  const leg = (h,m,Mx,o) => h.D.push({m,M:Mx,...h.TON,linie:1.5,zwei:1,matt:1,...o}), teil = (h,k,f) => h.teil('d'+k,() => laden(fest(f(),0))), an = (h,x,z,dy = 0) => M.ort(x,h.bodY(x,z)+dy,z);
+  const leg = (h,m,Mx,o) => h.w && Mx && h.innen(Mx[12],Mx[13]) < 6 ? 0 : h.D.push({m,M:Mx,...h.TON,linie:1.5,zwei:1,matt:1,...o}), teil = (h,k,f) => h.teil('d'+k,() => laden(fest(f(),0))), an = (h,x,z,dy = 0) => M.ort(x,h.bodY(x,z)+dy,z);
   const leb = (h,k,g,Mx,o) => { h.speicher[k] = laden(fest(g,0),h.speicher[k]); leg(h,h.speicher[k],Mx || M.ein(),o); };
   // Blattsorten: hinten Nachtblau, Mitte Violett, dazwischen Beere und Petrol
   // Palette: Aubergine, Nachtblau, Moos, Mondgelb, Kupfer. Mehr nicht
