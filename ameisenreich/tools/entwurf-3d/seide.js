@@ -40,7 +40,7 @@ const SEIDE = (() => {
     const lauf = []; for (let i=0;i<15;i++){ const a = fst(i*13+4)*.8, e = Math.min(1,a+.12+fst(i*4+1)*.35); lauf.push([a,e,.1+.8*fst(i*8),(fst(i*6)-.5)*.5]); }
     const M = (u,v) => { const x = u*n, y = v*m, i = Math.min(n-1,Math.floor(x)), j = Math.min(m-1,Math.floor(y)), f = x-i, g = y-j; return V.mix(V.mix(S.P[idx(i,j)],S.P[idx(i,j+1)],g),V.mix(S.P[idx(i+1,j)],S.P[idx(i+1,j+1)],g),f); };
     S.schritt = (dt,w = {}) => schritt(S,dt,{g:40,luft:5,...w});
-    S.bild = (D,fertig = 1) => { const F = Math.max(.02,kl(fertig,0,1)), g = neu(), f = neu(), d = neu(), T = S.t, bor = v => F >= 1 ? 1 : F-.035+.03*Math.sin(v*17+1)+.016*Math.sin(v*41);
+    S.bild = (D,fertig = 1) => { const F = Math.max(.02,kl(fertig,0,1)), g = neu(), f = neu(), d = neu(), T = S.t, bor = v => F >= 1 && !o.offen ? 1 : F-.035+.03*Math.sin(v*17+1)+.016*Math.sin(v*41);
       gitter(g,(u,v) => { const U = kl(u*bor(v),0,1), p = M(U,v), w = 1.6*Math.sin(v*Math.PI)+.5*Math.sin(U*61+v*7)*Math.sin(v*Math.PI); return V.add(p,nach,w); },Math.max(3,Math.round(n*2*F)),m*2,(u,v) => { const q = Math.sin(v*14+u*F*13)+Math.sin(u*F*n*1.3-v*6); return q > 1.1 ? '#f7f0df' : q < -1.35 ? '#ded4bc' : FA.tuch; });
       for (const c of fas){ if (c.v > F+.035) continue; if (c.seit === undefined) c.seit = fertig >= 1 ? -9 : T; const jung = Math.exp(-(T-c.seit)*2.6), sch = jung*(7+3*Math.sin((T-c.seit)*21+c.a*50)), p = (v,q) => V.add(V.add(M(kl(v,0,1),q),nach,2.1+sch*.5*Math.sin(q*Math.PI)),[0,-1,0],sch*Math.sin(q*Math.PI)), A1 = A(c.a,c.ta,T), B1 = B(c.b,c.tb,T); zug(f,[V.add(A1,nach,4.2),p(c.a,.03),p(c.a+(c.b-c.a)*.4+c.w,.38),p(c.a+(c.b-c.a)*.65+c.w,.68),p(c.b,.97),V.add(B1,nach,4.2)],u => c.r*(.35+.65*Math.sin(Math.PI*kl(u,.04,.96))),c.f,3); }
       for (const [a,e,q,k] of lauf){ const E = Math.min(e,F-.03); if (E-a < .06) continue; zug(f,[0,.25,.5,.75,1].map(u => V.add(M(a+(E-a)*u,kl(q+k*(u-.5)+.05*Math.sin(u*9),.04,.96)),nach,2.5)),.42,FA.hell,3); }
@@ -54,7 +54,7 @@ const SEIDE = (() => {
     S.bieg = []; K.forEach((q,k) => { for (let i=0;i<n-1;i++) S.bieg.push([q[i],q[i+2],L/n*1.86,Li[k][i],Li[k][i+1]]); for (let i=0;i<n-3;i++) S.bieg.push([q[i],q[i+4],L/n*3.1,Li[k][i+1],Li[k][i+2]]); });
     S.kleb = []; for (let k=1;k<z;k++) for (let i=Math.ceil(n*(o.ab ?? .45));i<n;i++) S.kleb.push(band(S,K[0][i],K[k][i],.7,{c:4e-4,max:o.reiss ? o.reiss*.22 : 0}));
     S.n = n; S.K = K; S.Li = Li; S.schritt = (dt,w = {}) => schritt(S,dt,w); S.punkt = (k,s) => { const q = K[k%z], i = Math.min(n-1,Math.max(0,Math.floor(s))); return V.mix(S.P[q[i]],S.P[q[i+1]],kl(s-i,0,1)); };
-    S.bild = D => { const g = neu(); K.forEach((q,k) => kette(g,S,q,Li[k],(o.dick || 1)*(.55+.4*fst(k*9)),k%3 ? FA.hell : '#e2d8c0',5)); D.push({m:koerper(S,'k',g),...TON,linie:.8,matt:1}); }; return S; };
+    S.bild = D => { const g = neu(); K.forEach((q,k) => kette(g,S,q,Li[k],(o.dick || 1)*(.55+.4*fst(k*9)),k%3 ? FA.hell : '#e2d8c0',5)); D.push({m:koerper(S,'k',g),...TON,linie:o.linie ?? .8,matt:1}); }; return S; };
 
   // ==== Radnetz: straffe Speichen, dehnbare Klebspirale, Masse und Kräfte echt
   const rad = (mitte,anker,o = {}) => { const S = start(), n = anker.length, rg = o.ringe || 9, m = .16, C = knoten(S,mitte,m*2), G = [], Lr = [], Ls = [];
