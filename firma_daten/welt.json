@@ -1,278 +1,130 @@
 {
- "erzeugt": "2026-12-28T12:34:26Z",
- "anzahl": 14,
+ "erzeugt": "2026-12-28T18:31:39Z",
+ "anzahl": 11,
  "nur_ausland": 2,
- "hinweise": [],
+ "hinweise": [
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Yearender : When German craftsmanship meets Chinese innovation -- a new chapter in win - win cooperation",
-   "kurz": "",
-   "link": "http://www.orlandoecho.com/news/279529089/yearender-when-german-craftsmanship-meets-chinese-innovation-a-new-chapter-in-win-win-cooperation",
+   "titel": "Germany says it ‘lacks sufficient evidence to justify’ US strikes against Cuba",
+   "kurz": "Berlin calls for end to further military escalation, urges diplomatic efforts to de-escalate situation",
+   "link": "https://www.aa.com.tr/en/world/germany-says-it-lacks-sufficient-evidence-to-justify-us-strikes-against-cuba/4173581",
    "sprache": "en",
-   "zeit": "2026-12-28T12:00:00Z",
-   "ausland_quellen": 3,
+   "zeit": "2026-12-28T18:00:00Z",
+   "ausland_quellen": 2,
    "laender": [
-    "Japan",
-    "Thailand",
-    "United States"
+    "Türkei",
+    "Venezuela"
    ],
    "laender_einig": [
-    "Japan",
-    "Thailand",
-    "United States"
+    "Türkei",
+    "Venezuela"
    ],
-   "bestaetigt_laender": true,
-   "beteiligte_laender": [
-    "Hongkong/China"
-   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
    "zusammenfassung": [
-    "orlandoecho.com (United States): Yearender : When German craftsmanship meets Chinese innovation -- a new chapter in win - win cooperation"
+    "Anadolu (Türkei): Germany says it ‘lacks sufficient evidence to justify’ US strikes against Cuba",
+    "venezuelastar.com (Venezuela): German vice chancellor criticizes U . S . military strike on Cuba"
    ],
-   "staatsnah": [],
+   "staatsnah": [
+    "Anadolu"
+   ],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 3,
+   "unabhaengig_n": 2,
    "abhaengig": [],
    "eigentuemer_unbekannt": [
-    "orlandoecho.com",
-    "thailandnews.net",
-    "japanherald.com"
+    "venezuelastar.com"
    ],
    "quellen": [
     {
-     "quelle": "orlandoecho.com",
-     "land": "United States",
-     "art": "unbekannt",
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
      "beteiligt": false,
-     "titel": "Yearender : When German craftsmanship meets Chinese innovation -- a new chapter in win - win cooperation",
-     "link": "http://www.orlandoecho.com/news/279529089/yearender-when-german-craftsmanship-meets-chinese-innovation-a-new-chapter-in-win-win-cooperation",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Germany says it ‘lacks sufficient evidence to justify’ US strikes against Cuba",
+     "link": "https://www.aa.com.tr/en/world/germany-says-it-lacks-sufficient-evidence-to-justify-us-strikes-against-cuba/4173581",
+     "eigentuemer": "staatlich (Türkei)",
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "thailandnews.net",
-     "land": "Thailand",
+     "quelle": "venezuelastar.com",
+     "land": "Venezuela",
      "art": "unbekannt",
      "beteiligt": false,
-     "titel": "Yearender : When German craftsmanship meets Chinese innovation -- a new chapter in win - win cooperation",
-     "link": "http://www.thailandnews.net/news/279529089/yearender-when-german-craftsmanship-meets-chinese-innovation-a-new-chapter-in-win-win-cooperation",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "japanherald.com",
-     "land": "Japan",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Yearender : When German craftsmanship meets Chinese innovation -- a new chapter in win - win cooperation",
-     "link": "http://www.japanherald.com/news/279529089/yearender-when-german-craftsmanship-meets-chinese-innovation-a-new-chapter-in-win-win-cooperation",
+     "titel": "German vice chancellor criticizes U . S . military strike on Cuba",
+     "link": "http://www.venezuelastar.com/news/279529871/german-vice-chancellor-criticizes-us-military-strike-on-cuba",
      "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Allemagne . Au moins un mort , plusieurs disparus ... Un immeuble résidentiel seffondre à Leverkusen",
+   "titel": "Marzipan pigs are New Year tradition in Germany , bringing good luck",
    "kurz": "",
-   "link": "https://www.republicain-lorrain.fr/faits-divers-justice/2026/12/28/au-moins-un-mort-plusieurs-disparus-un-immeuble-residentiel-s-effondre-a-leverkusen",
-   "sprache": "fr",
-   "zeit": "2026-12-28T12:00:00Z",
-   "ausland_quellen": 3,
+   "link": "https://www.nydailynews.com/2026/12/28/marzipan-pigs-germany-new-year-tradition/",
+   "sprache": "en",
+   "zeit": "2026-12-28T18:00:00Z",
+   "ausland_quellen": 2,
    "laender": [
-    "France"
+    "United States"
    ],
    "laender_einig": [
-    "France"
+    "United States"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "republicain-lorrain.fr (France): Allemagne . Au moins un mort , plusieurs disparus ... Un immeuble résidentiel seffondre à Leverkusen"
+    "nydailynews.com (United States): Marzipan pigs are New Year tradition in Germany , bringing good luck"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 1,
-   "abhaengig": [
-    {
-     "a": "republicain-lorrain.fr",
-     "b": "estrepublicain.fr",
-     "grund": "gleicher Eigentümer Caisse Fédérale de Crédit Mutuel"
-    },
-    {
-     "a": "republicain-lorrain.fr",
-     "b": "ledauphine.com",
-     "grund": "gleicher Eigentümer Caisse Fédérale de Crédit Mutuel"
-    },
-    {
-     "a": "estrepublicain.fr",
-     "b": "ledauphine.com",
-     "grund": "gleicher Eigentümer Caisse Fédérale de Crédit Mutuel"
-    }
-   ],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "republicain-lorrain.fr",
-     "land": "France",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Allemagne . Au moins un mort , plusieurs disparus ... Un immeuble résidentiel seffondre à Leverkusen",
-     "link": "https://www.republicain-lorrain.fr/faits-divers-justice/2026/12/28/au-moins-un-mort-plusieurs-disparus-un-immeuble-residentiel-s-effondre-a-leverkusen",
-     "eigentuemer": "gehört EBRA Mediengruppe und Crédit Mutuel",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "estrepublicain.fr",
-     "land": "France",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Allemagne . Au moins un mort , plusieurs disparus ... Un immeuble résidentiel seffondre à Leverkusen",
-     "link": "https://www.estrepublicain.fr/faits-divers-justice/2026/12/28/au-moins-un-mort-plusieurs-disparus-un-immeuble-residentiel-s-effondre-a-leverkusen",
-     "eigentuemer": "gehört EBRA Mediengruppe und Crédit Mutuel",
-     "zaehlt_nicht": "gleicher Eigentümer Caisse Fédérale de Crédit Mutuel"
-    },
-    {
-     "quelle": "ledauphine.com",
-     "land": "France",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Allemagne . Au moins un mort , plusieurs disparus ... Un immeuble résidentiel seffondre à Leverkusen",
-     "link": "https://www.ledauphine.com/faits-divers-justice/2026/12/28/au-moins-un-mort-plusieurs-disparus-un-immeuble-residentiel-s-effondre-a-leverkusen",
-     "eigentuemer": "gehört EBRA Mediengruppe und Crédit Mutuel",
-     "zaehlt_nicht": "gleicher Eigentümer Caisse Fédérale de Crédit Mutuel"
-    }
-   ]
-  },
-  {
-   "titel": "One Dead , Four Injured after Apartment Building Collapses in Western Germany",
-   "kurz": "",
-   "link": "https://english.aawsat.com/world/5357705-one-dead-four-injured-after-apartment-building-collapses-western-germany",
-   "sprache": "en",
-   "zeit": "2026-12-28T12:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Syria"
-   ],
-   "laender_einig": [
-    "Syria"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "english.aawsat.com (Syria): One Dead , Four Injured after Apartment Building Collapses in Western Germany"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
+   "unabhaengig_n": 2,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "english.aawsat.com",
-     "land": "Syria",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "One Dead , Four Injured after Apartment Building Collapses in Western Germany",
-     "link": "https://english.aawsat.com/world/5357705-one-dead-four-injured-after-apartment-building-collapses-western-germany",
-     "eigentuemer": "gehört Turki bin Salman Al Saud und Saudi Research and Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Who called me from this number in Germany ? What area codes",
-   "kurz": "",
-   "link": "https://www.openpr.com/news/4724115/who-called-me-from-this-number-in-germany-what-area-codes",
-   "sprache": "en",
-   "zeit": "2026-12-28T12:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "United States"
-   ],
-   "laender_einig": [
-    "United States"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "openpr.com (United States): Who called me from this number in Germany ? What area codes"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "openpr.com",
+     "quelle": "nydailynews.com",
      "land": "United States",
      "art": "unbekannt",
      "beteiligt": false,
-     "titel": "Who called me from this number in Germany ? What area codes",
-     "link": "https://www.openpr.com/news/4724115/who-called-me-from-this-number-in-germany-what-area-codes",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Marzipan pigs are New Year tradition in Germany , bringing good luck",
+     "link": "https://www.nydailynews.com/2026/12/28/marzipan-pigs-germany-new-year-tradition/",
+     "eigentuemer": "gehört tronc, Inc.",
      "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Alman sanayi devi Ankarayı seçti ! Yüzlerce kişiye iş kapısı",
-   "kurz": "",
-   "link": "https://www.ogunhaber.com/ekonomi/alman-sanayi-devi-ankarayi-secti-yuzlerce-kisiye-is-kapisi-3004925h.html",
-   "sprache": "tr",
-   "zeit": "2026-12-28T11:45:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Turkey"
-   ],
-   "laender_einig": [
-    "Turkey"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "ogunhaber.com (Turkey): Alman sanayi devi Ankarayı seçti ! Yüzlerce kişiye iş kapısı"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
+    },
     {
-     "quelle": "ogunhaber.com",
-     "land": "Turkey",
+     "quelle": "sbsun.com",
+     "land": "United States",
      "art": "unbekannt",
      "beteiligt": false,
-     "titel": "Alman sanayi devi Ankarayı seçti ! Yüzlerce kişiye iş kapısı",
-     "link": "https://www.ogunhaber.com/ekonomi/alman-sanayi-devi-ankarayi-secti-yuzlerce-kisiye-is-kapisi-3004925h.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Marzipan pigs are New Year tradition in Germany , bringing good luck",
+     "link": "https://www.sbsun.com/2026/12/28/marzipan-pigs-germany-new-year-tradition/",
+     "eigentuemer": "gehört Digital First Media und Alden Global Capital",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
-   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-   "sprache": "de",
-   "zeit": "2026-12-28T07:47:15Z",
+   "titel": "Over 100 Catholic churches deconsecrated in two years in Germany",
+   "kurz": "",
+   "link": "https://cruxnow.com/church-in-europe/2026/12/over-100-catholic-churches-deconsecrated-in-two-years-in-germany/",
+   "sprache": "en",
+   "zeit": "2026-12-28T18:00:00Z",
    "ausland_quellen": 1,
    "laender": [
-    "Schweiz"
+    "United States"
    ],
    "laender_einig": [
-    "Schweiz"
+    "United States"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
+    "cruxnow.com (United States): Over 100 Catholic churches deconsecrated in two years in Germany"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -282,23 +134,60 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
+     "quelle": "cruxnow.com",
+     "land": "United States",
+     "art": "unbekannt",
      "beteiligt": false,
-     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "titel": "Over 100 Catholic churches deconsecrated in two years in Germany",
+     "link": "https://cruxnow.com/church-in-europe/2026/12/over-100-catholic-churches-deconsecrated-in-two-years-in-germany/",
+     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Al menos un muerto y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania",
-   "kurz": "Los servicios de emergencia aceleran la búsqueda de supervivientes en Leverkusen, la sede de la farmacéutica Bayer",
+   "titel": "Alemanha diz não ver base legal para ataque dos EUA a Cuba",
+   "kurz": "",
+   "link": "https://tribunadonorte.com.br/internacional/alemanha-diz-nao-ver-base-legal-para-ataque-dos-eua-a-cuba/",
+   "sprache": "pt",
+   "zeit": "2026-12-28T18:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Brazil"
+   ],
+   "laender_einig": [
+    "Brazil"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "tribunadonorte.com.br (Brazil): Alemanha diz não ver base legal para ataque dos EUA a Cuba"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "tribunadonorte.com.br",
+     "land": "Brazil",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Alemanha diz não ver base legal para ataque dos EUA a Cuba",
+     "link": "https://tribunadonorte.com.br/internacional/alemanha-diz-nao-ver-base-legal-para-ataque-dos-eua-a-cuba/",
+     "eigentuemer": "gehört Henrique Eduardo Alves",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Al menos dos muertos y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania",
+   "kurz": "Los servicios de emergencia aceleran la búsqueda de supervivientes en Leverkusen, la sede de la farmacéutica Bayer, donde cuatro personas han sido rescatadas…",
    "link": "https://elpais.com/internacional/2026-12-28/varios-desaparecidos-tras-el-colapso-de-un-edificio-residencial-en-leverkusen.html",
    "sprache": "es",
-   "zeit": "2026-12-28T07:42:39Z",
+   "zeit": "2026-12-28T15:56:13Z",
    "ausland_quellen": 1,
    "laender": [
     "Spanien"
@@ -309,7 +198,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "El País (Spanien): Al menos un muerto y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania"
+    "El País (Spanien): Al menos dos muertos y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -323,7 +212,7 @@
      "land": "Spanien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Al menos un muerto y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania",
+     "titel": "Al menos dos muertos y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania",
      "link": "https://elpais.com/internacional/2026-12-28/varios-desaparecidos-tras-el-colapso-de-un-edificio-residencial-en-leverkusen.html",
      "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
@@ -476,45 +365,6 @@
      "titel": "Seis pensadores que marcaron el año 2026",
      "link": "https://elpais.com/ideas/2026-12-27/seis-pensadores-que-marcaron-el-ano-2026.html",
      "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
-   "kurz": "German car industry struggles amid fierce Chinese competition, with workers saying Europe has shot itself in the foot “Shattering for the whole city.”…",
-   "link": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
-   "sprache": "en",
-   "zeit": "2026-12-26T13:00:23Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Hongkong/China"
-   ],
-   "zusammenfassung": [
-    "Guardian Germany (Großbritannien): ‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
-     "link": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
-     "eigentuemer": "gehört Guardian Media Group",
      "zaehlt_nicht": ""
     }
    ]
