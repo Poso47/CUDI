@@ -895,3 +895,4 @@ Zusammengestellt aus allem, was er bestätigt oder abgelehnt hat. Gilt für **je
 Probe vor dem Zeigen: Ist es zu laut (Punkt 8, 11)? Ist es zu leer (Punkt 1 bis 5)? Beides muss Nein sein.
 
 **Vier Beispiele nach dieser Regel ○ gezeigt** (`vorlagen/nest3d2/lebendig.mp4`, Quelle `tools/entwurf-3d/raum-voll.js`, Stufe 5): Riesenohrwurm: Schmiede aus blauem Basalt, Lavafall, versteinerte Zange der Urahnin, Junge am Feuer · Glutwespe: Haus aus Glutpapier, offenes Wabennest, Flämmchen · Schattenfächer: Mondgarten aus violetten Nachtblättern, Falter, Mondblumen, Kraft ist die Finsternis · Asiatischer Bombardier: heiße Terrassen in Türkis, Wasserfälle, Riesenlotus, Dampfsalve.
+Rückmeldung 28.12.: „Die Richtung ist gut und richtig, das ist noch kein Go.“ Regel und Richtung ✔, die vier Räume selbst noch ○. Seine Messlatte: über 9 von 10.
