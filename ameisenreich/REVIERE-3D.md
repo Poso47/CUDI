@@ -25,10 +25,10 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ● | Feldwespe | NEU | Wabe als offener Regenschirm, jede Zelle ein Zimmer | Schirm | Schirm klappt zu und wieder auf (Duftriegel) |
 | ● | Bodentermite | ✅ 3D fertig ○ | Baumstumpf als Festung mit Lehmtor | Stumpf | Lehmtor mauert sich zu und bröckelt wieder |
 | ● | Nasentermite | ✅ 3D fertig ○ | Leimtropfen-Grotte, das Kartonnest hat eine riesige Nase | Tropfen | die Nase schießt Leimfäden quer durch den Raum |
-| ● | Deutsche Schabe | NEU | gedeckte Tafel aus Pilztellern, Krümeln und Rindentischen | langer niedriger Saal | Futterruf: Pilzteller klappern der Reihe nach |
-| ● | Waldschabe | BLEIBT | Zelt aus Riesenlaub | Zeltdach | Blätter klappen zu, alles ist verschwunden |
-| ● | Gemeiner Ohrwurm | NEU | Steinwiege: Findlinge, die sich wie Hände um eine Mulde legen | runde Schale | die Steinhände schließen sich schützend |
-| ● | Gebüsch-Ohrwurm | UMBAU | Rosenranken an der Decke, der Raum steht Kopf | umgedrehter Garten | er läuft über die Decke, Blütenblätter fallen nach oben |
+| ● | Deutsche Schabe | ✅ 3D fertig ○ | gedeckte Tafel aus Pilztellern, Krümeln und Rindentischen | langer niedriger Saal | Futterruf: Pilzteller klappern der Reihe nach |
+| ● | Waldschabe | ✅ 3D fertig ○ | Zelt aus Riesenlaub | Zeltdach | Blätter klappen zu, alles ist verschwunden |
+| ● | Gemeiner Ohrwurm | ✅ 3D fertig ○ | Steinwiege: Findlinge, die sich wie Hände um eine Mulde legen | runde Schale | die Steinhände schließen sich schützend |
+| ● | Gebüsch-Ohrwurm | ✅ 3D fertig ○ | Rosenranken an der Decke, der Raum steht Kopf | umgedrehter Garten | er läuft über die Decke, Blütenblätter fallen nach oben |
 | ● | Grashüpfer | NEU | Halme als Saiten, Blüten als Trichter: eine Konzertmuschel | Muschel | Lied: die Saiten schwingen, die Blumen wiegen im Takt |
 | ● | Heupferd | UMBAU | Nesselturm mit Treppe aus Blättern | hoher Schacht | er schüttelt den Turm, Früchte fallen |
 | ● | Feuerwanze | NEU | Versammlungsplatz: rote Masken aus Lindenfrüchten im Halbkreis | Rundbau | die ganze Runde dreht sich gemeinsam zum Betrachter |
@@ -48,8 +48,8 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ◆ | Schnappkieferameise | BLEIBT | Holzfalle | aufgerissener Kiefer | der ganze Raum schnappt in einem Augenblick zu |
 | ◆ | Hornisse | UMBAU | Turm in der hohlen Eiche mit Startrampen | Turm | Staffel startet von allen Etagen im Sturzflug |
 | ◆ | Kompasstermite | ✅ 3D fertig ○ | Turmstadt | Stadtsilhouette | Schatten wandern wie an einer Sonnenuhr, Windräder aus Halmen drehen |
-| ◆ | Fauchschabe | UMBAU | Orgel aus Rindenpfeifen | Orgel | Fauchen: Luft stößt durch die Pfeifen, das Laub fliegt weg |
-| ◆ | Zweipunkt-Ohrwurm | UMBAU | Gipfel im Nest mit Schiefertreppe und Schnee | Berg | Lawine, unter dem Schnee schlüpft die Brut |
+| ◆ | Fauchschabe | ✅ 3D fertig ○ | Orgel aus Rindenpfeifen | Orgel | Fauchen: Luft stößt durch die Pfeifen, das Laub fliegt weg |
+| ◆ | Zweipunkt-Ohrwurm | ✅ 3D fertig ○ | Gipfel im Nest mit Schiefertreppe und Schnee | Berg | Lawine, unter dem Schnee schlüpft die Brut |
 | ◆ | Blaue Ödlandschrecke | BLEIBT | Steinfächer mit blauem Inneren | Doppelfächer | blauer Schlag: grauer Stein klappt auf, alles ist blau |
 | ◆ | Ritterwanze | UMBAU | Ritterhalle: Blüten als Banner, Schoten als Rüstungen | Burgsaal | Banner entrollen sich, Gift tropft von den Lanzen |
 | ◆ | Afrikanischer Bombardier | BLEIBT | Schlammvulkane rundum | Kraterfeld | Rundumschuss: die Vulkane feuern reihum im Kreis |
@@ -61,8 +61,8 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ▲ | Bulldoggenameise | BLEIBT | Steinkopf | Riesenkopf | der Kopf hebt sich aus der Erde, folgt dem Finger und beißt |
 | ▲ | Riesenhornisse | BLEIBT | Nest mit Flügeln und Augen | geflügelter Ball | das Nest hebt ab und schwebt einmal durch die Erde |
 | ▲ | Kriegstermite | ✅ 3D fertig ○ | lebender Pilzgarten | Bienenkorb | Trommeln: Pilze schießen im Rhythmus hoch |
-| ▲ | Grüne Bananenschabe | NEU | gläserne Blüte: der Raum wird grün durchsichtig | Knospe | der Mantel legt sich über alles, nur Umrisse bleiben |
-| ▲ | Sandohrwurm | BLEIBT | stehende Welle aus Sand | Welle | die Welle bricht über den Rand und zieht sich zurück |
+| ▲ | Grüne Bananenschabe | ✅ 3D fertig ○ | gläserne Blüte: der Raum wird grün durchsichtig | Knospe | der Mantel legt sich über alles, nur Umrisse bleiben |
+| ▲ | Sandohrwurm | ✅ 3D fertig ○ | stehende Welle aus Sand | Welle | die Welle bricht über den Rand und zieht sich zurück |
 | ▲ | Wüstenheuschrecke | BLEIBT | Wirbel aus Flügeln | Windhose | der Schwarm färbt sich gelb und frisst den Raumrand kahl, er wächst nach |
 | ▲ | Rote Mordwanze | BLEIBT | greifende Ranken | Dornenmaul | Ranken packen die Erde ringsum und saugen Farbe heraus |
 | ▲ | Asiatischer Bombardier | NEU | heiße Quelle mit Riesenseerose | Dampfkuppel | fünf Schüsse Dampf, Wolke, warmer Regen |
@@ -75,8 +75,8 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ★ | Patronenameise | BLEIBT | Herz des Urwaldbaums | Herz | Herzschlag: bei jedem Schlag wachsen Wurzeln weit in die Erde |
 | ★ | Tarantulafalke | NEU | umgedrehte Wüste: Schlucht mit eigener Abendsonne, am Grund eine gelähmte Riesenspinne | Schlucht | Sandsturm zieht über die Erde, der Schatten des Falken deckt alles zu |
 | ★ | Blaue Rucksacktermite | ✅ 3D fertig ○ | Druse | aufgeschlagene Geode | der Kristall wächst bis zum Bersten, blaue Säulen brechen durch das Nest |
-| ★ | Nashornschabe | UMBAU | Welt unter den Wipfeln, sie trägt den Wald auf dem Rücken | Rückenpanzer | der ganze Raum steht auf und geht einen Schritt |
-| ★ | Riesenohrwurm | UMBAU | Vulkan mit Schlot | Vulkan | Lavazange steigt auf und schnappt zu, die Erde reißt auf |
+| ★ | Nashornschabe | ✅ 3D fertig ○ | Welt unter den Wipfeln, sie trägt den Wald auf dem Rücken | Rückenpanzer | der ganze Raum steht auf und geht einen Schritt |
+| ★ | Riesenohrwurm | ✅ 3D fertig ○ | Vulkan mit Schlot | Vulkan | Lavazange steigt auf und schnappt zu, die Erde reißt auf |
 | ★ | Riesenweta | BLEIBT | Leuchthöhle | Farnspirale | alle Lichter gehen aus und ziehen als Sternenhimmel durch die Erde |
 | ★ | Picasso-Wanze | UMBAU | lebendes Gemälde aus Mosaik | schiefer Bilderrahmen | die Steine tauschen die Plätze, der Raum wird zu einem anderen Bild |
 | ★ | Fühlerkäfer | NEU | Spiegelnest: ein falscher Ameisenbau, in dem nichts echt ist | Trugbild eines Reviers | er ahmt das Nachbarrevier nach, dann fällt die Maske |
