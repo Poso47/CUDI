@@ -999,5 +999,20 @@ Maß sind der neue Mondgarten ✔ und der neue Nadelhügel ✔ (`vorlagen/nest3d
 
 **Tier und Revier wachsen Hand in Hand ✔ (Nutzer 28.12.: „mache das die maximalste stufe von der ameise auch die maximalste stufe vom revier ist. das muss hand in hand sein“):** Stufe des Tiers und Stufe des Reviers gehören zusammen, höchste Stufe der Ameise = höchste Stufe des Reviers. Gilt auch für Königin und Thronsaal und für jede Vorlage: nie ein Tier der Stufe 5 in einem kleineren Revier zeigen oder umgekehrt.
 **Etwas mehr Licht in den Thronsälen ✔ (28.12.: „etwas mehr lichter auch“).** Frost: Nach den Flocken eine kleine Kettenexplosion der Flocken, die Eisglitzer und kalten, leichten Rauch freilässt ✔.
-  - Umsetzung ○ (28.12., `vorlagen/thron3d/stufen.jpg`, `vier_saele.mp4`): Königin Stufe 1 bis 5 = Saal Stufe 1 bis 5, der Hofstaat hat dieselbe Stufe. Wahrzeichen wachsen: Rose bekommt Blütenblätter, Urkiefer und Lava kommen dazu, die Welle steigt Stufe für Stufe auf, aus der Puppe wird der Mondfalter. Großes Ereignis ab Stufe 3. Blockzahlen der Säle beim Einbau nach der bestätigten Tabelle.
+  - Richtung ✔ (Nutzer 28.12.: „jaa“): die anderen elf Säle genauso, jeder mit eigener Idee, eigener Fähigkeit, Licht und fünf Stufen.
+  - Umsetzung ✔ (28.12., `vorlagen/thron3d/stufen.jpg`, `vier_saele.mp4`): Königin Stufe 1 bis 5 = Saal Stufe 1 bis 5, der Hofstaat hat dieselbe Stufe. Wahrzeichen wachsen: Rose bekommt Blütenblätter, Urkiefer und Lava kommen dazu, die Welle steigt Stufe für Stufe auf, aus der Puppe wird der Mondfalter. Großes Ereignis ab Stufe 3. Blockzahlen der Säle beim Einbau nach der bestätigten Tabelle.
   - Farbige Lichter (`K.lichter` im Motor, höchstens sechs, in Stufen): Königinnen sind davon fast ausgenommen (`lk`), damit ihre Farben gleich bleiben.
+
+**Die elf weiteren Königinnensäle ○ (28.12., `vorlagen/thron3d/elf_saele.mp4`, `elf_saele.jpg`, `elf_stufen.jpg`; Code `raum-thron2.js` bis `raum-thron4.js`):** jeder mit eigener Bauform, eigenem Thron, eigenem Licht, fünf Stufen Hand in Hand. Das große Ereignis zeigt die Fähigkeit:
+  - Gräberin (Lockere Erde): Kugeldom aus Lehmkugeln, Schieferthron; die Rückwand kommt ins Rollen und gibt einen Kristallgang frei.
+  - Sammlerin (Süße Spur): Schatzberg aus Früchten mit Sonnenblume, Granatapfel dahinter; Duftspur läuft hinaus, Ernte rollt herein.
+  - Läuferin (Leichte Beine): Blitzglas in der Sanddüne; der Blitz schlägt nach, Läuferinnen jagen um den Thron.
+  - Pilzkönigin (Pilzgarten): alles unter einem Riesenpilz; überall schießen Pilze hoch, Sporen schneien.
+  - Panzerkönigin (Harte Schale): thront auf einem Riesenkäfer; Flügeldecken schließen sich, Felsen prallen ab.
+  - Weberkönigin (Seidenfaden): Zelt aus vernähten Blättern, Thron ist eine Hängematte; lose Blätter ziehen sich heran, die Naht läuft zu.
+  - Wasserkönigin (Frischer Tau): Seerose vor dem Wasserfall; der Fall löst sich in schwebende Tropfen auf und fällt als Tau.
+  - Duftkönigin (Alarmduft): Riesenorchidee, Lippe als Teppich; Duftbänder, Kämpferinnen stürmen los.
+  - Giftkönigin (Bittere Säure): Kragen einer Kannenpflanze; Kannen kippen, Säure kocht über.
+  - Sonnenkönigin (Goldener Morgen): Bernsteinsonne geht unter und wieder auf, Blüten öffnen sich.
+  - Sternenkönigin (Sternenschutz): offene Riesendruse, schwebender Thron; Sternbild einer Ameise, Sterne sinken als Schild auf den Hofstaat.
+  - Gelernt: Randstücke müssen in kleinen Stufen mitschrumpfen, sonst verdecken sie die Königin. Königin und Rückwand nie im selben Ton.

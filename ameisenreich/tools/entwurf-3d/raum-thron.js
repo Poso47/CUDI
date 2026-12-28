@@ -182,9 +182,18 @@
   // ---- Hand in Hand: Stufe der Königin = Stufe des Saals. Grundriss und Wahrzeichen wachsen mit ihr, Hofstaat und Beiwerk kommen dazu
   const MITTE = {fertile:20,warrior:20,frost:84,shadow:78}, W0 = {fertile:464,warrior:464,frost:580,shadow:580};
   const STU = [[['00000','00000','11000'],.335,.46,232,1],[['00000','11000','11000'],.5,.62,232,2],[['00000','11100','11100'],.66,.76,348,3],[['01100','11110','11110'],.82,.9,464,4]];
-  for (const q in MITTE) for (let s=1;s<5;s++){ const B = RAUM_ART['thron_'+q+'V']; if (!B) continue; const [R,f0,qf,br,n] = STU[s-1], f = f0*Math.min(1,br/(W0[q]*f0*.94)), X = -212+br/2;
+  const wachse = q => { for (let s=1;s<5;s++){ const B = RAUM_ART['thron_'+q+'V']; if (!B) continue; const [R,f0,qf,br,n] = STU[s-1], f = f0*Math.min(1,br/(W0[q]*f0*.94)), X = -212+br/2;
     const mach = h => { h.st = s; const zv = -(1-f)*34, TF = M.kette(M.ort(X,h.boden(X)+70*-zv/200,zv),M.gr(f),M.ort(-MITTE[q],-h.boden(MITTE[q]),0)); h.tf = {f,X,q:qf,n,w:br/W0[q]*.94,xr:-212+br,TF,ab:() => {}}; return TF; };
-    RAUM_ART['thron_'+q+'#'+s+'V'] = {...B,form:form(...R),stoff:(x,y,TT,h) => { if (!h.tf) h.tf = {f,X}; return B.stoff(x,y,TT,h); },
+    const rk = [.46,.62,.78,.92][s-1], klein = B.neu && B.rand; // Randstücke schrumpfen mit, sonst verdecken sie die Königin
+    RAUM_ART['thron_'+q+'#'+s+'V'] = {...B,...(klein ? {rand:(h,S,x,y,...r) => h.innen(x,y) > -9 && klein(h,{...S,dazu:(g,m) => S.dazu(g,M.kette(M.ort(x,y,0),M.gr(rk),M.ort(-x,-y,0),m || M.ein()))},x,y,...r)} : {}),form:form(...R),stoff:(x,y,TT,h) => { if (!h.tf) h.tf = {f,X}; return B.stoff(x,y,TT,h); },
       fest:(h,D) => { const TF = mach(h), sam = h.sam; h.sam = (D2,o) => { const S = sam(D2,{...o,linie:(o.linie || 2)*(.55+.45*f)}); return {ab:S.ab,dazu:(g,m) => S.dazu(g,m ? M.kette(TF,m) : TF)}; }; B.fest(h,D); h.sam = sam; },
-      leben:h => { const TF = mach(h), D = h.D, n0 = D.length, t0 = h.t; let fertig = 0; if (s < 3) h.t = t0-17; h.tf.ab = () => { if (fertig++) return; for (let i=n0;i<D.length;i++) D[i].M = M.kette(TF,D[i].M); }; B.leben(h); h.tf.ab(); if (h.lichter) h.lichter = h.lichter.map(([x,y,z,r,c,k]) => [...M.pkt(TF,[x,y,z]),r*(f*.8+.2),c,k]); h.t = t0; }}; }
+      leben:h => { const TF = mach(h), D = h.D, n0 = D.length, t0 = h.t; let fertig = 0; if (s < 3) h.t = t0-17; h.tf.ab = () => { if (fertig++) return; for (let i=n0;i<D.length;i++) D[i].M = M.kette(TF,D[i].M); }; B.leben(h); h.tf.ab(); if (h.lichter) h.lichter = h.lichter.map(([x,y,z,r,c,k]) => [...M.pkt(TF,[x,y,z]),r*(f*.8+.2),c,k]); h.t = t0; }}; } };
+  for (const q in MITTE) wachse(q);
+  // ---- Unterbau für alle weiteren Säle. o: x,z Thronmitte, plan, boden [mittel, hell, dunkel, Tupfen], wand [5 Töne], licht [x,y], aus [3 Töne], ader, muster(x,y,TT,h), rand, klein, fest, leben
+  const saal = (q,o) => { const br = o.plan[0].length*116; MITTE[q] = o.x; W0[q] = br; RAUM_ART['thron_'+q+'V'] = {...(br > 500 ? {breit:460} : {}),neu:1,eckig:1,wackel:.42,reicht:o.reicht || 155,form:form(...o.plan),farb:[o.wand[2]],staub:o.staub || '#ffe9c8',rand:rand2(o.rand,o.klein,o.sd || 3),
+      stoff:(x,y,TT,h) => { const a = h.sn(x/54,y/34,4), k = h.sn(x/8,y/8,6), un = TT > 0 && y-h.boden(x) < 60, m = o.muster && o.muster(x,y,TT,h,un); if (m) return m; return un ? [a*10+k*5,k > .67 ? o.boden[3] : a > .55 ? o.boden[1] : a < .36 ? o.boden[2] : o.boden[0]] : TT > 0 ? [a*13+k*3,ton(h,x,y,...(o.licht || [o.x,60]),o.wand,o.weite || 58)] : aus(h,x,y,TT,y < h.boden(x)+16 && o.ausU || o.aus,o.ader); },
+      fest:(h,D) => { const S = h.sam(D,{linie:2.1,...o.art}); o.fest(h,S,h.rnd((o.sd || 3)*7+3),h.bodY(o.x,o.z)); S.ab(); }, leben:h => o.leben(h,h.t-20,h.t,h.bodY(o.x,o.z)), kamera:kam(br > 500 ? 70 : 20,br > 500 ? {weite:.57} : {})}; wachse(q); };
+  // Federn: schießt über und beruhigt sich
+  const feder = d => d <= 0 ? 0 : 1-Math.exp(-5*d)*Math.cos(10*d);
+  window.THRON = {T,F0,steinG,futter,ei,koenigin,weg,hof,pris,kri,ton,aus,larve,funkel,saal,feder};
 })();
