@@ -47,7 +47,7 @@
           else if (typ === 4){ const p = i >> 1, n = Math.ceil(S/2), v = i%2 ? 1 : -1; x = xa+(xe-xa)*(((p+.5)/n*1.62+Z(p,3)*.12)%1)+v*D*.6; z = za+(ze-za)*((p*.5698+Z(3,3))%1); dx = -v; dz = v*(Z(p,6)-.4)*.5; }
           else { const v = i%2 ? 1 : -1, n = i >> 1; x = x0-.12*w+v*(n+.4)*D*.62; z = -14-n*13-6*Z(i,2); dx = v; dz = .55; }
           if (window.SCHRAEG) z = za+(z-za)*1.95; P.push([mx(x),mz(z),dx,dz]); }
-        if (frei){ const C = []; P.length = 0; for (let i=0;i<S;i++){ let b = null, bs = -1; for (let j=0;j<70;j++){ const x = mix2(xl+20+45*q0,xr-18-45*q0,(Z(i*71+j,11)*.7+.3*((i+.5)/S*3.7%1))%1), z = -13-26*q0-148*Math.pow(Z(i*71+j,12),1.15); if (!frei(x,z,q0)) continue; let d = 1e9; for (const c of C) d = Math.min(d,Math.hypot(c[0]-x,(c[1]-z)*1.7)); d = Math.min(d,D*2.2)*(.85+.3*Z(j,13)); if (d > bs){ bs = d; b = [x,z]; } } if (!b || C.length && bs < D*.84) continue; C.push(b); const zum = Z(i,5) < .4, n = C[Math.floor(Z(i,14)*Math.max(1,C.length-1))]; P.push([...b,zum ? x0-b[0] : n && n !== b && Z(i,5) < .7 ? n[0]-b[0] : Z(i,15)-.5,zum ? (-90-b[1])*.8 : n && n !== b && Z(i,5) < .7 ? (n[1]-b[1])*.8 : (Z(i,16)-.45)*.9]); } }
+        if (frei){ const C = []; P.length = 0; for (let i=0;i<S;i++){ let b = null, bs = -1; for (let j=0;j<70;j++){ const x = mix2(xl+20+45*q0,xr-18-45*q0,(Z(i*71+j,11)*.7+.3*((i+.5)/S*3.7%1))%1), z = -13-26*q0-148*Math.pow(Z(i*71+j,12),1.15); if (!frei(x,z,q0*(o.rand || 1))) continue; let d = 1e9; for (const c of C) d = Math.min(d,Math.hypot(c[0]-x,(c[1]-z)*1.7)); d = Math.min(d,D*2.6)*(.85+.3*Z(j,13)); if (d > bs){ bs = d; b = [x,z]; } } if (!b || C.length && bs < D*(o.luft || .84)) continue; C.push(b); const zum = Z(i,5) < .4, n = C[Math.floor(Z(i,14)*Math.max(1,C.length-1))]; P.push([...b,zum ? x0-b[0] : n && n !== b && Z(i,5) < .7 ? n[0]-b[0] : Z(i,15)-.5,zum ? (-90-b[1])*.8 : n && n !== b && Z(i,5) < .7 ? (n[1]-b[1])*.8 : (Z(i,16)-.45)*.9]); } }
         // auseinanderrücken, bis keiner auf dem anderen steht
         for (let n=0;n<(frei ? 0 : 90);n++) for (let a=0;a<P.length;a++) for (let b=a+1;b<P.length;b++){ let ex = P[b][0]-P[a][0], ez = (P[b][1]-P[a][1])*2.3; const d = Math.hypot(ex,ez) || .01, f = D-d; if (f <= 0) continue; if (d < .1) ex = 1; P[a][0] = mx(P[a][0]-ex/d*f*.5); P[b][0] = mx(P[b][0]+ex/d*f*.5); P[a][1] = mz(P[a][1]-ez/d*f*.13); P[b][1] = mz(P[b][1]+ez/d*f*.13); }
         P.forEach(([x,z,dx,dz],i) => { const vorn = z > (frei ? -60 : -34), tun = zahl > 3 && !vorn ? [0,'grab',0,'biss',0,0,'grab'][Math.floor(Z(i,8)*7)] : 0; A2.push({...(O[i%O.length].mehr ? {mehr:O[i%O.length].mehr} : {}),x,z,q:q0*(.9+.2*Z(i,7))*(frei ? 1 : 1+.0016*(z+40)),ry:Math.atan2(-(dz+.16)*(Math.abs(dx) > 1.5 ? 1 : 1),dx === 0 ? .01 : dx)+(Z(i,9)-.5)*.35,...(tun ? {akt:tun,takt:.3+.15*Z(i,5),pause:.45} : {}),ko:st > 2 && vorn && i < 9 ? .07*i : false}); });
@@ -77,14 +77,14 @@
   const JUNG = [.62,.82,1,1,1], KEIM = [.7,.86,1,1,1], gross = (g,F,o = {}) => (st,P,r) => F(P,r) ? (o.st && st >= o.st ? {neu:o.neu,g:g[st-1]} : g[st-1]) : 1;
   // Ameisen
   WACHS('wald','mittel',18,.5,{volk:'rufa',tier:3});
-  WACHS('ross','groß',0,{fest:(st,[x,y],r) => r > 40 && (st < 2 && x > 20 || st < 3 && x > 120) || st === 3 && x > 85 && y > 20 && r > 12 ? false : 1});
+  WACHS('ross','groß',0,{rand:1.12,luft:1.15,klett:.1,fest:(st,[x,y],r) => r > 40 && (st < 2 && x > 20 || st < 3 && x > 120) || st === 3 && x > 85 && y > 20 && r > 12 ? false : 1});
   WACHS('weber','mittel',0,{ab:[[/^wb-/,4],[/^wb/,3]],fest:(st,[x,y],r) => st < 2 && r < 60 && y > 40 ? false : 1});
   WACHS('treib','mittel',-34,{gr:[[/^~trkr/,KEIM]],ab:[[/^~trvh/,3]],neu:[[/^~trkr/,5,172,0,10,.5]],fest:gross(KEIM,(P,r) => r > 140,{st:5,neu:[.5,172,0,10]})});
   WACHS('feuer','klein',-30,{klemm:/^fw/,gr:[[/^(hu|ho)$/,JUNG]],neu:[[/^(hu|ho)$/,5,128,2,16,.52],[/^(hu|ho)$/,4,-112,2,20,.34]]});
   WACHS('dorn','mittel',-34,{gr:[[/^d/,JUNG]],zahl:[[/^d/,[13,20,26,26,26]]],neu:[[/^d/,5,134,0,4,.42]],fest:gross(JUNG,(P,r) => r > 80 && P[0] < 0,{st:5,neu:[.42,134,0,4]})});
   WACHS('tresor','groß',44,{gr:[[/^(tu|ri)/,KEIM]],fest:gross(KEIM,(P,r) => r > 80 && P[0] > 60)});
   WACHS('falle','groß',-20,{boden:['#cfc8b2',.62],wand:['#7f8a80',.6],gr:[[/^ro$/,[.6,.78,.92,1.08,1.24],-20,118],[/^ru$/,[.6,.78,.92,1.1,1.26],-20,-112]]});
-  WACHS('dom','mittel',0);
+  WACHS('dom','mittel',0,.6,{luft:1.7});
   WACHS('stein','riesig',-46,{neu:[[/^(ko|ki|li|au|fu)/,5,218,8,10,.62],[/^(ko|ki|li|au|fu)/,4,172,6,10,.5]]});
   WACHS('herz','riesig',44,{neu:[[/^(pt|pb|pm)/,5,-190,72,10,.5],[/^(pt|pb|pm)/,4,-150,52,10,.42],[/^(pt|pb|pm)/,5,185,30,10,.38]]});
   // Wespen
@@ -105,7 +105,7 @@
   WACHS('wipfel','groß',0,{riese:window.SCHRAEG ? [.34,.46,.58,.66,.7] : [.42,.6,.8,.92,1]});
   // Ohrwürmer
   WACHS('wiege','mittel',-22,{zahl:[[/^f/,[14,22,30,30,30]]]}); WACHS('rosen','mittel',0);
-  WACHS('gipfel','mittel',34,{fest:gross(JUNG,(P,r) => r > 180,{st:5,neu:[.5,-164,0,0]})});
+  WACHS('gipfel','mittel',34,{rand:1.35,luft:1.1,fest:gross(JUNG,(P,r) => r > 180,{st:5,neu:[.5,-164,0,0]})});
   WACHS('welle','mittel',26,{boden:['#7d5630',.6],gr:[[/^~w/,JUNG]],neu:[[/^~w/,5,-96,8,-52,.62]]});
   WACHS('krater','groß',8,{gr:[[/^(wr|so|za|la|tr)/,[.52,.76,1,1,1],8,26]],zahl:[[/^so/,[4,6,8,8,8]]]});
   // Heuschrecken
@@ -116,17 +116,17 @@
   WACHS('leucht','groß',-48,{gr:[[/^~fs/,[.55,.75,.9,1,1]]],neu:[[/^~fs/,5,170,0,6,.62],[/^~fs/,4,-104,0,14,.46]]});
   // Wanzen
   WACHS('runde','klein',14,{neu:[[/^h/,5,0,46,-46,.8]]}); WACHS('dolde','klein',0,{gr:[[/^s/,[.78,.9,1,1,1]]]});
-  WACHS('ritter','klein',0); WACHS('maul','klein',10,{gr:[[/^d/,[.8,.9,1,1,1]]]}); WACHS('mosaik','klein',6);
+  WACHS('ritter','klein',0,.55,{luft:1.9}); WACHS('maul','klein',10,{gr:[[/^d/,[.8,.9,1,1,1]]]}); WACHS('mosaik','klein',6);
   // Bombardierkäfer
   WACHS('fossil','mittel',0,{gr:[[/^(pl|am)/,KEIM]],neu:[[/^(pl|am)/,5,118,-8,0,.5],[/^(pl|am)/,4,-150,40,0,.46]]});
-  WACHS('mohn','mittel',0,{zahl:[[/^~ks/,[4,6,8,8,8]],[/^ka/,[4,6,8,8,8]]]}); WACHS('schlamm','mittel',0);
+  WACHS('mohn','mittel',0,{zahl:[[/^~ks/,[4,6,8,8,8]],[/^ka/,[4,6,8,8,8]]]}); WACHS('schlamm','mittel',0,{rand:1.35});
   WACHS('quelle','mittel',46,{klemm:/^wa/,gr:[[/^(pe|mi)/,[.75,.85,1,1.05,1.15]]],neu:[[/^(pe|mi)/,4,-128,6,12,.5],[/^(pe|mi)/,5,122,6,14,.42]]});
   WACHS('spiegel','mittel',22,{gr:[[/^(st|sc|sp)/,JUNG]],neu:[[/^(st|sc)$/,5,168,0,10,.46],[/^(st|sc)$/,4,-150,0,14,.36]]});
   // Mantis
   WACHS('lavendel','riesig',0,{neu:[[/^a/,5,118,14,-24,.95],[/^a/,5,-104,10,-20,.92],[/^a/,4,30,12,-26,.9]]});
   WACHS('ginkgo','riesig',0,{boden:['#dcc872',.5],neu:[[/^r/,5,70,64,-60,.7]]});
-  WACHS('geist','riesig',16,{boden:['#d0b27c',.55],neu:[[/^ma/,5,208,70,-10,.6],[/^ma/,5,-206,70,-10,.6]]});
-  WACHS('orchidee','riesig',12,{boden:['#4d2145',.6],gr:[[/^(b|li)/,KEIM]],neu:[[/^(b|li)/,4,150,96,-16,.36],[/^(b|li)/,5,-196,60,-16,.46]]});
+  WACHS('geist','riesig',16,{rand:1.2,luft:1.15,boden:['#d0b27c',.55],neu:[[/^ma/,5,208,70,-10,.6],[/^ma/,5,-206,70,-10,.6]]});
+  WACHS('orchidee','riesig',12,{luft:1.3,boden:['#4d2145',.6],gr:[[/^(b|li)/,KEIM]],neu:[[/^(b|li)/,4,150,96,-16,.36],[/^(b|li)/,5,-196,60,-16,.46]]});
   // Panzerkäfer
   WACHS('duene','mittel',0,{boden:['#dcd6c4',.4],neu:[[/^d/,5,46,26,-44,.9]]}); WACHS('grotte','groß',0,{boden:['#b0a2d2',.55],fest:(st,P,r) => r > 100 && st === 5 ? {neu:[1,196,0,-6],g:1} : 1});
   WACHS('kaktus','mittel',20,{gr:[[/^(k|p|mi)/,JUNG]]});
@@ -141,7 +141,7 @@
   // Kreuzungen
   WACHS('glut','mittel',34,{gr:[[/^(fb|ke|ga|li|mu)/,JUNG]],neu:[[/^(fb|ke)/,5,132,104,0,.34],[/^(fb|ke)/,4,-146,118,0,.3]]});
   WACHS('speerwald','mittel',0,{klett:.12,boden:['#6b4a2c',.62],gr:[[/^sp/,[.66,.8,.94,1.06,1.18]]]});
-  WACHS('mond','riesig',-60,{volk:'schatten',allein:1,auf:2});
+  WACHS('mond','riesig',-60,{luft:1.25,volk:'schatten',allein:1,auf:2});
   // Königin, Lager, Brutstätte
   WACHS('wurzelsaal','mittel',0); WACHS('strohkeller','mittel',0); WACHS('lehmwiegen','mittel',0);
 })();
