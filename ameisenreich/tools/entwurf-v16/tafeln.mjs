@@ -1,0 +1,5 @@
+import {createRequire} from 'module'; import fs from 'fs'; import {lib} from '/home/user/CUDI/ameisenreich/tools/biomlib.mjs'; const {chromium} = createRequire('/opt/node22/lib/node_modules/')('playwright'), D='/home/user/CUDI/ameisenreich/', O=process.argv[2], L=process.argv[3].split(',');
+let s=lib('nest nest2 scenes chim arten2 biom pflanzen habitat orte innen waende ruhig reviere fuenf legendaer arten5 arten5b'.split(' ')).replace('function biomLib(','window.BLX = function(').replace('return {BIO,PFL,F5,','return {OUT,BIO,PFL,F5,');
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:844,height:390}}); p.on('pageerror',e=>console.log('ERR',e.message)); await p.goto('file://'+D+'index.html#ohnefilm&testmenue'); await p.waitForTimeout(700); await p.addScriptTag({content:s});
+const o=await p.evaluate(L=>{const e=[],l=BLX(Object.assign({},SPECIES));for(const n of L){const f=l.W[n]||window[n];try{f();}catch(x){e.push(n+': '+x.stack.slice(0,200));}}return {e,O:l.OUT};},L);
+console.log(o.e.join('\n')||'ok',Object.keys(o.O).join()); for(const k in o.O)fs.writeFileSync(O+'/'+k+'.jpg',Buffer.from(o.O[k].split(',')[1],'base64')); await b.close();

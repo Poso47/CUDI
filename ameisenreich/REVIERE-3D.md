@@ -1,0 +1,96 @@
+# Alle 67 Reviere in 3D: was bleibt, was ich umändere (Stand 28.12.)
+
+Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger, nichts nach dem gleichen Muster. Eigene bessere Ideen sind erlaubt ✔. Alles hier ist Vorschlag ○, bis er das Bild gesehen hat.
+
+**NEU** = von Grund auf neue Idee · **UMBAU** = Thema bleibt, Bauform wird neu · **BLEIBT** = bestätigte Vorlage trägt, bekommt 3D-Form und Ereignis
+
+| | Insekt | | Was es in 3D wird | Umriss | Ereignis aus seiner Kraft |
+|---|---|---|---|---|---|
+| ● | Rote Waldameise | BLEIBT | Nadelhügel | breiter Hügelsaal | zwei Salven Ameisensäure |
+| ● | Rossameise | BLEIBT | Säulenhalle im Stamm | Baumscheibe | Jahresringe drehen sich wie ein Mahlwerk, Späne rieseln |
+| ● | Feuerameise | UMBAU | Hügel, der auf einem Floß aus Schwestern treibt | Boot | das Floß schaukelt, der Hügel schwimmt mit |
+| ● | Gemeine Wespe | UMBAU | Papierstadt mit Balkonen und Muschelwänden | bauchige Laterne | Alarm: alle Fenster gehen auf, Köpfe schauen heraus |
+| ● | Feldwespe | NEU | Wabe als offener Regenschirm, jede Zelle ein Zimmer | Schirm | Schirm klappt zu und wieder auf (Duftriegel) |
+| ● | Bodentermite | UMBAU | Baumstumpf als Festung mit Lehmtor | Stumpf | Lehmtor mauert sich zu und bröckelt wieder |
+| ● | Nasentermite | NEU | Leimtropfen-Grotte, das Kartonnest hat eine riesige Nase | Tropfen | die Nase schießt Leimfäden quer durch den Raum |
+| ● | Deutsche Schabe | NEU | gedeckte Tafel aus Pilztellern, Krümeln und Rindentischen | langer niedriger Saal | Futterruf: Pilzteller klappern der Reihe nach |
+| ● | Waldschabe | BLEIBT | Zelt aus Riesenlaub | Zeltdach | Blätter klappen zu, alles ist verschwunden |
+| ● | Gemeiner Ohrwurm | NEU | Steinwiege: Findlinge, die sich wie Hände um eine Mulde legen | runde Schale | die Steinhände schließen sich schützend |
+| ● | Gebüsch-Ohrwurm | UMBAU | Rosenranken an der Decke, der Raum steht Kopf | umgedrehter Garten | er läuft über die Decke, Blütenblätter fallen nach oben |
+| ● | Grashüpfer | NEU | Halme als Saiten, Blüten als Trichter: eine Konzertmuschel | Muschel | Lied: die Saiten schwingen, die Blumen wiegen im Takt |
+| ● | Heupferd | UMBAU | Nesselturm mit Treppe aus Blättern | hoher Schacht | er schüttelt den Turm, Früchte fallen |
+| ● | Feuerwanze | NEU | Versammlungsplatz: rote Masken aus Lindenfrüchten im Halbkreis | Rundbau | die ganze Runde dreht sich gemeinsam zum Betrachter |
+| ● | Streifenwanze | BLEIBT | Dolden als Sonnenschirme | Schirmwald | rot-schwarze Streifen wandern über die Schirme |
+| ● | Großer Bombardierkäfer | BLEIBT | Fossilienwand mit Ammoniten | Steinbruch | ein Ammonit dreht sich und stößt eine heiße Wolke aus |
+| ● | Kleiner Bombardierkäfer | UMBAU | Mohnkapseln als Kanonenreihe | flaches Feld | Kettenschuss: eine Kapsel nach der anderen platzt |
+| ● | Europäische Mantis | UMBAU | Lavendelfeld als Fechtboden, Halme wie Klingen | schmale Klinge | vier Sekunden Stille, dann ein Schlag: alle Blüten sind geschnitten |
+| ● | Chinesische Mantis | UMBAU | Ginkgofächer als Theaterbühne | Fächer | Fächer schlagen in schneller Folge auf und zu |
+| ● | Staubkäfer | NEU | Sanduhr im Nest | Sanduhr | Sand läuft durch, die Uhr dreht sich um |
+| ● | Totenkäfer | BLEIBT | Tropfsteinhöhle mit schwarzem See | gezacktes Maul | Nebel kriecht aus dem Boden, bis nur die Zapfen herausragen |
+| ● | Balkenschröter | UMBAU | Baumscheibe als Labyrinth | Scheibe | er schiebt eine ganze Wand des Labyrinths weiter |
+| ● | Kopfhornschröter | UMBAU | geschnitztes Tor, Fraßgänge als Runen | Torbogen | das Tor fährt quer zu und wieder auf |
+| ◆ | Weberameise | BLEIBT | Blattpalast mit Seide | Blatt | alle Nähte ziehen sich zusammen, der Palast atmet |
+| ◆ | Treiberameise | BLEIBT | lebendes Erdtor | rote Höhle | die Horde schwärmt in einer Spirale über Wände und Rand |
+| ◆ | Goldene Dornameise | BLEIBT | goldene Dornenkrone als Thronsaal | Krone | die Dornen fahren im Kreis aus wie eine Sonnenuhr |
+| ◆ | Schildkrötenameise | UMBAU | Tresorraum, die Tür ist ein riesiger Ameisenkopf | Panzerschale | die Kopftür verriegelt Platte für Platte |
+| ◆ | Schnappkieferameise | BLEIBT | Holzfalle | aufgerissener Kiefer | der ganze Raum schnappt in einem Augenblick zu |
+| ◆ | Hornisse | UMBAU | Turm in der hohlen Eiche mit Startrampen | Turm | Staffel startet von allen Etagen im Sturzflug |
+| ◆ | Kompasstermite | BLEIBT | Turmstadt | Stadtsilhouette | Schatten wandern wie an einer Sonnenuhr, Windräder aus Halmen drehen |
+| ◆ | Fauchschabe | UMBAU | Orgel aus Rindenpfeifen | Orgel | Fauchen: Luft stößt durch die Pfeifen, das Laub fliegt weg |
+| ◆ | Zweipunkt-Ohrwurm | UMBAU | Gipfel im Nest mit Schiefertreppe und Schnee | Berg | Lawine, unter dem Schnee schlüpft die Brut |
+| ◆ | Blaue Ödlandschrecke | BLEIBT | Steinfächer mit blauem Inneren | Doppelfächer | blauer Schlag: grauer Stein klappt auf, alles ist blau |
+| ◆ | Ritterwanze | UMBAU | Ritterhalle: Blüten als Banner, Schoten als Rüstungen | Burgsaal | Banner entrollen sich, Gift tropft von den Lanzen |
+| ◆ | Afrikanischer Bombardier | BLEIBT | Schlammvulkane rundum | Kraterfeld | Rundumschuss: die Vulkane feuern reihum im Kreis |
+| ◆ | Geistermantis | BLEIBT | Mantel aus Geisterblättern | Kapuze | ein Blatt nach dem anderen dreht sich um und ist ein Gesicht |
+| ◆ | Hirschkäfer | BLEIBT | Bernsteinhalle | Halle aus Harz | im Bernstein bewegt sich ein Urtier, dann erstarrt es wieder |
+| ◆ | Blauer Wüstenkäfer | NEU | Vollmondwüste: blauer Kaktus blüht nur nachts, Tau perlt am Käfer | Düne | er stellt sich tot, der Kaktus welkt, dann blüht alles auf |
+| ◆ | Speerspringer | BLEIBT | Speerwall | gekreuzte Speere | Speere schnellen im Wechsel vor wie eine Phalanx |
+| ▲ | Wanderameise | BLEIBT | Kathedrale ganz aus Schwestern | lebende Bögen | die Halle baut sich um: Säulen lösen sich, werden zur Brücke |
+| ▲ | Bulldoggenameise | BLEIBT | Steinkopf | Riesenkopf | der Kopf hebt sich aus der Erde, folgt dem Finger und beißt |
+| ▲ | Riesenhornisse | BLEIBT | Nest mit Flügeln und Augen | geflügelter Ball | das Nest hebt ab und schwebt einmal durch die Erde |
+| ▲ | Kriegstermite | BLEIBT | lebender Pilzgarten | Bienenkorb | Trommeln: Pilze schießen im Rhythmus hoch |
+| ▲ | Grüne Bananenschabe | NEU | gläserne Blüte: der Raum wird grün durchsichtig | Knospe | der Mantel legt sich über alles, nur Umrisse bleiben |
+| ▲ | Sandohrwurm | BLEIBT | stehende Welle aus Sand | Welle | die Welle bricht über den Rand und zieht sich zurück |
+| ▲ | Wüstenheuschrecke | BLEIBT | Wirbel aus Flügeln | Windhose | der Schwarm färbt sich gelb und frisst den Raumrand kahl, er wächst nach |
+| ▲ | Rote Mordwanze | BLEIBT | greifende Ranken | Dornenmaul | Ranken packen die Erde ringsum und saugen Farbe heraus |
+| ▲ | Asiatischer Bombardier | NEU | heiße Quelle mit Riesenseerose | Dampfkuppel | fünf Schüsse Dampf, Wolke, warmer Regen |
+| ▲ | Orchideenmantis | BLEIBT | Raum in einer Riesenblüte | Blütenkelch | die Blüte schließt sich um den Betrachter und öffnet sich |
+| ▲ | Juwelen-Rüsselkäfer | UMBAU | Pfauenrad aus Käferschuppen | Rad | die alte Hülle bleibt schimmernd stehen, dahinter steht ein neues Rad |
+| ▲ | Regenbogen-Hirschkäfer | BLEIBT | Regenbogen aus Pilzen | Bogen | der Regenbogen kippt auf den Kopf, alles hängt nach oben |
+| ▲ | Kristallzange | BLEIBT | Zange aus Kristall | Zangenring | Kristall zerspringt und setzt sich rückwärts wieder zusammen |
+| ▲ | Geweihameise | BLEIBT | blühender Geweihbaum | Geweih | das Geweih rammt durch die Decke und treibt draußen Blüten |
+| ▲ | Maskenpanzer | BLEIBT | lebende Steinmaske | Gesicht | die Maske klappt auf, darunter ist noch eine und noch eine |
+| ★ | Patronenameise | BLEIBT | Herz des Urwaldbaums | Herz | Herzschlag: bei jedem Schlag wachsen Wurzeln weit in die Erde |
+| ★ | Tarantulafalke | NEU | umgedrehte Wüste: Schlucht mit eigener Abendsonne, am Grund eine gelähmte Riesenspinne | Schlucht | Sandsturm zieht über die Erde, der Schatten des Falken deckt alles zu |
+| ★ | Blaue Rucksacktermite | BLEIBT | Druse | aufgeschlagene Geode | der Kristall wächst bis zum Bersten, blaue Säulen brechen durch das Nest |
+| ★ | Nashornschabe | UMBAU | Welt unter den Wipfeln, sie trägt den Wald auf dem Rücken | Rückenpanzer | der ganze Raum steht auf und geht einen Schritt |
+| ★ | Riesenohrwurm | UMBAU | Vulkan mit Schlot | Vulkan | Lavazange steigt auf und schnappt zu, die Erde reißt auf |
+| ★ | Riesenweta | BLEIBT | Leuchthöhle | Farnspirale | alle Lichter gehen aus und ziehen als Sternenhimmel durch die Erde |
+| ★ | Picasso-Wanze | UMBAU | lebendes Gemälde aus Mosaik | schiefer Bilderrahmen | die Steine tauschen die Plätze, der Raum wird zu einem anderen Bild |
+| ★ | Fühlerkäfer | NEU | Spiegelnest: ein falscher Ameisenbau, in dem nichts echt ist | Trugbild eines Reviers | er ahmt das Nachbarrevier nach, dann fällt die Maske |
+| ★ | Teufelsblume | BLEIBT | blühender Affenbrotbaum am Abend | Baumkrone | Schreckbild: die Krone reißt vier bunte Arme hoch |
+| ★ | Teuflischer Eisenkäfer | UMBAU | Schmiede aus Erz und Achat, der Raum ist ein Amboss | Amboss | die Erde drückt den Raum zusammen, er gibt nicht nach und sprengt sie zurück |
+| ★ | Giraffen-Hirschkäfer | BLEIBT | Wurzelkathedrale | Kathedrale | zwei riesige Wurzelzangen heben das Dach ab, Himmelslicht fällt herein |
+| ★ | Glutwespe | BLEIBT | Sonne im Nest | drei Nestkugeln | die Sonne zerfällt in einen Schwarm, Feuerregen |
+| ★ | Schattenfächer | UMBAU | Mondfinsternis | Auge | Schreckstarre: alles hält an, überall öffnen sich Augen |
+
+## Größe: ein großes Revier ist ein anderer Ort, keine gestreckte Vorlage
+
+Auftrag ✔ (Nutzer 28.12.: „Bedenke auch das Reviere viel größer gemacht werden können als wie nur in deiner Vorlage“; „die Art und Muster und Objekte Effekte alles was man benutzt kann dann ganz anders wirken wenn es größer ist“). Im Spiel sind klein und mittel ab 1 Block möglich, groß ab 2, riesig ab 4, und jeder Spieler baut weiter an.
+
+- Nichts wird gestreckt: Steine, Blätter, Tiere behalten ihre Größe. Mehr Platz heißt mehr Ort.
+- Das Wahrzeichen wächst in Sprüngen oder bekommt Nachbarn. Neue Tiefe: Etagen, Durchblicke, zweite Ebene hinten.
+- Das Ereignis nutzt den ganzen Raum und läuft in großen Räumen anders ab, nicht nur weiter.
+- Muster (Säulen, Schuppen, Zellen) wechseln in der Fläche, damit keine Tapete entsteht.
+- Jede Vorlage wird in drei Größen geprüft: 1 Block, 4 Blöcke, 10 Blöcke, auch in hoher und schmaler Form.
+
+| Insekt | klein (1) | mittel (4) | groß (10) ○ |
+|---|---|---|---|
+| Rote Waldameise | ein Hügel | Hügel mit Straßen | Hügelland mit Tälern, die Salve läuft von Hügel zu Hügel |
+| Treiberameise | ein Tor | Torbogen und Brücke | Straße aus Toren, die Horde zieht als Strom hindurch |
+| Asiatischer Bombardier | Becken | Quelle mit Seerose | Terrassen mit Wasserfällen, die Blüten schießen nacheinander, eigenes Wetter |
+| Riesenohrwurm | Riss mit Glut | ein Krater | Vulkankette am Lavafluss, die Zange greift über die ganze Breite |
+| Glutwespe | Glutnest | eine Sonne | Sonne mit Planeten aus Papier, der Schwarm zieht Bahnen |
+| Schattenfächer | ein Auge | Mondfinsternis | Nachtwald mit Mondlauf, die Augen wandern mit dem Betrachter |
+
+Die übrigen 61 bekommen ihre Größen beim Entwurf der Gruppe.
