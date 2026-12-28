@@ -2,9 +2,48 @@
 
 Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere Tier), tauscht nur das Aussehen und die Tiere aus. Regeln, Anzahl, Rohstoffe und Bedienung bleiben 1 zu 1 gleich.
 
-**Stand: 24.12.2026.** Jede neue Entscheidung kommt sofort hier hinein, bevor weitergearbeitet wird. Was sich zuletzt geändert hat, steht in Abschnitt 8.
+**Stand: 28.12.2026.** Jede neue Entscheidung kommt sofort hier hinein, bevor weitergearbeitet wird. **Abschnitt 0 ist der gültige Kurzstand.** Widerspricht ihm eine ältere Stelle, gilt Abschnitt 0. Der Verlauf mit allen Einzelheiten steht in Abschnitt 8 und in „Verlauf ab 26.12.“ am Ende.
 
 **✔** = vom Auftraggeber festgelegt · **○** = Vorschlag, den er gesehen, aber noch nicht ausdrücklich bestätigt hat
+
+## 0. Stand heute (28.12.2026)
+
+### Regeln, die immer gelten ✔
+1. **Immer 3D im Stil des Spiels:** Tuschelinie, flache Farben, ein harter Schatten. Auch für Skizzen. Nichts läuft flach über Gegenstände.
+2. **Nicht nach KI aussehen:** Prüfliste „Nicht nach KI“ vor jedem Bild.
+3. **Größen im Maß der Insekten:** eine Ameisenlänge = 1, alles in der Umgebung im richtigen Verhältnis, dabei spielbar.
+4. **Erst Skizze, dann Ja, dann bauen.** Nur ändern, was er nennt. Eigene Ideen vorher fragen.
+5. **Jede Bewegung im Detail:** Ursache, Ausholen, Aufprall, Nachschwingen, Spur, die bleibt.
+6. **Sparsam arbeiten:** eine große Aufgabe zur selben Zeit, höchstens ein Agent, kurze Berichte.
+7. **Zuletzt bestätigte Fassung verwenden,** nie eine ältere.
+
+### Was gerade gilt
+| Bereich | Gültiger Stand | Offen |
+|---|---|---|
+| **Ganzes Spiel in 3D** ✔ Auftrag | freie Kamera draußen und im Nest, nur über Entdecktes. Liste: `PLAN-3D.md`. Probe im Testmenü, 60 Bilder je Sekunde auf seinem Handy. Das normale Spiel läuft noch in 2D | sein Urteil zu Kamera und Kampf der Fassung 56, dann Umbau Stück für Stück |
+| **Kamera** ✔ | Boden bleibt unter dem Finger, gleitet aus; zwei Finger zoomen, drehen, neigen | Urteil |
+| **Antippen** ✔ | Ding wird markiert und zeigt seine Aktionen; freie Fläche zeigt den Zielring als Sammelpunkt | |
+| **Futter** ✔ „Der ganze Fang“ | Beute kommt ganz ins Nest und wird dort zerlegt; Schweres und Verwurzeltes stückweise; manches nur bissenweise. Getragen wird genau das Stück, das danach fehlt | Aufteilung und Zahlen ○, Einbau in die Probe |
+| **Biome im Nest** ✔ Bauweise | geformte Höhle, Rand aus dem Material des Bioms, läuft in die Erde aus, 5 Stufen, Bewegung und Effekte je Stufe mehr. 4 von 67 Räumen fertig, übrige 63 in Gruppen ✔ | 63 Räume, 16 Mutationen, Seide; Königin (Wurzelsaal), Lager (Strohkeller), Gang ○ |
+| **Seide** ✔ Auftrag | eigenes 3D-Modell mit eigener Physik, ein Baustein für alle, die spinnen: Weberameise, Spinnen, Mutierte, Kreuzungen, Splitter „Seide“ | sein Ja zum Aussehen |
+| **Umwelt** ✔ Auftrag | verändert sich durch Wetter, Tiere und Kämpfe. Ideen 1 bis 37 ✔, nach und nach mit den Leveln | 38 bis 50 und die Verteilung auf Level ○ |
+| **Unendlichkeit** ✔ | eine zufällige, endlose Welt je Spieler, ab Level 10, 22 Karten (Hauptnest 4 bis 10, vier Tochternester mit je drei). Königin tot: selbe Welt, Neustart bei 0. Kein Neuwürfeln, keine Prozentanzeige | Tochternester, Ereignisse, Chronik, lebende Welt |
+| **Zufallswelt in allen Modi** ✔ | jede Runde neue Karte, im Duell dieselbe für beide ○ | Umstellung der übrigen Modi |
+| **Wasser** ✔ | niemand läuft darüber. Wege: Lebende Brücke, Ameisenfloß, Blattboot, Eis im Winter | Spezialistinnen und Mangrovenkönigin ○ |
+| **Duell** ✔ | sechs Modi: normales Duell, Splitterraub, Urei, Kronenjagd, Hochwasser, Belagerung (leeres Nest, 5 Minuten Aufbau, Angriff ab Minute 3). Eroberung und Lange Nacht entfallen ✗ | |
+| **Königinnen** ✔ | alle 15 im Spiel, davon 3 legendär. Namen Karmina, Nyxara, Lavinia | |
+| **Killcams** ✔ | alle 12 bestätigt, in 3D, je Seltenheit 3. Am Anfang nur „Kopf ab“, die anderen sehr selten aus Paketen, alle ansehbar | 6 lustige erst auf sein Wort |
+| **Filme** ✔ | Anfang, Schlacht und Königinnenwahl fertig | |
+| **Laden** ✔ | Nektar und Sonnenjuwelen (25 / 4,99 €, 60 / 9,99 €, 125 / 19,99 €, 340 / 49,99 €), Thronpass 4,99 €. Chancen immer ehrlich sichtbar | Bezahlung und Server |
+
+### Reihenfolge ✔
+Seide → übrige 63 Räume in Gruppen → Königin, Lager, Brutstätte, Gang → Futter und Räume in die 3D-Probe → Umbau auf 3D → Umwelt, Wasser, Unendlichkeit → Bienen → Spinnen → Bezahlung und Server. Prüfliste vom großen Check-up: `AUFTRAG.md`. Die Folge innerhalb des 3D-Umbaus ist von mir ○.
+
+### Seide, ein Baustein für alle ✔ Auftrag
+Nutzer 28.12.: „mach daraus ein ganz eigenes 3D Modell mit eigen Physik auch weil wir das eh später bei der Spinnen und allem mutierten was Fähigkeiten in der Richtung haben wird bestimmt noch benötigen werden“. Abgelehnt ✗: Zickzack und die aufgemalte Naht. Quelle `tools/entwurf-3d/seide.js`.
+- **Verhalten ○:** Fäden aus Knoten, die ziehen, durchhängen, schwingen, kleben und reißen. Haftet an Blatt, Wand, Tier und Beute und geht mit ihnen mit.
+- **Formen ○:** Naht (Weberameise), Strang (vom Maul oder Hinterleib gezogen), Radnetz (Spinne), Kokon (Beute, Brut).
+- Neue Spinnfähigkeiten benutzen immer diesen Baustein, nie eine eigene Zeichnung.
 
 ## 1. Zusammenarbeit
 1. Dieser Leitfaden gilt. Abweichen nur, wenn der Auftraggeber es sagt.
@@ -36,7 +75,7 @@ Die Ameisen sind das Maß. Wer ein neues Volk macht (Biene, Spinne, jedes andere
 Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und aussehen, ihr Zweck bleibt gleich. In einer Runde sind höchstens drei zu sehen.
 | Rohstoff | Wofür | Woher | Ab Level |
 |---|---|---|---|
-| Futter (Klumpen, je Fundart eine Farbe; im Lager eine goldene Masse) | bauen, brüten, Königin und Larven füttern | Pilze, Obst, essbare Pflanzen, besiegte Gegner | 1 |
+| Futter (noch im Spiel: Klumpen; **neu ✔ in 3D: das echte Stück, siehe Abschnitt 0**) | bauen, brüten, Königin und Larven füttern | Pilze, Obst, essbare Pflanzen, besiegte Gegner | 1 |
 | Chitin (braune Käferflügel) | verbessern und aufrüsten | besiegte Insekten | 4 ○ |
 | Blütenduft (rosa Blüte) | anlocken und zähmen | seltene Blüten draußen | 20 ✔ |
 | Erbgut (grüne Kapsel, 4 Seltenheiten) | züchten, später kreuzen | besiegte Gegner | mit der Zucht, Level 28 |
@@ -44,7 +83,7 @@ Genau fünf, nie mehr. Nur Futter und Chitin dürfen je Volk anders heißen und 
 
 | Platz | Ameise | Biene | Spinne |
 |---|---|---|---|
-| Futter | Futter (Klumpen, je Fundart eine Farbe; im Lager eine goldene Masse) | **Honig** (goldene Zelle, getragen als goldene Kugel), gesammelt an Blüten | offen |
+| Futter | Futter (in 3D das echte Stück der Beute oder Pflanze ✔) | **Honig** (goldene Zelle, getragen als goldene Kugel), gesammelt an Blüten | offen |
 | Chitin | Chitin (braune Käferflügel) aus besiegten Insekten | **Propolis** (rotbrauner Klumpen) von bewachten Harzstellen draußen: erst die Wächter besiegen, dann holen Arbeiterinnen das Harz ✔ | offen |
 
 Alles Essbare eines Volkes sieht gleich aus. Alles Getragene wird im Nest sichtbar gelagert: bei Ameisen als Haufen, bei Bienen füllt sich Zelle für Zelle.
@@ -83,7 +122,7 @@ Brutstätte: bei der Königin erweitern oder getrennt bauen. Aussehen: **Lehmwie
 
 **Tempo und Einstieg** ✔
 - Ameisen nicht zu schnell, Futterquellen weit genug weg. Man darf nicht durchrennen können. **Laufen, Graben und Bauen langsamer ✔ (25.12.)**, **Graben inzwischen wieder ein wenig schneller ✔ (25.12. abends)**, genaue Werte ○: `TEMPO` .65 bremst das ganze Spiel gleichmäßig, dazu `REV.home` 1.6, `RWORK` und `BAU.zeit` 9.
-- **Kamera ✔ (25.12.):** Start nah bei der Königin, je größer das Nest, desto weiter zoomt sie heraus. Wer selbst zoomt oder schiebt, behält seine Ansicht, bis das Nest weiter wächst.
+- **Kamera ✔ (25.12., in 3D ersetzt durch die freie Kamera, Abschnitt 0; Start nah bei der Königin bleibt):** Start nah bei der Königin, je größer das Nest, desto weiter zoomt sie heraus. Wer selbst zoomt oder schiebt, behält seine Ansicht, bis das Nest weiter wächst.
 - **Funde in der Erde sind versteckt ✔ (25.12.):** Man sieht sie erst, wenn der Block weg ist.
 - **Eine Anleitung statt vieler ✔ (25.12. abends):** Die Anleitungen der ersten drei Level kommen kompakt in **ein** erstes Level, samt Karten und Laden. Danach nur noch ein kurzer Hinweis, wenn etwas Neues freigeschaltet wird. Jedes weitere Level ist ein richtiges Level mit Herausforderung und Aufgaben.
 - Der Anfang ist leicht und wird erklärt. Danach wird es spürbar schwerer, nichts wird geschenkt.
@@ -99,7 +138,7 @@ Brutstätte: bei der Königin erweitern oder getrennt bauen. Aussehen: **Lehmwie
 ### Steuerung
 Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einfach ✔. Form dafür ○: **Königinnenduft**, drei Dufttropfen auf Futter, Graben, Brut und Schutz verteilen. Finger halten ruft Hilfe an diese Stelle ○. Jede Art folgt nur Düften, die zu ihren Aufgaben passen. **Im Spiel seit Fassung 21** (ab Level 5 der Geschichte ○, im Duell immer): Königin antippen, „Schwerpunkt“, einen der vier Düfte antippen. Ein Tropfen ist normal, jeder weitere +8 %, keiner −8 % (Schutz beginnt ohne Tropfen bei normal) ○. Arten mit „Beides“ teilen sich nach dem stärkeren Duft auf. Das Hilferufen mit dem Finger ist nicht gebaut ○. Regeln: `04eg-duft.js`, Test: `tools/duft-test.mjs`.
 
-### Nestansicht ✔ (Vorlage: `vorlagen/nest_1.jpg` und `nest_2.jpg`, Skizze 1 und 3 kombiniert)
+### Nestansicht ✔ (Vorlage: `vorlagen/nest_1.jpg` und `nest_2.jpg`; wird in 3D umgebaut ✔ 27.12.)
 - Querschnitt mit Tiefe: heller Himmel, dichtes Gras, Erdhügel als Eingang, darunter das ganze Nest in Erde.
 - **Ein- und Ausgang neu ✔ (25.12.):** Der Gang mündet offen in den Hügel, nie ein Deckel darauf. Innen und von oben dasselbe Bild. **Er ist immer ein Hügel und richtet sich nach der gewählten Königin ✔**, nicht nach dem Biom des Levels: Jede Königin bringt Hügel, Himmel über dem Nest und ein Stück ihres Bioms rund um den Hügel mit. Zuordnung ○: Mutter Blütenhügel (Wiese), Sammler Mosaikkrater (Wüste), Krieger Glutkegel (Vulkan), Panzer Nadelburg (Wald), Duft Blätterturm (Dschungel), Frost Eisburg (Schnee), Schatten Kristallkuppel (Pilzhöhle). Skizzen in `vorlagen/huegel/`, Ja steht aus ○. **Bestätigt ✔ (25.12.), auf 15 erweitert ✔:** Gräber Krümelburg, Läufer Silberdüne, Pilz Pilzgarten, Weber Seidenkuppel, Wasser Schlammturm, Gift Dornenhügel, Sonne Sonnentempel, Sterne Sternenkrater. Im Duell sieht man den Hügel der Gegenseite.
 - Ein zusammenhängender Umriss mit runden Ecken, dunkle Rückwand oben, heller Boden mit Kante. Im Raster gebaut, aber nie blockig gezeichnet.
@@ -116,6 +155,8 @@ Man kann einstellen, worauf das Volk seinen Schwerpunkt legt, ohne Chat und einf
 | riesig | 1 auf 2 Blöcken |
 
 ### Biom-Rezept (Ameisen-Biome ✔ und im Spiel, Bienen-Biome noch ohne Ja)
+**In 3D gilt zusätzlich ✔ (27.12.):** 1. Der Raum ist aus seinem Material geformt, nie ein Muster auf flacher Wand. 2. Der Rand gehört zum Biom, verändert sich mit und wächst in die Erde. 3. Alle bestätigten Biome werden so neu gemacht. 4. Jedes bewegt sich und hat Effekte, mit jeder Stufe mehr. Die Motive und Stufennamen bleiben die bestätigten, Liste in `PLAN-3D.md`.
+
 **Stand der Zustimmung:** Die vier Ameisenräume im Bild `vorlagen/biome_ameisen.jpg` (Rote Waldameise, Rossameise, Weberameise, Treiberameise) sind bestätigt ✔ (24.12.: „Die gefallen mir so“). Motive und Deko bleiben genau so (nur die Übergänge werden weich ✔) und sie sind die **Grundlage für alle anderen Biome im Ameisen-Team** ✔: jede Kämpferin, jedes gezähmte Insekt, jede Kreuzung, jede Mutation. Zu den 79 übrigen Biomen (24.12.): **„Grundsätzlich ja, aber mache bessere Übergänge und weniger Schnickschnack“** ✔. Orte und Wände bleiben also, die Räume werden ruhiger und fließen weicher ineinander. Nach der Überarbeitung **bestätigt ✔** (24.12.). Die elf Bienenbiome haben noch kein Ja. Neue Biome erst zeigen, dann bauen.
 
 Aufbau eines Reviers (von mir aus seinen Aussagen zusammengefasst ○, einzeln Festgelegtes mit ✔):
@@ -156,9 +197,9 @@ Welche Wand und welche Pflanzen zu welcher Art gehören, steht in Abschnitt 4.
 Vollwertige Karten wie alle anderen. Immer draußen auf Patrouille, bei einem Angriff verteidigen sie das Nest. Kein Revier. Seltenheit 2 gewöhnlich, 1 selten, 1 episch, 1 legendär. Arten, Fähigkeiten und Obergrenzen sind bestätigt und eingebaut ✔ (24.12.): Rasenameise sperrt mit Schwestern den Weg (6), Herzgasterameise treibt zurück (6), Matabele-Ameise pflegt Verletzte (4), Explodierende Ameise klebt fest (3), Riesenameise hält den Stärksten (1).
 
 ### 15 Königinnen, davon genau 3 legendär ✔ (25.12., vorher 7)
-**Verteilung ○:** 5 gewöhnlich (Mutter, Gräber, Sammler, Läufer, Pilz), 4 selten (Panzer, Krieger, Weber, Wasser), 3 episch (Duft, Gift, Frost), 3 legendär (Schatten, Sonne, Sterne). Sieben sind im Spiel, noch mit altem Bild und alten Werten.
+**Verteilung ○:** 5 gewöhnlich (Mutter, Gräber, Sammler, Läufer, Pilz), 4 selten (Panzer, Krieger, Weber, Wasser), 3 episch (Duft, Gift, Frost), 3 legendär (Schatten, Sonne, Sterne). Alle 15 sind im Spiel.
 **Neu ab 25.12.:** deutlich verschiedene Gestalten ✔, wachsen jede Runde neu mit dem Nest ✔, je eine eigene wichtige Fähigkeit, je seltener desto stärker ✔. Skizzen `vorlagen/koenigin_neu` (Quelle `tools/entwurf-lobby/koenigin8.js`), **müssen klar Ameisen sein ✔** (die erste Fassung war es nicht): sechs Beine an der Brust, geknickte Fühler, Kiefer, Schuppe, Hinterleib aus Platten, keine Arme, kein Menschengesicht. Zum neuen Aussehen der sieben kam keine Kritik mehr, die acht neuen folgen demselben Bauplan, **Go zum Einbauen ✔ (25.12.)** samt Fähigkeiten, Hügeln und Lobby. **Königinnen haben passive Fähigkeiten ✔ (25.12.):** Sie wirken immer von allein, nie durch Antippen. **Nur unterstützend für die Ameisen, nicht zu stark ✔ (25.12.):** Die Königin kämpft nicht selbst und schenkt nichts, sie hilft ihrem Volk ein wenig. Abgelehnt, weil zu stark: Zwillinge, Überlaufen, Einfrieren, zweites Leben. Neuer Vorschlag ○, Werte von Königinnenstufe 1 bis 5: Mutter *Fürsorge* (Brut in ihrer Nähe 10 bis 20 % schneller), Sammler *Süße Spur* (reichster Futterplatz wird schneller gefunden, Duftspur hält 20 bis 40 % länger), Krieger *Mut* (Kämpferinnen nahe bei ihr 5 bis 15 % mehr Schaden), Panzer *Harte Schale* (erster Treffer frisch Geschlüpfter 20 bis 50 % schwächer), Duft *Alarmduft* (Kämpferinnen 10 bis 25 % schneller am Einsatzort), Frost *Winterruhe* (Verletzte im Nest erholen sich, 1 bis 3 % je Sekunde), Schatten *Nachtmantel* (Feinde sehen Ameisen draußen 15 bis 35 % weniger weit). Acht neue ○: Gräber *Lockere Erde* (Graben 8 bis 18 % schneller), Läufer *Leichte Beine* (Sammlerinnen draußen 4 bis 10 % schneller), Pilz *Pilzgarten* (Lager fasst 10 bis 25 % mehr Futter), Weber *Seidenfaden* (Bauen 10 bis 22 % schneller), Wasser *Frischer Tau* (alle leben 8 bis 20 % länger), Gift *Bittere Säure* (wer Sammlerinnen oder Arbeiterinnen beißt, bekommt 8 bis 20 % des Schadens zurück), Sonne *Goldener Morgen* (Lager mindestens halb voll: ganzes Volk 5 bis 12 % schneller), Sterne *Sternenschutz* (schwer Verletzte bekommen einmal einen Schutz, 10 bis 25 % ihres Lebens). Ersetzt die bisherigen Werte. Freischaltung über die Geschichte **bis Level 50 verteilt ✔ (25.12.)**, Seltene zuletzt, genaue Level ○: Mutter 0, Gräber 3, Sammler 6, Läufer 9, Pilz 12, Panzer 15, Krieger 18, Weber 22, Wasser 26, Duft 30, Gift 34, Frost 38, Schatten 42, Sonne 46, Sterne 50. Wer eine Königin schon hat, behält sie. Ab Gift erst erreichbar, wenn Level 32 bis 50 gebaut sind.
-Bisherige Werte: Mehr Brut (von Anfang an) · hält mehr aus (Level 3) · sammelt besser (5) · kämpft stärker (6) · stärkerer Duft (8) · schwer zu treffen (10) · gut im Winter (12).
+Alte Werte der ersten sieben, überholt: Mehr Brut (von Anfang an) · hält mehr aus (Level 3) · sammelt besser (5) · kämpft stärker (6) · stärkerer Duft (8) · schwer zu treffen (10) · gut im Winter (12).
 
 ### Gegner und zähmbare Insekten ✔
 Es sind **dieselben** 10 Familien, je 5 Arten (2 gewöhnlich, 1 selten, 1 episch, 1 legendär). Dazu 1 Herdenräuber, 3 Sonderlinge und 7 Bosse, einer je Welt.
@@ -217,7 +258,7 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 **Laden**
 - **Komplett neu ausarbeiten ✔ (25.12.):** stark auf Vermarktung ausgelegt, viel mit Farben spielen, Gestaltung darf übertreiben, alles soll hochwertiger aussehen und heißen. Kaufen darf stärker machen („pay2win“) ✔. Nektar nicht ständig verschenken ✔. Von mir gesetzt ○: Chancen und Preise bleiben immer ehrlich sichtbar, keine falschen Rabatte oder Uhren. **Alles bestätigt ✔ (25.12.)**, Bilder in `vorlagen/laden/`: Name Schatzkammer, vier Bereiche (Schaufenster, Edelwaben, Wunschkarten, Nektar), Bernstein-, Gold-, Rubin-, Kronen-, Ewige Wabe, Reichspass 9,99 €, Gründerschatz 4,99 €, Wunschkarte 55 / 1500 / 6000 Nektar (selten / episch / legendär), nur schon entdeckte Karten. Neue Namen und wachsender Inhalt seit 26.12., siehe Verlauf unten.
 - Eigenes Fenster nur für den Laden ✔. 5 Wabenpakete ✔ mit 3, 10, 30, 80, 200 Karten für 60, 180, 480, 1120, 2400 Nektar ○. Dieselbe Karte kann mehrfach kommen ✔.
-- **Zweite Währung ✔ (25.12. abends):** deutlich seltener als Nektar, fast nur durch Kaufen, wenige Errungenschaften, den Reichspass und später Werbevideos. Name und Aussehen ○. **Kleine Geschenke ✔:** etwa alle 24 Stunden eine Gratiswabe, bewusst nur kleine Anreize, nichts, was süchtig machen soll.
+- **Zweite Währung ✔ (25.12. abends):** deutlich seltener als Nektar, fast nur durch Kaufen, wenige Errungenschaften, den Reichspass und später Werbevideos. Name und Aussehen: **Sonnenjuwel ✔ (26.12.)**. **Kleine Geschenke ✔:** etwa alle 24 Stunden eine Gratiswabe, bewusst nur kleine Anreize, nichts, was süchtig machen soll.
 - Nektar gibt es nicht nebenbei: erst wenn **alle** Tagesaufgaben erledigt sind, bei einem neuen Rang oder als Kauf ✔.
 
 **Duell**
@@ -230,6 +271,8 @@ Vor jedem Schritt alle sechs Gruppen durchgehen: **reine Arten, Verteidigerinnen
 Echtes Vorbild mit Quelle in `NATUR.md` · klarer Auslöser · ohne Text sichtbar · ändert, was der Spieler tut · gibt es kein zweites Mal. Nie nur eine höhere Zahl ✔.
 
 ### Zeichenstil ✔
+**Seit 27.12. Regel ✔: alles Neue ist echtes 3D** mit Tuschelinie, flachen Farben und einem harten Schatten (`src/js/05s1-motor.js`). Was unten zur Zeichenmethode in 2D steht, gilt nur noch für das, was noch nicht umgebaut ist.
+
 **Alles auf hohem Niveau, gezeichnet im Stil der Königin ✔ (25.12. nachts, ersetzt den Blender-Stil):** Erde (jetzt „matschig und knetig“), Wiese, Futter, Bäume, Büsche, Äste, Duftspur und Landschaft kommen aus derselben Zeichenmethode wie die Königin und passen in Licht, Größe und Stil zu den Tieren. **Symbole neu ✔:** aus den Ameisen des Spiels gebaut, sie zeigen, was sie bedeuten (Tote: toter Ameisenkopf, Kampf: zwei Ameisen mit VS). Das alte Futter ist abgelehnt. Skizzen zuerst.
 
 Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farbe **und** Symbol: ● gewöhnlich, ◆ selten, ▲ episch, ★ legendär.
@@ -245,13 +288,13 @@ Abgerundeter Cartoon, dunkler Umriss, Schrift Fredoka. Seltenheit immer mit Farb
 Das Spiel wird veröffentlicht. Was auf einem Gerät geht, muss auf jedem gehen, auch auf vielen Geräten gleichzeitig.
 
 ### Kriegsgründe und Spielmodi ✔ (Splitterraub im Spiel. Skizzen `vorlagen/modi/alle.jpg`: Urei und Kronenjagd ✔ Nutzer 26.12., Eroberung und Lange Nacht entfallen ✗ Nutzer 26.12., früher: müssen ausgebaut werden, neue Skizze nötig)
-Alle fünf werden eigene Spielmodi. Das Duell bleibt unverändert daneben bestehen.
+**Gültig: sechs Modi** (normales Duell, Splitterraub, Urei, Kronenjagd, Hochwasser ✔, Belagerung ✔). Überleben (Lange Nacht) und Eroberung entfallen ✗.
 | Modus | Grund | Ziel |
 |---|---|---|
 | Splitterraub | Bernsteinherz: Riesenkraft, Fliegen, Zauberseide | Splitter aus dem gegnerischen Nest holen |
 | Tauziehen und Ausbrüten | Urei: schlüpft als Rieseninsekt des eigenen Volks | Ei heimziehen und bis zum Schlüpfen verteidigen |
 | Kronenjagd | Krone der Urkönigin: wilde Insekten gehorchen | Krone insgesamt drei Minuten halten |
-| Überleben | die lange Nacht, Glutsteine geben Wärme | letztes Volk auf der schrumpfenden Karte |
+| ✗ entfällt: Überleben | die lange Nacht, Glutsteine geben Wärme | letztes Volk auf der schrumpfenden Karte |
 
 Zahlen (drei Minuten, fünf Wurzeln) ○. Freischaltung über die Geschichte vorgeschlagen ○ (`GESCHICHTE.md`). **Entschieden ✔ (25.12.):** zuerst Ameise gegen Ameise mit echten Spielern, Bienen und Spinnen später; zu zweit; angeboten werden zuerst das **normale Duell** (unverändert) und **Splitterraub**, die übrigen vier danach. Splitterraub ab Wüste, Level 14 bis 17 ○. Skizzen gezeigt (25.12., `vorlagen/bedienfelder/raub_*.jpg`): **Grundidee ✔, das Aussehen der Splitter abgelehnt**, neue Splitter gezeigt (`raub_0_splitter.jpg`): 3D-Bruchstücke des Bernsteinherzens mit sichtbarem Einschluss, Hornkäfer = Riesenkraft, zwei Schwingen = Flügel, Kokon = Seide; **bestätigt ✔ (25.12.)**. Regeln ✔ (25.12.): Jeder startet mit drei Splittern (Riesenkraft, Flügel, Seide) in einer Splitterkammer; Räuberinnen tragen sie heim; ein Splitter gibt seinem Besitzer die Kraft; wer alle hat oder bei Zeitende mehr, gewinnt. Wird die Trägerin besiegt, bleibt der Splitter liegen; wer ihn zuerst aufhebt, trägt ihn zu sich. **Im Spiel seit Fassung 22.** Eigene Zahlen, noch ohne Ja ○: 10 Minuten; je Raubzug höchstens ein Splitter, die anderen geben Geleit; Riesenkraft 25 % mehr Biss, Flügel 12 statt 20 Sekunden Marsch, Seide bremst Feinde im Nest auf 72 %; offen nach dem Sieg in Level 14; die Splitterkammer liegt fest unter der Königin und lässt sich nicht zuschütten; Räuberinnen lassen Königin und Brut in Ruhe; keine automatische Dürre. Gesucht wird getrennt nach Art und nach 5 oder 10 Karten.
 
@@ -425,11 +468,14 @@ Passt ein Tier von Natur aus nicht auf eine Regel (eine Spinne hat zum Beispiel 
 - [ ] keine eigene Idee ungefragt dabei
 - [ ] nur geändert, was genannt wurde
 - [ ] jedes Bild selbst angesehen
+- [ ] echtes 3D, richtige Größen, nichts läuft flach über Dinge
+- [ ] Prüfliste „Nicht nach KI“ Punkt für Punkt durchgegangen
+- [ ] Bewegung und Effekte dabei, je Stufe mehr
+- [ ] Stufennamen und Motive wie in `PLAN-3D.md` bestätigt
 
 ## 7. Eigene Ideen, zu denen das Ja fehlt
 Nichts davon ist festgelegt. Vor der Verwendung fragen.
 - Welche Tiere die Harzstellen bewachen. Sechs Möglichkeiten stehen in `abWaechter` (`L6_Waechter`), Vorschlag: gemischt, am Anfang leicht, später stärker.
-- Fünf Spielmodi: zu zweit oder zu dritt, welcher zuerst, ab welchem Level.
 - Neue Lobby und Menüs: von den elf Skizzen in `vorlagen/lobby/` ist **nur Bild 3 bestätigt ✔** (das Nest ist das Menü). Die zweite Runde in `vorlagen/lobby_neu/` stimmt im Grundsatz, sieht aber **hingeklatscht** aus: besser ausarbeiten, drei neue Skizzen auf demselben Grundsatz (25.12.), `vorlagen/lobby_drei/`, Ja steht aus ○. **Entschieden ✔ (25.12.): Lobby 1 „Goldener Abend“** (`vorlagen/lobby_drei/1_Goldener_Abend.jpg`). In der Mitte steht die gewählte Königin, Hügel und Himmel wechseln mit ihr ○ (`vorlagen/lobby_koenigin/`). **Rückmeldung ✔ (25.12.):** ja, aber schöner, bessere Übergänge, fließender. Neu: ein einziger Hohlraum, Gänge gehen rund in die Halle über, Böden und Licht laufen durch, Hügel und Himmel nach Königin. Bilder `vorlagen/lobby_koenigin`, **Go zum Einbauen ✔ (25.12.)**.
 - Freundschaft: Geschenke, gemeinsame Bosse, Kreuzung zwischen zwei Völkern.
 - Im fremden Nest müssen auch Bienen laufen statt fliegen.
@@ -559,6 +605,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 - **Spielstart ✔ (`vorlagen/start/spielstart.jpg`):** allein, ein einziges Ei (Arbeiterin), sie gräbt den Weg nach oben, der Rest Futter reicht genau für die erste Sammlerin, Duftspur zur Beere, das Nest wächst und die Kamera geht zurück. **Eingebaut in Level 1 (Fassung 29).** Regeln: Vor dem ersten Antippen passiert nichts, das Antippen legt das Ei und öffnet kein Feld. Solange kein Weg nach oben offen ist, legt sie kein zweites Ei. Es ist dunkel bis auf das Licht um sie, beim Durchbruch fällt Tageslicht herein. Die Schwäche am Anfang kostet keinen Stern. Ab Level 2 und im Duell beginnt das Nest wie bisher.
 - **Die Königin im Spiel ist die junge aus der letzten Larve ✔**, klein und schwach. Verletzt ist ihre Mutter im Film.
 - **Zwölf neue Erfolge ✔ (`vorlagen/start/erfolge.jpg`)** ersetzen die alten: Aus einem Ei, Maulwurf, Volles Haus, Kein Kratzer, Bossjägerin, Duellheldin, Splitterdiebin, Bändigerin, Überraschungsei, Eigene Linie, Hofstaat, Das Bernsteinherz. **Nektar einmalig nur für die vier schwersten ✔:** Bossjägerin, Überraschungsei, Hofstaat, Das Bernsteinherz (100 je Erfolg ✔). Eingebaut in Fassung 29, zweite Fassung nicht nach KI: Trophäen auf sechs Erdstufen, nicht geschafft = dunkler Umriss mit Stand. Im Spiel gibt es 11 Bosse, der Erfolg heißt darum „7 Bosse besiegt“.
+## Verlauf ab 26.12. (jede Entscheidung mit seinen Worten, das Neueste unten)
 - **Film 2 der Ameisen eingebaut (Fassung 30, 26.12.):** `vorlagen/film/film2_eingebaut.jpg`, Ablauf in `GESCHICHTE.md`. Die junge Königin heißt **nicht** Karmina ✘ (Nutzer 26.12.): Sie trägt den Namen, den der Spieler eingibt. Fund der Bernsteinlarve am Ende von Level 6 bei der Wolfsspinne ✔ (Nutzer 26.12.). Film 2 für Bienen und Spinnen folgt in derselben Art.
 - **Film flüssig aus Blender ✔ (Nutzer 26.12.):** „alles bewegt sich zu stumpf, mache es mit Blender, ich will ein flüssiges Video“. Fassung 30 mit verschobenen Einzelbildern ist **abgelehnt**, was die Bewegung angeht (Ablauf und Aussehen bleiben). Neu: ganze Szenen in Blender mit Gelenken, echter Kamera und Licht, jedes Bild gerechnet, als Video ins Spiel. Keine geschobenen Einzelbilder mehr.
 - **Alles im Film ist 3D ✔ (Nutzer 26.12.):** „Es soll alles im Film 3D sein“. Gilt für jede Szene in Film 1 und Film 2: Figuren, Boden, Bäume, Feuer, Rauch, Funken, Blut, Klingenhiebe, Höhle, Larve und Kokon sind echte Körper im Raum. Keine flachen Bildkarten, keine 2D-Figuren, keine gemalten Hintergründe.
@@ -729,7 +776,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 - **Alte Kachelseiten im getuschten Stil, ✔ (Nutzer 27.12.: „Jaa passen alle vier so, bau die ein“):** `vorlagen/seiten/seiten.jpg`, Quelle `tools/entwurf-seiten/`. Mehr = Wegweiser mit sechs Schildern. Königin = die Gewählte groß, alle 15 auf drei Simsen nach Seltenheit, Krone über der Regierenden, noch gesperrte als Schatten. Zucht (Mutation, Kreuzung und Erbstücke ebenso) = Karten an der Schnur, daneben Gänge mit den drei Generationen bis zur eigenen Linie. Freies Spiel = elf Weltenbilder an Schnüren. Einbau mit zweitem Durchgang gegen den KI-Look.
 - **Die vier Seiten sind eingebaut (27.12.) ○ Einzelheiten von mir:** Die fünf Kronen unter der Königin zeigen ihre Stufen zum Antippen. „So wächst sie“, Natur und Erbstücke stehen hinter dem i. In Mutation und Kreuzung steht am Ende ein Fragezeichen, weil das Ergebnis vorher nicht feststeht. Die Musikangabe steht jetzt am Ende der Anleitung. Die Jahreszeiten sind ein dritter Schalter im freien Spiel.
 - **Neuer Modus: Unendlichkeit ✔ Auftrag (Nutzer 27.12.):** Einzelspieler, ohne Zeitlimit, sehr breit. Man fängt wie immer bei 0 an, zieht sein Nest groß und kämpft gegen Insekten, alle Möglichkeiten der Geschichte in einem Modus. Manchmal werfen unerwartete Ereignisse zurück, manchmal muss man ein neues Nest suchen und von vorn anfangen oder nimmt ein gegnerisches Nest ein. Passt sich immer dem Fortschritt an; was im Spiel noch nicht freigeschaltet ist, geht auch hier nicht. Karte groß, zwei Größen: **mittel** nur mit dem gewählten Team, **groß** mit allen drei Teams (Bienen und Spinnen kommen später dazu, dürfen nicht zu eng werden). Viel Individualität, Fortschritt gut sichtbar, mit der Zeit immer schwerer. **Openworld kommt später ✔** als eigener Modus. Die Regel „genau sechs Modi“ gilt weiter für die Duelle. Erst Skizzen, dann bauen.
-- **Unendlichkeit, Plan und Skizzen ○ (27.12.):** `vorlagen/unendlich/skizzen.jpg`, Quelle `tools/entwurf-unendlich/`.
+- **Unendlichkeit, erster Plan, Skizzen abgelehnt ✗ (27.12.):** `vorlagen/unendlich/skizzen.jpg`, Quelle `tools/entwurf-unendlich/`.
   1. **Welt:** zusammenhängende Karte aus Gebieten mit den Biomen der Geschichte. Mittel 9 Gebiete, groß 18 mit je einer Heimat für Ameise, Biene, Spinne. Gebiete öffnen erst, wenn der Spieler das Biom in der Geschichte erreicht hat, dasselbe gilt für Karten, Zähmen, Zucht, Mutation, Kreuzung, Erbstücke. Man lebt in einem Gebiet, erobert Nachbarnester und kann sie als Nebennest oder neues Zuhause nutzen.
   2. **Zeit:** vier Jahreszeiten, jedes Jahr schwerer. Steht still, wenn man nicht spielt.
   3. **Ereignisse:** Hochwasser, Dürre, Frost, Heuschreckenschwarm, Schaben im Lager, wandernder Boss, Pilzkrankheit, aber auch gute (Schwarmflug, seltene Larve, reicher Herbst). Immer mit Vorwarnung und mehreren Wegen, nie Verlust ohne Gegenwehr.
@@ -741,7 +788,7 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 - **Unendlichkeit, zweite Fassung auf Zufallswelt ○ (27.12.):** `vorlagen/unendlich/skizzen2.jpg` und `welten.jpg` (vier Welten, wirklich erzeugt aus einer Zahl), Quelle `tools/entwurf-unendlich/welt.js`, `spiel.js`.
   - **Welt:** nahtlos, 11 Biome gehen ineinander über, Fluss, Seen, Wälder, Nester. Jede Welt hat eine Nummer. Unerforschtes ist dunkle Erde, Ameisen decken es auf. Mittel 1600 x 1000, groß 2900 x 1500 Zeichenpunkte, im Spiel größer.
   - **Ereignisse** ziehen sichtbar durch die Welt auf das Nest zu.
-  - **Karten:** Hauptnest wie gewohnt 4 bis 10 (nach Volkslevel), jedes Tochternest bringt 2 weitere Plätze und seine eigene Erde, höchstens fünf Tochternester, zusammen **20**. Tochternest = erobertes Insektennest oder selbst gegründet. Verlorenes Nest nimmt seine zwei Plätze mit.
+  - **Karten (überholt ✗, gültig sind 22, siehe Abschnitt 0):** Hauptnest wie gewohnt 4 bis 10 (nach Volkslevel), jedes Tochternest bringt 2 weitere Plätze und seine eigene Erde, höchstens fünf Tochternester, zusammen **20**. Tochternest = erobertes Insektennest oder selbst gegründet. Verlorenes Nest nimmt seine zwei Plätze mit.
   - **Königin tot:** dieselbe Welt, neuer Platz, alles bei 0, auch die Karte wieder dunkel und 4 Plätze. Das alte Nest steht überwuchert da, ohne Vorteil.
 - **Zufallswelt, erste Fassung abgelehnt ✗ (Nutzer 27.12.: „nein, sein kreativer und alles besser den biomen angepasst, sowie bessere Übergänge“):** Der Grundsatz Zufallswelt bleibt ✔. Jede Naturart braucht eine eigene Landschaft (nicht nur Farbe und Pflanzen), Übergänge fließend und nur zwischen Nachbarn, die zusammenpassen.
 - **Mehr Karten in Unendlichkeit: „mach daraus ein vernünftiges System und guck, ob 20 am besten passen oder doch lieber mehr oder weniger“ ✔ Auftrag.**
@@ -802,9 +849,9 @@ Zurückgenommen: Pollen und Töpfe, Schwänzeltanz als Steuerung, eigenes Symbol
 - **Biome im Nest in 3D ✔ Auftrag (Nutzer 27.12.: „Jetzt musst du noch die biome im Nest übernehmen, Lager, Stelle der Königin, Reviere. Alles wofür wir ein optisches Design hatten muss auch in 3d noch gemacht werden und für Stellen wo generell ein vernünftiges biom fehlt muss eins erstellt werden“):** erst Skizzen in 3D nach den bestätigten Bildern, dann bauen.
   - **Erste Fassung abgelehnt ✗ (Nutzer 27.12.: „es muss mehr nach 3d aussehen und nicht einfach wie eine Tapete drauf geklatscht. Die biome müssen mit der Erde verschmelzen die Ränder alles muss sich mit verändern. Außerdem hatten wir vieeel mehr biome für die ich schon ja gesagt hatte, alle nochmal neu aufarbeiten und dem 3D anpassen. Animationen auch hinzufügen je nach Stufe.“).** Daraus fest ✔: 1. Der Raum ist aus seinem Material geformt (Tiefe, Vorsprünge, Überhänge), nie ein Muster auf glatter Wand. 2. Der Rand gehört zum Biom und verändert sich mit, das Material wächst in die Erde hinein und läuft dort aus. 3. Alle bestätigten Biome werden so neu gemacht. 4. Jedes Biom bewegt sich, je Stufe mehr. Zu Wurzelsaal, Strohkeller und Gang hat er nichts gesagt ○.
   - **Zweite Bauweise ✔ (Nutzer 27.12.: „Jaa“ zu den vier Räumen samt Effekten und zu den übrigen 63 in Gruppen; 27.12., Film `vorlagen/nest3d2/reviere.mp4`, Quelle `tools/entwurf-3d/raum.js`):** gewölbte Höhle mit echtem Boden; Rand aus Nadeln, Rinde, Blättern oder Erdbrocken, der in die Erde ausläuft; je Stufe wächst das Nestzeichen und es bewegen sich mehr Tiere und mehr Teile. Gezeigt an den vier Grundräumen in allen 5 Stufen, die übrigen 63 Räume folgen nach dem Ja (Liste in `PLAN-3D.md`).
-  - Abgelehnte Skizzen `vorlagen/nest3d/` (uebersicht, raeume, reviere): vier bestätigte Ameisenräume und Lehmwiegen in 3D übertragen. Neu, weil dort ein Biom fehlte: **Königin = Wurzelsaal** (alte Wurzeln tragen die Decke, glatter heller Lehm, Bett aus der Heimat der gewählten Königin), **Lager = Strohkeller** (Halme an der Wand, Spreu am Boden, davor das echte Futter), **Gang** (festgetretener Lehm, Kiesel, feine Wurzeln). Quelle `tools/entwurf-3d/biome.js`.
+  - Erste Skizzen, Räume abgelehnt ✗, `vorlagen/nest3d/` (uebersicht, raeume, reviere): vier bestätigte Ameisenräume und Lehmwiegen in 3D übertragen. Neu, weil dort ein Biom fehlte: **Königin = Wurzelsaal** (alte Wurzeln tragen die Decke, glatter heller Lehm, Bett aus der Heimat der gewählten Königin), **Lager = Strohkeller** (Halme an der Wand, Spreu am Boden, davor das echte Futter), **Gang** (festgetretener Lehm, Kiesel, feine Wurzeln). Quelle `tools/entwurf-3d/biome.js`.
   - Rossameise ohne die dunklen Mulden aus dem alten Bild, weil „Keine Löcher in der Wand“ gilt.
   - **Zählliste für die Übertragung nach dem Ja:** 7 weitere Kämpferinnen, 50 gezähmte Arten, 6 Kreuzungen, 16 Mutationen (zusammen 79 Räume), je 5 Stufen, 15 Betten für 15 Königinnen, Hügel und Eingang je Königin, Feindnester, danach Bienen und Spinnen.
 - **Mehr Effekte und Bewegung in den Biomen ✔ Auftrag (Nutzer 27.12.: „Pack noch Effekte und Bewegungen in die biome“):** gilt für alle Räume, je Stufe mehr. Passend zum Material, ohne Glühen und Glitzer.
   - Umgesetzt ✔ an den vier Grundräumen (`vorlagen/nest3d2/reviere.mp4`): Luftzug in Nadeln, Blättern und Gras; Staub in der Luft; Aufbau-Stoß mit Staub und Bröckchen bei jeder neuen Stufe. Wald: Dunst, atmende Pilze mit Sporen, ab Stufe 4 Säurestrahl. Ross: Nagen, Späne, Holzstaub. Weber: fallende Blätter, Tautropfen, gezogene Seide. Treiber: Bodenstaub, hüpfende Bröckchen, Welle durch das Tor.
-  - **Seide der Weberameise ✔ Auftrag (Nutzer 28.12.: „sieht einfach nach zigzack aus“):** kein Zickzack mehr. Seide ist ein Gewebe aus vielen feinen Fäden, das den Spalt zwischen zwei Blatträndern schließt und am Blatt ausfächert. Nur das ändern, die vier Räume bleiben sonst so. Neu ○: `vorlagen/nest3d2/weberameise.mp4`.
+  - **Seide der Weberameise ✔ Auftrag (Nutzer 28.12.: „sieht einfach nach zigzack aus“):** kein Zickzack mehr. Seide ist ein Gewebe aus vielen feinen Fäden, das den Spalt zwischen zwei Blatträndern schließt und am Blatt ausfächert. Nur das ändern, die vier Räume bleiben sonst so. Zweite Fassung auch abgelehnt ✗ („noch immer nicht gut“), ersetzt durch den Baustein Seide in Abschnitt 0.
