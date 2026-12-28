@@ -23,8 +23,8 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ● | Feuerameise | UMBAU | Hügel, der auf einem Floß aus Schwestern treibt | Boot | das Floß schaukelt, der Hügel schwimmt mit |
 | ● | Gemeine Wespe | UMBAU | Papierstadt mit Balkonen und Muschelwänden | bauchige Laterne | Alarm: alle Fenster gehen auf, Köpfe schauen heraus |
 | ● | Feldwespe | NEU | Wabe als offener Regenschirm, jede Zelle ein Zimmer | Schirm | Schirm klappt zu und wieder auf (Duftriegel) |
-| ● | Bodentermite | UMBAU | Baumstumpf als Festung mit Lehmtor | Stumpf | Lehmtor mauert sich zu und bröckelt wieder |
-| ● | Nasentermite | NEU | Leimtropfen-Grotte, das Kartonnest hat eine riesige Nase | Tropfen | die Nase schießt Leimfäden quer durch den Raum |
+| ● | Bodentermite | ✅ 3D fertig ○ | Baumstumpf als Festung mit Lehmtor | Stumpf | Lehmtor mauert sich zu und bröckelt wieder |
+| ● | Nasentermite | ✅ 3D fertig ○ | Leimtropfen-Grotte, das Kartonnest hat eine riesige Nase | Tropfen | die Nase schießt Leimfäden quer durch den Raum |
 | ● | Deutsche Schabe | NEU | gedeckte Tafel aus Pilztellern, Krümeln und Rindentischen | langer niedriger Saal | Futterruf: Pilzteller klappern der Reihe nach |
 | ● | Waldschabe | BLEIBT | Zelt aus Riesenlaub | Zeltdach | Blätter klappen zu, alles ist verschwunden |
 | ● | Gemeiner Ohrwurm | NEU | Steinwiege: Findlinge, die sich wie Hände um eine Mulde legen | runde Schale | die Steinhände schließen sich schützend |
@@ -47,7 +47,7 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ◆ | Schildkrötenameise | UMBAU | Tresorraum, die Tür ist ein riesiger Ameisenkopf | Panzerschale | die Kopftür verriegelt Platte für Platte |
 | ◆ | Schnappkieferameise | BLEIBT | Holzfalle | aufgerissener Kiefer | der ganze Raum schnappt in einem Augenblick zu |
 | ◆ | Hornisse | UMBAU | Turm in der hohlen Eiche mit Startrampen | Turm | Staffel startet von allen Etagen im Sturzflug |
-| ◆ | Kompasstermite | BLEIBT | Turmstadt | Stadtsilhouette | Schatten wandern wie an einer Sonnenuhr, Windräder aus Halmen drehen |
+| ◆ | Kompasstermite | ✅ 3D fertig ○ | Turmstadt | Stadtsilhouette | Schatten wandern wie an einer Sonnenuhr, Windräder aus Halmen drehen |
 | ◆ | Fauchschabe | UMBAU | Orgel aus Rindenpfeifen | Orgel | Fauchen: Luft stößt durch die Pfeifen, das Laub fliegt weg |
 | ◆ | Zweipunkt-Ohrwurm | UMBAU | Gipfel im Nest mit Schiefertreppe und Schnee | Berg | Lawine, unter dem Schnee schlüpft die Brut |
 | ◆ | Blaue Ödlandschrecke | BLEIBT | Steinfächer mit blauem Inneren | Doppelfächer | blauer Schlag: grauer Stein klappt auf, alles ist blau |
@@ -60,7 +60,7 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ▲ | Wanderameise | BLEIBT | Kathedrale ganz aus Schwestern | lebende Bögen | die Halle baut sich um: Säulen lösen sich, werden zur Brücke |
 | ▲ | Bulldoggenameise | BLEIBT | Steinkopf | Riesenkopf | der Kopf hebt sich aus der Erde, folgt dem Finger und beißt |
 | ▲ | Riesenhornisse | BLEIBT | Nest mit Flügeln und Augen | geflügelter Ball | das Nest hebt ab und schwebt einmal durch die Erde |
-| ▲ | Kriegstermite | BLEIBT | lebender Pilzgarten | Bienenkorb | Trommeln: Pilze schießen im Rhythmus hoch |
+| ▲ | Kriegstermite | ✅ 3D fertig ○ | lebender Pilzgarten | Bienenkorb | Trommeln: Pilze schießen im Rhythmus hoch |
 | ▲ | Grüne Bananenschabe | NEU | gläserne Blüte: der Raum wird grün durchsichtig | Knospe | der Mantel legt sich über alles, nur Umrisse bleiben |
 | ▲ | Sandohrwurm | BLEIBT | stehende Welle aus Sand | Welle | die Welle bricht über den Rand und zieht sich zurück |
 | ▲ | Wüstenheuschrecke | BLEIBT | Wirbel aus Flügeln | Windhose | der Schwarm färbt sich gelb und frisst den Raumrand kahl, er wächst nach |
@@ -74,7 +74,7 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 | ▲ | Maskenpanzer | BLEIBT | lebende Steinmaske | Gesicht | die Maske klappt auf, darunter ist noch eine und noch eine |
 | ★ | Patronenameise | BLEIBT | Herz des Urwaldbaums | Herz | Herzschlag: bei jedem Schlag wachsen Wurzeln weit in die Erde |
 | ★ | Tarantulafalke | NEU | umgedrehte Wüste: Schlucht mit eigener Abendsonne, am Grund eine gelähmte Riesenspinne | Schlucht | Sandsturm zieht über die Erde, der Schatten des Falken deckt alles zu |
-| ★ | Blaue Rucksacktermite | BLEIBT | Druse | aufgeschlagene Geode | der Kristall wächst bis zum Bersten, blaue Säulen brechen durch das Nest |
+| ★ | Blaue Rucksacktermite | ✅ 3D fertig ○ | Druse | aufgeschlagene Geode | der Kristall wächst bis zum Bersten, blaue Säulen brechen durch das Nest |
 | ★ | Nashornschabe | UMBAU | Welt unter den Wipfeln, sie trägt den Wald auf dem Rücken | Rückenpanzer | der ganze Raum steht auf und geht einen Schritt |
 | ★ | Riesenohrwurm | UMBAU | Vulkan mit Schlot | Vulkan | Lavazange steigt auf und schnappt zu, die Erde reißt auf |
 | ★ | Riesenweta | BLEIBT | Leuchthöhle | Farnspirale | alle Lichter gehen aus und ziehen als Sternenhimmel durch die Erde |
