@@ -108,6 +108,6 @@ const RAUM_ART = {}, RAUM_TEIL = {};
       const n = [3,5,8,10,18][st-1]; for (let i=0;i<n;i++){ const w = t*(.2+.08*h.hs(i,1,4))*(st > 4 ? 1.5 : 1)+i/n*TAU, q = 96+66*h.hs(i,2,4), p = (t*.07+h.hs(i,3,4))%1, x = cx+Math.cos(w)*q*1.1, y = st > 3 ? cy+Math.sin(w)*q*.62 : -84+180*p, z = -56-46*h.hs(i,4,4); if (h.tief(x,y) < 30) continue; leg(h,ding(h,'sl'+(i%3),() => lappen(24,8,{f:['#8a5cc8','#5b3d88','#b48ae0'][i%3],ader:'#d9b8f4',bi:.4})),M.kette(M.ort(x,y,z),M.ry(t*.9+i),M.rz(t*.7+i*2),M.gr((st > 3 ? 1 : Math.min(1,Math.sin(p*Math.PI)*3))*(.8+.5*h.hs(i,5,4)))),{linie:1.4,matt:1}); }
       tier(h,'fae',FAECHER,t*.55,M.kette(boden3(h,st > 2 ? 150 : 110,-36),M.ry(Math.PI+.35+.15*Math.sin(t*.7)),M.gr(1.05+st*.07))); if (st > 3) tier(h,'fae',FAECHER,t*.5+.4,M.kette(boden3(h,-104,-44),M.ry(-.3+.15*Math.sin(t*.6)),M.gr(1))); },
     kamera:st => ({hint:'#603820',wet:[1-.03*st,1-.035*st,1-.01*st,0]})};
-  RAUM_TEIL.auge = auge; RAUM_TEIL.tier = tier; RAUM_TEIL.GLUTW = {...WESPE,b:'#d8451a',k:'#ffd35a',bein:'#ff8a2a',hf:u => (u*4%1) < .5 ? '#fff0a0' : '#ff7a20'};
+  RAUM_TEIL.lappen = lappen; RAUM_TEIL.auge = auge; RAUM_TEIL.tier = tier; RAUM_TEIL.GLUTW = {...WESPE,b:'#d8451a',k:'#ffd35a',bein:'#ff8a2a',hf:u => (u*4%1) < .5 ? '#fff0a0' : '#ff7a20'};
   RAUM_TEIL.zunge = (g,p,l,b,f) => gitter(g,(u,v) => { const s = v*2-1, w = b*Math.pow(1-u,.8)*(1+.3*Math.sin(u*6)); return [p[0]+s*w+3*Math.sin(u*5)*u,p[1]+l*u,p[2]+(1-s*s)*2]; },8,4,f);
 })();

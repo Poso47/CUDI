@@ -2,6 +2,8 @@
 
 Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger, nichts nach dem gleichen Muster. Eigene bessere Ideen sind erlaubt ✔. Alles hier ist Vorschlag ○, bis er das Bild gesehen hat.
 
+**Stand nach seiner Rückmeldung ✔:** Reviere sind immer blockhaft (Graben und Zuschütten), daher ist die Spalte „Umriss“ nur noch die Bauform **im** Raum, nie der Rand. Ereignisse laufen ruhig, nur aus einem Grund und nie zwei zugleich. Zu laute Ideen der Liste werden beim Entwurf der Gruppe leiser gemacht.
+
 **NEU** = von Grund auf neue Idee · **UMBAU** = Thema bleibt, Bauform wird neu · **BLEIBT** = bestätigte Vorlage trägt, bekommt 3D-Form und Ereignis
 
 | | Insekt | | Was es in 3D wird | Umriss | Ereignis aus seiner Kraft |
