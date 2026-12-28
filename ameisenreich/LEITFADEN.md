@@ -987,3 +987,10 @@ Maß sind der neue Mondgarten ✔ und der neue Nadelhügel ✔ (`vorlagen/nest3d
 - Jede der 15 Königinnen bekommt einen eigenen Thronsaal mit eigener Bauform, nicht denselben Raum in anderer Farbe. ✗ Abgelehnt ist damit: 15-mal Wurzelsaal mit anderem Bett.
 - Der Saal muss auf den ersten Blick als Königinnenrevier zu erkennen sein: größer und mächtiger als jedes Insektenrevier, die Königin erhöht auf einem Thron, der zu ihr gehört, das Volk klein davor.
 - Je seltener die Königin, desto mächtiger der Saal. Weiter gelten: blockig, 3D im Spielstil, Bauregel 3D-Revier, nicht nach KI, ihr Aussehen bleibt unverändert.
+- **Vier Beispiele ○ (28.12., Quelle `raum-thron.js`, `vorlagen/thron3d/vier_saele.mp4` und `.jpg`), je Seltenheit eins:**
+  - Mutter (gewöhnlich): Rosenherz, offene Riesenrose als Thron, Dornenranken bis in den Turm, Rosen blühen auf.
+  - Kriegerin (selten): Kiefertor, zwei Riesenkiefer über einem Thron aus Basaltsäulen, Lava fällt zu beiden Seiten.
+  - Frost (episch): stehende Welle, im Fall erstarrt, wölbt sich über den Thron, Vogelbeeren als einziges Rot.
+  - Schatten (legendär): Nachtmantel (so heißt ihre Fähigkeit), ein uralter Mondfalter breitet die Flügel hinter ihr aus.
+  - Umriss je Saal anders, ab episch eine Spalte breiter. Ideen für die übrigen elf ○: Gräberin Säulenhalle aus Lehmkugeln, Sammlerin Schatzberg, Läuferin Blitzglas in der Silberdüne, Pilz Hutgewölbe, Panzer Thron im Riesenpanzer, Weberin Zelt aus Blättern und Seide, Wasser Wasserfall mit Seerose, Duft Orchideenschlund, Gift Kannenpflanzen, Sonne Bernsteinscheibe, Sterne offene Riesendruse.
+- **15 Hügel in 3D ○** `vorlagen/huegel3d/huegel.jpg` (Quelle `huegel*.js`, nach den bestätigten 2D-Bildern) und **16 Mutationsräume in 3D ○** `vorlagen/huegel3d/mutationen.jpg` (Quelle `raum-mut.js`). Feindnester in 3D fehlen noch.
