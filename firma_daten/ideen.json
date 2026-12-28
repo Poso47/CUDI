@@ -1,10 +1,244 @@
 {
- "erzeugt": "2026-12-27T05:26:29Z",
+ "erzeugt": "2026-12-28T05:28:19Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 50,
- "neu": 11,
+ "anzahl": 56,
+ "neu": 9,
  "ideen": [
+  {
+   "id": "idee-fa6e362f",
+   "bereich": "ranking",
+   "titel": "Die größten Auslegerbrücken im Überblick",
+   "thema": "Ein Blick auf beeindruckende Auslegerbrücken weltweit",
+   "begruendung": "Das Thema basiert auf dem Wikipedia-Trend zur Liste der größten Auslegerbrücken.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12299 heißt 'Template:Location map Bulgaria', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Ein Blick auf beeindruckende Auslegerbrücken weltweit"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-28T05:27:41Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-83ffb8ce",
+   "bereich": "fakten",
+   "titel": "Fakten über den Werwolf in Mythologie und Kultur",
+   "thema": "Hintergründe und Ursprünge der Werwolf-Legenden",
+   "begruendung": "Das Thema stützt sich auf die hohen Wikipedia-Aufrufzahlen für den Werwulf.",
+   "quelle": {
+    "name": "Werwulf",
+    "typ": "trend",
+    "score": 81.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Hintergründe und Ursprünge der Werwolf-Legenden",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-28T05:27:41Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-f0c66fac",
+   "bereich": "fakten",
+   "titel": "Hintergründe zum Roman Doktor Schiwago",
+   "thema": "Wissenswertes rund um den bekannten Roman",
+   "begruendung": "Das Thema basiert auf dem Wikipedia-Eintrag zu Doktor Schiwago (Roman).",
+   "quelle": {
+    "name": "Doktor Schiwago (Roman)",
+    "typ": "trend",
+    "score": 76.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswertes rund um den bekannten Roman",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-28T05:27:41Z"
+  },
+  {
+   "id": "idee-23d1f14e",
+   "bereich": "story",
+   "titel": "Wenn man nach den Feiertagen die Musik wechselt",
+   "thema": "Der Übergang von Weihnachtsmusik zu normaler Alltagsmusik",
+   "begruendung": "Die Story greift die Ströme-Meldung rund um Michael Bublé und Olivia Rodrigo auf.",
+   "quelle": {
+    "name": "michael buble",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Der Übergang von Weihnachtsmusik zu normaler Alltagsmusik",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-28T05:27:41Z"
+  },
+  {
+   "id": "idee-10a3a5a9",
+   "bereich": "erklaer",
+   "titel": "Wie Schiffe wie die USS Hershel Woody Williams arbeiten",
+   "thema": "Funktionsweise und Aufgaben spezieller Marineschiffe",
+   "begruendung": "Das Erklärvideo stützt sich auf das Interesse an der USS Hershel \"Woody\" Williams auf Wikipedia.",
+   "quelle": {
+    "name": "USS Hershel \"Woody\" Williams",
+    "typ": "trend",
+    "score": 73.4,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Funktionsweise und Aufgaben spezieller Marineschiffe"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-28T05:27:41Z"
+  },
+  {
+   "id": "idee-bff49b7e",
+   "bereich": "erklaer",
+   "titel": "Wie Mindestlöhne regional angepasst werden",
+   "thema": "Die Mechanismen hinter jährlichen Anpassungen von Mindestlöhnen",
+   "begruendung": "Das Erklärvideo basiert auf dem Trend zu den 2027 state minimum wage increases.",
+   "quelle": {
+    "name": "2027 state minimum wage increases",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Mechanismen hinter jährlichen Anpassungen von Mindestlöhnen"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-28T05:27:41Z"
+  },
+  {
+   "id": "idee-37fb065a",
+   "bereich": "reportage",
+   "titel": "Lage nach den Ereignissen in Kamerun",
+   "thema": "Informationen zur Situation nach dem Konzertunglück in Kamerun",
+   "begruendung": "Die Reportage stützt sich auf bestätigte Nachrichten über das Konzertunglück mit Todesopfern.",
+   "quelle": {
+    "name": "Kamerun: Mehr als 20 Tote bei Konzert in Kamerun",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Informationen zur Situation nach dem Konzertunglück in Kamerun",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-28T05:27:41Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-90679ab6",
+   "bereich": "reportage",
+   "titel": "Entwicklungen in Serbien nach Präsidentschaftswahl",
+   "thema": "Aktuelle Nachrichten zur politischen Lage in Serbien",
+   "begruendung": "Die Reportage basiert auf bestätigten Meldungen über die Erklärung der dortigen Bewegung.",
+   "quelle": {
+    "name": "Serbia's student-led movement declares victory in presidential election",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Aktuelle Nachrichten zur politischen Lage in Serbien",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-28T05:27:41Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-f86c4abc",
+   "bereich": "reportage",
+   "titel": "Ebola-Situation im Kongo hält an",
+   "thema": "Aktueller Stand zu den bestätigten Ebola-Fällen",
+   "begruendung": "Die Reportage stützt sich auf offizielle Angaben zu den Fallzahlen im Kongo.",
+   "quelle": {
+    "name": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "NPR",
+     "Wikipedia · Al Jazeera"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Aktueller Stand zu den bestätigten Ebola-Fällen",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-28T05:27:41Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-66a31f0c",
    "bereich": "fakten",
@@ -747,33 +981,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-fbb95241",
-   "bereich": "reportage",
-   "titel": "Verkaufsverbot für Meta-Brillen in den Niederlanden",
-   "thema": "Die Entscheidung zum Verkaufsverbot von Meta Smart Glasses",
-   "begruendung": "Die News-Meldung 'Sale of Meta smart glasses banned in Netherlands' ist von 3 Quellen bestätigt.",
-   "quelle": {
-    "name": "Sale of Meta smart glasses banned in Netherlands",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "Wikipedia · CNN"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die Entscheidung zum Verkaufsverbot von Meta Smart Glasses",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-25T12:20:03Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-63b441e6",
    "bereich": "ranking",
    "titel": "Die größten Auslegerbrücken der Welt",
@@ -874,58 +1081,6 @@
      ]
     }
    ]
-  },
-  {
-   "id": "idee-e6e40a4a",
-   "bereich": "reportage",
-   "titel": "Handelspause verlängert: USA und China",
-   "thema": "Die Verlängerung der Zollpause zwischen den USA und China im Außenhandel.",
-   "begruendung": "Stützt sich auf die bestätigte Nachricht 'Außenhandel: USA und China verlängern Pause im Zollstreit'.",
-   "quelle": {
-    "name": "Außenhandel: USA und China verlängern Pause im Zollstreit",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die Verlängerung der Zollpause zwischen den USA und China im Außenhandel.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-24T12:34:13Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-c1c6af2c",
-   "bereich": "reportage",
-   "titel": "Ebola-frei: Kenia meldet Erfolg",
-   "thema": "Kenia erklärt sich nach 42 Tagen ohne neue Fälle für frei von Ebola.",
-   "begruendung": "Stützt sich auf die bestätigte Nachricht 'Kenya declares itself free of Ebola after 42 days with no new cases'.",
-   "quelle": {
-    "name": "Kenya declares itself free of Ebola after 42 days with no new cases",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Wikipedia · DW"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Kenia erklärt sich nach 42 Tagen ohne neue Fälle für frei von Ebola.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-24T12:34:13Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-93c9469f",
