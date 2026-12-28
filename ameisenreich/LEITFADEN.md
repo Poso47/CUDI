@@ -982,3 +982,8 @@ Maß sind der neue Mondgarten ✔ und der neue Nadelhügel ✔ (`vorlagen/nest3d
 
 **Größe und Stufe im Spiel ✔ (Go vom 28.12.), gebaut für Fassung 57:** Für jede Stufe braucht ein Revier eine Mindestzahl an Blöcken: klein und mittel 1/5/11/18/26, groß 2/7/14/22/32, riesig 4/10/18/28/40. Chitin und Kartenstufe gelten weiter. Der Stern zeigt, wie viele Blöcke fehlen. Zuschütten: Kostet ein Block eine Stufe, fragt das Spiel nach („Behalten“ oder „Zuschütten“) und zeigt die Stufe, die verloren geht. Das eingesetzte Chitin ist dann weg, eine laufende Aufwertung wird erstattet. Auch beim Auflösen eines aufgewerteten Reviers wird gefragt. Stufen aus alten Spielständen bleiben, bis jemand dort zuschüttet.
 - Balance geprüft (Bot, Level 4 bis 50, 136 Läufe je Fassung): 94 Siege vorher, 82 mit der Größenregel. Etwas schwerer, kein Level unschaffbar. Fassung 57 ist im Testspiel. Im Testmenü: Im Level → Bauen → „Revier zuschütten“.
+
+**Königinnenreviere sind außergewöhnlich ✔ Auftrag (Nutzer 28.12.: „die Könniginnen Reviere müssen ausergewöhnlich aussehen und der Königin gerecht werden, es ist eine Königin revier, das darf nicht normal wie bei den restlichen insekten aussehen“):**
+- Jede der 15 Königinnen bekommt einen eigenen Thronsaal mit eigener Bauform, nicht denselben Raum in anderer Farbe. ✗ Abgelehnt ist damit: 15-mal Wurzelsaal mit anderem Bett.
+- Der Saal muss auf den ersten Blick als Königinnenrevier zu erkennen sein: größer und mächtiger als jedes Insektenrevier, die Königin erhöht auf einem Thron, der zu ihr gehört, das Volk klein davor.
+- Je seltener die Königin, desto mächtiger der Saal. Weiter gelten: blockig, 3D im Spielstil, Bauregel 3D-Revier, nicht nach KI, ihr Aussehen bleibt unverändert.
