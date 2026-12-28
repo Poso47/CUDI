@@ -1,8 +1,9 @@
 {
- "erzeugt": "2026-12-27T18:28:38Z",
+ "erzeugt": "2026-12-28T00:46:26Z",
  "anzahl": 8,
  "nur_ausland": 0,
  "hinweise": [
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
@@ -82,43 +83,6 @@
    ]
   },
   {
-   "titel": "La Alemania del Este honra a Jutta Müller, la leyenda que la convirtió en la mayor potencia del patinaje artístico",
-   "kurz": "La entrenadora levantó en la ciudad de Chemnitz una de las escuelas más exitosas de la historia del deporte",
-   "link": "https://elpais.com/deportes/2026-12-27/la-alemania-del-este-honra-a-jutta-muller-la-leyenda-que-la-convirtio-en-la-mayor-potencia-del-patinaje-artistico.html",
-   "sprache": "es",
-   "zeit": "2026-12-27T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): La Alemania del Este honra a Jutta Müller, la leyenda que la convirtió en la mayor potencia del patinaje artístico"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "La Alemania del Este honra a Jutta Müller, la leyenda que la convirtió en la mayor potencia del patinaje artístico",
-     "link": "https://elpais.com/deportes/2026-12-27/la-alemania-del-este-honra-a-jutta-muller-la-leyenda-que-la-convirtio-en-la-mayor-potencia-del-patinaje-artistico.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Seis pensadores que marcaron el año 2026",
    "kurz": "Tres economistas —el Nobel turco Daron Acemoglu; la italoestadounidense Mariana Mazzucato y la alemana Isabella Weber —, una gran ensayista — la canadiense…",
    "link": "https://elpais.com/ideas/2026-12-27/seis-pensadores-que-marcaron-el-ano-2026.html",
@@ -192,6 +156,43 @@
      "titel": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
      "link": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
      "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Anthropologist Xiang Biao on what young Chinese are really trying to escape",
+   "kurz": "Xiang Biao is a social anthropologist who serves as a director of the Max Planck Institute for Social Anthropology in Halle, Germany. Analysing social changes…",
+   "link": "https://www.scmp.com/news/china/politics/article/3379437/anthropologist-xiang-biao-what-young-chinese-are-really-trying-escape",
+   "sprache": "en",
+   "zeit": "2026-12-27T22:00:16Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Hongkong/China"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
+   "zusammenfassung": [
+    "SCMP (Hongkong/China): Anthropologist Xiang Biao on what young Chinese are really trying to escape"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "SCMP",
+     "land": "Hongkong/China",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "Anthropologist Xiang Biao on what young Chinese are really trying to escape",
+     "link": "https://www.scmp.com/news/china/politics/article/3379437/anthropologist-xiang-biao-what-young-chinese-are-really-trying-escape",
+     "eigentuemer": "gehört Alibaba Group",
      "zaehlt_nicht": ""
     }
    ]
@@ -308,28 +309,8 @@
    ]
   }
  ],
- "verbindungen": [
-  {
-   "name": "Jutta Müller",
-   "wikidata": "https://www.wikidata.org/wiki/Q273224",
-   "beschreibung": "German figure skating coach (1928–2023)",
-   "verbindungen": [
-    {
-     "eigenschaft": "Partei",
-     "wert": "Sozialistische Einheitspartei Deutschlands",
-     "link": "https://www.wikidata.org/wiki/Q49750",
-     "beendet": null
-    }
-   ],
-   "themen": [
-    "La Alemania del Este honra a Jutta Müller, la leyenda que la convirtió en la mayor potencia del patinaje artístico"
-   ]
-  }
- ],
+ "verbindungen": [],
  "wikidata_cache": {
-  "Windkraftbetrüger Hendrik": {
-   "keine_treffer": true
-  },
   "Hendrik Holt": {
    "name": "Hendrik Holt",
    "wikidata": "https://www.wikidata.org/wiki/Q123012415",
@@ -1581,6 +1562,9 @@
    "keine_treffer": true
   },
   "Berliner Bode": {
+   "keine_treffer": true
+  },
+  "Anthropologist Xiang": {
    "keine_treffer": true
   }
  }
