@@ -1,12 +1,335 @@
 {
- "erzeugt": "2026-12-28T06:48:29Z",
- "anzahl": 9,
- "nur_ausland": 0,
- "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
- ],
+ "erzeugt": "2026-12-28T12:34:26Z",
+ "anzahl": 14,
+ "nur_ausland": 2,
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Yearender : When German craftsmanship meets Chinese innovation -- a new chapter in win - win cooperation",
+   "kurz": "",
+   "link": "http://www.orlandoecho.com/news/279529089/yearender-when-german-craftsmanship-meets-chinese-innovation-a-new-chapter-in-win-win-cooperation",
+   "sprache": "en",
+   "zeit": "2026-12-28T12:00:00Z",
+   "ausland_quellen": 3,
+   "laender": [
+    "Japan",
+    "Thailand",
+    "United States"
+   ],
+   "laender_einig": [
+    "Japan",
+    "Thailand",
+    "United States"
+   ],
+   "bestaetigt_laender": true,
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
+   "zusammenfassung": [
+    "orlandoecho.com (United States): Yearender : When German craftsmanship meets Chinese innovation -- a new chapter in win - win cooperation"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "orlandoecho.com",
+    "thailandnews.net",
+    "japanherald.com"
+   ],
+   "quellen": [
+    {
+     "quelle": "orlandoecho.com",
+     "land": "United States",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Yearender : When German craftsmanship meets Chinese innovation -- a new chapter in win - win cooperation",
+     "link": "http://www.orlandoecho.com/news/279529089/yearender-when-german-craftsmanship-meets-chinese-innovation-a-new-chapter-in-win-win-cooperation",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "thailandnews.net",
+     "land": "Thailand",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Yearender : When German craftsmanship meets Chinese innovation -- a new chapter in win - win cooperation",
+     "link": "http://www.thailandnews.net/news/279529089/yearender-when-german-craftsmanship-meets-chinese-innovation-a-new-chapter-in-win-win-cooperation",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "japanherald.com",
+     "land": "Japan",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Yearender : When German craftsmanship meets Chinese innovation -- a new chapter in win - win cooperation",
+     "link": "http://www.japanherald.com/news/279529089/yearender-when-german-craftsmanship-meets-chinese-innovation-a-new-chapter-in-win-win-cooperation",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Allemagne . Au moins un mort , plusieurs disparus ... Un immeuble résidentiel seffondre à Leverkusen",
+   "kurz": "",
+   "link": "https://www.republicain-lorrain.fr/faits-divers-justice/2026/12/28/au-moins-un-mort-plusieurs-disparus-un-immeuble-residentiel-s-effondre-a-leverkusen",
+   "sprache": "fr",
+   "zeit": "2026-12-28T12:00:00Z",
+   "ausland_quellen": 3,
+   "laender": [
+    "France"
+   ],
+   "laender_einig": [
+    "France"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "republicain-lorrain.fr (France): Allemagne . Au moins un mort , plusieurs disparus ... Un immeuble résidentiel seffondre à Leverkusen"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": true,
+   "unabhaengig_n": 1,
+   "abhaengig": [
+    {
+     "a": "republicain-lorrain.fr",
+     "b": "estrepublicain.fr",
+     "grund": "gleicher Eigentümer Caisse Fédérale de Crédit Mutuel"
+    },
+    {
+     "a": "republicain-lorrain.fr",
+     "b": "ledauphine.com",
+     "grund": "gleicher Eigentümer Caisse Fédérale de Crédit Mutuel"
+    },
+    {
+     "a": "estrepublicain.fr",
+     "b": "ledauphine.com",
+     "grund": "gleicher Eigentümer Caisse Fédérale de Crédit Mutuel"
+    }
+   ],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "republicain-lorrain.fr",
+     "land": "France",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Allemagne . Au moins un mort , plusieurs disparus ... Un immeuble résidentiel seffondre à Leverkusen",
+     "link": "https://www.republicain-lorrain.fr/faits-divers-justice/2026/12/28/au-moins-un-mort-plusieurs-disparus-un-immeuble-residentiel-s-effondre-a-leverkusen",
+     "eigentuemer": "gehört EBRA Mediengruppe und Crédit Mutuel",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "estrepublicain.fr",
+     "land": "France",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Allemagne . Au moins un mort , plusieurs disparus ... Un immeuble résidentiel seffondre à Leverkusen",
+     "link": "https://www.estrepublicain.fr/faits-divers-justice/2026/12/28/au-moins-un-mort-plusieurs-disparus-un-immeuble-residentiel-s-effondre-a-leverkusen",
+     "eigentuemer": "gehört EBRA Mediengruppe und Crédit Mutuel",
+     "zaehlt_nicht": "gleicher Eigentümer Caisse Fédérale de Crédit Mutuel"
+    },
+    {
+     "quelle": "ledauphine.com",
+     "land": "France",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Allemagne . Au moins un mort , plusieurs disparus ... Un immeuble résidentiel seffondre à Leverkusen",
+     "link": "https://www.ledauphine.com/faits-divers-justice/2026/12/28/au-moins-un-mort-plusieurs-disparus-un-immeuble-residentiel-s-effondre-a-leverkusen",
+     "eigentuemer": "gehört EBRA Mediengruppe und Crédit Mutuel",
+     "zaehlt_nicht": "gleicher Eigentümer Caisse Fédérale de Crédit Mutuel"
+    }
+   ]
+  },
+  {
+   "titel": "One Dead , Four Injured after Apartment Building Collapses in Western Germany",
+   "kurz": "",
+   "link": "https://english.aawsat.com/world/5357705-one-dead-four-injured-after-apartment-building-collapses-western-germany",
+   "sprache": "en",
+   "zeit": "2026-12-28T12:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Syria"
+   ],
+   "laender_einig": [
+    "Syria"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "english.aawsat.com (Syria): One Dead , Four Injured after Apartment Building Collapses in Western Germany"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "english.aawsat.com",
+     "land": "Syria",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "One Dead , Four Injured after Apartment Building Collapses in Western Germany",
+     "link": "https://english.aawsat.com/world/5357705-one-dead-four-injured-after-apartment-building-collapses-western-germany",
+     "eigentuemer": "gehört Turki bin Salman Al Saud und Saudi Research and Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Who called me from this number in Germany ? What area codes",
+   "kurz": "",
+   "link": "https://www.openpr.com/news/4724115/who-called-me-from-this-number-in-germany-what-area-codes",
+   "sprache": "en",
+   "zeit": "2026-12-28T12:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "United States"
+   ],
+   "laender_einig": [
+    "United States"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "openpr.com (United States): Who called me from this number in Germany ? What area codes"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "openpr.com",
+     "land": "United States",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Who called me from this number in Germany ? What area codes",
+     "link": "https://www.openpr.com/news/4724115/who-called-me-from-this-number-in-germany-what-area-codes",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Alman sanayi devi Ankarayı seçti ! Yüzlerce kişiye iş kapısı",
+   "kurz": "",
+   "link": "https://www.ogunhaber.com/ekonomi/alman-sanayi-devi-ankarayi-secti-yuzlerce-kisiye-is-kapisi-3004925h.html",
+   "sprache": "tr",
+   "zeit": "2026-12-28T11:45:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Turkey"
+   ],
+   "laender_einig": [
+    "Turkey"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "ogunhaber.com (Turkey): Alman sanayi devi Ankarayı seçti ! Yüzlerce kişiye iş kapısı"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "ogunhaber.com",
+     "land": "Turkey",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Alman sanayi devi Ankarayı seçti ! Yüzlerce kişiye iş kapısı",
+     "link": "https://www.ogunhaber.com/ekonomi/alman-sanayi-devi-ankarayi-secti-yuzlerce-kisiye-is-kapisi-3004925h.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
+   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+   "sprache": "de",
+   "zeit": "2026-12-28T07:47:15Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Al menos un muerto y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania",
+   "kurz": "Los servicios de emergencia aceleran la búsqueda de supervivientes en Leverkusen, la sede de la farmacéutica Bayer",
+   "link": "https://elpais.com/internacional/2026-12-28/varios-desaparecidos-tras-el-colapso-de-un-edificio-residencial-en-leverkusen.html",
+   "sprache": "es",
+   "zeit": "2026-12-28T07:42:39Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Al menos un muerto y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Al menos un muerto y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania",
+     "link": "https://elpais.com/internacional/2026-12-28/varios-desaparecidos-tras-el-colapso-de-un-edificio-residencial-en-leverkusen.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Baviera, el bastión conservador del sur de Alemania que se opone a ilegalizar AfD",
    "kurz": "La CSU, socio minoritario en el Gobierno de Merz, votó en contra de la iniciativa del Bundesrat por miedo a que la extrema derecha se victimice y siga…",
@@ -45,11 +368,11 @@
    ]
   },
   {
-   "titel": "Rückführung von Syrerin und vierjähriger Tochter sorgt in Deutschland für Kritik",
-   "kurz": "Deutschland hat eine Syrerin und ihre vierjährige Tochter nach Damaskus zurückgeschickt. Zuvor hatten die beiden sechs Wochen im Transitbereich des Flughafens…",
-   "link": "https://www.derstandard.at/story/3000000355985/rueckfuehrung-von-syrerin-und-vierjaehriger-tochter-sorgt-in-deutschland-fuer-kritik?ref=rss",
+   "titel": "Das Vertrauen in die Handlungsfähigkeit der Regierung ist zu Unrecht erschüttert",
+   "kurz": "Trotz vieler Maßnahmen gelingt es der Bundesregierung kaum, ihren Reformwillen unter die Leute zu bringen. 2027 muss sie beweisen, dass sie auch einen großen…",
+   "link": "https://www.derstandard.at/story/3000000354837/das-vertrauen-in-die-handlungsfaehigkeit-der-regierung-ist-zu-unrecht-erschuettert?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-27T12:06:46Z",
+   "zeit": "2026-12-28T04:00:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
@@ -60,7 +383,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Rückführung von Syrerin und vierjähriger Tochter sorgt in Deutschland für Kritik"
+    "Der Standard (Österreich): Das Vertrauen in die Handlungsfähigkeit der Regierung ist zu Unrecht erschüttert"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -74,8 +397,8 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Rückführung von Syrerin und vierjähriger Tochter sorgt in Deutschland für Kritik",
-     "link": "https://www.derstandard.at/story/3000000355985/rueckfuehrung-von-syrerin-und-vierjaehriger-tochter-sorgt-in-deutschland-fuer-kritik?ref=rss",
+     "titel": "Das Vertrauen in die Handlungsfähigkeit der Regierung ist zu Unrecht erschüttert",
+     "link": "https://www.derstandard.at/story/3000000354837/das-vertrauen-in-die-handlungsfaehigkeit-der-regierung-ist-zu-unrecht-erschuettert?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
@@ -234,43 +557,6 @@
    ]
   },
   {
-   "titel": "Angela Merkels Porträt nur noch kurze Zeit im Berliner Bode-Museum",
-   "kurz": "Die Besuchszahlen im Museum haben sich seit der Enthüllung im heurigen Juni verdoppelt. Ein Diskurs über \"Herrscherporträts\" erfasste zuletzt auch Österreich",
-   "link": "https://www.derstandard.at/story/3000000355970/angela-merkels-portraet-nur-noch-kurze-zeit-im-berliner-bode-museum?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-27T09:35:11Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Österreich"
-   ],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Angela Merkels Porträt nur noch kurze Zeit im Berliner Bode-Museum"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Angela Merkels Porträt nur noch kurze Zeit im Berliner Bode-Museum",
-     "link": "https://www.derstandard.at/story/3000000355970/angela-merkels-portraet-nur-noch-kurze-zeit-im-berliner-bode-museum?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "España ya no vende casas solo a jubilados británicos o alemanes",
    "kurz": "Los extranjeros compran más vivienda que nunca, pero el perfil del comprador está cambiando: marroquíes, holandeses, rumanos, italianos y polacos ganan peso",
    "link": "https://elpais.com/economia/vivienda/2026-12-27/espana-ya-no-vende-casas-solo-a-jubilados-britanicos-o-alemanes.html",
@@ -306,59 +592,10 @@
      "zaehlt_nicht": ""
     }
    ]
-  },
-  {
-   "titel": "Stocker: Österreich könnte sich zu einer \"besseren Zweiten Republik\" entwickeln",
-   "kurz": "Stocker will \"zeigen, dass es eine Alternative zur Kickl-FPÖ gibt\". Der Bundeskanzler glaubt an eine Einigung bei der Messenger-Überwachung. Das…",
-   "link": "https://www.derstandard.at/story/3000000355908/stocker-zweite-republik-verbessern-statt-zerst246ren?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-26T07:39:27Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Österreich"
-   ],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Stocker: Österreich könnte sich zu einer \"besseren Zweiten Republik\" entwickeln"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Stocker: Österreich könnte sich zu einer \"besseren Zweiten Republik\" entwickeln",
-     "link": "https://www.derstandard.at/story/3000000355908/stocker-zweite-republik-verbessern-statt-zerst246ren?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
   }
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Hendrik Holt": {
-   "name": "Hendrik Holt",
-   "wikidata": "https://www.wikidata.org/wiki/Q123012415",
-   "beschreibung": "German criminal",
-   "verbindungen": []
-  },
-  "Millionen Cybercabs": {
-   "keine_treffer": true
-  },
-  "Young Germans": {
-   "keine_treffer": true
-  },
   "Psychische Gesundheit": {
    "keine_treffer": true
   },
@@ -1601,6 +1838,15 @@
    "keine_treffer": true
   },
   "Anthropologist Xiang": {
+   "keine_treffer": true
+  },
+  "One Dead": {
+   "keine_treffer": true
+  },
+  "Apartment Building": {
+   "keine_treffer": true
+  },
+  "Building Collapses": {
    "keine_treffer": true
   }
  }
