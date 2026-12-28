@@ -71,7 +71,7 @@ Zahlen aus dem Code gezogen, nicht geschätzt. Ein Punkt gilt erst als fertig, w
 ## Biome im Nest (Auftrag 27.12.)
 Bauweise (`tools/entwurf-3d/raum.js`): geformte Höhle mit Boden, Rand aus dem Material des Bioms, Auslaufen in die Erde, Bewegung je Stufe. Skizze ✔ `vorlagen/nest3d2/reviere.mp4`.
 - [x] Bauweise bestätigt (27.12.) · [ ] in die Probe eingebaut und auf dem Handy gemessen
-- [ ] Seide als eigener Baustein mit Physik (`tools/entwurf-3d/seide.js`), danach in die Weberameise, später Spinnen, Mutierte, Kreuzungen
+- [ ] Seide als eigener Baustein mit Physik (`tools/entwurf-3d/seide.js`): gebaut und in der Weberameise, wartet auf Ja ○; später Spinnen, Mutierte, Kreuzungen
 - [ ] Königin, Lager, Brutstätte und Gang in derselben Bauweise · [ ] Hügel und Eingang, 15 Betten, Feindnester
 - [ ] 16 Mutationen: ein Merkmal wächst durch den Raum
 
