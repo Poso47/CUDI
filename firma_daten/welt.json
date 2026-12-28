@@ -1,13 +1,49 @@
 {
- "erzeugt": "2026-12-28T00:46:26Z",
- "anzahl": 8,
+ "erzeugt": "2026-12-28T06:48:29Z",
+ "anzahl": 9,
  "nur_ausland": 0,
  "hinweise": [
-  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Baviera, el bastión conservador del sur de Alemania que se opone a ilegalizar AfD",
+   "kurz": "La CSU, socio minoritario en el Gobierno de Merz, votó en contra de la iniciativa del Bundesrat por miedo a que la extrema derecha se victimice y siga…",
+   "link": "https://elpais.com/internacional/2026-12-28/baviera-el-bastion-conservador-del-sur-de-alemania-que-se-opone-a-ilegalizar-afd.html",
+   "sprache": "es",
+   "zeit": "2026-12-28T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Baviera, el bastión conservador del sur de Alemania que se opone a ilegalizar AfD"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Baviera, el bastión conservador del sur de Alemania que se opone a ilegalizar AfD",
+     "link": "https://elpais.com/internacional/2026-12-28/baviera-el-bastion-conservador-del-sur-de-alemania-que-se-opone-a-ilegalizar-afd.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Rückführung von Syrerin und vierjähriger Tochter sorgt in Deutschland für Kritik",
    "kurz": "Deutschland hat eine Syrerin und ihre vierjährige Tochter nach Damaskus zurückgeschickt. Zuvor hatten die beiden sechs Wochen im Transitbereich des Flughafens…",
