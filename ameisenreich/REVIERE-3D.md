@@ -8,6 +8,8 @@ Auftrag des Nutzers: fabelhaft, perfekt zum Insekt, je seltener desto mächtiger
 
 **Gebaut am 28.12., Stufe 5, alle elf Ameisen mit Tier und Revier ○** (Filme in `vorlagen/nest3d2/`): Rossameise `saeulenhalle`, Weberameise `blattpalast`, Treiberameise `erdtor`, Feuerameise `floss`, Goldene Dornameise `dornenkrone`, Schildkrötenameise `tresor`, Schnappkieferameise `holzfalle`, Wanderameise `kathedrale`, Bulldoggenameise `steinkopf`, Patronenameise `urwaldherz`. Offen dabei: Stufen 1 bis 4 der Räume, Killcams mit den neuen Modellen.
 
+**Zweite Fassung der zehn Ameisenreviere (28.12., ○):** nach dem 2D-Stufenbild umgebaut, Dichte wie Mondgarten. Dornameise: goldene Dornenkrone in Sandstein. Schildkrötenameise: Panzerplatten und Nebentore. Schnappkieferameise: Splitterreihen von Decke und Boden schlagen zusammen. Wanderameise: Herbstlaubwand. Bulldoggenameise: warmer Kies. Patronenameise: Holzherz im Wurzelgeflecht, eine Blüte geht darauf auf (keine Augen in der Wand mehr). Feuerameise: Hügel füllt den Raum, das Hochwasser kommt erst beim Ereignis. Treiberameise: Torberg aus roten Schichten, Ameisenvorhang.
+
 **Schon benutzte Ereignisse (nicht wiederholen):** Mond öffnet sich, Säuresalve, Zapfen kracht herunter, letztes Blatt wird zugenäht, Bogen bäumt sich auf, Floß im Seegang, Dornen reihum, Rolltür schließt, Kiefer schnappt zu, Rippen werden zur Brücke, Kopf hebt sich und beißt, Herzschlag treibt Wurzeln und der Baum schaut zurück.
 
 **NEU** = von Grund auf neue Idee · **UMBAU** = Thema bleibt, Bauform wird neu · **BLEIBT** = bestätigte Vorlage trägt, bekommt 3D-Form und Ereignis
