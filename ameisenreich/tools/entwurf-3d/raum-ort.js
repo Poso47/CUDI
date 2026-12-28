@@ -6,7 +6,7 @@ window.HIN3 = (() => { const b = z => -112-z*.35, L = {}, set = (a,k,f,o) => { L
   set('fluegel',/^(f\d|ko|au|li|~rhh)/,null,{von:[-22,0,-85],zu:[-10,-40,-82],rx:-.62,g:.68});
   set('fossil',/^(am|pl)/,null,{von:[60,30,-180],zu:[52,b(-104)+62,-104],ry:-.5,rx:-.15,g:1.5});
   set('nase',/^(ne|na|bl)/,null,{von:[-53,40,-91],zu:[-44,-8,-92],ry:.3,g:.86});
-  set('orchidee',/^(b\d|li|fp)/,null,{von:[0,50,-80],zu:[6,b(-98)+16,-104],rx:-1.02,g:1.12});
+  set('orchidee',/^(b\d|li|fp)/,null,{von:[0,50,-80],zu:[-20,b(-112)+12,-116],rx:-.92,g:.74});
   set('papier',/^(hi|et|pf|ha|hb)/,null,{von:[-30,100,-90],zu:[-22,66,-88],g:.72});
   set('regenbogen',/^~gr/,null,{von:[0,40,-140],zu:[0,-52,-104],rx:.34,g:.86});
   set('bernstein',/^(gr|be|fl|le|bl)/,null,{von:[34,-60,-95],zu:[30,b(-100)+4,-100],ry:-.22,g:.78});
@@ -18,6 +18,19 @@ window.HIN3 = (() => { const b = z => -112-z*.35, L = {}, set = (a,k,f,o) => { L
   set('rosen',/^(r|\+)/,(x,y,z,r) => r > 48,{von:[0,120,-90],zu:[0,82,-90],g:.9});
   set('treib',/^~trkr/,(x,y,z,r) => r > 150,{von:[-40,-100,-60],zu:[-34,-96,-70],g:.8});
   set('gipfel',null,(x,y,z,r) => r > 150,{von:[34,-100,-110],zu:[34,-92,-112],g:.82}); L.gipfel.shift();
+  set('lehmwiegen',/^(~la|pu|ei)/,(x,y,z,r) => r > 33 && r < 40 || y > 20 && r > 14 && z < -70,{von:[-20,44,-130],zu:[-6,b(-118)+36,-112],rx:-.86,g:.92});
+  set('feuer',/^(hu|ho|fl)/,null,{von:[-29,-104,-61],zu:[-34,b(-104)+4,-104],g:.68});
+  set('stein',/^(ko|ki|au|li|fu|sc)/,null,{von:[-45,-104,-84],zu:[-40,b(-112)+4,-112],g:.7});
+  set('faecher',/^(p|na)/,null,{von:[-6,-88,-60],zu:[0,b(-112)+6,-112],rx:-.16,g:.74});
+  set('turm',/^t\d/,null,{von:[0,-110,-76],zu:[0,b(-108)+2,-108],g:.64});
+  set('ginkgo',/^(r|fb)/,null,{von:[0,-80,-90],zu:[0,b(-122)+16,-122],g:.86});
+  set('spiegel',/^st/,null,{von:[22,-108,-82],zu:[16,b(-116)+4,-116],g:.66}); L.spiegel.push({k:/^s[cp]/,von:[22,-108,-82],zu:[16,b(-126)+4,-126],g:.5});
+  set('quelle',/./,null,{von:[8,-100,-72],zu:[8,b(-112)+9,-116],g:1});
+  set('kathedrale',/^(za|or)/,(x,y,z,r) => r > 70,{von:[4,-108,-66],zu:[4,b(-106)+2,-108],g:.74});
+  set('herz',/^(he|pt|pb)/,(x,y,z,r) => r > 70,{von:[44,-108,-66],zu:[34,b(-112)+2,-124],g:.7});
+  set('weber',/^~(webl|wkette)/,(x,y,z,r) => z > -76 && x < 80 && r < 130,{von:[-45,-104,-45],zu:[-50,b(-100)+3,-98],g:.74});
+  set('welle',/^~w[efk]/,null,{von:[38,-108,-84],zu:[30,b(-112)+2,-114],g:.74});
+  set('pilz',/^p\d/,(x,y,z,r) => r > 60,{von:[-20,-108,-80],zu:[-20,b(-108)+2,-108],g:.76});
   set('zz',null,null,{von:[0,0,0],zu:[0,0,0]}); delete L.zz;
   L.geweihbaum = [[8,44,-131,14,-98,16,1.15,-1.2,68],[-75,-10,-184,-86,-150,10,1.2,-1.1,40],[88,-20,-183,104,-152,14,1.1,-1.15,44]].map(([x,y,z,X,Zz,dy,g,rx,r]) => ({f:(a,b2,c,R) => Math.hypot(a-x,b2-y) < 26 && R > 30,von:[x,y,z],zu:[X,b(Zz)+dy,Zz],rx,g}));
   return L; })();

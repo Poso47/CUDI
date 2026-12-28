@@ -124,7 +124,7 @@
         for (const [x,n,l] of [[-150,8,58],[30,6,40],[120,9,70],[-226,7,46]]) fransen(S,x,120,-70,n,l,['#7a4a34','#94603e','#6a8a5a'],rr,2);
         for (const [x,z,q] of [[-214,-70,30],[-226,-34,20],[128,-98,22]]){ const g = neu(); stein(g,[0,0,0],q,'#8a4a36',x,.75); S.dazu(g,M.ort(x,YW-q*.35,z)); }
         S.ab(); },
-      leben:h => { const {t} = h, zeit = t-20, k = wei(3.6,4.6,zeit)*(1-wei(7,8.2,zeit)), B = boot(h,k), BH = M.ort(X0,-98,Z0), YB = mix(h.boden(0)-34,YW,wei(3.4,4.8,zeit)*(1-wei(7,8.6,zeit)));
+      leben:h => { const {t} = h, zeit = t-20, k = wei(3.6,4.6,zeit)*(1-wei(7,8.2,zeit)), B = boot(h,k), BH = M.ort(X0,-98,Z0), YB = mix(h.boden(0)-34,YW,wei(3.4,4.8,zeit)*(1-wei(7,8.6,zeit))); if (h.speicher) h.speicher.pegel = YB > h.boden(0)-20 ? (x,z) => YB+well(x,z,t,k) : null;
         // Wasser: Fläche mit harten Wellenstreifen, vorn der Schnitt
         if (YB > h.boden(0)-30) { const g = neu(); gitter(g,(u,v) => { const x = mix(-262,268,u), z = mix(-150,-2,v); return [x,YB+well(x,z,t,k),z]; },44,12,(u,v) => { const x = mix(-262,268,u), z = mix(-150,-2,v), q = Math.sin(x*.035+z*.09+t*1.2+2*Math.sin(x*.017)); return q > .82 ? '#bfe3d6' : q > .3 ? '#3f9a94' : '#2f827f'; }); leb(h,'fwa',g,{linie:0,ohneSch:1}); const f = neu(); gitter(f,(u,v) => { const x = mix(-262,268,u); return [x,mix(YB+well(x,-2,t,k),h.boden(x)-4,v),-2]; },44,3,'#2b7476'); leb(h,'fws',f,{linie:0,ohneSch:1,alpha:.72}); const r = neu(); rohr(r,Array.from({length:45},(_,i) => { const x = mix(-262,268,i/44); return [x,YB+well(x,-2,t,k)+.5,-1,1.6]; }),'#d5efe4',88,5,0); leb(h,'fwr',r,{linie:0,ohneSch:1}); }
         // Seerosenblätter und zwei Wasserläufer reiten auf der Welle
