@@ -1,10 +1,194 @@
 {
- "erzeugt": "2026-12-28T05:28:19Z",
+ "erzeugt": "2026-12-29T05:34:19Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 47,
- "neu": 9,
+ "anzahl": 52,
+ "neu": 6,
  "ideen": [
+  {
+   "id": "idee-b9d26463",
+   "bereich": "ranking",
+   "titel": "Riesige Bauwerke im Überblick",
+   "thema": "Die größten Auslegerbrücken weltweit",
+   "begruendung": "Die Liste der größten Auslegerbrücken erreichte Platz 8 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-27 mit 32.247 Aufrufen.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 74.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12328 heißt 'Template: Location map Cyprus', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Die größten Auslegerbrücken weltweit"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-29T05:33:05Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-484f0307",
+   "bereich": "fakten",
+   "titel": "Hintergründe zu Fantasy-Figuren",
+   "thema": "Fakten über Werwölfe aus Popkultur und Mythologie",
+   "begruendung": "Der Begriff Werwulf stand auf Platz 5 der meistgelesenen Wikipedia-Seiten (en) am 2026-12-27 mit 320.848 Aufrufen.",
+   "quelle": {
+    "name": "Werwulf",
+    "typ": "trend",
+    "score": 81.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten über Werwölfe aus Popkultur und Mythologie",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-29T05:33:05Z",
+   "recherche": [
+    {
+     "text": "Acht Episoden liegen inzwischen hinter uns.",
+     "status": "einzeln",
+     "datum": "2026-12-28",
+     "quellen": [
+      {
+       "quelle": "fantasykosmos.de",
+       "url": "https://fantasykosmos.de/das-heilige-juwel-serie-episodenguide/",
+       "datum": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "Auch im Fantasykosmos haben wir ein auffälliges Interesse festgestellt.",
+     "status": "einzeln",
+     "datum": "2026-12-28",
+     "quellen": [
+      {
+       "quelle": "fantasykosmos.de",
+       "url": "https://fantasykosmos.de/das-heilige-juwel-serie-episodenguide/",
+       "datum": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-b3c4a1e0",
+   "bereich": "story",
+   "titel": "Der Tag, an dem alles schiefging",
+   "thema": "Wie man einen vermeintlich perfekten Plan im Alltag völlig falsch einschätzt",
+   "begruendung": "Die Entdeckung von Inhalten zu The Further Mis-Adventures of Cliff Booth erreichte Platz 16 der deutschen und Platz 7 der englischen Wikipedia-Charts am 2026-12-27.",
+   "quelle": {
+    "name": "The Further Mis-Adventures of Cliff Booth",
+    "typ": "trend",
+    "score": 89.7,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Wie man einen vermeintlich perfekten Plan im Alltag völlig falsch einschätzt",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-29T05:33:05Z"
+  },
+  {
+   "id": "idee-df9821fb",
+   "bereich": "erklaer",
+   "titel": "Wie moderne KI-Chips reguliert werden",
+   "thema": "Hintergründe zu Exportbeschränkungen und politischen Vereinbarungen bei Mikrochips",
+   "begruendung": "Es gibt bestätigte Berichte von der BBC World, dass Trump angekündigt hat, kein Gesetz zu unterzeichnen, das strenge Grenzen für AI-Chip-Exporte setzt.",
+   "quelle": {
+    "name": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Hintergründe zu Exportbeschränkungen und politischen Vereinbarungen bei Mikrochips"
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-29T05:33:05Z"
+  },
+  {
+   "id": "idee-4487d0c6",
+   "bereich": "reportage",
+   "titel": "Ereignisse in Serbien nach der Wahl",
+   "thema": "Die politische Lage nach der Erklärung des Wahlsiegs durch die Studentenbewegung in Serbien",
+   "begruendung": "Mehrere Quellen (darunter BBC World und Tagesschau) bestätigen, dass Serbiens studentisch geleitete Bewegung den Sieg in der Präsidentschaftswahl erklärt hat.",
+   "quelle": {
+    "name": "Serbia's student-led movement declares victory in presidential election",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "Wikipedia · AFP via France 24"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die politische Lage nach der Erklärung des Wahlsiegs durch die Studentenbewegung in Serbien",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-29T05:33:05Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-e20e5106",
+   "bereich": "satire",
+   "titel": "Erfolgsmeldungen aus Washington",
+   "thema": "Wenn Regierungen völlig unerwartete Ereignisse kurzerhand zum vollen Erfolg erklären",
+   "begruendung": "Nach offiziellen Berichten der Tagesschau nannte Trump den Angriff auf Kuba einen \"vollen Erfolg\".",
+   "quelle": {
+    "name": "Trump nennt Angriff auf Kuba \"vollen Erfolg\"",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
+   "auftrag": {
+    "art": "satire",
+    "thema": "Wenn Regierungen völlig unerwartete Ereignisse kurzerhand zum vollen Erfolg erklären",
+    "sprache": "de",
+    "meldung": "Trump nennt Angriff auf Kuba \"vollen Erfolg\""
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-29T05:33:05Z"
+  },
   {
    "id": "idee-fa6e362f",
    "bereich": "ranking",
@@ -948,32 +1132,6 @@
    "auftrag": {
     "art": "reportage",
     "thema": "Die Verlängerung des Handelsfriedens zwischen den USA und China",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-25T12:20:03Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-011a49d4",
-   "bereich": "reportage",
-   "titel": "Erste Frau an der UN-Spitze",
-   "thema": "Die Vereidigung von Catherine Pollard als erste weibliche Interimsschefin der UN",
-   "begruendung": "Die News-Meldung 'Catherine Pollard sworn in as UN's first female interim leader' ist von 2 Quellen bestätigt.",
-   "quelle": {
-    "name": "Catherine Pollard sworn in as UN's first female interim leader",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Deutsche Welle (en)",
-     "Wikipedia · Euronews"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die Vereidigung von Catherine Pollard als erste weibliche Interimsschefin der UN",
     "sprache": "de"
    },
    "app_auftrag": true,
