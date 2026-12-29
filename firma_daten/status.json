@@ -65,20 +65,20 @@
    "naechste_planung": "2026-12-29T03:44:05Z"
   },
   "clipscout": {
-   "letzter_lauf": "2026-12-28T18:28:38Z",
-   "dauer_s": 15.1,
+   "letzter_lauf": "2026-12-29T00:51:24Z",
+   "dauer_s": 14.2,
    "ergebnis": "ok",
    "zusammenfassung": "13 Creator entdeckt, 14 geprüft: 1 erlaubt, 0 geduldet, 13 unklar, 0 gesperrt; 60 aktuelle Videos/Clips, 0 Vorschläge, 25 offene Kampagnen",
    "hinweise": [
     "Entdeckung Aufruf-Suche: nicht erreichbar (RuntimeError: YouTube-Suche nicht lesbar)",
     "Entdeckung YouTube-Trends: keine Daten erhalten",
-    "Entdeckung Reddit: nicht erreichbar (TooManyRedirects: Exceeded 30 redirects.)",
+    "Entdeckung Reddit: nicht erreichbar (HTTPError: 500 Server Error: Internal Server Error for url: https://arctic-shift.photon-reddit.com/api/posts/search?…)",
     "Entdeckung Wikipedia-Personen: keine Daten erhalten",
     "Twitch-Top-Liste: ohne Anmeldung gibt es keine öffentliche Quelle – Twitch-Kanäle kommen über Grundliste, Reddit, Wikidata und Kampagnen.",
     "Sprachfokus de: 1 Treffer anderer Sprache nicht beobachtet.",
     "Discord-Lese-Bot nicht eingerichtet (Secret CUDI_DISCORD_BOT_TOKEN fehlt) – siehe docs/discord-bot.md."
    ],
-   "naechste_planung": "2026-12-29T00:28:38Z"
+   "naechste_planung": "2026-12-29T06:51:24Z"
   },
   "messung": {
    "letzter_lauf": "2026-11-09T14:43:23Z",
@@ -145,5 +145,5 @@
    "naechste_planung": "2026-11-19T13:56:48Z"
   }
  },
- "erzeugt": "2026-12-28T21:39:22Z"
+ "erzeugt": "2026-12-29T00:51:24Z"
 }
