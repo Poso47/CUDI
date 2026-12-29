@@ -1,29 +1,30 @@
 {
- "erzeugt": "2026-12-29T06:39:00Z",
- "anzahl": 10,
+ "erzeugt": "2026-12-29T12:33:19Z",
+ "anzahl": 8,
  "nur_ausland": 0,
- "hinweise": [
-  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)"
- ],
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Cajas De Mudanza 2 Cajas Plegables De Mudanza De 1000x300x400 Mm , 107 . 5 Litros , Fabricadas En Alemania , Para Envíos",
-   "kurz": "",
-   "link": "https://www.motorward.com/Plegables-De-Mudanza-De-1000x300x400-Mm-107-5-Litros-326931",
-   "sprache": "es",
-   "zeit": "2026-12-29T06:15:00Z",
+   "titel": "Europe reacts carefully to Cuba strikes as Russia and China seize the moment",
+   "kurz": "Paris, Berlin and London called for respect for international law but stopped short of condemning Monday's attack on Havana, while China and Russia denounced…",
+   "link": "https://www.lemonde.fr/en/international/article/2026/12/29/europe-reacts-carefully-to-cuba-strikes-as-russia-and-china-seize-the-moment_6815305_4.html",
+   "sprache": "en",
+   "zeit": "2026-12-29T10:43:25+01:00",
    "ausland_quellen": 1,
    "laender": [
-    "United States"
+    "Frankreich"
    ],
    "laender_einig": [
-    "United States"
+    "Frankreich"
    ],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [],
+   "beteiligte_laender": [
+    "Hongkong/China",
+    "Russland"
+   ],
    "zusammenfassung": [
-    "motorward.com (United States): Cajas De Mudanza 2 Cajas Plegables De Mudanza De 1000x300x400 Mm , 107 . 5 Litros , Fabricadas En Alemania , Para Envíos"
+    "Le Monde (en) (Frankreich): Europe reacts carefully to Cuba strikes as Russia and China seize the moment"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -33,34 +34,34 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "motorward.com",
-     "land": "United States",
-     "art": "unbekannt",
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "Cajas De Mudanza 2 Cajas Plegables De Mudanza De 1000x300x400 Mm , 107 . 5 Litros , Fabricadas En Alemania , Para Envíos",
-     "link": "https://www.motorward.com/Plegables-De-Mudanza-De-1000x300x400-Mm-107-5-Litros-326931",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Europe reacts carefully to Cuba strikes as Russia and China seize the moment",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/29/europe-reacts-carefully-to-cuba-strikes-as-russia-and-china-seize-the-moment_6815305_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "El gasto de los turistas británicos se dispara en Baleares mientras se estanca el de los alemanes",
-   "kurz": "",
-   "link": "https://www.ultimahora.es/noticias/local/2026/12/29/2778061/gasto-turistas-britanicos-dispara-baleares-mientras-estanca-alemanes.html",
-   "sprache": "es",
-   "zeit": "2026-12-29T06:15:00Z",
+   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
+   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+   "sprache": "de",
+   "zeit": "2026-12-29T08:32:16Z",
    "ausland_quellen": 1,
    "laender": [
-    "Spain"
+    "Schweiz"
    ],
    "laender_einig": [
-    "Spain"
+    "Schweiz"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "ultimahora.es (Spain): El gasto de los turistas británicos se dispara en Baleares mientras se estanca el de los alemanes"
+    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -70,13 +71,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "ultimahora.es",
-     "land": "Spain",
-     "art": "unbekannt",
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "El gasto de los turistas británicos se dispara en Baleares mientras se estanca el de los alemanes",
-     "link": "https://www.ultimahora.es/noticias/local/2026/12/29/2778061/gasto-turistas-britanicos-dispara-baleares-mientras-estanca-alemanes.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -119,45 +120,6 @@
    ]
   },
   {
-   "titel": "At least two dead, several missing in western Germany building collapse",
-   "kurz": "Leverkusen fire department believes 16 people were in the building when it collapsed early on Monday.",
-   "link": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
-   "sprache": "en",
-   "zeit": "2026-12-29T03:20:50Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Katar"
-   ],
-   "laender_einig": [
-    "Katar"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Al Jazeera (Katar): At least two dead, several missing in western Germany building collapse"
-   ],
-   "staatsnah": [
-    "Al Jazeera"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Al Jazeera",
-     "land": "Katar",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "At least two dead, several missing in western Germany building collapse",
-     "link": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
-     "eigentuemer": "staatlich (Katar)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Chinese robots challenge German mechanical engineering in Baden-Württemberg",
    "kurz": "Bosch's former premises in Schwäbisch Gmünd are now home to Estun, a sign of a major shift. In 2026, for the first time, Germany is projected to import more…",
    "link": "https://www.lemonde.fr/en/economy/article/2026/12/29/in-baden-wurttemberg-chinese-robots-challenge-german-mechanical-engineering_6815107_19.html",
@@ -192,45 +154,6 @@
      "titel": "Chinese robots challenge German mechanical engineering in Baden-Württemberg",
      "link": "https://www.lemonde.fr/en/economy/article/2026/12/29/in-baden-wurttemberg-chinese-robots-challenge-german-mechanical-engineering_6815107_19.html",
      "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany says it ‘lacks sufficient evidence to justify’ US strikes against Cuba",
-   "kurz": "Berlin calls for end to further military escalation, urges diplomatic efforts to de-escalate situation",
-   "link": "https://www.aa.com.tr/en/world/germany-says-it-lacks-sufficient-evidence-to-justify-us-strikes-against-cuba/4173581",
-   "sprache": "en",
-   "zeit": "2026-12-28T16:01:52+03:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Türkei"
-   ],
-   "laender_einig": [
-    "Türkei"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Anadolu (Türkei): Germany says it ‘lacks sufficient evidence to justify’ US strikes against Cuba"
-   ],
-   "staatsnah": [
-    "Anadolu"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Germany says it ‘lacks sufficient evidence to justify’ US strikes against Cuba",
-     "link": "https://www.aa.com.tr/en/world/germany-says-it-lacks-sufficient-evidence-to-justify-us-strikes-against-cuba/4173581",
-     "eigentuemer": "staatlich (Türkei)",
      "zaehlt_nicht": ""
     }
    ]
@@ -310,22 +233,22 @@
    ]
   },
   {
-   "titel": "My secret tip for getting into the Christmas spirit? Listen to some German kosmische musik | John Harris",
-   "kurz": "At this time of year, it’s important to keep the world’s sense of all-consuming dread at bay. Let these songs help you with that Different people inevitably…",
-   "link": "https://www.theguardian.com/commentisfree/2026/dec/27/secret-tip-christmas-spirit-german-kosmische-music",
-   "sprache": "en",
-   "zeit": "2026-12-27T12:00:49Z",
+   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Über eine Million Sportlerprofile von Hackerangriff auf Datasport betroffen",
+   "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
+   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+   "sprache": "de",
+   "zeit": "2026-12-29T08:30:37Z",
    "ausland_quellen": 1,
    "laender": [
-    "Großbritannien"
+    "Schweiz"
    ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
+   "laender_einig": [],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [],
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
    "zusammenfassung": [
-    "Guardian Germany (Großbritannien): My secret tip for getting into the Christmas spirit? Listen to some German kosmische musik | John Harris"
+    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Über eine Million Sportlerprofile von Hackerangriff auf Datasport betroffen"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -335,13 +258,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Guardian Germany",
-     "land": "Großbritannien",
+     "quelle": "NZZ",
+     "land": "Schweiz",
      "art": "privat",
-     "beteiligt": false,
-     "titel": "My secret tip for getting into the Christmas spirit? Listen to some German kosmische musik | John Harris",
-     "link": "https://www.theguardian.com/commentisfree/2026/dec/27/secret-tip-christmas-spirit-german-kosmische-music",
-     "eigentuemer": "gehört Guardian Media Group",
+     "beteiligt": true,
+     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Über eine Million Sportlerprofile von Hackerangriff auf Datasport betroffen",
+     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -386,25 +309,6 @@
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Klaus Brinkbäumer": {
-   "name": "Klaus Brinkbäumer",
-   "wikidata": "https://www.wikidata.org/wiki/Q1744930",
-   "beschreibung": "German journalist",
-   "verbindungen": [
-    {
-     "eigenschaft": "Amt",
-     "wert": "Chefredakteur",
-     "link": "https://www.wikidata.org/wiki/Q589298",
-     "beendet": null
-    },
-    {
-     "eigenschaft": "Arbeitgeber",
-     "wert": "Spiegel-Verlag",
-     "link": "https://www.wikidata.org/wiki/Q13142918",
-     "beendet": null
-    }
-   ]
-  },
   "Guy Parmelin": {
    "keine_treffer": true
   },
@@ -1627,6 +1531,9 @@
    "keine_treffer": true
   },
   "Lamine Yamal": {
+   "keine_treffer": true
+  },
+  "Million Sportlerprofile": {
    "keine_treffer": true
   }
  }
