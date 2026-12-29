@@ -1,124 +1,12 @@
 {
- "erzeugt": "2026-12-29T03:50:41Z",
+ "erzeugt": "2026-12-29T06:44:50Z",
  "anzahl": 60,
- "bestaetigt": 15,
+ "bestaetigt": 12,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
-  {
-   "titel": "Why has the US launched an attack on Cuba?",
-   "kurz": "BBC security correspondent Frank Gardner analyses why the US attacked Cuba and what comes next.",
-   "link": "https://www.bbc.co.uk/news/videos/ckr553070prvo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-28T16:59:07-05:00",
-   "status": "bestätigt",
-   "n_quellen": 5,
-   "unabhaengig_n": 5,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Why has the US launched an attack on Cuba?",
-     "link": "https://www.bbc.co.uk/news/videos/ckr553070prvo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Trump says US military launched strike on Cuba",
-     "link": "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Military analyst calls U.S. strikes on Cuba 'reckless'",
-     "link": "https://www.npr.org/2026/12/28/nx-s1-6094042/military-analyst-calls-u-s-strikes-on-cuba-reckless",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · CNN",
-     "titel": "The United States launches an attack on Havana Harbor in Havana , Cuba , triggering widespread international concern and condemnation. One…",
-     "link": "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk",
-     "eigentuemer": "gehört Warner Bros. Discovery",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "One person is killed and five others are injured in a mass shooting at a gurdwara in San Joaquin County , California , United States , with…",
-     "link": "https://www.reuters.com/world/us/six-people-wounded-shooting-sikh-place-worship-california-2026-12-28/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 4,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
-   "kurz": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
-   "link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-27T23:05:52Z",
-   "status": "bestätigt",
-   "n_quellen": 5,
-   "unabhaengig_n": 5,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "abcnews.com"
-   ],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
-     "link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Ukraine strikes Russia with domestic ballistic missiles for first time",
-     "link": "https://www.dw.com/en/ukraine-strikes-russia-with-domestic-ballistic-missiles-for-first-time/a-80301714?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP via France 24",
-     "titel": "Eight people are killed in Russian drone strikes in Kyiv and Barvinkove , Kharkiv Oblast , Ukraine . DTEK reports that the attacks caused…",
-     "link": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire",
-     "eigentuemer": "staatlich (Frankreich)",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · ABC News",
-     "titel": "Five people are killed and more than 20 others are injured from renewed Russian attacks across the Ukrainian cities of Kyiv , Sloviansk …",
-     "link": "https://abcnews.com/International/russian-strikes-kill-2-injure-20-ukraine-after/story?id=139184448",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "At least 21 people are killed and 31 others are injured in a crowd crush during a concert attended by thousands of fans of the rap artist…",
-     "link": "https://www.reuters.com/world/africa/least-21-killed-cameroon-stadium-crush-ahead-concert-2026-12-27/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 4,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
   {
    "titel": "Saudi Arabia intercepts three drones over its airspace fired by the Houthis from the Houthi-controlled territory of Yemen .",
    "kurz": "",
@@ -222,6 +110,123 @@
    ]
   },
   {
+   "titel": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
+   "kurz": "Some experts have questioned whether Cuba's military has the technical capability to threaten the US mainland.",
+   "link": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T02:49:28Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
+     "link": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Trump threatens Cuba with 'crippling' attack if it retaliates",
+     "link": "https://www.dw.com/en/trump-threatens-cuba-with-crippling-attack-if-it-retaliates/live-80303551?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Trump invokes the Monroe Doctrine to justify attacking Cuba. Here's its history",
+     "link": "https://www.npr.org/2026/12/28/nx-s1-6094127/trump-cuba-monroe-doctrine",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Democrats push war powers measure after Trump's strikes on Cuba",
+   "kurz": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
+   "link": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T01:41:10Z",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Democrats push war powers measure after Trump's strikes on Cuba",
+     "link": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Trump says US military launched strike on Cuba",
+     "link": "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "U.S. launched strike on Cuba. And, Megaspeed charged for alleged illegal chip transfers",
+     "link": "https://www.npr.org/2026/12/28/g-s1-161274/up-first-newsletter-trump-cuba-strikes-megaspeed-nvidia-eisenkot-israel",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Putin admits Russian cruise missile entered Finnish airspace",
+   "kurz": "The Russian president claimed a technical error was responsible for the incursion after a phone call with Finnish President Alexander Stubb.",
+   "link": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T01:29:50-05:00",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Putin admits Russian cruise missile entered Finnish airspace",
+     "link": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Putin 'apologizes' to Finland for Russian missile incursion",
+     "link": "https://www.dw.com/en/putin-apologizes-to-finland-for-russian-missile-incursion/a-80309654?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
+     "link": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
    "kurz": "Hasina’s failed homecoming exposes India’s risky bet on the Awami League and strains ties with Dhaka.",
    "link": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
@@ -261,43 +266,51 @@
    ]
   },
   {
-   "titel": "Reaktionen in den USA nach Angriff auf Kuba",
-   "kurz": "Reaktionen in den USA nach Angriff auf Kuba",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1708000.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T00:56:15+01:00",
+   "titel": "Why has the US launched an attack on Cuba?",
+   "kurz": "BBC security correspondent Frank Gardner analyses why the US attacked Cuba and what comes next.",
+   "link": "https://www.bbc.co.uk/news/videos/ckr553070prvo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-28T14:19:07Z",
    "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Anja Kohl, HR, zur Reaktion der Finanzmärkte auf die US-Angriff in Kuba",
-     "link": "https://www.tagesschau.de/video/video-1707728.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "BBC World",
+     "titel": "Why has the US launched an attack on Cuba?",
+     "link": "https://www.bbc.co.uk/news/videos/ckr553070prvo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Deutsche Welle",
-     "titel": "US-Angriffe auf Kuba: Was bislang bekannt ist",
-     "link": "https://www.dw.com/de/us-angriffe-auf-kuba-was-bislang-bekannt-ist/a-80305829?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "Wikipedia · CNN",
+     "titel": "The United States launches an attack on Havana Harbor in Havana , Cuba , triggering widespread international concern and condemnation. One…",
+     "link": "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk",
+     "eigentuemer": "gehört Warner Bros. Discovery",
      "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "At least 21 people are killed and 31 others are injured in a crowd crush during a concert attended by thousands of fans of the rap artist…",
+     "link": "https://www.reuters.com/world/africa/least-21-killed-cameroon-stadium-crush-ahead-concert-2026-12-27/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 2,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Trump nennt Angriff auf Kuba \"vollen Erfolg\"",
-   "kurz": "US-Präsident Trump hat den Angriff auf Ziele in Kuba mit einer direkten Bedrohung durch kubanische Drohnen begründet. Man werde nun Gespräche mit der Regierung…",
-   "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-angriff-104.html",
+   "titel": "Reaktionen auf die US-Angriffe auf Kuba",
+   "kurz": "Reaktionen auf die US-Angriffe auf Kuba",
+   "link": "https://www.tagesschau.de/video/video-1708024.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-28T17:41:17+01:00",
+   "zeit": "2026-12-29T06:27:55+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -323,74 +336,12 @@
    ]
   },
   {
-   "titel": "Trump threatens Cuba with 'crippling' attack if it retaliates",
-   "kurz": "Donald Trump said that further US military action against Cuba was unlikely, but warned Havana not to retaliate. Cuba insists it 'poses no threat whatsoever to…",
-   "link": "https://www.dw.com/en/trump-threatens-cuba-with-crippling-attack-if-it-retaliates/live-80303551?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "Germany news: Several still missing after Leverkusen building collapse",
+   "kurz": "Rescuers are searching for several missing after an an apartment building in Leverkusen collapsed, killing at least two. The armed forces commissioner says…",
+   "link": "https://www.dw.com/en/germany-news-several-still-missing-after-leverkusen-building-collapse/live-80311444?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-28T14:34:09-05:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Trump threatens Cuba with 'crippling' attack if it retaliates",
-     "link": "https://www.dw.com/en/trump-threatens-cuba-with-crippling-attack-if-it-retaliates/live-80303551?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Trump invokes the Monroe Doctrine to justify attacking Cuba. Here's its history",
-     "link": "https://www.npr.org/2026/12/28/nx-s1-6094127/trump-cuba-monroe-doctrine",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sheikh Hasina: Bangladesch verweigert Ex-Premier die Einreise",
-   "kurz": "Bangladeschs Ex-Regierungschefin Hasina ist mit der Rückkehr aus dem Exil gescheitert: An der Grenze wurde ihr nach eigenen Angaben die Einreise verweigert…",
-   "link": "https://www.tagesschau.de/ausland/asien/bangladesch-hasina-rueckkehr-102.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-28T11:06:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Sheikh Hasina: Bangladesch verweigert Ex-Premier die Einreise",
-     "link": "https://www.tagesschau.de/ausland/asien/bangladesch-hasina-rueckkehr-102.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Bangladesch verhindert Einreise von Ex-Regierungschefin Hasina",
-     "link": "https://www.dw.com/de/bangladesch-verhindert-einreise-von-ex-regierungschefin-hasina/a-80305291?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany: 2 dead, several missing after apartment building collapses",
-   "kurz": "Rescue workers are still searching for survivors after the building collapse in the western German city of Leverkusen that has left at least one person dead.",
-   "link": "https://www.dw.com/en/germany-2-dead-several-missing-after-apartment-building-collapses/a-80303577?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-28T08:53:00Z",
+   "zeit": "2026-12-29T06:24:00Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -418,61 +369,30 @@
    ]
   },
   {
-   "titel": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-   "kurz": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
-   "link": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
+   "titel": "US: Powerful storm kills several people on East Coast",
+   "kurz": "More than 1,750 flights were canceled and nearly 700,000 homes and businesses were left without power as a powerful storm engulfed the US East Coast.",
+   "link": "https://www.dw.com/en/us-powerful-storm-kills-several-people-on-east-coast/a-80311250?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-28T08:29:23Z",
+   "zeit": "2026-12-29T03:53:00Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-     "link": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "US: Trump rejects export controls bill on AI chips, but allows passage",
-     "link": "https://www.dw.com/en/us-trump-rejects-export-controls-bill-on-ai-chips-but-allows-passage/a-80302566?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "US: Powerful storm kills several people on East Coast",
+     "link": "https://www.dw.com/en/us-powerful-storm-kills-several-people-on-east-coast/a-80311250?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-   "kurz": "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.",
-   "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-28T07:24:34-05:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-     "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "NPR",
-     "titel": "Singapore charges Megaspeed for alleged transfers of Nvidia AI chips",
-     "link": "https://www.npr.org/2026/12/28/nx-s1-6092782/singapore-charges-megaspeed-for-alleged-transfers-of-nvidia-ai-chips",
+     "titel": "Several dead as powerful storm hits East Coast with rain and snow",
+     "link": "https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast",
      "eigentuemer": "gehört NPR",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -480,62 +400,33 @@
    ]
   },
   {
-   "titel": "Kandidat der Studentenliste Saicic gewinnt Präsidentenwahl in Serbien",
-   "kurz": "Im Oktober hatte die Studentenliste schon die Parlamentswahl gewonnen, nun siegte ihr Kandidat Saicic bei der Präsidentenwahl. Nach Jahren unter Machthaber…",
-   "link": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-saicic-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-28T06:27:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Kandidat der Studentenliste Saicic gewinnt Präsidentenwahl in Serbien",
-     "link": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-saicic-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Serbien: Studenten-Kandidat Saicic gewinnt Präsidentschaftswahl",
-     "link": "https://www.dw.com/de/serbien-studenten-kandidat-saicic-gewinnt-präsidentschaftswahl/a-80302727?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
-   "kurz": "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says.",
-   "link": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
+   "titel": "Eight people are killed in Russian drone strikes in Kyiv and Barvinkove , Kharkiv Oblast , Ukraine . DTEK reports that the attacks caused…",
+   "kurz": "Eight people are killed in Russian drone strikes in Kyiv and Barvinkove , Kharkiv Oblast , Ukraine . DTEK reports that the attacks caused power outages across…",
+   "link": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire",
+   "quelle": "Wikipedia · AFP via France 24",
    "sprache": "en",
-   "zeit": "2026-12-28T01:13:42Z",
+   "zeit": "",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [],
+   "eigentuemer_unbekannt": [
+    "abcnews.com"
+   ],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
-     "link": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "quelle": "Wikipedia · AFP via France 24",
+     "titel": "Eight people are killed in Russian drone strikes in Kyiv and Barvinkove , Kharkiv Oblast , Ukraine . DTEK reports that the attacks caused…",
+     "link": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire",
+     "eigentuemer": "staatlich (Frankreich)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Cameroon: Many killed in Tiakola concert crush",
-     "link": "https://www.dw.com/en/cameroon-many-killed-in-tiakola-concert-crush/a-80301642?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "Wikipedia · ABC News",
+     "titel": "Five people are killed and more than 20 others are injured from renewed Russian attacks across the Ukrainian cities of Kyiv , Sloviansk …",
+     "link": "https://abcnews.com/International/russian-strikes-kill-2-injure-20-ukraine-after/story?id=139184448",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -575,12 +466,12 @@
    ]
   },
   {
-   "titel": "Liveblog zu US-Angriff: ++ EU-Staaten fordern Deeskalation ++",
-   "kurz": "Die große Mehrheit der EU-Länder hat sich besorgt über das militärische Vorgehen der USA gegen Kuba gezeigt. Die Demokraten im US-Kongress fordern von der…",
+   "titel": "Liveblog zu US-Angriff: ++ Außenminister Rubio soll vor Kongress aussagen ++",
+   "kurz": "Nach dem US-Militärschlag gegen Kuba erhöhen die Demokraten den Druck auf die Trump-Regierung. Außenminister Rubio soll vor dem Kongress aussagen. Der…",
    "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-29T04:18:07+01:00",
+   "zeit": "2026-12-29T07:31:48+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -589,9 +480,262 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Liveblog zu US-Angriff: ++ EU-Staaten fordern Deeskalation ++",
+     "titel": "Liveblog zu US-Angriff: ++ Außenminister Rubio soll vor Kongress aussagen ++",
      "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-100.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Verkauf von Feuerwerk für Silvester in Deutschland gestartet",
+   "kurz": "Schon in der Nacht bildeten sich Schlangen: In Deutschland hat der Verkauf von Feuerwerk begonnen. Während sich Fans von Pyrotechnik für Silvester eindecken…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/verkauf-start-feuerwerk-silvester-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T07:31:28+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Verkauf von Feuerwerk für Silvester in Deutschland gestartet",
+     "link": "https://www.tagesschau.de/inland/gesellschaft/verkauf-start-feuerwerk-silvester-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Alexander Schweitzer, Bundesarbeitsminister, über die Rentenpläne der Bundesregierung",
+   "kurz": "Alexander Schweitzer, Bundesarbeitsminister, über die Rentenpläne der Bundesregierung",
+   "link": "https://www.tagesschau.de/video/video-1708048.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T07:29:38+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Alexander Schweitzer, Bundesarbeitsminister, über die Rentenpläne der Bundesregierung",
+     "link": "https://www.tagesschau.de/video/video-1708048.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Erhebliche Zweifel an Bedrohung der USA durch Kuba",
+   "kurz": "Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Doch Experten bezweifeln, dass von dem Inselstaat eine Gefahr…",
+   "link": "https://www.tagesschau.de/ausland/amerika/usa-angriff-kuba-einschaetzung-bedrohungslage-experten-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T07:23:56+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Erhebliche Zweifel an Bedrohung der USA durch Kuba",
+     "link": "https://www.tagesschau.de/ausland/amerika/usa-angriff-kuba-einschaetzung-bedrohungslage-experten-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1708044.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T07:22:24+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1708044.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Nils Braunöhler, Radio Bremen, über den Feuerwerksverkauf in Bremerhaven",
+   "kurz": "Nils Braunöhler, Radio Bremen, über den Feuerwerksverkauf in Bremerhaven",
+   "link": "https://www.tagesschau.de/video/video-1708042.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T07:20:53+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Nils Braunöhler, Radio Bremen, über den Feuerwerksverkauf in Bremerhaven",
+     "link": "https://www.tagesschau.de/video/video-1708042.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
+   "kurz": "Den Kanzler wählt der Bundestag bisher in geheimer Abstimmung. Bei der Wahl von Friedrich Merz sorgte das vergangenes Jahr zunächst für eine Überraschung. Nun…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T06:40:30+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Liveblog: Einsatzkräfte hoffen nach Hauseinsturz in Leverkusen weiter auf Überlebende",
+   "kurz": "Nach der Explosion in Leverkusen gehen die Rettungskräfte inzwischen noch von sechs Vermissten aus. Die Suche nach ihnen dauert an. Bisher gibt es mindestens…",
+   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T06:35:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Liveblog: Einsatzkräfte hoffen nach Hauseinsturz in Leverkusen weiter auf Überlebende",
+     "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Frankreich und die Illusion vom mächtigen Präsidenten",
+   "kurz": "Alle fünf Jahre wählen die Franzosen einen Präsidenten, der das Land verändern soll. Doch dessen Handlungsspielraum schrumpft. Wird die Fixierung auf den…",
+   "link": "https://www.dw.com/de/frankreich-und-die-illusion-vom-mächtigen-präsidenten/a-80280524?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-29T06:31:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Frankreich und die Illusion vom mächtigen Präsidenten",
+     "link": "https://www.dw.com/de/frankreich-und-die-illusion-vom-mächtigen-präsidenten/a-80280524?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "200 Jahre Beethoven: Ein Todestag, der zum Aufbruch wird",
+   "kurz": "Die Welt bereitet sich auf das Beethovenjahr 2027 vor. Mit außergewöhnlichen Konzerten, neuen Perspektiven und der Frage, warum Beethovens Musik auch 200 Jahre…",
+   "link": "https://www.dw.com/de/200-jahre-beethoven-ein-todestag-der-zum-aufbruch-wird/a-80242404?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-29T05:45:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "200 Jahre Beethoven: Ein Todestag, der zum Aufbruch wird",
+     "link": "https://www.dw.com/de/200-jahre-beethoven-ein-todestag-der-zum-aufbruch-wird/a-80242404?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Why has the US struck Cuba and what do we know so far?",
+   "kurz": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.",
+   "link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T05:18:53Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Why has the US struck Cuba and what do we know so far?",
+     "link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+   "kurz": "UN Humanitarian Chief raises concerns over casualties and thousands of people fleeing fighting near Ethiopia border.",
+   "link": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T05:11:42Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+     "link": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -615,75 +759,6 @@
      "titel": "Jedes zwölfte Kind benötigt laut UNICEF humanitäre Hilfe",
      "link": "https://www.tagesschau.de/ausland/unicef-kinder-humanitaere-hilfe-100.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Liveblog: Einsatzkräfte hoffen nach Hauseinsturz in Leverkusen weiter auf Überlebende",
-   "kurz": "In Leverkusen geht nach dem Einsturz eines Mehrfamilienhauses die Suche nach den Vermissten weiter. Die Ermittler gehen nach WDR-Informationen von Vorsatz oder…",
-   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T03:27:00+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Liveblog: Einsatzkräfte hoffen nach Hauseinsturz in Leverkusen weiter auf Überlebende",
-     "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1708018.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T03:03:17+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1708018.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Why has the US struck Cuba and what do we know so far?",
-   "kurz": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.",
-   "link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-29T02:58:07Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Why has the US struck Cuba and what do we know so far?",
-     "link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -736,6 +811,29 @@
    ]
   },
   {
+   "titel": "Bombs and severed ties: What's next after US strikes on Cuba?",
+   "kurz": "The BBC's Tom Bateman explains what happens next after the US hit a Cuban military base in the early hours of Monday morning.",
+   "link": "https://www.bbc.co.uk/news/videos/c6n88rgk1e30o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T01:01:47Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Bombs and severed ties: What's next after US strikes on Cuba?",
+     "link": "https://www.bbc.co.uk/news/videos/c6n88rgk1e30o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "How Canada is turning its cultural hits into a soft power play",
    "kurz": "From Heated Rivalry to You Can See Everything, Canadian storytellers ruled 2026, with the country using culture to assert its sovereignty.",
    "link": "https://www.bbc.co.uk/news/articles/ckwy99w40rrjo?at_medium=RSS&at_campaign=rss",
@@ -753,29 +851,6 @@
      "titel": "How Canada is turning its cultural hits into a soft power play",
      "link": "https://www.bbc.co.uk/news/articles/ckwy99w40rrjo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US-Angriff auf Kuba: Zerstörung von kubanischen Drohnen als Ziel",
-   "kurz": "US-Angriff auf Kuba: Zerstörung von kubanischen Drohnen als Ziel",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1707976.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T00:06:01+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "US-Angriff auf Kuba: Zerstörung von kubanischen Drohnen als Ziel",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1707976.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -943,29 +1018,6 @@
    ]
   },
   {
-   "titel": "Putin 'apologizes' to Finland for Russian missile incursion",
-   "kurz": "After apologizing for a Russian missile incursion into Finnish air space, Russian President Vladimir Putin hosted Slovak PM Robert Fico in Moscow. Fico…",
-   "link": "https://www.dw.com/en/putin-apologizes-to-finland-for-russian-missile-incursion/a-80309654?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-28T19:26:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Putin 'apologizes' to Finland for Russian missile incursion",
-     "link": "https://www.dw.com/en/putin-apologizes-to-finland-for-russian-missile-incursion/a-80309654?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
    "kurz": "Dienstag gibts viele Wolken und gebietsweise etwas Regen, in den Hochlagen ein paar Flocken. Im Norden und Nordosten regnet es häufiger und es ist windig, in…",
    "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
@@ -983,6 +1035,29 @@
      "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
      "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "How a tragic crash bonded an outback cop and an Italian dog named Grinch McFly",
+   "kurz": "David Worcester was determined to save the injured dog after witnessing the Malamute's devotion to its dead owner.",
+   "link": "https://www.bbc.co.uk/news/articles/c81dvdnxgwelo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-28T19:00:14Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "How a tragic crash bonded an outback cop and an Italian dog named Grinch McFly",
+     "link": "https://www.bbc.co.uk/news/articles/c81dvdnxgwelo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1098,6 +1173,29 @@
      "titel": "Vierschanzentournee: Selina Freitag springt auf Platz fünf",
      "link": "https://www.sportschau.de/wintersport/skispringen/skispringen-vierschanzentournee-auftakt-oberstdorf-selina-freitag,vierschanzentournee-weltcup-oberstdorf-frauen-100.html",
      "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Trump nennt Angriff auf Kuba \"vollen Erfolg\"",
+   "kurz": "US-Präsident Trump hat den Angriff auf Ziele in Kuba mit einer direkten Bedrohung durch kubanische Drohnen begründet. Man werde nun Gespräche mit der Regierung…",
+   "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-angriff-104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-28T17:41:17+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Trump nennt Angriff auf Kuba \"vollen Erfolg\"",
+     "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-angriff-104.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1265,9 +1363,9 @@
    ]
   },
   {
-   "titel": "Four Hills Tournament: Women jump for the first time",
-   "kurz": "​​​​​​​The 75th edition of the Four Hills Tournament is the first to feature women competing parallel to the men. However, the prize money they are being…",
-   "link": "https://www.dw.com/en/four-hills-tournament-women-jump-for-the-first-time/a-80308229?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "Women finally compete at Four Hills ski jumping tournament",
+   "kurz": "​​​​​​​The 75th edition of the Four Hills Tournament is the first to feature women competing parallel to the men. The prize money they are being offered is a…",
+   "link": "https://www.dw.com/en/women-finally-compete-at-four-hills-ski-jumping-tournament/a-80308229?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
    "zeit": "2026-12-28T15:25:00Z",
@@ -1279,8 +1377,8 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Four Hills Tournament: Women jump for the first time",
-     "link": "https://www.dw.com/en/four-hills-tournament-women-jump-for-the-first-time/a-80308229?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Women finally compete at Four Hills ski jumping tournament",
+     "link": "https://www.dw.com/en/women-finally-compete-at-four-hills-ski-jumping-tournament/a-80308229?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1357,29 +1455,6 @@
    ]
   },
   {
-   "titel": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
-   "kurz": "The Constitution gives Congress the authority to declare war. But it has often been hesitant to rein in presidents who expand their powers as \"commander in…",
-   "link": "https://www.npr.org/2026/12/28/nx-s1-6094055/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-28T14:30:58-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
-     "link": "https://www.npr.org/2026/12/28/nx-s1-6094055/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Can Africa build its own humanoid robots?",
    "kurz": "From classrooms in Kenya to robotics labs in Ethiopia, humanoid robots are gaining ground in Africa. But as the technology advances, will Africa simply import…",
    "link": "https://www.dw.com/en/can-africa-build-its-own-humanoid-robots/a-80288161?maca=en-rss-en-all-1573-xml-mrss",
@@ -1419,29 +1494,6 @@
      "quelle": "Deutsche Welle",
      "titel": "Hauseinsturz in Leverkusen: Mindestens zwei Tote, mehrere Vermisste",
      "link": "https://www.dw.com/de/hauseinsturz-in-leverkusen-mindestens-zwei-tote-mehrere-vermisste/a-80307028?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "200 Jahre Beethoven: Ein Todestag, der zum Aufbruch wird",
-   "kurz": "Die Welt bereitet sich auf das Beethovenjahr 2027 vor. Mit außergewöhnlichen Konzerten, neuen Perspektiven und der Frage, warum Beethovens Musik auch 200 Jahre…",
-   "link": "https://www.dw.com/de/200-jahre-beethoven-ein-todestag-der-zum-aufbruch-wird/a-80242404?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-28T13:06:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "200 Jahre Beethoven: Ein Todestag, der zum Aufbruch wird",
-     "link": "https://www.dw.com/de/200-jahre-beethoven-ein-todestag-der-zum-aufbruch-wird/a-80242404?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1495,29 +1547,6 @@
    ]
   },
   {
-   "titel": "US-Militär hat Ziele in Kuba angegriffen - Militärische Anlagen getroffen",
-   "kurz": "Seit Tagen verdichteten sich die Zeichen: Nun haben die USA Kuba angegriffen. Im Hafen von Havanna seien militärische Anlagen getroffen worden. Die kubanische…",
-   "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-angriff-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-28T12:22:49+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "US-Militär hat Ziele in Kuba angegriffen - Militärische Anlagen getroffen",
-     "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-angriff-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "'Everyone woke up': Witnesses in Havana say they saw drones and felt explosions",
    "kurz": "Two witnesses describe hearing drones and impacts from Havana after Donald Trump said the US had carried out a 'precision strike' on the country.",
    "link": "https://www.bbc.co.uk/news/videos/c6evvem420gro?at_medium=RSS&at_campaign=rss",
@@ -1535,75 +1564,6 @@
      "titel": "'Everyone woke up': Witnesses in Havana say they saw drones and felt explosions",
      "link": "https://www.bbc.co.uk/news/videos/c6evvem420gro?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
-   "kurz": "President Trump said the U.S. military attacked and destroyed a Cuban drone facility and naval shipyard at the port of Havana.",
-   "link": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-28T11:42:44-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
-     "link": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Fragen und Antworten zur Lage in Kuba",
-   "kurz": "Eine massive Wirtschaftskrise, Versorgungs- und Energieprobleme sowie der Verlust von wichtigen Verbündeten - auch vor dem US-Angriff befand sich Kuba in einer…",
-   "link": "https://www.tagesschau.de/ausland/amerika/hintergrund-kuba-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-28T11:30:29+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Fragen und Antworten zur Lage in Kuba",
-     "link": "https://www.tagesschau.de/ausland/amerika/hintergrund-kuba-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Trump rückt von Exportbeschränkungen für KI-Chips ab",
-   "kurz": "Noch vor einigen Tagen hatte US-Präsident Trump angekündigt, ein Gesetz zu schärferen Exportkontrollen bei KI-Chips zu unterzeichnen. Nach Drohungen aus China…",
-   "link": "https://www.dw.com/de/trump-rückt-von-exportbeschränkungen-für-ki-chips-ab/a-80304730?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-28T11:19:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Trump rückt von Exportbeschränkungen für KI-Chips ab",
-     "link": "https://www.dw.com/de/trump-rückt-von-exportbeschränkungen-für-ki-chips-ab/a-80304730?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
