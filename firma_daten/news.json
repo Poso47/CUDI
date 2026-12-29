@@ -1,19 +1,132 @@
 {
- "erzeugt": "2026-12-28T21:39:22Z",
+ "erzeugt": "2026-12-29T01:00:17Z",
  "anzahl": 60,
- "bestaetigt": 14,
+ "bestaetigt": 15,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
-   "titel": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
-   "kurz": "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says.",
-   "link": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
+   "titel": "Why has the US launched an attack on Cuba?",
+   "kurz": "BBC security correspondent Frank Gardner analyses why the US attacked Cuba and what comes next.",
+   "link": "https://www.bbc.co.uk/news/videos/ckr553070prvo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-28T01:13:42Z",
+   "zeit": "2026-12-28T16:59:07-05:00",
+   "status": "bestätigt",
+   "n_quellen": 6,
+   "unabhaengig_n": 6,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Why has the US launched an attack on Cuba?",
+     "link": "https://www.bbc.co.uk/news/videos/ckr553070prvo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Trump says US military launched strike on Cuba",
+     "link": "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Military analyst calls U.S. strikes on Cuba 'reckless'",
+     "link": "https://www.npr.org/2026/12/28/nx-s1-6094042/military-analyst-calls-u-s-strikes-on-cuba-reckless",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · CNN",
+     "titel": "The United States launches an attack on Havana Harbor in Havana , Cuba , triggering widespread international concern and condemnation. One…",
+     "link": "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk",
+     "eigentuemer": "gehört Warner Bros. Discovery",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · The Wall Street Journal",
+     "titel": "Cuba severs diplomatic relations with the United States in response to the attacks, plus expelling U.S. personnel and suspending…",
+     "link": "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/cuba-breaks-off-diplomatic-ties-with-the-u-s--4nosE0VapDmhQ2HPNVI9",
+     "eigentuemer": "gehört Dow Jones & Company und News Corporation",
+     "gruppe": 4,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+   "kurz": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
+   "link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-27T23:05:52Z",
+   "status": "bestätigt",
+   "n_quellen": 6,
+   "unabhaengig_n": 6,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "kyivindependent.com",
+    "abcnews.com"
+   ],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+     "link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Ukraine strikes Russia with domestic ballistic missiles for first time",
+     "link": "https://www.dw.com/en/ukraine-strikes-russia-with-domestic-ballistic-missiles-for-first-time/a-80301714?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "Eight people are killed in Russian drone strikes in Kyiv and Barvinkove , Kharkiv Oblast , Ukraine . DTEK reports that the attacks caused…",
+     "link": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · The Kyiv Independent",
+     "titel": "Three people are killed in a Russian drone strike on a bomb shelter in Shostka , Sumy Oblast , Ukraine.",
+     "link": "https://kyivindependent.com/3-killed-after-russian-drone-strikes-entrance-to-shelter-in-shostka-officials-say/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · ABC News",
+     "titel": "Five people are killed and more than 20 others are injured from renewed Russian attacks across the Ukrainian cities of Kyiv , Sloviansk …",
+     "link": "https://abcnews.com/International/russian-strikes-kill-2-injure-20-ukraine-after/story?id=139184448",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 4,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Saudi Arabia intercepts three drones over its airspace fired by the Houthis from the Houthi-controlled territory of Yemen .",
+   "kurz": "",
+   "link": "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest",
+   "quelle": "Wikipedia · Al Jazeera",
+   "sprache": "en",
+   "zeit": "",
    "status": "bestätigt",
    "n_quellen": 5,
    "unabhaengig_n": 5,
@@ -21,137 +134,43 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC World",
-     "titel": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
-     "link": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "At least three civilians are killed during fighting in Taiz , Yemen , between the Houthis and Yemen's internationally-recognized government…",
+     "link": "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest",
+     "eigentuemer": "staatlich (Katar)",
      "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Cameroon: Many killed in Tiakola concert crush",
-     "link": "https://www.dw.com/en/cameroon-many-killed-in-tiakola-concert-crush/a-80301642?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Wikipedia · Reuters",
-     "titel": "A fire at a retirement home in Porto Belo , Santa Catarina , Brazil , kills 14 people and injures seven others.",
-     "link": "https://www.reuters.com/world/americas/least-13-killed-7-injured-brazil-retirement-home-fire-afp-reports-2026-12-26/",
+     "titel": "Debris from an intercepted Houthi missile killed two women, an Egyptian and a Syrian , and injures 24 other people in Riyadh , Saudi Arabia…",
+     "link": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/",
      "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Middle East Eye",
+     "titel": "A Houthi missile hits a transformer at a power station in Jeddah , Saudi Arabia .",
+     "link": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-hit-power-station-jeddah-saudi-arabia",
+     "eigentuemer": "finanziert von Katar",
      "gruppe": 2,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · AFP",
-     "titel": "A Paraguayan Army official reports that storms and floods associated with El Niño have killed at least 28 people nationwide since December…",
-     "link": "https://www.afp.com/en/el-nino-rains-push-paraguay-river-record-high-storm-deaths-mount",
-     "eigentuemer": "gehört Agence France-Presse",
+     "quelle": "Wikipedia · Ynetnews",
+     "titel": "At least 123 people are injured, including 37 police officers , during clashes at right-wing anti-government protests against prime…",
+     "link": "https://www.ynetnews.com/article/rkydett117x",
+     "eigentuemer": "gehört Jedi’ot Acharonot und Arnon Mozes",
      "gruppe": 3,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · ASN",
-     "titel": "Fifteen people are killed when an air ambulance helicopter of the South Sudan Air Force crashes in Tonj East County , Warrap State , South…",
-     "link": "https://aviation-safety.net/wikibase/589119",
-     "eigentuemer": "gehört Flight Safety Foundation",
+     "quelle": "Wikipedia · AP",
+     "titel": "At least 21 people are killed and multiple others are injured in a crowd crush in Bauchi State , Nigeria , amid food distribution . It is…",
+     "link": "https://www.bbc.com/news/articles/cwp883p2qeg5o",
+     "eigentuemer": "gehört BBC",
      "gruppe": 4,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
-   "kurz": "Despite facing a death sentence, the 79-year-old leader has said she wants to return from exile.",
-   "link": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-28T10:58:53Z",
-   "status": "bestätigt",
-   "n_quellen": 4,
-   "unabhaengig_n": 4,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
-     "link": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Ousted PM Sheikh Hasina fails to cross into Bangladesh",
-     "link": "https://www.dw.com/en/ousted-pm-sheikh-hasina-fails-to-cross-into-bangladesh/a-80302475?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "Former Bangladeshi prime minister Sheikh Hasina arrives at the Petrapole border crossing in West Bengal , India , addresses the media for…",
-     "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-bangladesh-sheikh-hasina",
-     "eigentuemer": "staatlich (Katar)",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "Bangladeshi chief prosecutor Aminul Islam says authorities will arrest former prime minister Sheikh Hasina if she returns from exile in…",
-     "link": "https://www.afp.com/en/hasina-will-be-arrested-immediately-if-she-returns-bangladesh-chief-prosecutor",
-     "eigentuemer": "gehört Agence France-Presse",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-   "kurz": "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.",
-   "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-28T07:24:34-05:00",
-   "status": "bestätigt",
-   "n_quellen": 4,
-   "unabhaengig_n": 4,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-     "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Singapore charges Megaspeed for alleged transfers of Nvidia AI chips",
-     "link": "https://www.npr.org/2026/12/28/nx-s1-6092782/singapore-charges-megaspeed-for-alleged-transfers-of-nvidia-ai-chips",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · CNN",
-     "titel": "The United States launches a military strike on the Havana Harbor in Havana , Cuba , with U.S. president Donald Trump claiming the…",
-     "link": "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk",
-     "eigentuemer": "gehört Warner Bros. Discovery",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · The Wall Street Journal",
-     "titel": "Cuba severs diplomatic relations with the United States in response to the attacks, plus expelling US personnel and suspending deportation…",
-     "link": "https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/cuba-breaks-off-diplomatic-ties-with-the-u-s--4nosE0VapDmhQ2HPNVI9",
-     "eigentuemer": "gehört Dow Jones & Company und News Corporation",
-     "gruppe": 3,
      "zaehlt_nicht": ""
     }
    ]
@@ -204,54 +223,12 @@
    ]
   },
   {
-   "titel": "Germany: 2 dead, several missing after apartment building collapses",
-   "kurz": "Rescue workers are still searching for survivors after the building collapse in the western German city of Leverkusen that has left at least one person dead.",
-   "link": "https://www.dw.com/en/germany-2-dead-several-missing-after-apartment-building-collapses/a-80303577?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-28T08:53:00Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "rp-online.de",
-    "urdupoint.com"
-   ],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Germany: 2 dead, several missing after apartment building collapses",
-     "link": "https://www.dw.com/en/germany-2-dead-several-missing-after-apartment-building-collapses/a-80303577?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · RP Online",
-     "titel": "A residential building collapses in Leverkusen , Germany , killing two people and wounding others.",
-     "link": "https://rp-online.de/nrw/staedte/leverkusen/liveblog-wohnhaus-in-leverkusen-eingestuerzt-menschen-gerettet_aid-160658973",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · UrduPoint",
-     "titel": "Two people are rescued and several others are reported missing when an iron bridge over the Neelum River collapses in Neelum District …",
-     "link": "https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
-   "kurz": "The deaths are the first in the Saudi capital as a consequence of fighting with the Iran-backed rebel group since October.",
-   "link": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
+   "titel": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
+   "kurz": "Hasina’s failed homecoming exposes India’s risky bet on the Awami League and strains ties with Dhaka.",
+   "link": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-27T12:01:12Z",
+   "zeit": "2026-12-29T00:02:30Z",
    "status": "bestätigt",
    "n_quellen": 3,
    "unabhaengig_n": 3,
@@ -260,26 +237,57 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
-     "link": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
+     "titel": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
+     "link": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "Debris from an intercepted Houthi missile killed two women, an Egyptian and a Syrian , and injures 24 other people in Riyadh , Saudi Arabia…",
-     "link": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/",
-     "eigentuemer": "gehört Thomson Reuters",
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "Former Bangladeshi prime minister Sheikh Hasina arrives at the Petrapole border crossing in West Bengal , India , addresses the media for…",
+     "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-bangladesh-sheikh-hasina",
+     "eigentuemer": "staatlich (Katar)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen , killing two people and…",
-     "link": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port",
-     "eigentuemer": "staatlich (Katar)",
+     "quelle": "Wikipedia · AFP",
+     "titel": "Bangladeshi chief prosecutor Aminul Islam says authorities will arrest former prime minister Sheikh Hasina if she returns from exile in…",
+     "link": "https://www.afp.com/en/hasina-will-be-arrested-immediately-if-she-returns-bangladesh-chief-prosecutor",
+     "eigentuemer": "gehört Agence France-Presse",
      "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Reaktionen in den USA nach Angriff auf Kuba",
+   "kurz": "Reaktionen in den USA nach Angriff auf Kuba",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1708000.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T00:56:15+01:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Anja Kohl, HR, zur Reaktion der Finanzmärkte auf die US-Angriff in Kuba",
+     "link": "https://www.tagesschau.de/video/video-1707728.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "US-Angriffe auf Kuba: Was bislang bekannt ist",
+     "link": "https://www.dw.com/de/us-angriffe-auf-kuba-was-bislang-bekannt-ist/a-80305829?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
@@ -290,7 +298,7 @@
    "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-angriff-104.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-28T20:11:51+01:00",
+   "zeit": "2026-12-28T17:41:17+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -347,37 +355,6 @@
    ]
   },
   {
-   "titel": "Why has the US launched an attack on Cuba?",
-   "kurz": "BBC security correspondent Frank Gardner analyses why the US attacked Cuba and what comes next.",
-   "link": "https://www.bbc.co.uk/news/videos/ckr553070prvo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-28T14:19:07Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Why has the US launched an attack on Cuba?",
-     "link": "https://www.bbc.co.uk/news/videos/ckr553070prvo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Trump says US military launched strike on Cuba",
-     "link": "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Sheikh Hasina: Bangladesch verweigert Ex-Premier die Einreise",
    "kurz": "Bangladeschs Ex-Regierungschefin Hasina ist mit der Rückkehr aus dem Exil gescheitert: An der Grenze wurde ihr nach eigenen Angaben die Einreise verweigert…",
    "link": "https://www.tagesschau.de/ausland/asien/bangladesch-hasina-rueckkehr-102.html",
@@ -403,6 +380,39 @@
      "titel": "Bangladesch verhindert Einreise von Ex-Regierungschefin Hasina",
      "link": "https://www.dw.com/de/bangladesch-verhindert-einreise-von-ex-regierungschefin-hasina/a-80305291?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany: 2 dead, several missing after apartment building collapses",
+   "kurz": "Rescue workers are still searching for survivors after the building collapse in the western German city of Leverkusen that has left at least one person dead.",
+   "link": "https://www.dw.com/en/germany-2-dead-several-missing-after-apartment-building-collapses/a-80303577?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-28T08:53:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "infranken.de"
+   ],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Germany: 2 dead, several missing after apartment building collapses",
+     "link": "https://www.dw.com/en/germany-2-dead-several-missing-after-apartment-building-collapses/a-80303577?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · inFranken",
+     "titel": "Two people are killed and at least ten others are missing following a residential building collapse in Leverkusen , North Rhine-Westphalia…",
+     "link": "https://www.infranken.de/deutschland/hauseinsturz-leverkusen-zwei-tote-vier-ueberlebende-elf-vermisste-feuerwehr-widerspricht-geruechten-art-6421348",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -440,6 +450,37 @@
    ]
   },
   {
+   "titel": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+   "kurz": "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.",
+   "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-28T07:24:34-05:00",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+     "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Singapore charges Megaspeed for alleged transfers of Nvidia AI chips",
+     "link": "https://www.npr.org/2026/12/28/nx-s1-6092782/singapore-charges-megaspeed-for-alleged-transfers-of-nvidia-ai-chips",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Kandidat der Studentenliste Saicic gewinnt Präsidentenwahl in Serbien",
    "kurz": "Im Oktober hatte die Studentenliste schon die Parlamentswahl gewonnen, nun siegte ihr Kandidat Saicic bei der Präsidentenwahl. Nach Jahren unter Machthaber…",
    "link": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-saicic-100.html",
@@ -471,12 +512,12 @@
    ]
   },
   {
-   "titel": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
-   "kurz": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
-   "link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+   "titel": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+   "kurz": "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says.",
+   "link": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-27T23:05:52Z",
+   "zeit": "2026-12-28T01:13:42Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -485,16 +526,16 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
-     "link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+     "titel": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+     "link": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "Ukraine strikes Russia with domestic ballistic missiles for first time",
-     "link": "https://www.dw.com/en/ukraine-strikes-russia-with-domestic-ballistic-missiles-for-first-time/a-80301714?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Cameroon: Many killed in Tiakola concert crush",
+     "link": "https://www.dw.com/en/cameroon-many-killed-in-tiakola-concert-crush/a-80301642?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -502,32 +543,80 @@
    ]
   },
   {
-   "titel": "At least 123 people are injured, including 37 police officers , during clashes at right-wing anti-government protests against prime…",
-   "kurz": "At least 123 people are injured, including 37 police officers , during clashes at right-wing anti-government protests against prime minister Gadi Eisenkot 's…",
-   "link": "https://www.ynetnews.com/article/rkydett117x",
-   "quelle": "Wikipedia · Ynetnews",
+   "titel": "At least 23 civilians are killed and 33 others are injured in clashes between the Sudanese Armed Forces and Rapid Support Forces in and…",
+   "kurz": "At least 23 civilians are killed and 33 others are injured in clashes between the Sudanese Armed Forces and Rapid Support Forces in and around Metemma , Amhara…",
+   "link": "https://mereja.com/index/840927",
+   "quelle": "Wikipedia · Mereja",
    "sprache": "en",
    "zeit": "",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [],
+   "eigentuemer_unbekannt": [
+    "mereja.com"
+   ],
    "quellen": [
     {
-     "quelle": "Wikipedia · Ynetnews",
-     "titel": "At least 123 people are injured, including 37 police officers , during clashes at right-wing anti-government protests against prime…",
-     "link": "https://www.ynetnews.com/article/rkydett117x",
-     "eigentuemer": "gehört Jedi’ot Acharonot und Arnon Mozes",
+     "quelle": "Wikipedia · Mereja",
+     "titel": "At least 23 civilians are killed and 33 others are injured in clashes between the Sudanese Armed Forces and Rapid Support Forces in and…",
+     "link": "https://mereja.com/index/840927",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · AP",
-     "titel": "At least 21 people are killed and multiple others are injured in a crowd crush in Bauchi State , Nigeria , amid food distribution . It is…",
-     "link": "https://www.bbc.com/news/articles/cwp883p2qeg5o",
-     "eigentuemer": "gehört BBC",
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "Sudan declares Ethiopia as an aggressor state, stating that units of the Rapid Support Forces had conducted attacks at the Gallabat –…",
+     "link": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border",
+     "eigentuemer": "staatlich (Katar)",
      "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "How Canada is turning its cultural hits into a soft power play",
+   "kurz": "From Heated Rivalry to You Can See Everything, Canadian storytellers ruled 2026, with the country using culture to assert its sovereignty.",
+   "link": "https://www.bbc.co.uk/news/articles/ckwy99w40rrjo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T00:08:40Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "How Canada is turning its cultural hits into a soft power play",
+     "link": "https://www.bbc.co.uk/news/articles/ckwy99w40rrjo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US-Angriff auf Kuba: Zerstörung von kubanischen Drohnen als Ziel",
+   "kurz": "US-Angriff auf Kuba: Zerstörung von kubanischen Drohnen als Ziel",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1707976.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T00:06:01+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "US-Angriff auf Kuba: Zerstörung von kubanischen Drohnen als Ziel",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1707976.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
@@ -538,7 +627,7 @@
    "link": "https://www.tagesschau.de/newsticker/liveblog-us-angriff-kuba-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-28T22:35:17+01:00",
+   "zeit": "2026-12-28T23:12:21+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -561,7 +650,7 @@
    "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-28T22:05:00+01:00",
+   "zeit": "2026-12-28T22:50:00+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -665,52 +754,6 @@
      "titel": "Why has the US struck Cuba and what do we know so far?",
      "link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Hauseinsturz in Leverkusen: Einsatzkräfte suchen nach Überlebenden",
-   "kurz": "Hauseinsturz in Leverkusen: Einsatzkräfte suchen nach Überlebenden",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707936.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-28T20:18:45+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Hauseinsturz in Leverkusen: Einsatzkräfte suchen nach Überlebenden",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707936.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Reaktionen in Kuba nach US-Angriff auf Ziele in Havanna",
-   "kurz": "Reaktionen in Kuba nach US-Angriff auf Ziele in Havanna",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1707932.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-28T20:11:49+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Anja Kohl, HR, zur Reaktion der Finanzmärkte auf die US-Angriff in Kuba",
-     "link": "https://www.tagesschau.de/video/video-1707728.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -855,29 +898,6 @@
    ]
   },
   {
-   "titel": "US-Angriffe auf Kuba: Was bislang bekannt ist",
-   "kurz": "Die USA haben am frühen Montagmorgen Ziele auf Kuba angegriffen. Das Ausmaß der Angriffe ist noch unklar. Die Kritik an Präsident Donald Trumps Vorgehen…",
-   "link": "https://www.dw.com/de/us-angriffe-auf-kuba-was-bislang-bekannt-ist/a-80305829?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-28T19:11:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "US-Angriffe auf Kuba: Was bislang bekannt ist",
-     "link": "https://www.dw.com/de/us-angriffe-auf-kuba-was-bislang-bekannt-ist/a-80305829?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Kommission soll sich mit Krawallen in Israel befassen",
    "kurz": "Immer wieder schlugen zuletzt Proteste gegen die Regierung Eisenkot in Gewalt um. Nun will der Premierminister reagieren. Eine Kommission soll sich mit den…",
    "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-212.html",
@@ -941,6 +961,29 @@
      "titel": "Marktbericht: DAX setzt Rally trotz US-Angriffs auf Kuba fort",
      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-kuba-100.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Cubans in Florida rejoice, see glimmer of hope in US strike",
+   "kurz": "Hundreds of Cubans gathered in the streets of Little Havana in Miami to celebrate the U.S. attack on a military installation in Cuba. Many in the diaspora have…",
+   "link": "https://www.npr.org/2026/12/28/nx-s1-6094113/cubans-in-florida-rejoice-see-glimmer-of-hope-in-us-strike",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-28T18:12:47-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Cubans in Florida rejoice, see glimmer of hope in US strike",
+     "link": "https://www.npr.org/2026/12/28/nx-s1-6094113/cubans-in-florida-rejoice-see-glimmer-of-hope-in-us-strike",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1561,29 +1604,6 @@
      "quelle": "Deutsche Welle (en)",
      "titel": "Are Kurdish gains unraveling across the Middle East?",
      "link": "https://www.dw.com/en/are-kurdish-gains-unraveling-across-the-middle-east/a-80073867?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Egypt: Mada Masr case highlights press freedom crackdown",
-   "kurz": "Egyptian authorities are stepping up their clampdown on independent media, with journalist Lina Attalah facing prison and her news outlet Mada Masr threatened…",
-   "link": "https://www.dw.com/en/egypt-mada-masr-case-highlights-press-freedom-crackdown/a-80285705?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-28T10:07:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Egypt: Mada Masr case highlights press freedom crackdown",
-     "link": "https://www.dw.com/en/egypt-mada-masr-case-highlights-press-freedom-crackdown/a-80285705?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
