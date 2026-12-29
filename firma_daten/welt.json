@@ -1,10 +1,125 @@
 {
- "erzeugt": "2026-12-29T12:33:19Z",
+ "erzeugt": "2026-12-29T18:32:57Z",
  "anzahl": 8,
  "nur_ausland": 0,
- "hinweise": [],
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "German-born man who entered US as a baby loses deportation appeal after 50 years",
+   "kurz": "",
+   "link": "https://timesofindia.indiatimes.com/world/rest-of-world/a-german-born-stateless-man-entered-the-us-as-a-baby-married-an-american-citizen-and-raised-three-us-born-children-after-more-than-five-decades-in-the-country-an-appeals-court-rejects-his-latest-bid-to-stop-deportation/articleshow/137135439.cms",
+   "sprache": "en",
+   "zeit": "2026-12-29T23:50:00+05:30",
+   "ausland_quellen": 1,
+   "laender": [
+    "Indien"
+   ],
+   "laender_einig": [
+    "Indien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Times of India (Indien): German-born man who entered US as a baby loses deportation appeal after 50 years"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Times of India",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "German-born man who entered US as a baby loses deportation appeal after 50 years",
+     "link": "https://timesofindia.indiatimes.com/world/rest-of-world/a-german-born-stateless-man-entered-the-us-as-a-baby-married-an-american-citizen-and-raised-three-us-born-children-after-more-than-five-decades-in-the-country-an-appeals-court-rejects-his-latest-bid-to-stop-deportation/articleshow/137135439.cms",
+     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Es alemán, llegó hace dos meses a Mar del Plata y quedó fascinado con el mate y “la joda”",
+   "kurz": "Un joven fue abordado por un cronista de LN+ y contó por qué eligió La Feliz como “su nuevo hogar”; además, reveló qué es lo que más disfruta de las costumbres…",
+   "link": "https://www.lanacion.com.ar/lifestyle/el-aleman-que-se-mudo-a-mar-del-plata-y-quedo-fascinado-con-el-mate-y-la-joda-nid29122026/",
+   "sprache": "es",
+   "zeit": "2026-12-29T17:38:48Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Argentinien"
+   ],
+   "laender_einig": [
+    "Argentinien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "La Nación (Argentinien): Es alemán, llegó hace dos meses a Mar del Plata y quedó fascinado con el mate y “la joda”"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "La Nación",
+     "land": "Argentinien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Es alemán, llegó hace dos meses a Mar del Plata y quedó fascinado con el mate y “la joda”",
+     "link": "https://www.lanacion.com.ar/lifestyle/el-aleman-que-se-mudo-a-mar-del-plata-y-quedo-fascinado-con-el-mate-y-la-joda-nid29122026/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "DER ANDERE BLICK - Die Linkspartei empört sich über Waffenlieferungen nach Israel – dabei verdankt Deutschland dem Land ein Stück seiner Sicherheit",
+   "kurz": "Von der deutsch-israelischen Rüstungskooperation profitieren beide Seiten. Angesichts der zunehmend unsicheren Weltlage ist sie für Berlin von strategischem…",
+   "link": "https://www.nzz.ch/der-andere-blick/die-linkspartei-empoert-sich-ueber-waffenlieferungen-nach-israel-dabei-verdankt-deutschland-dem-land-ein-stueck-seiner-sicherheit-ld.10102636",
+   "sprache": "de",
+   "zeit": "2026-12-29T17:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Israel"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): DER ANDERE BLICK - Die Linkspartei empört sich über Waffenlieferungen nach Israel – dabei verdankt Deutschland dem Land ein Stück seiner…"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "DER ANDERE BLICK - Die Linkspartei empört sich über Waffenlieferungen nach Israel – dabei verdankt Deutschland dem Land ein Stück seiner Sicherheit",
+     "link": "https://www.nzz.ch/der-andere-blick/die-linkspartei-empoert-sich-ueber-waffenlieferungen-nach-israel-dabei-verdankt-deutschland-dem-land-ein-stueck-seiner-sicherheit-ld.10102636",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Europe reacts carefully to Cuba strikes as Russia and China seize the moment",
    "kurz": "Paris, Berlin and London called for respect for international law but stopped short of condemning Monday's attack on Havana, while China and Russia denounced…",
@@ -41,43 +156,6 @@
      "titel": "Europe reacts carefully to Cuba strikes as Russia and China seize the moment",
      "link": "https://www.lemonde.fr/en/international/article/2026/12/29/europe-reacts-carefully-to-cuba-strikes-as-russia-and-china-seize-the-moment_6815305_4.html",
      "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
-   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-   "sprache": "de",
-   "zeit": "2026-12-29T08:32:16Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -191,80 +269,6 @@
      "titel": "Al menos dos muertos y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania",
      "link": "https://elpais.com/internacional/2026-12-28/varios-desaparecidos-tras-el-colapso-de-un-edificio-residencial-en-leverkusen.html",
      "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Das Vertrauen in die Handlungsfähigkeit der Regierung ist zu Unrecht erschüttert",
-   "kurz": "Trotz vieler Maßnahmen gelingt es der Bundesregierung kaum, ihren Reformwillen unter die Leute zu bringen. 2027 muss sie beweisen, dass sie auch einen großen…",
-   "link": "https://www.derstandard.at/story/3000000354837/das-vertrauen-in-die-handlungsfaehigkeit-der-regierung-ist-zu-unrecht-erschuettert?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-28T04:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Das Vertrauen in die Handlungsfähigkeit der Regierung ist zu Unrecht erschüttert"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Das Vertrauen in die Handlungsfähigkeit der Regierung ist zu Unrecht erschüttert",
-     "link": "https://www.derstandard.at/story/3000000354837/das-vertrauen-in-die-handlungsfaehigkeit-der-regierung-ist-zu-unrecht-erschuettert?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Über eine Million Sportlerprofile von Hackerangriff auf Datasport betroffen",
-   "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
-   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-   "sprache": "de",
-   "zeit": "2026-12-29T08:30:37Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Über eine Million Sportlerprofile von Hackerangriff auf Datasport betroffen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Über eine Million Sportlerprofile von Hackerangriff auf Datasport betroffen",
-     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
