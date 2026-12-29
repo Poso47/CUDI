@@ -1,9 +1,9 @@
 {
- "erzeugt": "2026-12-28T18:31:39Z",
- "anzahl": 11,
- "nur_ausland": 2,
+ "erzeugt": "2026-12-29T00:52:52Z",
+ "anzahl": 8,
+ "nur_ausland": 0,
  "hinweise": [
-  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)"
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
@@ -12,32 +12,27 @@
    "kurz": "Berlin calls for end to further military escalation, urges diplomatic efforts to de-escalate situation",
    "link": "https://www.aa.com.tr/en/world/germany-says-it-lacks-sufficient-evidence-to-justify-us-strikes-against-cuba/4173581",
    "sprache": "en",
-   "zeit": "2026-12-28T18:00:00Z",
-   "ausland_quellen": 2,
+   "zeit": "2026-12-28T16:01:52+03:00",
+   "ausland_quellen": 1,
    "laender": [
-    "Türkei",
-    "Venezuela"
+    "Türkei"
    ],
    "laender_einig": [
-    "Türkei",
-    "Venezuela"
+    "Türkei"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Anadolu (Türkei): Germany says it ‘lacks sufficient evidence to justify’ US strikes against Cuba",
-    "venezuelastar.com (Venezuela): German vice chancellor criticizes U . S . military strike on Cuba"
+    "Anadolu (Türkei): Germany says it ‘lacks sufficient evidence to justify’ US strikes against Cuba"
    ],
    "staatsnah": [
     "Anadolu"
    ],
    "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 2,
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "venezuelastar.com"
-   ],
+   "eigentuemer_unbekannt": [],
    "quellen": [
     {
      "quelle": "Anadolu",
@@ -47,137 +42,6 @@
      "titel": "Germany says it ‘lacks sufficient evidence to justify’ US strikes against Cuba",
      "link": "https://www.aa.com.tr/en/world/germany-says-it-lacks-sufficient-evidence-to-justify-us-strikes-against-cuba/4173581",
      "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "venezuelastar.com",
-     "land": "Venezuela",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "German vice chancellor criticizes U . S . military strike on Cuba",
-     "link": "http://www.venezuelastar.com/news/279529871/german-vice-chancellor-criticizes-us-military-strike-on-cuba",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Marzipan pigs are New Year tradition in Germany , bringing good luck",
-   "kurz": "",
-   "link": "https://www.nydailynews.com/2026/12/28/marzipan-pigs-germany-new-year-tradition/",
-   "sprache": "en",
-   "zeit": "2026-12-28T18:00:00Z",
-   "ausland_quellen": 2,
-   "laender": [
-    "United States"
-   ],
-   "laender_einig": [
-    "United States"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "nydailynews.com (United States): Marzipan pigs are New Year tradition in Germany , bringing good luck"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "nydailynews.com",
-     "land": "United States",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Marzipan pigs are New Year tradition in Germany , bringing good luck",
-     "link": "https://www.nydailynews.com/2026/12/28/marzipan-pigs-germany-new-year-tradition/",
-     "eigentuemer": "gehört tronc, Inc.",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "sbsun.com",
-     "land": "United States",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Marzipan pigs are New Year tradition in Germany , bringing good luck",
-     "link": "https://www.sbsun.com/2026/12/28/marzipan-pigs-germany-new-year-tradition/",
-     "eigentuemer": "gehört Digital First Media und Alden Global Capital",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Over 100 Catholic churches deconsecrated in two years in Germany",
-   "kurz": "",
-   "link": "https://cruxnow.com/church-in-europe/2026/12/over-100-catholic-churches-deconsecrated-in-two-years-in-germany/",
-   "sprache": "en",
-   "zeit": "2026-12-28T18:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "United States"
-   ],
-   "laender_einig": [
-    "United States"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "cruxnow.com (United States): Over 100 Catholic churches deconsecrated in two years in Germany"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "cruxnow.com",
-     "land": "United States",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Over 100 Catholic churches deconsecrated in two years in Germany",
-     "link": "https://cruxnow.com/church-in-europe/2026/12/over-100-catholic-churches-deconsecrated-in-two-years-in-germany/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Alemanha diz não ver base legal para ataque dos EUA a Cuba",
-   "kurz": "",
-   "link": "https://tribunadonorte.com.br/internacional/alemanha-diz-nao-ver-base-legal-para-ataque-dos-eua-a-cuba/",
-   "sprache": "pt",
-   "zeit": "2026-12-28T18:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Brazil"
-   ],
-   "laender_einig": [
-    "Brazil"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "tribunadonorte.com.br (Brazil): Alemanha diz não ver base legal para ataque dos EUA a Cuba"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "tribunadonorte.com.br",
-     "land": "Brazil",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Alemanha diz não ver base legal para ataque dos EUA a Cuba",
-     "link": "https://tribunadonorte.com.br/internacional/alemanha-diz-nao-ver-base-legal-para-ataque-dos-eua-a-cuba/",
-     "eigentuemer": "gehört Henrique Eduardo Alves",
      "zaehlt_nicht": ""
     }
    ]
