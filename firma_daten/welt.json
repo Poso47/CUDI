@@ -1,12 +1,201 @@
 {
- "erzeugt": "2026-12-29T00:52:52Z",
- "anzahl": 8,
+ "erzeugt": "2026-12-29T06:39:00Z",
+ "anzahl": 10,
  "nur_ausland": 0,
  "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Cajas De Mudanza 2 Cajas Plegables De Mudanza De 1000x300x400 Mm , 107 . 5 Litros , Fabricadas En Alemania , Para Envíos",
+   "kurz": "",
+   "link": "https://www.motorward.com/Plegables-De-Mudanza-De-1000x300x400-Mm-107-5-Litros-326931",
+   "sprache": "es",
+   "zeit": "2026-12-29T06:15:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "United States"
+   ],
+   "laender_einig": [
+    "United States"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "motorward.com (United States): Cajas De Mudanza 2 Cajas Plegables De Mudanza De 1000x300x400 Mm , 107 . 5 Litros , Fabricadas En Alemania , Para Envíos"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "motorward.com",
+     "land": "United States",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Cajas De Mudanza 2 Cajas Plegables De Mudanza De 1000x300x400 Mm , 107 . 5 Litros , Fabricadas En Alemania , Para Envíos",
+     "link": "https://www.motorward.com/Plegables-De-Mudanza-De-1000x300x400-Mm-107-5-Litros-326931",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "El gasto de los turistas británicos se dispara en Baleares mientras se estanca el de los alemanes",
+   "kurz": "",
+   "link": "https://www.ultimahora.es/noticias/local/2026/12/29/2778061/gasto-turistas-britanicos-dispara-baleares-mientras-estanca-alemanes.html",
+   "sprache": "es",
+   "zeit": "2026-12-29T06:15:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spain"
+   ],
+   "laender_einig": [
+    "Spain"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "ultimahora.es (Spain): El gasto de los turistas británicos se dispara en Baleares mientras se estanca el de los alemanes"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "ultimahora.es",
+     "land": "Spain",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "El gasto de los turistas británicos se dispara en Baleares mientras se estanca el de los alemanes",
+     "link": "https://www.ultimahora.es/noticias/local/2026/12/29/2778061/gasto-turistas-britanicos-dispara-baleares-mientras-estanca-alemanes.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "La velocidad de Adeyemi deja al Barcelona sin tiempo para echar de menos a Lamine Yamal",
+   "kurz": "Con el 10 lesionado, Flick apostó por un viejo conocido de su etapa como seleccionador alemán para mantener el ritmo azulgrana",
+   "link": "https://elpais.com/deportes/futbol/2026-12-29/la-velocidad-de-adeyemi-deja-al-barcelona-sin-tiempo-para-echar-de-menos-a-lamine-yamal.html",
+   "sprache": "es",
+   "zeit": "2026-12-29T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): La velocidad de Adeyemi deja al Barcelona sin tiempo para echar de menos a Lamine Yamal"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "La velocidad de Adeyemi deja al Barcelona sin tiempo para echar de menos a Lamine Yamal",
+     "link": "https://elpais.com/deportes/futbol/2026-12-29/la-velocidad-de-adeyemi-deja-al-barcelona-sin-tiempo-para-echar-de-menos-a-lamine-yamal.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "At least two dead, several missing in western Germany building collapse",
+   "kurz": "Leverkusen fire department believes 16 people were in the building when it collapsed early on Monday.",
+   "link": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
+   "sprache": "en",
+   "zeit": "2026-12-29T03:20:50Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Katar"
+   ],
+   "laender_einig": [
+    "Katar"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Al Jazeera (Katar): At least two dead, several missing in western Germany building collapse"
+   ],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "At least two dead, several missing in western Germany building collapse",
+     "link": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Chinese robots challenge German mechanical engineering in Baden-Württemberg",
+   "kurz": "Bosch's former premises in Schwäbisch Gmünd are now home to Estun, a sign of a major shift. In 2026, for the first time, Germany is projected to import more…",
+   "link": "https://www.lemonde.fr/en/economy/article/2026/12/29/in-baden-wurttemberg-chinese-robots-challenge-german-mechanical-engineering_6815107_19.html",
+   "sprache": "en",
+   "zeit": "2026-12-29T02:53:44+01:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Frankreich"
+   ],
+   "laender_einig": [
+    "Frankreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
+   "zusammenfassung": [
+    "Le Monde (en) (Frankreich): Chinese robots challenge German mechanical engineering in Baden-Württemberg"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Chinese robots challenge German mechanical engineering in Baden-Württemberg",
+     "link": "https://www.lemonde.fr/en/economy/article/2026/12/29/in-baden-wurttemberg-chinese-robots-challenge-german-mechanical-engineering_6815107_19.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Germany says it ‘lacks sufficient evidence to justify’ US strikes against Cuba",
    "kurz": "Berlin calls for end to further military escalation, urges diplomatic efforts to de-escalate situation",
@@ -78,43 +267,6 @@
      "beteiligt": false,
      "titel": "Al menos dos muertos y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania",
      "link": "https://elpais.com/internacional/2026-12-28/varios-desaparecidos-tras-el-colapso-de-un-edificio-residencial-en-leverkusen.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Baviera, el bastión conservador del sur de Alemania que se opone a ilegalizar AfD",
-   "kurz": "La CSU, socio minoritario en el Gobierno de Merz, votó en contra de la iniciativa del Bundesrat por miedo a que la extrema derecha se victimice y siga…",
-   "link": "https://elpais.com/internacional/2026-12-28/baviera-el-bastion-conservador-del-sur-de-alemania-que-se-opone-a-ilegalizar-afd.html",
-   "sprache": "es",
-   "zeit": "2026-12-28T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Baviera, el bastión conservador del sur de Alemania que se opone a ilegalizar AfD"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Baviera, el bastión conservador del sur de Alemania que se opone a ilegalizar AfD",
-     "link": "https://elpais.com/internacional/2026-12-28/baviera-el-bastion-conservador-del-sur-de-alemania-que-se-opone-a-ilegalizar-afd.html",
      "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
@@ -195,45 +347,6 @@
    ]
   },
   {
-   "titel": "Seis pensadores que marcaron el año 2026",
-   "kurz": "Tres economistas —el Nobel turco Daron Acemoglu; la italoestadounidense Mariana Mazzucato y la alemana Isabella Weber —, una gran ensayista — la canadiense…",
-   "link": "https://elpais.com/ideas/2026-12-27/seis-pensadores-que-marcaron-el-ano-2026.html",
-   "sprache": "es",
-   "zeit": "2026-12-27T04:30:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Türkei"
-   ],
-   "zusammenfassung": [
-    "El País (Spanien): Seis pensadores que marcaron el año 2026"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Seis pensadores que marcaron el año 2026",
-     "link": "https://elpais.com/ideas/2026-12-27/seis-pensadores-que-marcaron-el-ano-2026.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Anthropologist Xiang Biao on what young Chinese are really trying to escape",
    "kurz": "Xiang Biao is a social anthropologist who serves as a director of the Max Planck Institute for Social Anthropology in Halle, Germany. Analysing social changes…",
    "link": "https://www.scmp.com/news/china/politics/article/3379437/anthropologist-xiang-biao-what-young-chinese-are-really-trying-escape",
@@ -269,63 +382,10 @@
      "zaehlt_nicht": ""
     }
    ]
-  },
-  {
-   "titel": "España ya no vende casas solo a jubilados británicos o alemanes",
-   "kurz": "Los extranjeros compran más vivienda que nunca, pero el perfil del comprador está cambiando: marroquíes, holandeses, rumanos, italianos y polacos ganan peso",
-   "link": "https://elpais.com/economia/vivienda/2026-12-27/espana-ya-no-vende-casas-solo-a-jubilados-britanicos-o-alemanes.html",
-   "sprache": "es",
-   "zeit": "2026-12-27T04:45:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Spanien"
-   ],
-   "zusammenfassung": [
-    "El País (Spanien): España ya no vende casas solo a jubilados británicos o alemanes"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "España ya no vende casas solo a jubilados británicos o alemanes",
-     "link": "https://elpais.com/economia/vivienda/2026-12-27/espana-ya-no-vende-casas-solo-a-jubilados-britanicos-o-alemanes.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
   }
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Psychische Gesundheit": {
-   "keine_treffer": true
-  },
-  "Sandra Hüller": {
-   "name": "Sandra Hüller",
-   "wikidata": "https://www.wikidata.org/wiki/Q70003",
-   "beschreibung": "German actress (born 1978)",
-   "verbindungen": [
-    {
-     "eigenschaft": "Mitglied von",
-     "wert": "Akademie der Künste Berlin",
-     "link": "https://www.wikidata.org/wiki/Q414110",
-     "beendet": null
-    }
-   ]
-  },
   "Klaus Brinkbäumer": {
    "name": "Klaus Brinkbäumer",
    "wikidata": "https://www.wikidata.org/wiki/Q1744930",
@@ -1561,6 +1621,12 @@
    "keine_treffer": true
   },
   "Building Collapses": {
+   "keine_treffer": true
+  },
+  "Cajas Plegables": {
+   "keine_treffer": true
+  },
+  "Lamine Yamal": {
    "keine_treffer": true
   }
  }
