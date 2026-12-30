@@ -1,205 +1,12 @@
 {
- "erzeugt": "2026-12-30T03:40:23Z",
+ "erzeugt": "2026-12-30T06:45:30Z",
  "anzahl": 60,
- "bestaetigt": 32,
- "hinweise": [],
+ "bestaetigt": 13,
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
-  {
-   "titel": "Eleven-year-old becomes Mongolia's top Buddhist leader",
-   "kurz": "The Dalai Lama publicly recognised the child as the latest in the Bogd lineage in 2023.",
-   "link": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:07:07Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Eleven-year-old becomes Mongolia's top Buddhist leader",
-     "link": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "An 11-year-old takes Mongolia's highest Buddhist throne",
-     "link": "https://www.dw.com/en/an-11-year-old-takes-mongolia-s-highest-buddhist-throne/a-80314543?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "breitbart.com",
-     "titel": "China Furious After Mongolia Anoints 11 - Year - Old American Boy Buddhist Leader",
-     "link": "https://www.breitbart.com/national-security/2026/12/29/china-furious-after-mongolia-anoints-11-year-old-american-boy-buddhist-leader/",
-     "eigentuemer": "gehört Andrew Breitbart",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Brand in Langenhagen - Feuerwerkskörper fliegen aus Fenster",
-   "kurz": "",
-   "link": "https://www.focus.de/panorama/welt/brand-in-langenhagen-feuerwerkskoerper-fliegen-aus-fenster_cafa7eb4-fc45-481a-a150-056f8d94adfb.html",
-   "quelle": "focus.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T00:15:00Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "focus.de",
-     "titel": "Brand in Langenhagen - Feuerwerkskörper fliegen aus Fenster",
-     "link": "https://www.focus.de/panorama/welt/brand-in-langenhagen-feuerwerkskoerper-fliegen-aus-fenster_cafa7eb4-fc45-481a-a150-056f8d94adfb.html",
-     "eigentuemer": "gehört Hubert Burda Media",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "sueddeutsche.de",
-     "titel": "Sieben Verletzte - Brand in Langenhagen - Feuerwerkskörper fliegen aus Fenster - Panorama",
-     "link": "https://www.sueddeutsche.de/panorama/sieben-verletzte-brand-in-langenhagen-feuerwerkskoerper-fliegen-aus-fenster-dpa.urn-newsml-dpa-com-20090101-261229-930-216369",
-     "eigentuemer": "gehört Südwestdeutsche Medienholding",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "n-tv.de",
-     "titel": "Niedersachsen & Bremen : Brand in Langenhagen - Feuerwerkskörper fliegen aus Fenster",
-     "link": "https://www.n-tv.de/regionales/niedersachsen-und-bremen/Brand-in-Langenhagen-Feuerwerkskoerper-fliegen-aus-Fenster-id31687975.html",
-     "eigentuemer": "gehört n-tv und RTL Deutschland",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Umfangreiche Suche im Neckar - Polizei findet keine Person",
-   "kurz": "",
-   "link": "https://www.focus.de/panorama/welt/umfangreiche-suche-im-neckar-polizei-findet-keine-person_aefe8681-6af0-42af-9252-07a80fb449e2.html",
-   "quelle": "focus.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T00:15:00Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "focus.de",
-     "titel": "Umfangreiche Suche im Neckar - Polizei findet keine Person",
-     "link": "https://www.focus.de/panorama/welt/umfangreiche-suche-im-neckar-polizei-findet-keine-person_aefe8681-6af0-42af-9252-07a80fb449e2.html",
-     "eigentuemer": "gehört Hubert Burda Media",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "sueddeutsche.de",
-     "titel": "Kreis Reutlingen - Umfangreiche Suche im Neckar - Polizei findet keine Person - Panorama",
-     "link": "https://www.sueddeutsche.de/panorama/kreis-reutlingen-umfangreiche-suche-im-neckar-polizei-findet-keine-person-dpa.urn-newsml-dpa-com-20090101-261229-930-216227",
-     "eigentuemer": "gehört Südwestdeutsche Medienholding",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "n-tv.de",
-     "titel": "Baden - Württemberg : Umfangreiche Suche im Neckar - Polizei findet keine Person",
-     "link": "https://www.n-tv.de/regionales/baden-wuerttemberg/Umfangreiche-Suche-im-Neckar-Polizei-findet-keine-Person-id31687935.html",
-     "eigentuemer": "gehört n-tv und RTL Deutschland",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mann stirbt nach Polizeischüssen in Lichtenrade",
-   "kurz": "",
-   "link": "https://www.welt.de/regionales/berlin/article6b33f7652e7f6136c9ba84ca/mann-stirbt-nach-polizeischuessen-in-lichtenrade.html",
-   "quelle": "welt.de",
-   "sprache": "de",
-   "zeit": "2026-12-29T23:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "welt.de",
-     "titel": "Mann stirbt nach Polizeischüssen in Lichtenrade",
-     "link": "https://www.welt.de/regionales/berlin/article6b33f7652e7f6136c9ba84ca/mann-stirbt-nach-polizeischuessen-in-lichtenrade.html",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "sueddeutsche.de",
-     "titel": "Einsatz vor Haus - Mann stirbt nach Polizeischüssen in Lichtenrade - Panorama",
-     "link": "https://www.sueddeutsche.de/panorama/einsatz-vor-haus-mann-stirbt-nach-polizeischuessen-in-lichtenrade-dpa.urn-newsml-dpa-com-20090101-261229-930-215999",
-     "eigentuemer": "gehört Südwestdeutsche Medienholding",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "n-tv.de",
-     "titel": "Berlin & Brandenburg : Mann stirbt nach Polizeischüssen in Lichtenrade",
-     "link": "https://www.n-tv.de/regionales/berlin-und-brandenburg/Mann-stirbt-nach-Polizeischuessen-in-Lichtenrade-id31687761.html",
-     "eigentuemer": "gehört n-tv und RTL Deutschland",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Jahresend - Glück : 1 , 1 Millionen Euro für Lotto - Spielerin",
-   "kurz": "",
-   "link": "https://www.welt.de/regionales/baden-wuerttemberg/article6b3413c2a11b8fcd3184e1e3/jahresend-glueck-1-1-millionen-euro-fuer-lotto-spielerin.html",
-   "quelle": "welt.de",
-   "sprache": "de",
-   "zeit": "2026-12-29T23:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "welt.de",
-     "titel": "Jahresend - Glück : 1 , 1 Millionen Euro für Lotto - Spielerin",
-     "link": "https://www.welt.de/regionales/baden-wuerttemberg/article6b3413c2a11b8fcd3184e1e3/jahresend-glueck-1-1-millionen-euro-fuer-lotto-spielerin.html",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "sueddeutsche.de",
-     "titel": "Glücksspiel - Jahresend - Glück : 1 , 1 Millionen Euro für Lotto - Spielerin - Wirtschaft",
-     "link": "https://www.sueddeutsche.de/wirtschaft/gluecksspiel-jahresend-glueck-1-1-millionen-euro-fuer-lotto-spielerin-dpa.urn-newsml-dpa-com-20090101-261229-930-216208",
-     "eigentuemer": "gehört Südwestdeutsche Medienholding",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "n-tv.de",
-     "titel": "Baden - Württemberg : Jahresend - Glück : 1 , 1 Millionen Euro für Lotto - Spielerin",
-     "link": "https://www.n-tv.de/regionales/baden-wuerttemberg/Jahresend-Glueck-1-1-Millionen-Euro-fuer-Lotto-Spielerin-id31687895.html",
-     "eigentuemer": "gehört n-tv und RTL Deutschland",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
   {
    "titel": "After sweeping victories, Serbia's Student List must now get to work",
    "kurz": "Chemistry academic Radomir Saicic was the clear winner of Serbia's presidential election. Now, the student-led protest movement faces its first real test…",
@@ -279,10 +86,10 @@
    ]
   },
   {
-   "titel": "The Houthis update the death toll from the Saudi Arabian airstrike on Mocha, Yemen , to 37 people killed.",
+   "titel": "The Houthis update the death toll from the Saudi Arabian airstrike on Mocha, Yemen , to 37 people killed. (Al Jazeera)",
    "kurz": "",
-   "link": "https://www.reuters.com/world/middle-east/houthi-run-saba-says-more-than-10-killed-reported-saudi-strike-yemens-mocha-2026-12-28/",
-   "quelle": "Wikipedia · Reuters",
+   "link": "https://www.aljazeera.com/amp/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports",
+   "quelle": "Wikipedia · Al Jazeera",
    "sprache": "en",
    "zeit": "",
    "status": "bestätigt",
@@ -292,18 +99,18 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "Debris from an intercepted Houthi missile killed two women, an Egyptian and a Syrian , and injures 24 other people in Riyadh , Saudi Arabia…",
-     "link": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
      "quelle": "Wikipedia · Al Jazeera",
      "titel": "At least three civilians are killed during fighting in Taiz , Yemen , between the Houthis and Yemen's internationally-recognized government…",
      "link": "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest",
      "eigentuemer": "staatlich (Katar)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "Debris from an intercepted Houthi missile killed two women, an Egyptian and a Syrian , and injures 24 other people in Riyadh , Saudi Arabia…",
+     "link": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/",
+     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 1,
      "zaehlt_nicht": ""
     },
@@ -313,37 +120,6 @@
      "link": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-hit-power-station-jeddah-saudi-arabia",
      "eigentuemer": "finanziert von Katar",
      "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Tankstellen rechnen mit Preissprung nach Silvester",
-   "kurz": "Zum Jahreswechsel dürften Diesel und Benzin deutlich teurer werden. Wer sparen will, sollte schnell noch volltanken, rät der Tankstellenverband.",
-   "link": "https://www.tagesschau.de/wirtschaft/energie/spritpreise-jahreswechsel-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-30T04:28:15+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Tankstellen rechnen mit Preissprung nach Silvester",
-     "link": "https://www.tagesschau.de/wirtschaft/energie/spritpreise-jahreswechsel-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "focus.de",
-     "titel": "Tankstellenverband erwartet Preissprung ab 1 . Januar",
-     "link": "https://www.focus.de/panorama/welt/tankstellenverband-erwartet-preissprung-ab-1-januar_55e04f2e-5e6d-4173-b7e3-715193467201.html",
-     "eigentuemer": "gehört Hubert Burda Media",
-     "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
@@ -380,12 +156,43 @@
    ]
   },
   {
-   "titel": "Democrats push war powers measure after Trump's strikes on Cuba",
-   "kurz": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
-   "link": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+   "titel": "Russia attacks Kyiv ahead of New Year ceasefire",
+   "kurz": "Russia struck the Ukrainian capital of Kyiv shortly after midnight. Three people were hurt, hours before a US-brokered two-day truce is set to start. One…",
+   "link": "https://www.dw.com/en/russia-attacks-kyiv-ahead-of-new-year-ceasefire/a-80318087?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-30T03:36:00Z",
+   "status": "bestätigt",
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Russia attacks Kyiv ahead of New Year ceasefire",
+     "link": "https://www.dw.com/en/russia-attacks-kyiv-ahead-of-new-year-ceasefire/a-80318087?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · AFP via France 24",
+     "titel": "Eight people are killed in Russian drone strikes in Kyiv and Barvinkove , Kharkiv Oblast , Ukraine . DTEK reports that the attacks caused…",
+     "link": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire",
+     "eigentuemer": "staatlich (Frankreich)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+   "kurz": "The Dalai Lama publicly recognised the child as the latest in the Bogd lineage in 2023.",
+   "link": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-30T03:00:00Z",
+   "zeit": "2026-12-30T02:07:07Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -394,308 +201,29 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Democrats push war powers measure after Trump's strikes on Cuba",
-     "link": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+     "titel": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+     "link": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "foxnews.com",
-     "titel": "Trump Cuba strike aimed to stop drone blockade , drone CEO claims",
-     "link": "https://www.foxnews.com/world/us-strike-cuba-shipyard-crushed-iran-style-drone-blockade-florida-strait-expert-says",
-     "eigentuemer": "gehört Fox Corporation und Fox Broadcasting Company",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "An 11-year-old takes Mongolia's highest Buddhist throne",
+     "link": "https://www.dw.com/en/an-11-year-old-takes-mongolia-s-highest-buddhist-throne/a-80314543?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Adoption rights campaigner Philomena Lee dies aged 93",
-   "kurz": "Her search for the son she was forced to give up for adoption inspired the Oscar-nominated film Philomena.",
-   "link": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:45:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bbc.com",
-     "titel": "Philomena Lee : Adoption rights campaigner dies aged 93",
-     "link": "https://www.bbc.com/news/articles/cme33450xl04o",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "theguardian.com",
-     "titel": "Philomena Lee , whose search for her son inspired Oscar - nominated film , dies aged 93",
-     "link": "https://www.theguardian.com/society/2026/dec/30/philomena-lee-whose-search-for-her-son-inspired-oscar-nominated-film-dies-aged-93",
-     "eigentuemer": "gehört Guardian Media Group",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "China will mit Kaufprämien den Absatz von E - Autos ankurbeln",
-   "kurz": "",
-   "link": "https://www.t-online.de/finanzen/aktuelles/id_101596850/china-will-mit-kaufpraemien-den-absatz-von-e-autos-ankurbeln.html",
-   "quelle": "t-online.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T02:45:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "t-online.de",
-     "titel": "China will mit Kaufprämien den Absatz von E - Autos ankurbeln",
-     "link": "https://www.t-online.de/finanzen/aktuelles/id_101596850/china-will-mit-kaufpraemien-den-absatz-von-e-autos-ankurbeln.html",
-     "eigentuemer": "gehört Ströer",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "welt.de",
-     "titel": "China will mit Kaufprämien den Absatz von E - Autos ankurbeln",
-     "link": "https://www.welt.de/newsticker/dpa_nt/infoline_nt/wirtschaft_nt/article6b34620a5a25007e0a370af5/china-will-mit-kaufpraemien-den-absatz-von-e-autos-ankurbeln.html",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Four dead after storms in US northeast as West Coast braces for severe weather",
-   "kurz": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
-   "link": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:28:36Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Four dead after storms in US northeast as West Coast braces for severe weather",
-     "link": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "yahoo.com",
-     "titel": "An unrelenting series of storms begins to pound the West Coast as millions prepare for days of heavy rain and snow",
-     "link": "https://www.yahoo.com/news/weather-news/article/an-unrelenting-series-of-storms-begins-to-pound-the-west-coast-as-millions-prepare-for-days-of-heavy-rain-and-snow-181636316.html",
-     "eigentuemer": "gehört Verizon Communications und Yahoo",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Rubio nach Schlag gegen Kuba : « Wir wollen keine Herrschaft »",
-   "kurz": "",
-   "link": "https://www.welt.de/newsticker/dpa_nt/infoline_nt/politik_ausland_nt/article6b345922a11b8fcd3184e486/rubio-nach-schlag-gegen-kuba-wir-wollen-keine-herrschaft.html",
-   "quelle": "welt.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T02:15:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "welt.de",
-     "titel": "Rubio nach Schlag gegen Kuba : « Wir wollen keine Herrschaft »",
-     "link": "https://www.welt.de/newsticker/dpa_nt/infoline_nt/politik_ausland_nt/article6b345922a11b8fcd3184e486/rubio-nach-schlag-gegen-kuba-wir-wollen-keine-herrschaft.html",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "focus.de",
-     "titel": "Rubio nach Schlag gegen Kuba : „ Wir wollen keine Herrschaft",
-     "link": "https://www.focus.de/politik/ausland/rubio-nach-schlag-gegen-kuba-wir-wollen-keine-herrschaft_f3646b2c-c65a-4304-a1bb-fc9eb02564a9.html",
-     "eigentuemer": "gehört Hubert Burda Media",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Berichte : Netanjahu räumt Residenz vorerst nicht",
-   "kurz": "",
-   "link": "https://www.welt.de/newsticker/dpa_nt/infoline_nt/politik_ausland_nt/article6b345e0e5a25007e0a370ae1/berichte-netanjahu-raeumt-residenz-vorerst-nicht.html",
-   "quelle": "welt.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T02:15:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "welt.de",
-     "titel": "Berichte : Netanjahu räumt Residenz vorerst nicht",
-     "link": "https://www.welt.de/newsticker/dpa_nt/infoline_nt/politik_ausland_nt/article6b345e0e5a25007e0a370ae1/berichte-netanjahu-raeumt-residenz-vorerst-nicht.html",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "focus.de",
-     "titel": "Berichte : Netanjahu räumt Residenz vorerst nicht",
-     "link": "https://www.focus.de/politik/ausland/berichte-netanjahu-raeumt-residenz-vorerst-nicht_3ec8503e-6c18-42db-9e74-d2c7eb6acc9d.html",
-     "eigentuemer": "gehört Hubert Burda Media",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wiesbaden : Unfall mit E - Scooter endet im Krankenhaus",
-   "kurz": "",
-   "link": "https://www.welt.de/regionales/hessen/article6b345f3a5a25007e0a370aea/wiesbaden-unfall-mit-e-scooter-endet-im-krankenhaus.html",
-   "quelle": "welt.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T02:15:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "welt.de",
-     "titel": "Wiesbaden : Unfall mit E - Scooter endet im Krankenhaus",
-     "link": "https://www.welt.de/regionales/hessen/article6b345f3a5a25007e0a370aea/wiesbaden-unfall-mit-e-scooter-endet-im-krankenhaus.html",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "focus.de",
-     "titel": "Wiesbaden : Unfall mit E - Scooter endet im Krankenhaus",
-     "link": "https://www.focus.de/panorama/welt/wiesbaden-unfall-mit-e-scooter-endet-im-krankenhaus_2f4adca3-d60b-4284-9c1a-4e34f458c751.html",
-     "eigentuemer": "gehört Hubert Burda Media",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-   "kurz": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
-   "link": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-30T01:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-     "link": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "radio.foxnews.com",
-     "titel": "Cuba Strikes Challenge U . S . Adversaries Iran , Russia and China",
-     "link": "https://radio.foxnews.com/2026/12/29/cuba-strikes-challenge-u-s-adversaries-iran-russia-and-china/",
-     "eigentuemer": "gehört Fox Corporation und Fox Broadcasting Company",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Driver dies after car bursts into flames on Sydney Harbour Bridge",
-   "kurz": "",
-   "link": "https://www.bbc.com/news/articles/cwvgge4lgny2o",
-   "quelle": "bbc.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T01:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bbc.com",
-     "titel": "Driver dies after car bursts into flames on Sydney Harbour Bridge",
-     "link": "https://www.bbc.com/news/articles/cwvgge4lgny2o",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "theguardian.com",
-     "titel": "Driver dies after car erupts in flames on Sydney Habour Bridge",
-     "link": "https://www.theguardian.com/australia-news/2026/dec/30/driver-dead-car-fire-flames-sydney-habour-bridge-closed-police",
-     "eigentuemer": "gehört Guardian Media Group",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US - Behörde weitet Untersuchung von Teslas Türschlössern aus",
-   "kurz": "",
-   "link": "https://web.de/magazine/digital/us-behoerde-weitet-untersuchung-teslas-tuerschloessern-43097792",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T01:00:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "web.de",
-     "titel": "US - Behörde weitet Untersuchung von Teslas Türschlössern aus",
-     "link": "https://web.de/magazine/digital/us-behoerde-weitet-untersuchung-teslas-tuerschloessern-43097792",
-     "eigentuemer": "gehört Ionos und United Internet",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "focus.de",
-     "titel": "US - Behörde weitet Untersuchung von Teslas Türschlössern aus",
-     "link": "https://www.focus.de/panorama/welt/us-behoerde-weitet-untersuchung-von-teslas-tuerschloessern-aus_8cb11003-a86c-4101-b6cb-5d18bc684f19.html",
-     "eigentuemer": "gehört Hubert Burda Media",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Erfolgreicher Außeneinsatz: ISS-Astronauten reparieren Kühlpumpe",
-   "kurz": "Kurz vor Weihnachten war an der internationalen Raumstation ISS einer der beiden Kühlkreisläufe ausgefallen. Zur Reparatur mussten sich zwei Astronauten…",
-   "link": "https://www.tagesschau.de/ausland/raumfahrt-iss-reparatur-104.html",
+   "titel": "Druck wächst auf US-Präsident Trump nach Angriff auf Kuba",
+   "kurz": "Druck wächst auf US-Präsident Trump nach Angriff auf Kuba",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1708486.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-30T00:15:00Z",
+   "zeit": "2026-12-29T23:55:40+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -704,181 +232,26 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Erfolgreicher Außeneinsatz: ISS-Astronauten reparieren Kühlpumpe",
-     "link": "https://www.tagesschau.de/ausland/raumfahrt-iss-reparatur-104.html",
+     "titel": "Druck wächst auf US-Präsident Trump nach Angriff auf Kuba",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1708486.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "focus.de",
-     "titel": "Nach drei Außeneinsätzen : Kühlkreislauf der ISS wieder repariert",
-     "link": "https://www.focus.de/panorama/welt/nach-drei-ausseneinsaetzen-kuehlkreislauf-der-iss-wieder-repariert_c85ee93e-e89c-4639-988f-f57b2bbd50e6.html",
-     "eigentuemer": "gehört Hubert Burda Media",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "UNICEF: Mehr als 200 Millionen Kinder brauchen 2027 Hilfe",
-   "kurz": "Etwa jedes zwölfte Kind weltweit wird nach einer Schätzung von UNICEF Deutschland im kommenden Jahr humanitäre Hilfe benötigen. Zu den Hauptgründen zählt das…",
-   "link": "https://www.dw.com/de/unicef-mehr-als-200-millionen-kinder-brauchen-2027-hilfe/a-80312452?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-29T23:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
      "quelle": "Deutsche Welle",
-     "titel": "UNICEF: Mehr als 200 Millionen Kinder brauchen 2027 Hilfe",
-     "link": "https://www.dw.com/de/unicef-mehr-als-200-millionen-kinder-brauchen-2027-hilfe/a-80312452?maca=de-rss-de-all-1119-xml-mrss",
+     "titel": "Trump nach US-Militärschlag gegen Kuba unter Druck",
+     "link": "https://www.dw.com/de/trump-nach-us-militärschlag-gegen-kuba-unter-druck/a-80311906?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "orf.at",
-     "titel": "UNICEF warnt : Mehr als 200 Millionen Kinder brauchen Hilfe",
-     "link": "https://orf.at/stories/3452316/",
-     "eigentuemer": "gehört ORF",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Sean Diddy Combs kommt früher frei",
-   "kurz": "",
-   "link": "https://web.de/magazine/unterhaltung/stars/sean-diddy-combs-frueher-43097744",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-29T22:30:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "web.de",
-     "titel": "Sean Diddy Combs kommt früher frei",
-     "link": "https://web.de/magazine/unterhaltung/stars/sean-diddy-combs-frueher-43097744",
-     "eigentuemer": "gehört Ionos und United Internet",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "focus.de",
-     "titel": "Sean „ Diddy Combs : Entlassungstermin erneut vorverlegt",
-     "link": "https://www.focus.de/kultur/stars/sean-diddy-combs-entlassungstermin-erneut-vorverlegt_96087383-1405-4b78-90c3-4af117b327ed.html",
-     "eigentuemer": "gehört Hubert Burda Media",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Schwache Seawolves mit deutlicher Niederlage",
-   "kurz": "",
-   "link": "https://www.welt.de/regionales/mecklenburg-vorpommern/article6b341f7aa11b8fcd3184e2d2/schwache-seawolves-mit-deutlicher-niederlage.html",
-   "quelle": "welt.de",
-   "sprache": "de",
-   "zeit": "2026-12-29T22:00:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "welt.de",
-     "titel": "Schwache Seawolves mit deutlicher Niederlage",
-     "link": "https://www.welt.de/regionales/mecklenburg-vorpommern/article6b341f7aa11b8fcd3184e2d2/schwache-seawolves-mit-deutlicher-niederlage.html",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "n-tv.de",
-     "titel": "Mecklenburg - Vorpommern : Schwache Seawolves mit deutlicher Niederlage",
-     "link": "https://www.n-tv.de/regionales/mecklenburg-vorpommern/Schwache-Seawolves-mit-deutlicher-Niederlage-id31687948.html",
-     "eigentuemer": "gehört n-tv und RTL Deutschland",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Lunarlink : Musks SpaceX plant Satelliten - Internet für Mond",
-   "kurz": "",
-   "link": "https://www.welt.de/newsticker/dpa_nt/infoline_nt/netzwelt/article6b341ff2a11b8fcd3184e2e4/lunarlink-musks-spacex-plant-satelliten-internet-fuer-mond.html",
-   "quelle": "welt.de",
-   "sprache": "de",
-   "zeit": "2026-12-29T22:00:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "welt.de",
-     "titel": "Lunarlink : Musks SpaceX plant Satelliten - Internet für Mond",
-     "link": "https://www.welt.de/newsticker/dpa_nt/infoline_nt/netzwelt/article6b341ff2a11b8fcd3184e2e4/lunarlink-musks-spacex-plant-satelliten-internet-fuer-mond.html",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "n-tv.de",
-     "titel": "Für selbstwachsende Stadt : SpaceX will Satellitennetz auf dem Mond installieren",
-     "link": "https://www.n-tv.de/wirtschaft/SpaceX-will-Satellitennetz-auf-dem-Mond-installieren-id31687875.html",
-     "eigentuemer": "gehört n-tv und RTL Deutschland",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sieben Verletzte bei Wohnungsbrand in Essen",
-   "kurz": "",
-   "link": "https://www.welt.de/regionales/nrw/article6b341e4da11b8fcd3184e2b3/sieben-verletzte-bei-wohnungsbrand-in-essen.html",
-   "quelle": "welt.de",
-   "sprache": "de",
-   "zeit": "2026-12-29T22:00:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "welt.de",
-     "titel": "Sieben Verletzte bei Wohnungsbrand in Essen",
-     "link": "https://www.welt.de/regionales/nrw/article6b341e4da11b8fcd3184e2b3/sieben-verletzte-bei-wohnungsbrand-in-essen.html",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "n-tv.de",
-     "titel": "Nordrhein - Westfalen : Sieben Verletzte bei Wohnungsbrand in Essen",
-     "link": "https://www.n-tv.de/regionales/nordrhein-westfalen/Sieben-Verletzte-bei-Wohnungsbrand-in-Essen-id31687942.html",
-     "eigentuemer": "gehört n-tv und RTL Deutschland",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Auch London distanziert sich von US-Angriffen auf Kuba",
-   "kurz": "Zunächst war die britische Regierung zurückhaltend - jetzt hat sie erklärt, den US-Militäreinsatz auf Kuba nicht zu unterstützen. Und die Bundesregierung? Ein…",
-   "link": "https://www.tagesschau.de/ausland/amerika/usa-angriff-kuba-102.html",
+   "titel": "Derzeitige Lage in Kuba nach US-Angriff",
+   "kurz": "Derzeitige Lage in Kuba nach US-Angriff",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708428.html",
    "quelle": "Tagesschau",
    "sprache": "de",
    "zeit": "2026-12-29T20:39:14+01:00",
@@ -890,8 +263,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Marie-Kristin Boese, ARD Mexiko-Stadt, zur aktuellen Lage in Kuba einen Tag nach US-Angriff",
-     "link": "https://www.tagesschau.de/video/video-1708304.html",
+     "titel": "Auch London distanziert sich von US-Angriffen auf Kuba",
+     "link": "https://www.tagesschau.de/ausland/amerika/usa-angriff-kuba-102.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1066,12 +439,12 @@
    ]
   },
   {
-   "titel": "Liveblog: ++ Fünfte Person tot geborgen ++",
-   "kurz": "Nach der Explosion eines Mehrfamilienhauses in Leverkusen hat die Staatsanwaltschaft Ermittlungen gegen einen 56-Jährigen aufgenommen. Es könnte sich um eine…",
-   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
+   "titel": "Nach US-Militärschlag in Kuba: Machtwechsel - aber \"keine Vorherrschaft\"?",
+   "kurz": "Trump hat wiederholt klar gemacht, dass er den Sturz der kubanischen Führung will. Nun versichert US-Außenminister Rubio: \"Wir wollen keine Vorherrschaft.\"…",
+   "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-gespraeche-104.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-30T04:12:00+01:00",
+   "zeit": "2026-12-30T07:34:34+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1080,9 +453,400 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Liveblog: ++ Fünfte Person tot geborgen ++",
+     "titel": "Nach US-Militärschlag in Kuba: Machtwechsel - aber \"keine Vorherrschaft\"?",
+     "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-gespraeche-104.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Liveblog zu US-Angriff: ++ Nordkorea verurteilt US-Angriff und will aufrüsten ++",
+   "kurz": "Nordkoreas Machthaber Kim hat die US-Angriffe auf Kuba verurteilt und seine Pläne zum Ausbau des Atomwaffenarsenals bekräftigt. Brasiliens Präsident da Silva…",
+   "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T07:33:57+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Liveblog zu US-Angriff: ++ Nordkorea verurteilt US-Angriff und will aufrüsten ++",
+     "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-102.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Liveblog zum Hauseinsturz in Leverkusen: ++ Siebtes Todesopfer geborgen ++",
+   "kurz": "Nach der Explosion eines Mehrfamilienhauses in Leverkusen wurden inzwischen sieben Tote geborgen. Die Staatsanwaltschaft ermittelt gegen einen 56-Jährigen. Es…",
+   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T07:30:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Liveblog zum Hauseinsturz in Leverkusen: ++ Siebtes Todesopfer geborgen ++",
      "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Neue Angebote und Änderungen in Apotheken ab 2027",
+   "kurz": "Neue Angebote und Änderungen in Apotheken ab 2027",
+   "link": "https://www.tagesschau.de/video/video-1708546.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T07:27:43+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Neue Angebote und Änderungen in Apotheken ab 2027",
+     "link": "https://www.tagesschau.de/video/video-1708546.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1708528.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T07:08:54+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1708528.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "So könnte ein Silvester ohne Böller aussehen",
+   "kurz": "Für manche ein buntes Spektakel, für andere gefährliche Lärm- und Umweltverschmutzung: Die Meinungen zu Silvesterfeuerwerk gehen weit auseinander. Welche…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/silvester-feuerwerk-alternativen-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T06:43:04+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "So könnte ein Silvester ohne Böller aussehen",
+     "link": "https://www.tagesschau.de/inland/gesellschaft/silvester-feuerwerk-alternativen-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
+   "kurz": "The US president has sought to justify Monday's strike on Cuba, which the UN chief says violated international law.",
+   "link": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T06:20:15Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
+     "link": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Zahl der Todesopfer nach Einsturz eines Hauses in Leverkusen steigt",
+   "kurz": "Zahl der Todesopfer nach Einsturz eines Hauses in Leverkusen steigt",
+   "link": "https://www.tagesschau.de/video/video-1708518.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T06:15:11+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Zahl der Todesopfer nach Einsturz eines Hauses in Leverkusen steigt",
+     "link": "https://www.tagesschau.de/video/video-1708518.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Cuba should have 'democracy at all costs', Fidel Castro's exiled daughter tells BBC",
+   "kurz": "Alina Fernández, who lives in the US, says she hopes that military action against Cuba will help bring political change in her homeland.",
+   "link": "https://www.bbc.co.uk/news/videos/cwlyy3x7j8xmo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T06:10:02Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Cuba should have 'democracy at all costs', Fidel Castro's exiled daughter tells BBC",
+     "link": "https://www.bbc.co.uk/news/videos/cwlyy3x7j8xmo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "'The space mission that's kept me awake at night'",
+   "kurz": "Luca Parmitano is training as the pilot for Nasa's next Artemis launch in 2027.",
+   "link": "https://www.bbc.co.uk/news/articles/c95yy5vpmmnlo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T06:05:25Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "'The space mission that's kept me awake at night'",
+     "link": "https://www.bbc.co.uk/news/articles/c95yy5vpmmnlo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "UN Sicherheitsrat kritisiert Angriff der USA auf Kuba",
+   "kurz": "UN Sicherheitsrat kritisiert Angriff der USA auf Kuba",
+   "link": "https://www.tagesschau.de/video/video-1708514.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T05:57:46+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "UN Sicherheitsrat kritisiert Angriff der USA auf Kuba",
+     "link": "https://www.tagesschau.de/video/video-1708514.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wie die Anti-Abtreibungspolitik in Russland funktioniert",
+   "kurz": "Russlands Geburtenrate ist auf den niedrigsten Stand seit Jahrzehnten gefallen. Der Kreml investiert in millionenschwere Kampagnen gegen…",
+   "link": "https://www.dw.com/de/wie-die-anti-abtreibungspolitik-in-russland-funktioniert/a-80066503?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-30T05:48:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Wie die Anti-Abtreibungspolitik in Russland funktioniert",
+     "link": "https://www.dw.com/de/wie-die-anti-abtreibungspolitik-in-russland-funktioniert/a-80066503?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Tankstellen rechnen mit Preissprung nach Silvester",
+   "kurz": "Zum Jahreswechsel dürften Diesel und Benzin deutlich teurer werden. Wer sparen will, sollte schnell noch volltanken, rät der Tankstellenverband.",
+   "link": "https://www.tagesschau.de/wirtschaft/energie/spritpreise-jahreswechsel-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T05:10:26+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Tankstellen rechnen mit Preissprung nach Silvester",
+     "link": "https://www.tagesschau.de/wirtschaft/energie/spritpreise-jahreswechsel-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
+   "kurz": "The journal says it pulled stories by Kailum Graves due to \"troubling\" claims they were AI-generated.",
+   "link": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T05:09:28Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
+     "link": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Adoption rights campaigner Philomena Lee dies",
+   "kurz": "Her search for the son she was forced to give up for adoption inspired the Oscar-nominated film Philomena and lead to real-world change.",
+   "link": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T05:07:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Adoption rights campaigner Philomena Lee dies",
+     "link": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Singapore charges man with assaulting elderly stall owner who patted his daughter's head",
+   "kurz": "A video of the alleged assault in August went viral, sparking sympathy for the elderly noodle stall owner.",
+   "link": "https://www.bbc.co.uk/news/articles/cmwyyd0j8nndo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T05:02:01Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Singapore charges man with assaulting elderly stall owner who patted his daughter's head",
+     "link": "https://www.bbc.co.uk/news/articles/cmwyyd0j8nndo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Ukraine: Russland mit neuen Angriffen vor der Feuerpause",
+   "kurz": "Russland hat nach ukrainischen Angaben in der Nacht wieder Kiew aus der Luft angegriffen. Der ukrainische Präsident Selenskyj hatte zuvor vor einem russischen…",
+   "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriff-waffenruhe-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T04:59:08+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Ukraine: Russland mit neuen Angriffen vor der Feuerpause",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriff-waffenruhe-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Google says cutting-edge AI code stolen in Christmas hack",
+   "kurz": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
+   "link": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T03:43:45Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Google says cutting-edge AI code stolen in Christmas hack",
+     "link": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1112,12 +876,12 @@
    ]
   },
   {
-   "titel": "Google says cutting-edge AI code stolen in Christmas hack",
-   "kurz": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
-   "link": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+   "titel": "Four dead after storms in US northeast as West Coast braces for severe weather",
+   "kurz": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
+   "link": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-30T03:24:29Z",
+   "zeit": "2026-12-30T02:28:36Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1125,171 +889,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bbc.com",
-     "titel": "Google says cutting - edge AI code stolen in Christmas hack",
-     "link": "https://www.bbc.com/news/articles/cw3dd82971jgo",
+     "quelle": "BBC World",
+     "titel": "Four dead after storms in US northeast as West Coast braces for severe weather",
+     "link": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "34 Christians abducted , beheaded in jihadist attack on church in Mozambique",
-   "kurz": "",
-   "link": "https://www.foxnews.com/world/christians-found-beheaded-mozambique-after-jihadists-raid-pre-christmas-church-service",
-   "quelle": "foxnews.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T03:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "foxnews.com",
-     "titel": "34 Christians abducted , beheaded in jihadist attack on church in Mozambique",
-     "link": "https://www.foxnews.com/world/christians-found-beheaded-mozambique-after-jihadists-raid-pre-christmas-church-service",
-     "eigentuemer": "gehört Fox Corporation und Fox Broadcasting Company",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Rep . Adam Smith says Iran posed no imminent threat before Trump war",
-   "kurz": "",
-   "link": "https://www.foxnews.com/media/dem-guest-pushback-ms-now-host-claims-iran-not-imminent-threat-us",
-   "quelle": "foxnews.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T03:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "foxnews.com",
-     "titel": "Rep . Adam Smith says Iran posed no imminent threat before Trump war",
-     "link": "https://www.foxnews.com/media/dem-guest-pushback-ms-now-host-claims-iran-not-imminent-threat-us",
-     "eigentuemer": "gehört Fox Corporation und Fox Broadcasting Company",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "每天只睡6小时 25岁小伙确诊尿毒症 _ 百度搜索",
-   "kurz": "",
-   "link": "https://www.baidu.com/s?wd=%E6%AF%8F%E5%A4%A9%E5%8F%AA%E7%9D%A16%E5%B0%8F%E6%97%B6%2025%E5%B2%81%E5%B0%8F%E4%BC%99%E7%A1%AE%E8%AF%8A%E5%B0%BF%E6%AF%92%E7%97%87",
-   "quelle": "baidu.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "baidu.com",
-     "titel": "每天只睡6小时 25岁小伙确诊尿毒症 _ 百度搜索",
-     "link": "https://www.baidu.com/s?wd=%E6%AF%8F%E5%A4%A9%E5%8F%AA%E7%9D%A16%E5%B0%8F%E6%97%B6%2025%E5%B2%81%E5%B0%8F%E4%BC%99%E7%A1%AE%E8%AF%8A%E5%B0%BF%E6%AF%92%E7%97%87",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Traffic cones , proud gingers and saying aye do - Scotland feel - good stories of 2026",
-   "kurz": "",
-   "link": "https://www.bbc.co.uk/news/articles/cm4gndkj99nvo",
-   "quelle": "bbc.co.uk",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bbc.com",
-     "titel": "Traffic cones , proud gingers and saying aye do - Scotland feel - good stories of 2026",
-     "link": "https://www.bbc.com/news/articles/cm4gndkj99nvo",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Dumfries doctor banned from consulting female patients without chaperone",
-   "kurz": "",
-   "link": "https://www.bbc.co.uk/news/articles/cwz0k0m4g1xmo",
-   "quelle": "bbc.co.uk",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bbc.co.uk",
-     "titel": "Dumfries doctor banned from consulting female patients without chaperone",
-     "link": "https://www.bbc.co.uk/news/articles/cwz0k0m4g1xmo",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Leith celebrates the invasion of the big yellow towers",
-   "kurz": "",
-   "link": "https://www.bbc.co.uk/news/articles/cr782224w9wdo",
-   "quelle": "bbc.co.uk",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bbc.co.uk",
-     "titel": "Leith celebrates the invasion of the big yellow towers",
-     "link": "https://www.bbc.co.uk/news/articles/cr782224w9wdo",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Keine neue Schokolade aus Kakao von gerodeten Flächen",
-   "kurz": "",
-   "link": "https://www.t-online.de/finanzen/aktuelles/id_101596854/keine-neue-schokolade-aus-kakao-von-gerodeten-flaechen.html",
-   "quelle": "t-online.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T02:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "t-online.de",
-     "titel": "Keine neue Schokolade aus Kakao von gerodeten Flächen",
-     "link": "https://www.t-online.de/finanzen/aktuelles/id_101596854/keine-neue-schokolade-aus-kakao-von-gerodeten-flaechen.html",
-     "eigentuemer": "gehört Ströer",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1319,191 +922,7 @@
    ]
   },
   {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1708500.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-30T02:20:59+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1708500.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Spotted Lanternflies Have a Built - In Catapult for Pee . Here How It Works .",
-   "kurz": "",
-   "link": "https://www.vice.com/en/article/spotted-lanternflies-have-a-built-in-catapult-for-pee-heres-how-it-works/",
-   "quelle": "vice.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "vice.com",
-     "titel": "Spotted Lanternflies Have a Built - In Catapult for Pee . Here How It Works .",
-     "link": "https://www.vice.com/en/article/spotted-lanternflies-have-a-built-in-catapult-for-pee-heres-how-it-works/",
-     "eigentuemer": "gehört Vice Media, Inc. und Shane Smith",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Why Silicon Valley Tech Executives Are Reportedly Hiring Witches and Astrologers",
-   "kurz": "",
-   "link": "https://www.vice.com/en/article/silicon-valley-tech-executives-are-reportedly-hiring-witches-and-astrologers/",
-   "quelle": "vice.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "vice.com",
-     "titel": "Why Silicon Valley Tech Executives Are Reportedly Hiring Witches and Astrologers",
-     "link": "https://www.vice.com/en/article/silicon-valley-tech-executives-are-reportedly-hiring-witches-and-astrologers/",
-     "eigentuemer": "gehört Vice Media, Inc. und Shane Smith",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "When Is Slime Rancher 2 Coming to Nintendo Switch 2 ?",
-   "kurz": "",
-   "link": "https://www.vice.com/en/article/when-is-slime-rancher-2-coming-to-nintendo-switch-2/",
-   "quelle": "vice.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "vice.com",
-     "titel": "When Is Slime Rancher 2 Coming to Nintendo Switch 2 ?",
-     "link": "https://www.vice.com/en/article/when-is-slime-rancher-2-coming-to-nintendo-switch-2/",
-     "eigentuemer": "gehört Vice Media, Inc. und Shane Smith",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Assassin Creed Black Flag Resynced Nightmare Mode , Explained",
-   "kurz": "",
-   "link": "https://www.vice.com/en/article/assassins-creed-black-flag-resynced-nightmare-mode-explained/",
-   "quelle": "vice.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "vice.com",
-     "titel": "Assassin Creed Black Flag Resynced Nightmare Mode , Explained",
-     "link": "https://www.vice.com/en/article/assassins-creed-black-flag-resynced-nightmare-mode-explained/",
-     "eigentuemer": "gehört Vice Media, Inc. und Shane Smith",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "People With Depression Have Brains That Look Two Years Older , New Study Finds",
-   "kurz": "",
-   "link": "https://www.vice.com/en/article/people-with-depression-have-brains-that-look-two-years-older-new-study-finds/",
-   "quelle": "vice.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "vice.com",
-     "titel": "People With Depression Have Brains That Look Two Years Older , New Study Finds",
-     "link": "https://www.vice.com/en/article/people-with-depression-have-brains-that-look-two-years-older-new-study-finds/",
-     "eigentuemer": "gehört Vice Media, Inc. und Shane Smith",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Can You Marry Multiple People in Fable ? Here What the Developer Says .",
-   "kurz": "",
-   "link": "https://www.vice.com/en/article/can-you-marry-multiple-people-in-fable-heres-what-the-developer-says/",
-   "quelle": "vice.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "vice.com",
-     "titel": "Can You Marry Multiple People in Fable ? Here What the Developer Says .",
-     "link": "https://www.vice.com/en/article/can-you-marry-multiple-people-in-fable-heres-what-the-developer-says/",
-     "eigentuemer": "gehört Vice Media, Inc. und Shane Smith",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Trump : Rubio führt „ äußerst gute Gespräche mit Kuba",
-   "kurz": "",
-   "link": "https://www.focus.de/politik/ausland/trump-rubio-fuehrt-aeusserst-gute-gespraeche-mit-kuba_a42bd667-b8af-4382-bb91-17c8ea67b737.html",
-   "quelle": "focus.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T02:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "focus.de",
-     "titel": "Trump : Rubio führt „ äußerst gute Gespräche mit Kuba",
-     "link": "https://www.focus.de/politik/ausland/trump-rubio-fuehrt-aeusserst-gute-gespraeche-mit-kuba_a42bd667-b8af-4382-bb91-17c8ea67b737.html",
-     "eigentuemer": "gehört Hubert Burda Media",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US-Außenminister Rubios Rolle bei Trumps Kuba-Projekt",
+   "titel": "Warum Rubio in der Kuba-Krise viel zu verlieren hat",
    "kurz": "US-Außenminister Rubio ist der bekannteste Politiker des Landes mit kubanischen Wurzeln. Allerdings gilt er in Sachen Kuba als eher vorsichtig. Zumal Trumps…",
    "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-rubio-100.html",
    "quelle": "Tagesschau",
@@ -1517,7 +936,7 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "US-Außenminister Rubios Rolle bei Trumps Kuba-Projekt",
+     "titel": "Warum Rubio in der Kuba-Krise viel zu verlieren hat",
      "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-rubio-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
@@ -1540,9 +959,32 @@
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Cuba backlash puts distance between US and European allies",
+     "titel": "Cuba backlash at UN meeting puts distance between US and European allies",
      "link": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Monster storms take aim at California with huge amounts of rain and snow possible",
+   "kurz": "A series of monster storms forecast to bring several days of soaking rains and extraordinary amounts of snow bore down on California while the East Coast…",
+   "link": "https://www.npr.org/2026/12/30/g-s1-161654/monster-storms-california",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-30T01:06:05-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Monster storms take aim at California with huge amounts of rain and snow possible",
+     "link": "https://www.npr.org/2026/12/30/g-s1-161654/monster-storms-california",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1554,7 +996,7 @@
    "link": "https://www.bbc.co.uk/news/articles/cw300l7240gdo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-30T01:30:00Z",
+   "zeit": "2026-12-30T01:03:49Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1562,9 +1004,9 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bbc.com",
-     "titel": "The end of the world ? Why some are worried - and others arent",
-     "link": "https://www.bbc.com/news/articles/cw300l7240gdo",
+     "quelle": "BBC World",
+     "titel": "The end of the world? Why some experts are worried - and others aren't",
+     "link": "https://www.bbc.co.uk/news/articles/cw300l7240gdo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -1572,12 +1014,12 @@
    ]
   },
   {
-   "titel": "Sydney swelters ahead of cool change as BoM forecasts chilly jacket weather for many on New Year Eve | Australia weather",
-   "kurz": "",
-   "link": "https://www.theguardian.com/australia-news/2026/dec/30/sydney-swelters-ahead-of-cool-change-as-bom-forecasts-chilly-jacket-weather-for-many-on-new-years-eve",
-   "quelle": "theguardian.com",
+   "titel": "US: F-16 fighter jets collide on tarmac of Arizona airport",
+   "kurz": "The F-16 jets, which belong to the Taiwanese Air Force, were in Arizona for training exercises. Both pilots escaped without apparent injuries.",
+   "link": "https://www.dw.com/en/us-f-16-fighter-jets-collide-on-tarmac-of-arizona-airport/a-80317757?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-30T01:30:00Z",
+   "zeit": "2026-12-30T01:00:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1585,22 +1027,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "theguardian.com",
-     "titel": "Sydney swelters ahead of cool change as BoM forecasts chilly jacket weather for many on New Year Eve | Australia weather",
-     "link": "https://www.theguardian.com/australia-news/2026/dec/30/sydney-swelters-ahead-of-cool-change-as-bom-forecasts-chilly-jacket-weather-for-many-on-new-years-eve",
-     "eigentuemer": "gehört Guardian Media Group",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "US: F-16 fighter jets collide on tarmac of Arizona airport",
+     "link": "https://www.dw.com/en/us-f-16-fighter-jets-collide-on-tarmac-of-arizona-airport/a-80317757?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "What Your Legacy ? | Kennedy on Timberlake and the Lives Lost in 2026",
-   "kurz": "",
-   "link": "https://radio.foxnews.com/2026/12/29/whats-your-legacy-kennedy-on-timberlake-and-the-lives-lost-in-2026/",
-   "quelle": "radio.foxnews.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T01:30:00Z",
+   "titel": "NABU verleiht Negativpreis für Energiepolitik der Bundesregierung",
+   "kurz": "Seit 1993 verleiht der NABU einen Preis für \"rückschrittliches Engagement\" beim Umweltschutz. In diesem Jahr geht er an Wirtschaftsministerin Reiche -…",
+   "link": "https://www.tagesschau.de/wissen/klima/dino-des-jahres-nabu-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T00:05:20+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1608,22 +1050,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "radio.foxnews.com",
-     "titel": "What Your Legacy ? | Kennedy on Timberlake and the Lives Lost in 2026",
-     "link": "https://radio.foxnews.com/2026/12/29/whats-your-legacy-kennedy-on-timberlake-and-the-lives-lost-in-2026/",
-     "eigentuemer": "gehört Fox Corporation und Fox Broadcasting Company",
+     "quelle": "Tagesschau",
+     "titel": "NABU verleiht Negativpreis für Energiepolitik der Bundesregierung",
+     "link": "https://www.tagesschau.de/wissen/klima/dino-des-jahres-nabu-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Rep . Randy Fine : I Want To See The Cuban People Rise Up and Take Their Country Back",
-   "kurz": "",
-   "link": "https://radio.foxnews.com/2026/12/29/rep-randy-fine-i-want-to-see-the-cuban-people-rise-up-and-take-their-country-back/",
-   "quelle": "radio.foxnews.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T01:30:00Z",
+   "titel": "Böllerverbot und Grenzkontrollen: Wie die Niederlande gegen Einsatz und Einfuhr von Silvester-Feuerwerk vorgeht",
+   "kurz": "Böllerverbot und Grenzkontrollen: Wie die Niederlande gegen Einsatz und Einfuhr von Silvester-Feuerwerk vorgeht",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1708484.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T23:54:38+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1631,22 +1073,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "radio.foxnews.com",
-     "titel": "Rep . Randy Fine : I Want To See The Cuban People Rise Up and Take Their Country Back",
-     "link": "https://radio.foxnews.com/2026/12/29/rep-randy-fine-i-want-to-see-the-cuban-people-rise-up-and-take-their-country-back/",
-     "eigentuemer": "gehört Fox Corporation und Fox Broadcasting Company",
+     "quelle": "Tagesschau",
+     "titel": "Böllerverbot und Grenzkontrollen: Wie die Niederlande gegen Einsatz und Einfuhr von Silvester-Feuerwerk vorgeht",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1708484.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "U . N . Ambassador Michael Waltz on the Fallout from U . S . Strikes on Cuba",
-   "kurz": "",
-   "link": "https://radio.foxnews.com/2026/12/29/u-n-ambassador-michael-waltz-on-the-fallout-from-u-s-strikes-on-cuba/",
-   "quelle": "radio.foxnews.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T01:30:00Z",
+   "titel": "Erfolgreicher Außeneinsatz: ISS-Astronauten reparieren Kühlpumpe",
+   "kurz": "Kurz vor Weihnachten war an der internationalen Raumstation ISS einer der beiden Kühlkreisläufe ausgefallen. Zur Reparatur mussten sich zwei Astronauten…",
+   "link": "https://www.tagesschau.de/ausland/raumfahrt-iss-reparatur-104.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T21:35:10+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1654,22 +1096,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "radio.foxnews.com",
-     "titel": "U . N . Ambassador Michael Waltz on the Fallout from U . S . Strikes on Cuba",
-     "link": "https://radio.foxnews.com/2026/12/29/u-n-ambassador-michael-waltz-on-the-fallout-from-u-s-strikes-on-cuba/",
-     "eigentuemer": "gehört Fox Corporation und Fox Broadcasting Company",
+     "quelle": "Tagesschau",
+     "titel": "Erfolgreicher Außeneinsatz: ISS-Astronauten reparieren Kühlpumpe",
+     "link": "https://www.tagesschau.de/ausland/raumfahrt-iss-reparatur-104.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Democratic lawmakers say Israel should release Palestinian US citizen Hatem Mohtaseb",
-   "kurz": "",
-   "link": "https://www.yahoo.com/news/us/articles/democratic-lawmakers-israel-release-palestinian-234909985.html",
-   "quelle": "yahoo.com",
+   "titel": "Cubans tell of anxiety and fears over what could follow US strikes",
+   "kurz": "The US strike on a Havana shipyard has left Cubans feeling uncertain about what will happen next.",
+   "link": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-30T01:15:00Z",
+   "zeit": "2026-12-29T21:34:32Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1677,22 +1119,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "yahoo.com",
-     "titel": "Democratic lawmakers say Israel should release Palestinian US citizen Hatem Mohtaseb",
-     "link": "https://www.yahoo.com/news/us/articles/democratic-lawmakers-israel-release-palestinian-234909985.html",
-     "eigentuemer": "gehört Verizon Communications und Yahoo",
+     "quelle": "BBC World",
+     "titel": "Cubans tell of anxiety and fears over what could follow US strikes",
+     "link": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Dynamic asset allocation or multi - asset funds : Where should you invest ?",
-   "kurz": "",
-   "link": "https://economictimes.indiatimes.com/mf/analysis/dynamic-vs-multi-asset-funds-which-suits-volatile-markets/articleshow/137154739.cms",
-   "quelle": "economictimes.indiatimes.com",
+   "titel": "Nigeria: ADC appeals ruling against presidential candidate",
+   "kurz": "A leading Nigerian opposition party has urged the country's Supreme Court to ignore a ruling threatening its candidate for the 2027 presidential election.",
+   "link": "https://www.dw.com/en/nigeria-adc-appeals-ruling-against-presidential-candidate/a-80317544?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2026-12-30T01:15:00Z",
+   "zeit": "2026-12-29T21:22:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1700,10 +1142,378 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "economictimes.indiatimes.com",
-     "titel": "Dynamic asset allocation or multi - asset funds : Where should you invest ?",
-     "link": "https://economictimes.indiatimes.com/mf/analysis/dynamic-vs-multi-asset-funds-which-suits-volatile-markets/articleshow/137154739.cms",
-     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Nigeria: ADC appeals ruling against presidential candidate",
+     "link": "https://www.dw.com/en/nigeria-adc-appeals-ruling-against-presidential-candidate/a-80317544?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "By attacking Cuba, what is Trump trying to achieve?",
+   "kurz": "The US attack on Cuba has opened up a new phase in the ongoing conflict between Washington and Havana. DW analyzes Donald Trump's objectives, and considers the…",
+   "link": "https://www.dw.com/en/by-attacking-cuba-what-is-trump-trying-to-achieve/a-80315816?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-29T21:04:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "By attacking Cuba, what is Trump trying to achieve?",
+     "link": "https://www.dw.com/en/by-attacking-cuba-what-is-trump-trying-to-achieve/a-80315816?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Es könnte sich um eine Beziehungstat gehandelt haben\", Rupert Wiederwald, WDR, zu den Ermittlungen in Leverkusen",
+   "kurz": "\"Es könnte sich um eine Beziehungstat gehandelt haben\", Rupert Wiederwald, WDR, zu den Ermittlungen in Leverkusen",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708434.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T20:44:05+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "\"Es könnte sich um eine Beziehungstat gehandelt haben\", Rupert Wiederwald, WDR, zu den Ermittlungen in Leverkusen",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708434.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau 20:00 Uhr",
+   "kurz": "Nach US-Angriff erhebliche Zweifel an Bedrohung der USA durch Kuba, Nach Einsturz eines Hauses in Leverkusen Ermittlungen gegen Hausbewohner, Erneut…",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708430.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T20:32:03+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau 20:00 Uhr",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708430.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Vierschanzentournee: Lindvik siegt, DSV-Adler ganz schwach",
+   "kurz": "Marius Lindvik hat das Auftaktspringen der 75. Vierschanzentournee in Oberstdorf gewonnen. Karl Geiger landete auf Platz 16. Erstmals in 75 Tournee-Jahren…",
+   "link": "https://www.sportschau.de/wintersport/skispringen/vierschanzentournee-oberstdorf-maenner-bericht-karl-geiger-philipp-raimund-marius-lindvik,vierschanzentournee-weltcup-oberstdorf-auftakt-philipp-raimund-karl-geiger-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T19:42:05+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Vierschanzentournee: Lindvik siegt, DSV-Adler ganz schwach",
+     "link": "https://www.sportschau.de/wintersport/skispringen/vierschanzentournee-oberstdorf-maenner-bericht-karl-geiger-philipp-raimund-marius-lindvik,vierschanzentournee-weltcup-oberstdorf-auftakt-philipp-raimund-karl-geiger-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Why has the US struck Cuba and what do we know so far?",
+   "kurz": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.",
+   "link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T19:26:38Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Why has the US struck Cuba and what do we know so far?",
+     "link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Altersarmut trotz Arbeit: Was läuft bei der Rente falsch?",
+   "kurz": "Mehr als 773.000 Seniorinnen und Senioren in Deutschland sind auf Sozialhilfe angewiesen - ein Höchststand bei der Altersarmut. Dabei ginge es auch anders. Von…",
+   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/rente-altersarmut-deutschland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T19:25:24+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Altersarmut trotz Arbeit: Was läuft bei der Rente falsch?",
+     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/rente-altersarmut-deutschland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Unbekannte stehlen Gedenktafel für zerstörte Synagoge in Cottbus",
+   "kurz": "Eine Gedenktafel erinnerte in Cottbus an die jüdische Synagoge, die während der Novemberpogrome der Nationalsozialisten 1938 zerstört worden war. Über die…",
+   "link": "https://www.tagesschau.de/inland/regional/brandenburg/cottbus-synagoge-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T19:18:50+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Unbekannte stehlen Gedenktafel für zerstörte Synagoge in Cottbus",
+     "link": "https://www.tagesschau.de/inland/regional/brandenburg/cottbus-synagoge-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+   "kurz": "Mittwoch ist es im Süden neben Wolken zum Teil sonnig, sonst fällt zum Teil länger anhaltender und ergiebiger Regen. Dazu ist es windig. 4 bis 12 Grad.",
+   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T19:14:57+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Marktbericht: Jahresendrally im DAX geht langsamer weiter",
+   "kurz": "Nach sechs Gewinntagen in Folge hat der DAX erneut zugelegt. Die Aufwärtsbewegung fiel am vorletzten Handelstag des Jahres allerdings verhaltener aus. In den…",
+   "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-jahresendrally-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T18:43:26+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Marktbericht: Jahresendrally im DAX geht langsamer weiter",
+     "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-jahresendrally-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Hawaii volcano breaks record with 59th eruption since 2024",
+   "kurz": "Kilauea volcano on Hawaii’s Big Island erupted for the 59th time since 2024 on 28 December. The lava fountains lasted around two hours.",
+   "link": "https://www.bbc.co.uk/news/videos/cjy55nglq72vo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T17:48:33Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Hawaii volcano breaks record with 59th eruption since 2024",
+     "link": "https://www.bbc.co.uk/news/videos/cjy55nglq72vo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Can Iraq's crackdown on Kataib Hezbollah help Lebanon?",
+   "kurz": "In both Iraq and Lebanon, a paramilitary group with the name Hezbollah, supported by Iran, is challenging the government. Can the two be compared and if so…",
+   "link": "https://www.dw.com/en/can-iraq-s-crackdown-on-kataib-hezbollah-help-lebanon/a-80316366?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-29T17:33:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Can Iraq's crackdown on Kataib Hezbollah help Lebanon?",
+     "link": "https://www.dw.com/en/can-iraq-s-crackdown-on-kataib-hezbollah-help-lebanon/a-80316366?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "More than just doner: 65 years of Turkish cuisine in Germany",
+   "kurz": "Turkish immigrants have enriched Germany’s food culture far beyond the doner kebab. Many Turkish dishes have long been everyday staples. But few people realize…",
+   "link": "https://www.dw.com/en/more-than-just-doner-65-years-of-turkish-cuisine-in-germany/a-80135254?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-29T17:19:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "More than just doner: 65 years of Turkish cuisine in Germany",
+     "link": "https://www.dw.com/en/more-than-just-doner-65-years-of-turkish-cuisine-in-germany/a-80135254?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "UN Condemns U.S. Strikes while Miami cheers",
+   "kurz": "International criticism of the U.S. strikes on Cuba is growing, while reactions from Havana and Miami reflect sharply differing views of Washington's actions.",
+   "link": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-29T17:11:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "UN Condemns U.S. Strikes while Miami cheers",
+     "link": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Report says New Jersey organ transplant organization's practices put patients at risk",
+   "kurz": "According to a new congressional report, an organ procurement organization in New Jersey and a hospital in New York have engaged in unethical actions.",
+   "link": "https://www.npr.org/2026/12/29/nx-s1-6095295/report-says-new-jersey-organ-transplant-organizations-practices-put-patients-at-risk",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-29T17:08:49-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Report says New Jersey organ transplant organization's practices put patients at risk",
+     "link": "https://www.npr.org/2026/12/29/nx-s1-6095295/report-says-new-jersey-organ-transplant-organizations-practices-put-patients-at-risk",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wie Weidel und Höcke sich annäherten",
+   "kurz": "Einst wollte Alice Weidel den thüringischen Landeschef Björn Höcke aus der AfD werfen. Inzwischen sucht sie demonstrativ seine Nähe. Wie kam es dazu, dass aus…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/weidel-hoecke-afd-annaeherung-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T17:04:43+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wie Weidel und Höcke sich annäherten",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/weidel-hoecke-afd-annaeherung-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in Einfacher Sprache",
+   "kurz": "tagesschau in Einfacher Sprache",
+   "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1622.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T16:53:54+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in Einfacher Sprache",
+     "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1622.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
