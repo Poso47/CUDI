@@ -1,80 +1,106 @@
 {
- "erzeugt": "2026-12-30T06:37:19Z",
- "anzahl": 6,
+ "erzeugt": "2026-12-30T12:33:49Z",
+ "anzahl": 5,
  "nur_ausland": 1,
- "hinweise": [],
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Muslims in German town to lose prayer space after AfD resolution",
-   "kurz": "Velten's Muslim and Christian leaders criticise the town council's decision to drop the group's prayer lease.",
-   "link": "https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution?traffic_source=rss",
+   "titel": "Resident investigated after eight killed in German building collapse",
+   "kurz": "A seven-year-old girl was among those killed. Police say they are investigating footage that appears to show a glow in the building before the incident.",
+   "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
    "sprache": "en",
-   "zeit": "2026-12-30T00:56:56Z",
-   "ausland_quellen": 2,
+   "zeit": "2026-12-30T13:05:20+05:30",
+   "ausland_quellen": 4,
    "laender": [
-    "Katar",
-    "Türkei"
+    "Frankreich",
+    "Großbritannien",
+    "Indien",
+    "Nigeria"
    ],
    "laender_einig": [
-    "Katar",
-    "Türkei"
+    "Frankreich",
+    "Großbritannien",
+    "Indien",
+    "Nigeria"
    ],
-   "bestaetigt_laender": false,
+   "bestaetigt_laender": true,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Al Jazeera (Katar): Muslims in German town to lose prayer space after AfD resolution",
-    "Anadolu (Türkei): Muslim community in German town set to lose prayer space after far-right AfD initiative"
+    "BBC Europe (Großbritannien): Resident investigated after eight killed in German building collapse",
+    "Le Monde (en) (Frankreich): German building collapse death toll rises to eight",
+    "The Hindu (Indien): Germany building collapse: seven killed; police suspect deliberate explosion"
    ],
-   "staatsnah": [
-    "Al Jazeera",
-    "Anadolu"
-   ],
+   "staatsnah": [],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 2,
+   "unabhaengig_n": 4,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [],
+   "eigentuemer_unbekannt": [
+    "Punch (Nigeria)"
+   ],
    "quellen": [
     {
-     "quelle": "Al Jazeera",
-     "land": "Katar",
-     "art": "staatsnah",
+     "quelle": "BBC Europe",
+     "land": "Großbritannien",
+     "art": "öffentlich-rechtlich",
      "beteiligt": false,
-     "titel": "Muslims in German town to lose prayer space after AfD resolution",
-     "link": "https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution?traffic_source=rss",
-     "eigentuemer": "staatlich (Katar)",
+     "titel": "Resident investigated after eight killed in German building collapse",
+     "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
-     "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
-     "eigentuemer": "staatlich (Türkei)",
+     "titel": "German building collapse death toll rises to eight",
+     "link": "https://www.lemonde.fr/en/international/article/2026/12/30/german-building-collapse-death-toll-rises-to-8-amid-investigation-into-reported-explosion_6816295_4.html",
+     "eigentuemer": "gehört Groupe Le Monde",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "The Hindu",
+     "land": "Indien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Germany building collapse: seven killed; police suspect deliberate explosion",
+     "link": "https://www.thehindu.com/news/international/germany-building-collapse-seven-killed-police-suspect-deliberate-explosion/article71871678.ece",
+     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Punch",
+     "land": "Nigeria",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "German building collapse death toll rises to eight",
+     "link": "https://punchng.com/german-building-collapse-death-toll-rises-to-eight/?utm_source=rss.punchng.com&utm_medium=web",
+     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Gazze destekçisine yumruk atan Berlin polisinin cezası ertelendi",
-   "kurz": "",
-   "link": "https://www.yeniakit.com.tr/haber/gazze-destekcisine-yumruk-atan-berlin-polisinin-cezasi-ertelendi-2041605.html",
-   "sprache": "tr",
-   "zeit": "2026-12-30T05:45:00Z",
+   "titel": "Spritpreise zum Jahresausklang deutlich unter zwei Euro je Liter",
+   "kurz": "Nach wie vor gibt es ein Ost-West-Gefälle bei den Tankstellenpreisen. Die 12-Uhr-Regel nach österreichischem Vorbild wird in Deutschland abgeschafft",
+   "link": "https://www.derstandard.at/story/3000000356399/spritpreise-zum-jahresausklang-deutlich-unter-zwei-euro-je-liter?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-30T12:21:06Z",
    "ausland_quellen": 1,
    "laender": [
-    "Turkey"
+    "Österreich"
    ],
    "laender_einig": [
-    "Turkey"
+    "Österreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "yeniakit.com.tr (Turkey): Gazze destekçisine yumruk atan Berlin polisinin cezası ertelendi"
+    "Der Standard (Österreich): Spritpreise zum Jahresausklang deutlich unter zwei Euro je Liter"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -84,34 +110,34 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "yeniakit.com.tr",
-     "land": "Turkey",
-     "art": "unbekannt",
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "Gazze destekçisine yumruk atan Berlin polisinin cezası ertelendi",
-     "link": "https://www.yeniakit.com.tr/haber/gazze-destekcisine-yumruk-atan-berlin-polisinin-cezasi-ertelendi-2041605.html",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "Spritpreise zum Jahresausklang deutlich unter zwei Euro je Liter",
+     "link": "https://www.derstandard.at/story/3000000356399/spritpreise-zum-jahresausklang-deutlich-unter-zwei-euro-je-liter?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "100 Condensadores De Película MKT De 150nF , 250V , Axial , RFT , TGL43199 , 15mm De Largo , Alemania Película Axial 250V 0 . 15uF RFT Lote 100",
-   "kurz": "",
-   "link": "https://www.motorward.com/cula-MKT-De-150nF-250V-Axial-RFT-TGL43199-15mm-De-Largo-891170",
-   "sprache": "es",
-   "zeit": "2026-12-30T05:45:00Z",
+   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
+   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+   "sprache": "de",
+   "zeit": "2026-12-30T08:02:41Z",
    "ausland_quellen": 1,
    "laender": [
-    "United States"
+    "Schweiz"
    ],
    "laender_einig": [
-    "United States"
+    "Schweiz"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "motorward.com (United States): 100 Condensadores De Película MKT De 150nF , 250V , Axial , RFT , TGL43199 , 15mm De Largo , Alemania Película Axial 250V 0 . 15uF RFT Lote…"
+    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -121,13 +147,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "motorward.com",
-     "land": "United States",
-     "art": "unbekannt",
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "100 Condensadores De Película MKT De 150nF , 250V , Axial , RFT , TGL43199 , 15mm De Largo , Alemania Película Axial 250V 0 . 15uF RFT Lote 100",
-     "link": "https://www.motorward.com/cula-MKT-De-150nF-250V-Axial-RFT-TGL43199-15mm-De-Largo-891170",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -172,24 +198,26 @@
    ]
   },
   {
-   "titel": "Es alemán, llegó hace dos meses a Mar del Plata y quedó fascinado con el mate y “la joda”",
-   "kurz": "Un joven fue abordado por un cronista de LN+ y contó por qué eligió La Feliz como “su nuevo hogar”; además, reveló qué es lo que más disfruta de las costumbres…",
-   "link": "https://www.lanacion.com.ar/lifestyle/el-aleman-que-se-mudo-a-mar-del-plata-y-quedo-fascinado-con-el-mate-y-la-joda-nid29122026/",
-   "sprache": "es",
-   "zeit": "2026-12-29T23:51:11Z",
+   "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
+   "kurz": "Local Christian communities criticize decision as Protestant parish offers alternative venue for Muslim worshippers",
+   "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
+   "sprache": "en",
+   "zeit": "2026-12-29T23:45:14+03:00",
    "ausland_quellen": 1,
    "laender": [
-    "Argentinien"
+    "Türkei"
    ],
    "laender_einig": [
-    "Argentinien"
+    "Türkei"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "La Nación (Argentinien): Es alemán, llegó hace dos meses a Mar del Plata y quedó fascinado con el mate y “la joda”"
+    "Anadolu (Türkei): Muslim community in German town set to lose prayer space after far-right AfD initiative"
    ],
-   "staatsnah": [],
+   "staatsnah": [
+    "Anadolu"
+   ],
    "deutsch_quellen": [],
    "nur_ausland": false,
    "unabhaengig_n": 1,
@@ -197,50 +225,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "La Nación",
-     "land": "Argentinien",
-     "art": "privat",
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
      "beteiligt": false,
-     "titel": "Es alemán, llegó hace dos meses a Mar del Plata y quedó fascinado con el mate y “la joda”",
-     "link": "https://www.lanacion.com.ar/lifestyle/el-aleman-que-se-mudo-a-mar-del-plata-y-quedo-fascinado-con-el-mate-y-la-joda-nid29122026/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Österreich übernimmt Uno-Sicherheitsratssitz mit 1. Jänner",
-   "kurz": "Außenministerin Meinl-Reisinger reist im Jänner nach New York. Österreich setzte sich bei der Wahl gegen Deutschland durch",
-   "link": "https://www.derstandard.at/story/3000000356326/214sterreich-252bernimmt-uno-sicherheitsratssitz-mit-1-j228nner?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-30T05:24:52Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Österreich"
-   ],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Österreich übernimmt Uno-Sicherheitsratssitz mit 1. Jänner"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Österreich übernimmt Uno-Sicherheitsratssitz mit 1. Jänner",
-     "link": "https://www.derstandard.at/story/3000000356326/214sterreich-252bernimmt-uno-sicherheitsratssitz-mit-1-j228nner?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
+     "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
+     "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
+     "eigentuemer": "staatlich (Türkei)",
      "zaehlt_nicht": ""
     }
    ]
