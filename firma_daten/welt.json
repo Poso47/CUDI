@@ -1,53 +1,69 @@
 {
- "erzeugt": "2026-12-30T00:44:26Z",
- "anzahl": 8,
- "nur_ausland": 0,
+ "erzeugt": "2026-12-30T06:37:19Z",
+ "anzahl": 6,
+ "nur_ausland": 1,
  "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Disparition de Luka en Allemagne : les conclusions inquiétantes de la police après de nouvelles fouilles minutieuses",
-   "kurz": "",
-   "link": "https://www.closermag.fr/faits_divers/disparition-de-luka-en-allemagne-les-conclusions-inquietantes-de-la-police-apres-de-nouvelles-fouilles-minutieuses-3677119",
-   "sprache": "fr",
-   "zeit": "2026-12-30T00:15:00Z",
-   "ausland_quellen": 1,
+   "titel": "Muslims in German town to lose prayer space after AfD resolution",
+   "kurz": "Velten's Muslim and Christian leaders criticise the town council's decision to drop the group's prayer lease.",
+   "link": "https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution?traffic_source=rss",
+   "sprache": "en",
+   "zeit": "2026-12-30T00:56:56Z",
+   "ausland_quellen": 2,
    "laender": [
-    "France"
+    "Katar",
+    "Türkei"
    ],
    "laender_einig": [
-    "France"
+    "Katar",
+    "Türkei"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "closermag.fr (France): Disparition de Luka en Allemagne : les conclusions inquiétantes de la police après de nouvelles fouilles minutieuses"
+    "Al Jazeera (Katar): Muslims in German town to lose prayer space after AfD resolution",
+    "Anadolu (Türkei): Muslim community in German town set to lose prayer space after far-right AfD initiative"
    ],
-   "staatsnah": [],
+   "staatsnah": [
+    "Al Jazeera",
+    "Anadolu"
+   ],
    "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
+   "nur_ausland": true,
+   "unabhaengig_n": 2,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "closermag.fr",
-     "land": "France",
-     "art": "unbekannt",
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
      "beteiligt": false,
-     "titel": "Disparition de Luka en Allemagne : les conclusions inquiétantes de la police après de nouvelles fouilles minutieuses",
-     "link": "https://www.closermag.fr/faits_divers/disparition-de-luka-en-allemagne-les-conclusions-inquietantes-de-la-police-apres-de-nouvelles-fouilles-minutieuses-3677119",
-     "eigentuemer": "gehört Reworld Media",
+     "titel": "Muslims in German town to lose prayer space after AfD resolution",
+     "link": "https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
+     "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
+     "eigentuemer": "staatlich (Türkei)",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Almanya | Veltende AfDden Müslümanlara ibadet yeri kısıtlaması",
+   "titel": "Gazze destekçisine yumruk atan Berlin polisinin cezası ertelendi",
    "kurz": "",
-   "link": "https://bianet.org/haber/almanya-velten-de-afd-den-muslumanlar-a-ibadet-yeri-kisitlamasi-326749",
+   "link": "https://www.yeniakit.com.tr/haber/gazze-destekcisine-yumruk-atan-berlin-polisinin-cezasi-ertelendi-2041605.html",
    "sprache": "tr",
-   "zeit": "2026-12-30T00:15:00Z",
+   "zeit": "2026-12-30T05:45:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Turkey"
@@ -58,7 +74,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "bianet.org (Turkey): Almanya | Veltende AfDden Müslümanlara ibadet yeri kısıtlaması"
+    "yeniakit.com.tr (Turkey): Gazze destekçisine yumruk atan Berlin polisinin cezası ertelendi"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -68,13 +84,89 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bianet.org",
+     "quelle": "yeniakit.com.tr",
      "land": "Turkey",
      "art": "unbekannt",
      "beteiligt": false,
-     "titel": "Almanya | Veltende AfDden Müslümanlara ibadet yeri kısıtlaması",
-     "link": "https://bianet.org/haber/almanya-velten-de-afd-den-muslumanlar-a-ibadet-yeri-kisitlamasi-326749",
+     "titel": "Gazze destekçisine yumruk atan Berlin polisinin cezası ertelendi",
+     "link": "https://www.yeniakit.com.tr/haber/gazze-destekcisine-yumruk-atan-berlin-polisinin-cezasi-ertelendi-2041605.html",
      "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "100 Condensadores De Película MKT De 150nF , 250V , Axial , RFT , TGL43199 , 15mm De Largo , Alemania Película Axial 250V 0 . 15uF RFT Lote 100",
+   "kurz": "",
+   "link": "https://www.motorward.com/cula-MKT-De-150nF-250V-Axial-RFT-TGL43199-15mm-De-Largo-891170",
+   "sprache": "es",
+   "zeit": "2026-12-30T05:45:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "United States"
+   ],
+   "laender_einig": [
+    "United States"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "motorward.com (United States): 100 Condensadores De Película MKT De 150nF , 250V , Axial , RFT , TGL43199 , 15mm De Largo , Alemania Película Axial 250V 0 . 15uF RFT Lote…"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "motorward.com",
+     "land": "United States",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "100 Condensadores De Película MKT De 150nF , 250V , Axial , RFT , TGL43199 , 15mm De Largo , Alemania Película Axial 250V 0 . 15uF RFT Lote 100",
+     "link": "https://www.motorward.com/cula-MKT-De-150nF-250V-Axial-RFT-TGL43199-15mm-De-Largo-891170",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "2026: The year Chinese competition upended the 'German model'",
+   "kurz": "Challenged by China in its industrial strongholds, Europe’s former export powerhouse is rethinking its long-held beliefs about free trade, public debt and the…",
+   "link": "https://www.lemonde.fr/en/economy/article/2026/12/30/2026-the-year-chinese-competition-upended-the-german-model_6816031_19.html",
+   "sprache": "en",
+   "zeit": "2026-12-30T02:52:43+01:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Frankreich"
+   ],
+   "laender_einig": [
+    "Frankreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Hongkong/China"
+   ],
+   "zusammenfassung": [
+    "Le Monde (en) (Frankreich): 2026: The year Chinese competition upended the 'German model'"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Le Monde (en)",
+     "land": "Frankreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "2026: The year Chinese competition upended the 'German model'",
+     "link": "https://www.lemonde.fr/en/economy/article/2026/12/30/2026-the-year-chinese-competition-upended-the-german-model_6816031_19.html",
+     "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
     }
    ]
@@ -117,100 +209,22 @@
    ]
   },
   {
-   "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
-   "kurz": "Local Christian communities criticize decision as Protestant parish offers alternative venue for Muslim worshippers",
-   "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
-   "sprache": "en",
-   "zeit": "2026-12-29T23:45:14+03:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Türkei"
-   ],
-   "laender_einig": [
-    "Türkei"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Anadolu (Türkei): Muslim community in German town set to lose prayer space after far-right AfD initiative"
-   ],
-   "staatsnah": [
-    "Anadolu"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
-     "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
-     "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Building collapse in Germany : Two more victims found as investigators examine possibility of deliberate explosion",
-   "kurz": "",
-   "link": "https://albeu.com/english/building-collapse-in-germany-two-more-victims-found-as-investigators-examine-possibility-of-deliberate-explosion/1159394/",
-   "sprache": "en",
-   "zeit": "2026-12-29T23:45:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Albania"
-   ],
-   "laender_einig": [
-    "Albania"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "albeu.com (Albania): Building collapse in Germany : Two more victims found as investigators examine possibility of deliberate explosion"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "albeu.com",
-     "land": "Albania",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Building collapse in Germany : Two more victims found as investigators examine possibility of deliberate explosion",
-     "link": "https://albeu.com/english/building-collapse-in-germany-two-more-victims-found-as-investigators-examine-possibility-of-deliberate-explosion/1159394/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "DER ANDERE BLICK - Die Linkspartei empört sich über Waffenlieferungen nach Israel – dabei verdankt Deutschland dem Land ein Stück seiner Sicherheit",
-   "kurz": "Von der deutsch-israelischen Rüstungskooperation profitieren beide Seiten. Angesichts der zunehmend unsicheren Weltlage ist sie für Berlin von strategischem…",
-   "link": "https://www.nzz.ch/der-andere-blick/die-linkspartei-empoert-sich-ueber-waffenlieferungen-nach-israel-dabei-verdankt-deutschland-dem-land-ein-stueck-seiner-sicherheit-ld.10102636",
+   "titel": "Österreich übernimmt Uno-Sicherheitsratssitz mit 1. Jänner",
+   "kurz": "Außenministerin Meinl-Reisinger reist im Jänner nach New York. Österreich setzte sich bei der Wahl gegen Deutschland durch",
+   "link": "https://www.derstandard.at/story/3000000356326/214sterreich-252bernimmt-uno-sicherheitsratssitz-mit-1-j228nner?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-29T17:00:00Z",
+   "zeit": "2026-12-30T05:24:52Z",
    "ausland_quellen": 1,
    "laender": [
-    "Schweiz"
+    "Österreich"
    ],
-   "laender_einig": [
-    "Schweiz"
-   ],
+   "laender_einig": [],
    "bestaetigt_laender": false,
    "beteiligte_laender": [
-    "Israel"
+    "Österreich"
    ],
    "zusammenfassung": [
-    "NZZ (Schweiz): DER ANDERE BLICK - Die Linkspartei empört sich über Waffenlieferungen nach Israel – dabei verdankt Deutschland dem Land ein Stück seiner…"
+    "Der Standard (Österreich): Österreich übernimmt Uno-Sicherheitsratssitz mit 1. Jänner"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -220,92 +234,13 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "NZZ",
-     "land": "Schweiz",
+     "quelle": "Der Standard",
+     "land": "Österreich",
      "art": "privat",
-     "beteiligt": false,
-     "titel": "DER ANDERE BLICK - Die Linkspartei empört sich über Waffenlieferungen nach Israel – dabei verdankt Deutschland dem Land ein Stück seiner Sicherheit",
-     "link": "https://www.nzz.ch/der-andere-blick/die-linkspartei-empoert-sich-ueber-waffenlieferungen-nach-israel-dabei-verdankt-deutschland-dem-land-ein-stueck-seiner-sicherheit-ld.10102636",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Europe reacts carefully to Cuba strikes as Russia and China seize the moment",
-   "kurz": "Paris, Berlin and London called for respect for international law but stopped short of condemning Monday's attack on Havana, while China and Russia denounced…",
-   "link": "https://www.lemonde.fr/en/international/article/2026/12/29/europe-reacts-carefully-to-cuba-strikes-as-russia-and-china-seize-the-moment_6815305_4.html",
-   "sprache": "en",
-   "zeit": "2026-12-29T10:43:25+01:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Hongkong/China",
-    "Russland"
-   ],
-   "zusammenfassung": [
-    "Le Monde (en) (Frankreich): Europe reacts carefully to Cuba strikes as Russia and China seize the moment"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Europe reacts carefully to Cuba strikes as Russia and China seize the moment",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/29/europe-reacts-carefully-to-cuba-strikes-as-russia-and-china-seize-the-moment_6815305_4.html",
-     "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Chinese robots challenge German mechanical engineering in Baden-Württemberg",
-   "kurz": "Bosch's former premises in Schwäbisch Gmünd are now home to Estun, a sign of a major shift. In 2026, for the first time, Germany is projected to import more…",
-   "link": "https://www.lemonde.fr/en/economy/article/2026/12/29/in-baden-wurttemberg-chinese-robots-challenge-german-mechanical-engineering_6815107_19.html",
-   "sprache": "en",
-   "zeit": "2026-12-29T02:53:44+01:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Hongkong/China"
-   ],
-   "zusammenfassung": [
-    "Le Monde (en) (Frankreich): Chinese robots challenge German mechanical engineering in Baden-Württemberg"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Chinese robots challenge German mechanical engineering in Baden-Württemberg",
-     "link": "https://www.lemonde.fr/en/economy/article/2026/12/29/in-baden-wurttemberg-chinese-robots-challenge-german-mechanical-engineering_6815107_19.html",
-     "eigentuemer": "gehört Groupe Le Monde",
+     "beteiligt": true,
+     "titel": "Österreich übernimmt Uno-Sicherheitsratssitz mit 1. Jänner",
+     "link": "https://www.derstandard.at/story/3000000356326/214sterreich-252bernimmt-uno-sicherheitsratssitz-mit-1-j228nner?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
