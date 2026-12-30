@@ -1,59 +1,12 @@
 {
- "erzeugt": "2026-12-29T21:39:07Z",
+ "erzeugt": "2026-12-30T00:49:19Z",
  "anzahl": 60,
- "bestaetigt": 13,
+ "bestaetigt": 11,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
-  {
-   "titel": "Saudi Arabia intercepts three drones over its airspace fired by the Houthis from the Houthi-controlled territory of Yemen .",
-   "kurz": "",
-   "link": "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest",
-   "quelle": "Wikipedia · Al Jazeera",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 4,
-   "unabhaengig_n": 4,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "At least three civilians are killed during fighting in Taiz , Yemen , between the Houthis and Yemen's internationally-recognized government…",
-     "link": "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest",
-     "eigentuemer": "staatlich (Katar)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Middle East Eye",
-     "titel": "A Houthi missile hits a transformer at a power station in Jeddah , Saudi Arabia .",
-     "link": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-hit-power-station-jeddah-saudi-arabia",
-     "eigentuemer": "finanziert von Katar",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "Debris from an intercepted Houthi missile killed two women, an Egyptian and a Syrian , and injures 24 other people in Riyadh , Saudi Arabia…",
-     "link": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Ynetnews",
-     "titel": "At least 123 people are injured, including 37 police officers , during clashes at right-wing anti-government protests against prime…",
-     "link": "https://www.ynetnews.com/article/rkydett117x",
-     "eigentuemer": "gehört Jedi’ot Acharonot und Arnon Mozes",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
   {
    "titel": "After sweeping victories, Serbia's Student List must now get to work",
    "kurz": "Chemistry academic Radomir Saicic was the clear winner of Serbia's presidential election. Now, the student-led protest movement faces its first real test…",
@@ -133,6 +86,45 @@
    ]
   },
   {
+   "titel": "The Houthis update the death toll from the Saudi Arabian airstrike on Mocha, Yemen , to 37 people killed.",
+   "kurz": "",
+   "link": "https://www.reuters.com/world/middle-east/houthi-run-saba-says-more-than-10-killed-reported-saudi-strike-yemens-mocha-2026-12-28/",
+   "quelle": "Wikipedia · Reuters",
+   "sprache": "en",
+   "zeit": "",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "Debris from an intercepted Houthi missile killed two women, an Egyptian and a Syrian , and injures 24 other people in Riyadh , Saudi Arabia…",
+     "link": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "At least three civilians are killed during fighting in Taiz , Yemen , between the Houthis and Yemen's internationally-recognized government…",
+     "link": "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Middle East Eye",
+     "titel": "A Houthi missile hits a transformer at a power station in Jeddah , Saudi Arabia .",
+     "link": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-hit-power-station-jeddah-saudi-arabia",
+     "eigentuemer": "finanziert von Katar",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Angriff auf Kuba bringt USA im UN-Sicherheitsrat scharfe Kritik ein",
    "kurz": "Die USA bleiben auch bei einer Sondersitzung im UN-Sicherheitsrat bei ihrer Darstellung: Kuba habe ein für die USA gefährliches Arsenal aufgebaut. Insbesondere…",
    "link": "https://www.tagesschau.de/ausland/amerika/usa-angriff-kuba-104.html",
@@ -158,37 +150,6 @@
      "titel": "Kuba bricht nach Angriff diplomatische Beziehungen zu USA ab",
      "link": "https://www.dw.com/de/kuba-bricht-nach-angriff-diplomatische-beziehungen-zu-usa-ab/a-80303578?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-   "kurz": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
-   "link": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-29T20:40:58Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-     "link": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting",
-     "link": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
-     "eigentuemer": "gehört NPR",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -352,39 +313,6 @@
    ]
   },
   {
-   "titel": "Eight people are killed in Russian drone strikes in Kyiv and Barvinkove , Kharkiv Oblast , Ukraine . DTEK reports that the attacks caused…",
-   "kurz": "Eight people are killed in Russian drone strikes in Kyiv and Barvinkove , Kharkiv Oblast , Ukraine . DTEK reports that the attacks caused power outages across…",
-   "link": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire",
-   "quelle": "Wikipedia · AFP via France 24",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "abcnews.com"
-   ],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · AFP via France 24",
-     "titel": "Eight people are killed in Russian drone strikes in Kyiv and Barvinkove , Kharkiv Oblast , Ukraine . DTEK reports that the attacks caused…",
-     "link": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire",
-     "eigentuemer": "staatlich (Frankreich)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · ABC News",
-     "titel": "Five people are killed and more than 20 others are injured from renewed Russian attacks across the Ukrainian cities of Kyiv , Sloviansk …",
-     "link": "https://abcnews.com/International/russian-strikes-kill-2-injure-20-ukraine-after/story?id=139184448",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "At least 23 civilians are killed and 33 others are injured in clashes between the Sudanese Armed Forces and Rapid Support Forces in and…",
    "kurz": "At least 23 civilians are killed and 33 others are injured in clashes between the Sudanese Armed Forces and Rapid Support Forces in and around Metemma , Amhara…",
    "link": "https://mereja.com/index/840927",
@@ -444,6 +372,144 @@
      "link": "https://www.aljazeera.com/news/2026/12/28/gunmen-kill-at-least-21-in-nigerias-northwest-ahead-of-election-rally",
      "eigentuemer": "staatlich (Katar)",
      "gruppe": 1,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "US-Außenminister Rubios Rolle bei Trumps Kuba-Projekt",
+   "kurz": "US-Außenminister Rubio ist der bekannteste Politiker des Landes mit kubanischen Wurzeln. Allerdings gilt er in Sachen Kuba als eher vorsichtig. Zumal Trumps…",
+   "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-rubio-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T01:39:41+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "US-Außenminister Rubios Rolle bei Trumps Kuba-Projekt",
+     "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-rubio-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Liveblog: ++ Fünfte Person tot geborgen ++",
+   "kurz": "Nach der Explosion eines Mehrfamilienhauses in Leverkusen hat die Staatsanwaltschaft Ermittlungen gegen einen 56-Jährigen aufgenommen. Es könnte sich um eine…",
+   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T01:07:00+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Liveblog: ++ Fünfte Person tot geborgen ++",
+     "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "NABU verleiht Negativpreis für Energiepolitik der Bundesregierung",
+   "kurz": "Seit 1993 verleiht der NABU einen Preis für \"rückschrittliches Engagement\" beim Umweltschutz. In diesem Jahr geht er an Wirtschaftsministerin Reiche -…",
+   "link": "https://www.tagesschau.de/wissen/klima/dino-des-jahres-nabu-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T00:05:20+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "NABU verleiht Negativpreis für Energiepolitik der Bundesregierung",
+     "link": "https://www.tagesschau.de/wissen/klima/dino-des-jahres-nabu-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Markt der langen Gesichter: Wenn ungeliebte Weihnachtsgeschenke unter den Hammer kommen",
+   "kurz": "Markt der langen Gesichter: Wenn ungeliebte Weihnachtsgeschenke unter den Hammer kommen",
+   "link": "https://www.tagesschau.de/tagesthemen/video-1708490.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T23:58:38+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Markt der langen Gesichter: Wenn ungeliebte Weihnachtsgeschenke unter den Hammer kommen",
+     "link": "https://www.tagesschau.de/tagesthemen/video-1708490.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Four dead after storms in US northeast as West Coast braces for more severe weather",
+   "kurz": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
+   "link": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T23:46:29Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Four dead after storms in US northeast as West Coast braces for more severe weather",
+     "link": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Liveblog zu US-Angriff: ++ Kuba nimmt offenbar mehrere Regime-Gegner fest ++",
+   "kurz": "In Kuba sind offenbar nach dem US-Angriff mehrere Dissidenten verhaftet worden. Russlands Präsident Putin erklärte sich in einem Telefonat mit Kubas Präsident…",
+   "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-29T22:59:03+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Liveblog zu US-Angriff: ++ Kuba nimmt offenbar mehrere Regime-Gegner fest ++",
+     "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
@@ -518,29 +584,6 @@
    ]
   },
   {
-   "titel": "Liveblog zu US-Angriff: ++ Kuba nimmt offenbar mehrere Regime-Gegner fest ++",
-   "kurz": "In Kuba sind offenbar nach dem US-Angriff mehrere Dissidenten verhaftet worden. Russlands Präsident Putin erklärte sich in einem Telefonat mit Kubas Präsident…",
-   "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T21:23:20+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Liveblog zu US-Angriff: ++ Kuba nimmt offenbar mehrere Regime-Gegner fest ++",
-     "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Nigeria: ADC appeals ruling against presidential candidate",
    "kurz": "A leading Nigerian opposition party has urged the country's Supreme Court to ignore a ruling threatening its candidate for the 2027 presidential election.",
    "link": "https://www.dw.com/en/nigeria-adc-appeals-ruling-against-presidential-candidate/a-80317544?maca=en-rss-en-all-1573-xml-mrss",
@@ -581,52 +624,6 @@
      "titel": "By attacking Cuba, what is Trump trying to achieve?",
      "link": "https://www.dw.com/en/by-attacking-cuba-what-is-trump-trying-to-achieve/a-80315816?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Liveblog: ++ Staatsanwaltschaft ermittelt gegen 56-Jährigen ++",
-   "kurz": "Nach der Explosion eines Mehrfamilienhauses in Leverkusen hat die Staatsanwaltschaft Ermittlungen gegen einen 56-Jährigen aufgenommen. Es könnte sich um eine…",
-   "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T20:58:00+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Liveblog: ++ Staatsanwaltschaft ermittelt gegen 56-Jährigen ++",
-     "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Markt der langen Gesichter in Nürnberg lädt zur Versteigerung unpassender oder ungeliebter Weihnachtsgeschenke ein",
-   "kurz": "Markt der langen Gesichter in Nürnberg lädt zur Versteigerung unpassender oder ungeliebter Weihnachtsgeschenke ein",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708442.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T20:53:50+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Markt der langen Gesichter in Nürnberg lädt zur Versteigerung unpassender oder ungeliebter Weihnachtsgeschenke ein",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708442.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -702,6 +699,29 @@
    ]
   },
   {
+   "titel": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+   "kurz": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
+   "link": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-29T20:40:58Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+     "link": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Proteste in den USA gegen US-Angriff auf Havanna und gegen US-Präsident Trump",
    "kurz": "Proteste in den USA gegen US-Angriff auf Havanna und gegen US-Präsident Trump",
    "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708426.html",
@@ -748,7 +768,7 @@
    ]
   },
   {
-   "titel": "Lindvik siegt, DSV-Herren historisch schwach",
+   "titel": "Vierschanzentournee: Lindvik siegt, DSV-Adler ganz schwach",
    "kurz": "Marius Lindvik hat das Auftaktspringen der 75. Vierschanzentournee in Oberstdorf gewonnen. Karl Geiger landete auf Platz 16. Erstmals in 75 Tournee-Jahren…",
    "link": "https://www.sportschau.de/wintersport/skispringen/vierschanzentournee-oberstdorf-maenner-bericht-karl-geiger-philipp-raimund-marius-lindvik,vierschanzentournee-weltcup-oberstdorf-auftakt-philipp-raimund-karl-geiger-100.html",
    "quelle": "Tagesschau",
@@ -762,7 +782,7 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Lindvik siegt, DSV-Herren historisch schwach",
+     "titel": "Vierschanzentournee: Lindvik siegt, DSV-Adler ganz schwach",
      "link": "https://www.sportschau.de/wintersport/skispringen/vierschanzentournee-oberstdorf-maenner-bericht-karl-geiger-philipp-raimund-marius-lindvik,vierschanzentournee-weltcup-oberstdorf-auftakt-philipp-raimund-karl-geiger-100.html",
      "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
@@ -909,29 +929,6 @@
    ]
   },
   {
-   "titel": "Three dead after storms in US northeast as West Coast braces for more severe weather",
-   "kurz": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
-   "link": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-29T18:33:55Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Three dead after storms in US northeast as West Coast braces for more severe weather",
-     "link": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Hawaii volcano breaks record with 59th eruption since 2024",
    "kurz": "Kilauea volcano on Hawaii’s Big Island erupted for the 59th time since 2024 on 28 December. The lava fountains lasted around two hours.",
    "link": "https://www.bbc.co.uk/news/videos/cjy55nglq72vo?at_medium=RSS&at_campaign=rss",
@@ -1001,6 +998,52 @@
    ]
   },
   {
+   "titel": "UN Condemns U.S. Strikes while Miami cheers",
+   "kurz": "International criticism of the U.S. strikes on Cuba is growing, while reactions from Havana and Miami reflect sharply differing views of Washington's actions.",
+   "link": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-29T17:11:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "UN Condemns U.S. Strikes while Miami cheers",
+     "link": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Report says New Jersey organ transplant organization's practices put patients at risk",
+   "kurz": "According to a new congressional report, an organ procurement organization in New Jersey and a hospital in New York have engaged in unethical actions.",
+   "link": "https://www.npr.org/2026/12/29/nx-s1-6095295/report-says-new-jersey-organ-transplant-organizations-practices-put-patients-at-risk",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-29T17:08:49-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Report says New Jersey organ transplant organization's practices put patients at risk",
+     "link": "https://www.npr.org/2026/12/29/nx-s1-6095295/report-says-new-jersey-organ-transplant-organizations-practices-put-patients-at-risk",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Wie Weidel und Höcke sich annäherten",
    "kurz": "Einst wollte Alice Weidel den thüringischen Landeschef Björn Höcke aus der AfD werfen. Inzwischen sucht sie demonstrativ seine Nähe. Wie kam es dazu, dass aus…",
    "link": "https://www.tagesschau.de/inland/innenpolitik/weidel-hoecke-afd-annaeherung-100.html",
@@ -1064,6 +1107,75 @@
      "titel": "tagesschau in Einfacher Sprache",
      "link": "https://www.tagesschau.de/tagesschau_in_einfacher_sprache/tse-1622.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Texas Landowners push back against the Trump administration's border wall plans",
+   "kurz": "The Trump administration wants to build border wall through these landowners' property in south Texas.",
+   "link": "https://www.npr.org/2026/12/29/nx-s1-6073039/border-wall-rio-grande-texas-trump",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-29T16:46:38-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Texas Landowners push back against the Trump administration's border wall plans",
+     "link": "https://www.npr.org/2026/12/29/nx-s1-6073039/border-wall-rio-grande-texas-trump",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The last working day for Link, the hospital dog",
+   "kurz": "It can be difficult to leave a job, and a retirement can have a huge impact on a working environment. That was especially true for one worker at a children's…",
+   "link": "https://www.npr.org/2026/12/29/nx-s1-6069964/the-last-working-day-for-link-the-hospital-dog",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-29T16:46:35-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "The last working day for Link, the hospital dog",
+     "link": "https://www.npr.org/2026/12/29/nx-s1-6069964/the-last-working-day-for-link-the-hospital-dog",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Life goes on in Havana the day after",
+   "kurz": "Casablanca, the neighborhood where the naval shipyard is located in Cuba, is a working-class fishing community where people already struggle with shortages of…",
+   "link": "https://www.npr.org/sections/the-picture-show/2026/12/29/g-s1-161590/life-havana-day-after-cuba-us-strikes",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-29T16:41:24-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Life goes on in Havana the day after",
+     "link": "https://www.npr.org/sections/the-picture-show/2026/12/29/g-s1-161590/life-havana-day-after-cuba-us-strikes",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1386,144 +1498,6 @@
      "titel": "Chow-Chow namens Max, Winter-Schwimmen in China, Langur in Indien",
      "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10656.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
-   "kurz": "Den Kanzler wählt der Bundestag bisher in geheimer Abstimmung. Bei der Wahl von Friedrich Merz sorgte das vergangenes Jahr zunächst für eine Überraschung. Nun…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T13:03:54+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ukraine und Russland vereinbaren weiteren Gefangenenaustausch",
-   "kurz": "Mitte Dezember hatten Russland und die Ukraine jeweils 1.000 Kriegsgefangene freigelassen, nun sollen weitere folgen. Jeweils 1.400 Soldaten sollen bis Neujahr…",
-   "link": "https://www.tagesschau.de/ausland/asien/russland-ukraine-gefangenenaustausch-108.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T12:59:20+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ukraine und Russland vereinbaren weiteren Gefangenenaustausch",
-     "link": "https://www.tagesschau.de/ausland/asien/russland-ukraine-gefangenenaustausch-108.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ab 2027 fördert der Staat das Aktiensparen - so funktioniert es",
-   "kurz": "Ab Januar fördert der Staat Wertpapiersparpläne als weitere Säule der Altersvorsorge. Das Aktiensparen soll die Riester-Rente ersetzen. Für wen ist das…",
-   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/altersvorsortedepot-rente-aktienmarkt-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T12:47:28+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Ab 2027 fördert der Staat das Aktiensparen - so funktioniert es",
-     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/altersvorsortedepot-rente-aktienmarkt-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Zwischen Rekordzahlen und Reformen: Wie steht es um den Schutz von Frauen?",
-   "kurz": "Gewalt gegen Frauen nimmt weiter zu. Während die Zahlen der Betroffenen steigen, kämpfen Beratungsstellen und Frauenhäuser um verlässliche Unterstützung - und…",
-   "link": "https://www.tagesschau.de/inland/gesellschaft/gewalt-gegen-frauen-schutz-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-29T12:42:00+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Zwischen Rekordzahlen und Reformen: Wie steht es um den Schutz von Frauen?",
-     "link": "https://www.tagesschau.de/inland/gesellschaft/gewalt-gegen-frauen-schutz-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mongolia enthrones 11-year-old boy as new spiritual leader, drawing China's criticism",
-   "kurz": "The selection of leaders in Tibetan Buddhism is a closely contested political issue, with China on one side and the Dalai Lama on the other.",
-   "link": "https://www.npr.org/2026/12/29/g-s1-161551/mongolia-enthrones-11-year-old-boy-as-new-spiritual-leader-drawing-chinas-criticism",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-29T12:36:55-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Mongolia enthrones 11-year-old boy as new spiritual leader, drawing China's criticism",
-     "link": "https://www.npr.org/2026/12/29/g-s1-161551/mongolia-enthrones-11-year-old-boy-as-new-spiritual-leader-drawing-chinas-criticism",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Hasina's failed return poses a dilemma for India",
-   "kurz": "Former Bangladeshi PM Sheikh Hasina's attempted return to her country from India has put New Delhi's calculations under scrutiny, highlighting the challenges…",
-   "link": "https://www.dw.com/en/hasina-s-failed-return-poses-a-dilemma-for-india/a-80312937?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-29T12:24:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Hasina's failed return poses a dilemma for India",
-     "link": "https://www.dw.com/en/hasina-s-failed-return-poses-a-dilemma-for-india/a-80312937?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
