@@ -1,9 +1,9 @@
 {
- "erzeugt": "2026-12-30T12:33:49Z",
- "anzahl": 5,
+ "erzeugt": "2026-12-30T18:31:54Z",
+ "anzahl": 13,
  "nur_ausland": 1,
  "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
@@ -18,29 +18,30 @@
     "Frankreich",
     "Großbritannien",
     "Indien",
-    "Nigeria"
+    "Katar"
    ],
    "laender_einig": [
     "Frankreich",
     "Großbritannien",
     "Indien",
-    "Nigeria"
+    "Katar"
    ],
    "bestaetigt_laender": true,
    "beteiligte_laender": [],
    "zusammenfassung": [
     "BBC Europe (Großbritannien): Resident investigated after eight killed in German building collapse",
+    "Al Jazeera (Katar): German police suspect Leverkusen explosion that killed eight was deliberate",
     "Le Monde (en) (Frankreich): German building collapse death toll rises to eight",
     "The Hindu (Indien): Germany building collapse: seven killed; police suspect deliberate explosion"
    ],
-   "staatsnah": [],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
    "deutsch_quellen": [],
    "nur_ausland": true,
    "unabhaengig_n": 4,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "Punch (Nigeria)"
-   ],
+   "eigentuemer_unbekannt": [],
    "quellen": [
     {
      "quelle": "BBC Europe",
@@ -50,6 +51,16 @@
      "titel": "Resident investigated after eight killed in German building collapse",
      "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "German police suspect Leverkusen explosion that killed eight was deliberate",
+     "link": "https://www.aljazeera.com/news/2026/12/30/german-police-suspect-leverkusen-explosion-that-killed-eight-was-deliberate?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
      "zaehlt_nicht": ""
     },
     {
@@ -71,25 +82,204 @@
      "link": "https://www.thehindu.com/news/international/germany-building-collapse-seven-killed-police-suspect-deliberate-explosion/article71871678.ece",
      "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
      "zaehlt_nicht": ""
-    },
+    }
+   ]
+  },
+  {
+   "titel": "Germania , benzina e diesel più cari dal 1° gennaio 2027 : aumenti fino a 30 centesimi al litro",
+   "kurz": "",
+   "link": "https://www.meteoweb.eu/2026/12/germania-benzina-e-diesel-piu-cari-dal-1-gennaio-2027-aumenti-fino-a-30-centesimi-al-litro/1002021574/",
+   "sprache": "it",
+   "zeit": "2026-12-30T18:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Italy"
+   ],
+   "laender_einig": [
+    "Italy"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "meteoweb.eu (Italy): Germania , benzina e diesel più cari dal 1° gennaio 2027 : aumenti fino a 30 centesimi al litro"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
     {
-     "quelle": "Punch",
-     "land": "Nigeria",
-     "art": "privat",
+     "quelle": "meteoweb.eu",
+     "land": "Italy",
+     "art": "unbekannt",
      "beteiligt": false,
-     "titel": "German building collapse death toll rises to eight",
-     "link": "https://punchng.com/german-building-collapse-death-toll-rises-to-eight/?utm_source=rss.punchng.com&utm_medium=web",
+     "titel": "Germania , benzina e diesel più cari dal 1° gennaio 2027 : aumenti fino a 30 centesimi al litro",
+     "link": "https://www.meteoweb.eu/2026/12/germania-benzina-e-diesel-piu-cari-dal-1-gennaio-2027-aumenti-fino-a-30-centesimi-al-litro/1002021574/",
      "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Spritpreise zum Jahresausklang deutlich unter zwei Euro je Liter",
-   "kurz": "Nach wie vor gibt es ein Ost-West-Gefälle bei den Tankstellenpreisen. Die 12-Uhr-Regel nach österreichischem Vorbild wird in Deutschland abgeschafft",
-   "link": "https://www.derstandard.at/story/3000000356399/spritpreise-zum-jahresausklang-deutlich-unter-zwei-euro-je-liter?ref=rss",
+   "titel": "PM150RSA060 Mitsubishi Nuevo Alemania Módulo IGBT Mitsubishi PM150RSA060 De 150A",
+   "kurz": "",
+   "link": "https://www.motorward.com/PM150RSA060-De-150A-Nuevo-Fabricado-En-Alemania-209082",
+   "sprache": "es",
+   "zeit": "2026-12-30T18:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "United States"
+   ],
+   "laender_einig": [
+    "United States"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "motorward.com (United States): PM150RSA060 Mitsubishi Nuevo Alemania Módulo IGBT Mitsubishi PM150RSA060 De 150A"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "motorward.com",
+     "land": "United States",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "PM150RSA060 Mitsubishi Nuevo Alemania Módulo IGBT Mitsubishi PM150RSA060 De 150A",
+     "link": "https://www.motorward.com/PM150RSA060-De-150A-Nuevo-Fabricado-En-Alemania-209082",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "German police charge man with murder after fire triggers apartment collapse",
+   "kurz": "German authorities are investigating a 56-year-old resident on suspicion of deliberately causing an explosion that flattened a four-storey apartment building…",
+   "link": "https://www.france24.com/en/europe/20261230-german-police-charge-man-murder-fire-triggers-apartment-collapse",
+   "sprache": "en",
+   "zeit": "2026-12-30T17:56:06Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Frankreich"
+   ],
+   "laender_einig": [
+    "Frankreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "France 24 (Frankreich): German police charge man with murder after fire triggers apartment collapse"
+   ],
+   "staatsnah": [
+    "France 24"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "France 24",
+     "land": "Frankreich",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "German police charge man with murder after fire triggers apartment collapse",
+     "link": "https://www.france24.com/en/europe/20261230-german-police-charge-man-murder-fire-triggers-apartment-collapse",
+     "eigentuemer": "staatlich (Frankreich)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Cosmic rockin' around the Christmas tree | Brief letters",
+   "kurz": "German experimental music | Stereolab | Pet project | Seasonal hope | A year in letters Like John Harris, I appreciate the genius of German experimental music…",
+   "link": "https://www.theguardian.com/music/2026/dec/30/cosmic-rockin-around-the-christmas-tree",
+   "sprache": "en",
+   "zeit": "2026-12-30T16:50:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Cosmic rockin' around the Christmas tree | Brief letters"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Cosmic rockin' around the Christmas tree | Brief letters",
+     "link": "https://www.theguardian.com/music/2026/dec/30/cosmic-rockin-around-the-christmas-tree",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany questions legality of US strikes on Cuba",
+   "kurz": "Germany has said the US strikes on Cuba have no basis in international law.",
+   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
+   "sprache": "en",
+   "zeit": "2026-12-30T15:02:12Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Katar"
+   ],
+   "laender_einig": [
+    "Katar"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Al Jazeera (Katar): Germany questions legality of US strikes on Cuba"
+   ],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Germany questions legality of US strikes on Cuba",
+     "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Smart-Glasses: Forscher kritisiert Verbote und warnt vor Schnellschüssen",
+   "kurz": "Forscher Philipp Rauschnabel kritisiert Mangel an Belegen. In Deutschland sollen Geräte verboten werden, die technisch unbemerkt aufnehmen können. Damit wären…",
+   "link": "https://www.derstandard.at/story/3000000356281/smart-glasses-forscher-kritisiert-verbote-und-warnt-vor-schnellschuessen?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-30T12:21:06Z",
+   "zeit": "2026-12-30T15:00:00Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
@@ -100,7 +290,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): Spritpreise zum Jahresausklang deutlich unter zwei Euro je Liter"
+    "Der Standard (Österreich): Smart-Glasses: Forscher kritisiert Verbote und warnt vor Schnellschüssen"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -114,19 +304,56 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Spritpreise zum Jahresausklang deutlich unter zwei Euro je Liter",
-     "link": "https://www.derstandard.at/story/3000000356399/spritpreise-zum-jahresausklang-deutlich-unter-zwei-euro-je-liter?ref=rss",
+     "titel": "Smart-Glasses: Forscher kritisiert Verbote und warnt vor Schnellschüssen",
+     "link": "https://www.derstandard.at/story/3000000356281/smart-glasses-forscher-kritisiert-verbote-und-warnt-vor-schnellschuessen?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
-   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+   "titel": "40 Milliarden Euro – Deutschland erwartet sprunghaften Anstieg bei KI-Investitionen",
+   "kurz": "Digitalverband Bitkom: Investitionsplus von 40 Prozent auf 40,3 Milliarden Euro – Strombedarf der Rechenzentren dürfte bis 2023 stark steigen",
+   "link": "https://www.derstandard.at/story/3000000356428/40-milliarden-euro-deutschland-erwartet-sprunghaften-anstieg-bei-ki-investitionen?ref=rss",
    "sprache": "de",
-   "zeit": "2026-12-30T08:02:41Z",
+   "zeit": "2026-12-30T14:37:20Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): 40 Milliarden Euro – Deutschland erwartet sprunghaften Anstieg bei KI-Investitionen"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "40 Milliarden Euro – Deutschland erwartet sprunghaften Anstieg bei KI-Investitionen",
+     "link": "https://www.derstandard.at/story/3000000356428/40-milliarden-euro-deutschland-erwartet-sprunghaften-anstieg-bei-ki-investitionen?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Im Winter zieht es viele Touristen für eine Kreuzfahrt in die Karibik – doch wegen des Kuba-Konflikts droht die Nachfrage einzubrechen",
+   "kurz": "Bei Kreuzfahrten ziehen drei Riesen aus Miami weltweit die Fäden. Aber auch TUI aus Deutschland ist ein grosser Anbieter. Nun muss die gesamte Branche mit…",
+   "link": "https://www.nzz.ch/wirtschaft/kuba-konflikt-bei-karibik-kreuzfahrten-drohen-einnahmeverluste-ld.10104320",
+   "sprache": "de",
+   "zeit": "2026-12-30T13:27:23Z",
    "ausland_quellen": 1,
    "laender": [
     "Schweiz"
@@ -137,7 +364,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
+    "NZZ (Schweiz): Im Winter zieht es viele Touristen für eine Kreuzfahrt in die Karibik – doch wegen des Kuba-Konflikts droht die Nachfrage einzubrechen"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -151,8 +378,82 @@
      "land": "Schweiz",
      "art": "privat",
      "beteiligt": false,
-     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+     "titel": "Im Winter zieht es viele Touristen für eine Kreuzfahrt in die Karibik – doch wegen des Kuba-Konflikts droht die Nachfrage einzubrechen",
+     "link": "https://www.nzz.ch/wirtschaft/kuba-konflikt-bei-karibik-kreuzfahrten-drohen-einnahmeverluste-ld.10104320",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "La policía investiga como feminicidio el derrumbe mortal de un edificio en Alemania",
+   "kurz": "Las autoridades de la ciudad de Leverkusen apuntan a un hombre con antecedentes de violencia de género contra su expareja, fallecida en el siniestro junto a…",
+   "link": "https://elpais.com/internacional/2026-12-30/la-fiscalia-de-alemania-apunta-a-un-feminicidio-como-posible-causa-del-derrumbe-de-un-edificio-que-dejo-ocho-muertos.html",
+   "sprache": "es",
+   "zeit": "2026-12-30T13:00:48Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): La policía investiga como feminicidio el derrumbe mortal de un edificio en Alemania"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "La policía investiga como feminicidio el derrumbe mortal de un edificio en Alemania",
+     "link": "https://elpais.com/internacional/2026-12-30/la-fiscalia-de-alemania-apunta-a-un-feminicidio-como-posible-causa-del-derrumbe-de-un-edificio-que-dejo-ocho-muertos.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kommt jetzt der Preisschock an den deutschen Zapfsäulen? Verbände raten zum Tanken, bevor es zu spät sei",
+   "kurz": "Trotz neuem Spritpreisdeckel könnten die Preise für Benzin und Diesel in Deutschland zum Jahreswechsel wieder kräftig steigen. Selbst die Wirtschaftsministerin…",
+   "link": "https://www.nzz.ch/wirtschaft/kommt-jetzt-der-preisschock-an-den-deutschen-zapfsaeulen-verbaende-raten-zum-tanken-bevor-es-zu-spaet-sei-ld.10104336",
+   "sprache": "de",
+   "zeit": "2026-12-30T12:53:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): Kommt jetzt der Preisschock an den deutschen Zapfsäulen? Verbände raten zum Tanken, bevor es zu spät sei"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Kommt jetzt der Preisschock an den deutschen Zapfsäulen? Verbände raten zum Tanken, bevor es zu spät sei",
+     "link": "https://www.nzz.ch/wirtschaft/kommt-jetzt-der-preisschock-an-den-deutschen-zapfsaeulen-verbaende-raten-zum-tanken-bevor-es-zu-spaet-sei-ld.10104336",
      "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
@@ -239,12 +540,6 @@
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Guy Parmelin": {
-   "keine_treffer": true
-  },
-  "Michael Graber": {
-   "keine_treffer": true
-  },
   "Hans Baldung": {
    "keine_treffer": true
   },
@@ -1464,6 +1759,12 @@
    "keine_treffer": true
   },
   "Million Sportlerprofile": {
+   "keine_treffer": true
+  },
+  "Mitsubishi Nuevo": {
+   "keine_treffer": true
+  },
+  "Milliarden Euro": {
    "keine_treffer": true
   }
  }
