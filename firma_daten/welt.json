@@ -1,29 +1,27 @@
 {
- "erzeugt": "2026-12-29T18:32:57Z",
+ "erzeugt": "2026-12-30T00:44:26Z",
  "anzahl": 8,
  "nur_ausland": 0,
- "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
- ],
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "German-born man who entered US as a baby loses deportation appeal after 50 years",
+   "titel": "Disparition de Luka en Allemagne : les conclusions inquiétantes de la police après de nouvelles fouilles minutieuses",
    "kurz": "",
-   "link": "https://timesofindia.indiatimes.com/world/rest-of-world/a-german-born-stateless-man-entered-the-us-as-a-baby-married-an-american-citizen-and-raised-three-us-born-children-after-more-than-five-decades-in-the-country-an-appeals-court-rejects-his-latest-bid-to-stop-deportation/articleshow/137135439.cms",
-   "sprache": "en",
-   "zeit": "2026-12-29T23:50:00+05:30",
+   "link": "https://www.closermag.fr/faits_divers/disparition-de-luka-en-allemagne-les-conclusions-inquietantes-de-la-police-apres-de-nouvelles-fouilles-minutieuses-3677119",
+   "sprache": "fr",
+   "zeit": "2026-12-30T00:15:00Z",
    "ausland_quellen": 1,
    "laender": [
-    "Indien"
+    "France"
    ],
    "laender_einig": [
-    "Indien"
+    "France"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Times of India (Indien): German-born man who entered US as a baby loses deportation appeal after 50 years"
+    "closermag.fr (France): Disparition de Luka en Allemagne : les conclusions inquiétantes de la police après de nouvelles fouilles minutieuses"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -33,13 +31,50 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Times of India",
-     "land": "Indien",
-     "art": "privat",
+     "quelle": "closermag.fr",
+     "land": "France",
+     "art": "unbekannt",
      "beteiligt": false,
-     "titel": "German-born man who entered US as a baby loses deportation appeal after 50 years",
-     "link": "https://timesofindia.indiatimes.com/world/rest-of-world/a-german-born-stateless-man-entered-the-us-as-a-baby-married-an-american-citizen-and-raised-three-us-born-children-after-more-than-five-decades-in-the-country-an-appeals-court-rejects-his-latest-bid-to-stop-deportation/articleshow/137135439.cms",
-     "eigentuemer": "gehört Bennett, Coleman & Co. und The Times Group",
+     "titel": "Disparition de Luka en Allemagne : les conclusions inquiétantes de la police après de nouvelles fouilles minutieuses",
+     "link": "https://www.closermag.fr/faits_divers/disparition-de-luka-en-allemagne-les-conclusions-inquietantes-de-la-police-apres-de-nouvelles-fouilles-minutieuses-3677119",
+     "eigentuemer": "gehört Reworld Media",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Almanya | Veltende AfDden Müslümanlara ibadet yeri kısıtlaması",
+   "kurz": "",
+   "link": "https://bianet.org/haber/almanya-velten-de-afd-den-muslumanlar-a-ibadet-yeri-kisitlamasi-326749",
+   "sprache": "tr",
+   "zeit": "2026-12-30T00:15:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Turkey"
+   ],
+   "laender_einig": [
+    "Turkey"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "bianet.org (Turkey): Almanya | Veltende AfDden Müslümanlara ibadet yeri kısıtlaması"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "bianet.org",
+     "land": "Turkey",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Almanya | Veltende AfDden Müslümanlara ibadet yeri kısıtlaması",
+     "link": "https://bianet.org/haber/almanya-velten-de-afd-den-muslumanlar-a-ibadet-yeri-kisitlamasi-326749",
+     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
@@ -49,7 +84,7 @@
    "kurz": "Un joven fue abordado por un cronista de LN+ y contó por qué eligió La Feliz como “su nuevo hogar”; además, reveló qué es lo que más disfruta de las costumbres…",
    "link": "https://www.lanacion.com.ar/lifestyle/el-aleman-que-se-mudo-a-mar-del-plata-y-quedo-fascinado-con-el-mate-y-la-joda-nid29122026/",
    "sprache": "es",
-   "zeit": "2026-12-29T17:38:48Z",
+   "zeit": "2026-12-29T23:51:11Z",
    "ausland_quellen": 1,
    "laender": [
     "Argentinien"
@@ -76,6 +111,82 @@
      "beteiligt": false,
      "titel": "Es alemán, llegó hace dos meses a Mar del Plata y quedó fascinado con el mate y “la joda”",
      "link": "https://www.lanacion.com.ar/lifestyle/el-aleman-que-se-mudo-a-mar-del-plata-y-quedo-fascinado-con-el-mate-y-la-joda-nid29122026/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
+   "kurz": "Local Christian communities criticize decision as Protestant parish offers alternative venue for Muslim worshippers",
+   "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
+   "sprache": "en",
+   "zeit": "2026-12-29T23:45:14+03:00",
+   "ausland_quellen": 1,
+   "laender": [
+    "Türkei"
+   ],
+   "laender_einig": [
+    "Türkei"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Anadolu (Türkei): Muslim community in German town set to lose prayer space after far-right AfD initiative"
+   ],
+   "staatsnah": [
+    "Anadolu"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Anadolu",
+     "land": "Türkei",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
+     "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
+     "eigentuemer": "staatlich (Türkei)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Building collapse in Germany : Two more victims found as investigators examine possibility of deliberate explosion",
+   "kurz": "",
+   "link": "https://albeu.com/english/building-collapse-in-germany-two-more-victims-found-as-investigators-examine-possibility-of-deliberate-explosion/1159394/",
+   "sprache": "en",
+   "zeit": "2026-12-29T23:45:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Albania"
+   ],
+   "laender_einig": [
+    "Albania"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "albeu.com (Albania): Building collapse in Germany : Two more victims found as investigators examine possibility of deliberate explosion"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "albeu.com",
+     "land": "Albania",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Building collapse in Germany : Two more victims found as investigators examine possibility of deliberate explosion",
+     "link": "https://albeu.com/english/building-collapse-in-germany-two-more-victims-found-as-investigators-examine-possibility-of-deliberate-explosion/1159394/",
      "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
@@ -161,43 +272,6 @@
    ]
   },
   {
-   "titel": "La velocidad de Adeyemi deja al Barcelona sin tiempo para echar de menos a Lamine Yamal",
-   "kurz": "Con el 10 lesionado, Flick apostó por un viejo conocido de su etapa como seleccionador alemán para mantener el ritmo azulgrana",
-   "link": "https://elpais.com/deportes/futbol/2026-12-29/la-velocidad-de-adeyemi-deja-al-barcelona-sin-tiempo-para-echar-de-menos-a-lamine-yamal.html",
-   "sprache": "es",
-   "zeit": "2026-12-29T04:30:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): La velocidad de Adeyemi deja al Barcelona sin tiempo para echar de menos a Lamine Yamal"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "La velocidad de Adeyemi deja al Barcelona sin tiempo para echar de menos a Lamine Yamal",
-     "link": "https://elpais.com/deportes/futbol/2026-12-29/la-velocidad-de-adeyemi-deja-al-barcelona-sin-tiempo-para-echar-de-menos-a-lamine-yamal.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Chinese robots challenge German mechanical engineering in Baden-Württemberg",
    "kurz": "Bosch's former premises in Schwäbisch Gmünd are now home to Estun, a sign of a major shift. In 2026, for the first time, Germany is projected to import more…",
    "link": "https://www.lemonde.fr/en/economy/article/2026/12/29/in-baden-wurttemberg-chinese-robots-challenge-german-mechanical-engineering_6815107_19.html",
@@ -232,80 +306,6 @@
      "titel": "Chinese robots challenge German mechanical engineering in Baden-Württemberg",
      "link": "https://www.lemonde.fr/en/economy/article/2026/12/29/in-baden-wurttemberg-chinese-robots-challenge-german-mechanical-engineering_6815107_19.html",
      "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Al menos dos muertos y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania",
-   "kurz": "Los servicios de emergencia aceleran la búsqueda de supervivientes en Leverkusen, la sede de la farmacéutica Bayer, donde cuatro personas han sido rescatadas…",
-   "link": "https://elpais.com/internacional/2026-12-28/varios-desaparecidos-tras-el-colapso-de-un-edificio-residencial-en-leverkusen.html",
-   "sprache": "es",
-   "zeit": "2026-12-28T15:56:13Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): Al menos dos muertos y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Al menos dos muertos y una decena de desaparecidos tras el derrumbe de un edificio de viviendas en el oeste de Alemania",
-     "link": "https://elpais.com/internacional/2026-12-28/varios-desaparecidos-tras-el-colapso-de-un-edificio-residencial-en-leverkusen.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Anthropologist Xiang Biao on what young Chinese are really trying to escape",
-   "kurz": "Xiang Biao is a social anthropologist who serves as a director of the Max Planck Institute for Social Anthropology in Halle, Germany. Analysing social changes…",
-   "link": "https://www.scmp.com/news/china/politics/article/3379437/anthropologist-xiang-biao-what-young-chinese-are-really-trying-escape",
-   "sprache": "en",
-   "zeit": "2026-12-27T22:00:16Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Hongkong/China"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Hongkong/China"
-   ],
-   "zusammenfassung": [
-    "SCMP (Hongkong/China): Anthropologist Xiang Biao on what young Chinese are really trying to escape"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "SCMP",
-     "land": "Hongkong/China",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "Anthropologist Xiang Biao on what young Chinese are really trying to escape",
-     "link": "https://www.scmp.com/news/china/politics/article/3379437/anthropologist-xiang-biao-what-young-chinese-are-really-trying-escape",
-     "eigentuemer": "gehört Alibaba Group",
      "zaehlt_nicht": ""
     }
    ]
