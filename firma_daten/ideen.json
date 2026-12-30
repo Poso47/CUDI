@@ -2,7 +2,7 @@
  "erzeugt": "2026-12-29T05:34:19Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 52,
+ "anzahl": 50,
  "neu": 6,
  "ideen": [
   {
@@ -1527,88 +1527,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-23T12:25:00Z"
-  },
-  {
-   "id": "idee-7a2ee20c",
-   "bereich": "ranking",
-   "titel": "Die gigantischsten Auslegerbrücken",
-   "thema": "Ein Blick auf die weltweiten Rekordbauten der Auslegerbrücken.",
-   "begruendung": "Das Thema basiert auf dem Eintrag 'Liste der größten Auslegerbrücken' in den Wikipedia-Lesetrends vom 2026-12-21.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12279 heißt 'Template:Location map Slovakia', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Ein Blick auf die weltweiten Rekordbauten der Auslegerbrücken."
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-22T12:46:28Z",
-   "recherche": []
-  },
-  {
-   "id": "idee-72263b1c",
-   "bereich": "erklaer",
-   "titel": "Wie die Commerzbank-Übernahme funktioniert",
-   "thema": "Die Hintergründe zum Angebot der Commerzbank-Vorstände an UniCredit.",
-   "begruendung": "Bezieht sich auf den Trend zu 'bettina orlopp' und die Berichterstattung von DIE ZEIT über die Übernahme und angebotene Rücktritte.",
-   "quelle": {
-    "name": "bettina orlopp",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Die Hintergründe zum Angebot der Commerzbank-Vorstände an UniCredit."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-22T12:46:28Z",
-   "recherche": [
-    {
-     "text": "Bei dem virtuellen Aktionärstreffen will die Unicredit, die sich knapp 50 Prozent an der Commerzbank gesichert hat, mit ihrem Einfluss fast die Hälfte des Kontrollgremiums austauschen.",
-     "status": "bestaetigt",
-     "datum": "2026-12-22",
-     "quellen": [
-      {
-       "quelle": "Süddeutsche Zeitung",
-       "url": "https://www.sueddeutsche.de/wirtschaft/uebernahmekampf-commerzbank-vorstaende-geben-unicredit-druck-nach-dpa.urn-newsml-dpa-com-20090101-261222-930-187080",
-       "datum": "2026-12-22"
-      },
-      {
-       "quelle": "Tagesschau (ARD)",
-       "url": "https://www.tagesschau.de/wirtschaft/unternehmen/commerzbank-unicredit-uebernahme-vorstaende-ruecktritt-100.html",
-       "datum": "2026-12-22"
-      }
-     ]
-    },
-    {
-     "text": "Bereits im April hatte die Unicredit auf 34 Powerpoint-Folien ihren Plan für die Zukunft der Commerzbank öffentlich gemacht: Demnach könnten bei einer Übernahme etwa 7.000 Stellen in Deutschland entfa",
-     "status": "einzeln",
-     "datum": "2026-12-22",
-     "quellen": [
-      {
-       "quelle": "Süddeutsche Zeitung",
-       "url": "https://www.sueddeutsche.de/wirtschaft/uebernahmekampf-commerzbank-vorstaende-geben-unicredit-druck-nach-dpa.urn-newsml-dpa-com-20090101-261222-930-187080",
-       "datum": "2026-12-22"
-      }
-     ]
-    }
-   ]
   }
  ]
 }
