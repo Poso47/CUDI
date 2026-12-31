@@ -1,12 +1,59 @@
 {
- "erzeugt": "2026-12-31T18:39:22Z",
+ "erzeugt": "2026-12-31T21:39:35Z",
  "anzahl": 60,
- "bestaetigt": 11,
+ "bestaetigt": 10,
  "hinweise": [
-  "GDELT: nicht erreichbar (ConnectTimeout: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Max retries exceeded with url: /api/v2/doc/doc?… (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.gdeltproject.org')"
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
+  {
+   "titel": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+   "kurz": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day.",
+   "link": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-31T20:15:31Z",
+   "status": "bestätigt",
+   "n_quellen": 4,
+   "unabhaengig_n": 4,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+     "link": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Russia, Ukraine exchange 350 POWs each in latest swap",
+     "link": "https://www.dw.com/en/russia-ukraine-exchange-350-pows-each-in-latest-swap/a-80325254?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+     "link": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Xinhua",
+     "titel": "Russia and Ukraine exchange 350 prisoners of war each along the Belarus–Ukraine border , completing the first stage of a two-day exchange…",
+     "link": "https://english.news.cn/20261230/beae348a9a42412a80f6a64d29bdedd6/c.html",
+     "eigentuemer": "staatlich (China)",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
    "kurz": "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley.",
@@ -46,56 +93,9 @@
     },
     {
      "quelle": "Wikipedia · Al Jazeera",
-     "titel": "At least 65 people are killed and dozens are reported missing after an avalanche struck yesterday in Gurez , Jammu and Kashmir , India …",
+     "titel": "At least 65 people are killed and dozens are reported missing after an avalanche struck in the past days in Gurez , Jammu and Kashmir …",
      "link": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir",
      "eigentuemer": "staatlich (Katar)",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
-   "kurz": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said.",
-   "link": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-31T14:55:56Z",
-   "status": "bestätigt",
-   "n_quellen": 4,
-   "unabhaengig_n": 4,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
-     "link": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Russia, Ukraine exchange 350 POWs each in latest swap",
-     "link": "https://www.dw.com/en/russia-ukraine-exchange-350-pows-each-in-latest-swap/a-80325254?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-     "link": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Xinhua",
-     "titel": "Russia and Ukraine exchange 350 prisoners of war each along the Belarus–Ukraine border , completing the first stage of a two-day exchange…",
-     "link": "https://english.news.cn/20261230/beae348a9a42412a80f6a64d29bdedd6/c.html",
-     "eigentuemer": "staatlich (China)",
      "gruppe": 3,
      "zaehlt_nicht": ""
     }
@@ -221,53 +221,12 @@
    ]
   },
   {
-   "titel": "41 people are killed and 71 others are injured when an overloaded truck crashes in Old Gawu, Nigeria .",
-   "kurz": "",
-   "link": "https://apnews.com/article/nigeria-road-crash-f655e84e5d482b623e5b22f4025f91c0",
-   "quelle": "Wikipedia · AP",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "Punch (Nigeria)"
-   ],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · AP",
-     "titel": "41 people are killed and 71 others are injured when an overloaded truck crashes in Old Gawu, Nigeria .",
-     "link": "https://apnews.com/article/nigeria-road-crash-f655e84e5d482b623e5b22f4025f91c0",
-     "eigentuemer": "gehört The Associated Press",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "At least 41 people are killed and over 70 more are injured after a truck crashes along the Lapai–Lambata road in Niger State , Nigeria .",
-     "link": "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · The Punch",
-     "titel": "Five people are killed after a Embraer 145 crashes near the Sam Mbakwe Airport , Owerri , Nigeria. (The Punch)",
-     "link": "https://punchng.com/just-in-owerri-aircraft-crash-death-toll-rises-to-four-one-survives/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Vermutlich mindestens 65 Tote nach Lawinen-Abgang in Kaschmir",
    "kurz": "Schwere Schneefälle haben im indisch kontrollierten Teil Kaschmirs ganze Ortschaften von der Außenwelt abgeschnitten. Im Gurez-Tal verschüttete eine Lawine ein…",
    "link": "https://www.tagesschau.de/ausland/asien/indien-kaschmir-lawinenunglueck-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-31T16:05:58+01:00",
+   "zeit": "2026-12-31T20:18:26+01:00",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -294,11 +253,11 @@
   },
   {
    "titel": "California's Rose Parade postponed for first time ever over relentless storm",
-   "kurz": "More than 25,000 customers statewide were without electricity and hundreds of flights were delayed Thursday morning.",
+   "kurz": "More than 35,000 customers statewide were without electricity and dozens of flights were delayed Thursday morning.",
    "link": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-31T14:48:18Z",
+   "zeit": "2026-12-31T18:59:27Z",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
@@ -386,31 +345,33 @@
    ]
   },
   {
-   "titel": "Man charged with murder over Leverkusen building collapse",
-   "kurz": "Eight people were killed when an apartment building in Leverkusen, north of Cologne, collapsed this week. One of the tenants now faces multiple charges of…",
-   "link": "https://www.dw.com/en/man-charged-with-murder-over-leverkusen-building-collapse/a-79708217?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
+   "titel": "At least 41 people are killed and over 70 more are injured after a truck crashes along the Lapai–Lambata road in Niger State , Nigeria .",
+   "kurz": "",
+   "link": "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/",
+   "quelle": "Wikipedia · Reuters",
    "sprache": "en",
-   "zeit": "2026-12-30T07:18:00Z",
+   "zeit": "",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [],
+   "eigentuemer_unbekannt": [
+    "Punch (Nigeria)"
+   ],
    "quellen": [
     {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Man charged with murder over Leverkusen building collapse",
-     "link": "https://www.dw.com/en/man-charged-with-murder-over-leverkusen-building-collapse/a-79708217?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
+     "quelle": "Wikipedia · Reuters",
+     "titel": "At least 41 people are killed and over 70 more are injured after a truck crashes along the Lapai–Lambata road in Niger State , Nigeria .",
+     "link": "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/",
+     "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Euronews",
-     "titel": "The bodies of the last people reported missing after a four-story building collapsed two days ago in Leverkusen , North Rhine-Westphalia …",
-     "link": "https://www.euronews.com/2026/12/30/german-building-collapse-death-toll-rises-to-eight-police-in-leverkusen-say",
-     "eigentuemer": "gehört Euronews SA und Alpac Capital",
+     "quelle": "Wikipedia · The Punch",
+     "titel": "Five people are killed after a Embraer 145 crashes near the Sam Mbakwe Airport , Owerri , Nigeria. (The Punch)",
+     "link": "https://punchng.com/just-in-owerri-aircraft-crash-death-toll-rises-to-four-one-survives/",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -454,6 +415,213 @@
    ]
   },
   {
+   "titel": "'The toughest year for Cubans' - BBC reports from Havana",
+   "kurz": "The BBC's Will Grant reports from the streets of Havana, Cuba, where tensions remain high following US strikes.",
+   "link": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-31T21:12:28Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+     "link": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Feiern, Feuerwerk, Traditionen: Die Bilder zum Jahreswechsel 2027",
+   "kurz": "Menschen auf der ganzen Welt begrüßen in diesen Stunden das neue Jahr. Zu den Feiern gibt es längst nicht nur Feuerwerk. Vielerorts wird getanzt, gebetet und…",
+   "link": "https://www.tagesschau.de/multimedia/bilder/jahreswechsel-162.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T21:09:08+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Feiern, Feuerwerk, Traditionen: Die Bilder zum Jahreswechsel 2027",
+     "link": "https://www.tagesschau.de/multimedia/bilder/jahreswechsel-162.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Pakistan: Dozens killed as Baloch rebels target army post",
+   "kurz": "Pakistan's military said 45 militants and 23 soldiers were killed in two separate ‌clashes ⁠in Balochistan and another province on the border with Afghanistan.",
+   "link": "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-31T21:01:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Pakistan: Dozens killed as Baloch rebels target army post",
+     "link": "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau 20:00 Uhr",
+   "kurz": "Tausende Menschen zur Silvesterfeier vor dem Brandenburger Tor erwartet, Gedenken an Opfer der Brandkatastrophe in Crans Montana vor einem Jahr…",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709154.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T20:30:05+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau 20:00 Uhr",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709154.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau mit Gebärdensprache",
+   "kurz": "tagesschau mit Gebärdensprache",
+   "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12464.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T20:27:39+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau mit Gebärdensprache",
+     "link": "https://www.tagesschau.de/tagesschau_mit_gebaerdensprache/tsg-12464.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Menschen weltweit feiern den Jahreswechseln",
+   "kurz": "Menschen weltweit feiern den Jahreswechseln",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709150.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T20:11:12+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Menschen weltweit feiern den Jahreswechseln",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709150.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Verstöße gegen die Waffenruhe und Gefangenenaustausch zwischen Russland und der Ukraine",
+   "kurz": "Verstöße gegen die Waffenruhe und Gefangenenaustausch zwischen Russland und der Ukraine",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709146.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T20:09:53+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Jahreswechsel in der Ukraine zwischen Freude und gebrochener Waffenruhe",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-silvester-waffenruhe-kriegsgefangene-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans-Montana",
+   "kurz": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans-Montana",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709148.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T20:08:23+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans-Montana",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709148.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Silvesterfeier in Berlin",
+   "kurz": "Silvesterfeier in Berlin",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709144.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T20:06:09+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Silvesterfeier in Berlin",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709144.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
    "kurz": "Das neue Jahr beginnt mit einzelnen Regen- oder Schneeschauern, aber ab Mittag breiten sich von Westen teilweise kräftige Regen- und Schneefälle aus, dabei…",
    "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
@@ -470,29 +638,6 @@
      "quelle": "Tagesschau",
      "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
      "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Feiern, Feuerwerk, Traditionen: Die Bilder zum Jahreswechsel 2027",
-   "kurz": "Menschen auf der ganzen Welt begrüßen in diesen Stunden das neue Jahr. Zu den Feiern gibt es längst nicht nur Feuerwerk. Vielerorts wird getanzt, gebetet und…",
-   "link": "https://www.tagesschau.de/multimedia/bilder/jahreswechsel-162.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T19:25:21+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Feiern, Feuerwerk, Traditionen: Die Bilder zum Jahreswechsel 2027",
-     "link": "https://www.tagesschau.de/multimedia/bilder/jahreswechsel-162.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -546,29 +691,6 @@
    ]
   },
   {
-   "titel": "Feuerwerk zum Jahreswechsel in Australien und Südkorea",
-   "kurz": "Feuerwerk zum Jahreswechsel in Australien und Südkorea",
-   "link": "https://www.tagesschau.de/video/video-1709118.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T18:15:02+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Feuerwerk zum Jahreswechsel in Australien und Südkorea",
-     "link": "https://www.tagesschau.de/video/video-1709118.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Tote und Verletzte bei Busunglück im Osten der Türkei",
    "kurz": "Tote und Verletzte bei Busunglück im Osten der Türkei",
    "link": "https://www.tagesschau.de/video/video-1709116.html",
@@ -585,75 +707,6 @@
      "quelle": "Tagesschau",
      "titel": "Tote und Verletzte bei Busunglück im Osten der Türkei",
      "link": "https://www.tagesschau.de/video/video-1709116.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Waffenruhe zwischen Russland und Ukraine weitgehend eingehalten - weiterer Austausch von Kriegsgefangenen",
-   "kurz": "Waffenruhe zwischen Russland und Ukraine weitgehend eingehalten - weiterer Austausch von Kriegsgefangenen",
-   "link": "https://www.tagesschau.de/video/video-1709112.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T18:12:52+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Jahreswechsel in der Ukraine zwischen Freude und gebrochener Waffenruhe",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-silvester-waffenruhe-kriegsgefangene-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans-Montana",
-   "kurz": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans-Montana",
-   "link": "https://www.tagesschau.de/video/video-1709114.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T18:11:12+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans-Montana",
-     "link": "https://www.tagesschau.de/video/video-1709114.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Vorbereitungen in Berlin auf Silvesterfeier",
-   "kurz": "Vorbereitungen in Berlin auf Silvesterfeier",
-   "link": "https://www.tagesschau.de/video/video-1709110.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T18:08:26+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Vorbereitungen in Berlin auf Silvesterfeier",
-     "link": "https://www.tagesschau.de/video/video-1709110.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -724,6 +777,29 @@
      "titel": "Willkommen in 2027 - erste Länder begrüßen das neue Jahr",
      "link": "https://www.tagesschau.de/ausland/ozeanien/silvester-weltweit-138.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "'This is no way to live': Cubans call for change after US strikes",
+   "kurz": "Cubans in Havana tell the BBC about what change they wish to see in their country.",
+   "link": "https://www.bbc.co.uk/news/videos/cqe882jrwwweo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-31T17:51:20Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "'This is no way to live': Cubans call for change after US strikes",
+     "link": "https://www.bbc.co.uk/news/videos/cqe882jrwwweo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1460,98 +1536,6 @@
      "titel": "Ein Jahr nach Brand von Crans-Montana: Der schwere Weg zurück",
      "link": "https://www.tagesschau.de/ausland/europa/schweiz-katastrophe-crans-montana-ein-jahr-danach-100.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ban on Czech beer? Government looks to restrict alcohol sales",
-   "kurz": "Drinking alcohol is part of everyday life in the Czech Republic. But given the thousands of annual alcohol-related deaths, the government wants to restrict…",
-   "link": "https://www.dw.com/en/ban-on-czech-beer-government-looks-to-restrict-alcohol-sales/a-80321081?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-31T09:48:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Ban on Czech beer? Government looks to restrict alcohol sales",
-     "link": "https://www.dw.com/en/ban-on-czech-beer-government-looks-to-restrict-alcohol-sales/a-80321081?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mindestens 23 Tote bei Reisebus-Unglück in der Türkei",
-   "kurz": "Ein Bus startet im Osten der Türkei zu einer touristischen Fahrt rund um Neujahr. Doch dann kommt das Fahrzeug von der Straße ab und stürzt eine verschneite…",
-   "link": "https://www.dw.com/de/mindestens-23-tote-bei-reisebus-unglück-in-der-türkei/a-80324167?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-31T09:01:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Mindestens 23 Tote bei Reisebus-Unglück in der Türkei",
-     "link": "https://www.dw.com/de/mindestens-23-tote-bei-reisebus-unglück-in-der-türkei/a-80324167?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Polizei: Sorge vor gezielten Angriffen auf Einsatzkräfte an Silvester",
-   "kurz": "Während sich viele auf ausgelassene Silvester-Feiern freuen, stehen Polizei und Rettungskräfte wohl vor einer arbeitsreichen Nacht. Die Polizei warnt vor…",
-   "link": "https://www.tagesschau.de/inland/gesellschaft/silvester-vorbereitungen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T08:46:08+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Polizei: Sorge vor gezielten Angriffen auf Einsatzkräfte an Silvester",
-     "link": "https://www.tagesschau.de/inland/gesellschaft/silvester-vorbereitungen-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-   "kurz": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
-   "link": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-31T08:35:33Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-     "link": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }

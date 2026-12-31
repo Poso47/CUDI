@@ -13,14 +13,14 @@
    "naechste_planung": "2026-12-19T07:57:45Z"
   },
   "news": {
-   "letzter_lauf": "2026-12-31T18:39:22Z",
-   "dauer_s": 53.5,
+   "letzter_lauf": "2026-12-31T21:39:35Z",
+   "dauer_s": 46.2,
    "ergebnis": "ok",
-   "zusammenfassung": "60 Meldungen, davon 11 bestätigt",
+   "zusammenfassung": "60 Meldungen, davon 10 bestätigt",
    "hinweise": [
-    "GDELT: nicht erreichbar (ConnectTimeout: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Max retries exceeded with url: /api/v2/doc/doc?… (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.gdeltproject.org')"
+    "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
    ],
-   "naechste_planung": "2026-12-31T21:39:22Z"
+   "naechste_planung": "2027-01-01T00:39:35Z"
   },
   "wissen": {
    "letzter_lauf": "2026-12-28T13:37:57Z",
@@ -147,5 +147,5 @@
    "naechste_planung": "2026-11-19T13:56:48Z"
   }
  },
- "erzeugt": "2026-12-31T18:39:22Z"
+ "erzeugt": "2026-12-31T21:39:35Z"
 }
