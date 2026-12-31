@@ -1,9 +1,8 @@
 {
- "erzeugt": "2026-12-31T12:33:26Z",
- "anzahl": 10,
+ "erzeugt": "2026-12-31T18:30:12Z",
+ "anzahl": 7,
  "nur_ausland": 1,
  "hinweise": [
-  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
@@ -14,28 +13,25 @@
    "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
    "sprache": "en",
    "zeit": "2026-12-30T13:05:20+05:30",
-   "ausland_quellen": 3,
+   "ausland_quellen": 2,
    "laender": [
-    "Frankreich",
     "Großbritannien",
     "Indien"
    ],
    "laender_einig": [
-    "Frankreich",
     "Großbritannien",
     "Indien"
    ],
-   "bestaetigt_laender": true,
+   "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
     "BBC Europe (Großbritannien): Resident investigated after eight killed in German building collapse",
-    "Le Monde (en) (Frankreich): German building collapse death toll rises to eight",
     "The Hindu (Indien): Germany building collapse: seven killed; police suspect deliberate explosion"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 3,
+   "unabhaengig_n": 2,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -47,16 +43,6 @@
      "titel": "Resident investigated after eight killed in German building collapse",
      "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "German building collapse death toll rises to eight",
-     "link": "https://www.lemonde.fr/en/international/article/2026/12/30/german-building-collapse-death-toll-rises-to-8-amid-investigation-into-reported-explosion_6816295_4.html",
-     "eigentuemer": "gehört Groupe Le Monde",
      "zaehlt_nicht": ""
     },
     {
@@ -291,119 +277,6 @@
      "titel": "Smart-Glasses: Forscher kritisiert Verbote und warnt vor Schnellschüssen",
      "link": "https://www.derstandard.at/story/3000000356281/smart-glasses-forscher-kritisiert-verbote-und-warnt-vor-schnellschuessen?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
-   "kurz": "Local Christian communities criticize decision as Protestant parish offers alternative venue for Muslim worshippers",
-   "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
-   "sprache": "en",
-   "zeit": "2026-12-29T23:45:14+03:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Türkei"
-   ],
-   "laender_einig": [
-    "Türkei"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Anadolu (Türkei): Muslim community in German town set to lose prayer space after far-right AfD initiative"
-   ],
-   "staatsnah": [
-    "Anadolu"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Anadolu",
-     "land": "Türkei",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
-     "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
-     "eigentuemer": "staatlich (Türkei)",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass und auf den Mieterverband",
-   "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
-   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-   "sprache": "de",
-   "zeit": "2026-12-31T07:27:08Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass und auf den Mieterverband"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass und auf den Mieterverband",
-     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "KOMMENTAR - Eine liberale Vision für die Mitte",
-   "kurz": "Deutschland und die Schweiz leiden an Wachstumsschwäche, Reformstillstand und Politikverdrossenheit. Das hat viel mit der Verzagtheit der politischen und…",
-   "link": "https://www.nzz.ch/meinung/eine-liberale-vision-fuer-die-mitte-ld.10103740",
-   "sprache": "de",
-   "zeit": "2026-12-31T04:35:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): KOMMENTAR - Eine liberale Vision für die Mitte"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "KOMMENTAR - Eine liberale Vision für die Mitte",
-     "link": "https://www.nzz.ch/meinung/eine-liberale-vision-fuer-die-mitte-ld.10103740",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
