@@ -1,10 +1,8 @@
 {
- "erzeugt": "2026-12-31T00:41:31Z",
- "anzahl": 10,
+ "erzeugt": "2026-12-31T06:38:25Z",
+ "anzahl": 8,
  "nur_ausland": 1,
- "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
- ],
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
@@ -66,6 +64,43 @@
      "titel": "Germany building collapse: seven killed; police suspect deliberate explosion",
      "link": "https://www.thehindu.com/news/international/germany-building-collapse-seven-killed-police-suspect-deliberate-explosion/article71871678.ece",
      "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Queen Mette - Marit canceled Germany trip left Norway with a surprising bill",
+   "kurz": "",
+   "link": "https://www.hola.com/us/royals/20261230943803/queen-mette-marit-canceled-germany-trip-norway-bill/",
+   "sprache": "en",
+   "zeit": "2026-12-31T06:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "United States"
+   ],
+   "laender_einig": [
+    "United States"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "hola.com (United States): Queen Mette - Marit canceled Germany trip left Norway with a surprising bill"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "hola.com",
+     "land": "United States",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Queen Mette - Marit canceled Germany trip left Norway with a surprising bill",
+     "link": "https://www.hola.com/us/royals/20261230943803/queen-mette-marit-canceled-germany-trip-norway-bill/",
+     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
@@ -184,193 +219,6 @@
    ]
   },
   {
-   "titel": "40 Milliarden Euro – Deutschland erwartet sprunghaften Anstieg bei KI-Investitionen",
-   "kurz": "Digitalverband Bitkom: Investitionsplus von 40 Prozent auf 40,3 Milliarden Euro – Strombedarf der Rechenzentren dürfte bis 2023 stark steigen",
-   "link": "https://www.derstandard.at/story/3000000356428/40-milliarden-euro-deutschland-erwartet-sprunghaften-anstieg-bei-ki-investitionen?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-30T14:37:20Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): 40 Milliarden Euro – Deutschland erwartet sprunghaften Anstieg bei KI-Investitionen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "40 Milliarden Euro – Deutschland erwartet sprunghaften Anstieg bei KI-Investitionen",
-     "link": "https://www.derstandard.at/story/3000000356428/40-milliarden-euro-deutschland-erwartet-sprunghaften-anstieg-bei-ki-investitionen?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Im Winter zieht es viele Touristen für eine Kreuzfahrt in die Karibik – doch wegen des Kuba-Konflikts droht die Nachfrage einzubrechen",
-   "kurz": "Bei Kreuzfahrten ziehen drei Riesen aus Miami weltweit die Fäden. Aber auch TUI aus Deutschland ist ein grosser Anbieter. Nun muss die gesamte Branche mit…",
-   "link": "https://www.nzz.ch/wirtschaft/kuba-konflikt-bei-karibik-kreuzfahrten-drohen-einnahmeverluste-ld.10104320",
-   "sprache": "de",
-   "zeit": "2026-12-30T13:27:23Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Im Winter zieht es viele Touristen für eine Kreuzfahrt in die Karibik – doch wegen des Kuba-Konflikts droht die Nachfrage einzubrechen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Im Winter zieht es viele Touristen für eine Kreuzfahrt in die Karibik – doch wegen des Kuba-Konflikts droht die Nachfrage einzubrechen",
-     "link": "https://www.nzz.ch/wirtschaft/kuba-konflikt-bei-karibik-kreuzfahrten-drohen-einnahmeverluste-ld.10104320",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "La policía investiga como feminicidio el derrumbe mortal de un edificio en Alemania",
-   "kurz": "Las autoridades de la ciudad de Leverkusen apuntan a un hombre con antecedentes de violencia de género contra su expareja, fallecida en el siniestro junto a…",
-   "link": "https://elpais.com/internacional/2026-12-30/la-fiscalia-de-alemania-apunta-a-un-feminicidio-como-posible-causa-del-derrumbe-de-un-edificio-que-dejo-ocho-muertos.html",
-   "sprache": "es",
-   "zeit": "2026-12-30T13:00:48Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Spanien"
-   ],
-   "laender_einig": [
-    "Spanien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "El País (Spanien): La policía investiga como feminicidio el derrumbe mortal de un edificio en Alemania"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "El País",
-     "land": "Spanien",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "La policía investiga como feminicidio el derrumbe mortal de un edificio en Alemania",
-     "link": "https://elpais.com/internacional/2026-12-30/la-fiscalia-de-alemania-apunta-a-un-feminicidio-como-posible-causa-del-derrumbe-de-un-edificio-que-dejo-ocho-muertos.html",
-     "eigentuemer": "gehört PRISA",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Kommt jetzt der Preisschock an den deutschen Zapfsäulen? Verbände raten zum Tanken, bevor es zu spät sei",
-   "kurz": "Trotz neuem Spritpreisdeckel könnten die Preise für Benzin und Diesel in Deutschland zum Jahreswechsel wieder kräftig steigen. Selbst die Wirtschaftsministerin…",
-   "link": "https://www.nzz.ch/wirtschaft/kommt-jetzt-der-preisschock-an-den-deutschen-zapfsaeulen-verbaende-raten-zum-tanken-bevor-es-zu-spaet-sei-ld.10104336",
-   "sprache": "de",
-   "zeit": "2026-12-30T12:53:01Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): Kommt jetzt der Preisschock an den deutschen Zapfsäulen? Verbände raten zum Tanken, bevor es zu spät sei"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Kommt jetzt der Preisschock an den deutschen Zapfsäulen? Verbände raten zum Tanken, bevor es zu spät sei",
-     "link": "https://www.nzz.ch/wirtschaft/kommt-jetzt-der-preisschock-an-den-deutschen-zapfsaeulen-verbaende-raten-zum-tanken-bevor-es-zu-spaet-sei-ld.10104336",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "2026: The year Chinese competition upended the 'German model'",
-   "kurz": "Challenged by China in its industrial strongholds, Europe’s former export powerhouse is rethinking its long-held beliefs about free trade, public debt and the…",
-   "link": "https://www.lemonde.fr/en/economy/article/2026/12/30/2026-the-year-chinese-competition-upended-the-german-model_6816031_19.html",
-   "sprache": "en",
-   "zeit": "2026-12-30T02:52:43+01:00",
-   "ausland_quellen": 1,
-   "laender": [
-    "Frankreich"
-   ],
-   "laender_einig": [
-    "Frankreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Hongkong/China"
-   ],
-   "zusammenfassung": [
-    "Le Monde (en) (Frankreich): 2026: The year Chinese competition upended the 'German model'"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Le Monde (en)",
-     "land": "Frankreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "2026: The year Chinese competition upended the 'German model'",
-     "link": "https://www.lemonde.fr/en/economy/article/2026/12/30/2026-the-year-chinese-competition-upended-the-german-model_6816031_19.html",
-     "eigentuemer": "gehört Groupe Le Monde",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Muslim community in German town set to lose prayer space after far-right AfD initiative",
    "kurz": "Local Christian communities criticize decision as Protestant parish offers alternative venue for Muslim worshippers",
    "link": "https://www.aa.com.tr/en/world/muslim-community-in-german-town-set-to-lose-prayer-space-after-far-right-afd-initiative/4175094",
@@ -408,22 +256,84 @@
      "zaehlt_nicht": ""
     }
    ]
+  },
+  {
+   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass",
+   "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
+   "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+   "sprache": "de",
+   "zeit": "2026-12-31T05:49:03Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass",
+     "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "KOMMENTAR - Eine liberale Vision für die Mitte",
+   "kurz": "Deutschland und die Schweiz leiden an Wachstumsschwäche, Reformstillstand und Politikverdrossenheit. Das hat viel mit der Verzagtheit der politischen und…",
+   "link": "https://www.nzz.ch/meinung/eine-liberale-vision-fuer-die-mitte-ld.10103740",
+   "sprache": "de",
+   "zeit": "2026-12-31T04:35:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): KOMMENTAR - Eine liberale Vision für die Mitte"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "KOMMENTAR - Eine liberale Vision für die Mitte",
+     "link": "https://www.nzz.ch/meinung/eine-liberale-vision-fuer-die-mitte-ld.10103740",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
   }
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Hans Baldung": {
-   "keine_treffer": true
-  },
-  "Baldung Grien": {
-   "keine_treffer": true
-  },
-  "Sachen Ukraine": {
-   "keine_treffer": true
-  },
-  "Ukraine Führungsstärke": {
-   "keine_treffer": true
-  },
   "Gegen Wehrpflicht": {
    "keine_treffer": true
   },
@@ -1637,6 +1547,18 @@
    "keine_treffer": true
   },
   "Milliarden Euro": {
+   "keine_treffer": true
+  },
+  "Queen Mette": {
+   "keine_treffer": true
+  },
+  "Ski-Abonnement Magic": {
+   "keine_treffer": true
+  },
+  "Abonnement Magic": {
+   "keine_treffer": true
+  },
+  "Magic Pass": {
    "keine_treffer": true
   }
  }
