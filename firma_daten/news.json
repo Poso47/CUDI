@@ -1,12 +1,59 @@
 {
- "erzeugt": "2026-12-31T15:38:41Z",
+ "erzeugt": "2026-12-31T18:39:22Z",
  "anzahl": 60,
- "bestaetigt": 12,
+ "bestaetigt": 11,
  "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+  "GDELT: nicht erreichbar (ConnectTimeout: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Max retries exceeded with url: /api/v2/doc/doc?… (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.gdeltproject.org')"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
+  {
+   "titel": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+   "kurz": "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley.",
+   "link": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-31T17:53:40Z",
+   "status": "bestätigt",
+   "n_quellen": 4,
+   "unabhaengig_n": 4,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+     "link": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "India news: Scores feared dead after avalanche buries Kashmir village",
+     "link": "https://www.dw.com/en/india-news-scores-feared-dead-after-avalanche-buries-kashmir-village/live-80323748?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "NPR",
+     "titel": "India minister says at least 65 people have been killed in an avalanche in Himalayan Kashmir",
+     "link": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "At least 65 people are killed and dozens are reported missing after an avalanche struck yesterday in Gurez , Jammu and Kashmir , India …",
+     "link": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir",
+     "eigentuemer": "staatlich (Katar)",
+     "gruppe": 3,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
    "kurz": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said.",
@@ -49,53 +96,6 @@
      "titel": "Russia and Ukraine exchange 350 prisoners of war each along the Belarus–Ukraine border , completing the first stage of a two-day exchange…",
      "link": "https://english.news.cn/20261230/beae348a9a42412a80f6a64d29bdedd6/c.html",
      "eigentuemer": "staatlich (China)",
-     "gruppe": 3,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
-   "kurz": "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley.",
-   "link": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-31T13:29:33Z",
-   "status": "bestätigt",
-   "n_quellen": 4,
-   "unabhaengig_n": 4,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
-     "link": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "India news: Scores feared dead after avalanche buries Kashmir village",
-     "link": "https://www.dw.com/en/india-news-scores-feared-dead-after-avalanche-buries-kashmir-village/live-80323748?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "NPR",
-     "titel": "India minister says at least 65 people have been killed in an avalanche in Himalayan Kashmir",
-     "link": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "At least 65 people are killed and dozens are reported missing after an avalanche struck yesterday in Gurez , Jammu and Kashmir , India …",
-     "link": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir",
-     "eigentuemer": "staatlich (Katar)",
      "gruppe": 3,
      "zaehlt_nicht": ""
     }
@@ -221,6 +221,47 @@
    ]
   },
   {
+   "titel": "41 people are killed and 71 others are injured when an overloaded truck crashes in Old Gawu, Nigeria .",
+   "kurz": "",
+   "link": "https://apnews.com/article/nigeria-road-crash-f655e84e5d482b623e5b22f4025f91c0",
+   "quelle": "Wikipedia · AP",
+   "sprache": "en",
+   "zeit": "",
+   "status": "bestätigt",
+   "n_quellen": 3,
+   "unabhaengig_n": 3,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [
+    "Punch (Nigeria)"
+   ],
+   "quellen": [
+    {
+     "quelle": "Wikipedia · AP",
+     "titel": "41 people are killed and 71 others are injured when an overloaded truck crashes in Old Gawu, Nigeria .",
+     "link": "https://apnews.com/article/nigeria-road-crash-f655e84e5d482b623e5b22f4025f91c0",
+     "eigentuemer": "gehört The Associated Press",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · Reuters",
+     "titel": "At least 41 people are killed and over 70 more are injured after a truck crashes along the Lapai–Lambata road in Niger State , Nigeria .",
+     "link": "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/",
+     "eigentuemer": "gehört Thomson Reuters",
+     "gruppe": 1,
+     "zaehlt_nicht": ""
+    },
+    {
+     "quelle": "Wikipedia · The Punch",
+     "titel": "Five people are killed after a Embraer 145 crashes near the Sam Mbakwe Airport , Owerri , Nigeria. (The Punch)",
+     "link": "https://punchng.com/just-in-owerri-aircraft-crash-death-toll-rises-to-four-one-survives/",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 2,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Vermutlich mindestens 65 Tote nach Lawinen-Abgang in Kaschmir",
    "kurz": "Schwere Schneefälle haben im indisch kontrollierten Teil Kaschmirs ganze Ortschaften von der Außenwelt abgeschnitten. Im Gurez-Tal verschüttete eine Lawine ein…",
    "link": "https://www.tagesschau.de/ausland/asien/indien-kaschmir-lawinenunglueck-100.html",
@@ -276,37 +317,6 @@
      "quelle": "Deutsche Welle (en)",
      "titel": "California storm forces historic Rose Parade postponement",
      "link": "https://www.dw.com/en/california-storm-forces-historic-rose-parade-postponement/a-80323754?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Reisebus stürzt in der Türkei Abhang hinunter - 23 Tote",
-   "kurz": "Reisebus stürzt in der Türkei Abhang hinunter - 23 Tote",
-   "link": "https://www.tagesschau.de/video/video-1709006.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T10:37:02+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Reisebus stürzt in der Türkei Abhang hinunter - 23 Tote",
-     "link": "https://www.tagesschau.de/video/video-1709006.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Mindestens 23 Tote bei Reisebus-Unglück in der Türkei",
-     "link": "https://www.dw.com/de/mindestens-23-tote-bei-reisebus-unglück-in-der-türkei/a-80324167?maca=de-rss-de-all-1119-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -407,39 +417,6 @@
    ]
   },
   {
-   "titel": "At least 41 people are killed and over 70 more are injured after a truck crashes along the Lapai–Lambata road in Niger State , Nigeria .",
-   "kurz": "",
-   "link": "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/",
-   "quelle": "Wikipedia · Reuters",
-   "sprache": "en",
-   "zeit": "",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "Punch (Nigeria)"
-   ],
-   "quellen": [
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "At least 41 people are killed and over 70 more are injured after a truck crashes along the Lapai–Lambata road in Niger State , Nigeria .",
-     "link": "https://www.reuters.com/world/africa/truck-crash-kills-least-41-nigeria-2026-12-29/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · The Punch",
-     "titel": "Five people are killed after a Embraer 145 crashes near the Sam Mbakwe Airport , Owerri , Nigeria. (The Punch)",
-     "link": "https://punchng.com/just-in-owerri-aircraft-crash-death-toll-rises-to-four-one-survives/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "A Panamanian court sentences former president Ricardo Martinelli in absentia to ten years in prison and imposes an US$ 11 million fine for…",
    "kurz": "A Panamanian court sentences former president Ricardo Martinelli in absentia to ten years in prison and imposes an US$ 11 million fine for money laundering…",
    "link": "https://www.afp.com/en/ex-panama-president-hit-10-year-jail-term-money-laundering",
@@ -477,12 +454,12 @@
    ]
   },
   {
-   "titel": "Silvester-Feiern überall auf der Welt",
-   "kurz": "Silvester-Feiern überall auf der Welt",
-   "link": "https://www.tagesschau.de/video/video-1709080.html",
+   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+   "kurz": "Das neue Jahr beginnt mit einzelnen Regen- oder Schneeschauern, aber ab Mittag breiten sich von Westen teilweise kräftige Regen- und Schneefälle aus, dabei…",
+   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-31T16:30:20+01:00",
+   "zeit": "2026-12-31T19:29:46+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -491,8 +468,330 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Silvester-Feiern überall auf der Welt",
-     "link": "https://www.tagesschau.de/video/video-1709080.html",
+     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Feiern, Feuerwerk, Traditionen: Die Bilder zum Jahreswechsel 2027",
+   "kurz": "Menschen auf der ganzen Welt begrüßen in diesen Stunden das neue Jahr. Zu den Feiern gibt es längst nicht nur Feuerwerk. Vielerorts wird getanzt, gebetet und…",
+   "link": "https://www.tagesschau.de/multimedia/bilder/jahreswechsel-162.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T19:25:21+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Feiern, Feuerwerk, Traditionen: Die Bilder zum Jahreswechsel 2027",
+     "link": "https://www.tagesschau.de/multimedia/bilder/jahreswechsel-162.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Unfälle bei Hagelschauern - Toter und Verletzte",
+   "kurz": "Bei schweren Hagelschauern und Glätte haben sich auf der Autobahn 31 in Niedersachsen am Silvestertag mehrere Verkehrsunfälle ereignet. Etwa 20 Fahrzeuge waren…",
+   "link": "https://www.tagesschau.de/inland/regional/niedersachsen/heftige-hagelschauer-sperrung-der-a31-nach-mehreren-unfaellen-ein-toter,hagel-158.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T18:52:12+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Unfälle bei Hagelschauern - Toter und Verletzte",
+     "link": "https://www.tagesschau.de/inland/regional/niedersachsen/heftige-hagelschauer-sperrung-der-a31-nach-mehreren-unfaellen-ein-toter,hagel-158.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "India's space start-ups struggle to lift off commercially",
+   "kurz": "A growing start-up sector and rising investment have yet to make India a major force in the global space market.",
+   "link": "https://www.dw.com/en/india-s-space-start-ups-struggle-to-lift-off-commercially/a-80325929?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-31T18:22:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "India's space start-ups struggle to lift off commercially",
+     "link": "https://www.dw.com/en/india-s-space-start-ups-struggle-to-lift-off-commercially/a-80325929?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Feuerwerk zum Jahreswechsel in Australien und Südkorea",
+   "kurz": "Feuerwerk zum Jahreswechsel in Australien und Südkorea",
+   "link": "https://www.tagesschau.de/video/video-1709118.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T18:15:02+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Feuerwerk zum Jahreswechsel in Australien und Südkorea",
+     "link": "https://www.tagesschau.de/video/video-1709118.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Tote und Verletzte bei Busunglück im Osten der Türkei",
+   "kurz": "Tote und Verletzte bei Busunglück im Osten der Türkei",
+   "link": "https://www.tagesschau.de/video/video-1709116.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T18:14:14+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Tote und Verletzte bei Busunglück im Osten der Türkei",
+     "link": "https://www.tagesschau.de/video/video-1709116.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Waffenruhe zwischen Russland und Ukraine weitgehend eingehalten - weiterer Austausch von Kriegsgefangenen",
+   "kurz": "Waffenruhe zwischen Russland und Ukraine weitgehend eingehalten - weiterer Austausch von Kriegsgefangenen",
+   "link": "https://www.tagesschau.de/video/video-1709112.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T18:12:52+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Jahreswechsel in der Ukraine zwischen Freude und gebrochener Waffenruhe",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-silvester-waffenruhe-kriegsgefangene-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans-Montana",
+   "kurz": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans-Montana",
+   "link": "https://www.tagesschau.de/video/video-1709114.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T18:11:12+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans-Montana",
+     "link": "https://www.tagesschau.de/video/video-1709114.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Vorbereitungen in Berlin auf Silvesterfeier",
+   "kurz": "Vorbereitungen in Berlin auf Silvesterfeier",
+   "link": "https://www.tagesschau.de/video/video-1709110.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T18:08:26+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Vorbereitungen in Berlin auf Silvesterfeier",
+     "link": "https://www.tagesschau.de/video/video-1709110.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Neujahrsansprache von Merz: \"Mit Selbstbewusstsein auch die Erfolge sehen\"",
+   "kurz": "In seiner Neujahrsansprache ruft Kanzler Merz zu Zuversicht und Zusammenhalt auf. Spaltung dürfe das Land nicht prägen. Nach viel Kritik an der Koalition…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/neujahrsansprache-merz-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T18:07:55+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Neujahrsansprache von Merz: \"Mit Selbstbewusstsein auch die Erfolge sehen\"",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/neujahrsansprache-merz-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bundeskanzler Merz ruft für das neue Jahr zu Zusammenhalt auf",
+   "kurz": "Bundeskanzler Merz ruft für das neue Jahr zu Zusammenhalt auf",
+   "link": "https://www.tagesschau.de/video/video-1709108.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T18:05:05+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bundeskanzler Merz ruft für das neue Jahr zu Zusammenhalt auf",
+     "link": "https://www.tagesschau.de/video/video-1709108.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Willkommen in 2027 - erste Länder begrüßen das neue Jahr",
+   "kurz": "Im Atoll Kiritimati begann 2027 bereits um 11 Uhr deutscher Zeit, wenig später folgten weitere Inseln. In Neuseeland, Australien und anderen Ländern wurde das…",
+   "link": "https://www.tagesschau.de/ausland/ozeanien/silvester-weltweit-138.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T18:03:11+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Willkommen in 2027 - erste Länder begrüßen das neue Jahr",
+     "link": "https://www.tagesschau.de/ausland/ozeanien/silvester-weltweit-138.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wiener Neujahrskonzert: Sender-Boykott aus Solidarität mit Ukraine",
+   "kurz": "Weil diesmal ein Russe die Wiener Philharmoniker dirigiert, hat der ukrainische Sender die Übertragung des Neujahrskonzerts abgesagt. Mehrere baltische Länder…",
+   "link": "https://www.tagesschau.de/ausland/europa/wien-neujahrskonzert-boykott-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T17:49:39+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wiener Neujahrskonzert: Sender-Boykott aus Solidarität mit Ukraine",
+     "link": "https://www.tagesschau.de/ausland/europa/wien-neujahrskonzert-boykott-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+   "kurz": "George Anthony Richardson says images of Boobie Ike are \"substantially\" similar to his own likeness.",
+   "link": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-31T17:09:13Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+     "link": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Chinesische Anbieter setzen deutsche Autobauer weiter unter Druck",
+   "kurz": "Für deutsche Autobauer war es kein gutes Jahr. Hohe Kosten, sinkende Umsätze, und chinesische Hersteller gewannen Marktanteile. Eigene Fehler verschärfen die…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/autobranche-herausforderungen-china-konkurrenz-standort-innovation-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T16:47:30+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Chinesische Anbieter setzen deutsche Autobauer weiter unter Druck",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/autobranche-herausforderungen-china-konkurrenz-standort-innovation-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -523,12 +822,12 @@
    ]
   },
   {
-   "titel": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans Montana",
-   "kurz": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans Montana",
-   "link": "https://www.tagesschau.de/video/video-1709076.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T16:28:24+01:00",
+   "titel": "US: Trump signs aviation safety bill after deadly midair collision",
+   "kurz": "The aviation safety bill is a direct response to a midair collision over the Potomac River near Washington in 2025 that killed all 67 people aboard the two…",
+   "link": "https://www.dw.com/en/us-trump-signs-aviation-safety-bill-after-deadly-midair-collision/a-80327175?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-31T16:18:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -536,22 +835,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans Montana",
-     "link": "https://www.tagesschau.de/video/video-1709076.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "US: Trump signs aviation safety bill after deadly midair collision",
+     "link": "https://www.dw.com/en/us-trump-signs-aviation-safety-bill-after-deadly-midair-collision/a-80327175?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Kanzler Merz ruft in seiner Neujahrsansprache zu Zusammenhalt auf",
-   "kurz": "Kanzler Merz ruft in seiner Neujahrsansprache zu Zusammenhalt auf",
-   "link": "https://www.tagesschau.de/video/video-1709078.html",
+   "titel": "Anna-Fay Scharfenberg springt in Garmisch aufs Podest",
+   "kurz": "Beim zweiten Springen der Vierschanzentournee hat Anna-Fay Scharfenberg für eine Überraschung gesorgt: Die 20-jährige DSV-Athletin landete trotz widriger…",
+   "link": "https://www.sportschau.de/wintersport/skispringen/vierschanzentournee-garmisch-partenkirchen-frauen,vierschanzentournee-weltcup-garmisch-partenkirchen-bericht-frauen-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-31T16:26:11+01:00",
+   "zeit": "2026-12-31T16:10:56+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -560,21 +859,21 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Kanzler Merz ruft in seiner Neujahrsansprache zu Zusammenhalt auf",
-     "link": "https://www.tagesschau.de/video/video-1709078.html",
-     "eigentuemer": "gehört ARD",
+     "titel": "Anna-Fay Scharfenberg springt in Garmisch aufs Podest",
+     "link": "https://www.sportschau.de/wintersport/skispringen/vierschanzentournee-garmisch-partenkirchen-frauen,vierschanzentournee-weltcup-garmisch-partenkirchen-bericht-frauen-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Willkommen in 2027 - erste Länder begrüßen das neue Jahr",
-   "kurz": "Nach und nach begrüßen Milliarden Menschen rund um die Welt das neue Jahr. Im Atoll Kiritimati begann 2027 bereits um 11 Uhr deutscher Zeit. Es folgten unter…",
-   "link": "https://www.tagesschau.de/ausland/ozeanien/silvester-weltweit-138.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T16:26:02+01:00",
+   "titel": "After US airstrikes, an uneasy calm in Havana",
+   "kurz": "The markets are open, cafes are busy, and Havana appears calm. But after US airstrikes, fear hangs over Cuba's capital. Will Trump strike again, or can…",
+   "link": "https://www.dw.com/en/after-us-airstrikes-an-uneasy-calm-in-havana/a-80325266?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-31T15:46:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -582,10 +881,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Willkommen in 2027 - erste Länder begrüßen das neue Jahr",
-     "link": "https://www.tagesschau.de/ausland/ozeanien/silvester-weltweit-138.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "Deutsche Welle (en)",
+     "titel": "After US airstrikes, an uneasy calm in Havana",
+     "link": "https://www.dw.com/en/after-us-airstrikes-an-uneasy-calm-in-havana/a-80325266?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -822,29 +1121,6 @@
    ]
   },
   {
-   "titel": "India's space start-ups struggle to lift off commercially",
-   "kurz": "A growing start-up sector and rising investment have yet to make India a major force in the global space market.",
-   "link": "https://www.dw.com/en/india-s-space-start-ups-struggle-to-lift-off-commercially/a-80325929?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-31T13:02:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "India's space start-ups struggle to lift off commercially",
-     "link": "https://www.dw.com/en/india-s-space-start-ups-struggle-to-lift-off-commercially/a-80325929?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Schwer statt spritzig: Wie der Klimawandel den Sekt gefährdet",
    "kurz": "Heiße Sommer werden zum Problem für Sektproduzenten. Wollen sie weiterhin Sekt in der gewohnten Qualität herstellen, müssen sie sich anpassen - im Weinberg und…",
    "link": "https://www.tagesschau.de/wirtschaft/verbraucher/klimawandel-folgen-sekt-100.html",
@@ -868,12 +1144,12 @@
    ]
   },
   {
-   "titel": "Russland und Ukraine tauschen Gefangene aus",
-   "kurz": "Russland und Ukraine tauschen Gefangene aus",
-   "link": "https://www.tagesschau.de/video/video-1709020.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T12:50:57+01:00",
+   "titel": "2026 was the year that AI became impossible to ignore",
+   "kurz": "From AI agents going \"rogue\" to record-breaking mega-listings of AI companies on the stock market, AI demanded our attention and triggered concern.",
+   "link": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-31T12:31:03-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -881,22 +1157,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Russland und Ukraine tauschen Gefangene aus",
-     "link": "https://www.tagesschau.de/video/video-1709020.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "NPR",
+     "titel": "2026 was the year that AI became impossible to ignore",
+     "link": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Ukraine-Krieg: Größter Gefangenenaustausch abgeschlossen",
-   "kurz": "Der bislang größte Austausch von Soldaten aus Gefangenschaft im Verlauf des Ukraine-Kriegs ist abgeschlossen. Insgesamt kamen mehr als 3.400 ukrainische und…",
-   "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-gefangenenaustausch-136.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T12:11:31+01:00",
+   "titel": "In Greece, efforts grow to revive the craft of traditional wooden boat-building",
+   "kurz": "The boat-building tradition goes back thousands of years in Greece, but has declined dramatically in recent years. A new generation of guardians is emerging…",
+   "link": "https://www.npr.org/2026/12/31/g-s1-126659/greece-wooden-boat-building-fishing",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-31T12:24:51-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -904,10 +1180,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Ukraine-Krieg: Größter Gefangenenaustausch abgeschlossen",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-gefangenenaustausch-136.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "NPR",
+     "titel": "In Greece, efforts grow to revive the craft of traditional wooden boat-building",
+     "link": "https://www.npr.org/2026/12/31/g-s1-126659/greece-wooden-boat-building-fishing",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -915,7 +1191,7 @@
   },
   {
    "titel": "Nach dem US-Angriff: Kuba zwischen Angst und Ungewissheit",
-   "kurz": "Nach dem US-Luftangriff auf von Havanna herrscht in Kubas Hauptstadt weitgehend Normalität. Den ersten Schock haben die Menschen überwunden, die Anspannung…",
+   "kurz": "Nach dem US-Luftangriff auf Havanna herrscht in Kubas Hauptstadt weitgehend Normalität. Den ersten Schock haben die Menschen überwunden, die Anspannung aber…",
    "link": "https://www.dw.com/de/nach-dem-us-angriff-kuba-zwischen-angst-und-ungewissheit/a-80324120?maca=de-rss-de-all-1119-xml-mrss",
    "quelle": "Deutsche Welle",
    "sprache": "de",
@@ -1213,12 +1489,12 @@
    ]
   },
   {
-   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Am letzten Tag des Jahres 2026 windiges und wechselhaftes Wetter mit mehr Wolken als Sonne. Dazu Schauer, im Bergland teilweise als Schnee. In der Westhälfte…",
-   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-   "quelle": "Tagesschau",
+   "titel": "Mindestens 23 Tote bei Reisebus-Unglück in der Türkei",
+   "kurz": "Ein Bus startet im Osten der Türkei zu einer touristischen Fahrt rund um Neujahr. Doch dann kommt das Fahrzeug von der Straße ab und stürzt eine verschneite…",
+   "link": "https://www.dw.com/de/mindestens-23-tote-bei-reisebus-unglück-in-der-türkei/a-80324167?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
    "sprache": "de",
-   "zeit": "2026-12-31T09:44:27+01:00",
+   "zeit": "2026-12-31T09:01:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1226,10 +1502,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "Deutsche Welle",
+     "titel": "Mindestens 23 Tote bei Reisebus-Unglück in der Türkei",
+     "link": "https://www.dw.com/de/mindestens-23-tote-bei-reisebus-unglück-in-der-türkei/a-80324167?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1276,282 +1552,6 @@
      "titel": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
      "link": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Argentinien nach drei Jahren Milei: Ein Land der zwei Geschwindigkeiten",
-   "kurz": "Im Oktober stehen in Argentinien Präsidentschaftswahlen an. Der selbsternannte \"Anarcho-Kapitalist\" Milei hat angekündigt, wieder zu kandidieren. Nach drei…",
-   "link": "https://www.tagesschau.de/ausland/amerika/milei-argentinien-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T08:32:48+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Argentinien nach drei Jahren Milei: Ein Land der zwei Geschwindigkeiten",
-     "link": "https://www.tagesschau.de/ausland/amerika/milei-argentinien-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Turkey bus crash kills more than 20 on New Year's tour to Georgia",
-   "kurz": "A tour bus plunged some 50 meters into a ravine on the Erzurum-Tortum highway in northeastern Turkey.",
-   "link": "https://www.dw.com/en/turkey-bus-crash-kills-more-than-20-on-new-year-s-tour-to-georgia/a-80324203?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-31T08:31:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Turkey bus crash kills more than 20 on New Year's tour to Georgia",
-     "link": "https://www.dw.com/en/turkey-bus-crash-kills-more-than-20-on-new-year-s-tour-to-georgia/a-80324203?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "News kompakt: Zweitägige Waffenruhe in der Ukraine in Kraft getreten",
-   "kurz": "Die Feuerpause zwischen der Ukraine und Russland wird bislang eingehalten, Bundeskanzler Merz wirbt bei den Deutschen um Zuversicht und Geduld, und die…",
-   "link": "https://www.dw.com/de/news-kompakt-zweitägige-waffenruhe-in-der-ukraine-in-kraft-getreten/a-80323888?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-31T07:59:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "News kompakt: Zweitägige Waffenruhe in der Ukraine in Kraft getreten",
-     "link": "https://www.dw.com/de/news-kompakt-zweitägige-waffenruhe-in-der-ukraine-in-kraft-getreten/a-80323888?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "New Year's Eve live: World ushers in 2027",
-   "kurz": "DW has all the updates as the world celebrates the end of 2026 and looks forward to 2027. Stay with us for more as we ring out the old and ring in the new.",
-   "link": "https://www.dw.com/en/new-year-s-eve-live-world-ushers-in-2027/live-80324032?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-31T07:40:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "New Year's Eve live: World ushers in 2027",
-     "link": "https://www.dw.com/en/new-year-s-eve-live-world-ushers-in-2027/live-80324032?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
-   "kurz": "A powerful storm is upending New Year's plans across California. And, a new report from New Mexico reveals how Jeffrey Epstein's abuse went unchecked for years.",
-   "link": "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2026-12-31T07:23:21-05:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
-     "link": "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Less sugar at an early age reduces risk of cancer",
-   "kurz": "It's worth reducing sugar intake during pregnancy and feeding your infant only small amounts of sugar. It will lower the risk of obesity, diabetes and cancer…",
-   "link": "https://www.dw.com/en/less-sugar-at-an-early-age-reduces-risk-of-cancer/a-80263498?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-31T07:16:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Less sugar at an early age reduces risk of cancer",
-     "link": "https://www.dw.com/en/less-sugar-at-an-early-age-reduces-risk-of-cancer/a-80263498?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Koalitionsstreit, Wahlen, AfD - 2027 Schicksalsjahr für Kanzler Merz?",
-   "kurz": "2026 war für Kanzler Merz ein schlimmes Jahr: Die AfD hat seine CDU längst überholt, stellt erstmals einen Ministerpräsidenten. 2027 warten weitere Wahlen -…",
-   "link": "https://www.dw.com/de/koalitionsstreit-wahlen-afd-2027-schicksalsjahr-für-kanzler-merz/a-80186909?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-31T07:01:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Koalitionsstreit, Wahlen, AfD - 2027 Schicksalsjahr für Kanzler Merz?",
-     "link": "https://www.dw.com/de/koalitionsstreit-wahlen-afd-2027-schicksalsjahr-für-kanzler-merz/a-80186909?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Former Liberia vice-president ordered back to prison over drug charges",
-   "kurz": "Liberia has intensified its crackdown on cocaine trafficking following major drug seizures in 2026",
-   "link": "https://www.bbc.co.uk/news/articles/crpddzjznj4yo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-31T06:48:52Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Former Liberia vice-president ordered back to prison over drug charges",
-     "link": "https://www.bbc.co.uk/news/articles/crpddzjznj4yo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany 2027: A fateful year for Chancellor Merz?",
-   "kurz": "It's been a tough year for Chancellor Friedrich Merz. The far-right AfD has long overtaken his CDU and more elections await in 2027, as does renewed infighting…",
-   "link": "https://www.dw.com/en/germany-2027-a-fateful-year-for-chancellor-merz/a-80320295?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-31T05:52:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "'Germany sticks together,' says Merz in New Year's address",
-     "link": "https://www.dw.com/en/germany-sticks-together-says-merz-in-new-year-s-address/a-80321570?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Silvesterfeier in New York: \"Es ist ein magischer Moment\"",
-   "kurz": "Seit 120 Jahren sinkt am Times Square in New York kurz vor Mitternacht eine leuchtende Kugel herab. Der Ball Drop ist legendär. Wer dabei sein will, braucht…",
-   "link": "https://www.tagesschau.de/ausland/amerika/neujahr-ball-drop-new-york-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-31T05:25:46+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Silvesterfeier in New York: \"Es ist ein magischer Moment\"",
-     "link": "https://www.tagesschau.de/ausland/amerika/neujahr-ball-drop-new-york-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Beethoven, Bowie, documenta: Neun Kultur-Highlights 2027",
-   "kurz": "Fans von David Bowie und Beethoven wissen vermutlich bereits, dass 2027 ein besonderes Jahr werden wird. Doch es gibt noch andere wichtige Jubiläen und Events…",
-   "link": "https://www.dw.com/de/beethoven-bowie-documenta-neun-kultur-highlights-2027/a-80159615?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-31T05:19:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Beethoven, Bowie, documenta: Neun Kultur-Highlights 2027",
-     "link": "https://www.dw.com/de/beethoven-bowie-documenta-neun-kultur-highlights-2027/a-80159615?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Auf der Suche nach Unsterblichkeit: Wie das Feuerwerk entstand",
-   "kurz": "Vom alten China über die Schlachtfelder bis an die Königshöfe Europas: Die Geschichte des Feuerwerks birgt einige Überraschungen. Wie aus einer explosiven…",
-   "link": "https://www.dw.com/de/auf-der-suche-nach-unsterblichkeit-wie-das-feuerwerk-entstand/a-80271201?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-31T05:19:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Auf der Suche nach Unsterblichkeit: Wie das Feuerwerk entstand",
-     "link": "https://www.dw.com/de/auf-der-suche-nach-unsterblichkeit-wie-das-feuerwerk-entstand/a-80271201?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
