@@ -13,12 +13,14 @@
    "naechste_planung": "2026-12-19T07:57:45Z"
   },
   "news": {
-   "letzter_lauf": "2026-12-30T21:40:03Z",
-   "dauer_s": 71.8,
+   "letzter_lauf": "2026-12-31T00:47:19Z",
+   "dauer_s": 63.8,
    "ergebnis": "ok",
-   "zusammenfassung": "60 Meldungen, davon 15 bestätigt",
-   "hinweise": [],
-   "naechste_planung": "2026-12-31T00:40:03Z"
+   "zusammenfassung": "60 Meldungen, davon 7 bestätigt",
+   "hinweise": [
+    "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+   ],
+   "naechste_planung": "2026-12-31T03:47:19Z"
   },
   "wissen": {
    "letzter_lauf": "2026-12-28T13:37:57Z",
@@ -146,5 +148,5 @@
    "naechste_planung": "2026-11-19T13:56:48Z"
   }
  },
- "erzeugt": "2026-12-31T00:41:31Z"
+ "erzeugt": "2026-12-31T00:47:19Z"
 }

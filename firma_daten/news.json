@@ -1,8 +1,10 @@
 {
- "erzeugt": "2026-12-30T21:40:03Z",
+ "erzeugt": "2026-12-31T00:47:19Z",
  "anzahl": 60,
- "bestaetigt": 15,
- "hinweise": [],
+ "bestaetigt": 7,
+ "hinweise": [
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
@@ -117,231 +119,6 @@
    ]
   },
   {
-   "titel": "Insgesamt acht Menschen sterben bei Hauseinsturz in Leverkusen",
-   "kurz": "Insgesamt acht Menschen sterben bei Hauseinsturz in Leverkusen",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708902.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-30T20:19:48+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Insgesamt acht Menschen sterben bei Hauseinsturz in Leverkusen",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708902.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "bild.de",
-     "titel": "Leverkusen : Haftbefehl nach Hauseinsturz mit acht Toten",
-     "link": "https://www.bild.de/regional/nordrhein-westfalen/leverkusen-haftbefehl-nach-hauseinsturz-mit-acht-toten-6b352a4405caf6f0d91262b0",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Schauspielerin Gudrun Ritter im Alter von 90 Jahren gestorben",
-   "kurz": "Die Berliner Theater- und Filmschauspielerin Gudrun Ritter ist im Alter von 90 Jahren gestorben. Bekannt wurde sie durch zahlreiche DEFA-Produktionen, nach der…",
-   "link": "https://www.tagesschau.de/kultur/gudrun-ritter-gestorben-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-30T19:45:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "spiegel.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Schauspielerin Gudrun Ritter im Alter von 90 Jahren gestorben",
-     "link": "https://www.tagesschau.de/kultur/gudrun-ritter-gestorben-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "spiegel.de",
-     "titel": "Schauspielerin Gudrun Ritter ist tot",
-     "link": "https://www.spiegel.de/kultur/schauspielerin-gudrun-ritter-ist-tot-a-352e98a2-eabc-4e40-85f0-f50f8caf8e96",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Deutschland: Acht Tote aus eingestürztem Haus in Leverkusen geborgen",
-   "kurz": "Nach dem Einsturz eines Mehrfamilienhauses in der westdeutschen Stadt Leverkusen sind alle acht Vermissten aus den Trümmern geborgen worden. Die Behörden…",
-   "link": "https://www.dw.com/de/deutschland-acht-tote-aus-eingestürztem-haus-in-leverkusen-geborgen/a-80319639?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-30T19:45:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "spiegel.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Deutschland: Acht Tote aus eingestürztem Haus in Leverkusen geborgen",
-     "link": "https://www.dw.com/de/deutschland-acht-tote-aus-eingestürztem-haus-in-leverkusen-geborgen/a-80319639?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "spiegel.de",
-     "titel": "Leverkusen : Stadt erlässt Feuerwerksverbot rund um eingestürztes Haus",
-     "link": "https://www.spiegel.de/panorama/justiz/leverkusen-stadt-erlaesst-feuerwerksverbot-rund-um-eingestuerztes-haus-a-276cbcaa-7e7b-46ed-ba10-906f9873049d",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Trump nach US-Militärschlag gegen Kuba unter Druck",
-   "kurz": "China und Russland trommeln wegen der Luftschläge in Havanna den UN-Sicherheitsrat zusammen. Experten haben Zweifel an den Angaben von US-Präsident Trump. Und…",
-   "link": "https://www.dw.com/de/trump-nach-us-militärschlag-gegen-kuba-unter-druck/a-80311906?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2026-12-30T19:45:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "spiegel.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Trump nach US-Militärschlag gegen Kuba unter Druck",
-     "link": "https://www.dw.com/de/trump-nach-us-militärschlag-gegen-kuba-unter-druck/a-80311906?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "spiegel.de",
-     "titel": "Kuba : Donald Trump begründet Militärschlag gegen Havanna mit Kampf gegen den Kommunismus",
-     "link": "https://www.spiegel.de/ausland/kuba-donald-trump-begruendet-militaerschlag-gegen-havanna-mit-kampf-gegen-den-kommunismus-a-5ad395e2-7019-4d8f-a5f4-992093c05261",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Ukrainians hope for respite ahead of new year ceasefire",
-   "kurz": "Russia and Ukraine have traded deadly strikes before a two-day ceasefire comes into effect to mark the new year.",
-   "link": "https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-30T18:33:47Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Ukrainians hope for respite ahead of new year ceasefire",
-     "link": "https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Ukraine war: New Year ceasefire begins",
-     "link": "https://www.dw.com/en/ukraine-war-new-year-ceasefire-begins/live-80321708?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nach Telefonat mit Putin : Trump teilt Vermutung zum Ukraine - Krieg",
-   "kurz": "",
-   "link": "https://web.de/magazine/politik/russland-krieg-ukraine/telefonat-putin-trump-teilt-vermutung-ukraine-krieg-43100846",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T18:00:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "web.de",
-     "titel": "Nach Telefonat mit Putin : Trump teilt Vermutung zum Ukraine - Krieg",
-     "link": "https://web.de/magazine/politik/russland-krieg-ukraine/telefonat-putin-trump-teilt-vermutung-ukraine-krieg-43100846",
-     "eigentuemer": "gehört Ionos und United Internet",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "bild.de",
-     "titel": "Trump nach Putin - Telefonat : 1404 Gefangene sollen getauscht werden",
-     "link": "https://www.bild.de/politik/starkes-gefuehl-dass-er-frieden-will-trump-telefoniert-mit-putin-zu-ukraine-krieg-6b351185a11b8fcd3184f350",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Neue Welle von Cyberangriffen trifft Frankreich",
-   "kurz": "Frankreichs Premier Lecornu warnt vor Cyberangriffen von \"beispielloser Intensität\". Zuvor hatte ein groß angelegter Hackerangriff staatliche französische…",
-   "link": "https://www.tagesschau.de/ausland/europa/frankreich-cyberangriffe-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-30T16:52:53+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "spiegel.de"
-   ],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Neue Welle von Cyberangriffen trifft Frankreich",
-     "link": "https://www.tagesschau.de/ausland/europa/frankreich-cyberangriffe-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "spiegel.de",
-     "titel": "Frankreich : Große Welle von Cyberangriffen trifft Frankreich",
-     "link": "https://www.spiegel.de/netzwelt/web/frankreich-grosse-welle-von-cyberangriffen-trifft-frankreich-a-d702ae1d-bb3a-45f1-8188-42080acbb0ee",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Russia and Ukraine POW exchange underway in Belarus",
    "kurz": "The US-brokered exchange ahead of New Year's Eve is taking place in Belarus.",
    "link": "https://www.dw.com/en/russia-and-ukraine-pow-exchange-underway-in-belarus/a-80320855?maca=en-rss-en-all-1573-xml-mrss",
@@ -398,37 +175,6 @@
      "titel": "The United States launches an attack on Havana Harbor in Havana , Cuba , triggering widespread international concern and condemnation. One…",
      "link": "https://www.cnn.com/2026/12/28/politics/us-strike-cuba-trump-hnk",
      "eigentuemer": "gehört Warner Bros. Discovery",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "India, Bangladesh spar over Hasina's bid to return",
-   "kurz": "Exiled Bangladeshi Prime Minister Sheikh Hasina's attempt to return to Dhaka has further strained tensions between India and Bangladesh.",
-   "link": "https://www.dw.com/en/india-bangladesh-spar-over-hasina-s-bid-to-return/live-80318117?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2026-12-30T07:42:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "India, Bangladesh spar over Hasina's bid to return",
-     "link": "https://www.dw.com/en/india-bangladesh-spar-over-hasina-s-bid-to-return/live-80318117?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "Former Bangladeshi prime minister Sheikh Hasina arrives at the Petrapole border crossing in West Bengal , India , addresses the media for…",
-     "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-bangladesh-sheikh-hasina",
-     "eigentuemer": "staatlich (Katar)",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -499,6 +245,144 @@
    ]
   },
   {
+   "titel": "UNHCR-Statistik für 2026: Tausende Vermisste und Tote auf Fluchtrouten über das Meer",
+   "kurz": "Mindestens 4.400 Menschen sind laut der UN 2026 bei ihrer Flucht über eine der sechs größten Meeresrouten entweder gestorben oder werden vermisst. Besonders…",
+   "link": "https://www.tagesschau.de/ausland/amerika/fluchtroute-meer-tote-unhcr-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T01:03:17+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "UNHCR-Statistik für 2026: Tausende Vermisste und Tote auf Fluchtrouten über das Meer",
+     "link": "https://www.tagesschau.de/ausland/amerika/fluchtroute-meer-tote-unhcr-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Neujahrsansprache von Merz: \"Mit Selbstbewusstsein auch die Erfolge sehen\"",
+   "kurz": "In seiner Neujahrsansprache ruft Kanzler Merz zu Zuversicht und Zusammenhalt auf. Spaltung dürfe das Land nicht prägen. Nach viel Kritik an der Koalition…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/neujahrsansprache-merz-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-31T00:00:35+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Neujahrsansprache von Merz: \"Mit Selbstbewusstsein auch die Erfolge sehen\"",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/neujahrsansprache-merz-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "India sets up commission to redraw country's electoral map",
+   "kurz": "The new commission is tasked with a major electoral overhaul that would also expand India's parliament and pave the way for more female lawmakers. But…",
+   "link": "https://www.dw.com/en/india-sets-up-commission-to-redraw-country-s-electoral-map/a-80323490?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-30T23:19:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "India sets up commission to redraw country's electoral map",
+     "link": "https://www.dw.com/en/india-sets-up-commission-to-redraw-country-s-electoral-map/a-80323490?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The 'quiet' Indian films that made a mark in 2026",
+   "kurz": "Indian cinema saw many smaller films win over audiences in unexpected ways this year.",
+   "link": "https://www.bbc.co.uk/news/articles/c9vgg16xdmm1o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T23:17:53Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "The 'quiet' Indian films that made a mark in 2026",
+     "link": "https://www.bbc.co.uk/news/articles/c9vgg16xdmm1o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "'Germany sticks together,' says Merz in New Year's address",
+   "kurz": "German Chancellor Friedrich Merz said the country should be proud of how its people help each other when facing crises. He called on everyone to work together…",
+   "link": "https://www.dw.com/en/germany-sticks-together-says-merz-in-new-year-s-address/a-80321570?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-30T23:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "'Germany sticks together,' says Merz in New Year's address",
+     "link": "https://www.dw.com/en/germany-sticks-together-says-merz-in-new-year-s-address/a-80321570?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Tonnenweise illegale Pyrotechnik in mehreren Bundesländern beschlagnahmt",
+   "kurz": "Böller, Raketen und Kugelbomben: Polizisten haben in mehreren Bundesländern tonnenweise illegale Pyrotechnik beschlagnahmt. Besonders große Funde machten die…",
+   "link": "https://www.tagesschau.de/inland/gesellschaft/illegale-pyrotechnik-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T22:38:30+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Tonnenweise illegale Pyrotechnik in mehreren Bundesländern beschlagnahmt",
+     "link": "https://www.tagesschau.de/inland/gesellschaft/illegale-pyrotechnik-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
    "titel": "Angriffe und Gefangenenaustausch vor neuer Waffenruhe in Ukraine",
    "kurz": "Zum Jahreswechsel sollen erneut für 48 Stunden die Waffen schweigen. Gleichzeitig tauschen die Ukraine und Russland weitere Kriegsgefangene aus. Kurz vor…",
    "link": "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-156.html",
@@ -515,29 +399,6 @@
      "quelle": "Tagesschau",
      "titel": "Angriffe und Gefangenenaustausch vor neuer Waffenruhe in Ukraine",
      "link": "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-156.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Tonnenweise illegale Pyrotechnik in mehreren Bundesländern beschlagnahmt",
-   "kurz": "Böller, Raketen und Kugelbomben: Polizisten haben in mehreren Bundesländern tonnenweise illegale Pyrotechnik beschlagnahmt. Besonders große Funde machten die…",
-   "link": "https://www.tagesschau.de/inland/gesellschaft/illegale-pyrotechnik-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2026-12-30T21:49:46+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Tonnenweise illegale Pyrotechnik in mehreren Bundesländern beschlagnahmt",
-     "link": "https://www.tagesschau.de/inland/gesellschaft/illegale-pyrotechnik-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -568,52 +429,6 @@
    ]
   },
   {
-   "titel": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
-   "kurz": "The firm said it would introduce features such as daily screen-time limits to teens in some US states.",
-   "link": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-30T21:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bbc.com",
-     "titel": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
-     "link": "https://www.bbc.com/news/articles/cwm22x8rrjvgo",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bonding at Bite Club: The shark attack survivor group you hope to never join",
-   "kurz": "Dave Pearson founded the unusual club 15 years ago after finding it difficult to cope with his experience.",
-   "link": "https://www.bbc.co.uk/news/articles/cmwy07x8xn96o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-30T21:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bbc.com",
-     "titel": "Bite Club : The shark - attack - survivor group you hope to never join",
-     "link": "https://www.bbc.com/news/articles/cmwy07x8xn96o",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "tagesschau 20:00 Uhr",
    "kurz": "Rettungskräfte bergen insgesamt acht Tote nach Hauseinsturz in Leverkusen, Bundesregierung distanziert sich deutlich vom US-Angriff auf Kuba…",
    "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708922.html",
@@ -631,29 +446,6 @@
      "titel": "tagesschau 20:00 Uhr",
      "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708922.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Fifteen taken to hospital after Maida Vale tower block fire",
-   "kurz": "",
-   "link": "https://www.bbc.co.uk/news/articles/cvzee13j5lwzo",
-   "quelle": "bbc.co.uk",
-   "sprache": "en",
-   "zeit": "2026-12-30T20:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bbc.co.uk",
-     "titel": "Fifteen taken to hospital after Maida Vale tower block fire",
-     "link": "https://www.bbc.co.uk/news/articles/cvzee13j5lwzo",
-     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -746,190 +538,6 @@
      "titel": "Bundesanwaltschaft ermittelt: Brandanschlag im Auftrag Russlands geplant?",
      "link": "https://www.tagesschau.de/inland/innenpolitik/letten-sabotageverdacht-bundesanwaltschaft-100.html",
      "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Helga Feddersen : Neue Biografie enthüllt ihr tragisches Leben",
-   "kurz": "",
-   "link": "https://www.bild.de/unterhaltung/stars-und-leute/helga-feddersen-neue-biografie-enthuellt-ihr-tragisches-leben-6b29080ffdec6cc8c450d98d",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bild.de",
-     "titel": "Helga Feddersen : Neue Biografie enthüllt ihr tragisches Leben",
-     "link": "https://www.bild.de/unterhaltung/stars-und-leute/helga-feddersen-neue-biografie-enthuellt-ihr-tragisches-leben-6b29080ffdec6cc8c450d98d",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sie ist ihm „ in Geldfragen weit voraus : Ließ sich Rocker - Boss Selo von Ehefrau abzocken ? | Regional",
-   "kurz": "",
-   "link": "https://www.bild.de/regional/nordrhein-westfalen/sie-ist-ihm-in-geldfragen-weit-voraus-liess-sich-rocker-boss-selo-von-ehefrau-abzocken-6b2933b6f553008fdbbe05b4",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bild.de",
-     "titel": "Sie ist ihm „ in Geldfragen weit voraus : Ließ sich Rocker - Boss Selo von Ehefrau abzocken ? | Regional",
-     "link": "https://www.bild.de/regional/nordrhein-westfalen/sie-ist-ihm-in-geldfragen-weit-voraus-liess-sich-rocker-boss-selo-von-ehefrau-abzocken-6b2933b6f553008fdbbe05b4",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Erwartungen an Kinder : Warum Eltern ihre Träume loslassen sollten",
-   "kurz": "",
-   "link": "https://www.bild.de/leben-wissen/erwartungen-an-kinder-warum-eltern-ihre-traeume-loslassen-sollten-6b17d8b1cdffd8080a37504d",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bild.de",
-     "titel": "Erwartungen an Kinder : Warum Eltern ihre Träume loslassen sollten",
-     "link": "https://www.bild.de/leben-wissen/erwartungen-an-kinder-warum-eltern-ihre-traeume-loslassen-sollten-6b17d8b1cdffd8080a37504d",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Tankrabatt endet : Sprit könnte bis zu 30 Cent teurer werden",
-   "kurz": "",
-   "link": "https://www.bild.de/politik/inland/tankrabatt-endet-sprit-koennte-bis-zu-30-cent-teurer-werden-6b34fdd65a25007e0a371723",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bild.de",
-     "titel": "Tankrabatt endet : Sprit könnte bis zu 30 Cent teurer werden",
-     "link": "https://www.bild.de/politik/inland/tankrabatt-endet-sprit-koennte-bis-zu-30-cent-teurer-werden-6b34fdd65a25007e0a371723",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "SpaceX plant Lunarlink : 605 Satelliten sollen den Mond vernetzen",
-   "kurz": "",
-   "link": "https://www.bild.de/leben-wissen/spacex-plant-lunarlink-605-satelliten-sollen-den-mond-vernetzen-6b34e44705caf6f0d9125abc",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bild.de",
-     "titel": "SpaceX plant Lunarlink : 605 Satelliten sollen den Mond vernetzen",
-     "link": "https://www.bild.de/leben-wissen/spacex-plant-lunarlink-605-satelliten-sollen-den-mond-vernetzen-6b34e44705caf6f0d9125abc",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Raser - Unfall auf der A8 : Mordverdacht ! 18 - Jähriger in Haft nach Todes - Crash",
-   "kurz": "",
-   "link": "https://www.bild.de/regional/baden-wuerttemberg/raser-unfall-auf-der-a8-mordverdacht-18-jaehriger-in-haft-nach-todes-crash-6b354bb35a25007e0a371ddf",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bild.de",
-     "titel": "Raser - Unfall auf der A8 : Mordverdacht ! 18 - Jähriger in Haft nach Todes - Crash",
-     "link": "https://www.bild.de/regional/baden-wuerttemberg/raser-unfall-auf-der-a8-mordverdacht-18-jaehriger-in-haft-nach-todes-crash-6b354bb35a25007e0a371ddf",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Luis Frómeta Compte : Nach Haft in Kuba zurück in Dresden",
-   "kurz": "",
-   "link": "https://www.bild.de/politik/inland/luis-frometa-compte-nach-haft-in-kuba-zurueck-in-dresden-6b33aeb0a11b8fcd3184d9c7",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bild.de",
-     "titel": "Luis Frómeta Compte : Nach Haft in Kuba zurück in Dresden",
-     "link": "https://www.bild.de/politik/inland/luis-frometa-compte-nach-haft-in-kuba-zurueck-in-dresden-6b33aeb0a11b8fcd3184d9c7",
-     "eigentuemer": "gehört Axel Springer SE",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Fußballtrainer soll junge Spieler unter der Dusche gefilmt haben",
-   "kurz": "",
-   "link": "https://www.bild.de/regional/bayern/fussballtrainer-soll-junge-spieler-unter-der-dusche-gefilmt-haben-6b351826a11b8fcd3184f3e3",
-   "quelle": "bild.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T20:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bild.de",
-     "titel": "Fußballtrainer soll junge Spieler unter der Dusche gefilmt haben",
-     "link": "https://www.bild.de/regional/bayern/fussballtrainer-soll-junge-spieler-unter-der-dusche-gefilmt-haben-6b351826a11b8fcd3184f3e3",
-     "eigentuemer": "gehört Axel Springer SE",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1051,58 +659,12 @@
    ]
   },
   {
-   "titel": "One of Metal Biggest Bands Says Its Albums Are Basically Ads for T - Shirts and Streaming Cant Even Cover Their Car Payments",
-   "kurz": "",
-   "link": "https://www.vice.com/en/article/one-of-metals-biggest-bands-says-its-albums-are-basically-ads-for-t-shirts-and-streaming-cant-even-cover-their-car-payments/",
-   "quelle": "vice.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T20:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "vice.com",
-     "titel": "One of Metal Biggest Bands Says Its Albums Are Basically Ads for T - Shirts and Streaming Cant Even Cover Their Car Payments",
-     "link": "https://www.vice.com/en/article/one-of-metals-biggest-bands-says-its-albums-are-basically-ads-for-t-shirts-and-streaming-cant-even-cover-their-car-payments/",
-     "eigentuemer": "gehört Vice Media, Inc. und Shane Smith",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "3 Cult Indie Rock Bands That Were More Influential Than Their Album Sales Suggest",
-   "kurz": "",
-   "link": "https://www.vice.com/en/article/3-cult-indie-rock-bands-that-were-more-influential-than-their-album-sales-suggest/",
-   "quelle": "vice.com",
-   "sprache": "en",
-   "zeit": "2026-12-30T20:15:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "vice.com",
-     "titel": "3 Cult Indie Rock Bands That Were More Influential Than Their Album Sales Suggest",
-     "link": "https://www.vice.com/en/article/3-cult-indie-rock-bands-that-were-more-influential-than-their-album-sales-suggest/",
-     "eigentuemer": "gehört Vice Media, Inc. und Shane Smith",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Neujahrsvorsätze halten länger als gedacht",
-   "kurz": "",
-   "link": "https://web.de/magazine/wissen/psychologie/studie-raeumt-verbreiteter-annahme-neujahrsvorsaetze-43099096",
-   "quelle": "web.de",
+   "titel": "Insgesamt acht Menschen sterben bei Hauseinsturz in Leverkusen",
+   "kurz": "Insgesamt acht Menschen sterben bei Hauseinsturz in Leverkusen",
+   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708902.html",
+   "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2026-12-30T20:15:00Z",
+   "zeit": "2026-12-30T20:19:48+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1110,22 +672,22 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "web.de",
-     "titel": "Neujahrsvorsätze halten länger als gedacht",
-     "link": "https://web.de/magazine/wissen/psychologie/studie-raeumt-verbreiteter-annahme-neujahrsvorsaetze-43099096",
-     "eigentuemer": "gehört Ionos und United Internet",
+     "quelle": "Tagesschau",
+     "titel": "Insgesamt acht Menschen sterben bei Hauseinsturz in Leverkusen",
+     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1708902.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "Über Premium - Kunden gelästert - Gucci - Chef entschuldigt sich",
-   "kurz": "",
-   "link": "https://web.de/magazine/wirtschaft/premium-kunden-gelaestert-gucci-chef-entschuldigt-43101076",
-   "quelle": "web.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T20:15:00Z",
+   "titel": "Watch: On the ground in Cuba after US strikes",
+   "kurz": "The BBC's Will Grant has landed on the island just days after the US attacked a warehouse in the Port of Havana, claiming it was an \"attack drone\" facility.",
+   "link": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T19:59:03Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1133,10 +695,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "web.de",
-     "titel": "Über Premium - Kunden gelästert - Gucci - Chef entschuldigt sich",
-     "link": "https://web.de/magazine/wirtschaft/premium-kunden-gelaestert-gucci-chef-entschuldigt-43101076",
-     "eigentuemer": "gehört Ionos und United Internet",
+     "quelle": "BBC World",
+     "titel": "Watch: On the ground in Cuba after US strikes",
+     "link": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1160,167 +722,6 @@
      "titel": "Snap faces multimillion-dollar payout over youth addiction claims",
      "link": "https://www.dw.com/en/snap-faces-multimillion-dollar-payout-over-youth-addiction-claims/a-80323137?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Fabian Köster berichtet von Morddrohungen » nur nach Interviews mit AfD - Politikern «",
-   "kurz": "",
-   "link": "https://www.spiegel.de/kultur/tv/fabian-koester-berichtet-von-morddrohungen-nur-nach-interviews-mit-afd-politikern-a-43a964fa-9a2d-4f97-b7d5-58ce51700d7e",
-   "quelle": "spiegel.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T19:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "spiegel.de",
-     "titel": "Fabian Köster berichtet von Morddrohungen » nur nach Interviews mit AfD - Politikern «",
-     "link": "https://www.spiegel.de/kultur/tv/fabian-koester-berichtet-von-morddrohungen-nur-nach-interviews-mit-afd-politikern-a-43a964fa-9a2d-4f97-b7d5-58ce51700d7e",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Libanon : Israel greift Hisbollah einen Tag vor Ende der Blauhelm - Mission Unifil an",
-   "kurz": "",
-   "link": "https://www.spiegel.de/ausland/libanon-israel-greift-hisbollah-einen-tag-vor-ende-der-blauhelm-mission-unifil-an-a-9a4ddb26-1f89-4312-88d3-47d1d0dc6070",
-   "quelle": "spiegel.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T19:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "spiegel.de",
-     "titel": "Libanon : Israel greift Hisbollah einen Tag vor Ende der Blauhelm - Mission Unifil an",
-     "link": "https://www.spiegel.de/ausland/libanon-israel-greift-hisbollah-einen-tag-vor-ende-der-blauhelm-mission-unifil-an-a-9a4ddb26-1f89-4312-88d3-47d1d0dc6070",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sudan wirft Äthiopien Unterstützung der » Reitenden Teufel « ( RSF ) vor",
-   "kurz": "",
-   "link": "https://www.spiegel.de/ausland/sudan-wirft-aethiopien-unterstuetzung-der-reitenden-teufel-rsf-vor-a-83da2e11-85cc-4164-b21a-1c179f19a7f8",
-   "quelle": "spiegel.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T19:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "spiegel.de",
-     "titel": "Sudan wirft Äthiopien Unterstützung der » Reitenden Teufel « ( RSF ) vor",
-     "link": "https://www.spiegel.de/ausland/sudan-wirft-aethiopien-unterstuetzung-der-reitenden-teufel-rsf-vor-a-83da2e11-85cc-4164-b21a-1c179f19a7f8",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Iran wirft Israel Ermordung von Wissenschaftlern vor - beide waren wohl Chemiewaffen - Experten",
-   "kurz": "",
-   "link": "https://www.spiegel.de/ausland/iran-wirft-israel-ermordung-von-wissenschaftlern-vor-beide-waren-wohl-chemiewaffen-experten-a-a75e1e19-a5fd-4d17-9468-00d288611a87",
-   "quelle": "spiegel.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T19:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "spiegel.de",
-     "titel": "Iran wirft Israel Ermordung von Wissenschaftlern vor - beide waren wohl Chemiewaffen - Experten",
-     "link": "https://www.spiegel.de/ausland/iran-wirft-israel-ermordung-von-wissenschaftlern-vor-beide-waren-wohl-chemiewaffen-experten-a-a75e1e19-a5fd-4d17-9468-00d288611a87",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Indien : Schneestürme im Norden fordern 28 Tote – Urlauber evakuiert",
-   "kurz": "",
-   "link": "https://www.spiegel.de/ausland/indien-schneestuerme-im-norden-fordern-28-tote-urlauber-evakuiert-a-aa556105-aff2-49da-b6b7-8761b856fef2",
-   "quelle": "spiegel.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T19:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "spiegel.de",
-     "titel": "Indien : Schneestürme im Norden fordern 28 Tote – Urlauber evakuiert",
-     "link": "https://www.spiegel.de/ausland/indien-schneestuerme-im-norden-fordern-28-tote-urlauber-evakuiert-a-aa556105-aff2-49da-b6b7-8761b856fef2",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "England : Ehepaar und Sohn nach Fund von 84 verwahrlosten Hunden verurteilt",
-   "kurz": "",
-   "link": "https://www.spiegel.de/panorama/justiz/england-ehepaar-und-sohn-nach-fund-von-84-verwahrlosten-hunden-verurteilt-a-fbc86fd3-9fe8-48f3-8bc7-c6c821f10be8",
-   "quelle": "spiegel.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T19:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "spiegel.de",
-     "titel": "England : Ehepaar und Sohn nach Fund von 84 verwahrlosten Hunden verurteilt",
-     "link": "https://www.spiegel.de/panorama/justiz/england-ehepaar-und-sohn-nach-fund-von-84-verwahrlosten-hunden-verurteilt-a-fbc86fd3-9fe8-48f3-8bc7-c6c821f10be8",
-     "eigentuemer": "Eigentümer unbekannt",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Rio de Janeiro : Massive Stromausfälle nach Temperaturen bis zu 40 Grad",
-   "kurz": "",
-   "link": "https://www.spiegel.de/ausland/rio-de-janeiro-massive-stromausfaelle-nach-temperaturen-bis-zu-40-grad-a-1a7add94-98b3-44ce-b575-b4eb40e40eeb",
-   "quelle": "spiegel.de",
-   "sprache": "de",
-   "zeit": "2026-12-30T19:45:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "spiegel.de",
-     "titel": "Rio de Janeiro : Massive Stromausfälle nach Temperaturen bis zu 40 Grad",
-     "link": "https://www.spiegel.de/ausland/rio-de-janeiro-massive-stromausfaelle-nach-temperaturen-bis-zu-40-grad-a-1a7add94-98b3-44ce-b575-b4eb40e40eeb",
-     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1396,12 +797,12 @@
    ]
   },
   {
-   "titel": "Belfast : People queuing for hot food struck with eggs , homeless charity says",
-   "kurz": "",
-   "link": "https://www.bbc.co.uk/news/articles/cm4gg7l8qnl0o",
-   "quelle": "bbc.co.uk",
-   "sprache": "en",
-   "zeit": "2026-12-30T19:30:00Z",
+   "titel": "Schauspielerin Gudrun Ritter im Alter von 90 Jahren gestorben",
+   "kurz": "Die Berliner Theater- und Filmschauspielerin Gudrun Ritter ist im Alter von 90 Jahren gestorben. Bekannt wurde sie durch zahlreiche DEFA-Produktionen, nach der…",
+   "link": "https://www.tagesschau.de/kultur/gudrun-ritter-gestorben-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T19:32:46+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1409,33 +810,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "bbc.co.uk",
-     "titel": "Belfast : People queuing for hot food struck with eggs , homeless charity says",
-     "link": "https://www.bbc.co.uk/news/articles/cm4gg7l8qnl0o",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Boys seriously injured after e - bike and car crash in Maesteg",
-   "kurz": "",
-   "link": "https://www.bbc.co.uk/news/articles/cqp88kmzk4epo",
-   "quelle": "bbc.co.uk",
-   "sprache": "en",
-   "zeit": "2026-12-30T19:30:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "bbc.co.uk",
-     "titel": "Boys seriously injured after e - bike and car crash in Maesteg",
-     "link": "https://www.bbc.co.uk/news/articles/cqp88kmzk4epo",
-     "eigentuemer": "gehört BBC",
+     "quelle": "Tagesschau",
+     "titel": "Schauspielerin Gudrun Ritter im Alter von 90 Jahren gestorben",
+     "link": "https://www.tagesschau.de/kultur/gudrun-ritter-gestorben-100.html",
+     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1459,6 +837,29 @@
      "titel": "Gucci-Chefs sprechen abfällig über Kundschaft",
      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/gucci-lucademeo-100.html",
      "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bonding at Bite Club: The shark attack survivor group you hope to never join",
+   "kurz": "Dave Pearson founded the unusual club 15 years ago after finding it difficult to cope with his experience.",
+   "link": "https://www.bbc.co.uk/news/articles/cmwy07x8xn96o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T19:17:46Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Bonding at Bite Club: The shark attack survivor group you hope to never join",
+     "link": "https://www.bbc.co.uk/news/articles/cmwy07x8xn96o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1511,12 +912,12 @@
    ]
   },
   {
-   "titel": "Pentagon warns China is gearing up for Taiwan",
-   "kurz": "",
-   "link": "https://www.yahoo.com/news/politics/articles/pentagon-warns-china-gearing-taiwan-132719565.html",
-   "quelle": "yahoo.com",
+   "titel": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
+   "kurz": "The two potential presidential contenders have to balance Trump’s legacy-defining ambitions with a frustrated Republican base.",
+   "link": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2026-12-30T19:00:00Z",
+   "zeit": "2026-12-30T18:49:24Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -1524,10 +925,539 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "yahoo.com",
-     "titel": "Pentagon warns China is gearing up for Taiwan",
-     "link": "https://www.yahoo.com/news/politics/articles/pentagon-warns-china-gearing-taiwan-132719565.html",
-     "eigentuemer": "gehört Verizon Communications und Yahoo",
+     "quelle": "BBC World",
+     "titel": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
+     "link": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wie die EU größer werden soll",
+   "kurz": "Montenegro, Albanien, Serbien: Die EU-Erweiterung wird auch 2027 eines der Brüsseler Top-Themen. Dabei geht es um die Frage, ob die Staaten reif für den…",
+   "link": "https://www.tagesschau.de/ausland/europa/eu-erweiterung-erwartungen-kos-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T18:13:37+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wie die EU größer werden soll",
+     "link": "https://www.tagesschau.de/ausland/europa/eu-erweiterung-erwartungen-kos-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "California reels from another winter storm as New Year's parade faces uncertainty",
+   "kurz": "Much of southern California is on flood watch as storms are expected to dump excessive rain and bring powerful winds.",
+   "link": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T18:09:22Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "California reels from another winter storm as New Year's parade faces uncertainty",
+     "link": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+   "kurz": "The firm said it would introduce features such as daily screen-time limits to teens in some US states.",
+   "link": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T18:02:06Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+     "link": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
+   "kurz": "Her search for the son she was forced to give up for adoption inspired the Oscar-nominated film Philomena and lead to real-world change.",
+   "link": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T17:50:01Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
+     "link": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Institutional failure allowed for Epstein abuse at New Mexico ranch, new report shows",
+   "kurz": "A state commission said convicted sex offender Jeffrey Epstein's home in New Mexico did not originally face the same legal scrutiny as his residences in New…",
+   "link": "https://www.npr.org/2026/12/30/nx-s1-6096529/epstein-new-mexico-zorro-ranch",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2026-12-30T17:44:09-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "Institutional failure allowed for Epstein abuse at New Mexico ranch, new report shows",
+     "link": "https://www.npr.org/2026/12/30/nx-s1-6096529/epstein-new-mexico-zorro-ranch",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Beethoven, Bowie, documenta: Neun Kultur-Highlights 2027",
+   "kurz": "Fans von David Bowie und Beethoven wissen vermutlich bereits, dass 2027 ein besonderes Jahr werden wird. Doch es gibt noch andere wichtige Jubiläen und Events…",
+   "link": "https://www.dw.com/de/beethoven-bowie-documenta-neun-kultur-highlights-2027/a-80159615?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-30T17:29:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Beethoven, Bowie, documenta: Neun Kultur-Highlights 2027",
+     "link": "https://www.dw.com/de/beethoven-bowie-documenta-neun-kultur-highlights-2027/a-80159615?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Daran muss die Agrarpolitik 2027 arbeiten",
+   "kurz": "Bundesagrarminister Rainer nimmt einige ungelöste Probleme mit ins neue Jahr. An manchen davon arbeitet die Agrarpolitik schon seit Jahrzehnten. Doch es sind…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/agrarpolitik-herausforderungen-2027-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T17:24:47+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Daran muss die Agrarpolitik 2027 arbeiten",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/agrarpolitik-herausforderungen-2027-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Deutsche Darts-Party endet: Schindler verpasst Viertelfinale",
+   "kurz": "Martin Schindler hat sich im Achtelfinale der Darts-WM ein spannendes Match mit dem Briten Andrew Gilding geliefert. Am Ende musste er im Ally Pally als…",
+   "link": "https://www.sportschau.de/regional/hr/hr-darts-martin-schindlers-wm-traum-platzt-im-achtelfinale-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T17:22:48+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Deutsche Darts-Party endet: Schindler verpasst Viertelfinale",
+     "link": "https://www.sportschau.de/regional/hr/hr-darts-martin-schindlers-wm-traum-platzt-im-achtelfinale-100.html",
+     "eigentuemer": "Eigentümer unbekannt",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Car leaves path of destruction in Colorado craft store crash",
+   "kurz": "Local police released footage showing the vehicle inside the damaged store.",
+   "link": "https://www.bbc.co.uk/news/videos/c8vggpkve47yo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T17:22:24Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Car leaves path of destruction in Colorado craft store crash",
+     "link": "https://www.bbc.co.uk/news/videos/c8vggpkve47yo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "9 anticipated cultural highlights of 2027",
+   "kurz": "Fans of David Bowie and Beethoven already know that 2027 will be special. Here are some of the noteworthy anniversaries and unusual events for the upcoming…",
+   "link": "https://www.dw.com/en/9-anticipated-cultural-highlights-of-2027/a-80047910?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-30T17:22:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "9 anticipated cultural highlights of 2027",
+     "link": "https://www.dw.com/en/9-anticipated-cultural-highlights-of-2027/a-80047910?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Hausboot am Flughafen in Boston, Lichtkunstfestivals \"Lux Helsinki\", Strand von Ipanema",
+   "kurz": "Hausboot am Flughafen in Boston, Lichtkunstfestivals \"Lux Helsinki\", Strand von Ipanema",
+   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10658.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T17:13:08+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Hausboot am Flughafen in Boston, Lichtkunstfestivals \"Lux Helsinki\", Strand von Ipanema",
+     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10658.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Auf der Suche nach Unsterblichkeit: Wie das Feuerwerk entstand",
+   "kurz": "Vom alten China über die Schlachtfelder bis an die Königshöfe Europas: Die Geschichte des Feuerwerks birgt einige Überraschungen. Wie aus einer explosiven…",
+   "link": "https://www.dw.com/de/auf-der-suche-nach-unsterblichkeit-wie-das-feuerwerk-entstand/a-80271201?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-30T17:13:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Auf der Suche nach Unsterblichkeit: Wie das Feuerwerk entstand",
+     "link": "https://www.dw.com/de/auf-der-suche-nach-unsterblichkeit-wie-das-feuerwerk-entstand/a-80271201?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Hintergrund: Wer hat welche Macht in Kuba?",
+   "kurz": "Nach dem Militärschlag gegen Kuba beharren die USA mehr denn je auf einen Regimewechsel in dem seit 1959 kommunistisch geführten Karibikstaat. Doch wer hat…",
+   "link": "https://www.tagesschau.de/ausland/kuba-fuehrung-uebersicht-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T16:58:29+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Hintergrund: Wer hat welche Macht in Kuba?",
+     "link": "https://www.tagesschau.de/ausland/kuba-fuehrung-uebersicht-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Deutschlands außenpolitische Herausforderungen 2027",
+   "kurz": "Neben wenigen Hoffnungsschimmern sieht die Bundesregierung außenpolitisch weiterhin viele dunkle Wolken. Und die eigene Bevölkerung ist kriegs- und krisenmüde…",
+   "link": "https://www.dw.com/de/deutschlands-außenpolitische-herausforderungen-2027/a-80132972?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2026-12-30T16:56:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Deutschlands außenpolitische Herausforderungen 2027",
+     "link": "https://www.dw.com/de/deutschlands-außenpolitische-herausforderungen-2027/a-80132972?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Neue Welle von Cyberangriffen trifft Frankreich",
+   "kurz": "Frankreichs Premier Lecornu warnt vor Cyberangriffen von \"beispielloser Intensität\". Zuvor hatte ein groß angelegter Hackerangriff staatliche französische…",
+   "link": "https://www.tagesschau.de/ausland/europa/frankreich-cyberangriffe-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T16:52:53+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Neue Welle von Cyberangriffen trifft Frankreich",
+     "link": "https://www.tagesschau.de/ausland/europa/frankreich-cyberangriffe-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bundesregierung distanziert sich deutlich vom US-Angriff auf Kuba",
+   "kurz": "Unmittelbar nach dem US-Militärschlag gegen Kuba hatte die Bundesregierung ihre völkerrechtlichen Zweifel noch vorsichtig formuliert. Nun schärft sie ihre…",
+   "link": "https://www.tagesschau.de/inland/bundesregierung-kuba-102.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2026-12-30T16:38:25+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Bundesregierung distanziert sich deutlich vom US-Angriff auf Kuba",
+     "link": "https://www.tagesschau.de/inland/bundesregierung-kuba-102.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+   "kurz": "Kering told media outlets the comments \"do not reflect the substance or spirit of the discussion\".",
+   "link": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T16:27:31Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+     "link": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Gucci apologizes for leaked 'cow' comments about customers",
+   "kurz": "The Italian fashion brand has had to issue an apology after its parent company CEO compared its highest-paying shoppers to milk cows.",
+   "link": "https://www.dw.com/en/gucci-apologizes-for-leaked-cow-comments-about-customers/a-80320430?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-30T16:22:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Gucci apologizes for leaked 'cow' comments about customers",
+     "link": "https://www.dw.com/en/gucci-apologizes-for-leaked-cow-comments-about-customers/a-80320430?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+   "kurz": "The Cuban president strikes a defiant note two days after the US military launched an attack against a shipyard in Havana.",
+   "link": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T16:12:12Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+     "link": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The battles of a female, hijab-wearing referee in Germany",
+   "kurz": "Miray-Selin Kutlu is one of only a few women who referee men's football matches in Bremen and the first to wear a hijab. She aims not only to inspire other…",
+   "link": "https://www.dw.com/en/the-battles-of-a-female-hijab-wearing-referee-in-germany/a-80316027?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-30T16:08:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "The battles of a female, hijab-wearing referee in Germany",
+     "link": "https://www.dw.com/en/the-battles-of-a-female-hijab-wearing-referee-in-germany/a-80316027?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Emirati business women hit new record in 2026 ― despite gender bias",
+   "kurz": "Even with months of regional tensions and the economic fallout of the wider Iran war, women entrepreneurs across the Gulf have had a remarkable year. What is…",
+   "link": "https://www.dw.com/en/emirati-business-women-hit-new-record-in-2026-―-despite-gender-bias/a-80062393?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2026-12-30T16:04:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "Emirati business women hit new record in 2026 ― despite gender bias",
+     "link": "https://www.dw.com/en/emirati-business-women-hit-new-record-in-2026-―-despite-gender-bias/a-80062393?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bishop says more than 30 Christians beheaded in Mozambique",
+   "kurz": "The latest attacks have drawn condemnation from countries around the world.",
+   "link": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T15:35:16Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Bishop says more than 30 Christians beheaded in Mozambique",
+     "link": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+   "kurz": "Alexandr Wang apologised for his language and said his comments had been taken \"out of context\".",
+   "link": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2026-12-30T15:32:19Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+     "link": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
