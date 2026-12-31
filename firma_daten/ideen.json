@@ -1,10 +1,246 @@
 {
- "erzeugt": "2026-12-30T05:26:06Z",
+ "erzeugt": "2026-12-31T05:26:24Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 45,
- "neu": 10,
+ "anzahl": 51,
+ "neu": 9,
  "ideen": [
+  {
+   "id": "idee-04002e00",
+   "bereich": "ranking",
+   "titel": "Längste Auslegerbrücken im Überblick",
+   "thema": "Eine Übersicht über die größten Auslegerbrücken weltweit.",
+   "begruendung": "Bezieht sich auf den Eintrag 'Liste der größten Auslegerbrücken' in den Trend-Daten.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 78.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12339 heißt 'Sant Joan de les Abadesses', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Eine Übersicht über die größten Auslegerbrücken weltweit."
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-31T05:25:33Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-c312d3cd",
+   "bereich": "fakten",
+   "titel": "Fakten über die Geschichte von Elisabeth I.",
+   "thema": "Wissenswerte Aspekte über das Leben von Elisabeth I.",
+   "begruendung": "Basiert auf den Wikipedia-Zugriffen für den Eintrag 'Elisabeth I.' in den Daten.",
+   "quelle": {
+    "name": "Elisabeth I.",
+    "typ": "trend",
+    "score": 90.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenswerte Aspekte über das Leben von Elisabeth I.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-31T05:25:33Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-edd4b2aa",
+   "bereich": "fakten",
+   "titel": "Hintergrundwissen zum Thema Werwulf",
+   "thema": "Fakten rund um den Begriff und die Historie von Werwulf.",
+   "begruendung": "Stützt sich auf den Wikipedia-Trendeintrag 'Werwulf'.",
+   "quelle": {
+    "name": "Werwulf",
+    "typ": "trend",
+    "score": 81.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten rund um den Begriff und die Historie von Werwulf.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-31T05:25:33Z"
+  },
+  {
+   "id": "idee-59486ce7",
+   "bereich": "story",
+   "titel": "Wenn das Warten auf die Ziehung nervt",
+   "thema": "Die typische Anspannung und das Warten auf die Lottozahlen.",
+   "begruendung": "Basiert auf dem Suchtrend 'lottozahlen mittwoch ziehung'.",
+   "quelle": {
+    "name": "lottozahlen mittwoch ziehung",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Die typische Anspannung und das Warten auf die Lottozahlen.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-31T05:25:33Z"
+  },
+  {
+   "id": "idee-9376f1d0",
+   "bereich": "story",
+   "titel": "Der letzte Tag des Jahres im Chaos",
+   "thema": "Gefühle und Erlebnisse rund um die Silvesternacht.",
+   "begruendung": "Bezieht sich auf den Trendeintrag 'sylwester'.",
+   "quelle": {
+    "name": "sylwester",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Gefühle und Erlebnisse rund um die Silvesternacht.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-31T05:25:33Z"
+  },
+  {
+   "id": "idee-397d1bad",
+   "bereich": "erklaer",
+   "titel": "Wie Zahlungssysteme in Indien funktionieren",
+   "thema": "Die Funktionsweise der National Payments Corporation of India.",
+   "begruendung": "Stützt sich auf den Wikipedia-Trendeintrag 'National Payments Corporation of India'.",
+   "quelle": {
+    "name": "National Payments Corporation of India",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Funktionsweise der National Payments Corporation of India."
+   },
+   "app_auftrag": false,
+   "erstellt": "2026-12-31T05:25:33Z"
+  },
+  {
+   "id": "idee-e6c6f883",
+   "bereich": "reportage",
+   "titel": "Unwetter zwingt zur Absage der Rose Parade",
+   "thema": "California's Rose Parade postponed for first time ever over relentless storm",
+   "begruendung": "Basiert auf der bestätigten Nachricht über die Absage der Rose Parade in Kalifornien.",
+   "quelle": {
+    "name": "California's Rose Parade postponed for first time ever over relentless storm",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Wikipedia · CNN"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "California's Rose Parade postponed for first time ever over relentless storm",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-31T05:25:33Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-4e24f179",
+   "bereich": "reportage",
+   "titel": "Gefangenenaustausch in Belarus gestartet",
+   "thema": "Russia and Ukraine POW exchange underway in Belarus",
+   "begruendung": "Stützt sich auf die bestätigte Meldung zum Gefangenenaustausch zwischen Russland und der Ukraine.",
+   "quelle": {
+    "name": "Russia and Ukraine POW exchange underway in Belarus",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Deutsche Welle (en)",
+     "Wikipedia · Xinhua"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Russia and Ukraine POW exchange underway in Belarus",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-31T05:25:33Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-eca3b421",
+   "bereich": "reportage",
+   "titel": "Schwere Zusammenstöße in Sudan gemeldet",
+   "thema": "At least 23 civilians are killed and 33 others are injured in clashes between the Sudanese Armed Forces and Rapid Support Forces",
+   "begruendung": "Basiert auf der bestätigten Nachricht über die Konflikte im Sudan.",
+   "quelle": {
+    "name": "At least 23 civilians are killed and 33 others are injured in clashes between the Sudanese Armed Forces and Rapid Support Forces in and…",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · Mereja",
+     "Wikipedia · Al Jazeera"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "At least 23 civilians are killed and 33 others are injured in clashes between the Sudanese Armed Forces and Rapid Suppor",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2026-12-31T05:25:33Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-1b58083b",
    "bereich": "fakten",
@@ -1000,136 +1236,6 @@
    "app_auftrag": true,
    "erstellt": "2026-12-27T05:24:56Z",
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-809ad545",
-   "bereich": "reportage",
-   "titel": "Gesundheitskrisen in der Demokratischen Republik Kongo",
-   "thema": "Aktuelle offizielle Zahlen des Gesundheitsministeriums zu Todesfällen",
-   "begruendung": "Basiert auf den offiziellen Berichten und Bestätigungen der WHO/Al Jazeera über die Gesamtzahl der Todesfälle.",
-   "quelle": {
-    "name": "The Democratic Republic of the Congo 's health ministry reports that the death toll has surpassed 7,000 people, confirming 7,021 deaths…",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Wikipedia · Al Jazeera",
-     "Wikipedia · Xinhua"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Aktuelle offizielle Zahlen des Gesundheitsministeriums zu Todesfällen",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-27T05:24:56Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-2466eaa1",
-   "bereich": "reportage",
-   "titel": "Krieg in der Ukraine nach Waffenruhe",
-   "thema": "Nach Ende der Waffenruhe meldet die Ukraine neue Angriffe auf Kiew.",
-   "begruendung": "Gestützt auf die bestätigte Meldung „Nach Ende der Waffenruhe: Ukraine meldet neue Angriffe auf Kiew“ (Tagesschau).",
-   "quelle": {
-    "name": "Nach Ende der Waffenruhe: Ukraine meldet neue Angriffe auf Kiew",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Nach Ende der Waffenruhe meldet die Ukraine neue Angriffe auf Kiew.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-26T11:45:14Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "recherche": [
-    {
-     "text": "Krieg gegen die Ukraine Waffenruhe scheint weitgehend zu halten",
-     "status": "einzeln",
-     "datum": "2026-12-26",
-     "quellen": [
-      {
-       "quelle": "Tagesschau (ARD)",
-       "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
-       "datum": "2026-12-26"
-      }
-     ]
-    },
-    {
-     "text": "Kurz nach dem Ende der Waffenruhe in der Ukraine hat Russland erneut angegriffen.",
-     "status": "einzeln",
-     "datum": "2026-12-26",
-     "quellen": [
-      {
-       "quelle": "Tagesschau (ARD)",
-       "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
-       "datum": "2026-12-26"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-e66789b2",
-   "bereich": "reportage",
-   "titel": "Luftraumverletzung in Finnland",
-   "thema": "Finnland wirft Russland eine Luftraumverletzung vor.",
-   "begruendung": "Gestützt auf die bestätigte Meldung „Finnland wirft Russland Luftraumverletzung vor“ (Tagesschau).",
-   "quelle": {
-    "name": "Finnland wirft Russland Luftraumverletzung vor",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "rnz.de"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Finnland wirft Russland eine Luftraumverletzung vor.",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-26T11:45:14Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "recherche": [
-    {
-     "text": "Nach Raketenabschuss Finnland meldet Luftraumverletzung durch Russland",
-     "status": "einzeln",
-     "datum": "2026-12-26",
-     "quellen": [
-      {
-       "quelle": "Tagesschau (ARD)",
-       "url": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
-       "datum": "2026-12-26"
-      }
-     ]
-    },
-    {
-     "text": "Finnland ist nach eigenen Angaben kurz vor der Luftraumverletzung am Mittwoch gewarnt worden.",
-     "status": "einzeln",
-     "datum": "2026-12-26",
-     "quellen": [
-      {
-       "quelle": "Tagesschau (ARD)",
-       "url": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
-       "datum": "2026-12-26"
-      }
-     ]
-    }
-   ]
   },
   {
    "id": "idee-6b467bd2",
