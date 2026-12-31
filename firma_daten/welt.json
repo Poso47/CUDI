@@ -1,9 +1,9 @@
 {
- "erzeugt": "2026-12-30T18:31:54Z",
- "anzahl": 13,
+ "erzeugt": "2026-12-31T00:41:31Z",
+ "anzahl": 10,
  "nur_ausland": 1,
  "hinweise": [
-  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)"
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
@@ -13,33 +13,28 @@
    "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
    "sprache": "en",
    "zeit": "2026-12-30T13:05:20+05:30",
-   "ausland_quellen": 4,
+   "ausland_quellen": 3,
    "laender": [
     "Frankreich",
     "Großbritannien",
-    "Indien",
-    "Katar"
+    "Indien"
    ],
    "laender_einig": [
     "Frankreich",
     "Großbritannien",
-    "Indien",
-    "Katar"
+    "Indien"
    ],
    "bestaetigt_laender": true,
    "beteiligte_laender": [],
    "zusammenfassung": [
     "BBC Europe (Großbritannien): Resident investigated after eight killed in German building collapse",
-    "Al Jazeera (Katar): German police suspect Leverkusen explosion that killed eight was deliberate",
     "Le Monde (en) (Frankreich): German building collapse death toll rises to eight",
     "The Hindu (Indien): Germany building collapse: seven killed; police suspect deliberate explosion"
    ],
-   "staatsnah": [
-    "Al Jazeera"
-   ],
+   "staatsnah": [],
    "deutsch_quellen": [],
    "nur_ausland": true,
-   "unabhaengig_n": 4,
+   "unabhaengig_n": 3,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
@@ -51,16 +46,6 @@
      "titel": "Resident investigated after eight killed in German building collapse",
      "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Al Jazeera",
-     "land": "Katar",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "German police suspect Leverkusen explosion that killed eight was deliberate",
-     "link": "https://www.aljazeera.com/news/2026/12/30/german-police-suspect-leverkusen-explosion-that-killed-eight-was-deliberate?traffic_source=rss",
-     "eigentuemer": "staatlich (Katar)",
      "zaehlt_nicht": ""
     },
     {
@@ -81,80 +66,6 @@
      "titel": "Germany building collapse: seven killed; police suspect deliberate explosion",
      "link": "https://www.thehindu.com/news/international/germany-building-collapse-seven-killed-police-suspect-deliberate-explosion/article71871678.ece",
      "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germania , benzina e diesel più cari dal 1° gennaio 2027 : aumenti fino a 30 centesimi al litro",
-   "kurz": "",
-   "link": "https://www.meteoweb.eu/2026/12/germania-benzina-e-diesel-piu-cari-dal-1-gennaio-2027-aumenti-fino-a-30-centesimi-al-litro/1002021574/",
-   "sprache": "it",
-   "zeit": "2026-12-30T18:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Italy"
-   ],
-   "laender_einig": [
-    "Italy"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "meteoweb.eu (Italy): Germania , benzina e diesel più cari dal 1° gennaio 2027 : aumenti fino a 30 centesimi al litro"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "meteoweb.eu",
-     "land": "Italy",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "Germania , benzina e diesel più cari dal 1° gennaio 2027 : aumenti fino a 30 centesimi al litro",
-     "link": "https://www.meteoweb.eu/2026/12/germania-benzina-e-diesel-piu-cari-dal-1-gennaio-2027-aumenti-fino-a-30-centesimi-al-litro/1002021574/",
-     "eigentuemer": "Eigentümer unbekannt",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "PM150RSA060 Mitsubishi Nuevo Alemania Módulo IGBT Mitsubishi PM150RSA060 De 150A",
-   "kurz": "",
-   "link": "https://www.motorward.com/PM150RSA060-De-150A-Nuevo-Fabricado-En-Alemania-209082",
-   "sprache": "es",
-   "zeit": "2026-12-30T18:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "United States"
-   ],
-   "laender_einig": [
-    "United States"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "motorward.com (United States): PM150RSA060 Mitsubishi Nuevo Alemania Módulo IGBT Mitsubishi PM150RSA060 De 150A"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "motorward.com",
-     "land": "United States",
-     "art": "unbekannt",
-     "beteiligt": false,
-     "titel": "PM150RSA060 Mitsubishi Nuevo Alemania Módulo IGBT Mitsubishi PM150RSA060 De 150A",
-     "link": "https://www.motorward.com/PM150RSA060-De-150A-Nuevo-Fabricado-En-Alemania-209082",
-     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
@@ -231,45 +142,6 @@
      "titel": "Cosmic rockin' around the Christmas tree | Brief letters",
      "link": "https://www.theguardian.com/music/2026/dec/30/cosmic-rockin-around-the-christmas-tree",
      "eigentuemer": "gehört Guardian Media Group",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Germany questions legality of US strikes on Cuba",
-   "kurz": "Germany has said the US strikes on Cuba have no basis in international law.",
-   "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
-   "sprache": "en",
-   "zeit": "2026-12-30T15:02:12Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Katar"
-   ],
-   "laender_einig": [
-    "Katar"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Al Jazeera (Katar): Germany questions legality of US strikes on Cuba"
-   ],
-   "staatsnah": [
-    "Al Jazeera"
-   ],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Al Jazeera",
-     "land": "Katar",
-     "art": "staatsnah",
-     "beteiligt": false,
-     "titel": "Germany questions legality of US strikes on Cuba",
-     "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
-     "eigentuemer": "staatlich (Katar)",
      "zaehlt_nicht": ""
     }
    ]
