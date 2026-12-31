@@ -1,8 +1,11 @@
 {
- "erzeugt": "2026-12-31T06:38:25Z",
- "anzahl": 8,
+ "erzeugt": "2026-12-31T12:33:26Z",
+ "anzahl": 10,
  "nur_ausland": 1,
- "hinweise": [],
+ "hinweise": [
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)",
+  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
@@ -69,22 +72,22 @@
    ]
   },
   {
-   "titel": "Queen Mette - Marit canceled Germany trip left Norway with a surprising bill",
-   "kurz": "",
-   "link": "https://www.hola.com/us/royals/20261230943803/queen-mette-marit-canceled-germany-trip-norway-bill/",
-   "sprache": "en",
-   "zeit": "2026-12-31T06:00:00Z",
+   "titel": "300 Kilogramm illegale Pyrotechnik in Wien beschlagnahmt",
+   "kurz": "Gefunden wurde das Material bei einer Schwerpunktaktion. Wiens Bürgermeister Ludwig appellierte an die Bundesregierung, das Pyrotechnikgesetz zu verschärfen",
+   "link": "https://www.derstandard.at/story/3000000356473/300-kilogramm-illegale-pyrotechnik-in-wien-beschlagnahmt?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-31T09:27:17Z",
    "ausland_quellen": 1,
    "laender": [
-    "United States"
+    "Österreich"
    ],
    "laender_einig": [
-    "United States"
+    "Österreich"
    ],
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "hola.com (United States): Queen Mette - Marit canceled Germany trip left Norway with a surprising bill"
+    "Der Standard (Österreich): 300 Kilogramm illegale Pyrotechnik in Wien beschlagnahmt"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -94,13 +97,87 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "hola.com",
-     "land": "United States",
-     "art": "unbekannt",
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
      "beteiligt": false,
-     "titel": "Queen Mette - Marit canceled Germany trip left Norway with a surprising bill",
-     "link": "https://www.hola.com/us/royals/20261230943803/queen-mette-marit-canceled-germany-trip-norway-bill/",
-     "eigentuemer": "Eigentümer unbekannt",
+     "titel": "300 Kilogramm illegale Pyrotechnik in Wien beschlagnahmt",
+     "link": "https://www.derstandard.at/story/3000000356473/300-kilogramm-illegale-pyrotechnik-in-wien-beschlagnahmt?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
+   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+   "sprache": "de",
+   "zeit": "2026-12-31T08:46:53Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
+     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Tausende Tickets verkauft: Berliner Pergamonmuseum kehrt 2027 zurück",
+   "kurz": "Das Museum wird erst 2037 vollständig eröffnet. Die Bauarbeiten dauerten länger als anfangs angenommen",
+   "link": "https://www.derstandard.at/story/3000000356470/tausende-tickets-verkauft-berliner-pergamonmuseum-kehrt-2027-zur252ck?ref=rss",
+   "sprache": "de",
+   "zeit": "2026-12-31T08:42:07Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Österreich"
+   ],
+   "laender_einig": [
+    "Österreich"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Der Standard (Österreich): Tausende Tickets verkauft: Berliner Pergamonmuseum kehrt 2027 zurück"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Der Standard",
+     "land": "Österreich",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Tausende Tickets verkauft: Berliner Pergamonmuseum kehrt 2027 zurück",
+     "link": "https://www.derstandard.at/story/3000000356470/tausende-tickets-verkauft-berliner-pergamonmuseum-kehrt-2027-zur252ck?ref=rss",
+     "eigentuemer": "gehört Oscar Bronner",
      "zaehlt_nicht": ""
     }
    ]
@@ -258,11 +335,11 @@
    ]
   },
   {
-   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass",
+   "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass und auf den Mieterverband",
    "kurz": "In der Schweiz, in Deutschland und anderen Ländern werden immer mehr Firmen, Verwaltungen und Pensionskassen gehackt. Dabei setzen Cyberkriminelle zunehmend…",
    "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
    "sprache": "de",
-   "zeit": "2026-12-31T05:49:03Z",
+   "zeit": "2026-12-31T07:27:08Z",
    "ausland_quellen": 1,
    "laender": [
     "Schweiz"
@@ -273,7 +350,7 @@
     "Schweiz"
    ],
    "zusammenfassung": [
-    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass"
+    "NZZ (Schweiz): DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass und auf den Mieterverband"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -287,7 +364,7 @@
      "land": "Schweiz",
      "art": "privat",
      "beteiligt": true,
-     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass",
+     "titel": "DIE NEUESTEN ENTWICKLUNGEN - Cyberattacken in Europa: Hackerangriff auf Ski-Abonnement Magic Pass und auf den Mieterverband",
      "link": "https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507",
      "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
@@ -334,12 +411,6 @@
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Gegen Wehrpflicht": {
-   "keine_treffer": true
-  },
-  "Fusible Industrial": {
-   "keine_treffer": true
-  },
   "Fusible Siemens": {
    "keine_treffer": true
   },
@@ -1559,6 +1630,12 @@
    "keine_treffer": true
   },
   "Magic Pass": {
+   "keine_treffer": true
+  },
+  "Tausende Tickets": {
+   "keine_treffer": true
+  },
+  "Berliner Pergamonmuseum": {
    "keine_treffer": true
   }
  }
