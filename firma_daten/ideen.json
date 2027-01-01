@@ -1,10 +1,334 @@
 {
- "erzeugt": "2026-12-31T05:26:24Z",
+ "erzeugt": "2027-01-01T05:27:53Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 49,
- "neu": 9,
+ "anzahl": 55,
+ "neu": 11,
  "ideen": [
+  {
+   "id": "idee-b4c202da",
+   "bereich": "ranking",
+   "titel": "Die gigantischsten Auslegerbrücken",
+   "thema": "Eine geordnete Übersicht der größten Auslegerbrücken weltweit nach Spannweite oder Länge.",
+   "begruendung": "Die Liste der größten Auslegerbrücken war auf Platz 6 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-30 mit 33.752 Aufrufen.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 78.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Thema nicht als Ranking darstellbar: The required property for ranking cantilever bridges by span is not available in the allowed p",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Eine geordnete Übersicht der größten Auslegerbrücken weltweit nach Spannweite oder Länge."
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-01T05:27:08Z",
+   "recherche": [
+    {
+     "text": "Alle 2,7 Sekunden öffnet jemand eine Liste über die größten Auslegerbrücken.",
+     "status": "einzeln",
+     "datum": "2026-12-30",
+     "quellen": [
+      {
+       "quelle": "futurezone.at",
+       "url": "https://futurezone.at/digital-life/wikipedia-auslegerbruecken-liste-aufrufe-raetsel-bots-statistik-meistgelesen/403216191",
+       "datum": "2026-12-30"
+      }
+     ]
+    },
+    {
+     "text": "Die Liste der größten Auslegerbrücken wurde allein im Oktober 989.681 Mal aufgerufen.",
+     "status": "einzeln",
+     "datum": "2026-12-30",
+     "quellen": [
+      {
+       "quelle": "futurezone.at",
+       "url": "https://futurezone.at/digital-life/wikipedia-auslegerbruecken-liste-aufrufe-raetsel-bots-statistik-meistgelesen/403216191",
+       "datum": "2026-12-30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-c3734d13",
+   "bereich": "fakten",
+   "titel": "Was du über Königin Elisabeth I. wissen musst",
+   "thema": "Wichtige Fakten rund um das Leben und die Regentschaft von Elisabeth I.",
+   "begruendung": "Elisabeth I. stand auf Platz 1 der meistgelesenen Wikipedia-Seiten (de) am 2026-12-30 mit 51.510 Aufrufen.",
+   "quelle": {
+    "name": "Elisabeth I.",
+    "typ": "trend",
+    "score": 90.0,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wichtige Fakten rund um das Leben und die Regentschaft von Elisabeth I.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-01T05:27:08Z",
+   "recherche": [
+    {
+     "text": "Königin Mette-Marit hat dieses Jahr vorgemacht, dass es vollkommen in Ordnung ist, sich für eine gewisse Zeit zurückzuziehen und einen Gang herunterzuschalten , wenn es nötig ist.",
+     "status": "einzeln",
+     "datum": "2026-12-31",
+     "quellen": [
+      {
+       "quelle": "bunte.de",
+       "url": "https://www.bunte.de/royals/mit-kates-haakons-meghans-strategien-meistert-ihr-2027-jede-krise_7b24468b-504e-432a-9c15-758f93e8dddc.html",
+       "datum": "2026-12-31"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-29f9f71a",
+   "bereich": "fakten",
+   "titel": "Hintergründe zur PDC World Darts Championship",
+   "thema": "Spannende Fakten rund um die Vorbereitungen und Geschichte der Darts-Weltmeisterschaft für 2027.",
+   "begruendung": "Die 2027 PDC World Darts Championship war auf Platz 3 der meistgelesenen Wikipedia-Seiten (de) mit 38.121 Aufrufen und Platz 10 der englischen Wikipedia mit 137.087 Aufrufen.",
+   "quelle": {
+    "name": "2027 PDC World Darts Championship",
+    "typ": "trend",
+    "score": 95.6,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Spannende Fakten rund um die Vorbereitungen und Geschichte der Darts-Weltmeisterschaft für 2027.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-01T05:27:08Z"
+  },
+  {
+   "id": "idee-7d4a92f3",
+   "bereich": "story",
+   "titel": "Der endlose Jahreswechsel-Stress",
+   "thema": "Eine Alltagsgeschichte über den Versuch, das perfekte Silvester zu planen und den Jahreswechsel ruhig zu überstehen.",
+   "begruendung": "Das Thema عيد رأس السنة belegte Platz 1 der Google-Trends (DE) und es gab Berichte über Feiern in den Straßen.",
+   "quelle": {
+    "name": "عيد رأس السنة",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Eine Alltagsgeschichte über den Versuch, das perfekte Silvester zu planen und den Jahreswechsel ruhig zu überstehen.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-01T05:27:08Z"
+  },
+  {
+   "id": "idee-0439a87d",
+   "bereich": "reportage",
+   "titel": "Der Albtraum jedes Autokaufs im Zollstreit",
+   "thema": "Eine Alltagsgeschichte über die Sorgen und Gedanken beim Autokauf, wenn plötzlich Zölle und Handelskonflikte drohen.",
+   "begruendung": "Trump raises US auto tariffs on Canada in trade war escalation ist eine bestätigte Meldung.",
+   "quelle": {
+    "name": "Trump raises US auto tariffs on Canada in trade war escalation",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine Alltagsgeschichte über die Sorgen und Gedanken beim Autokauf, wenn plötzlich Zölle und Handelskonflikte drohen.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-01T05:27:08Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-9758859f",
+   "bereich": "erklaer",
+   "titel": "Wie Schiffsverkehr im Jemen durch Minen gefährdet wird",
+   "thema": "Eine sachliche Erklärung darüber, wie Seewege durch das Auslegen von Marinedrohnen oder -minen bedroht werden.",
+   "begruendung": "Die Meldung über die von den Houthis ausgelegten Seeminen wurde von 3 Quellen (Wikipedia, Reuters) bestätigt.",
+   "quelle": {
+    "name": "The Saudi-led coalition and Yemen 's internationally-recognized government announce that the Houthis have started laying naval mines in the…",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · Reuters",
+     "Wikipedia · Al Jazeera",
+     "Wikipedia · Middle East Eye"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Eine sachliche Erklärung darüber, wie Seewege durch das Auslegen von Marinedrohnen oder -minen bedroht werden."
+   },
+   "app_auftrag": false,
+   "erstellt": "2027-01-01T05:27:08Z"
+  },
+  {
+   "id": "idee-ee4d884c",
+   "bereich": "erklaer",
+   "titel": "Wie Verteidigungsexporte gemessen werden",
+   "thema": "Eine Erklärung, wie Rüstungsexporte und entsprechende Autorisierungen wirtschaftlich erfasst und bewertet werden.",
+   "begruendung": "Die Meldung über Brasiliens Verteidigungsexport-Autorisierungen wurde als Trend gelistet (The Defense Post).",
+   "quelle": {
+    "name": "brazil",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Eine Erklärung, wie Rüstungsexporte und entsprechende Autorisierungen wirtschaftlich erfasst und bewertet werden."
+   },
+   "app_auftrag": false,
+   "erstellt": "2027-01-01T05:27:08Z"
+  },
+  {
+   "id": "idee-810884fd",
+   "bereich": "reportage",
+   "titel": "Nach der Lawinenkatastrophe in Kaschmir",
+   "thema": "Eine Reportage über die dramatischen Rettungsarbeiten nach dem schweren Lawinenabgang in einer Region in Kaschmir.",
+   "begruendung": "Die Meldung über die Toten und Vermissten nach dem Lawinenabgang wurde von mehreren Quellen (BBC World und Tagesschau) bestätigt.",
+   "quelle": {
+    "name": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine Reportage über die dramatischen Rettungsarbeiten nach dem schweren Lawinenabgang in einer Region in Kaschmir.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-01T05:27:08Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-aa908bc7",
+   "bereich": "reportage",
+   "titel": "Abschied nach 25 Jahren Tagesschau",
+   "thema": "Eine Reportage über Susanne Holsts Abschied von der Tagesschau nach einem viertel Jahrhundert.",
+   "begruendung": "Die Meldung über Susanne Holst war mit über 20.000 Suchen auf Platz 4 der Google-Trends (DE).",
+   "quelle": {
+    "name": "tagesschau",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine Reportage über Susanne Holsts Abschied von der Tagesschau nach einem viertel Jahrhundert.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-01T05:27:08Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-166f5be2",
+   "bereich": "reportage",
+   "titel": "Gefahren durch Feuerwerkskörper an Silvester",
+   "thema": "Eine sachliche Berichterstattung über ärztliche Warnungen vor Verletzungen durch Böller und Raketen zum Jahreswechsel.",
+   "begruendung": "Die Meldung über Verletzungen durch Feuerwerkskörper und ärztliche Warnungen belegte Platz 2 der Google-Trends (DE) (BR).",
+   "quelle": {
+    "name": "silvester tote",
+    "typ": "trend",
+    "score": 93.3,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine sachliche Berichterstattung über ärztliche Warnungen vor Verletzungen durch Böller und Raketen zum Jahreswechsel.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-01T05:27:08Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-199df46d",
+   "bereich": "reportage",
+   "titel": "Wenn der US-Präsident wieder mal den Zoll-Hammer kreisen lässt",
+   "thema": "Eine satirische Betrachtung über protektionistische Gesetze und ständige Zoll-Erhöhungen im Autohandel.",
+   "begruendung": "Die Meldung über die Erhöhung von US-Autozöllen gegen Kanada im Rahmen einer Handelskonflikt-Eskalation ist von BBC World bestätigt.",
+   "quelle": {
+    "name": "Trump raises US auto tariffs on Canada in trade war escalation",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire abgelehnt (heikles Thema) – nur als Reportage. Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Eine satirische Betrachtung über protektionistische Gesetze und ständige Zoll-Erhöhungen im Autohandel.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-01T05:27:08Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
   {
    "id": "idee-04002e00",
    "bereich": "ranking",
@@ -899,59 +1223,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-90679ab6",
-   "bereich": "reportage",
-   "titel": "Entwicklungen in Serbien nach Präsidentschaftswahl",
-   "thema": "Aktuelle Nachrichten zur politischen Lage in Serbien",
-   "begruendung": "Die Reportage basiert auf bestätigten Meldungen über die Erklärung der dortigen Bewegung.",
-   "quelle": {
-    "name": "Serbia's student-led movement declares victory in presidential election",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "NPR"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Aktuelle Nachrichten zur politischen Lage in Serbien",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-28T05:27:41Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-f86c4abc",
-   "bereich": "reportage",
-   "titel": "Ebola-Situation im Kongo hält an",
-   "thema": "Aktueller Stand zu den bestätigten Ebola-Fällen",
-   "begruendung": "Die Reportage stützt sich auf offizielle Angaben zu den Fallzahlen im Kongo.",
-   "quelle": {
-    "name": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "NPR",
-     "Wikipedia · Al Jazeera"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Aktueller Stand zu den bestätigten Ebola-Fällen",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-28T05:27:41Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-66a31f0c",
    "bereich": "fakten",
    "titel": "Hintergründe zu Fitness und Ernährung",
@@ -1112,32 +1383,6 @@
    "erstellt": "2026-12-27T05:24:56Z"
   },
   {
-   "id": "idee-d21b1639",
-   "bereich": "reportage",
-   "titel": "Das Chaos des winterlichen Reiseverkehrs",
-   "thema": "Die Herausforderungen, wenn das Wetter Urlaubs- und Reisepläne durchkreuzt",
-   "begruendung": "Stützt sich auf die bestätigten Berichte von BBC World über die Störungen des Feiertagsreiseverkehrs durch Stürme in den US.",
-   "quelle": {
-    "name": "US storm continues to disrupt holiday travel",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "NPR"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die Herausforderungen, wenn das Wetter Urlaubs- und Reisepläne durchkreuzt",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-27T05:24:56Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-3919beb8",
    "bereich": "erklaer",
    "titel": "Wie Sport-Statistiken nach Spieltagen entstehen",
@@ -1182,60 +1427,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-27T05:24:56Z"
-  },
-  {
-   "id": "idee-693e23df",
-   "bereich": "reportage",
-   "titel": "Sicherheitslage in der Region Tschad",
-   "thema": "Aktuelle Gefechte und Verluste an der Grenze zu Niger",
-   "begruendung": "Basierend auf den übereinstimmenden bestätigten Meldungen von BBC World und Tagesschau über Gefechte mit Boko Haram.",
-   "quelle": {
-    "name": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "NPR"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Aktuelle Gefechte und Verluste an der Grenze zu Niger",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-27T05:24:56Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
-   "id": "idee-cd500eee",
-   "bereich": "reportage",
-   "titel": "Auswirkungen von Unwettern in Ecuador",
-   "thema": "Überschwemmungen und Erdrutsche fordern Todesopfer",
-   "begruendung": "Stützt sich auf die bestätigten Berichte von der Deutschen Welle über die Opferzahlen durch Naturkatastrophen in Ecuador.",
-   "quelle": {
-    "name": "Ecuador floods and landslides kill at least 17",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Deutsche Welle (en)",
-     "Wikipedia · Reuters",
-     "Wikipedia · AFP"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Überschwemmungen und Erdrutsche fordern Todesopfer",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-27T05:24:56Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-6b467bd2",
