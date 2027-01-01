@@ -1,16 +1,92 @@
 {
- "erzeugt": "2027-01-01T00:47:04Z",
- "anzahl": 8,
+ "erzeugt": "2027-01-01T15:12:28Z",
+ "anzahl": 12,
  "nur_ausland": 0,
- "hinweise": [],
+ "hinweise": [
+  "Daily Nation: nicht erreichbar (HTTPError: 404 Client Error: Not Found for url: https://nation.africa/kenya/rss.xml)"
+ ],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
+  {
+   "titel": "Kamu kurumları , gıda zincileri , internet bankacılıkları ve kan bankaları ... Avrupada siber saldırı : Alman polisi NoName057 ( 16 ) nın peşinde",
+   "kurz": "",
+   "link": "https://www.mynet.com/haber/kamu-kurumlari-gida-zincileri-internet-bankaciliklari-ve-kan-bankalari-avrupa-da-siber-saldiri-alman-polisi-noname057-16-nin-pesin-110107327457",
+   "sprache": "tr",
+   "zeit": "2027-01-01T14:15:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Turkey"
+   ],
+   "laender_einig": [
+    "Turkey"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "mynet.com (Turkey): Kamu kurumları , gıda zincileri , internet bankacılıkları ve kan bankaları ... Avrupada siber saldırı : Alman polisi NoName057 ( 16 ) nın…"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "mynet.com",
+     "land": "Turkey",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Kamu kurumları , gıda zincileri , internet bankacılıkları ve kan bankaları ... Avrupada siber saldırı : Alman polisi NoName057 ( 16 ) nın peşinde",
+     "link": "https://www.mynet.com/haber/kamu-kurumlari-gida-zincileri-internet-bankaciliklari-ve-kan-bankalari-avrupa-da-siber-saldiri-alman-polisi-noname057-16-nin-pesin-110107327457",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Feux dartifice du Nouvel An : 2 morts en Allemagne relancent le débat",
+   "kurz": "",
+   "link": "https://www.lessentiel.lu/fr/story/nouvel-an-en-allemagne-des-feux-d-artifice-font-au-moins-deux-morts-le-debat-relance-103695203",
+   "sprache": "fr",
+   "zeit": "2027-01-01T14:15:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Luxembourg"
+   ],
+   "laender_einig": [
+    "Luxembourg"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "lessentiel.lu (Luxembourg): Feux dartifice du Nouvel An : 2 morts en Allemagne relancent le débat"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "lessentiel.lu",
+     "land": "Luxembourg",
+     "art": "unbekannt",
+     "beteiligt": false,
+     "titel": "Feux dartifice du Nouvel An : 2 morts en Allemagne relancent le débat",
+     "link": "https://www.lessentiel.lu/fr/story/nouvel-an-en-allemagne-des-feux-d-artifice-font-au-moins-deux-morts-le-debat-relance-103695203",
+     "eigentuemer": "Eigentümer unbekannt",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
   {
    "titel": "Piquet vs. Salazar: lo levantó en la ruta, lo ayudó a llegar a la F. 1 y un día lo atacó a los golpes en medio de una carrera",
    "kurz": "El insólito hecho ocurrió en el GP de Alemania de 1982 y sorprendió por lo inusual. El brasileño le había ganado el título a Reutemann un año antes",
    "link": "https://www.lanacion.com.ar/deportes/automovilismo/piquet-vs-salazar-lo-levanto-en-la-ruta-lo-ayudo-a-llegar-a-la-f-1-y-un-dia-lo-ataco-a-los-golpes-en-nid31122026/",
    "sprache": "es",
-   "zeit": "2026-12-31T22:04:49Z",
+   "zeit": "2027-01-01T13:40:42Z",
    "ausland_quellen": 1,
    "laender": [
     "Argentinien"
@@ -45,11 +121,87 @@
    ]
   },
   {
-   "titel": "300 Kilogramm illegale Pyrotechnik in Wien beschlagnahmt",
-   "kurz": "Gefunden wurde das Material bei einer Schwerpunktaktion. Wiens Bürgermeister Ludwig appellierte an die Bundesregierung, das Pyrotechnikgesetz zu verschärfen",
-   "link": "https://www.derstandard.at/story/3000000356473/300-kilogramm-illegale-pyrotechnik-in-wien-beschlagnahmt?ref=rss",
+   "titel": "31-Jähriger kommt beim Zünden einer Kugelbombe ums Leben",
+   "kurz": "Zwei Personen sind durch Böller gestorben, und vielerorts berichten Einsatzkräfte von Angriffen. Eine Bilanz der Silvesternacht in Deutschland.",
+   "link": "https://www.nzz.ch/panorama/mehrere-festnahmen-bei-silvesterfeiern-in-deutschland-ld.10105558",
    "sprache": "de",
-   "zeit": "2026-12-31T09:27:17Z",
+   "zeit": "2027-01-01T11:56:43Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [
+    "Schweiz"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "NZZ (Schweiz): 31-Jähriger kommt beim Zünden einer Kugelbombe ums Leben"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "31-Jähriger kommt beim Zünden einer Kugelbombe ums Leben",
+     "link": "https://www.nzz.ch/panorama/mehrere-festnahmen-bei-silvesterfeiern-in-deutschland-ld.10105558",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "New Year protests erupt in Berlin over house evictions",
+   "kurz": "Protests erupted in Berlin, Germany on New Year's Eve over the eviction of people from a long-running squatter site.",
+   "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-protests-erupt-in-berlin-over-house-evictions?traffic_source=rss",
+   "sprache": "en",
+   "zeit": "2027-01-01T09:57:56Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Katar"
+   ],
+   "laender_einig": [
+    "Katar"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Al Jazeera (Katar): New Year protests erupt in Berlin over house evictions"
+   ],
+   "staatsnah": [
+    "Al Jazeera"
+   ],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Al Jazeera",
+     "land": "Katar",
+     "art": "staatsnah",
+     "beteiligt": false,
+     "titel": "New Year protests erupt in Berlin over house evictions",
+     "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-protests-erupt-in-berlin-over-house-evictions?traffic_source=rss",
+     "eigentuemer": "staatlich (Katar)",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Tödliche Böllerunfälle in Deutschland zu Silvester",
+   "kurz": "In Niedersachsen und Brandenburg starben zwei Männer bei Unfällen mit Feuerwerk. Die Polizei nahm allein in Berlin 200 Menschen fest",
+   "link": "https://www.derstandard.at/story/3000000356518/t246dliche-b246llerunf228lle-in-deutschland?ref=rss",
+   "sprache": "de",
+   "zeit": "2027-01-01T08:38:14Z",
    "ausland_quellen": 1,
    "laender": [
     "Österreich"
@@ -60,7 +212,7 @@
    "bestaetigt_laender": false,
    "beteiligte_laender": [],
    "zusammenfassung": [
-    "Der Standard (Österreich): 300 Kilogramm illegale Pyrotechnik in Wien beschlagnahmt"
+    "Der Standard (Österreich): Tödliche Böllerunfälle in Deutschland zu Silvester"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
@@ -74,9 +226,120 @@
      "land": "Österreich",
      "art": "privat",
      "beteiligt": false,
-     "titel": "300 Kilogramm illegale Pyrotechnik in Wien beschlagnahmt",
-     "link": "https://www.derstandard.at/story/3000000356473/300-kilogramm-illegale-pyrotechnik-in-wien-beschlagnahmt?ref=rss",
+     "titel": "Tödliche Böllerunfälle in Deutschland zu Silvester",
+     "link": "https://www.derstandard.at/story/3000000356518/t246dliche-b246llerunf228lle-in-deutschland?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Listen and learn: should we be taking a leaf out of Germany’s booming audiobooks for kids?",
+   "kurz": "Audio dramas, or hörspiele, have thrived in Germany since the 1960s, with young listeners immersing themselves in rich soundscapes. With parental anxiety about…",
+   "link": "https://www.theguardian.com/books/2027/jan/01/germany-booming-audiobooks-horspiele",
+   "sprache": "en",
+   "zeit": "2027-01-01T07:00:14Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "Guardian Germany (Großbritannien): Listen and learn: should we be taking a leaf out of Germany’s booming audiobooks for kids?"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Guardian Germany",
+     "land": "Großbritannien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Listen and learn: should we be taking a leaf out of Germany’s booming audiobooks for kids?",
+     "link": "https://www.theguardian.com/books/2027/jan/01/germany-booming-audiobooks-horspiele",
+     "eigentuemer": "gehört Guardian Media Group",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "La increíble historia de las botas de fútbol inventadas por Dinko Dekanic en 1977 y que misteriosamente replicó Adidas en 47 días",
+   "kurz": "El artesano croata registró una patente para la tecnología que mejora la adherencia entre la bota y el balón apenas mes y medio antes de que la marca alemana…",
+   "link": "https://elpais.com/deportes/futbol/2027-01-01/la-increible-historia-de-las-botas-de-futbol-inventadas-por-dinko-dekanic-en-1977-y-que-misteriosamente-replico-adidas-en-47-dias.html",
+   "sprache": "es",
+   "zeit": "2027-01-01T04:30:01Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): La increíble historia de las botas de fútbol inventadas por Dinko Dekanic en 1977 y que misteriosamente replicó Adidas en 47 días"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "La increíble historia de las botas de fútbol inventadas por Dinko Dekanic en 1977 y que misteriosamente replicó Adidas en 47 días",
+     "link": "https://elpais.com/deportes/futbol/2027-01-01/la-increible-historia-de-las-botas-de-futbol-inventadas-por-dinko-dekanic-en-1977-y-que-misteriosamente-replico-adidas-en-47-dias.html",
+     "eigentuemer": "gehört PRISA",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Weimar, a escena",
+   "kurz": "Francisco Uzcanga Meinecke viaja a la Alemania de entreguerras a través de un semanario emblemático y de una actriz y bailarina transgresora, Anita Berber…",
+   "link": "https://elpais.com/babelia/2027-01-01/weimar-a-escena.html",
+   "sprache": "es",
+   "zeit": "2027-01-01T04:30:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Spanien"
+   ],
+   "laender_einig": [
+    "Spanien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "El País (Spanien): Weimar, a escena"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "El País",
+     "land": "Spanien",
+     "art": "privat",
+     "beteiligt": false,
+     "titel": "Weimar, a escena",
+     "link": "https://elpais.com/babelia/2027-01-01/weimar-a-escena.html",
+     "eigentuemer": "gehört PRISA",
      "zaehlt_nicht": ""
     }
    ]
@@ -193,130 +456,10 @@
      "zaehlt_nicht": ""
     }
    ]
-  },
-  {
-   "titel": "Smart-Glasses: Forscher kritisiert Verbote und warnt vor Schnellschüssen",
-   "kurz": "Forscher Philipp Rauschnabel kritisiert Mangel an Belegen. In Deutschland sollen Geräte verboten werden, die technisch unbemerkt aufnehmen können. Damit wären…",
-   "link": "https://www.derstandard.at/story/3000000356281/smart-glasses-forscher-kritisiert-verbote-und-warnt-vor-schnellschuessen?ref=rss",
-   "sprache": "de",
-   "zeit": "2026-12-30T15:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Österreich"
-   ],
-   "laender_einig": [
-    "Österreich"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "Der Standard (Österreich): Smart-Glasses: Forscher kritisiert Verbote und warnt vor Schnellschüssen"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Der Standard",
-     "land": "Österreich",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "Smart-Glasses: Forscher kritisiert Verbote und warnt vor Schnellschüssen",
-     "link": "https://www.derstandard.at/story/3000000356281/smart-glasses-forscher-kritisiert-verbote-und-warnt-vor-schnellschuessen?ref=rss",
-     "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Resident investigated after eight killed in German building collapse",
-   "kurz": "A seven-year-old girl was among those killed. Police say they are investigating footage that appears to show a glow in the building before the incident.",
-   "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
-   "sprache": "en",
-   "zeit": "2026-12-30T11:30:30Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Großbritannien"
-   ],
-   "laender_einig": [
-    "Großbritannien"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "BBC Europe (Großbritannien): Resident investigated after eight killed in German building collapse"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
-     "beteiligt": false,
-     "titel": "Resident investigated after eight killed in German building collapse",
-     "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "«Es muss alles getan werden, um den Eindruck zu vermeiden, dass die Schweiz dem Druck der Amerikaner nachgibt»",
-   "kurz": "Bisher geheime Dokumente zeigen, wie schwer sich der Bundesrat mit dem Thema der nachrichtenlosen Vermögen von Holocaust-Opfern tat. Und wie er über die…",
-   "link": "https://www.nzz.ch/schweiz/es-muss-alles-getan-werden-um-den-eindruck-zu-vermeiden-dass-die-schweiz-dem-druck-der-amerikaner-nachgibt-ld.10104469",
-   "sprache": "de",
-   "zeit": "2026-12-31T23:00:00Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [
-    "Schweiz"
-   ],
-   "zusammenfassung": [
-    "NZZ (Schweiz): «Es muss alles getan werden, um den Eindruck zu vermeiden, dass die Schweiz dem Druck der Amerikaner nachgibt»"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": true,
-     "titel": "«Es muss alles getan werden, um den Eindruck zu vermeiden, dass die Schweiz dem Druck der Amerikaner nachgibt»",
-     "link": "https://www.nzz.ch/schweiz/es-muss-alles-getan-werden-um-den-eindruck-zu-vermeiden-dass-die-schweiz-dem-druck-der-amerikaner-nachgibt-ld.10104469",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
-     "zaehlt_nicht": ""
-    }
-   ]
   }
  ],
  "verbindungen": [],
  "wikidata_cache": {
-  "Fusible Siemens": {
-   "keine_treffer": true
-  },
-  "Hansi Flick": {
-   "name": "Hansi Flick",
-   "wikidata": "https://www.wikidata.org/wiki/Q577384",
-   "beschreibung": "German association football player and manager",
-   "verbindungen": []
-  },
   "Alexander Zverev": {
    "name": "Alexander Zverev",
    "wikidata": "https://www.wikidata.org/wiki/Q13990552",
@@ -1533,6 +1676,12 @@
    "keine_treffer": true
   },
   "Berliner Pergamonmuseum": {
+   "keine_treffer": true
+  },
+  "Tödliche Böllerunfälle": {
+   "keine_treffer": true
+  },
+  "Dinko Dekanic": {
    "keine_treffer": true
   }
  }
