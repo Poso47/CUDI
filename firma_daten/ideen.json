@@ -2,7 +2,7 @@
  "erzeugt": "2026-12-31T05:26:24Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 51,
+ "anzahl": 49,
  "neu": 9,
  "ideen": [
   {
@@ -1403,108 +1403,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-25T12:20:03Z"
-  },
-  {
-   "id": "idee-63b441e6",
-   "bereich": "ranking",
-   "titel": "Die größten Auslegerbrücken der Welt",
-   "thema": "Eine Übersicht der größten Auslegerbrücken weltweit nach Spannweite und Länge.",
-   "begruendung": "Stützt sich auf den Wikipedia-Trend 'Liste der größten Auslegerbrücken'.",
-   "quelle": {
-    "name": "Liste der größten Auslegerbrücken",
-    "typ": "trend",
-    "score": 83.2,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q133327 heißt 'spacetime', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
-   "auftrag": {
-    "art": "ranking",
-    "plaetze": 10,
-    "sprachen": [
-     "de"
-    ],
-    "thema": "Eine Übersicht der größten Auslegerbrücken weltweit nach Spannweite und Länge."
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-24T12:34:13Z",
-   "recherche": [
-    {
-     "text": "Flüssigerdgas (LNG): Katar, einer der größten LNG-Exporteure der Welt, schickt fast seine gesamte Produktion durch dieses Nadelöhr – wichtig für die Energieversorgung Europas und Asiens.",
-     "status": "einzeln",
-     "datum": "2026-12-24",
-     "quellen": [
-      {
-       "quelle": "schiffsradar24.de",
-       "url": "https://schiffsradar24.de/strasse-von-hormus/",
-       "datum": "2026-12-24"
-      }
-     ]
-    },
-    {
-     "text": "Nach Angaben des chinesischen Verkehrsministeriums besitzt sie die weltweit größte Hauptspannweite unter den bereits in Betrieb befindlichen Schrägseilbrücken mit Stahl-UHPC-Verbundträgern.",
-     "status": "einzeln",
-     "datum": "2026-12-23",
-     "quellen": [
-      {
-       "quelle": "ingenieur.de",
-       "url": "https://www.ingenieur.de/25-prozent-duenneres-stahlblech-wie-china-einen-neuen-brueckenrekord-erreicht-b7385a5e-503c-4e6f-a9c2-c6a88b92364a/",
-       "datum": "2026-12-23"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "idee-5dc7f033",
-   "bereich": "erklaer",
-   "titel": "Wie funktioniert der Darts-Modus?",
-   "thema": "Erklärung des Regelwerks und Ablaufs bei grossen Darts-Turnieren.",
-   "begruendung": "Stützt sich auf den Wikipedia-Trend 'PDC World Darts Championship 2027'.",
-   "quelle": {
-    "name": "PDC World Darts Championship 2027",
-    "typ": "trend",
-    "score": 76.5,
-    "quellen": [
-     "wikipedia"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "erklaer",
-    "thema": "Erklärung des Regelwerks und Ablaufs bei grossen Darts-Turnieren."
-   },
-   "app_auftrag": false,
-   "erstellt": "2026-12-24T12:34:13Z",
-   "recherche": [
-    {
-     "text": "Die Darts-WM ist ein K.-o.-Turnier mit 128 Spielern.",
-     "status": "einzeln",
-     "datum": "2026-12-24",
-     "quellen": [
-      {
-       "quelle": "darts-heute.com",
-       "url": "https://darts-heute.com/darts-wm-spielplan/",
-       "datum": "2026-12-24"
-      }
-     ]
-    },
-    {
-     "text": "Darts-WM Spielplan 2026/27: Alle Spieltage & Uhrzeiten",
-     "status": "einzeln",
-     "datum": "2026-12-24",
-     "quellen": [
-      {
-       "quelle": "darts-heute.com",
-       "url": "https://darts-heute.com/darts-wm-spielplan/",
-       "datum": "2026-12-24"
-      }
-     ]
-    }
-   ]
   }
  ]
 }
