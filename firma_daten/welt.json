@@ -1,58 +1,45 @@
 {
- "erzeugt": "2026-12-31T18:30:12Z",
- "anzahl": 7,
- "nur_ausland": 1,
- "hinweise": [
-  "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
- ],
+ "erzeugt": "2027-01-01T00:47:04Z",
+ "anzahl": 8,
+ "nur_ausland": 0,
+ "hinweise": [],
  "regel": "Ausland-Betreiber zählen einzeln, aber Quellen mit gleichem Eigentümer/Geldgeber/Agentur/Staat nur einmal (Länder nur mit unabhängigen Quellen); nur_ausland = >= 2 ausländische Betreiber, keine passende Meldung in news.json; Verbindungen nur mit Wikidata-Link; staatsnahe Sender sind gekennzeichnet",
  "themen": [
   {
-   "titel": "Resident investigated after eight killed in German building collapse",
-   "kurz": "A seven-year-old girl was among those killed. Police say they are investigating footage that appears to show a glow in the building before the incident.",
-   "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
-   "sprache": "en",
-   "zeit": "2026-12-30T13:05:20+05:30",
-   "ausland_quellen": 2,
+   "titel": "Piquet vs. Salazar: lo levantó en la ruta, lo ayudó a llegar a la F. 1 y un día lo atacó a los golpes en medio de una carrera",
+   "kurz": "El insólito hecho ocurrió en el GP de Alemania de 1982 y sorprendió por lo inusual. El brasileño le había ganado el título a Reutemann un año antes",
+   "link": "https://www.lanacion.com.ar/deportes/automovilismo/piquet-vs-salazar-lo-levanto-en-la-ruta-lo-ayudo-a-llegar-a-la-f-1-y-un-dia-lo-ataco-a-los-golpes-en-nid31122026/",
+   "sprache": "es",
+   "zeit": "2026-12-31T22:04:49Z",
+   "ausland_quellen": 1,
    "laender": [
-    "Großbritannien",
-    "Indien"
+    "Argentinien"
    ],
    "laender_einig": [
-    "Großbritannien",
-    "Indien"
+    "Argentinien"
    ],
    "bestaetigt_laender": false,
-   "beteiligte_laender": [],
+   "beteiligte_laender": [
+    "Brasilien"
+   ],
    "zusammenfassung": [
-    "BBC Europe (Großbritannien): Resident investigated after eight killed in German building collapse",
-    "The Hindu (Indien): Germany building collapse: seven killed; police suspect deliberate explosion"
+    "La Nación (Argentinien): Piquet vs. Salazar: lo levantó en la ruta, lo ayudó a llegar a la F. 1 y un día lo atacó a los golpes en medio de una carrera"
    ],
    "staatsnah": [],
    "deutsch_quellen": [],
-   "nur_ausland": true,
-   "unabhaengig_n": 2,
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "BBC Europe",
-     "land": "Großbritannien",
-     "art": "öffentlich-rechtlich",
-     "beteiligt": false,
-     "titel": "Resident investigated after eight killed in German building collapse",
-     "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "The Hindu",
-     "land": "Indien",
+     "quelle": "La Nación",
+     "land": "Argentinien",
      "art": "privat",
      "beteiligt": false,
-     "titel": "Germany building collapse: seven killed; police suspect deliberate explosion",
-     "link": "https://www.thehindu.com/news/international/germany-building-collapse-seven-killed-police-suspect-deliberate-explosion/article71871678.ece",
-     "eigentuemer": "gehört Kasturi & Sons Limited und The Hindu Group",
+     "titel": "Piquet vs. Salazar: lo levantó en la ruta, lo ayudó a llegar a la F. 1 y un día lo atacó a los golpes en medio de una carrera",
+     "link": "https://www.lanacion.com.ar/deportes/automovilismo/piquet-vs-salazar-lo-levanto-en-la-ruta-lo-ayudo-a-llegar-a-la-f-1-y-un-dia-lo-ataco-a-los-golpes-en-nid31122026/",
+     "eigentuemer": "Eigentümer unbekannt",
      "zaehlt_nicht": ""
     }
    ]
@@ -90,43 +77,6 @@
      "titel": "300 Kilogramm illegale Pyrotechnik in Wien beschlagnahmt",
      "link": "https://www.derstandard.at/story/3000000356473/300-kilogramm-illegale-pyrotechnik-in-wien-beschlagnahmt?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-   "kurz": "Wie wirken sich Energiewende und globale Krisen auf Strom- und Gaspreise in Deutschland aus? Hier gibt es jeden Tag die aktuellen Zahlen.",
-   "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-   "sprache": "de",
-   "zeit": "2026-12-31T08:46:53Z",
-   "ausland_quellen": 1,
-   "laender": [
-    "Schweiz"
-   ],
-   "laender_einig": [
-    "Schweiz"
-   ],
-   "bestaetigt_laender": false,
-   "beteiligte_laender": [],
-   "zusammenfassung": [
-    "NZZ (Schweiz): INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland"
-   ],
-   "staatsnah": [],
-   "deutsch_quellen": [],
-   "nur_ausland": false,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NZZ",
-     "land": "Schweiz",
-     "art": "privat",
-     "beteiligt": false,
-     "titel": "INTERAKTIV - Strom und Gas werden wieder billiger – die aktuellen Zahlen zur Energieversorgung in Deutschland",
-     "link": "https://www.nzz.ch/visuals/warum-ist-strom-in-deutschland-so-teuer-alle-zahlen-ld.1683901",
-     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
@@ -277,6 +227,80 @@
      "titel": "Smart-Glasses: Forscher kritisiert Verbote und warnt vor Schnellschüssen",
      "link": "https://www.derstandard.at/story/3000000356281/smart-glasses-forscher-kritisiert-verbote-und-warnt-vor-schnellschuessen?ref=rss",
      "eigentuemer": "gehört Oscar Bronner",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Resident investigated after eight killed in German building collapse",
+   "kurz": "A seven-year-old girl was among those killed. Police say they are investigating footage that appears to show a glow in the building before the incident.",
+   "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
+   "sprache": "en",
+   "zeit": "2026-12-30T11:30:30Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Großbritannien"
+   ],
+   "laender_einig": [
+    "Großbritannien"
+   ],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [],
+   "zusammenfassung": [
+    "BBC Europe (Großbritannien): Resident investigated after eight killed in German building collapse"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC Europe",
+     "land": "Großbritannien",
+     "art": "öffentlich-rechtlich",
+     "beteiligt": false,
+     "titel": "Resident investigated after eight killed in German building collapse",
+     "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "«Es muss alles getan werden, um den Eindruck zu vermeiden, dass die Schweiz dem Druck der Amerikaner nachgibt»",
+   "kurz": "Bisher geheime Dokumente zeigen, wie schwer sich der Bundesrat mit dem Thema der nachrichtenlosen Vermögen von Holocaust-Opfern tat. Und wie er über die…",
+   "link": "https://www.nzz.ch/schweiz/es-muss-alles-getan-werden-um-den-eindruck-zu-vermeiden-dass-die-schweiz-dem-druck-der-amerikaner-nachgibt-ld.10104469",
+   "sprache": "de",
+   "zeit": "2026-12-31T23:00:00Z",
+   "ausland_quellen": 1,
+   "laender": [
+    "Schweiz"
+   ],
+   "laender_einig": [],
+   "bestaetigt_laender": false,
+   "beteiligte_laender": [
+    "Schweiz"
+   ],
+   "zusammenfassung": [
+    "NZZ (Schweiz): «Es muss alles getan werden, um den Eindruck zu vermeiden, dass die Schweiz dem Druck der Amerikaner nachgibt»"
+   ],
+   "staatsnah": [],
+   "deutsch_quellen": [],
+   "nur_ausland": false,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NZZ",
+     "land": "Schweiz",
+     "art": "privat",
+     "beteiligt": true,
+     "titel": "«Es muss alles getan werden, um den Eindruck zu vermeiden, dass die Schweiz dem Druck der Amerikaner nachgibt»",
+     "link": "https://www.nzz.ch/schweiz/es-muss-alles-getan-werden-um-den-eindruck-zu-vermeiden-dass-die-schweiz-dem-druck-der-amerikaner-nachgibt-ld.10104469",
+     "eigentuemer": "gehört NZZ-Mediengruppe",
      "zaehlt_nicht": ""
     }
    ]
