@@ -1,10 +1,427 @@
 {
- "erzeugt": "2027-01-01T05:27:53Z",
+ "erzeugt": "2027-01-02T12:21:24Z",
  "modus": "llm",
  "hinweise": [],
- "anzahl": 50,
- "neu": 11,
+ "anzahl": 60,
+ "neu": 15,
  "ideen": [
+  {
+   "id": "idee-7121620e",
+   "bereich": "ranking",
+   "titel": "Giganten aus Stahl: Die größten Auslegerbrücken",
+   "thema": "Ein Blick auf Rekordbauten und Dimensionen von Auslegerbrücken weltweit.",
+   "begruendung": "Bezieht sich auf den Wikipedia-Trend 'Liste der größten Auslegerbrücken', der am 1. Januar 2027 auf Platz 8 der meistgelesenen deutschsprachigen Wikipedia-Seiten lag.",
+   "quelle": {
+    "name": "Liste der größten Auslegerbrücken",
+    "typ": "trend",
+    "score": 74.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "nicht planbar: RuntimeError: Wikidata-ID Q12279 heißt 'Template:Location map Slovakia', nicht 'cantilever bridge' – bitte Vorlage nutzen.",
+   "auftrag": {
+    "art": "ranking",
+    "plaetze": 10,
+    "sprachen": [
+     "de"
+    ],
+    "thema": "Ein Blick auf Rekordbauten und Dimensionen von Auslegerbrücken weltweit."
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z",
+   "recherche": [
+    {
+     "text": "Alle 2,7 Sekunden öffnet jemand eine Liste über die größten Auslegerbrücken.",
+     "status": "einzeln",
+     "datum": "2026-12-30",
+     "quellen": [
+      {
+       "quelle": "futurezone.at",
+       "url": "https://futurezone.at/digital-life/wikipedia-auslegerbruecken-liste-aufrufe-raetsel-bots-statistik-meistgelesen/403216191",
+       "datum": "2026-12-30"
+      }
+     ]
+    },
+    {
+     "text": "Die Liste der größten Auslegerbrücken wurde allein im Oktober 989.681 Mal aufgerufen.",
+     "status": "einzeln",
+     "datum": "2026-12-30",
+     "quellen": [
+      {
+       "quelle": "futurezone.at",
+       "url": "https://futurezone.at/digital-life/wikipedia-auslegerbruecken-liste-aufrufe-raetsel-bots-statistik-meistgelesen/403216191",
+       "datum": "2026-12-30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idee-51075c2e",
+   "bereich": "fakten",
+   "titel": "Wissenswertes über Ludwig van Beethoven",
+   "thema": "Fakten und Hintergründe zum Leben und Schaffen von Ludwig van Beethoven.",
+   "begruendung": "Bezieht sich auf den Wikipedia-Trend 'Ludwig van Beethoven', der am 1. Januar 2027 auf Platz 2 der meistgelesenen deutschsprachigen Wikipedia-Seiten stand.",
+   "quelle": {
+    "name": "Ludwig van Beethoven",
+    "typ": "trend",
+    "score": 87.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten und Hintergründe zum Leben und Schaffen von Ludwig van Beethoven.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z",
+   "recherche": []
+  },
+  {
+   "id": "idee-b0dfdb0e",
+   "bereich": "fakten",
+   "titel": "Das Leben und Wirken von Margaret Rutherford",
+   "thema": "Hintergründe und biografische Fakten zur britischen Schauspielerin Margaret Rutherford.",
+   "begruendung": "Stützt sich auf den Wikipedia-Trend 'Margaret Rutherford', die am 1. Januar 2027 auf Platz 4 der meistgelesenen deutschsprachigen Wikipedia-Seiten platziert war.",
+   "quelle": {
+    "name": "Margaret Rutherford",
+    "typ": "trend",
+    "score": 83.2,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Hintergründe und biografische Fakten zur britischen Schauspielerin Margaret Rutherford.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z"
+  },
+  {
+   "id": "idee-a378013e",
+   "bereich": "fakten",
+   "titel": "Hintergrundwissen zu Skispringer Sven Hannawald",
+   "thema": "Fakten rund um die sportliche Laufbahn des Skispringers Sven Hannawald.",
+   "begruendung": "Basiert auf dem Wikipedia-Trend 'Sven Hannawald', der am 1. Januar 2027 Platz 3 der meistgelesenen deutschsprachigen Wikipedia-Seiten belegte.",
+   "quelle": {
+    "name": "Sven Hannawald",
+    "typ": "trend",
+    "score": 85.5,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Fakten rund um die sportliche Laufbahn des Skispringers Sven Hannawald.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z"
+  },
+  {
+   "id": "idee-02ee2abe",
+   "bereich": "fakten",
+   "titel": "Das Leben der Physikerin Marietta Blau",
+   "thema": "Wissenschaftliche Leistungen und Lebensweg der Physikerin Marietta Blau.",
+   "begruendung": "Stützt sich auf den Wikipedia-Trend 'Marietta Blau', die am 1. Januar 2027 auf Platz 6 der meistgelesenen deutschsprachigen Wikipedia-Seiten geführt wurde.",
+   "quelle": {
+    "name": "Marietta Blau",
+    "typ": "trend",
+    "score": 78.8,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "ranking",
+    "thema": "Wissenschaftliche Leistungen und Lebensweg der Physikerin Marietta Blau.",
+    "plaetze": 7,
+    "sprachen": [
+     "de"
+    ]
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z"
+  },
+  {
+   "id": "idee-e2a786bf",
+   "bereich": "story",
+   "titel": "Der Tag, an dem das Wetter alle Pläne durchkreuzte",
+   "thema": "Die Stimmung an einem Ort, an dem ein Wintereinbruch oder Sturm alle Aktivitäten aufhält.",
+   "begruendung": "Basiert auf den Google-Trends und Meldungen zu Wetterereignissen wie 'időjárás' und schweren Stürmen, die Neujahrsfeiern in Kalifornien beeinträchtigten.",
+   "quelle": {
+    "name": "időjárás",
+    "typ": "trend",
+    "score": 100.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Die Stimmung an einem Ort, an dem ein Wintereinbruch oder Sturm alle Aktivitäten aufhält.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z"
+  },
+  {
+   "id": "idee-28bd6923",
+   "bereich": "story",
+   "titel": "Wenn die Feiertage plötzlich ganz anders ablaufen",
+   "thema": "Das Gefühl, wenn sich familiäre Prioritäten durch den Nachwuchs grundlegend verändern.",
+   "begruendung": "Greift die Meldung rund um Chris Evans auf, der über veränderte Feiertage seit der Ankunft seiner Tochter spricht.",
+   "quelle": {
+    "name": "chris evans",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Das Gefühl, wenn sich familiäre Prioritäten durch den Nachwuchs grundlegend verändern.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z"
+  },
+  {
+   "id": "idee-0f627fa2",
+   "bereich": "story",
+   "titel": "Das Ende einer jahrzehntelangen Tradition",
+   "thema": "Die emotionale Atmosphäre bei einer letzten großen Verlosungs-Aktion nach vielen Jahren.",
+   "begruendung": "Bezieht sich auf die Meldung zum Abschluss der Corvette-Verlosung nach 36 Jahren ('fundraiser').",
+   "quelle": {
+    "name": "fundraiser",
+    "typ": "trend",
+    "score": 80.0,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "story",
+    "wunsch": "Die emotionale Atmosphäre bei einer letzten großen Verlosungs-Aktion nach vielen Jahren.",
+    "stimmung": "auto",
+    "sprache": "de",
+    "laenge": "3min"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z"
+  },
+  {
+   "id": "idee-7fe5ee0e",
+   "bereich": "erklaer",
+   "titel": "Wie funktionieren Darts-Weltmeisterschaften?",
+   "thema": "Der Turnierbaum, die Regeln und der Ablauf der PDC World Darts Championship.",
+   "begruendung": "Basiert auf dem Wikipedia-Trend zur '2027 PDC World Darts Championship', die international stark aufgerufen wurde.",
+   "quelle": {
+    "name": "2027 PDC World Darts Championship",
+    "typ": "trend",
+    "score": 85.9,
+    "quellen": [
+     "wikipedia"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Der Turnierbaum, die Regeln und der Ablauf der PDC World Darts Championship."
+   },
+   "app_auftrag": false,
+   "erstellt": "2027-01-02T12:20:50Z"
+  },
+  {
+   "id": "idee-ea5d4fa3",
+   "bereich": "erklaer",
+   "titel": "Wie meteorologische Vorhersagen erstellt werden",
+   "thema": "Die Arbeit von Wetterdiensten und wie Daten für die Vorhersage von Schneefall und Wetter genutzt werden.",
+   "begruendung": "Stützt sich auf die Google-Trends zu Wetterbegriffen wie 'météo' und 'időjárás' sowie dazugehörigen Meldungen.",
+   "quelle": {
+    "name": "météo",
+    "typ": "trend",
+    "score": 86.7,
+    "quellen": [
+     "google"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
+   "auftrag": {
+    "art": "erklaer",
+    "thema": "Die Arbeit von Wetterdiensten und wie Daten für die Vorhersage von Schneefall und Wetter genutzt werden."
+   },
+   "app_auftrag": false,
+   "erstellt": "2027-01-02T12:20:50Z"
+  },
+  {
+   "id": "idee-29cd1c12",
+   "bereich": "reportage",
+   "titel": "EU-Verbot für russisches Flüssiggas tritt in Kraft",
+   "thema": "Hintergründe und offizielle Details zum Inkrafttreten des Importverbots für russisches Flüssiggas in der EU.",
+   "begruendung": "Basiert auf der bestätigten Nachricht der Tagesschau zum EU-Verbot von Flüssiggas-Importen.",
+   "quelle": {
+    "name": "Verbot in Kraft: EU verbietet Importe von russischem Flüssiggas",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Tagesschau",
+     "Deutsche Welle"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Hintergründe und offizielle Details zum Inkrafttreten des Importverbots für russisches Flüssiggas in der EU.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-8c8577f9",
+   "bereich": "reportage",
+   "titel": "Papst fordert in Neujahrsbotschaft Frieden",
+   "thema": "Die offizielle Neujahrsbotschaft von Papst Leo mit Aufrufen zu Frieden und Rettung.",
+   "begruendung": "Stützt sich auf die bestätigte Meldung von Deutsche Welle über die Neujahrsbotschaft von Papst Leo.",
+   "quelle": {
+    "name": "Pope Leo calls for peace and salvation in New Year's message",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die offizielle Neujahrsbotschaft von Papst Leo mit Aufrufen zu Frieden und Rettung.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-2efd0376",
+   "bereich": "reportage",
+   "titel": "Untersuchung der aktuellen Ereignisse im Nahen Osten",
+   "thema": "Der Stand zu den jüngsten militärischen Auseinandersetzungen und Meldungen aus der Region.",
+   "begruendung": "Bezieht sich auf die bestätigten Nachrichtenmeldungen zu den neuesten Angriffen und Geschehnissen.",
+   "quelle": {
+    "name": "What we know about US and Israel's latest strikes on Iran",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "BBC World",
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Der Stand zu den jüngsten militärischen Auseinandersetzungen und Meldungen aus der Region.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-4e127b06",
+   "bereich": "reportage",
+   "titel": "Unwetter beeinträchtigen Feierlichkeiten in Kalifornien",
+   "thema": "Die Auswirkungen schwerer Stürme auf öffentliche Veranstaltungen zum Jahreswechsel in Kalifornien.",
+   "begruendung": "Basiert auf der bestätigten Nachricht über schwere Stürme an der US-Westküste.",
+   "quelle": {
+    "name": "Severe storm washes out New Year celebrations across California",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Deutsche Welle (en)",
+     "NPR"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
+   "auftrag": {
+    "art": "reportage",
+    "thema": "Die Auswirkungen schwerer Stürme auf öffentliche Veranstaltungen zum Jahreswechsel in Kalifornien.",
+    "sprache": "de"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z",
+   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
+  },
+  {
+   "id": "idee-435b5a22",
+   "bereich": "satire",
+   "titel": "Zoll-Erhöhung im Eiltempo: Wenn Nachbarn plötzlich teurer werden",
+   "thema": "Satirischer Blick auf die angekündigten US-Zollerhöhungen für Importe aus Kanada.",
+   "begruendung": "Bezieht sich auf die bestätigte Regierungsmaßnahme von US-Präsident Donald Trump zur Erhöhung der Zölle auf Autoimporte aus Kanada.",
+   "quelle": {
+    "name": "United States president Donald Trump orders an increase from 25% to 35% in tariffs on vehicle and automotive part imports from Canada …",
+    "typ": "news",
+    "score": null,
+    "quellen": [
+     "Wikipedia · AFP",
+     "Wikipedia · Reuters"
+    ]
+   },
+   "geprueft": "idee",
+   "hinweis": "Satire: immer als SATIRE gekennzeichnet, steht auf einer von ≥ 2 Quellen bestätigten Meldung; keine erfundenen Zitate, kein Leid, kein Spott gegen Gruppen.",
+   "auftrag": {
+    "art": "satire",
+    "thema": "Satirischer Blick auf die angekündigten US-Zollerhöhungen für Importe aus Kanada.",
+    "sprache": "de",
+    "meldung": "United States president Donald Trump orders an increase from 25% to 35% in tariffs on vehicle and automotive part imports from Canada …"
+   },
+   "app_auftrag": true,
+   "erstellt": "2027-01-02T12:20:50Z"
+  },
   {
    "id": "idee-b4c202da",
    "bereich": "ranking",
@@ -780,32 +1197,6 @@
    "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
-   "id": "idee-62f6193b",
-   "bereich": "reportage",
-   "titel": "UN-Sicherheitsrat debattiert über Kuba",
-   "thema": "Mahnungen, Kritik und internationale Reaktionen im UN-Sicherheitsrat",
-   "begruendung": "Das Ereignis ist von zwei Quellen der Tagesschau bestätigt.",
-   "quelle": {
-    "name": "UN-Sicherheitsrat zu Kuba: Mahnungen, Kritik und Rechtfertigungen",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Mahnungen, Kritik und internationale Reaktionen im UN-Sicherheitsrat",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-30T05:25:24Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-b9da4d04",
    "bereich": "satire",
    "titel": "Kubanische Nächte im UN-Sicherheitsrat",
@@ -830,32 +1221,6 @@
    },
    "app_auftrag": true,
    "erstellt": "2026-12-30T05:25:24Z"
-  },
-  {
-   "id": "idee-4976f979",
-   "bereich": "reportage",
-   "titel": "Der große Preissprung-Zauber an der Zapfsäule",
-   "thema": "Satire über die Vorhersagen von Tankstellenbetreibern zum Jahreswechsel",
-   "begruendung": "Die offizielle Meldung darüber, dass Tankstellen mit Preissprüngen nach Silvester rechnen, wird satirisch beleuchtet.",
-   "quelle": {
-    "name": "Tankstellen rechnen mit Preissprung nach Silvester",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "focus.de"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Satire nur über Politik und Mächtige – hier als Reportage. Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Satire über die Vorhersagen von Tankstellenbetreibern zum Jahreswechsel",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-30T05:25:24Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-b9d26463",
@@ -987,33 +1352,6 @@
    },
    "app_auftrag": false,
    "erstellt": "2026-12-29T05:33:05Z"
-  },
-  {
-   "id": "idee-4487d0c6",
-   "bereich": "reportage",
-   "titel": "Ereignisse in Serbien nach der Wahl",
-   "thema": "Die politische Lage nach der Erklärung des Wahlsiegs durch die Studentenbewegung in Serbien",
-   "begruendung": "Mehrere Quellen (darunter BBC World und Tagesschau) bestätigen, dass Serbiens studentisch geleitete Bewegung den Sieg in der Präsidentschaftswahl erklärt hat.",
-   "quelle": {
-    "name": "Serbia's student-led movement declares victory in presidential election",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "BBC World",
-     "Deutsche Welle (en)",
-     "Wikipedia · AFP via France 24"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Die politische Lage nach der Erklärung des Wahlsiegs durch die Studentenbewegung in Serbien",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-29T05:33:05Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
   },
   {
    "id": "idee-e20e5106",
@@ -1197,32 +1535,6 @@
    "erstellt": "2026-12-28T05:27:41Z"
   },
   {
-   "id": "idee-37fb065a",
-   "bereich": "reportage",
-   "titel": "Lage nach den Ereignissen in Kamerun",
-   "thema": "Informationen zur Situation nach dem Konzertunglück in Kamerun",
-   "begruendung": "Die Reportage stützt sich auf bestätigte Nachrichten über das Konzertunglück mit Todesopfern.",
-   "quelle": {
-    "name": "Kamerun: Mehr als 20 Tote bei Konzert in Kamerun",
-    "typ": "news",
-    "score": null,
-    "quellen": [
-     "Tagesschau",
-     "Deutsche Welle"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen.",
-   "auftrag": {
-    "art": "reportage",
-    "thema": "Informationen zur Situation nach dem Konzertunglück in Kamerun",
-    "sprache": "de"
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-28T05:27:41Z",
-   "regeln": "Sachlich und respektvoll wie eine Nachrichtenreportage; nur von mehreren Quellen bestätigte Fakten mit Zeitbezug; keine Spannungs-Hooks, kein Clickbait, keine Spekulation, keine reißerische Musik; Betroffene nicht zur Schau stellen, keine Namen von Opfern ohne öffentliche Bestätigung; Quellen nennen."
-  },
-  {
    "id": "idee-66a31f0c",
    "bereich": "fakten",
    "titel": "Hintergründe zu Fitness und Ernährung",
@@ -1302,33 +1614,6 @@
    "app_auftrag": true,
    "erstellt": "2026-12-27T05:24:56Z",
    "recherche": []
-  },
-  {
-   "id": "idee-76ed7843",
-   "bereich": "fakten",
-   "titel": "Hintergründe zum Film-Universum von Doomsday",
-   "thema": "Veränderungen im Superhelden-Filmfranchise und Rollenwechsel",
-   "begruendung": "Stützt sich auf die Google-Trends und Diskussionen rund um 'Avengers: Doomsday' und Kommentare zu Veröffentlichungen.",
-   "quelle": {
-    "name": "jonathan majors comments on doomsday",
-    "typ": "trend",
-    "score": 86.7,
-    "quellen": [
-     "google"
-    ]
-   },
-   "geprueft": "idee",
-   "hinweis": "Fakten entstehen erst in der geprüften Pipeline",
-   "auftrag": {
-    "art": "ranking",
-    "thema": "Veränderungen im Superhelden-Filmfranchise und Rollenwechsel",
-    "plaetze": 7,
-    "sprachen": [
-     "de"
-    ]
-   },
-   "app_auftrag": true,
-   "erstellt": "2026-12-27T05:24:56Z"
   },
   {
    "id": "idee-e7614c45",
