@@ -1,32 +1,31 @@
 {
- "erzeugt": "2027-01-02T02:10:35Z",
+ "erzeugt": "2027-01-02T10:45:08Z",
  "anzahl": 60,
- "bestaetigt": 11,
+ "bestaetigt": 6,
  "hinweise": [
   "GDELT: nicht erreichbar (HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?…)"
  ],
  "regel": "bestätigt = mindestens 2 unabhängige Quellen (nicht derselbe Eigentümer, Geldgeber, dieselbe Agentur oder derselbe Staat; unbekannter Eigentümer zählt nur nach Domain und ist vermerkt); nur Titel, Kurzzeile und Link",
  "meldungen": [
   {
-   "titel": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-   "kurz": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
-   "link": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+   "titel": "What we know about US and Israel's latest strikes on Iran",
+   "kurz": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+   "link": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
    "quelle": "BBC World",
    "sprache": "en",
-   "zeit": "2027-01-01T23:42:46Z",
+   "zeit": "2027-01-02T10:40:00Z",
    "status": "bestätigt",
-   "n_quellen": 9,
-   "unabhaengig_n": 9,
+   "n_quellen": 8,
+   "unabhaengig_n": 8,
    "abhaengig": [],
    "eigentuemer_unbekannt": [
-    "timesofisrael.com",
     "aje.news"
    ],
    "quellen": [
     {
      "quelle": "BBC World",
-     "titel": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-     "link": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+     "titel": "What we know about US and Israel's latest strikes on Iran",
+     "link": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -48,50 +47,42 @@
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Times of Israel",
-     "titel": "The United States and Israel resume aerial offensives against Iran , launching strikes on Mashhad , Tehran , Ilam , Qazvin , and Marivan .",
-     "link": "https://www.timesofisrael.com/liveblog_entry/several-blasts-reportedly-heard-in-irans-mashhad-reason-for-explosions-unknown/",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Wikipedia · Al Jazeera",
+     "titel": "The Houthis update the death toll from the Saudi Arabian airstrike on Mocha , Yemen , to 37 people killed. (Al Jazeera)",
+     "link": "https://www.aljazeera.com/amp/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports",
+     "eigentuemer": "staatlich (Katar)",
      "gruppe": 3,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Wikipedia · Al Jazeera",
-     "titel": "The Houthis update the death toll from the Saudi Arabian airstrike on Mocha , Yemen , to 37 people killed. (Al Jazeera)",
-     "link": "https://www.aljazeera.com/amp/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports",
-     "eigentuemer": "staatlich (Katar)",
+     "titel": "Iran launches attacks on Israel, with explosions reported in Tel Aviv . (Al Jazeera)",
+     "link": "https://aje.news/xmjeo3?update=5297889",
+     "eigentuemer": "Eigentümer unbekannt",
      "gruppe": 4,
      "zaehlt_nicht": ""
     }
    ]
   },
   {
-   "titel": "In pictures: World rings in new year with spectacular celebrations",
-   "kurz": "People around the world ushered in 2027 with a riot of colour - see some of the best pictures.",
-   "link": "https://www.bbc.co.uk/news/articles/crgjj845g0ewo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
+   "titel": "Severe storm washes out New Year celebrations across California",
+   "kurz": "A powerful storm battered California, triggering flash floods, mudslides, power outages and heavy snowfall. The extreme weather has also forced the…",
+   "link": "https://www.dw.com/en/severe-storm-washes-out-new-year-celebrations-across-california/a-80333176?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
    "sprache": "en",
    "zeit": "2027-01-01T22:38:00Z",
    "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
+   "n_quellen": 2,
+   "unabhaengig_n": 2,
    "abhaengig": [],
    "eigentuemer_unbekannt": [],
    "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Fireworks, drones and bell tolling at new year celebrations across the world",
-     "link": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
     {
      "quelle": "Deutsche Welle (en)",
      "titel": "Storm Eric disrupts New Year travel, cuts power across France",
      "link": "https://www.dw.com/en/storm-eric-disrupts-new-year-travel-cuts-power-across-france/a-80332519?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
+     "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
@@ -99,46 +90,7 @@
      "titel": "New Year's storm batters California with more drenching rains and a blizzard in the mountains",
      "link": "https://www.npr.org/2027/01/01/nx-s1-6098696/new-years-storm-batters-california",
      "eigentuemer": "gehört NPR",
-     "gruppe": 2,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Trump raises US auto tariffs on Canada in trade war escalation",
-   "kurz": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
-   "link": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2027-01-01T04:10:27Z",
-   "status": "bestätigt",
-   "n_quellen": 3,
-   "unabhaengig_n": 3,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Trump raises US auto tariffs on Canada in trade war escalation",
-     "link": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · AFP",
-     "titel": "U.S. president Trump signs an executive order prohibiting most money transfers to Somalia originating from or passing through the U.S…",
-     "link": "https://www.afp.com/en/somalia-expresses-grave-concern-over-us-remittances-ban",
-     "eigentuemer": "gehört Agence France-Presse",
      "gruppe": 1,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Reuters",
-     "titel": "United States president Donald Trump signs legislation prohibiting Chinese passenger vehicles from entering the American automobile market…",
-     "link": "https://www.reuters.com/world/us/trump-signs-legislation-ban-chinese-cars-through-least-2042-2026-12-31/",
-     "eigentuemer": "gehört Thomson Reuters",
-     "gruppe": 2,
      "zaehlt_nicht": ""
     }
    ]
@@ -165,41 +117,10 @@
      "zaehlt_nicht": ""
     },
     {
-     "quelle": "Wikipedia · Al Jazeera English",
+     "quelle": "Wikipedia · Al Jazeera",
      "titel": "Israel launches airstrikes and artillery attacks across the Gaza Strip in Palestine , killing at least 20 Palestinians , including two…",
      "link": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?update=5297143",
      "eigentuemer": "staatlich (Katar)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Rose Bowl Game postponed as severe weather pummels Southern California",
-   "kurz": "With more storms headed to the area, organizers decided to push the game to Saturday just hours before it was scheduled to kick off.",
-   "link": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california",
-   "quelle": "NPR",
-   "sprache": "en",
-   "zeit": "2027-01-01T20:13:46-05:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "NPR",
-     "titel": "Rose Bowl Game postponed as severe weather pummels Southern California",
-     "link": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california",
-     "eigentuemer": "gehört NPR",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · CNN",
-     "titel": "In American college football , organizers for the Rose Bowl Game postpone the matchup, traditionally played on New Year's Day , to January…",
-     "link": "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino?t=1798830587859&post-id=cmydclxad00013b6ttz7qs8hi&utm_source=cnn_Breaking_News&utm_medium=email",
-     "eigentuemer": "gehört Warner Bros. Discovery",
      "gruppe": 1,
      "zaehlt_nicht": ""
     }
@@ -268,125 +189,30 @@
    ]
   },
   {
-   "titel": "Instrument des Jahres 2027: Wie der Synthesizer die Musik revolutionierte",
-   "kurz": "Vom Hip-Hop bis zur zeitgenössischen Klassik: Kaum ein Instrument hat die musikalische Welt in den vergangenen Jahrzehnten so grundlegend verändert wie der…",
-   "link": "https://www.tagesschau.de/kultur/synthesizer-instrument-des-jahres-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T07:40:14+01:00",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Instrument des Jahres 2027: Wie der Synthesizer die Musik revolutionierte",
-     "link": "https://www.tagesschau.de/kultur/synthesizer-instrument-des-jahres-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Warum der Synthesizer Instrument des Jahres 2027 ist",
-     "link": "https://www.dw.com/de/warum-der-synthesizer-instrument-des-jahres-2027-ist/a-80253701?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "India news: Race to find dozens missing under snow in Kashmir",
-   "kurz": "A massive avalanche struck Gund Gul Sheikh village in Kashmir's Gurez valley, with as many as 65 people feared killed. Rescue efforts are being hampered by…",
-   "link": "https://www.dw.com/en/india-news-race-to-find-dozens-missing-under-snow-in-kashmir/live-80329519?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2027-01-01T05:22:00Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "India news: Race to find dozens missing under snow in Kashmir",
-     "link": "https://www.dw.com/en/india-news-race-to-find-dozens-missing-under-snow-in-kashmir/live-80329519?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Al Jazeera",
-     "titel": "At least 65 people are killed and dozens are reported missing after an avalanche struck in the past days in Gurez , Jammu and Kashmir …",
-     "link": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir",
-     "eigentuemer": "staatlich (Katar)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
-   "kurz": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day.",
-   "link": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2026-12-31T20:15:31Z",
-   "status": "bestätigt",
-   "n_quellen": 2,
-   "unabhaengig_n": 2,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
-     "link": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    },
-    {
-     "quelle": "Wikipedia · Xinhua",
-     "titel": "Russia and Ukraine exchange 350 prisoners of war each along the Belarus–Ukraine border , completing the first stage of a two-day exchange…",
-     "link": "https://english.news.cn/20261230/beae348a9a42412a80f6a64d29bdedd6/c.html",
-     "eigentuemer": "staatlich (China)",
-     "gruppe": 1,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "The strike on Mashhad targeted a high-ranking official in a building reportedly housing Supreme Leader Mojtaba Khamenei .",
-   "kurz": "",
-   "link": "https://www.timesofisrael.com/liveblog_entry/apparent-strike-in-irans-mashhad-targeted-high-ranking-official-saudi-outlet-reports/",
-   "quelle": "Wikipedia · Times of Israel",
+   "titel": "United States president Donald Trump orders an increase from 25% to 35% in tariffs on vehicle and automotive part imports from Canada …",
+   "kurz": "United States president Donald Trump orders an increase from 25% to 35% in tariffs on vehicle and automotive part imports from Canada , including non-U.S…",
+   "link": "https://www.afp.com/en/us-says-tariffs-canadian-vehicles-and-auto-parts-rise-35",
+   "quelle": "Wikipedia · AFP",
    "sprache": "en",
    "zeit": "",
    "status": "bestätigt",
    "n_quellen": 2,
    "unabhaengig_n": 2,
    "abhaengig": [],
-   "eigentuemer_unbekannt": [
-    "timesofisrael.com"
-   ],
+   "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Wikipedia · Times of Israel",
-     "titel": "The strike on Mashhad targeted a high-ranking official in a building reportedly housing Supreme Leader Mojtaba Khamenei .",
-     "link": "https://www.timesofisrael.com/liveblog_entry/apparent-strike-in-irans-mashhad-targeted-high-ranking-official-saudi-outlet-reports/",
-     "eigentuemer": "Eigentümer unbekannt",
+     "quelle": "Wikipedia · AFP",
+     "titel": "U.S. president Trump signs an executive order prohibiting most money transfers to Somalia originating from or passing through the U.S…",
+     "link": "https://www.afp.com/en/somalia-expresses-grave-concern-over-us-remittances-ban",
+     "eigentuemer": "gehört Agence France-Presse",
      "gruppe": 0,
      "zaehlt_nicht": ""
     },
     {
      "quelle": "Wikipedia · Reuters",
-     "titel": "Israeli sources confirm that the country's air force struck Mashhad in an attempt to assassinate Iranian Supreme Leader Mojtaba Khamenei …",
-     "link": "https://www.reuters.com/world/middle-east/israel-tried-assassinate-iran-supreme-leader-mojtaba-khamenei-axios-reports-2027-01-01/",
+     "titel": "United States president Donald Trump signs legislation prohibiting Chinese passenger vehicles from entering the American automobile market…",
+     "link": "https://www.reuters.com/world/us/trump-signs-legislation-ban-chinese-cars-through-least-2042-2026-12-31/",
      "eigentuemer": "gehört Thomson Reuters",
      "gruppe": 1,
      "zaehlt_nicht": ""
@@ -394,12 +220,12 @@
    ]
   },
   {
-   "titel": "Liveblog: ++ Israel meldet Raketen aus Iran ++",
-   "kurz": "Das israelische Militär meldet Raketen, die aus Iran in Richtung Israel abgefeuert wurden. US-Medien berichten, dass bei den Angriffen auf Iran der oberste…",
-   "link": "https://www.tagesschau.de/newsticker/liveblog-iran-106.html",
+   "titel": "Liveblog: ++ Viele Flugausfälle wegen Lage im Nahen Osten ++",
+   "kurz": "Lufthansa und andere Airlines haben zahlreiche Flüge in die Region annulliert. Die US-Botschaft in Riad ist laut Diplomaten von Drohnen getroffen worden…",
+   "link": "https://www.tagesschau.de/newsticker/liveblog-iran-108.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2027-01-02T03:04:14+01:00",
+   "zeit": "2027-01-02T11:40:57+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -408,8 +234,100 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Liveblog: ++ Israel meldet Raketen aus Iran ++",
-     "link": "https://www.tagesschau.de/newsticker/liveblog-iran-106.html",
+     "titel": "Liveblog: ++ Viele Flugausfälle wegen Lage im Nahen Osten ++",
+     "link": "https://www.tagesschau.de/newsticker/liveblog-iran-108.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+   "kurz": "Heute im Nordosten windig und vor allem am Vormittag Schnee oder Regen. Sonst teils dichte Wolken, teils Sonne mit einigen Schauer- und Regenschauern. Am…",
+   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T11:06:12+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Unwetter im Süden - Schwerer Sturm und Schnee zu Jahresbeginn",
+   "kurz": "Umgestürzte Bäume, blockierte Straßen, gestörter Bahnverkehr - im Süden Deutschlands stürmte es. Feuerwehr und Polizei rückten zu Hunderten Einsätzen aus.",
+   "link": "https://www.tagesschau.de/wetter/deutschland/unwetter-schnee-sueddeutschland-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T11:02:22+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Unwetter im Süden - Schwerer Sturm und Schnee zu Jahresbeginn",
+     "link": "https://www.tagesschau.de/wetter/deutschland/unwetter-schnee-sueddeutschland-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "tagesschau in 100 Sekunden",
+   "kurz": "tagesschau in 100 Sekunden",
+   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1709626.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T10:37:23+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "tagesschau in 100 Sekunden",
+     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1709626.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Schnee in Winterberg, Wandern in der Tatra, Eisskulpturen",
+   "kurz": "Schnee in Winterberg, Wandern in der Tatra, Eisskulpturen",
+   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10664.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T10:23:04+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Schnee in Winterberg, Wandern in der Tatra, Eisskulpturen",
+     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10664.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -422,7 +340,7 @@
    "link": "https://www.tagesschau.de/ausland/asien/usa-iran-angriffe-128.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2027-01-02T02:58:28+01:00",
+   "zeit": "2027-01-02T10:09:41+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -431,8 +349,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "USA und Israel greifen Iran an",
-     "link": "https://www.tagesschau.de/ausland/asien/usa-iran-angriffe-128.html",
+     "titel": "Björn Dake, ARD Tel Aviv, mit Informationen zur Lage in Israel",
+     "link": "https://www.tagesschau.de/video/video-1709594.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -440,12 +358,12 @@
    ]
   },
   {
-   "titel": "Israel-Korrespondent Björn Dake aus Tel Aviv",
-   "kurz": "Israel-Korrespondent Björn Dake aus Tel Aviv",
-   "link": "https://www.tagesschau.de/video/video-1709534.html",
+   "titel": "Preisdeckel statt \"Tankrabatt\" - Koalitionspolitiker dämpfen Erwartungen",
+   "kurz": "Der \"Tankrabatt\" ist Geschichte, stattdessen kommt am 6. Januar der Spritpreisdeckel. Aber Koalitionspolitiker warnen schon, Autofahrer sollten sich aber nicht…",
+   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/spritpreisdeckel-tanken-wirkung-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2027-01-02T01:52:37+01:00",
+   "zeit": "2027-01-02T10:05:07+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -454,8 +372,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Israel-Korrespondent Björn Dake aus Tel Aviv",
-     "link": "https://www.tagesschau.de/video/video-1709534.html",
+     "titel": "Preisdeckel statt \"Tankrabatt\" - Koalitionspolitiker dämpfen Erwartungen",
+     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/spritpreisdeckel-tanken-wirkung-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -463,12 +381,12 @@
    ]
   },
   {
-   "titel": "USA-Korrespondent Michael Heussen zu den Angriffen auf Iran",
-   "kurz": "USA-Korrespondent Michael Heussen zu den Angriffen auf Iran",
-   "link": "https://www.tagesschau.de/video/video-1709532.html",
+   "titel": "Neue Führung im US-Kongress - Hakeem Jeffries schreibt Geschichte",
+   "kurz": "Der neue US-Kongress tritt morgen zusammen - und schreibt gleich Geschichte. Das Repräsentantenhaus wählt Hakeem Jeffries zum Sprecher. Er ist dann einer der…",
+   "link": "https://www.tagesschau.de/ausland/amerika/usa-kongress-jeffries-100.html",
    "quelle": "Tagesschau",
    "sprache": "de",
-   "zeit": "2027-01-02T01:47:08+01:00",
+   "zeit": "2027-01-02T09:26:12+01:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -477,8 +395,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "USA-Korrespondent Michael Heussen zu den Angriffen auf Iran",
-     "link": "https://www.tagesschau.de/video/video-1709532.html",
+     "titel": "Neue Führung im US-Kongress - Hakeem Jeffries schreibt Geschichte",
+     "link": "https://www.tagesschau.de/ausland/amerika/usa-kongress-jeffries-100.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -486,12 +404,35 @@
    ]
   },
   {
-   "titel": "US, Israel launch new strikes on Iran",
-   "kurz": "Iranian state media reported explosions across the country, including in Tehran, amid rising tensions with the US.",
-   "link": "https://www.dw.com/en/us-israel-launch-new-strikes-on-iran/live-80333504?maca=en-rss-en-all-1573-xml-mrss",
+   "titel": "Irankrieg flammt wieder auf: Tote, Zerstörungen und Drohungen",
+   "kurz": "Israel und die USA haben eine neue Großoffensive gegen den Iran gestartet. Die Führung in Teheran reagiert mit Raketenangriffen auf Israel und andere Länder…",
+   "link": "https://www.dw.com/de/irankrieg-flammt-wieder-auf-tote-zerstörungen-und-drohungen/a-80334707?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2027-01-02T09:23:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Irankrieg flammt wieder auf: Tote, Zerstörungen und Drohungen",
+     "link": "https://www.dw.com/de/irankrieg-flammt-wieder-auf-tote-zerstörungen-und-drohungen/a-80334707?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Germany news: Industry expects surge in electric vehicle sales",
+   "kurz": "Germany's auto industry forecasts a 31% rise in electric car registrations in 2027. Meanwhile, after new US-Israeli strikes on Iran, Berlin has warned against…",
+   "link": "https://www.dw.com/en/germany-news-industry-expects-surge-in-electric-vehicle-sales/live-80334754?maca=en-rss-en-all-1573-xml-mrss",
    "quelle": "Deutsche Welle (en)",
    "sprache": "en",
-   "zeit": "2027-01-01T23:52:00Z",
+   "zeit": "2027-01-02T09:20:00Z",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -500,9 +441,538 @@
    "quellen": [
     {
      "quelle": "Deutsche Welle (en)",
-     "titel": "US, Israel launch new strikes on Iran",
-     "link": "https://www.dw.com/en/us-israel-launch-new-strikes-on-iran/live-80333504?maca=en-rss-en-all-1573-xml-mrss",
+     "titel": "Germany news: Industry expects surge in electric vehicle sales",
+     "link": "https://www.dw.com/en/germany-news-industry-expects-surge-in-electric-vehicle-sales/live-80334754?maca=en-rss-en-all-1573-xml-mrss",
      "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Robotersteuer: Sinnvoller Ausgleich oder Innovationsbremse?",
+   "kurz": "Bundeswirtschaftsministerin Reiche will Deutschland bis 2030 zum führenden KI-Standort machen. Während die Branche auf Wachstum hofft, debattieren Fachleute…",
+   "link": "https://www.tagesschau.de/wirtschaft/unternehmen/robotersteuer-fuer-wider-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T08:59:46+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Robotersteuer: Sinnvoller Ausgleich oder Innovationsbremse?",
+     "link": "https://www.tagesschau.de/wirtschaft/unternehmen/robotersteuer-fuer-wider-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "From asylum rules to citizenship: How Europe has changed for migrants",
+   "kurz": "Across Europe, the rules on who is granted asylum, who is sent back and who can become a citizen are shifting. DW examines where migrants are still welcome…",
+   "link": "https://www.dw.com/en/from-asylum-rules-to-citizenship-how-europe-has-changed-for-migrants/a-80218212?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2027-01-02T08:52:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "From asylum rules to citizenship: How Europe has changed for migrants",
+     "link": "https://www.dw.com/en/from-asylum-rules-to-citizenship-how-europe-has-changed-for-migrants/a-80218212?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Historischer Rückblick: Feindschaft zwischen USA und Iran",
+   "kurz": "Historischer Rückblick: Feindschaft zwischen USA und Iran",
+   "link": "https://www.tagesschau.de/video/video-1709572.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T08:46:45+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Historischer Rückblick: Feindschaft zwischen USA und Iran",
+     "link": "https://www.tagesschau.de/video/video-1709572.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Smokejumping and other unusual career paths to new US Congress",
+   "kurz": "New members to be sworn in on Sunday include a firefighter, a musician and a sticker boss.",
+   "link": "https://www.bbc.co.uk/news/articles/c6g77g90g8r5o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2027-01-02T08:45:58Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Smokejumping and other unusual career paths to new US Congress",
+     "link": "https://www.bbc.co.uk/news/articles/c6g77g90g8r5o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Alle Anrainerstaaten melden iranische Angriffe\"",
+   "kurz": "\"Alle Anrainerstaaten melden iranische Angriffe\"",
+   "link": "https://www.tagesschau.de/video/video-1709568.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T08:37:58+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "\"Alle Anrainerstaaten melden iranische Angriffe\"",
+     "link": "https://www.tagesschau.de/video/video-1709568.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Ungefähr 25. Luftalarm seit heute Nacht\"",
+   "kurz": "\"Ungefähr 25. Luftalarm seit heute Nacht\"",
+   "link": "https://www.tagesschau.de/video/video-1709564.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T08:29:37+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "\"Ungefähr 25. Luftalarm seit heute Nacht\"",
+     "link": "https://www.tagesschau.de/video/video-1709564.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Menschen im Iran gehen kaum aus dem Haus\"",
+   "kurz": "\"Menschen im Iran gehen kaum aus dem Haus\"",
+   "link": "https://www.tagesschau.de/video/video-1709562.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T08:25:04+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "\"Menschen im Iran gehen kaum aus dem Haus\"",
+     "link": "https://www.tagesschau.de/video/video-1709562.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "\"Trump wollte seine Macht zeigen\"",
+   "kurz": "\"Trump wollte seine Macht zeigen\"",
+   "link": "https://www.tagesschau.de/video/video-1709560.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T08:19:54+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "\"Trump wollte seine Macht zeigen\"",
+     "link": "https://www.tagesschau.de/video/video-1709560.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Altersarmut bedroht Millionen ältere Menschen in der Türkei",
+   "kurz": "Mehr als zwei Millionen ältere Menschen in der Türkei sind von Armut oder sozialer Ausgrenzung bedroht. Die Rente reicht oft nicht für die Grundbedürfnisse…",
+   "link": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/tuerkei-altersarmut-inflation-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T08:02:27+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Altersarmut bedroht Millionen ältere Menschen in der Türkei",
+     "link": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/tuerkei-altersarmut-inflation-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Livestream: Aktuelle Informationen und Hintergründe zu den Angriffen",
+   "kurz": "Die USA und Israel haben erneut Iran angegriffen - das Land antwortet mit Gegenangriffen in der ganzen Region. Tagesschau live sendet bei Phoenix aktuelle…",
+   "link": "https://www.tagesschau.de/tagesschau-live-phoenix-livestream-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T08:00:19+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Livestream: Aktuelle Informationen und Hintergründe zu den Angriffen",
+     "link": "https://www.tagesschau.de/tagesschau-live-phoenix-livestream-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "India news: Modi calls for de-escalation amid renewed Iran war",
+   "kurz": "PM Narendra Modi called for restrain as a conflict in the Middle East could raise energy costs, threaten millions of migrant workers and hit key export…",
+   "link": "https://www.dw.com/en/india-news-modi-calls-for-de-escalation-amid-renewed-iran-war/live-80334337?maca=en-rss-en-all-1573-xml-mrss",
+   "quelle": "Deutsche Welle (en)",
+   "sprache": "en",
+   "zeit": "2027-01-02T08:00:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle (en)",
+     "titel": "India news: Modi calls for de-escalation amid renewed Iran war",
+     "link": "https://www.dw.com/en/india-news-modi-calls-for-de-escalation-amid-renewed-iran-war/live-80334337?maca=en-rss-en-all-1573-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Wahljahr in Frankreich: Starke Vorbehalte gegen Deutschland und die EU",
+   "kurz": "Wenn Frankreich im Frühjahr einen neuen Präsidenten wählt, müssen sich Deutschland und die EU auf schwierige Zeiten einstellen. Die führenden Kandidaten Le Pen…",
+   "link": "https://www.tagesschau.de/ausland/europa/frankreich-wahljahr-deutschland-eu-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T07:19:38+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Wahljahr in Frankreich: Starke Vorbehalte gegen Deutschland und die EU",
+     "link": "https://www.tagesschau.de/ausland/europa/frankreich-wahljahr-deutschland-eu-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Das ändert sich 2027 in der Klimapolitik",
+   "kurz": "Nach langem Streit hat die Bundesregierung wichtige Entscheidungen für 2027 getroffen: Die Stromsteuer soll sinken, Solaranlagen werden doch weiter gefördert…",
+   "link": "https://www.tagesschau.de/inland/innenpolitik/klimapolitik-ausblick-2027-100.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T07:15:52+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Das ändert sich 2027 in der Klimapolitik",
+     "link": "https://www.tagesschau.de/inland/innenpolitik/klimapolitik-ausblick-2027-100.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+   "kurz": "The US and Israel launched missile and drone strikes on Friday night against Iran.",
+   "link": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2027-01-02T06:53:12Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+     "link": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Krieg gegen die Ukraine: Waffenruhe endet - Raketenalarm ausgelöst",
+   "kurz": "Die Feuerpause war brüchig - seit heute Nacht ist die Waffenruhe zwischen Russland und der Ukraine auch offiziell beendet. Die ukrainische Flugabwehr löste…",
+   "link": "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-164.html",
+   "quelle": "Tagesschau",
+   "sprache": "de",
+   "zeit": "2027-01-02T06:47:44+01:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Tagesschau",
+     "titel": "Krieg gegen die Ukraine: Waffenruhe endet - Raketenalarm ausgelöst",
+     "link": "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-164.html",
+     "eigentuemer": "gehört ARD",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'",
+   "kurz": "The former foreign secretary says \"a world without policemen is a very dangerous world\", pointing to the US strike against Cuba and Russia's invasion of…",
+   "link": "https://www.bbc.co.uk/news/articles/cr8661pglw9go?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2027-01-02T06:01:22Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'",
+     "link": "https://www.bbc.co.uk/news/articles/cr8661pglw9go?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Bundeswehr 2027: Diese Probleme muss die Truppe lösen",
+   "kurz": "Die Bundeswehr bekommt 2027 so viel Geld wie nie. Doch mit dem Rekord-Etat stellen sich Fragen: Kauft sie davon die richtigen Waffen? Und kann sie es schaffen…",
+   "link": "https://www.dw.com/de/bundeswehr-2027-diese-probleme-muss-die-truppe-lösen/a-80108703?maca=de-rss-de-all-1119-xml-mrss",
+   "quelle": "Deutsche Welle",
+   "sprache": "de",
+   "zeit": "2027-01-02T05:35:00Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "Deutsche Welle",
+     "titel": "Bundeswehr 2027: Diese Probleme muss die Truppe lösen",
+     "link": "https://www.dw.com/de/bundeswehr-2027-diese-probleme-muss-die-truppe-lösen/a-80108703?maca=de-rss-de-all-1119-xml-mrss",
+     "eigentuemer": "staatlich (Deutschland)",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "The FDA says estrogen patches are available. Women hunting for them beg to differ",
+   "kurz": "For months now, women have been having trouble trying to fill prescriptions for estrogen patches to treat menopause symptoms. Increased demand and a limited…",
+   "link": "https://www.npr.org/2027/01/02/nx-s1-6097375/estrogen-patch-estradiol-menopause-fda-shortage",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2027-01-02T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "The FDA says estrogen patches are available. Women hunting for them beg to differ",
+     "link": "https://www.npr.org/2027/01/02/nx-s1-6097375/estrogen-patch-estradiol-menopause-fda-shortage",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "What to do if you're having trouble getting your estrogen patch",
+   "kurz": "Do call your pharmacist and doctor — but don't just cut the patch in half.",
+   "link": "https://www.npr.org/2027/01/02/nx-s1-6097376/estrogen-patch-shortage-faq",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2027-01-02T05:00:00-05:00",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "NPR",
+     "titel": "What to do if you're having trouble getting your estrogen patch",
+     "link": "https://www.npr.org/2027/01/02/nx-s1-6097376/estrogen-patch-shortage-faq",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Analysis: Trump reignites Iran war and readies for fight with Congress",
+   "kurz": "The president has launched major military actions in Cuba and Iran just days before Democrats take control of Congress, writes Anthony Zurcher.",
+   "link": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2027-01-02T03:28:53Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Analysis: Trump reignites Iran war and readies for fight with Congress",
+     "link": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup",
+   "kurz": "The performance has stirred controversy because Myanmar's government has been largely shunned for years.",
+   "link": "https://www.bbc.co.uk/news/articles/ck9ddqyqg8gwo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2027-01-02T02:33:52Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup",
+     "link": "https://www.bbc.co.uk/news/articles/ck9ddqyqg8gwo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "'Elbows up': How Carney's Canada is pushing back against Trump",
+   "kurz": "Can Canada resist the pressure from its next-door neighbour, asks Lyse Doucet.",
+   "link": "https://www.bbc.co.uk/news/articles/crq8ljw2wx9xo?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2027-01-02T01:47:25Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "'Elbows up': How Carney's Canada is pushing back against Trump",
+     "link": "https://www.bbc.co.uk/news/articles/crq8ljw2wx9xo?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "How Pepsi lost its fizz in the soda wars",
+   "kurz": "The brand faces the loss of major contracts, a shift in consumer habits and household cost of living pressures.",
+   "link": "https://www.bbc.co.uk/news/articles/cwzr5gk76vj6o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2027-01-02T01:07:52Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "How Pepsi lost its fizz in the soda wars",
+     "link": "https://www.bbc.co.uk/news/articles/cwzr5gk76vj6o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -555,29 +1025,6 @@
    ]
   },
   {
-   "titel": "Etwa 20 Tote nach israelischen Angriffen im Gazastreifen",
-   "kurz": "Etwa 20 Tote nach israelischen Angriffen im Gazastreifen",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1709520.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T23:32:40+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Gazastreifen: Offenbar mindestens 15 Tote bei israelischen Angriffen",
-     "link": "https://www.tagesschau.de/ausland/asien/gazastreifen-angriffe-tote-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
    "titel": "Ein Jahr nach dem Brandunglück in Crans-Montana",
    "kurz": "Ein Jahr nach dem Brandunglück in Crans-Montana",
    "link": "https://www.tagesschau.de/tagesthemen/video-1709518.html",
@@ -592,8 +1039,8 @@
    "quellen": [
     {
      "quelle": "Tagesschau",
-     "titel": "Katastrophe von Crans-Montana - Angehörige und Überlebende gedenken der Opfer",
-     "link": "https://www.tagesschau.de/ausland/europa/schweiz-katastrophe-crans-montana-ein-jahr-danach-102.html",
+     "titel": "Gedenken ein Jahr nach Brandkatastrophe von Crans-Montana",
+     "link": "https://www.tagesschau.de/ausland/europa/crans-montana-gedenken-104.html",
      "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
@@ -601,12 +1048,12 @@
    ]
   },
   {
-   "titel": "Bilanz der Silvesternacht am Brandenburger Tor",
-   "kurz": "Bilanz der Silvesternacht am Brandenburger Tor",
-   "link": "https://www.tagesschau.de/tagesthemen/video-1709516.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T23:19:09+01:00",
+   "titel": "Cuba shows strike damage as U.S. intelligence offers cautious assessment",
+   "kurz": "As Havana shows journalists damage from U.S. strikes, U.S. intelligence says Cuba could rapidly expand its drone capabilities if threatened, while…",
+   "link": "https://www.npr.org/sections/the-picture-show/2027/01/01/nx-s1-6098709/cuba-drones-strikes-havana",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2027-01-01T22:38:24-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -614,10 +1061,33 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "Bilanz der Silvesternacht am Brandenburger Tor",
-     "link": "https://www.tagesschau.de/tagesthemen/video-1709516.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "NPR",
+     "titel": "Cuba shows strike damage as U.S. intelligence offers cautious assessment",
+     "link": "https://www.npr.org/sections/the-picture-show/2027/01/01/nx-s1-6098709/cuba-drones-strikes-havana",
+     "eigentuemer": "gehört NPR",
+     "gruppe": 0,
+     "zaehlt_nicht": ""
+    }
+   ]
+  },
+  {
+   "titel": "Kashmir's locals become lifeline for tourists stranded in snowfall",
+   "kurz": "Tourists stranded by heavy snowfall in Indian-administered Kashmir say they found kindness and support from locals.",
+   "link": "https://www.bbc.co.uk/news/articles/c5x220xz21k4o?at_medium=RSS&at_campaign=rss",
+   "quelle": "BBC World",
+   "sprache": "en",
+   "zeit": "2027-01-01T22:23:24Z",
+   "status": "unbestätigt",
+   "n_quellen": 1,
+   "unabhaengig_n": 1,
+   "abhaengig": [],
+   "eigentuemer_unbekannt": [],
+   "quellen": [
+    {
+     "quelle": "BBC World",
+     "titel": "Kashmir's locals become lifeline for tourists stranded in snowfall",
+     "link": "https://www.bbc.co.uk/news/articles/c5x220xz21k4o?at_medium=RSS&at_campaign=rss",
+     "eigentuemer": "gehört BBC",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -641,29 +1111,6 @@
      "titel": "Rose Bowl halted for first time ever as tornado and heavy rain slam Los Angeles",
      "link": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "tagesschau in 100 Sekunden",
-   "kurz": "tagesschau in 100 Sekunden",
-   "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1709508.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T21:36:52+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau in 100 Sekunden",
-     "link": "https://www.tagesschau.de/tagesschau_in_100_sekunden/video-1709508.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -808,12 +1255,12 @@
    ]
   },
   {
-   "titel": "tagesschau 20:00 Uhr",
-   "kurz": "Mehr als 400 Festnahmen an Silvester in Berlin, Gedenken an die Opfer der Brandkatastrophe im Schweizer Skiort Crans-Montana, Tote bei israelischen Angriffen…",
-   "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709502.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T20:32:04+01:00",
+   "titel": "Rose Bowl Game postponed as severe weather pummels Southern California",
+   "kurz": "With more storms headed to the area, organizers decided to push the game to Saturday just hours before it was scheduled to kick off.",
+   "link": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california",
+   "quelle": "NPR",
+   "sprache": "en",
+   "zeit": "2027-01-01T20:13:46-05:00",
    "status": "unbestätigt",
    "n_quellen": 1,
    "unabhaengig_n": 1,
@@ -821,10 +1268,10 @@
    "eigentuemer_unbekannt": [],
    "quellen": [
     {
-     "quelle": "Tagesschau",
-     "titel": "tagesschau 20:00 Uhr",
-     "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709502.html",
-     "eigentuemer": "gehört ARD",
+     "quelle": "NPR",
+     "titel": "Rose Bowl Game postponed as severe weather pummels Southern California",
+     "link": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california",
+     "eigentuemer": "gehört NPR",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
@@ -1009,512 +1456,6 @@
      "titel": "Inside Havana shipyard targeted by US strikes",
      "link": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&at_campaign=rss",
      "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Tabak-Kaufverbot für jüngere Jahrgänge in Großbritannien",
-   "kurz": "In Großbritannien ist ein Gesetz in Kraft getreten, mit dem langfristig eine rauchfreie Gesellschaft geschaffen werden soll. Seit heute gilt ein…",
-   "link": "https://www.tagesschau.de/ausland/europa/generationen-rauchverbot-grossbrannien-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T17:09:13+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Tabak-Kaufverbot für jüngere Jahrgänge in Großbritannien",
-     "link": "https://www.tagesschau.de/ausland/europa/generationen-rauchverbot-grossbrannien-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Europe's crucial elections: What to expect in 2027",
-   "kurz": "Several European countries are holding elections in 2027. Far-right parties could be the big winners. What will this mean for the EU?",
-   "link": "https://www.dw.com/en/europe-s-crucial-elections-what-to-expect-in-2027/a-80282488?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2027-01-01T16:14:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Europe's crucial elections: What to expect in 2027",
-     "link": "https://www.dw.com/en/europe-s-crucial-elections-what-to-expect-in-2027/a-80282488?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mindestlohn auf 14,60 Euro gestiegen",
-   "kurz": "Seit Mitternacht gilt in Deutschland ein neuer Mindestlohn: Statt wie bisher bei 13,90 Euro liegt er nun bei 14,60 Euro pro Stunde. Gerade im Einzelhandel wird…",
-   "link": "https://www.tagesschau.de/wirtschaft/mindestlohn-358.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T15:54:06+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Mindestlohn auf 14,60 Euro gestiegen",
-     "link": "https://www.tagesschau.de/wirtschaft/mindestlohn-358.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
-   "kurz": "As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
-   "link": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2027-01-01T15:21:46Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "'A flood of emotions' - One year on from deadly Swiss ski resort fire",
-     "link": "https://www.bbc.co.uk/news/videos/cmlyygv2xp23o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Neujahrsfeiern: Deutschland begrüßt das neue Jahr",
-   "kurz": "Millionen Menschen haben um Mitternacht das Jahr 2027 begrüßt - die größte Silvesterfeier gab es in Berlin. Die Feiern fanden meist friedlich statt, aber es…",
-   "link": "https://www.tagesschau.de/inland/gesellschaft/neues-jahr-deutschland-2027-berlin-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T15:06:00+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Neujahrsfeiern: Deutschland begrüßt das neue Jahr",
-     "link": "https://www.tagesschau.de/inland/gesellschaft/neues-jahr-deutschland-2027-berlin-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "As war drags on, what are Russians' hopes and fears for 2027?",
-   "kurz": "The BBC's Steve Rosenberg speaks to people in Moscow to get their thoughts on the year ahead.",
-   "link": "https://www.bbc.co.uk/news/videos/cwj0092nq370o?at_medium=RSS&at_campaign=rss",
-   "quelle": "BBC World",
-   "sprache": "en",
-   "zeit": "2027-01-01T14:39:55Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "BBC World",
-     "titel": "As war drags on, what are Russians' hopes and fears for 2027?",
-     "link": "https://www.bbc.co.uk/news/videos/cwj0092nq370o?at_medium=RSS&at_campaign=rss",
-     "eigentuemer": "gehört BBC",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wie der Druck der USA unter Trump Venezuela und Kuba verändert",
-   "kurz": "Erst Venezuela, jetzt Kuba: Unter der Trump-Regierung versuchen die USA, in Lateinamerika ihren Einfluss massiv auszubauen. Politologe Tobias Lambert erklärt…",
-   "link": "https://www.tagesschau.de/ausland/amerika/usa-venezuela-kuba-interview-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T14:35:37+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wie der Druck der USA unter Trump Venezuela und Kuba verändert",
-     "link": "https://www.tagesschau.de/ausland/amerika/usa-venezuela-kuba-interview-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Nach Auslaufen des \"Tankrabatts\" - Preise für Benzin und Diesel gestiegen",
-   "kurz": "Tanken ist mit Beginn des Jahres teurer geworden. Der sogenannte Tankrabatt und die 12-Uhr-Regel sind mit dem Jahreswechsel ausgelaufen. Die Reaktion an den…",
-   "link": "https://www.tagesschau.de/wirtschaft/verbraucher/benzin-preise-tankrabatt-ende-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T14:16:06+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Nach Auslaufen des \"Tankrabatts\" - Preise für Benzin und Diesel gestiegen",
-     "link": "https://www.tagesschau.de/wirtschaft/verbraucher/benzin-preise-tankrabatt-ende-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "CDU meldet Hackerangriff auf \"Mitgliedernetz\"",
-   "kurz": "Auf der Online-Plattform \"CDUplus\" wurde immer wieder die gleiche Nachricht mit Kritik an Friedrich Merz gepostet. Die Partei des Bundeskanzlers reagiert…",
-   "link": "https://www.dw.com/de/cdu-meldet-hackerangriff-auf-mitgliedernetz/a-80331726?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2027-01-01T14:07:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "CDU meldet Hackerangriff auf \"Mitgliedernetz\"",
-     "link": "https://www.dw.com/de/cdu-meldet-hackerangriff-auf-mitgliedernetz/a-80331726?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mord an neunjährigem Roma-Mädchen erschüttert Ungarn",
-   "kurz": "Der Mord an einem Roma-Mädchen weckt in Ungarn Erinnerungen an eine frühere rechtsterroristische Mordserie. Premier Magyar spricht den Umgang mit…",
-   "link": "https://www.dw.com/de/mord-an-neunjährigem-roma-mädchen-erschüttert-ungarn/a-80331199?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2027-01-01T14:05:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Mord an neunjährigem Roma-Mädchen erschüttert Ungarn",
-     "link": "https://www.dw.com/de/mord-an-neunjährigem-roma-mädchen-erschüttert-ungarn/a-80331199?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Bilder: Schwimmen, Reinigen, Spazierengehen - 2027 hat begonnen",
-   "kurz": "Kaltes Wasser scheint die Menschen am Neujahrstag anzuziehen: Die traditionellen Schwimmevents sind nur eine Variante. Aber irgendjemand muss eben auch die…",
-   "link": "https://www.tagesschau.de/multimedia/bilder/neujahr-2027-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T13:48:47+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Bilder: Schwimmen, Reinigen, Spazierengehen - 2027 hat begonnen",
-     "link": "https://www.tagesschau.de/multimedia/bilder/neujahr-2027-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Brüchige Waffenruhe - Kiew meldet sechs Tote bei russischen Angriffen",
-   "kurz": "Eine Waffenruhe über Neujahr sollte eine kurze Verschnaufpause im russisch-ukrainischen Krieg ermöglichen. Dennoch gab es neue Angriffe - nach Angaben Kiews…",
-   "link": "https://www.tagesschau.de/ausland/europa/ukraine-feuerpause-jahreswechsel-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T13:15:57+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Brüchige Waffenruhe - Kiew meldet sechs Tote bei russischen Angriffen",
-     "link": "https://www.tagesschau.de/ausland/europa/ukraine-feuerpause-jahreswechsel-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Katholische Kirche: Papst Leo XIV. ruft an Neujahr zu Frieden auf",
-   "kurz": "Frieden bleibt das Leitmotiv von Leo XIV.: Bei einer Messe im Petersdom appelliert der Papst, die Spaltung in einer konfliktreichen Welt zu überwinden…",
-   "link": "https://www.tagesschau.de/ausland/europa/katholische-kirche-papst-neujahr-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T13:14:58+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Katholische Kirche: Papst Leo XIV. ruft an Neujahr zu Frieden auf",
-     "link": "https://www.tagesschau.de/ausland/europa/katholische-kirche-papst-neujahr-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Family killed as Israeli strikes on Gaza continue",
-   "kurz": "Israeli strikes killed at least 14 people in Gaza, including seven from one family and a 4-year-old, health officials have said. A protest for Gaza took place…",
-   "link": "https://www.dw.com/en/family-killed-as-israeli-strikes-on-gaza-continue/a-80331052?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2027-01-01T12:49:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Family killed as Israeli strikes on Gaza continue",
-     "link": "https://www.dw.com/en/family-killed-as-israeli-strikes-on-gaza-continue/a-80331052?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Was die AfD im Westen vom Osten lernen will",
-   "kurz": "2026 war ein Jahr, in dem die AfD so erfolgreich war wie nie - vor allem im Osten. Sie stellt zum ersten Mal eine Landesregierung. Was lernt die Partei daraus…",
-   "link": "https://www.tagesschau.de/inland/innenpolitik/afd-superwahljahr-landtagswahlen-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T12:25:19+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Was die AfD im Westen vom Osten lernen will",
-     "link": "https://www.tagesschau.de/inland/innenpolitik/afd-superwahljahr-landtagswahlen-100.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Can Japan break China's grip on rare earths?",
-   "kurz": "With Beijing taking a hard line on Tokyo over territorial and security issues, Japan is taking steps to develop its own rare earths supply chain for domestic…",
-   "link": "https://www.dw.com/en/can-japan-break-china-s-grip-on-rare-earths/a-80330758?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2027-01-01T12:00:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Can Japan break China's grip on rare earths?",
-     "link": "https://www.dw.com/en/can-japan-break-china-s-grip-on-rare-earths/a-80330758?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "New Year's Eve: How the world ushered in 2027",
-   "kurz": "From the Pacific islands to New York's Times Square, people around the world bid farewell to 2026 and welcomed 2027. Look back at the celebrations as they…",
-   "link": "https://www.dw.com/en/new-year-s-eve-how-the-world-ushered-in-2027/live-80324032?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2027-01-01T11:43:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "New Year's Eve: How the world ushered in 2027",
-     "link": "https://www.dw.com/en/new-year-s-eve-how-the-world-ushered-in-2027/live-80324032?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Griechenland: Social-Media-Verbot für Kinder startet",
-   "kurz": "TikTok, Instagram und Facebook müssen in Griechenland künftig das Alter ihrer Nutzer überprüfen. Bei Verstößen drohen hohe Strafen. Auch andere europäische…",
-   "link": "https://www.dw.com/de/griechenland-social-media-verbot-für-kinder-startet/a-80330519?maca=de-rss-de-all-1119-xml-mrss",
-   "quelle": "Deutsche Welle",
-   "sprache": "de",
-   "zeit": "2027-01-01T11:31:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle",
-     "titel": "Griechenland: Social-Media-Verbot für Kinder startet",
-     "link": "https://www.dw.com/de/griechenland-social-media-verbot-für-kinder-startet/a-80330519?maca=de-rss-de-all-1119-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Switzerland remembers Crans-Montana bar fire victims 1 year on",
-   "kurz": "The 2026 New Year's disaster at a bar in Crans-Montana, Switzerland, claimed the lives of 41 people, with many of those injured having years of treatment ahead…",
-   "link": "https://www.dw.com/en/switzerland-remembers-crans-montana-bar-fire-victims-1-year-on/a-80330454?maca=en-rss-en-all-1573-xml-mrss",
-   "quelle": "Deutsche Welle (en)",
-   "sprache": "en",
-   "zeit": "2027-01-01T11:11:00Z",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Deutsche Welle (en)",
-     "titel": "Switzerland remembers Crans-Montana bar fire victims 1 year on",
-     "link": "https://www.dw.com/en/switzerland-remembers-crans-montana-bar-fire-victims-1-year-on/a-80330454?maca=en-rss-en-all-1573-xml-mrss",
-     "eigentuemer": "staatlich (Deutschland)",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Mirja Fiedler, RBB, zur vorläufigen Silvesterbilanz für Berlin",
-   "kurz": "Mirja Fiedler, RBB, zur vorläufigen Silvesterbilanz für Berlin",
-   "link": "https://www.tagesschau.de/video/video-1709220.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T10:39:59+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Mirja Fiedler, RBB, zur vorläufigen Silvesterbilanz für Berlin",
-     "link": "https://www.tagesschau.de/video/video-1709220.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Sturm \"Eric\", Beihai-Park Peking, Jogyesa-Tempel Seoul",
-   "kurz": "Sturm \"Eric\", Beihai-Park Peking, Jogyesa-Tempel Seoul",
-   "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10662.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T10:20:51+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Sturm \"Eric\", Beihai-Park Peking, Jogyesa-Tempel Seoul",
-     "link": "https://www.tagesschau.de/multimedia/bilder/blickpunkte-10662.html",
-     "eigentuemer": "gehört ARD",
-     "gruppe": 0,
-     "zaehlt_nicht": ""
-    }
-   ]
-  },
-  {
-   "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-   "kurz": "Das neue Jahr beginnt mit einzelnen Regen- oder Schneeschauern, aber ab Mittag breiten sich von Westen teilweise kräftige Regen- und Schneefälle aus, dabei…",
-   "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-   "quelle": "Tagesschau",
-   "sprache": "de",
-   "zeit": "2027-01-01T10:12:59+01:00",
-   "status": "unbestätigt",
-   "n_quellen": 1,
-   "unabhaengig_n": 1,
-   "abhaengig": [],
-   "eigentuemer_unbekannt": [],
-   "quellen": [
-    {
-     "quelle": "Tagesschau",
-     "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
-     "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
-     "eigentuemer": "gehört ARD",
      "gruppe": 0,
      "zaehlt_nicht": ""
     }
